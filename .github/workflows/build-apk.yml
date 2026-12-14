@@ -1,0 +1,31 @@
+name: APK 빌드 (주·야·비 교대근무표)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: APK · (선택) AAB 빌드
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          bash scripts/build-apk.sh
+          bash scripts/build-aab.sh
+      - name: 결과물 올리기
+        uses: actions/upload-artifact@v4
+        with:
+          name: shift-calendar-apk
+          path: |
+            playstore-launch-kit/android/app/build/outputs/apk/debug/app-debug.apk
+            playstore-launch-kit/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: warn
+          retention-days: 90
