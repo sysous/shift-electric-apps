@@ -6,7 +6,27 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/playstore-launch-kit"
 
-echo "== 도구 확인"
+echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
+# GitHub 러너 기본 JDK 가 너무 새 버전(예: 25)이면 Gradle 이
+# 'Unsupported class file major version 69' 로 실패한다. 17 → 21 순으로 골라 쓴다.
+if [ -d /usr/lib/jvm ]; then
+  ls /usr/lib/jvm || true
+  for v in 17 21; do
+    for d in /usr/lib/jvm/*${v}*; do
+      if [ -x "$d/bin/java" ]; then
+        export JAVA_HOME="$d"
+        export PATH="$d/bin:$PATH"
+        echo "JAVA_HOME=$JAVA_HOME"
+        break 2
+      fi
+    done
+  done
+fi
+
+if [ -n "${JAVA_HOME:-}" ] && [ -f "$JAVA_HOME/release" ]; then
+  echo "감지된 JDK 버전: $(grep JAVA_VERSION= "$JAVA_HOME/release" || true)"
+fi
+
 node --version || { echo "Node.js 가 없습니다"; exit 1; }
 java -version || { echo "JDK 가 없습니다"; exit 1; }
 echo "ANDROID_HOME=${ANDROID_HOME:-'(없음)'}"
