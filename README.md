@@ -3,13 +3,15 @@
 피클 앱을 거치지 않고 **누구나 폰 브라우저로 열어 '홈 화면에 추가'만 하면 설치되는** 독립 웹앱(PWA) 두 개입니다.
 같은 저장소가 GitHub Pages 로 그대로 배포되므로, 링크만 보내면 상대방 폰에서 바로 쓸 수 있습니다.
 
-## 주소 (배포 후)
+## 지금 열리는 주소 (배포 완료)
 
-| 앱 | 주소 |
+| 무엇 | 주소 |
 |---|---|
-| 주·야·비 교대근무표 | `https://sysous.github.io/shift-electric-apps/shift-calendar/` |
-| 현장 전기·안전 계산기 | `https://sysous.github.io/shift-electric-apps/electric-calc/` |
-| 개인정보처리방침 | `https://sysous.github.io/shift-electric-apps/playstore-launch-kit/privacy.html` |
+| 앱 안내(첫 화면) | https://sysous.github.io/shift-electric-apps/ |
+| 주·야·비 교대근무표 | https://sysous.github.io/shift-electric-apps/shift-calendar/ |
+| 현장 전기·안전 계산기 | https://sysous.github.io/shift-electric-apps/electric-calc/ |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/playstore-launch-kit/privacy.html |
+| 안드로이드 설치 파일(.apk) | https://github.com/sysous/shift-electric-apps/releases/download/v1.0.0/app-debug.apk |
 
 ## 설치 방법 (상대방에게 보낼 안내문)
 
@@ -31,7 +33,8 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ shift-calendar/          주·야·비 교대근무표 (index.html, manifest.json, sw.js, icons/)
 ├─ electric-calc/           현장 전기·안전 계산기 (index.html, manifest.json, sw.js, icons/)
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
-├─ .github/workflows/       build-apk.yml (APK 자동 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh (Actions 가 실행하는 빌드)
+├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서
 ```

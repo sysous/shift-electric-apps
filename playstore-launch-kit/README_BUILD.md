@@ -20,11 +20,16 @@ playstore-launch-kit/
 
 ## 방법 A — GitHub Actions 로 자동 빌드 (권장, 클릭 두 번)
 
-이미 저장소에 워크플로가 들어 있습니다: `../.github/workflows/build-apk.yml`
+워크플로 파일: 저장소의 `.github/workflows/build-apk.yml`
+(같은 내용이 `github-workflow/build-apk.yml` 에도 있습니다. GitHub 웹에서 붙여 넣어 추가할 때 쓰세요.
+빌드 명령 자체는 `../scripts/build-apk.sh` · `../scripts/build-aab.sh` 에 있습니다.)
 
 1. GitHub 저장소 → **Actions** 탭 → 왼쪽에서 **「APK 빌드 (주·야·비 교대근무표)」** 선택
 2. **Run workflow** → `main` → 초록색 **Run workflow** 버튼
-3. 3~6분 뒤 실행을 열면 아래쪽 **Artifacts** 에 `shift-calendar-debug-apk` 가 있습니다 → 내려받으면 `app-debug.apk`
+3. 1~3분 뒤(첫 실행은 Gradle 내려받느라 5분쯤) 실행을 열면 아래쪽 **Artifacts** 에 `shift-calendar-apk` 가 있습니다 → 내려받으면 `app-debug.apk`
+
+> 이미 만들어진 설치 파일: https://github.com/sysous/shift-electric-apps/releases/download/v1.0.0/app-debug.apk
+> (지인에게 이 링크만 보내도 폰에서 설치됩니다. Artifact 는 90일 뒤 사라지지만 Release 파일은 남습니다.)
 
 > 푸시할 때마다 자동으로도 돕니다(`shift-calendar/`, `playstore-launch-kit/` 가 바뀌면).
 > 이 APK 는 **디버그 서명**이라 카톡·드라이브·메일로 보내면 상대방 폰에 바로 설치됩니다(설정 → 출처를 알 수 없는 앱 허용 필요).
