@@ -1,0 +1,15 @@
+{
+  "appId": "com.parkyunjae.shiftcalendar",
+  "appName": "주·야·비 교대근무표",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "loggingBehavior": "none",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

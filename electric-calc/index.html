@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0C10" media="(prefers-color-scheme: dark)">
+<meta name="description" content="전압강하·차단기 선정·마력 환산·역률 콘덴서를 KEC 기준으로 바로 계산하는 현장 전기·안전 계산기. 폰에 설치하면 인터넷 없는 지하 기계실에서도 열립니다.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="전기계산기">
+<meta name="application-name" content="전기계산기">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<title>현장 전기·안전 계산기</title>
+<style>
+  :root{
+    --bg:#F4F6F9;
+    --surface:#FFFFFF;
+    --surface-2:#F7F9FC;
+    --fill:#EDF1F6;
+    --line:#E6EAF0;
+    --line-2:#D6DDE6;
+    --ink:#0D1117;
+    --ink-2:#59636F;
+    --ink-3:#8A94A2;
+    --accent:#2F5BFF;
+    --accent-2:#1F3ED1;
+    --accent-ink:#FFFFFF;
+    --accent-soft:#ECF0FF;
+    --ok:#0E9F6E;
+    --warn:#B7791F;
+    --bad:#DC3D43;
+    --shadow:0 1px 2px rgba(13,17,23,.04), 0 18px 36px -24px rgba(13,17,23,.26);
+    --r-lg:22px; --r-md:16px; --r-sm:12px;
+    --sans:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0A0C10;
+      --surface:#12151A;
+      --surface-2:#0F1216;
+      --fill:#191E25;
+      --line:#222933;
+      --line-2:#2E3742;
+      --ink:#EDF1F6;
+      --ink-2:#9AA5B3;
+      --ink-3:#6E7987;
+      --accent:#6E93FF;
+      --accent-2:#89A8FF;
+      --accent-ink:#08101F;
+      --accent-soft:#161F38;
+      --ok:#3DDC97;
+      --warn:#F2B33D;
+      --bad:#FF6B6F;
+      --shadow:0 1px 0 rgba(255,255,255,.03), 0 20px 40px -26px rgba(0,0,0,.9);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0C10;
+    --surface:#12151A;
+    --surface-2:#0F1216;
+    --fill:#191E25;
+    --line:#222933;
+    --line-2:#2E3742;
+    --ink:#EDF1F6;
+    --ink-2:#9AA5B3;
+    --ink-3:#6E7987;
+    --accent:#6E93FF;
+    --accent-2:#89A8FF;
+    --accent-ink:#08101F;
+    --accent-soft:#161F38;
+    --ok:#3DDC97;
+    --warn:#F2B33D;
+    --bad:#FF6B6F;
+    --shadow:0 1px 0 rgba(255,255,255,.03), 0 20px 40px -26px rgba(0,0,0,.9);
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans); color:var(--ink); background:var(--bg);
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    font-size:15px; line-height:1.45; word-break:keep-all;
+  }
+  .app{
+    max-width:720px; margin:0 auto;
+    padding:18px 16px calc(34px + env(safe-area-inset-bottom));
+    display:flex; flex-direction:column; gap:14px;
+  }
+
+  /* ---------- header ---------- */
+  .top{display:flex; align-items:center; gap:12px; padding:2px 2px 4px}
+  .brand{display:flex; align-items:center; gap:11px; min-width:0; flex:1}
+  .mark{
+    width:42px; height:42px; flex:none; border-radius:13px; color:#fff;
+    display:grid; place-items:center;
+    background:linear-gradient(155deg,#4470FF 0%,#2143DE 100%);
+    box-shadow:0 8px 18px -10px rgba(47,91,255,.85), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .brand-txt{min-width:0}
+  .brand-txt h1{
+    margin:0; font-size:17px; font-weight:800; letter-spacing:-.025em; color:var(--ink);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .brand-txt p{margin:2px 0 0; font-size:11.5px; font-weight:500; color:var(--ink-3); letter-spacing:-.005em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .iconbtn{
+    width:40px; height:40px; flex:none; border-radius:999px; cursor:pointer;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink-2);
+    display:grid; place-items:center; box-shadow:0 1px 2px rgba(13,17,23,.04);
+  }
+  .iconbtn:active{transform:scale(.96)}
+  .iconbtn svg{display:block}
+  .iconbtn .ic-moon{display:none}
+  :root[data-theme="dark"] .iconbtn .ic-sun{display:none}
+  :root[data-theme="dark"] .iconbtn .ic-moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .iconbtn .ic-sun{display:none}
+    :root:not([data-theme="light"]) .iconbtn .ic-moon{display:block}
+  }
+
+  /* ---------- segmented tabs ---------- */
+  .seg{display:flex; gap:4px; padding:4px; background:var(--fill); border-radius:16px}
+  .tab{
+    flex:1; min-width:0; appearance:none; border:0; background:transparent; cursor:pointer;
+    font-family:var(--sans); font-size:13px; font-weight:700; letter-spacing:-.01em;
+    color:var(--ink-2); padding:11px 6px; min-height:42px; border-radius:13px;
+    transition:background .16s ease, color .16s ease, box-shadow .16s ease;
+  }
+  .tab.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(13,17,23,.10), 0 0 0 1px rgba(13,17,23,.03)}
+  :root[data-theme="dark"] .tab.on{background:#242B34; box-shadow:0 1px 3px rgba(0,0,0,.55)}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .tab.on{background:#242B34; box-shadow:0 1px 3px rgba(0,0,0,.55)}
+  }
+
+  /* ---------- panes / cards ---------- */
+  .pane{display:none; flex-direction:column; gap:14px}
+  .pane.on{display:flex}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+    padding:16px; box-shadow:var(--shadow);
+  }
+  .card-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:12px}
+  .card-top h2{margin:0; font-size:13px; font-weight:800; letter-spacing:-.015em; color:var(--ink)}
+  .card-top .meta{font-family:var(--mono); font-size:10.5px; color:var(--ink-3); letter-spacing:-.01em; text-align:right}
+
+  /* ---------- segmented rockers ---------- */
+  .rocker{display:flex; gap:4px; padding:4px; background:var(--fill); border-radius:14px}
+  .rocker + .rocker{margin-top:10px}
+  .rocker button{
+    flex:1; min-width:0; appearance:none; border:0; background:transparent; cursor:pointer;
+    font-family:var(--sans); font-size:13px; font-weight:700; letter-spacing:-.01em;
+    color:var(--ink-2); padding:10px 4px; min-height:40px; border-radius:11px;
+    transition:background .16s ease, color .16s ease, box-shadow .16s ease;
+  }
+  .rocker button.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(13,17,23,.10), 0 0 0 1px rgba(13,17,23,.03)}
+  :root[data-theme="dark"] .rocker button.on{background:#242B34; box-shadow:0 1px 3px rgba(0,0,0,.55)}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .rocker button.on{background:#242B34; box-shadow:0 1px 3px rgba(0,0,0,.55)}
+  }
+
+  /* ---------- fields ---------- */
+  .fields{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px}
+  .fields.one{grid-template-columns:minmax(0,1fr)}
+  .fields.three{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  .field{
+    display:block; background:var(--surface-2); border:1px solid var(--line);
+    border-radius:14px; padding:9px 13px 8px; min-width:0;
+    transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .field:focus-within{
+    border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+    background:var(--surface);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent);
+  }
+  .field .fl{display:block; font-size:11px; font-weight:700; color:var(--ink-3); letter-spacing:.01em}
+  .field .fv{display:flex; align-items:baseline; gap:4px; margin-top:1px}
+  .field input{
+    flex:1; min-width:0; width:100%; border:0; background:transparent; color:var(--ink);
+    font-family:var(--mono); font-size:19px; font-weight:600; letter-spacing:-.01em;
+    padding:2px 0; outline:none; font-variant-numeric:tabular-nums;
+  }
+  .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{appearance:none;margin:0}
+  .field em{font-style:normal; flex:none; font-size:11.5px; font-weight:700; color:var(--ink-3)}
+
+  /* ---------- readout (hero result) ---------- */
+  .readout{
+    position:relative; overflow:hidden;
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--r-lg); padding:18px 18px 16px; box-shadow:var(--shadow);
+  }
+  .readout::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:120px; pointer-events:none;
+    background:radial-gradient(130% 150% at 8% -30%, var(--accent-soft) 0%, transparent 72%);
+    opacity:.9;
+  }
+  .readout > *{position:relative}
+  .ro-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .ro-label{font-size:10.5px; font-weight:800; letter-spacing:.16em; color:var(--ink-3); text-transform:uppercase}
+  .ro-mode{font-family:var(--mono); font-size:11px; font-weight:500; color:var(--ink-3); letter-spacing:-.01em}
+  .ro-val{display:flex; align-items:baseline; gap:7px; margin:10px 0 0}
+  .ro-val .num{
+    font-family:var(--mono); font-weight:600; font-variant-numeric:tabular-nums;
+    font-size:clamp(38px,12vw,52px); line-height:1; letter-spacing:-.03em; color:var(--ink);
+  }
+  .ro-val .unit{font-size:16px; font-weight:700; color:var(--ink-3); letter-spacing:-.01em}
+  .ro-metrics{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px}
+  .met{background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:10px 12px; min-width:0}
+  .met .mk{display:block; font-size:11px; font-weight:700; color:var(--ink-3)}
+  .met .mv{display:block; margin-top:3px; font-size:12px; font-weight:600; color:var(--ink-2)}
+  .met .mv b{
+    font-family:var(--mono); font-size:16px; font-weight:600; color:var(--ink);
+    letter-spacing:-.02em; font-variant-numeric:tabular-nums;
+  }
+
+  /* scale bar */
+  .scale{margin-top:18px}
+  .track{position:relative; height:8px; border-radius:999px; background:var(--fill)}
+  .track i{
+    position:absolute; left:0; top:0; bottom:0; width:0; border-radius:999px;
+    background:var(--accent); transition:width .2s ease, background .2s ease;
+  }
+  .track b{position:absolute; top:-3px; bottom:-3px; width:1.5px; border-radius:2px; background:var(--line-2)}
+  .scale-lbl{position:relative; height:14px; margin-top:6px; font-family:var(--mono); font-size:10px; color:var(--ink-3)}
+  .scale-lbl span{position:absolute; top:0; transform:translateX(-50%); white-space:nowrap}
+  .scale-lbl span.first{left:0; transform:none}
+  .scale-lbl span.last{right:0; left:auto; transform:none}
+
+  /* verdict badge */
+  .verdict{
+    display:inline-flex; align-items:center; gap:7px; margin-top:16px;
+    padding:7px 12px; border-radius:999px; font-size:12.5px; font-weight:800; letter-spacing:-.015em;
+    background:var(--fill); color:var(--ink-2); border:1px solid transparent;
+  }
+  .verdict i{width:6px; height:6px; border-radius:999px; background:currentColor; flex:none}
+  .verdict.ok{background:color-mix(in srgb,var(--ok) 13%,var(--surface)); color:var(--ok)}
+  .verdict.warn{background:color-mix(in srgb,var(--warn) 15%,var(--surface)); color:var(--warn)}
+  .verdict.bad{background:color-mix(in srgb,var(--bad) 13%,var(--surface)); color:var(--bad)}
+
+  /* device recommendations */
+  .pick{margin-top:16px; border-top:1px solid var(--line)}
+  .pick-row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid var(--line)}
+  .pick-row:last-child{border-bottom:0; padding-bottom:2px}
+  .pk{font-size:12.5px; font-weight:700; color:var(--ink-2); min-width:0}
+  .pk em{
+    font-style:normal; font-family:var(--mono); font-size:10px; font-weight:700; color:var(--ink-3);
+    border:1px solid var(--line); border-radius:6px; padding:2px 5px; margin-left:6px; letter-spacing:.02em;
+  }
+  .pv{font-family:var(--mono); font-size:14px; font-weight:600; color:var(--ink); text-align:right; letter-spacing:-.02em; flex:none}
+
+  /* ---------- hint / note ---------- */
+  .hint{margin:0 2px; font-size:13px; line-height:1.6; color:var(--ink-2); letter-spacing:-.005em}
+  .hint b{font-family:var(--mono); font-weight:600; color:var(--ink)}
+  .hint.muted{font-size:11.5px; color:var(--ink-3); margin:0}
+
+  /* ---------- primary action ---------- */
+  .primary{
+    appearance:none; border:0; width:100%; cursor:pointer;
+    background:var(--accent); color:var(--accent-ink);
+    font-family:var(--sans); font-size:15px; font-weight:800; letter-spacing:-.015em;
+    padding:16px; min-height:52px; border-radius:16px;
+    box-shadow:0 12px 26px -14px color-mix(in srgb,var(--accent) 80%,transparent);
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .primary:active{transform:translateY(1px); filter:brightness(.97)}
+
+  /* ---------- amp table ---------- */
+  .amp{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:10px}
+  .amp-cell{background:var(--surface-2); border-radius:11px; padding:9px 4px; text-align:center; min-width:0}
+  .amp-cell .sq{display:block; font-size:10.5px; font-weight:700; color:var(--ink-3); letter-spacing:-.01em}
+  .amp-cell .am{display:block; font-family:var(--mono); font-size:13px; font-weight:600; margin-top:2px; letter-spacing:-.02em}
+  .amp-cell .am i{font-style:normal; font-size:9.5px; font-weight:700; color:var(--ink-3); margin-left:1px}
+
+  /* ---------- history ---------- */
+  .hist .card-top{margin-bottom:4px}
+  .linkbtn{appearance:none; border:0; background:transparent; cursor:pointer; color:var(--ink-3); font-family:var(--sans); font-size:11.5px; font-weight:700; padding:4px 2px}
+  .hlist{list-style:none; margin:0; padding:0}
+  .hlist li{display:flex; align-items:flex-start; gap:10px; padding:11px 0; border-bottom:1px solid var(--line)}
+  .hlist li:last-child{border-bottom:0; padding-bottom:0}
+  .ht{flex:none; padding-top:2px; font-family:var(--mono); font-size:10px; font-weight:500; color:var(--ink-3); letter-spacing:-.01em}
+  .hbody{flex:1; min-width:0}
+  .hti{display:block; font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hde{display:block; margin-top:1px; font-family:var(--mono); font-size:11.5px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.02em}
+  .hx{appearance:none; border:0; background:transparent; cursor:pointer; color:var(--ink-3); font-size:13px; line-height:1; padding:4px 2px; flex:none}
+  .empty{margin:10px 0 2px; font-size:12.5px; line-height:1.6; color:var(--ink-3)}
+  .empty b{color:var(--ink-2); font-weight:700}
+  .confirm{display:none; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:10px 12px; border-radius:12px; background:color-mix(in srgb,var(--bad) 8%,var(--surface)); font-size:12px; color:var(--ink-2)}
+  .confirm.on{display:flex}
+  .confirm .cbtns{display:flex; gap:6px; flex:none}
+  .confirm button{appearance:none; cursor:pointer; font-family:var(--sans); font-size:12px; font-weight:800; border-radius:9px; padding:7px 11px; border:1px solid var(--line); background:var(--surface); color:var(--ink)}
+  .confirm button.danger{border-color:transparent; background:var(--bad); color:#fff}
+
+  .note{margin:2px 4px 0; font-size:11px; line-height:1.7; color:var(--ink-3)}
+  .note b{color:var(--ink-2); font-weight:700}
+
+  @media (max-width:359px){
+    .brand-txt p{font-size:10.5px}
+    .field input{font-size:17px}
+    .tab{font-size:12px}
+    .rocker button{font-size:12px}
+    .met .mk{font-size:10.5px}
+  }
+
+  /* ---------- 설치 안내 (PWA) ---------- */
+  .install{
+    display:none; align-items:center; gap:12px; padding:13px 15px;
+    border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--shadow);
+  }
+  .install.on{display:flex}
+  .install .in-ico{
+    flex:none; width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+    background:var(--accent); color:#fff; font-size:14px; font-weight:800;
+  }
+  .install .in-txt{flex:1; min-width:0}
+  .install .in-txt b{display:block; font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .install .in-txt span{display:block; margin-top:2px; font-size:11px; font-weight:600; color:var(--ink-3); line-height:1.45}
+  .install button{
+    flex:none; appearance:none; cursor:pointer; border:0; border-radius:11px; min-height:36px; padding:0 13px;
+    background:var(--accent); color:#fff; font-family:var(--sans); font-size:12px; font-weight:800;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13.35 2.1 5.4 13.15h5.02L9.28 21.9l7.95-11.05h-5.02L13.35 2.1Z" fill="currentColor"/></svg>
+      </span>
+      <div class="brand-txt">
+        <h1>현장 전기·안전 계산기</h1>
+        <p>KEC 기준 · 전압강하 / 차단기 / 단위·역률</p>
+      </div>
+    </div>
+    <button class="iconbtn" id="themeBtn" aria-label="밝기 전환" title="밝기 전환">
+      <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+    </button>
+  </header>
+
+  <nav class="seg" role="tablist" aria-label="계산 종류">
+    <button class="tab on" data-pane="drop" role="tab" aria-selected="true">전압강하</button>
+    <button class="tab" data-pane="brk" role="tab" aria-selected="false">차단기</button>
+    <button class="tab" data-pane="unit" role="tab" aria-selected="false">단위·역률</button>
+  </nav>
+
+  <main>
+    <!-- ============ ① 전압강하 ============ -->
+    <section class="pane on" id="pane-drop">
+      <div class="card">
+        <div class="card-top">
+          <h2>결선 방식</h2>
+          <span class="meta" id="vd-rho">동 Cu · 17.9 Ω·mm²/km</span>
+        </div>
+        <div class="rocker" data-set="vdSys" role="group" aria-label="결선">
+          <button class="on" data-val="1">단상 2선식</button>
+          <button data-val="3">삼상 3선식</button>
+        </div>
+        <div class="rocker" data-set="vdMat" role="group" aria-label="도체 재질">
+          <button class="on" data-val="cu">동(Cu)</button>
+          <button data-val="al">알루미늄(Al)</button>
+        </div>
+        <div class="fields">
+          <label class="field"><span class="fl">전압</span><span class="fv"><input id="vd-v" inputmode="decimal" value="220" autocomplete="off"><em>V</em></span></label>
+          <label class="field"><span class="fl">굵기</span><span class="fv"><input id="vd-sq" inputmode="decimal" value="2.5" autocomplete="off"><em>SQ</em></span></label>
+          <label class="field"><span class="fl">거리</span><span class="fv"><input id="vd-l" inputmode="decimal" value="30" autocomplete="off"><em>m</em></span></label>
+          <label class="field"><span class="fl">전류</span><span class="fv"><input id="vd-i" inputmode="decimal" value="20" autocomplete="off"><em>A</em></span></label>
+        </div>
+      </div>
+
+      <div class="readout" aria-live="polite">
+        <div class="ro-top">
+          <span class="ro-label">전압강하</span>
+          <span class="ro-mode" id="vd-mode">단상 2선 · 220V</span>
+        </div>
+        <div class="ro-val"><span class="num" id="vd-e">0.00</span><span class="unit">V</span></div>
+        <div class="ro-metrics">
+          <div class="met"><span class="mk">강하율</span><span class="mv"><b id="vd-pct">0.00</b> %</span></div>
+          <div class="met"><span class="mk">말단 전압</span><span class="mv"><b id="vd-end">0.0</b> V</span></div>
+        </div>
+        <div class="scale" aria-hidden="true">
+          <div class="track">
+            <i id="vd-bar" style="width:0%"></i>
+            <b style="left:37.5%"></b>
+            <b style="left:62.5%"></b>
+          </div>
+          <div class="scale-lbl">
+            <span class="first">0%</span>
+            <span style="left:37.5%">3%</span>
+            <span style="left:62.5%">5%</span>
+            <span class="last">8%</span>
+          </div>
+        </div>
+        <div class="verdict" id="vd-verdict"><i></i><span>값을 입력하세요</span></div>
+      </div>
+
+      <p class="hint" id="vd-hint"></p>
+      <button class="primary" id="vd-save">이 계산 저장</button>
+    </section>
+
+    <!-- ============ ② 차단기 ============ -->
+    <section class="pane" id="pane-brk">
+      <div class="card">
+        <div class="card-top">
+          <h2>부하 조건</h2>
+          <span class="meta">연속부하 1.25배</span>
+        </div>
+        <div class="rocker" data-set="brkSys" role="group" aria-label="결선">
+          <button data-val="1">단상 220V</button>
+          <button class="on" data-val="3">삼상 380V</button>
+        </div>
+        <div class="fields">
+          <label class="field"><span class="fl">전압</span><span class="fv"><input id="brk-v" inputmode="decimal" value="380" autocomplete="off"><em>V</em></span></label>
+          <label class="field"><span class="fl">부하</span><span class="fv"><input id="brk-kw" inputmode="decimal" value="15" autocomplete="off"><em>kW</em></span></label>
+          <label class="field"><span class="fl">역률</span><span class="fv"><input id="brk-pf" inputmode="decimal" value="0.85" autocomplete="off"><em>pf</em></span></label>
+          <label class="field"><span class="fl">여유율</span><span class="fv"><input id="brk-mg" inputmode="decimal" value="1.25" autocomplete="off"><em>×</em></span></label>
+        </div>
+      </div>
+
+      <div class="readout" aria-live="polite">
+        <div class="ro-top">
+          <span class="ro-label">부하전류</span>
+          <span class="ro-mode" id="brk-mode">삼상 380V · pf 0.85</span>
+        </div>
+        <div class="ro-val"><span class="num" id="brk-i">0.00</span><span class="unit">A</span></div>
+        <div class="ro-metrics">
+          <div class="met"><span class="mk">설계전류 (여유율 반영)</span><span class="mv"><b id="brk-d">0.00</b> A</span></div>
+          <div class="met"><span class="mk">피상전력</span><span class="mv"><b id="brk-kva">0.0</b> kVA</span></div>
+        </div>
+        <div class="pick">
+          <div class="pick-row"><span class="pk">추천 차단기 <em id="brk-type">MCCB</em></span><span class="pv" id="brk-at">—</span></div>
+          <div class="pick-row"><span class="pk">권장 전선</span><span class="pv" id="brk-sq">—</span></div>
+        </div>
+      </div>
+
+      <p class="hint" id="brk-hint"></p>
+      <button class="primary" id="brk-save">이 계산 저장</button>
+
+      <div class="card">
+        <div class="card-top">
+          <h2>전선 허용전류 참고</h2>
+          <span class="meta">CV 3심 · 관로</span>
+        </div>
+        <p class="hint muted" id="amp-note">600V CV(가교폴리에틸렌) 3심 케이블 관로포설, 주위온도 30℃ 기준 참고값입니다. 실제 시공은 제조사 허용전류표·포설조건(다조·트레이·온도 보정)을 확인하세요.</p>
+        <div id="amp-table" class="amp"></div>
+      </div>
+    </section>
+
+    <!-- ============ ③ 단위·역률 ============ -->
+    <section class="pane" id="pane-unit">
+      <div class="card">
+        <div class="card-top">
+          <h2>마력 ↔ 전력</h2>
+          <span class="meta">1 HP = 0.746 kW</span>
+        </div>
+        <div class="rocker" data-set="hpDir" role="group" aria-label="변환 방향">
+          <button class="on" data-val="k2h">kW → HP</button>
+          <button data-val="h2k">HP → kW</button>
+        </div>
+        <div class="fields one">
+          <label class="field"><span class="fl" id="hp-unit">전력</span><span class="fv"><input id="hp-in" inputmode="decimal" value="2.2" autocomplete="off"><em id="hp-suf">kW</em></span></label>
+        </div>
+        <div class="ro-metrics">
+          <div class="met"><span class="mk" id="hp-rk">마력</span><span class="mv"><b id="hp-out">—</b></span></div>
+          <div class="met"><span class="mk">전류 (380V 3φ, pf 0.85)</span><span class="mv"><b id="hp-i">—</b></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h2>kVA ↔ kW</h2>
+          <span class="meta">역률 반영</span>
+        </div>
+        <div class="rocker" data-set="kvaDir" role="group" aria-label="변환 방향">
+          <button class="on" data-val="k2va">kW → kVA</button>
+          <button data-val="va2k">kVA → kW</button>
+        </div>
+        <div class="fields">
+          <label class="field"><span class="fl">값</span><span class="fv"><input id="kva-in" inputmode="decimal" value="30" autocomplete="off"><em id="kva-suf">kW</em></span></label>
+          <label class="field"><span class="fl">역률</span><span class="fv"><input id="kva-pf" inputmode="decimal" value="0.9" autocomplete="off"><em>pf</em></span></label>
+        </div>
+        <div class="ro-metrics">
+          <div class="met"><span class="mk" id="kva-rk">피상전력</span><span class="mv"><b id="kva-out">—</b></span></div>
+          <div class="met"><span class="mk">전류 (380V 3φ)</span><span class="mv"><b id="kva-i">—</b></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h2>역률 개선 콘덴서</h2>
+          <span class="meta">Qc = P(tanθ₁ − tanθ₂)</span>
+        </div>
+        <div class="fields three" style="margin-top:0">
+          <label class="field"><span class="fl">부하</span><span class="fv"><input id="pf-kw" inputmode="decimal" value="50" autocomplete="off"><em>kW</em></span></label>
+          <label class="field"><span class="fl">현재 역률</span><span class="fv"><input id="pf-now" inputmode="decimal" value="0.75" autocomplete="off"><em>pf</em></span></label>
+          <label class="field"><span class="fl">목표 역률</span><span class="fv"><input id="pf-goal" inputmode="decimal" value="0.95" autocomplete="off"><em>pf</em></span></label>
+        </div>
+      </div>
+
+      <div class="readout" aria-live="polite">
+        <div class="ro-top">
+          <span class="ro-label">콘덴서 용량</span>
+          <span class="ro-mode" id="pf-mode">50kW · 0.75 → 0.95</span>
+        </div>
+        <div class="ro-val"><span class="num" id="pf-q">0.0</span><span class="unit">kVAR</span></div>
+        <div class="ro-metrics">
+          <div class="met"><span class="mk">피상전력</span><span class="mv"><b id="pf-kva1">—</b> → <b id="pf-kva2">—</b> kVA</span></div>
+          <div class="met"><span class="mk">전류 감소</span><span class="mv"><b id="pf-cut">—</b> %</span></div>
+        </div>
+      </div>
+
+      <p class="hint" id="pf-hint"></p>
+      <button class="primary" id="pf-save">이 계산 저장</button>
+    </section>
+  </main>
+
+  <section class="card hist">
+    <div class="card-top">
+      <h2>최근 계산</h2>
+      <button class="linkbtn" id="histClear">전체 삭제</button>
+    </div>
+    <ul class="hlist" id="histList"></ul>
+    <p class="empty" id="histEmpty">아직 저장한 계산이 없어요. 위에서 계산하고 <b>이 계산 저장</b>을 눌러 보세요.</p>
+    <div class="confirm" id="histConfirm">
+      <span>저장된 내역을 모두 지울까요?</span>
+      <span class="cbtns"><button class="danger" id="histYes">지우기</button><button id="histNo">취소</button></span>
+    </div>
+  </section>
+
+  <section class="install" id="installCard">
+    <div class="in-ico" aria-hidden="true">↓</div>
+    <div class="in-txt">
+      <b>폰에 앱으로 설치하기</b>
+      <span id="installDesc">홈 화면에 아이콘으로 두고 인터넷 없이 여세요</span>
+    </div>
+    <button id="installBtn">설치</button>
+  </section>
+
+  <p class="note"><b>참고용 계산입니다.</b> 전압강하는 도체 저항(20℃) 기준으로 리액턴스를 뺀 값이라 짧은 배선에서 잘 맞습니다. 최종 시공 전에는 KEC·설계도서와 제조사 허용전류표로 다시 확인하세요.</p>
+  <p class="note">계산과 저장 내역은 <b>이 폰 안에서만</b> 처리됩니다. 인터넷이 끊긴 현장에서도 그대로 열립니다.</p>
+</div>
+
+<script>
+/* ================= core (계산 로직) ================= */
+var RHO = { cu: 17.9, al: 28.3 };          /* Ω·mm²/km @20℃ */
+var SQ_LIST = [1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300];
+var AMP = { 1.5:18, 2.5:25, 4:34, 6:43, 10:60, 16:80, 25:101, 35:126,
+            50:153, 70:196, 95:238, 120:276, 150:319, 185:364, 240:430, 300:497 };
+var AT_LIST = [15,20,30,40,50,60,75,100,125,150,175,200,225,250,300,350,400,500,600,700,800,1000];
+var AF_LIST = [30,50,100,125,225,400,630,800];
+
+function isPos(n){ return typeof n === 'number' && isFinite(n) && n > 0; }
+
+function nextUp(list, v){
+  for (var i = 0; i < list.length; i++){ if (list[i] >= v) return list[i]; }
+  return null;
+}
+function cableFor(amp){
+  for (var i = 0; i < SQ_LIST.length; i++){
+    if (AMP[SQ_LIST[i]] >= amp) return SQ_LIST[i];
+  }
+  return null;
+}
+
+/* ① 전압강하 : e = k · I · ρ · L / (1000 · A)  (k=2 단상, √3 삼상) */
+function calcDrop(sys, V, sq, L, I, mat){
+  var ok = isPos(V) && isPos(sq) && isPos(L) && isPos(I);
+  var rho = RHO[mat] || RHO.cu;
+  var out = { ok:false, e:0, pct:0, end:V, min3:null, min5:null, maxL3:null, rho:rho };
+  if (!ok) return out;
+  var k = String(sys) === '1' ? 2 : Math.sqrt(3);
+  var R = rho * (L / 1000) / sq;          /* 도체 1가닥 저항 Ω */
+  var e = k * I * R;
+  out.ok = true;
+  out.e = e;
+  out.pct = e / V * 100;
+  out.end = V - e;
+  var need3 = k * rho * (L / 1000) * I / (0.03 * V);
+  var need5 = k * rho * (L / 1000) * I / (0.05 * V);
+  out.min3 = nextUp(SQ_LIST, Math.max(need3, 1.5));
+  out.min5 = nextUp(SQ_LIST, Math.max(need5, 1.5));
+  out.maxL3 = 0.03 * V * sq * 1000 / (k * rho * I);   /* 이 굵기로 3%까지 허용되는 거리 m */
+  return out;
+}
+
+/* ② 차단기 : I = P·1000 / (V·pf) (단상) , / (√3·V·pf) (삼상) */
+function calcBreaker(sys, V, kW, pf, margin){
+  var ok = isPos(V) && isPos(kW) && isPos(pf) && pf <= 1 && isPos(margin);
+  var out = { ok:false, i:0, design:0, kva:0, at:null, af:null, cablesq:null, type:'', poles:2, big:false };
+  if (!ok) return out;
+  var k = String(sys) === '1' ? 1 : Math.sqrt(3);
+  var va = kW * 1000 / pf;
+  var i = va / (k * V);
+  out.ok = true;
+  out.i = i;
+  out.kva = va / 1000;
+  out.design = i * margin;
+  var at = nextUp(AT_LIST, out.design);
+  out.at = at;
+  out.poles = String(sys) === '1' ? 2 : 3;
+  out.type = (at !== null && at <= 63) ? 'MCB' : 'MCCB';
+  out.af = (at !== null && at > 63) ? nextUp(AF_LIST, at) : null;
+  out.cablesq = at === null ? null : cableFor(at);
+  out.big = at === null || out.cablesq === null;
+  return out;
+}
+
+/* ③ 단위 변환 */
+function kwToHp(kw){ return isPos(kw) ? kw / 0.746 : null; }
+function hpToKw(hp){ return isPos(hp) ? hp * 0.746 : null; }
+function kwToKva(kw, pf){ return (isPos(kw) && isPos(pf) && pf <= 1) ? kw / pf : null; }
+function kvaToKw(kva, pf){ return (isPos(kva) && isPos(pf) && pf <= 1) ? kva * pf : null; }
+function amp3(V, kva){ return (isPos(V) && isPos(kva)) ? kva * 1000 / (Math.sqrt(3) * V) : null; }
+
+/* 역률 개선 콘덴서 kVAR */
+function capKvar(kW, pf1, pf2){
+  if (!isPos(kW) || !isPos(pf1) || !isPos(pf2) || pf1 > 1 || pf2 > 1 || pf2 <= pf1) return null;
+  var t1 = Math.tan(Math.acos(pf1));
+  var t2 = Math.tan(Math.acos(pf2));
+  return kW * (t1 - t2);
+}
+
+function fmt(n, d){
+  if (typeof n !== 'number' || !isFinite(n)) return '—';
+  return n.toFixed(d === undefined ? 2 : d);
+}
+function trimNum(n){
+  if (typeof n !== 'number' || !isFinite(n)) return '';
+  return String(Math.round(n * 1000) / 1000);
+}
+
+/* ================= view ================= */
+function bootstrap(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var S = { vdSys:'1', vdMat:'cu', brkSys:'3', hpDir:'k2h', kvaDir:'k2va' };
+
+  /* --- 저장 --- */
+  function store(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
+  function load(key){ try { return localStorage.getItem(key); } catch(e){ return null; } }
+  function num(id){
+    var el = $('#' + id);
+    if (!el) return NaN;
+    var v = parseFloat(String(el.value).replace(',', '.'));
+    return isFinite(v) ? v : NaN;
+  }
+  function setText(id, txt){
+    var el = $('#' + id);
+    if (el) el.textContent = txt;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+
+  /* --- 탭 --- */
+  $$('.tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      $$('.tab').forEach(function(b){ b.classList.toggle('on', b === btn); b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+      $$('.pane').forEach(function(p){ p.classList.toggle('on', p.id === 'pane-' + btn.getAttribute('data-pane')); });
+    });
+  });
+
+  /* --- 로커 스위치 --- */
+  $$('.rocker').forEach(function(group){
+    var key = group.getAttribute('data-set');
+    $$('button', group).forEach(function(b){
+      b.addEventListener('click', function(){
+        $$('button', group).forEach(function(x){ x.classList.toggle('on', x === b); });
+        S[key] = b.getAttribute('data-val');
+        if (key === 'vdSys'){
+          var vEl = $('#vd-v');
+          if (vEl && (vEl.value === '220' || vEl.value === '380')) vEl.value = (S.vdSys === '1') ? '220' : '380';
+        }
+        if (key === 'brkSys'){
+          var bv = $('#brk-v');
+          if (bv && (bv.value === '220' || bv.value === '380')) bv.value = (S.brkSys === '1') ? '220' : '380';
+        }
+        if (key === 'hpDir') syncUnitLabels('hp');
+        if (key === 'kvaDir') syncUnitLabels('kva');
+        store('ec.ui.' + key, S[key]);
+        renderAll();
+      });
+    });
+  });
+
+  /* --- 테마 --- */
+  function applyTheme(t){
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    else document.documentElement.removeAttribute('data-theme');
+  }
+  var savedTheme = load('ec.ui.theme');
+  if (savedTheme) applyTheme(savedTheme);
+  $('#themeBtn').addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next;
+    if (!cur) next = prefersDark ? 'light' : 'dark';
+    else next = cur === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    store('ec.ui.theme', next);
+  });
+
+  /* --- ① 전압강하 렌더 --- */
+  function renderDrop(){
+    var V = num('vd-v'), sq = num('vd-sq'), L = num('vd-l'), I = num('vd-i');
+    var r = calcDrop(S.vdSys, V, sq, L, I, S.vdMat);
+    setText('vd-rho', (S.vdMat === 'al' ? '알루미늄 Al' : '동 Cu') + ' · ' + RHO[S.vdMat] + ' Ω·mm²/km');
+    setText('vd-mode', (String(S.vdSys) === '1' ? '단상 2선' : '삼상 3선') + ' · ' + (isPos(V) ? trimNum(V) + 'V' : '—'));
+    var bar = $('#vd-bar');
+    if (!r.ok){
+      setText('vd-e', '0.00'); setText('vd-pct', '0.00'); setText('vd-end', '0.0');
+      verdict('vd-verdict', '', '값을 입력하세요');
+      setText('vd-hint', '전압·굵기·거리·전류를 모두 0보다 크게 넣어 주세요.');
+      if (bar) bar.style.width = '0%';
+      return;
+    }
+    setText('vd-e', fmt(r.e, 2));
+    setText('vd-pct', fmt(r.pct, 2));
+    setText('vd-end', fmt(r.end, 1));
+    var pct = r.pct, cls, txt;
+    if (pct <= 3){ cls = 'ok'; txt = '적합 · 3% 이내'; }
+    else if (pct <= 5){ cls = 'warn'; txt = '동력 허용 · 3% 초과'; }
+    else { cls = 'bad'; txt = '부적합 · 5% 초과'; }
+    verdict('vd-verdict', cls, txt);
+    if (bar){
+      bar.style.width = Math.min(pct / 8 * 100, 100) + '%';
+      bar.style.background = cls === 'ok' ? 'var(--ok)' : (cls === 'warn' ? 'var(--warn)' : 'var(--bad)');
+    }
+    var hint;
+    if (pct <= 3){
+      hint = '3% 기준을 만족해요. 여유 ' + fmt(3 - pct, 2) + '%p · 이 굵기로 3%까지 버티는 거리는 약 ' + Math.floor(r.maxL3) + 'm 입니다.';
+    } else if (pct <= 5){
+      hint = '조명·정밀부하는 3% 기준이라 부적합해요. 3% 이내로 맞추려면 ' + (r.min3 || '—') + 'SQ 이상이 필요합니다.';
+    } else {
+      hint = '5% 기준도 넘었어요. 3% 이내는 ' + (r.min3 || '—') + 'SQ, 5% 이내는 ' + (r.min5 || '—') + 'SQ 이상이 필요합니다.';
+    }
+    setText('vd-hint', hint);
+  }
+
+  /* --- ② 차단기 렌더 --- */
+  function renderBreaker(){
+    var V = num('brk-v'), kW = num('brk-kw'), pf = num('brk-pf'), mg = num('brk-mg');
+    var r = calcBreaker(S.brkSys, V, kW, pf, mg);
+    setText('brk-mode', (String(S.brkSys) === '1' ? '단상' : '삼상') + ' ' + (isPos(V) ? trimNum(V) + 'V' : '—') + ' · pf ' + (isPos(pf) ? trimNum(pf) : '—'));
+    setText('brk-type', r.type || '—');
+    if (!r.ok){
+      setText('brk-i', '0.00'); setText('brk-d', '0.00'); setText('brk-kva', '0.0');
+      setText('brk-at', '—'); setText('brk-sq', '—'); setText('brk-hint', '부하(kW)·역률(0~1)·여유율을 확인해 주세요.');
+      return;
+    }
+    setText('brk-i', fmt(r.i, 2));
+    setText('brk-d', fmt(r.design, 2));
+    setText('brk-kva', fmt(r.kva, 1));
+    if (r.big){
+      setText('brk-at', '별도 설계');
+      setText('brk-sq', '—');
+      setText('brk-hint', '계산 전류가 커서 표준 표 범위를 넘어요. 수전 설비 담당자·설계도서 기준으로 확인하세요.');
+      return;
+    }
+    var atTxt = r.type === 'MCB'
+      ? 'MCB ' + r.at + 'A · ' + r.poles + 'P'
+      : 'MCCB ' + r.at + 'AT · ' + r.poles + 'P';
+    setText('brk-at', atTxt);
+    setText('brk-sq', r.cablesq + ' SQ 이상');
+    var frame = (r.type === 'MCCB') ? '프레임 ' + r.af + 'AF, ' : '';
+    setText('brk-hint', '정격 ' + fmt(r.i, 2) + 'A에 여유율 ' + trimNum(mg) + '배를 곱한 ' + fmt(r.design, 2) + 'A보다 큰 표준 정격을 골랐어요. ' + frame + '전선은 차단기 정격(' + r.at + 'A)을 기준으로 ' + r.cablesq + 'SQ 이상(허용 ' + AMP[r.cablesq] + 'A)을 권합니다.');
+  }
+
+  /* --- ③ 단위·역률 --- */
+  function syncUnitLabels(kind){
+    if (kind === 'hp'){
+      var isK = S.hpDir === 'k2h';
+      setText('hp-suf', isK ? 'kW' : 'HP');
+      setText('hp-rk', isK ? '마력' : '전력');
+    } else {
+      var isKv = S.kvaDir === 'k2va';
+      setText('kva-suf', isKv ? 'kW' : 'kVA');
+      setText('kva-rk', isKv ? '피상전력' : '유효전력');
+    }
+  }
+  function renderUnits(){
+    /* 마력 */
+    var hpIn = num('hp-in');
+    if (S.hpDir === 'k2h'){
+      var hp = kwToHp(hpIn);
+      setText('hp-out', hp ? fmt(hp, 2) + ' HP' : '—');
+      setText('hp-i', hp ? fmt(amp3(380, hpIn / 0.85), 1) + ' A' : '—');
+    } else {
+      var kw = hpToKw(hpIn);
+      setText('hp-out', kw ? fmt(kw, 2) + ' kW' : '—');
+      setText('hp-i', kw ? fmt(amp3(380, kw / 0.85), 1) + ' A' : '—');
+    }
+    /* kVA */
+    var vIn = num('kva-in'), pf = num('kva-pf');
+    if (S.kvaDir === 'k2va'){
+      var kva = kwToKva(vIn, pf);
+      setText('kva-out', kva ? fmt(kva, 1) + ' kVA' : '—');
+      setText('kva-i', kva ? fmt(amp3(380, kva), 1) + ' A' : '—');
+    } else {
+      var kw2 = kvaToKw(vIn, pf);
+      setText('kva-out', kw2 ? fmt(kw2, 1) + ' kW' : '—');
+      setText('kva-i', kw2 ? fmt(amp3(380, vIn), 1) + ' A' : '—');
+    }
+    /* 역률 개선 */
+    var p = num('pf-kw'), p1 = num('pf-now'), p2 = num('pf-goal');
+    var q = capKvar(p, p1, p2);
+    setText('pf-mode', (isPos(p) ? trimNum(p) + 'kW' : '—') + ' · ' + (isPos(p1) ? trimNum(p1) : '—') + ' → ' + (isPos(p2) ? trimNum(p2) : '—'));
+    if (q === null){
+      setText('pf-q', '0.0'); setText('pf-kva1', '—'); setText('pf-kva2', '—'); setText('pf-cut', '—');
+      setText('pf-hint', '목표 역률은 현재 역률보다 높아야 하고, 두 값 모두 0~1 사이여야 해요.');
+      return;
+    }
+    setText('pf-q', fmt(q, 1));
+    var kva1 = p / p1, kva2 = p / p2;
+    var a1 = amp3(380, kva1), a2 = amp3(380, kva2);
+    setText('pf-kva1', fmt(kva1, 1));
+    setText('pf-kva2', fmt(kva2, 1));
+    setText('pf-cut', a1 ? fmt((a1 - a2) / a1 * 100, 1) : '—');
+    setText('pf-hint', '380V 삼상 기준 전류가 ' + fmt(a1, 1) + 'A → ' + fmt(a2, 1) + 'A 로 줄어요. 콘덴서 용량은 ' + fmt(q, 1) + 'kVAR(3상 380V, 약 ' + fmt(q * 1000 / (2 * Math.PI * 60 * 380 * 380) * 1000000 / 3, 0) + 'µF/상) 참고값입니다.');
+  }
+
+  function verdict(id, cls, text){
+    var el = $('#' + id);
+    if (!el) return;
+    el.className = 'verdict' + (cls ? ' ' + cls : '');
+    var span = el.querySelector('span');
+    if (span) span.textContent = text;
+  }
+
+  function renderAll(){ renderDrop(); renderBreaker(); renderUnits(); }
+
+  /* --- 입력 이벤트 --- */
+  ['vd-v','vd-sq','vd-l','vd-i'].forEach(function(id){
+    var el = $('#' + id);
+    el.addEventListener('input', renderDrop);
+    el.addEventListener('change', function(){ store('ec.in.' + id, el.value); });
+  });
+  ['brk-v','brk-kw','brk-pf','brk-mg'].forEach(function(id){
+    var el = $('#' + id);
+    el.addEventListener('input', renderBreaker);
+    el.addEventListener('change', function(){ store('ec.in.' + id, el.value); });
+  });
+  ['hp-in','kva-in','kva-pf','pf-kw','pf-now','pf-goal'].forEach(function(id){
+    var el = $('#' + id);
+    el.addEventListener('input', renderUnits);
+    el.addEventListener('change', function(){ store('ec.in.' + id, el.value); });
+  });
+
+  /* 저장된 입력값 복원 */
+  $$('input[id]').forEach(function(el){
+    var v = load('ec.in.' + el.id);
+    if (v !== null) el.value = v;
+  });
+  var s1 = load('ec.ui.vdSys'); if (s1){ S.vdSys = s1; markRocker('vdSys', s1); }
+  var s2 = load('ec.ui.vdMat'); if (s2){ S.vdMat = s2; markRocker('vdMat', s2); }
+  var s3 = load('ec.ui.brkSys'); if (s3){ S.brkSys = s3; markRocker('brkSys', s3); }
+  var s4 = load('ec.ui.hpDir'); if (s4){ S.hpDir = s4; markRocker('hpDir', s4); }
+  var s5 = load('ec.ui.kvaDir'); if (s5){ S.kvaDir = s5; markRocker('kvaDir', s5); }
+  function markRocker(name, val){
+    var g = document.querySelector('.rocker[data-set="' + name + '"]');
+    if (!g) return;
+    Array.prototype.slice.call(g.querySelectorAll('button')).forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-val') === val);
+    });
+  }
+  syncUnitLabels('hp'); syncUnitLabels('kva');
+  renderAll();
+  buildAmpTable();
+
+  /* --- 허용전류 표 --- */
+  function buildAmpTable(){
+    var html = '';
+    [2.5,4,6,10,16,25,35,50,70,95,120,150].forEach(function(sq){
+      html += '<div class="amp-cell" data-sq="' + sq + '">' +
+        '<span class="sq">' + sq + ' SQ</span>' +
+        '<span class="am">' + AMP[sq] + '<i>A</i></span></div>';
+    });
+    $('#amp-table').innerHTML = html;
+  }
+
+  /* --- 기록 저장 --- */
+  var HIST_PREFIX = 'ec.hist.';
+  function histKeys(){
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var key = localStorage.key(i);
+        if (key && key.indexOf(HIST_PREFIX) === 0) out.push(key);
+      }
+    } catch(e){}
+    return out.sort().reverse();
+  }
+  function addHist(type, title, detail){
+    var id = HIST_PREFIX + String(Date.now()) + '.' + Math.floor(Math.random() * 1000);
+    try { localStorage.setItem(id, JSON.stringify({ type:type, title:title, detail:detail, t:Date.now() })); } catch(e){}
+  }
+  function renderHistWithKeys(){
+    var keys = histKeys().slice(0, 12);
+    var list = $('#histList');
+    if (!keys.length){
+      list.innerHTML = '';
+      $('#histEmpty').style.display = 'block';
+      return;
+    }
+    $('#histEmpty').style.display = 'none';
+    list.innerHTML = keys.map(function(key){
+      var it = null;
+      try { it = JSON.parse(localStorage.getItem(key)); } catch(e){}
+      if (!it) return '';
+      var d = new Date(it.t || Date.now());
+      var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+      return '<li data-key="' + esc(key) + '">' +
+        '<span class="ht">' + hh + ':' + mm + '</span>' +
+        '<span class="hbody"><span class="hti">' + esc(it.title) + '</span><span class="hde">' + esc(it.detail) + '</span></span>' +
+        '<button class="hx" data-del="1" aria-label="이 항목 지우기">✕</button></li>';
+    }).join('');
+  }
+  $('#histList').addEventListener('click', function(ev){
+    var btn = ev.target.closest('[data-del]');
+    if (!btn) return;
+    var li = btn.closest('li');
+    var key = li && li.getAttribute('data-key');
+    if (key){ try { localStorage.removeItem(key); } catch(e){} }
+    renderHistWithKeys();
+  });
+  $('#histClear').addEventListener('click', function(){ $('#histConfirm').classList.add('on'); });
+  $('#histNo').addEventListener('click', function(){ $('#histConfirm').classList.remove('on'); });
+  $('#histYes').addEventListener('click', function(){
+    histKeys().forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+    $('#histConfirm').classList.remove('on');
+    renderHistWithKeys();
+  });
+
+  /* 저장 버튼 */
+  $('#vd-save').addEventListener('click', function(){
+    var V = num('vd-v'), sq = num('vd-sq'), L = num('vd-l'), I = num('vd-i');
+    var r = calcDrop(S.vdSys, V, sq, L, I, S.vdMat);
+    if (!r.ok) return;
+    var head = (String(S.vdSys) === '1' ? '단상 2선' : '삼상 3선') + ' ' + trimNum(V) + 'V · ' + trimNum(sq) + 'SQ · ' + trimNum(L) + 'm · ' + trimNum(I) + 'A · ' + (S.vdMat === 'al' ? 'Al' : 'Cu');
+    var res = fmt(r.e, 2) + 'V (' + fmt(r.pct, 2) + '%) · ' + (r.pct <= 3 ? '적합' : r.pct <= 5 ? '동력 허용' : '부적합');
+    addHist('drop', head, res);
+    renderHistWithKeys();
+    flash($('#vd-save'));
+  });
+  $('#brk-save').addEventListener('click', function(){
+    var V = num('brk-v'), kW = num('brk-kw'), pf = num('brk-pf'), mg = num('brk-mg');
+    var r = calcBreaker(S.brkSys, V, kW, pf, mg);
+    if (!r.ok || r.big) return;
+    var head = (String(S.brkSys) === '1' ? '단상' : '삼상') + ' ' + trimNum(V) + 'V · ' + trimNum(kW) + 'kW · pf' + trimNum(pf);
+    var atTxt = r.type === 'MCB' ? 'MCB ' + r.at + 'A/' + r.poles + 'P' : 'MCCB ' + r.at + 'AT';
+    addHist('brk', head, fmt(r.i, 1) + 'A → ' + atTxt + ' · ' + r.cablesq + 'SQ');
+    renderHistWithKeys();
+    flash($('#brk-save'));
+  });
+  $('#pf-save').addEventListener('click', function(){
+    var p = num('pf-kw'), p1 = num('pf-now'), p2 = num('pf-goal');
+    var q = capKvar(p, p1, p2);
+    if (q === null) return;
+    addHist('pf', trimNum(p) + 'kW · pf ' + trimNum(p1) + '→' + trimNum(p2), '콘덴서 ' + fmt(q, 1) + 'kVAR');
+    renderHistWithKeys();
+    flash($('#pf-save'));
+  });
+  function flash(el){
+    if (!el) return;
+    var t = el.textContent;
+    el.textContent = '저장했어요';
+    setTimeout(function(){ el.textContent = t; }, 900);
+  }
+
+  renderHistWithKeys();
+}
+
+if (typeof document !== 'undefined') bootstrap();
+</script>
+
+<script>
+/* 오프라인(PWA) 등록 + 홈 화면 설치 안내 */
+(function () {
+  var deferred = null;
+  function standalone() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  }
+  function showHint() {
+    if (standalone()) return;
+    var card = document.getElementById('installCard');
+    if (!card) return;
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua);
+    if (deferred) {
+      card.classList.add('on');
+      document.getElementById('installBtn').hidden = false;
+      document.getElementById('installDesc').textContent = '홈 화면에 아이콘으로 두고 인터넷 없이 여세요';
+    } else if (ios) {
+      card.classList.add('on');
+      document.getElementById('installBtn').hidden = true;
+      document.getElementById('installDesc').textContent = '사파리 공유 버튼 → "홈 화면에 추가"로 앱처럼 열 수 있어요';
+    }
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e; showHint();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    var c = document.getElementById('installCard');
+    if (c) c.classList.remove('on');
+  });
+  var btn = document.getElementById('installBtn');
+  if (btn) btn.addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; });
+  });
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+  setTimeout(showHint, 2500);
+})();
+</script>
+</body>
+</html>

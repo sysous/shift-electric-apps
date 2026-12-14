@@ -1,0 +1,23 @@
+{
+  "name": "주·야·비 교대근무표",
+  "short_name": "교대근무표",
+  "description": "3교대·4조 2교대 패턴을 5초에 넣고 다음 비번까지 남은 날을 한눈에 보는 교대근무 달력. 설치하면 인터넷 없이도 열립니다.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#F5F6F8",
+  "theme_color": "#0B1220",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>폰에 설치해서 쓰는 앱 2종 · 교대근무표 / 전기 계산기</title>
+<meta name="description" content="회원가입·광고 없이 폰 홈 화면에 설치해서 쓰는 무료 앱. 주·야·비 교대근무표와 현장 전기·안전 계산기.">
+<meta name="theme-color" content="#0B1220">
+<style>
+  :root{
+    --bg:#0A0F18; --surface:#121A28; --surface-2:#0E1522; --line:#202B3C; --ink:#EDF1F6; --ink-2:#9AA8BC; --ink-3:#6C7C93;
+    --sky:#38BDF8; --indigo:#818CF8; --emerald:#34D399; --blue:#5B87FF;
+    --sans:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(110% 55% at 50% -8%, rgba(47,91,255,.22) 0%, transparent 60%),
+      radial-gradient(90% 45% at 95% 100%, rgba(16,185,129,.12) 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; word-break:keep-all; min-height:100vh;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:52px 20px calc(56px + env(safe-area-inset-bottom))}
+  .eyebrow{font-size:11px; font-weight:800; letter-spacing:.2em; color:var(--ink-3); text-transform:uppercase}
+  h1{margin:10px 0 0; font-size:33px; line-height:1.18; font-weight:800; letter-spacing:-.045em}
+  .lede{margin:12px 0 0; color:var(--ink-2); font-size:14px; line-height:1.75}
+  .badges{display:flex; flex-wrap:wrap; gap:6px; margin:18px 0 0}
+  .badges span{
+    font-size:11px; font-weight:800; letter-spacing:-.01em; color:#BFD3EE;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
+    padding:5px 10px; border-radius:999px;
+  }
+  .apps{display:flex; flex-direction:column; gap:14px; margin:30px 0 0}
+  a.app{
+    display:flex; align-items:center; gap:16px; text-decoration:none; color:inherit;
+    background:linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--line); border-radius:22px; padding:18px;
+    box-shadow:0 20px 40px -30px rgba(0,0,0,.9); transition:transform .14s ease, border-color .14s ease;
+  }
+  a.app:active{transform:scale(.995)}
+  a.app:hover{border-color:#33445c}
+  a.app img{width:62px; height:62px; border-radius:16px; flex:none; display:block}
+  .a-main{flex:1; min-width:0}
+  .a-name{display:block; font-size:16.5px; font-weight:800; letter-spacing:-.03em}
+  .a-sub{display:block; margin-top:3px; font-size:12px; color:var(--ink-3); font-weight:600; letter-spacing:-.01em}
+  .a-tags{display:flex; flex-wrap:wrap; gap:4px; margin-top:9px}
+  .a-tags i{
+    font-style:normal; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px;
+    background:rgba(255,255,255,.06); color:#B7C6DC;
+  }
+  .go{flex:none; width:34px; height:34px; border-radius:999px; display:grid; place-items:center;
+      background:rgba(255,255,255,.08); color:#fff; font-size:15px}
+  .how{margin:34px 0 0; background:var(--surface-2); border:1px solid var(--line); border-radius:22px; padding:20px}
+  h2{margin:0 0 12px; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+  .how ol{margin:0; padding-left:20px; color:var(--ink-2); font-size:13px; line-height:1.85}
+  .how b{color:var(--ink)}
+  .how .split{display:grid; gap:14px; margin-top:4px}
+  footer{margin:26px 0 0; font-size:11.5px; color:var(--ink-3); line-height:1.8}
+  footer a{color:#8FB0E6}
+  @media (min-width:560px){ .how .split{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Install &amp; Use</p>
+  <h1>폰 홈 화면에 설치해서<br>쓰는 앱 두 개</h1>
+  <p class="lede">회원가입도, 광고도, 서버도 없습니다. 링크를 열고 <b>홈 화면에 추가</b>만 누르면 앱처럼 열리고, 인터넷이 없어도 동작합니다.</p>
+  <div class="badges">
+    <span>설치 무료</span><span>광고 없음</span><span>오프라인 동작</span><span>기록은 폰 안에만</span>
+  </div>
+
+  <div class="apps">
+    <a class="app" href="shift-calendar/">
+      <img src="shift-calendar/icons/icon-192.png" alt="주·야·비 교대근무표 아이콘" width="62" height="62">
+      <span class="a-main">
+        <span class="a-name">주·야·비 교대근무표</span>
+        <span class="a-sub">3교대·4조2교대 패턴을 5초에, 비번까지 D-day</span>
+        <span class="a-tags"><i>교대 달력</i><i>패턴 자동 채우기</i><i>메모</i></span>
+      </span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+
+    <a class="app" href="electric-calc/">
+      <img src="electric-calc/icons/icon-192.png" alt="현장 전기·안전 계산기 아이콘" width="62" height="62">
+      <span class="a-main">
+        <span class="a-name">현장 전기·안전 계산기</span>
+        <span class="a-sub">전압강하 · 차단기 선정 · 단위 환산 · 역률 콘덴서</span>
+        <span class="a-tags"><i>KEC 기준</i><i>지하 기계실 OK</i><i>계산 저장</i></span>
+      </span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+  </div>
+
+  <div class="how">
+    <h2>설치 방법</h2>
+    <div class="split">
+      <div>
+        <ol>
+          <li><b>안드로이드</b> · 크롬으로 위 앱을 엽니다</li>
+          <li>오른쪽 위 <b>⋮ → 홈 화면에 추가</b></li>
+          <li>바탕화면 아이콘을 누르면 앱처럼 열립니다</li>
+        </ol>
+      </div>
+      <div>
+        <ol>
+          <li><b>아이폰</b> · <b>사파리</b>로 위 앱을 엽니다</li>
+          <li>아래 <b>공유 → 홈 화면에 추가</b></li>
+          <li>바탕화면 아이콘을 누르면 앱처럼 열립니다</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    개인정보처리방침: <a href="playstore-launch-kit/privacy.html">privacy.html</a><br>
+    안드로이드 설치 파일(.apk)은 이 저장소의 Actions 탭에서 내려받을 수 있습니다.
+  </footer>
+</div>
+</body>
+</html>

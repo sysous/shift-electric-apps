@@ -1,0 +1,17 @@
+// 플레이스토어 업로드용 서명 설정.
+// GitHub Actions 의 Secrets(KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD)에서 값을 읽는다.
+android {
+    signingConfigs {
+        release {
+            storeFile file('../release.jks')
+            storePassword System.getenv('KEYSTORE_PASSWORD')
+            keyAlias System.getenv('KEY_ALIAS')
+            keyPassword System.getenv('KEY_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+        }
+    }
+}
