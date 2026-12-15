@@ -11,8 +11,8 @@
 | 주·야·비 교대근무표 | https://sysous.github.io/shift-electric-apps/shift-calendar/ |
 | 현장 전기·안전 계산기 | https://sysous.github.io/shift-electric-apps/electric-calc/ |
 | 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/playstore-launch-kit/privacy.html |
-| 안드로이드 설치 파일(.apk) | https://sysous.github.io/shift-electric-apps/downloads/app-debug-v1.3.0.apk |
-| **원스토어 업로드용 APK(서명본)** | https://sysous.github.io/shift-electric-apps/onestore-launch-kit/build/app-release-v1.3.0.apk |
+| 안드로이드 설치 파일(.apk) | https://sysous.github.io/shift-electric-apps/downloads/app-debug-v1.3.1.apk |
+| **원스토어 업로드용 APK(서명본)** | https://sysous.github.io/shift-electric-apps/onestore-launch-kit/build/app-release-v1.3.1.apk |
 
 ## 설치 방법 (상대방에게 보낼 안내문)
 
