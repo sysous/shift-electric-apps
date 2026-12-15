@@ -228,7 +228,6 @@ final class ShiftWidgetUi {
         for (int r = 0; r < 6; r++) {
             v.setViewVisibility(rowIds[r], r < rows ? View.VISIBLE : View.GONE);
         }
-        applyTextScale(v, layoutRes, p);
         return v;
     }
 
