@@ -16,8 +16,8 @@
             android:orientation="horizontal">
         <ImageView
             android:id="@+id/w7_cfg"
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:background="@drawable/w_tap"
             android:padding="3dp"
             android:scaleType="fitCenter"
@@ -36,8 +36,8 @@
             android:textStyle="bold" />
         <ImageView
             android:id="@+id/w7_refresh"
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:background="@drawable/w_tap"
             android:padding="3dp"
             android:scaleType="fitCenter"

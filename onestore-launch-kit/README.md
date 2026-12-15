@@ -12,7 +12,7 @@
 | 광고 붙인 무료 앱도 되나? | 됩니다. 등록 화면에 '광고 SDK 적용 여부' 항목이 따로 있음 |
 | 심사는 얼마나? | **영업일 최대 5일** (한 번에 통과한 실제 사례 9시간 48분) |
 | 사용자가 직접 해야 하는 것 | **본인인증 + SMS 인증번호 + 자동가입방지 문자** (가입 화면 3곳)뿐 |
-| 올릴 파일 | `build/app-release-v1.1.2.apk` — 개인키 서명, debuggable=false, 5.2MB |
+| 올릴 파일 | `build/app-release-v1.3.0.apk` — 개인키 서명, debuggable=false, 5.37MB |
 
 **지금 남은 한 걸음:** ONEconsole 가입의 본인인증 3단계 → 그 뒤 상품 등록·검증 요청은 대신 할 수 있습니다.
 
@@ -45,7 +45,7 @@ apps/onestore-launch-kit/
 ├─ store-listing-onestore-ko.md   ← 등록 화면에 붙여넣을 문구 + 화면별 입력값 표
 ├─ signup-guide-ko.md             ← 가입 화면 따라가기 (누가 무엇을 입력하는지)
 ├─ build/
-│  └─ app-release-v1.1.2.apk      ← 원스토어에 올릴 파일 (5.2MB)
+│  └─ app-release-v1.3.0.apk      ← 원스토어에 올릴 파일 (5.37MB)
 ├─ graphics/
 │  ├─ feature-graphic-1024x578.png  (1024×578, 원스토어 규격)
 │  └─ icon-512.png                  (512×512)
@@ -74,7 +74,7 @@ apps/onestore-launch-kit/
    카테고리 앱>생활/위치>생산성, 지식재산권 아니오, 개인정보 수집 안 함, **외부결제 사용안함(변경 불가)**
 4. **판매정보** — 문구·이미지·키워드·판매자 정보 (`store-listing-onestore-ko.md`)
 5. **가격·배포정보** — 무료(0원), 배포 국가/지역 대한민국
-6. **신규 바이너리** — 유형 **APK**, 서명키 **앱 서명 사용 안함**, 파일 `build/app-release-v1.1.2.apk`
+6. **신규 바이너리** — 유형 **APK**, 서명키 **앱 서명 사용 안함**, 파일 `build/app-release-v1.3.0.apk`
 7. **연령등급** — IARC 설문(전 항목 없음) + ONE store 연령등급 3+
 8. **검증 요청** — 배포 옵션 **즉시 적용**, 참고사항 문구 붙여넣기
 9. **판매 개시** — 승인되면 바로 스토어에 노출. 링크는 `https://onesto.re/{PID}` 형태

@@ -416,7 +416,7 @@ def week7_layout():
     out = [HEAD,
            '<!-- 3. 일주일 위젯 (4×1) — 오늘부터 7일 · v1.3.0 머리줄 -->\n',
            root(None, '\n    android:padding="5dp"')]
-    out.append('\n' + header_mid('w7', '10sp', '22dp', '3dp', '20dp'))
+    out.append('\n' + header_mid('w7', '10sp', '20dp', '3dp', '20dp'))
     out.append('\n    <LinearLayout\n'
                '        android:layout_width="match_parent"\n'
                '        android:layout_height="0dp"\n'
@@ -542,7 +542,7 @@ def four_day_layout():
     out = [HEAD,
            '<!-- 4. 4일 위젯 (2×2) — 오늘 + 3일 · v1.3.0 머리줄 -->\n',
            root(None, '\n    android:padding="5dp"')]
-    out.append('\n' + header_mid('fd', '10sp', '22dp', '3dp', '20dp'))
+    out.append('\n' + header_mid('fd', '10sp', '20dp', '3dp', '20dp'))
     for r in range(2):
         out.append('\n    <LinearLayout\n'
                    '        android:layout_width="match_parent"\n'
@@ -579,7 +579,7 @@ def one_day_layout():
     out = [HEAD,
            '<!-- 7. 하루 위젯 (1×1) — 오늘 하루만 · v1.3.0 모서리 ⚙ ↻ -->\n',
            root(None, '\n    android:padding="3dp"')]
-    out.append('\n' + header_mini('od', '16dp', '1dp', '14dp'))
+    out.append('\n' + header_mini('od', '16dp', '1dp', '16dp'))
     out.append('\n    <LinearLayout\n'
                '        android:layout_width="match_parent"\n'
                '        android:layout_height="0dp"\n'
@@ -636,7 +636,7 @@ def three_day_layout():
                       '\n    android:paddingRight="10dp"'
                       '\n    android:paddingTop="6dp"'
                       '\n    android:paddingBottom="6dp"')]
-    out.append('\n' + header_mid('td', '10sp', '20dp', '2dp', '18dp'))
+    out.append('\n' + header_mid('td', '10sp', '20dp', '2dp', '20dp'))
     for i in range(3):
         out.append('\n    <LinearLayout\n'
                    '        android:layout_width="match_parent"\n'
@@ -708,7 +708,7 @@ def team_week_layout():
                       '\n    android:paddingRight="6dp"'
                       '\n    android:paddingTop="4dp"'
                       '\n    android:paddingBottom="5dp"')]
-    out.append('\n' + header_mid('tw', '10sp', '20dp', '2dp', '18dp'))
+    out.append('\n' + header_mid('tw', '10sp', '20dp', '2dp', '20dp'))
     out.append('\n    <LinearLayout\n'
                '        android:layout_width="match_parent"\n'
                '        android:layout_height="wrap_content"\n'
@@ -787,7 +787,7 @@ def team_month_layout(blocks=4):
                       '\n    android:paddingRight="7dp"'
                       '\n    android:paddingTop="4dp"'
                       '\n    android:paddingBottom="6dp"')]
-    out.append('\n' + header_hero('tm', '14sp', '28dp', '5dp', '12sp', '24dp'))
+    out.append('\n' + header_hero('tm', '14sp', '26dp', '5dp', '12sp', '26dp'))
     for b in range(blocks):
         mt = "2dp" if b == 0 else "5dp"
         out.append('\n    <LinearLayout\n'
@@ -877,7 +877,7 @@ def team_four_layout():
                       '\n    android:paddingRight="5dp"'
                       '\n    android:paddingTop="3dp"'
                       '\n    android:paddingBottom="4dp"')]
-    out.append('\n' + header_mid('tf', '9sp', '18dp', '2dp', '16dp'))
+    out.append('\n' + header_mid('tf', '9sp', '18dp', '2dp', '18dp'))
     out.append('\n    <LinearLayout\n'
                '        android:layout_width="match_parent"\n'
                '        android:layout_height="wrap_content"\n'
@@ -1061,7 +1061,7 @@ def ids_java():
 
 FILES = {
     os.path.join(LAYOUT, "widget_month.xml"):
-        month_layout("wm", "9.5sp", "15dp", "7.5sp", "주", "8dp", "17sp", "30dp", "4dp",
+        month_layout("wm", "9.5sp", "15dp", "7.5sp", "주", "8dp", "17sp", "26dp", "4dp",
                      "9sp", "15sp", "6sp", dot_size="7sp", head_h="28dp", pad_top="2dp"),
     os.path.join(LAYOUT, "widget_month_small.xml"):
         month_layout("sm", "6sp", "7dp", "5sp", "주", "3dp", "11sp", "18dp", "2dp",
