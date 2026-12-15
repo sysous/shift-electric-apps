@@ -217,7 +217,7 @@ final class ShiftWidgetUi {
             paintMonthCell(context, v, p, plan, cellIds[i], dateIds[i], holIds[i],
                     badgeIds[i], discIds[i], dotIds == null ? 0 : dotIds[i],
                     day, plan.codeAt(day), inMonth, ShiftPlan.sameDay(day, today),
-                    showHoliday, showMemo);
+                    showHoliday && !compact, showMemo);
         }
         for (int r = 0; r < 6; r++) {
             v.setViewVisibility(rowIds[r], r < rows ? View.VISIBLE : View.GONE);
@@ -228,7 +228,7 @@ final class ShiftWidgetUi {
     private static void paintMonthCell(Context context, RemoteViews v, P p, ShiftPlan plan,
                                        int cellId, int dateId, int holId, int badgeId, int discId,
                                        int dotId, Calendar day, String code, boolean inMonth,
-                                       boolean isToday, boolean showHoliday, boolean showMemo) {
+                                       boolean isToday, boolean showHolidayName, boolean showMemo) {
         int bg;
         if (!inMonth) bg = p.cellOut;
         else if (isToday) bg = p.cellToday;
@@ -237,11 +237,12 @@ final class ShiftWidgetUi {
 
         int month = day.get(Calendar.MONTH) + 1;
         int dayOfMonth = day.get(Calendar.DAY_OF_MONTH);
-        String holiday = showHoliday && Holidays.hasYear(day.get(Calendar.YEAR))
-                ? Holidays.nameOf(day) : null;
+        /* 색은 '공휴일 이름 표시' 설정과 상관없이 늘 빨갛게 — 이름만 설정으로 끈다(칸이 좁은 위젯 포함). */
+        String holiday = Holidays.hasYear(day.get(Calendar.YEAR)) ? Holidays.nameOf(day) : null;
 
-        /* 날짜 글자 — 1일은 "12.01" 처럼 달을 붙여 달 경계를 보여 준다(참고 디자인). */
-        String text = dayOfMonth == 1
+        /* 날짜 글자 — 1일은 "12.01" 처럼 달을 붙여 달 경계를 보여 준다(참고 디자인).
+           다만 그 날이 공휴일이면 이름이 함께 들어가야 해서 숫자만 쓴다("1 삼일절"). */
+        String text = dayOfMonth == 1 && holiday == null
                 ? pad2(month) + "." + pad2(dayOfMonth)
                 : String.valueOf(dayOfMonth);
         v.setTextViewText(dateId, text);
@@ -259,7 +260,7 @@ final class ShiftWidgetUi {
         v.setTextColor(dateId, dateColor);
 
         if (holId != 0) {
-            v.setTextViewText(holId, holiday == null ? "" : holiday);
+            v.setTextViewText(holId, (showHolidayName && holiday != null) ? holiday : "");
             v.setTextColor(holId, inMonth ? p.holiday : withAlpha(p.holiday, 165));
         }
 

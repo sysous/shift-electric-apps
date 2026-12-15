@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/w_card"
     android:orientation="vertical"
-    android:padding="4dp">
+    android:padding="3dp">
 
     <LinearLayout
             android:layout_width="match_parent"
@@ -16,8 +16,8 @@
             android:orientation="horizontal">
         <ImageView
             android:id="@+id/sm_cfg"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:background="@drawable/w_tap"
             android:padding="2dp"
             android:scaleType="fitCenter"
@@ -61,8 +61,8 @@
         </LinearLayout>
         <ImageView
             android:id="@+id/sm_refresh"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:background="@drawable/w_tap"
             android:padding="2dp"
             android:scaleType="fitCenter"
@@ -186,12 +186,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -224,9 +223,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b0c"
@@ -261,12 +259,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -299,9 +296,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b1c"
@@ -336,12 +332,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -374,9 +369,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b2c"
@@ -411,12 +405,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -449,9 +442,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b3c"
@@ -486,12 +478,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -524,9 +515,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b4c"
@@ -561,12 +551,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -599,9 +588,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b5c"
@@ -636,12 +624,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -674,9 +661,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b6c"
@@ -720,12 +706,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -758,9 +743,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b7c"
@@ -795,12 +779,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -833,9 +816,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b8c"
@@ -870,12 +852,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -908,9 +889,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b9c"
@@ -945,12 +925,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -983,9 +962,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b10c"
@@ -1020,12 +998,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1058,9 +1035,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b11c"
@@ -1095,12 +1071,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1133,9 +1108,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b12c"
@@ -1170,12 +1144,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1208,9 +1181,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b13c"
@@ -1254,12 +1226,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1292,9 +1263,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b14c"
@@ -1329,12 +1299,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1367,9 +1336,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b15c"
@@ -1404,12 +1372,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1442,9 +1409,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b16c"
@@ -1479,12 +1445,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1517,9 +1482,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b17c"
@@ -1554,12 +1518,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1592,9 +1555,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b18c"
@@ -1629,12 +1591,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1667,9 +1628,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b19c"
@@ -1704,12 +1664,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1742,9 +1701,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b20c"
@@ -1788,12 +1746,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1826,9 +1783,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b21c"
@@ -1863,12 +1819,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1901,9 +1856,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b22c"
@@ -1938,12 +1892,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1976,9 +1929,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b23c"
@@ -2013,12 +1965,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2051,9 +2002,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b24c"
@@ -2088,12 +2038,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2126,9 +2075,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b25c"
@@ -2163,12 +2111,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2201,9 +2148,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b26c"
@@ -2238,12 +2184,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2276,9 +2221,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b27c"
@@ -2322,12 +2266,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2360,9 +2303,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b28c"
@@ -2397,12 +2339,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2435,9 +2376,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b29c"
@@ -2472,12 +2412,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2510,9 +2449,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b30c"
@@ -2547,12 +2485,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2585,9 +2522,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b31c"
@@ -2622,12 +2558,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2660,9 +2595,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b32c"
@@ -2697,12 +2631,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2735,9 +2668,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b33c"
@@ -2772,12 +2704,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2810,9 +2741,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b34c"
@@ -2856,12 +2786,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2894,9 +2823,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b35c"
@@ -2931,12 +2859,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -2969,9 +2896,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b36c"
@@ -3006,12 +2932,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -3044,9 +2969,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b37c"
@@ -3081,12 +3005,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -3119,9 +3042,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b38c"
@@ -3156,12 +3078,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -3194,9 +3115,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b39c"
@@ -3231,12 +3151,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -3269,9 +3188,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b40c"
@@ -3306,12 +3224,11 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="1dp">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -3344,9 +3261,8 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="2dp">
+                    android:layout_width="7dp"
+                    android:layout_height="7dp">
 
                     <ImageView
                         android:id="@+id/sm_b41c"
