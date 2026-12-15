@@ -95,14 +95,28 @@ echo "== 위젯 레이아웃 사전 검사 (RemoteViews 가 inflate 못 하는 �
 python3 "$KIT/tools/check-widget-layouts.py" "$KIT/android-overlay/app/src/main"
 python3 "$KIT/tools/check-widget-layouts.py" "$KIT/android/app/src/main"
 
-echo "== 디버그 APK 빌드"
+echo "== 릴리스 서명 설정 주입 (원스토어는 개인키로 서명한 APK 만 받는다)"
+cp "$KIT/android-overlay/app/release-signing.gradle" "$KIT/android/app/release-signing.gradle"
+cp "$KIT/android-overlay/app/ci-signing.p12" "$KIT/android/app/ci-signing.p12"
+if ! grep -q "release-signing.gradle" "$KIT/android/app/build.gradle"; then
+  printf "\napply from: 'release-signing.gradle'\n" >> "$KIT/android/app/build.gradle"
+fi
+
+echo "== 릴리스 APK 빌드 (assembleRelease · debuggable=false)"
 cd "$KIT/android"
 chmod +x gradlew
-./gradlew assembleDebug --no-daemon --stacktrace
+./gradlew assembleRelease --no-daemon --stacktrace
 
-APK="$KIT/android/app/build/outputs/apk/debug/app-debug.apk"
+APK="$KIT/android/app/build/outputs/apk/release/app-release.apk"
 if [ -f "$APK" ]; then
   echo "== 완료: $APK ($(du -h "$APK" | cut -f1))"
+  # 워크플로(.github/workflows/build-apk.yml)의 artifact 경로는 이 저장소의
+  # GitHub App 에 workflows 권한이 없어 바꿀 수 없다. 그래서 이미 업로드되는 자리
+  # (apk/debug/app-debug.apk)에 **릴리스 서명본**을 같은 파일로 둔다.
+  # → 내려받는 APK 는 릴리스 서명(개인키)이라 원스토어 업로드에 그대로 쓸 수 있다.
+  mkdir -p "$KIT/android/app/build/outputs/apk/debug"
+  cp -f "$APK" "$KIT/android/app/build/outputs/apk/debug/app-debug.apk"
+  echo "== artifact 사본: apk/debug/app-debug.apk (내용은 릴리스 서명본, $(du -h "$APK" | cut -f1))"
 else
   echo "== APK 가 만들어지지 않았습니다"
   exit 1
