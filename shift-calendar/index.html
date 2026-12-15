@@ -465,6 +465,9 @@
   .chipbtn.on[data-code="비"]{color:var(--emerald); background:color-mix(in srgb,var(--emerald) 10%,var(--surface))}
   .chipbtn.on[data-code="휴"]{color:var(--coral); background:color-mix(in srgb,var(--coral) 9%,var(--surface))}
   .chipbtn.on small{color:var(--ink-2)}
+  .teamrow{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .teamrow .chipbtn[data-team=""]{font-size:12px; font-weight:700}
+  .teamrow .chipbtn.on{color:var(--ink); background:color-mix(in srgb,var(--sky) 12%,var(--surface)); border-color:var(--sky)}
   .ob-hint{margin:9px 2px 0; font-size:11px; line-height:1.6; color:var(--ink-3); letter-spacing:-.01em}
   .ob-foot{
     position:sticky; bottom:0; z-index:2; margin-top:20px;
@@ -599,7 +602,7 @@
 
   <p class="note">날짜를 누르면 근무를 바꾸고 메모를 남길 수 있어요. <b>기록은 이 폰 안에만 저장</b>되며 서버로 보내지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 사라지니, 폰을 바꾸기 전에는 화면을 캡처해 두세요.</p>
 
-  <p class="note" id="widgetNote" style="display:none">홈 화면 위젯: 홈 화면을 길게 눌러 <b>위젯</b> → <b>교대근무 · 오늘</b>(2×2) 또는 <b>교대근무 · 이번 주</b>(4×1)를 고르면 오늘 근무와 다음 비번이 늘 보입니다.</p>
+  <p class="note" id="widgetNote" style="display:none">홈 화면 위젯 10종: 홈 화면을 길게 눌러 <b>위젯</b> → <b>교대근무표</b>를 고르면 <b>1. 한달(4×4)</b>·<b>4. 4일(2×2)</b>·<b>7. 하루(1×1)</b>·<b>8. 동료 7일(4×1)</b> 처럼 크기별로 골라 놓을 수 있습니다. 위젯을 누르면 앱이 열립니다.</p>
 </div>
 
 <!-- 날짜 편집 시트 -->
@@ -652,6 +655,9 @@
     </div>
     <div class="sec-t">시작일의 내 근무</div>
     <div class="chips" id="setCode"></div>
+    <div class="sec-t">내 조 (동료 위젯에 표시)</div>
+    <div class="chips teamrow" id="setTeam"></div>
+    <p class="ob-hint">A·B·C·D조 위젯에서 내 조에 노란 표시가 됩니다. 모르면 그냥 두세요.</p>
     <p class="ob-hint" id="setHint"></p>
     <div class="set-actions">
       <button class="apply" id="setApply">이 패턴으로 채우기</button>
@@ -770,6 +776,8 @@
 
   /* ---------- 패턴 설정 ---------- */
   var cfg = null;
+  /* 내 조 (동료 위젯용) — '' 이면 A 로 본다 */
+  var team = read('sc.team') || '';
 
   function loadCfg() {
     var raw = read('sc.cfg');
@@ -935,14 +943,20 @@
       var v = read(k);
       if (v) ov[key] = v;
     });
+    /* 메모는 3일 위젯처럼 "그 날 메모"를 보여 주는 위젯이 쓰므로 앞뒤 400일치를 모두 보낸다 */
     var memos = {};
-    var mv = getMemo(t);
-    if (mv) memos[t] = mv;
+    keysWith('sc.m.').forEach(function (k) {
+      var key = k.slice(5);
+      if (key.length !== 10 || key < from || key > to) return;
+      var v = read(k);
+      if (v) memos[key] = v;
+    });
     return {
-      v: 1,
+      v: 2,
       cycle: cfg ? cfg.cycle : '',
       start: cfg ? cfg.start : '',
       offset: cfg ? (cfg.offset | 0) : 0,
+      team: team || '',
       overrides: ov,
       memo: memos
     };
@@ -1122,13 +1136,33 @@
   }
   function onSelectChip(el) {
     var scope = el.getAttribute('data-scope');
+    if (!scope || !sel[scope]) return;
     sel[scope].code = el.getAttribute('data-code');
     renderPanels(scope);
+  }
+
+  /* 내 조 (동료 위젯용) — A·B·C·D 중 하나, 모르면 빈 값 */
+  var TEAM_OPTS = ['A', 'B', 'C', 'D', ''];
+  function renderTeamChips() {
+    var box = $('#setTeam');
+    if (!box) return;
+    box.innerHTML = TEAM_OPTS.map(function (t) {
+      return '<button type="button" class="chipbtn' + (team === t ? ' on' : '') + '" data-team="' + t + '">' +
+        (t === '' ? '모름' : t + '조') + '</button>';
+    }).join('');
+  }
+  function pickTeam(v) {
+    team = v || '';
+    if (team) store('sc.team', team); else drop('sc.team');
+    renderTeamChips();
+    renderAll();
   }
 
   document.addEventListener('click', function (ev) {
     var card = ev.target.closest ? ev.target.closest('.patcard') : null;
     if (card) { onSelectCard(card); return; }
+    var teamBtn = ev.target.closest ? ev.target.closest('[data-team]') : null;
+    if (teamBtn) { pickTeam(teamBtn.getAttribute('data-team')); return; }
     var chip = ev.target.closest ? ev.target.closest('.chipbtn') : null;
     if (chip) { onSelectChip(chip); }
   });
@@ -1188,6 +1222,7 @@
       $('#setStart').value = today;
     }
     renderPanels('set');
+    renderTeamChips();
     resetArmed();
     openSheet($('#setSheet'));
   });

@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  홈 화면 위젯 등록 (debug 빌드용).
+  홈 화면 위젯 12종 등록 (debug 빌드용).
   Capacitor 가 만드는 app/src/main/AndroidManifest.xml 은 건드리지 않고,
   빌드 타입별 매니페스트로 합쳐지게(manifest merge) 여기에만 위젯 리시버를 둔다.
-  ※ release/AndroidManifest.xml 과 내용이 같다. 한쪽만 고치지 말 것.
+
+  앞의 두 개(ShiftToday/ShiftWeek)는 v1.1.x 위젯이다. 이미 홈 화면에 놓은 위젯이
+  깨지지 않도록 지우지 않고 남겨 둔다(디자인만 v1.2.0 밝은 테마로 맞춤).
+  ※ src/release/AndroidManifest.xml 과 내용이 같다. 한쪽만 고치지 말 것.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
@@ -31,6 +34,126 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_shift_week_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.parkyunjae.shiftcalendar.MonthWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label_month">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_month_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.parkyunjae.shiftcalendar.MonthSmallWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label_month_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_month_small_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.parkyunjae.shiftcalendar.WeekWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label_week7">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_week7_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.parkyunjae.shiftcalendar.FourDayWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label_four_day">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_four_day_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.parkyunjae.shiftcalendar.ThreeDayWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label_three_day">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_three_day_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.parkyunjae.shiftcalendar.TwoDayWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label_two_day">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_two_day_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.parkyunjae.shiftcalendar.OneDayWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label_one_day">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_one_day_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.parkyunjae.shiftcalendar.TeamWeekWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label_team_week">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_team_week_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.parkyunjae.shiftcalendar.TeamMonthWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label_team_month">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_team_month_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.parkyunjae.shiftcalendar.TeamFourDayWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label_team_four_day">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_team_four_day_info" />
         </receiver>
 
     </application>

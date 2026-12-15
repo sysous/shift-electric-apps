@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 동료 위젯에서 내 조(A·B·C·D) 표시 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/w_letter_me" />
+    <corners android:radius="4dp" />
+</shape>

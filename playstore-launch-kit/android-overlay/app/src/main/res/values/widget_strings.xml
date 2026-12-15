@@ -4,10 +4,34 @@
     <string name="widget_label_today_short">교대근무표</string>
     <string name="widget_no_shift">미지정</string>
     <string name="widget_no_plan">앱에서 패턴을 설정하세요</string>
+    <string name="widget_memo_none">메모 없음</string>
 
-    <string name="widget_label_today">교대근무 · 오늘</string>
-    <string name="widget_label_week">교대근무 · 이번 주</string>
-
+    <!-- 이전 버전 위젯 (계속 남겨 둔다 — 이미 홈 화면에 놓은 위젯이 깨지지 않게) -->
+    <string name="widget_label_today">교대근무 · 오늘 (2×2)</string>
+    <string name="widget_label_week">교대근무 · 이번 주 (4×1)</string>
     <string name="widget_desc_today">오늘 근무와 다음 비번까지 남은 날</string>
     <string name="widget_desc_week">이번 주 7일 근무를 한눈에 (4×2로 키우면 오늘·다음 비번까지)</string>
+
+    <!-- v1.2.0 위젯 10종 -->
+    <string name="widget_label_month">1. 한달 위젯 (4×4)</string>
+    <string name="widget_label_month_small">2. 작은 한달 위젯 (3×2)</string>
+    <string name="widget_label_week7">3. 일주일 위젯 (4×1)</string>
+    <string name="widget_label_four_day">4. 4일 위젯 (2×2)</string>
+    <string name="widget_label_three_day">5. 3일 위젯 (3×2)</string>
+    <string name="widget_label_two_day">6. 2일 위젯 (2×1)</string>
+    <string name="widget_label_one_day">7. 하루 위젯 (1×1)</string>
+    <string name="widget_label_team_week">8. 동료 7일 위젯 (4×1)</string>
+    <string name="widget_label_team_month">9. 동료 한달 위젯 (4×4)</string>
+    <string name="widget_label_team_four_day">10. 동료 4일 위젯 (2×1)</string>
+
+    <string name="widget_desc_month">이번 달 전체 근무를 주·야·비 뱃지로 한눈에 (‹ ›로 달 이동)</string>
+    <string name="widget_desc_month_small">작은 크기로 보는 한달 달력</string>
+    <string name="widget_desc_week7">오늘부터 7일 근무</string>
+    <string name="widget_desc_four_day">오늘부터 4일 근무 (오늘은 파란 칸)</string>
+    <string name="widget_desc_three_day">3일 근무와 그날 메모</string>
+    <string name="widget_desc_two_day">오늘·내일 근무</string>
+    <string name="widget_desc_one_day">오늘 하루 근무만 아주 작게</string>
+    <string name="widget_desc_team_week">A·B·C·D조 7일 근무를 나란히 비교</string>
+    <string name="widget_desc_team_month">A·B·C·D조 한달 근무 비교표</string>
+    <string name="widget_desc_team_four_day">A·B·C·D조 4일 근무 비교</string>
 </resources>

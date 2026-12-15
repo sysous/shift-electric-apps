@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- initialLayout 은 "무조건 inflate 되는" 안전 레이아웃(widget_shift_safe)을 쓴다.
+     (여기가 깨지면 런처가 "위젯을 로드할 수 없습니다" 를 띄운다)
+     실제 화면은 첫 onUpdate 에서 RemoteViews 로 바로 채워지고,
+     previewLayout 은 위젯 고르는 화면에 보이는 미리보기라 실제 디자인을 쓴다. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_desc_team_week"
+    android:initialLayout="@layout/widget_shift_safe"
+    android:minHeight="60dp"
+    android:minWidth="250dp"
+    android:previewLayout="@layout/widget_team_week"
+    android:resizeMode="horizontal"
+    android:targetCellHeight="1"
+    android:targetCellWidth="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />
