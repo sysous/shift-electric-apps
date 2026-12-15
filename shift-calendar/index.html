@@ -569,6 +569,68 @@
   }
   .colreset:active{background:var(--fill)}
 
+  /* ---------- 날짜 이동 (하루 수정 시트) ---------- */
+  .dnav{display:flex; align-items:center; gap:8px; margin:0 0 12px}
+  .dnav-b{
+    appearance:none; cursor:pointer; font-family:var(--sans); flex:none;
+    width:46px; height:46px; border-radius:15px; border:1px solid var(--line);
+    background:var(--surface-2); color:var(--ink); font-size:20px; font-weight:700; line-height:1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transition:transform .12s ease, background .12s ease;
+  }
+  .dnav-b small{font-size:9px; font-weight:800; color:var(--ink-3); letter-spacing:-.01em; line-height:1.3}
+  .dnav-b:active{transform:scale(.94); background:var(--fill)}
+  .dnav-c{flex:1; min-width:0; text-align:center}
+  .dnav-c b{
+    display:block; font-family:var(--mono); font-size:15px; font-weight:600; color:var(--ink);
+    letter-spacing:-.03em; font-variant-numeric:tabular-nums;
+  }
+  .dnav-c span{display:block; margin-top:3px; font-size:10px; font-weight:700; color:var(--ink-3); letter-spacing:-.01em}
+  @keyframes dInR{from{opacity:.3; transform:translateX(18px)} to{opacity:1; transform:none}}
+  @keyframes dInL{from{opacity:.3; transform:translateX(-18px)} to{opacity:1; transform:none}}
+  #sheet.anim-r .dnav-c, #sheet.anim-r #opts, #sheet.anim-r .memo-f{animation:dInR .18s ease}
+  #sheet.anim-l .dnav-c, #sheet.anim-l #opts, #sheet.anim-l .memo-f{animation:dInL .18s ease}
+
+  /* ---------- 근무 카드 + 색 동그라미 ---------- */
+  .opt-wrap{position:relative; min-width:0}
+  .opt-wrap .opt{width:100%; padding-right:40px}
+  .optc{
+    position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    width:24px; height:24px; border-radius:999px; padding:0; cursor:pointer;
+    border:2px solid var(--surface); background:var(--line-2);
+    box-shadow:0 0 0 1px var(--line-2), inset 0 0 0 1px rgba(13,17,23,.10);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .optc:active{transform:translateY(-50%) scale(.9)}
+  .optc.on{box-shadow:0 0 0 1.5px var(--ink), inset 0 0 0 1px rgba(13,17,23,.10)}
+
+  /* ---------- 색 고르기 (시트 안) ---------- */
+  .colpick{margin-top:10px; padding:11px 12px 12px; border-radius:16px; border:1px solid var(--line); background:var(--surface-2)}
+  .colpick[hidden]{display:none}
+  .cp-h{display:flex; align-items:center; gap:6px; margin-bottom:9px}
+  .cp-h b{font-size:12px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .cp-cur{font-family:var(--mono); font-size:10.5px; font-weight:500; color:var(--ink-3); letter-spacing:-.02em}
+  .cp-x{
+    margin-left:auto; appearance:none; cursor:pointer; border:0; background:transparent;
+    color:var(--ink-3); font-size:13px; line-height:1; padding:4px 3px;
+  }
+  .cp-row{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .cp-row .sw{width:26px; height:26px}
+  .cp-def{
+    appearance:none; cursor:pointer; margin-left:2px; border:1px solid var(--line);
+    background:var(--surface); color:var(--ink-2); border-radius:999px; padding:5px 10px;
+    font-family:var(--sans); font-size:10.5px; font-weight:800; letter-spacing:-.01em;
+  }
+  .cp-note{margin:8px 2px 0; font-size:10.5px; line-height:1.6; color:var(--ink-3); letter-spacing:-.01em}
+  .chip-wrap{position:relative; min-width:0}
+  .chip-wrap .chipbtn{width:100%}
+  .chipdot{
+    position:absolute; right:4px; top:4px; width:14px; height:14px; border-radius:999px;
+    padding:0; cursor:pointer; border:1.5px solid var(--surface); background:var(--line-2);
+    box-shadow:0 0 0 1px var(--line-2);
+  }
+  .chipdot.on{box-shadow:0 0 0 1.5px var(--ink)}
+
 </style>
 </head>
 <body>
@@ -644,7 +706,7 @@
     </form>
   </section>
 
-  <p class="note">날짜를 누르면 근무를 바꾸고 메모를 남길 수 있어요. <b>기록은 이 폰 안에만 저장</b>되며 서버로 보내지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 사라지니, 폰을 바꾸기 전에는 화면을 캡처해 두세요.</p>
+  <p class="note">날짜를 누르면 근무를 바꾸고 메모를 남길 수 있어요. 시트를 <b>오른쪽으로 넘기면 다음 날, 왼쪽으로 넘기면 이전 날</b>로 이동합니다. <b>기록은 이 폰 안에만 저장</b>되며 서버로 보내지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 사라지니, 폰을 바꾸기 전에는 화면을 캡처해 두세요.</p>
 
   <p class="note" id="widgetNote" style="display:none">홈 화면 위젯 12종: 홈 화면을 길게 눌러 <b>위젯</b> → <b>교대근무표</b>를 고르면 <b>1. 한달(4×4)</b>·<b>4. 4일(2×2)</b>·<b>7. 하루(1×1)</b>·<b>8. 동료 7일(4×2)</b> 처럼 크기별로 골라 놓을 수 있습니다. 위젯을 누르면 앱이 열립니다. 여기서 고른 <b>근무 색</b>은 위젯 12종에도 그대로 적용됩니다.</p>
 </div>
@@ -660,12 +722,34 @@
     </div>
     <button id="sheetClose">닫기</button>
   </div>
-  <div class="opts" id="opts">
-    <button class="opt" data-code="주"><i class="dot"></i><span><span class="nm">주간</span><span class="sub">낮 근무</span></span></button>
-    <button class="opt" data-code="야"><i class="dot"></i><span><span class="nm">야간</span><span class="sub">밤 근무</span></span></button>
-    <button class="opt" data-code="비"><i class="dot"></i><span><span class="nm">비번</span><span class="sub">쉬는 날</span></span></button>
-    <button class="opt" data-code="휴"><i class="dot"></i><span><span class="nm">휴무</span><span class="sub">연차·휴가</span></span></button>
+  <div class="dnav">
+    <button type="button" class="dnav-b" id="dayPrev" aria-label="이전 날짜">‹<small>이전</small></button>
+    <div class="dnav-c">
+      <b id="dayNavDate">2026.12.15 (화)</b>
+      <span>좌우로 넘겨도 이동</span>
+    </div>
+    <button type="button" class="dnav-b" id="dayNext" aria-label="다음 날짜">›<small>다음</small></button>
   </div>
+  <div class="opts" id="opts">
+    <div class="opt-wrap">
+      <button type="button" class="opt" data-code="주"><i class="dot"></i><span><span class="nm">주간</span><span class="sub">낮 근무</span></span></button>
+      <button type="button" class="optc" data-cdot="주" data-cslot="day" aria-label="주간 색 바꾸기" title="주간 색 바꾸기"></button>
+    </div>
+    <div class="opt-wrap">
+      <button type="button" class="opt" data-code="야"><i class="dot"></i><span><span class="nm">야간</span><span class="sub">밤 근무</span></span></button>
+      <button type="button" class="optc" data-cdot="야" data-cslot="day" aria-label="야간 색 바꾸기" title="야간 색 바꾸기"></button>
+    </div>
+    <div class="opt-wrap">
+      <button type="button" class="opt" data-code="비"><i class="dot"></i><span><span class="nm">비번</span><span class="sub">쉬는 날</span></span></button>
+      <button type="button" class="optc" data-cdot="비" data-cslot="day" aria-label="비번 색 바꾸기" title="비번 색 바꾸기"></button>
+    </div>
+    <div class="opt-wrap">
+      <button type="button" class="opt" data-code="휴"><i class="dot"></i><span><span class="nm">휴무</span><span class="sub">연차·휴가</span></span></button>
+      <button type="button" class="optc" data-cdot="휴" data-cslot="day" aria-label="휴무 색 바꾸기" title="휴무 색 바꾸기"></button>
+    </div>
+  </div>
+  <div class="colpick" id="dayPick" hidden></div>
+  <p class="cp-note">카드 오른쪽 동그라미를 누르면 그 근무 색을 바로 고를 수 있어요. 고른 색은 그 근무 전체(달력·위젯)에 함께 적용됩니다.</p>
   <label class="memo-f">
     <span>메모</span>
     <textarea id="memoBox" rows="2" placeholder="예: 3층 배전반 점검, 야간 인수인계" maxlength="140"></textarea>
@@ -699,6 +783,7 @@
     </div>
     <div class="sec-t">시작일의 내 근무</div>
     <div class="chips" id="setCode"></div>
+    <div class="colpick" id="setPick" hidden></div>
     <div class="sec-t">내 조 (동료 위젯에 표시)</div>
     <div class="chips teamrow" id="setTeam"></div>
     <p class="ob-hint">A·B·C·D조 위젯에서 내 조에 노란 표시가 됩니다. 모르면 그냥 두세요.</p>
@@ -931,7 +1016,65 @@
     saveColors();
     applyColors();
     renderColorRows();
+    paintColorBits();
+    refreshPicks();
     renderAll();
+  }
+
+  /* ---------- 시트 안에서 색 바로 고르기 (날짜 시트 · 패턴 설정 시트) ----------
+     주·야·비·휴 카드(칩) 옆 동그라미를 누르면 이 패널이 열리고,
+     견본·직접 고르기·기본색을 고르는 즉시 저장되어 달력과 위젯에 반영된다. */
+  var pick = { day: '', set: '' };
+
+  function paletteHTML(code, slot) {
+    var cur = colors[code], on = normHex(cur) || cur;
+    var sw = COLOR_SWATCH[code].map(function (h) {
+      return '<button type="button" class="sw' + (h === on ? ' on' : '') + '" data-code="' + code +
+        '" data-hex="' + h + '" style="background:' + h + '" aria-label="' + CODE_NAME[code] + ' ' + h + '"></button>';
+    }).join('');
+    var custom = COLOR_SWATCH[code].indexOf(on) < 0;
+    return '<div class="cp-h"><b>' + CODE_NAME[code] + ' 색</b>' +
+      '<span class="cp-cur">' + cur + '</span>' +
+      '<button type="button" class="cp-x" data-cpx="' + slot + '" aria-label="색 고르기 닫기">✕</button></div>' +
+      '<div class="cp-row">' + sw +
+      '<label class="sw custom' + (custom ? ' on' : '') + '" title="직접 고르기">' +
+      '<input type="color" data-code="' + code + '" value="' + cur + '" aria-label="' + CODE_NAME[code] + ' 직접 고르기"></label>' +
+      '<button type="button" class="cp-def" data-cpdef="' + slot + '" data-code="' + code + '">기본색</button>' +
+      '</div>';
+  }
+  function pickBox(slot) { return $(slot === 'day' ? '#dayPick' : '#setPick'); }
+  function openPick(slot, code) {
+    var box = pickBox(slot);
+    if (!box || CODES.indexOf(code) < 0) return;
+    pick[slot] = code;
+    box.innerHTML = paletteHTML(code, slot);
+    box.hidden = false;
+    paintColorBits();
+  }
+  function closePick(slot) {
+    var box = pickBox(slot);
+    if (box) { box.hidden = true; box.innerHTML = ''; }
+    pick[slot] = '';
+    paintColorBits();
+  }
+  function refreshPicks() {
+    ['day', 'set'].forEach(function (slot) {
+      var code = pick[slot];
+      if (!code) return;
+      var box = pickBox(slot);
+      if (box) box.innerHTML = paletteHTML(code, slot);
+    });
+  }
+  /* 카드 오른쪽·패턴 칩 모서리의 색 동그라미를 지금 색으로 칠한다 */
+  function paintColorBits() {
+    $$('[data-cdot]').forEach(function (el) {
+      var c = el.getAttribute('data-cdot');
+      if (!colors[c]) return;
+      el.style.background = colors[c];
+      var open = (pick.day === c && el.getAttribute('data-cslot') === 'day') ||
+                 (pick.set === c && el.getAttribute('data-cslot') === 'set');
+      el.classList.toggle('on', open);
+    });
   }
   /* 위젯으로 보낼 색 — 주·야는 원 배경 + 글자색, 비·휴는 글자색만 */
   function widgetColors() {
@@ -1177,6 +1320,9 @@
   function openSheet(el) { el.classList.add('on'); $('#back').classList.add('on'); }
   function closeSheet(el) {
     el.classList.remove('on');
+    el.classList.remove('anim-l', 'anim-r');
+    if (el.id === 'sheet') closePick('day');
+    else if (el.id === 'setSheet') closePick('set');
     if (!$$('.sheet.on').length) $('#back').classList.remove('on');
   }
   $('#back').addEventListener('click', function () {
@@ -1194,16 +1340,69 @@
     if (v) store('sc.m.' + editing.key, v); else drop('sc.m.' + editing.key);
     renderAll();
   }
-  function openDay(key) {
+  function openDay(key, dir) {
     editing.key = key;
+    if (!dir) closePick('day');
     var p = parseKey(key);
+    /* 날짜가 달을 넘어가면 달력도 그 달로 따라간다 */
+    if (view.y !== p.y || view.m !== p.m) { view.y = p.y; view.m = p.m; }
     setText('sheetTitle', p.m + '월 ' + p.d + '일');
     var code = getShift(key);
     setText('sheetSub', DOW[dowOf(p.y, p.m, p.d)] + '요일' + (code ? ' · 지금 ' + CODE_NAME[code] : ' · 아직 미지정'));
+    setText('dayNavDate', dayNavLabel(key));
     $$('#opts .opt').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-code') === code); });
     $('#memoBox').value = getMemo(key);
+    if (dir) slideSheet(dir);
     openSheet($('#sheet'));
   }
+  function dayNavLabel(key) {
+    var p = parseKey(key);
+    return p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' (' + DOW[dowOf(p.y, p.m, p.d)] + ')';
+  }
+  function slideSheet(dir) {
+    var el = $('#sheet');
+    el.classList.remove('anim-l', 'anim-r');
+    void el.offsetWidth;   /* 같은 애니메이션을 다시 틀기 위해 한 번 읽어 준다 */
+    el.classList.add(dir > 0 ? 'anim-r' : 'anim-l');
+  }
+  /* 하루씩 이동 — 오른쪽(또는 ›)이면 다음 날, 왼쪽(또는 ‹)이면 이전 날 */
+  function stepDay(n) {
+    if (!editing.key) return;
+    flushMemo();  /* 지금 날짜의 메모를 먼저 저장 */
+    var s = shiftKey(editing.key, n);
+    openDay(s.key, n);
+    renderAll();
+  }
+  $('#dayPrev').addEventListener('click', function () { stepDay(-1); });
+  $('#dayNext').addEventListener('click', function () { stepDay(1); });
+
+  /* 시트를 좌우로 쓸어 넘겨도 이동 — 오른쪽으로 넘기면 다음 날, 왼쪽으로 넘기면 이전 날 */
+  (function bindDaySwipe() {
+    var el = $('#sheet');
+    if (!el || !el.addEventListener) return;
+    var sx = 0, sy = 0, st = 0, skip = false;
+    var NO_SWIPE = ['textarea', 'input', '.colpick', '.cp-row', '.swrow', '.memo-f'];
+    el.addEventListener('touchstart', function (ev) {
+      var t = ev.touches && ev.touches[0];
+      if (!t) { skip = true; return; }
+      var n = ev.target;
+      skip = false;
+      if (n && typeof n.closest === 'function') {
+        NO_SWIPE.forEach(function (sel) { if (!skip && n.closest(sel)) skip = true; });
+      }
+      sx = t.clientX; sy = t.clientY; st = Date.now();
+    }, { passive: true });
+    el.addEventListener('touchcancel', function () { skip = false; });
+    el.addEventListener('touchend', function (ev) {
+      if (skip) { skip = false; return; }
+      var t = ev.changedTouches && ev.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Date.now() - st > 800) return;
+      if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
+      stepDay(dx > 0 ? 1 : -1);
+    }, { passive: true });
+  })();
   $('#grid').addEventListener('click', function (ev) {
     var btn = ev.target.closest('.day');
     if (!btn || btn.classList.contains('blank')) return;
@@ -1264,8 +1463,12 @@
 
   function chipBtnsHTML(scope) {
     return CODES.map(function (c) {
-      return '<button type="button" class="chipbtn' + (sel[scope].code === c ? ' on' : '') + '" data-scope="' + scope + '" data-code="' + c + '">' +
+      var btn = '<button type="button" class="chipbtn' + (sel[scope].code === c ? ' on' : '') + '" data-scope="' + scope + '" data-code="' + c + '">' +
         c + '<small>' + CODE_NAME[c] + '</small></button>';
+      if (scope !== 'set') return btn;
+      /* 설정 시트에서는 칩 옆 동그라미로 색을 바로 바꿀 수 있게 */
+      return '<div class="chip-wrap">' + btn +
+        '<button type="button" class="chipdot" data-cdot="' + c + '" data-cslot="set" aria-label="' + CODE_NAME[c] + ' 색 바꾸기" title="' + CODE_NAME[c] + ' 색 바꾸기"></button></div>';
     }).join('');
   }
 
@@ -1294,6 +1497,7 @@
       setText('setHint', noPat
         ? '패턴을 비우면 직접 찍은 날짜만 달력에 남습니다.'
         : '적용하면 ' + ($('#setStart').value || today) + '부터 이 패턴으로 다시 채웁니다. 그 날짜에 직접 고친 값은 그대로 둡니다.');
+      paintColorBits();
     }
   }
 
@@ -1395,6 +1599,8 @@
     renderPanels('set');
     renderTeamChips();
     renderColorRows();
+    closePick('set');
+    paintColorBits();
     resetArmed();
     openSheet($('#setSheet'));
   });
@@ -1568,13 +1774,43 @@
     saveColors();
     applyColors();
     renderColorRows();
+    paintColorBits();
+    refreshPicks();
     renderAll();
+  });
+
+  /* 카드 오른쪽·패턴 칩 모서리의 색 동그라미 → 그 근무 색 바로 고르기 */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || typeof t.closest !== 'function') return;
+    var dot = t.closest('[data-cdot]');
+    if (dot) {
+      var c = dot.getAttribute('data-cdot');
+      var slot = dot.getAttribute('data-cslot') || 'day';
+      if (pick[slot] === c) closePick(slot); else openPick(slot, c);
+      return;
+    }
+    var x = t.closest('[data-cpx]');
+    if (x) { closePick(x.getAttribute('data-cpx')); return; }
+    var d = t.closest('[data-cpdef]');
+    if (d) setColor(d.getAttribute('data-code'), COLOR_DEFAULT[d.getAttribute('data-code')]);
+  });
+
+  /* 키보드 좌·우 화살표로도 하루씩 (PC 에서 확인할 때) */
+  document.addEventListener('keydown', function (ev) {
+    var sh = $('#sheet');
+    if (!sh || !sh.classList.contains('on')) return;
+    var t = ev.target;
+    if (t && (t.tag === 'TEXTAREA' || t.tag === 'INPUT')) return;
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); stepDay(1); }
+    else if (ev.key === 'ArrowLeft') { ev.preventDefault(); stepDay(-1); }
   });
 
   /* ---------- 시작 ---------- */
   loadCfg();
   applyColors();
   renderColorRows();
+  paintColorBits();
   renderAll();
   renderTodos();
   if (read('sc.seen') !== '1') showOnboard();
