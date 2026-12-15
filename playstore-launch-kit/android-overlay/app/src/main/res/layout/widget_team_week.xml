@@ -134,19 +134,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b0_0"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b0_0c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b0_0"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -154,19 +165,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b0_1"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b0_1c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b0_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -174,19 +196,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b0_2"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b0_2c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b0_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -194,19 +227,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b0_3"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b0_3c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b0_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -214,19 +258,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b0_4"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b0_4c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b0_4"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -234,19 +289,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b0_5"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b0_5c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b0_5"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -254,19 +320,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b0_6"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b0_6c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b0_6"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
     </LinearLayout>
 
@@ -293,19 +370,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b1_0"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b1_0c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b1_0"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -313,19 +401,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b1_1"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b1_1c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b1_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -333,19 +432,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b1_2"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b1_2c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b1_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -353,19 +463,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b1_3"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b1_3c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b1_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -373,19 +494,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b1_4"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b1_4c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b1_4"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -393,19 +525,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b1_5"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b1_5c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b1_5"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -413,19 +556,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b1_6"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b1_6c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b1_6"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
     </LinearLayout>
 
@@ -452,19 +606,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b2_0"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b2_0c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b2_0"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -472,19 +637,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b2_1"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b2_1c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b2_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -492,19 +668,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b2_2"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b2_2c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b2_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -512,19 +699,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b2_3"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b2_3c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b2_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -532,19 +730,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b2_4"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b2_4c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b2_4"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -552,19 +761,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b2_5"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b2_5c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b2_5"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -572,19 +792,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b2_6"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b2_6c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b2_6"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
     </LinearLayout>
 
@@ -611,19 +842,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b3_0"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b3_0c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b3_0"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -631,19 +873,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b3_1"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b3_1c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b3_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -651,19 +904,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b3_2"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b3_2c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b3_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -671,19 +935,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b3_3"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b3_3c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b3_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -691,19 +966,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b3_4"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b3_4c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b3_4"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -711,19 +997,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b3_5"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b3_5c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b3_5"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <FrameLayout
@@ -731,19 +1028,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <TextView
-                android:id="@+id/tw_b3_6"
+            <FrameLayout
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/w_badge_none"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="주"
-                android:textColor="@color/widget_text"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:id="@+id/tw_b3_6c"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/w_badge_white" />
+
+                <TextView
+                    android:id="@+id/tw_b3_6"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="주"
+                    android:textColor="@color/widget_text"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
     </LinearLayout>
 

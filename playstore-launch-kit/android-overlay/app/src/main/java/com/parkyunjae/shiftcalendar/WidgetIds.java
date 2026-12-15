@@ -37,6 +37,15 @@ final class WidgetIds {
         R.id.wm_b32, R.id.wm_b33, R.id.wm_b34, R.id.wm_b35, R.id.wm_b36, R.id.wm_b37,
         R.id.wm_b38, R.id.wm_b39, R.id.wm_b40, R.id.wm_b41,
     };
+    static final int[] MONTH_DISC = {
+        R.id.wm_b0c, R.id.wm_b1c, R.id.wm_b2c, R.id.wm_b3c, R.id.wm_b4c, R.id.wm_b5c,
+        R.id.wm_b6c, R.id.wm_b7c, R.id.wm_b8c, R.id.wm_b9c, R.id.wm_b10c, R.id.wm_b11c,
+        R.id.wm_b12c, R.id.wm_b13c, R.id.wm_b14c, R.id.wm_b15c, R.id.wm_b16c, R.id.wm_b17c,
+        R.id.wm_b18c, R.id.wm_b19c, R.id.wm_b20c, R.id.wm_b21c, R.id.wm_b22c, R.id.wm_b23c,
+        R.id.wm_b24c, R.id.wm_b25c, R.id.wm_b26c, R.id.wm_b27c, R.id.wm_b28c, R.id.wm_b29c,
+        R.id.wm_b30c, R.id.wm_b31c, R.id.wm_b32c, R.id.wm_b33c, R.id.wm_b34c, R.id.wm_b35c,
+        R.id.wm_b36c, R.id.wm_b37c, R.id.wm_b38c, R.id.wm_b39c, R.id.wm_b40c, R.id.wm_b41c,
+    };
     static final int[] MONTH_ROW = {
         R.id.wm_row0, R.id.wm_row1, R.id.wm_row2, R.id.wm_row3, R.id.wm_row4, R.id.wm_row5,
     };
@@ -69,6 +78,15 @@ final class WidgetIds {
         R.id.sm_b32, R.id.sm_b33, R.id.sm_b34, R.id.sm_b35, R.id.sm_b36, R.id.sm_b37,
         R.id.sm_b38, R.id.sm_b39, R.id.sm_b40, R.id.sm_b41,
     };
+    static final int[] SMALL_DISC = {
+        R.id.sm_b0c, R.id.sm_b1c, R.id.sm_b2c, R.id.sm_b3c, R.id.sm_b4c, R.id.sm_b5c,
+        R.id.sm_b6c, R.id.sm_b7c, R.id.sm_b8c, R.id.sm_b9c, R.id.sm_b10c, R.id.sm_b11c,
+        R.id.sm_b12c, R.id.sm_b13c, R.id.sm_b14c, R.id.sm_b15c, R.id.sm_b16c, R.id.sm_b17c,
+        R.id.sm_b18c, R.id.sm_b19c, R.id.sm_b20c, R.id.sm_b21c, R.id.sm_b22c, R.id.sm_b23c,
+        R.id.sm_b24c, R.id.sm_b25c, R.id.sm_b26c, R.id.sm_b27c, R.id.sm_b28c, R.id.sm_b29c,
+        R.id.sm_b30c, R.id.sm_b31c, R.id.sm_b32c, R.id.sm_b33c, R.id.sm_b34c, R.id.sm_b35c,
+        R.id.sm_b36c, R.id.sm_b37c, R.id.sm_b38c, R.id.sm_b39c, R.id.sm_b40c, R.id.sm_b41c,
+    };
     static final int[] SMALL_ROW = {
         R.id.sm_row0, R.id.sm_row1, R.id.sm_row2, R.id.sm_row3, R.id.sm_row4, R.id.sm_row5,
     };
@@ -86,6 +104,10 @@ final class WidgetIds {
     static final int[] WEEK_BADGE = {
         R.id.w7_b0, R.id.w7_b1, R.id.w7_b2, R.id.w7_b3, R.id.w7_b4, R.id.w7_b5, R.id.w7_b6,
     };
+    static final int[] WEEK_DISC = {
+        R.id.w7_b0c, R.id.w7_b1c, R.id.w7_b2c, R.id.w7_b3c, R.id.w7_b4c, R.id.w7_b5c,
+        R.id.w7_b6c,
+    };
 
     /** 4일 (2×2) */
     static final int[] FOUR_CELL = {
@@ -100,6 +122,9 @@ final class WidgetIds {
     static final int[] FOUR_BADGE = {
         R.id.fd_b0, R.id.fd_b1, R.id.fd_b2, R.id.fd_b3,
     };
+    static final int[] FOUR_DISC = {
+        R.id.fd_b0c, R.id.fd_b1c, R.id.fd_b2c, R.id.fd_b3c,
+    };
 
     /** 3일 + 메모 (3×2) */
     static final int[] THREE_DATE = {
@@ -107,6 +132,9 @@ final class WidgetIds {
     };
     static final int[] THREE_BADGE = {
         R.id.td_b0, R.id.td_b1, R.id.td_b2,
+    };
+    static final int[] THREE_DISC = {
+        R.id.td_b0c, R.id.td_b1c, R.id.td_b2c,
     };
     static final int[] THREE_MEMO = {
         R.id.td_m0, R.id.td_m1, R.id.td_m2,
@@ -125,6 +153,9 @@ final class WidgetIds {
     static final int[] TWO_BADGE = {
         R.id.t2_b0, R.id.t2_b1,
     };
+    static final int[] TWO_DISC = {
+        R.id.t2_b0c, R.id.t2_b1c,
+    };
 
     /** 동료 7일 (4×1): 4조 × 7일 */
     static final int[] TEAM_WEEK_DATE = {
@@ -139,6 +170,14 @@ final class WidgetIds {
         R.id.tw_b1_5, R.id.tw_b1_6, R.id.tw_b2_0, R.id.tw_b2_1, R.id.tw_b2_2, R.id.tw_b2_3,
         R.id.tw_b2_4, R.id.tw_b2_5, R.id.tw_b2_6, R.id.tw_b3_0, R.id.tw_b3_1, R.id.tw_b3_2,
         R.id.tw_b3_3, R.id.tw_b3_4, R.id.tw_b3_5, R.id.tw_b3_6,
+    };
+    static final int[] TEAM_WEEK_DISC = {
+        R.id.tw_b0_0c, R.id.tw_b0_1c, R.id.tw_b0_2c, R.id.tw_b0_3c, R.id.tw_b0_4c,
+        R.id.tw_b0_5c, R.id.tw_b0_6c, R.id.tw_b1_0c, R.id.tw_b1_1c, R.id.tw_b1_2c,
+        R.id.tw_b1_3c, R.id.tw_b1_4c, R.id.tw_b1_5c, R.id.tw_b1_6c, R.id.tw_b2_0c,
+        R.id.tw_b2_1c, R.id.tw_b2_2c, R.id.tw_b2_3c, R.id.tw_b2_4c, R.id.tw_b2_5c,
+        R.id.tw_b2_6c, R.id.tw_b3_0c, R.id.tw_b3_1c, R.id.tw_b3_2c, R.id.tw_b3_3c,
+        R.id.tw_b3_4c, R.id.tw_b3_5c, R.id.tw_b3_6c,
     };
 
     /** 동료 한달 (4×4): 4주 블록 × 4조 × 7일 */
@@ -182,6 +221,31 @@ final class WidgetIds {
         R.id.tm_b3_3_0, R.id.tm_b3_3_1, R.id.tm_b3_3_2, R.id.tm_b3_3_3, R.id.tm_b3_3_4,
         R.id.tm_b3_3_5, R.id.tm_b3_3_6,
     };
+    static final int[] TEAM_MONTH_DISC = {
+        R.id.tm_b0_0_0c, R.id.tm_b0_0_1c, R.id.tm_b0_0_2c, R.id.tm_b0_0_3c, R.id.tm_b0_0_4c,
+        R.id.tm_b0_0_5c, R.id.tm_b0_0_6c, R.id.tm_b0_1_0c, R.id.tm_b0_1_1c, R.id.tm_b0_1_2c,
+        R.id.tm_b0_1_3c, R.id.tm_b0_1_4c, R.id.tm_b0_1_5c, R.id.tm_b0_1_6c, R.id.tm_b0_2_0c,
+        R.id.tm_b0_2_1c, R.id.tm_b0_2_2c, R.id.tm_b0_2_3c, R.id.tm_b0_2_4c, R.id.tm_b0_2_5c,
+        R.id.tm_b0_2_6c, R.id.tm_b0_3_0c, R.id.tm_b0_3_1c, R.id.tm_b0_3_2c, R.id.tm_b0_3_3c,
+        R.id.tm_b0_3_4c, R.id.tm_b0_3_5c, R.id.tm_b0_3_6c, R.id.tm_b1_0_0c, R.id.tm_b1_0_1c,
+        R.id.tm_b1_0_2c, R.id.tm_b1_0_3c, R.id.tm_b1_0_4c, R.id.tm_b1_0_5c, R.id.tm_b1_0_6c,
+        R.id.tm_b1_1_0c, R.id.tm_b1_1_1c, R.id.tm_b1_1_2c, R.id.tm_b1_1_3c, R.id.tm_b1_1_4c,
+        R.id.tm_b1_1_5c, R.id.tm_b1_1_6c, R.id.tm_b1_2_0c, R.id.tm_b1_2_1c, R.id.tm_b1_2_2c,
+        R.id.tm_b1_2_3c, R.id.tm_b1_2_4c, R.id.tm_b1_2_5c, R.id.tm_b1_2_6c, R.id.tm_b1_3_0c,
+        R.id.tm_b1_3_1c, R.id.tm_b1_3_2c, R.id.tm_b1_3_3c, R.id.tm_b1_3_4c, R.id.tm_b1_3_5c,
+        R.id.tm_b1_3_6c, R.id.tm_b2_0_0c, R.id.tm_b2_0_1c, R.id.tm_b2_0_2c, R.id.tm_b2_0_3c,
+        R.id.tm_b2_0_4c, R.id.tm_b2_0_5c, R.id.tm_b2_0_6c, R.id.tm_b2_1_0c, R.id.tm_b2_1_1c,
+        R.id.tm_b2_1_2c, R.id.tm_b2_1_3c, R.id.tm_b2_1_4c, R.id.tm_b2_1_5c, R.id.tm_b2_1_6c,
+        R.id.tm_b2_2_0c, R.id.tm_b2_2_1c, R.id.tm_b2_2_2c, R.id.tm_b2_2_3c, R.id.tm_b2_2_4c,
+        R.id.tm_b2_2_5c, R.id.tm_b2_2_6c, R.id.tm_b2_3_0c, R.id.tm_b2_3_1c, R.id.tm_b2_3_2c,
+        R.id.tm_b2_3_3c, R.id.tm_b2_3_4c, R.id.tm_b2_3_5c, R.id.tm_b2_3_6c, R.id.tm_b3_0_0c,
+        R.id.tm_b3_0_1c, R.id.tm_b3_0_2c, R.id.tm_b3_0_3c, R.id.tm_b3_0_4c, R.id.tm_b3_0_5c,
+        R.id.tm_b3_0_6c, R.id.tm_b3_1_0c, R.id.tm_b3_1_1c, R.id.tm_b3_1_2c, R.id.tm_b3_1_3c,
+        R.id.tm_b3_1_4c, R.id.tm_b3_1_5c, R.id.tm_b3_1_6c, R.id.tm_b3_2_0c, R.id.tm_b3_2_1c,
+        R.id.tm_b3_2_2c, R.id.tm_b3_2_3c, R.id.tm_b3_2_4c, R.id.tm_b3_2_5c, R.id.tm_b3_2_6c,
+        R.id.tm_b3_3_0c, R.id.tm_b3_3_1c, R.id.tm_b3_3_2c, R.id.tm_b3_3_3c, R.id.tm_b3_3_4c,
+        R.id.tm_b3_3_5c, R.id.tm_b3_3_6c,
+    };
 
     /** 동료 4일 (2×1): 4조 × 4일 */
     static final int[] TEAM_FOUR_DATE = {
@@ -194,5 +258,11 @@ final class WidgetIds {
         R.id.tf_b0_0, R.id.tf_b0_1, R.id.tf_b0_2, R.id.tf_b0_3, R.id.tf_b1_0, R.id.tf_b1_1,
         R.id.tf_b1_2, R.id.tf_b1_3, R.id.tf_b2_0, R.id.tf_b2_1, R.id.tf_b2_2, R.id.tf_b2_3,
         R.id.tf_b3_0, R.id.tf_b3_1, R.id.tf_b3_2, R.id.tf_b3_3,
+    };
+    static final int[] TEAM_FOUR_DISC = {
+        R.id.tf_b0_0c, R.id.tf_b0_1c, R.id.tf_b0_2c, R.id.tf_b0_3c, R.id.tf_b1_0c,
+        R.id.tf_b1_1c, R.id.tf_b1_2c, R.id.tf_b1_3c, R.id.tf_b2_0c, R.id.tf_b2_1c,
+        R.id.tf_b2_2c, R.id.tf_b2_3c, R.id.tf_b3_0c, R.id.tf_b3_1c, R.id.tf_b3_2c,
+        R.id.tf_b3_3c,
     };
 }

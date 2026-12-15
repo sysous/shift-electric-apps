@@ -35,6 +35,11 @@
     --emerald:#10B981;--emerald-bg:#D8F5EA;--emerald-tx:#047857;
     --coral:#FF7A66;  --coral-bg:#FFE9E4;  --coral-tx:#C2412B;
     --sun:#DC3D43; --sat:#2563EB;
+    /* 근무 색 — 사용자가 고를 수 있다(설정 → 근무 색상). 기본값은 위젯과 같은 색. */
+    --scD:#FFD600; --scD-tx:#111827;
+    --scN:#33353A; --scN-tx:#FFFFFF;
+    --scO:#EA580C; --scO-tx:#111827;
+    --scH:#64748B; --scH-tx:#FFFFFF;
     --shadow:0 1px 2px rgba(13,17,23,.04), 0 16px 34px -26px rgba(13,17,23,.30);
     --shadow-lg:0 2px 4px rgba(13,17,23,.05), 0 26px 50px -30px rgba(13,17,23,.40);
     --sans:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
@@ -129,10 +134,10 @@
     font-size:11px; font-weight:800; letter-spacing:-.01em; background:rgba(255,255,255,.10); color:#E6EDF8;
   }
   .chip i{width:5px; height:5px; border-radius:999px; background:currentColor; flex:none; opacity:.95}
-  .chip.c-주{background:rgba(56,189,248,.16); color:#8BD9FB}
-  .chip.c-야{background:rgba(129,140,248,.18); color:#B7BFFB}
-  .chip.c-비{background:rgba(52,211,153,.16); color:#8CEAC4}
-  .chip.c-휴{background:rgba(255,151,130,.18); color:#FFB9AA}
+  .chip.c-주{background:color-mix(in srgb,var(--scD) 26%,transparent); color:color-mix(in srgb,var(--scD) 42%,#FFFFFF)}
+  .chip.c-야{background:color-mix(in srgb,var(--scN) 40%,transparent); color:color-mix(in srgb,var(--scN) 38%,#FFFFFF)}
+  .chip.c-비{background:color-mix(in srgb,var(--scO) 26%,transparent); color:color-mix(in srgb,var(--scO) 45%,#FFFFFF)}
+  .chip.c-휴{background:color-mix(in srgb,var(--scH) 30%,transparent); color:color-mix(in srgb,var(--scH) 42%,#FFFFFF)}
   .bn-big{
     margin:8px 0 0; font-size:34px; font-weight:800; letter-spacing:-.05em; line-height:1.05;
     color:#fff; font-variant-numeric:tabular-nums;
@@ -198,15 +203,15 @@
     min-width:30px; height:19px; padding:0 7px; border-radius:999px;
     font-size:10.5px; font-weight:800; line-height:1; letter-spacing:.01em;
   }
-  .day .badge.c-주{background:var(--sky-bg); color:var(--sky-tx)}
-  .day .badge.c-야{background:var(--indigo-bg); color:var(--indigo-tx)}
-  .day .badge.c-비{background:var(--emerald-bg); color:var(--emerald-tx)}
-  .day .badge.c-휴{background:var(--coral-bg); color:var(--coral-tx)}
+  .day .badge.c-주{background:var(--scD); color:var(--scD-tx)}
+  .day .badge.c-야{background:var(--scN); color:var(--scN-tx)}
+  .day .badge.c-비{background:var(--scO); color:var(--scO-tx)}
+  .day .badge.c-휴{background:var(--scH); color:var(--scH-tx)}
   .day .badge.c-none{background:transparent; border:1px dashed var(--line-2); min-width:30px; height:19px; padding:0}
-  .day[data-code="주"]{background:color-mix(in srgb, var(--sky) 7%, var(--surface-2))}
-  .day[data-code="야"]{background:color-mix(in srgb, var(--indigo) 7%, var(--surface-2))}
-  .day[data-code="비"]{background:color-mix(in srgb, var(--emerald) 8%, var(--surface-2))}
-  .day[data-code="휴"]{background:color-mix(in srgb, var(--coral) 7%, var(--surface-2))}
+  .day[data-code="주"]{background:color-mix(in srgb, var(--scD) 9%, var(--surface-2))}
+  .day[data-code="야"]{background:color-mix(in srgb, var(--scN) 7%, var(--surface-2))}
+  .day[data-code="비"]{background:color-mix(in srgb, var(--scO) 8%, var(--surface-2))}
+  .day[data-code="휴"]{background:color-mix(in srgb, var(--scH) 8%, var(--surface-2))}
   .day.today{box-shadow:inset 0 0 0 1.5px var(--ink)}
   .day.today .dnum{background:var(--ink); color:var(--surface)}
   .day.today .dnum.sun,.day.today .dnum.sat{color:var(--surface)}
@@ -283,10 +288,10 @@
   .opt .nm{display:block; font-size:13.5px; font-weight:800; line-height:1.2; letter-spacing:-.02em}
   .opt .sub{display:block; margin-top:2px; font-size:10.5px; font-weight:600; color:var(--ink-3)}
   .opt.on{background:var(--surface); border-color:currentColor}
-  .opt.on[data-code="주"]{color:var(--sky); background:color-mix(in srgb,var(--sky) 9%,var(--surface))}
-  .opt.on[data-code="야"]{color:var(--indigo); background:color-mix(in srgb,var(--indigo) 9%,var(--surface))}
-  .opt.on[data-code="비"]{color:var(--emerald); background:color-mix(in srgb,var(--emerald) 10%,var(--surface))}
-  .opt.on[data-code="휴"]{color:var(--coral); background:color-mix(in srgb,var(--coral) 9%,var(--surface))}
+  .opt.on[data-code="주"]{color:var(--scD); background:color-mix(in srgb,var(--scD) 10%,var(--surface))}
+  .opt.on[data-code="야"]{color:var(--scN); background:color-mix(in srgb,var(--scN) 8%,var(--surface))}
+  .opt.on[data-code="비"]{color:var(--scO); background:color-mix(in srgb,var(--scO) 10%,var(--surface))}
+  .opt.on[data-code="휴"]{color:var(--scH); background:color-mix(in srgb,var(--scH) 10%,var(--surface))}
   .opt.on .dot{background:currentColor}
   .opt.on .nm{color:var(--ink)}
   .memo-f{display:block; margin-top:14px}
@@ -429,10 +434,10 @@
   .patcard.on::after{
     content:""; flex:none; width:9px; height:9px; border-radius:999px; background:var(--ink);
   }
-  .pc-seq i.c-주{background:var(--sky-bg); color:var(--sky-tx)}
-  .pc-seq i.c-야{background:var(--indigo-bg); color:var(--indigo-tx)}
-  .pc-seq i.c-비{background:var(--emerald-bg); color:var(--emerald-tx)}
-  .pc-seq i.c-휴{background:var(--coral-bg); color:var(--coral-tx)}
+  .pc-seq i.c-주{background:var(--scD); color:var(--scD-tx)}
+  .pc-seq i.c-야{background:var(--scN); color:var(--scN-tx)}
+  .pc-seq i.c-비{background:var(--scO); color:var(--scO-tx)}
+  .pc-seq i.c-휴{background:var(--scH); color:var(--scH-tx)}
 
   /* date + chips row */
   .ob-row{display:flex; gap:8px; align-items:stretch}
@@ -460,10 +465,10 @@
   }
   .chipbtn small{font-size:9.5px; font-weight:700; color:var(--ink-3); letter-spacing:0}
   .chipbtn.on{background:var(--surface); border-color:currentColor}
-  .chipbtn.on[data-code="주"]{color:var(--sky); background:color-mix(in srgb,var(--sky) 9%,var(--surface))}
-  .chipbtn.on[data-code="야"]{color:var(--indigo); background:color-mix(in srgb,var(--indigo) 9%,var(--surface))}
-  .chipbtn.on[data-code="비"]{color:var(--emerald); background:color-mix(in srgb,var(--emerald) 10%,var(--surface))}
-  .chipbtn.on[data-code="휴"]{color:var(--coral); background:color-mix(in srgb,var(--coral) 9%,var(--surface))}
+  .chipbtn.on[data-code="주"]{color:var(--scD); background:color-mix(in srgb,var(--scD) 10%,var(--surface))}
+  .chipbtn.on[data-code="야"]{color:var(--scN); background:color-mix(in srgb,var(--scN) 8%,var(--surface))}
+  .chipbtn.on[data-code="비"]{color:var(--scO); background:color-mix(in srgb,var(--scO) 10%,var(--surface))}
+  .chipbtn.on[data-code="휴"]{color:var(--scH); background:color-mix(in srgb,var(--scH) 10%,var(--surface))}
   .chipbtn.on small{color:var(--ink-2)}
   .teamrow{grid-template-columns:repeat(5,minmax(0,1fr))}
   .teamrow .chipbtn[data-team=""]{font-size:12px; font-weight:700}
@@ -497,10 +502,10 @@
     display:grid; place-items:center; min-width:26px; height:23px; padding:0 5px; border-radius:7px;
     font-style:normal; font-size:10.5px; font-weight:800;
   }
-  .ob-prev .pv i.c-주{background:var(--sky-bg); color:var(--sky-tx)}
-  .ob-prev .pv i.c-야{background:var(--indigo-bg); color:var(--indigo-tx)}
-  .ob-prev .pv i.c-비{background:var(--emerald-bg); color:var(--emerald-tx)}
-  .ob-prev .pv i.c-휴{background:var(--coral-bg); color:var(--coral-tx)}
+  .ob-prev .pv i.c-주{background:var(--scD); color:var(--scD-tx)}
+  .ob-prev .pv i.c-야{background:var(--scN); color:var(--scN-tx)}
+  .ob-prev .pv i.c-비{background:var(--scO); color:var(--scO-tx)}
+  .ob-prev .pv i.c-휴{background:var(--scH); color:var(--scH-tx)}
 
   /* settings sheet extra */
   .set-actions{display:flex; flex-direction:column; gap:8px; margin-top:16px}
@@ -524,6 +529,45 @@
   .sheet .patcard.compact .pc-nm{font-size:12.5px; letter-spacing:-.02em}
   .sheet .patcard.compact .pc-ds{display:none}
   .sheet .patcard.compact .pc-seq i{width:17px; height:17px; font-size:9px; border-radius:5px}
+
+  /* ---------- 근무 색 (설정 시트) ---------- */
+  .colrow + .colrow{margin-top:13px}
+  .colrow-h{display:flex; align-items:center; gap:7px; margin-bottom:7px}
+  .colrow-h .cn{font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .colrow-h .cd{font-size:10.5px; font-weight:600; color:var(--ink-3); letter-spacing:-.01em}
+  .colrow-h .prev{
+    margin-left:auto; display:inline-flex; align-items:center; justify-content:center;
+    min-width:34px; height:22px; padding:0 9px; border-radius:999px;
+    font-size:11px; font-weight:800; letter-spacing:.01em;
+  }
+  .swrow{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .sw{
+    appearance:none; -webkit-appearance:none; cursor:pointer; width:28px; height:28px;
+    border-radius:999px; padding:0; border:0; position:relative; flex:none;
+    box-shadow:inset 0 0 0 1px rgba(13,17,23,.12);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .sw:active{transform:scale(.92)}
+  .sw.on{box-shadow:inset 0 0 0 1px rgba(13,17,23,.16), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink)}
+  .sw.on::after{
+    content:"✓"; position:absolute; inset:0; display:grid; place-items:center;
+    font-size:12px; font-weight:800; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.6);
+  }
+  .sw.custom{
+    background:conic-gradient(from 210deg,#FF6B6B,#FFD600,#4ADE80,#38BDF8,#A855F7,#FF6B6B);
+    box-shadow:inset 0 0 0 1px rgba(13,17,23,.14);
+  }
+  .sw.custom input{
+    position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer;
+    border:0; padding:0; margin:0;
+  }
+  .sw.custom.on{box-shadow:inset 0 0 0 1px rgba(13,17,23,.14), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink)}
+  .colreset{
+    appearance:none; cursor:pointer; margin-top:14px; width:100%; min-height:42px;
+    border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2);
+    border-radius:13px; font-family:var(--sans); font-size:12px; font-weight:800; letter-spacing:-.01em;
+  }
+  .colreset:active{background:var(--fill)}
 
 </style>
 </head>
@@ -572,10 +616,10 @@
     </div>
     <div class="grid" id="grid"></div>
     <div class="legend">
-      <span><i style="background:var(--sky)"></i>주간</span>
-      <span><i style="background:var(--indigo)"></i>야간</span>
-      <span><i style="background:var(--emerald)"></i>비번</span>
-      <span><i style="background:var(--coral)"></i>휴무</span>
+      <span><i style="background:var(--scD)"></i>주간</span>
+      <span><i style="background:var(--scN)"></i>야간</span>
+      <span><i style="background:var(--scO)"></i>비번</span>
+      <span><i style="background:var(--scH)"></i>휴무</span>
     </div>
   </section>
 
@@ -602,7 +646,7 @@
 
   <p class="note">날짜를 누르면 근무를 바꾸고 메모를 남길 수 있어요. <b>기록은 이 폰 안에만 저장</b>되며 서버로 보내지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 사라지니, 폰을 바꾸기 전에는 화면을 캡처해 두세요.</p>
 
-  <p class="note" id="widgetNote" style="display:none">홈 화면 위젯 10종: 홈 화면을 길게 눌러 <b>위젯</b> → <b>교대근무표</b>를 고르면 <b>1. 한달(4×4)</b>·<b>4. 4일(2×2)</b>·<b>7. 하루(1×1)</b>·<b>8. 동료 7일(4×2)</b> 처럼 크기별로 골라 놓을 수 있습니다. 위젯을 누르면 앱이 열립니다.</p>
+  <p class="note" id="widgetNote" style="display:none">홈 화면 위젯 12종: 홈 화면을 길게 눌러 <b>위젯</b> → <b>교대근무표</b>를 고르면 <b>1. 한달(4×4)</b>·<b>4. 4일(2×2)</b>·<b>7. 하루(1×1)</b>·<b>8. 동료 7일(4×2)</b> 처럼 크기별로 골라 놓을 수 있습니다. 위젯을 누르면 앱이 열립니다. 여기서 고른 <b>근무 색</b>은 위젯 12종에도 그대로 적용됩니다.</p>
 </div>
 
 <!-- 날짜 편집 시트 -->
@@ -658,6 +702,10 @@
     <div class="sec-t">내 조 (동료 위젯에 표시)</div>
     <div class="chips teamrow" id="setTeam"></div>
     <p class="ob-hint">A·B·C·D조 위젯에서 내 조에 노란 표시가 됩니다. 모르면 그냥 두세요.</p>
+    <div class="sec-t">근무 색</div>
+    <div id="colorRows"></div>
+    <button type="button" class="colreset" id="colorReset">기본값으로 되돌리기</button>
+    <p class="ob-hint">고른 색은 앱 달력과 홈 화면 위젯 12종에 바로 적용됩니다. 글자색은 색 밝기에 맞춰 자동으로 바뀝니다.</p>
     <p class="ob-hint" id="setHint"></p>
     <div class="set-actions">
       <button class="apply" id="setApply">이 패턴으로 채우기</button>
@@ -772,6 +820,128 @@
     return String(s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
+  }
+
+  /* ---------- 근무 색 (주·야·비·휴) ----------
+     사용자가 고른 색은 localStorage 의 sc.colors 에 남기고,
+     앱 화면에는 CSS 변수(--scD/--scN/--scO/--scH)로, 홈 화면 위젯에는
+     payload.colors 로 넘겨 12종 위젯에 한 번에 반영한다. */
+  var COLOR_KEY = { '주': 'D', '야': 'N', '비': 'O', '휴': 'H' };
+  var COLOR_DEFAULT = { '주': '#FFD600', '야': '#33353A', '비': '#EA580C', '휴': '#64748B' };
+  var COLOR_SWATCH = {
+    '주': ['#FFD600', '#FBBF24', '#FB923C', '#F97316', '#22C55E', '#0EA5E9', '#A855F7', '#EC4899'],
+    '야': ['#33353A', '#1F2937', '#1E3A8A', '#312E81', '#4C1D95', '#0F766E', '#7C2D12', '#0B0B0C'],
+    '비': ['#EA580C', '#F97316', '#EF4444', '#E11D48', '#DB2777', '#A855F7', '#0F766E', '#64748B'],
+    '휴': ['#64748B', '#94A3B8', '#475569', '#0EA5E9', '#14B8A6', '#22C55E', '#8B5CF6', '#F43F5E']
+  };
+  var colors = loadColors();
+
+  function normHex(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+      s = '#' + s.charAt(1) + s.charAt(1) + s.charAt(2) + s.charAt(2) + s.charAt(3) + s.charAt(3);
+    }
+    return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toUpperCase() : null;
+  }
+  function loadColors() {
+    var out = {}, raw = null;
+    try { raw = JSON.parse(read('sc.colors') || 'null'); } catch (e) { raw = null; }
+    CODES.forEach(function (c) {
+      var v = raw && raw[COLOR_KEY[c]] ? normHex(raw[COLOR_KEY[c]]) : null;
+      out[c] = v || COLOR_DEFAULT[c];
+    });
+    return out;
+  }
+  function saveColors() {
+    var o = {};
+    CODES.forEach(function (c) { o[COLOR_KEY[c]] = colors[c]; });
+    store('sc.colors', JSON.stringify(o));
+  }
+
+  /* 색 계산 — WCAG 대비. 뱃지 글자가 배경에 묻히지 않게 자동으로 정한다. */
+  function hexRgb(h) {
+    var s = normHex(h) || '#000000';
+    return [parseInt(s.substr(1, 2), 16), parseInt(s.substr(3, 2), 16), parseInt(s.substr(5, 2), 16)];
+  }
+  function rgbHex(rgb) {
+    return '#' + rgb.map(function (n) {
+      var v = Math.max(0, Math.min(255, Math.round(n))).toString(16).toUpperCase();
+      return v.length < 2 ? '0' + v : v;
+    }).join('');
+  }
+  function lin(c) { c = c / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function lum(rgb) { return 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]); }
+  function ratio(a, b) {
+    var la = lum(hexRgb(a)), lb = lum(hexRgb(b)), t;
+    if (la < lb) { t = la; la = lb; lb = t; }
+    return (la + 0.05) / (lb + 0.05);
+  }
+  /* 밝은 색 → 어두운 글자(#111827), 어두운 색 → 흰 글자 */
+  function contrastText(hex) {
+    var dark = ratio(hex, '#111827') >= ratio(hex, '#FFFFFF') ? '#111827' : '#FFFFFF';
+    if (ratio(hex, dark) >= 4.5) return dark;
+    return ratio(hex, '#000000') > ratio(hex, dark) ? '#000000' : dark;
+  }
+  /* 흰 바탕 위 글씨로 쓸 때(위젯의 비·휴) — 너무 밝으면 같은 색감을 살짝 어둡게 */
+  function inkOnLight(hex) {
+    var base = normHex(hex) || '#000000';
+    if (ratio(base, '#FFFFFF') >= 3.2) return base;
+    var out = hexRgb(base);
+    for (var i = 0; i < 24; i++) {
+      out = [out[0] * 0.86, out[1] * 0.86, out[2] * 0.86];
+      if (ratio(rgbHex(out), '#FFFFFF') >= 3.2) break;
+    }
+    return rgbHex(out);
+  }
+
+  function applyColors() {
+    var root = document.documentElement;
+    CODES.forEach(function (c) {
+      root.style.setProperty('--sc' + COLOR_KEY[c], colors[c]);
+      root.style.setProperty('--sc' + COLOR_KEY[c] + '-tx', contrastText(colors[c]));
+    });
+  }
+
+  function colorRowsHTML() {
+    return CODES.map(function (c) {
+      var cur = colors[c], on = normHex(cur) || cur;
+      var sw = COLOR_SWATCH[c].map(function (h) {
+        return '<button type="button" class="sw' + (h === on ? ' on' : '') + '" data-code="' + c +
+          '" data-hex="' + h + '" style="background:' + h + '" aria-label="' + CODE_NAME[c] + ' ' + h + '"></button>';
+      }).join('');
+      var custom = COLOR_SWATCH[c].indexOf(on) < 0;
+      return '<div class="colrow" data-code="' + c + '">' +
+        '<div class="colrow-h"><span class="cn">' + CODE_NAME[c] + '</span>' +
+        '<span class="cd">' + c + '</span>' +
+        '<span class="prev" style="background:' + cur + ';color:' + contrastText(cur) + '">' + c + '</span></div>' +
+        '<div class="swrow">' + sw +
+        '<label class="sw custom' + (custom ? ' on' : '') + '" title="직접 고르기">' +
+        '<input type="color" data-code="' + c + '" value="' + cur + '" aria-label="' + CODE_NAME[c] + ' 직접 고르기"></label>' +
+        '</div></div>';
+    }).join('');
+  }
+  function renderColorRows() {
+    var box = $('#colorRows');
+    if (box) box.innerHTML = colorRowsHTML();
+  }
+  function setColor(code, hex) {
+    var v = normHex(hex);
+    if (!v || CODES.indexOf(code) < 0) return;
+    colors[code] = v;
+    saveColors();
+    applyColors();
+    renderColorRows();
+    renderAll();
+  }
+  /* 위젯으로 보낼 색 — 주·야는 원 배경 + 글자색, 비·휴는 글자색만 */
+  function widgetColors() {
+    var o = {};
+    CODES.forEach(function (c) {
+      var k = COLOR_KEY[c], hex = colors[c];
+      if (k === 'O' || k === 'H') o[k] = { fg: inkOnLight(hex) };
+      else o[k] = { bg: hex, fg: contrastText(hex) };
+    });
+    return o;
   }
 
   /* ---------- 패턴 설정 ---------- */
@@ -896,9 +1066,9 @@
 
   function renderStats() {
     var c = countShifts(view.y, view.m);
-    var colors = { '주': 'var(--sky)', '야': 'var(--indigo)', '비': 'var(--emerald)', '휴': 'var(--coral)' };
+    var colors4 = { '주': 'var(--scD)', '야': 'var(--scN)', '비': 'var(--scO)', '휴': 'var(--scH)' };
     $('#stats').innerHTML = CODES.map(function (code) {
-      return '<div class="stat"><div class="row"><i style="background:' + colors[code] + '"></i>' + CODE_NAME[code] +
+      return '<div class="stat"><div class="row"><i style="background:' + colors4[code] + '"></i>' + CODE_NAME[code] +
         '</div><div class="n">' + c[code] + '<small>일</small></div></div>';
     }).join('');
   }
@@ -952,11 +1122,12 @@
       if (v) memos[key] = v;
     });
     return {
-      v: 2,
+      v: 3,
       cycle: cfg ? cfg.cycle : '',
       start: cfg ? cfg.start : '',
       offset: cfg ? (cfg.offset | 0) : 0,
       team: team || '',
+      colors: widgetColors(),
       overrides: ov,
       memo: memos
     };
@@ -1223,6 +1394,7 @@
     }
     renderPanels('set');
     renderTeamChips();
+    renderColorRows();
     resetArmed();
     openSheet($('#setSheet'));
   });
@@ -1374,8 +1546,31 @@
     deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
   });
 
+  /* ---------- 근무 색 선택 ---------- */
+  document.addEventListener('click', function (ev) {
+    var sw = ev.target.closest ? ev.target.closest('.sw[data-hex]') : null;
+    if (!sw) return;
+    setColor(sw.getAttribute('data-code'), sw.getAttribute('data-hex'));
+  });
+  /* 네이티브 색 고르기 — 고르는 중(input)에는 그리지 않고, 닫힐 때(change) 한 번에 반영 */
+  document.addEventListener('change', function (ev) {
+    var el = ev.target;
+    if (!el || typeof el.getAttribute !== 'function') return;
+    if (el.getAttribute('type') !== 'color' || !el.getAttribute('data-code')) return;
+    setColor(el.getAttribute('data-code'), el.value);
+  });
+  $('#colorReset').addEventListener('click', function () {
+    CODES.forEach(function (c) { colors[c] = COLOR_DEFAULT[c]; });
+    saveColors();
+    applyColors();
+    renderColorRows();
+    renderAll();
+  });
+
   /* ---------- 시작 ---------- */
   loadCfg();
+  applyColors();
+  renderColorRows();
   renderAll();
   renderTodos();
   if (read('sc.seen') !== '1') showOnboard();

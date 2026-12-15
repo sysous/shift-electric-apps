@@ -17,6 +17,7 @@
       구분선은 1dp TextView 로 만든다.
 """
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +30,95 @@ HEAD = ('<?xml version="1.0" encoding="utf-8"?>\n'
         '<!-- 자동 생성: tools/gen-widget-layouts.py (직접 고치지 말고 생성기를 고친다) -->\n')
 
 AND = 'xmlns:android="http://schemas.android.com/apk/res/android"'
+
+
+# ---------- 뱃지(주·야 원)를 색칠할 수 있게 바꾸는 후처리 ----------
+#
+# RemoteViews 는 코드로 뷰를 만들 수 없고, shape drawable 의 fillColor 도 런타임에 못 바꾸다.
+# 그래서 "흰 원 ImageView + 글자 TextView" 를 FrameLayout 에 겹쳐 두고
+#   views.setInt(circleId, "setColorFilter", color)   ← ImageView.setColorFilter(int) 는 @RemotableViewMethod
+#   views.setTextColor(textId, inkColor)
+# 로 사용자가 고른 색을 칠한다(색은 앱 → ShiftWidget.sync 로 넘어온다).
+#
+# 생성기 템플릿은 뱃지를 TextView 하나로 적어 두고, 마지막에 이 함수가 감싸 준다.
+BADGE_TEXT_RE = re.compile(
+    r'(?P<indent>[ \t]*)<TextView\n'
+    r'(?P<body>(?:[ \t]*android:[^\n]*\n)+)', re.M)
+
+
+def _attrs(body):
+    out = {}
+    for line in body.strip().splitlines():
+        line = line.strip()
+        m = re.match(r'android:([A-Za-z0-9_]+)="([^"]*)"', line)
+        if m:
+            out[m.group(1)] = m.group(2)
+    return out
+
+
+def wrap_badges(xml):
+    """배경이 w_badge_none 인 TextView(뱃지)를 FrameLayout(ImageView + TextView)로 감싼다.
+
+    ImageView id 는 기존 뱃지 id 뒤에 'c'(circle)를 붙인다(예: wm_b0 → wm_b0c).
+    TextView 는 id·글자크기·색을 그대로 유지하므로 자바 쪽 글자/색 코드는 그대로 쓴다.
+    """
+
+    def repl(m):
+        a = _attrs(m.group('body'))
+        if not m.group('body').rstrip().endswith('/>'):
+            return m.group(0)
+        if a.get('background') != '@drawable/w_badge_none':
+            return m.group(0)
+        tid = (a.get('id') or '').replace('@+id/', '')
+        if not tid:
+            return m.group(0)
+        i0 = m.group('indent')
+        i1 = i0 + '    '
+        i2 = i0 + '        '
+        box = a.get('layout_width', '18dp')
+        height = a.get('layout_height', box)
+        frame = [i0 + '<FrameLayout\n',
+                 i1 + 'android:layout_width="%s"\n' % box,
+                 i1 + 'android:layout_height="%s"\n' % height]
+        if a.get('layout_marginTop'):
+            frame.append(i1 + 'android:layout_marginTop="%s"\n' % a['layout_marginTop'])
+        if a.get('layout_gravity'):
+            frame.append(i1 + 'android:layout_gravity="%s"\n' % a['layout_gravity'])
+        if a.get('layout_margin'):
+            frame.append(i1 + 'android:layout_margin="%s"\n' % a['layout_margin'])
+        frame[-1] = frame[-1].rstrip('\n') + '>' + '\n'
+        frame.append('\n')
+        # 1) 원 — 흰 원을 칠해서 쓴다(색은 setColorFilter 로)
+        frame.append(i1 + '<ImageView\n')
+        frame.append(i2 + 'android:id="@+id/%sc"\n' % tid)
+        frame.append(i2 + 'android:layout_width="match_parent"\n')
+        frame.append(i2 + 'android:layout_height="match_parent"\n')
+        frame.append(i2 + 'android:scaleType="fitXY"\n')
+        frame.append(i2 + 'android:src="@drawable/w_badge_white" />\n')
+        frame.append('\n')
+        # 2) 글자 — 기존 id 그대로
+        frame.append(i1 + '<TextView\n')
+        frame.append(i2 + 'android:id="@+id/%s"\n' % tid)
+        frame.append(i2 + 'android:layout_width="match_parent"\n')
+        frame.append(i2 + 'android:layout_height="match_parent"\n')
+        frame.append(i2 + 'android:gravity="center"\n')
+        frame.append(i2 + 'android:includeFontPadding="false"\n')
+        frame.append(i2 + 'android:maxLines="1"\n')
+        if a.get('text') is not None:
+            frame.append(i2 + 'android:text="%s"\n' % a['text'])
+        frame.append(i2 + 'android:textColor="%s"\n' % a.get('textColor', '@color/widget_text'))
+        if a.get('textSize'):
+            frame.append(i2 + 'android:textSize="%s"\n' % a['textSize'])
+        if a.get('textStyle'):
+            frame.append(i2 + 'android:textStyle="%s"\n' % a['textStyle'])
+        if a.get('fontFamily'):
+            frame.append(i2 + 'android:fontFamily="%s"\n' % a['fontFamily'])
+        frame[-1] = frame[-1].rstrip('\n') + ' />' + '\n'
+        frame.append(i0 + '</FrameLayout>\n')
+        return ''.join(frame)
+
+    return BADGE_TEXT_RE.sub(repl, xml)
+
 
 
 def tv(eid=None, w="wrap_content", h="wrap_content", text=None, size=None, color=None,
@@ -822,12 +912,14 @@ def ids_java():
     parts.append(arr("MONTH_CELL", ["wm_c%d" % i for i in range(42)]))
     parts.append(arr("MONTH_DATE", ["wm_d%d" % i for i in range(42)]))
     parts.append(arr("MONTH_BADGE", ["wm_b%d" % i for i in range(42)]))
+    parts.append(arr("MONTH_DISC", ["wm_b%dc" % i for i in range(42)]))
     parts.append(arr("MONTH_ROW", ["wm_row%d" % i for i in range(6)]))
     parts.append("")
     parts.append("    /** 작은 한달 달력: 6주 × 7일 */")
     parts.append(arr("SMALL_CELL", ["sm_c%d" % i for i in range(42)]))
     parts.append(arr("SMALL_DATE", ["sm_d%d" % i for i in range(42)]))
     parts.append(arr("SMALL_BADGE", ["sm_b%d" % i for i in range(42)]))
+    parts.append(arr("SMALL_DISC", ["sm_b%dc" % i for i in range(42)]))
     parts.append(arr("SMALL_ROW", ["sm_row%d" % i for i in range(6)]))
     parts.append("")
     parts.append("    /** 일주일 (4×1) */")
@@ -835,16 +927,19 @@ def ids_java():
     parts.append(arr("WEEK_DATE", ["w7_d%d" % i for i in range(7)]))
     parts.append(arr("WEEK_DOW", ["w7_w%d" % i for i in range(7)]))
     parts.append(arr("WEEK_BADGE", ["w7_b%d" % i for i in range(7)]))
+    parts.append(arr("WEEK_DISC", ["w7_b%dc" % i for i in range(7)]))
     parts.append("")
     parts.append("    /** 4일 (2×2) */")
     parts.append(arr("FOUR_CELL", ["fd_c%d" % i for i in range(4)]))
     parts.append(arr("FOUR_DATE", ["fd_d%d" % i for i in range(4)]))
     parts.append(arr("FOUR_DOW", ["fd_w%d" % i for i in range(4)]))
     parts.append(arr("FOUR_BADGE", ["fd_b%d" % i for i in range(4)]))
+    parts.append(arr("FOUR_DISC", ["fd_b%dc" % i for i in range(4)]))
     parts.append("")
     parts.append("    /** 3일 + 메모 (3×2) */")
     parts.append(arr("THREE_DATE", ["td_d%d" % i for i in range(3)]))
     parts.append(arr("THREE_BADGE", ["td_b%d" % i for i in range(3)]))
+    parts.append(arr("THREE_DISC", ["td_b%dc" % i for i in range(3)]))
     parts.append(arr("THREE_MEMO", ["td_m%d" % i for i in range(3)]))
     parts.append("")
     parts.append("    /** 2일 (2×1) */")
@@ -852,11 +947,13 @@ def ids_java():
     parts.append(arr("TWO_DATE", ["t2_d%d" % i for i in range(2)]))
     parts.append(arr("TWO_DOW", ["t2_w%d" % i for i in range(2)]))
     parts.append(arr("TWO_BADGE", ["t2_b%d" % i for i in range(2)]))
+    parts.append(arr("TWO_DISC", ["t2_b%dc" % i for i in range(2)]))
     parts.append("")
     parts.append("    /** 동료 7일 (4×1): 4조 × 7일 */")
     parts.append(arr("TEAM_WEEK_DATE", ["tw_d%d" % i for i in range(7)]))
     parts.append(arr("TEAM_WEEK_LETTER", ["tw_l%d" % i for i in range(4)]))
     parts.append(arr("TEAM_WEEK_BADGE", ["tw_b%d_%d" % (t, c) for t in range(4) for c in range(7)]))
+    parts.append(arr("TEAM_WEEK_DISC", ["tw_b%d_%dc" % (t, c) for t in range(4) for c in range(7)]))
     parts.append("")
     parts.append("    /** 동료 한달 (4×4): 4주 블록 × 4조 × 7일 */")
     parts.append(arr("TEAM_MONTH_BLOCK", ["tm_blk%d" % i for i in range(4)]))
@@ -864,11 +961,14 @@ def ids_java():
     parts.append(arr("TEAM_MONTH_LETTER", ["tm_l%d_%d" % (b, t) for b in range(4) for t in range(4)]))
     parts.append(arr("TEAM_MONTH_BADGE",
                      ["tm_b%d_%d_%d" % (b, t, c) for b in range(4) for t in range(4) for c in range(7)]))
+    parts.append(arr("TEAM_MONTH_DISC",
+                     ["tm_b%d_%d_%dc" % (b, t, c) for b in range(4) for t in range(4) for c in range(7)]))
     parts.append("")
     parts.append("    /** 동료 4일 (2×1): 4조 × 4일 */")
     parts.append(arr("TEAM_FOUR_DATE", ["tf_d%d" % i for i in range(4)]))
     parts.append(arr("TEAM_FOUR_LETTER", ["tf_l%d" % i for i in range(4)]))
     parts.append(arr("TEAM_FOUR_BADGE", ["tf_b%d_%d" % (t, c) for t in range(4) for c in range(4)]))
+    parts.append(arr("TEAM_FOUR_DISC", ["tf_b%d_%dc" % (t, c) for t in range(4) for c in range(4)]))
     parts.append("}")
     parts.append("")
     return "\n".join(parts)
@@ -895,6 +995,8 @@ def main():
     check = "--check" in sys.argv
     changed = []
     for path, body in FILES.items():
+        if path.endswith('.xml'):
+            body = wrap_badges(body)
         old = None
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 흰 원 — 위젯이 사용자가 고른 색으로 칠하는 바탕(RemoteViews 의 setColorFilter 용).
+     색을 바꿀 수 없는 shape 의 solid 대신, 흰 색을 칠해 쓰는 방식이라 alpha(가장자리 부드러움)가 그대로 남는다. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#FFFFFFFF" />
+</shape>

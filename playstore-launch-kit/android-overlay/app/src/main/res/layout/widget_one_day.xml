@@ -31,18 +31,29 @@
         android:textColor="@color/widget_dim"
         android:textSize="8sp" />
 
-    <TextView
-        android:id="@+id/od_b"
+    <FrameLayout
         android:layout_width="22dp"
         android:layout_height="22dp"
-        android:layout_marginTop="2dp"
-        android:background="@drawable/w_badge_none"
-        android:gravity="center"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:text="주"
-        android:textColor="@color/widget_text"
-        android:textSize="10sp"
-        android:textStyle="bold" />
+        android:layout_marginTop="2dp">
+
+        <ImageView
+            android:id="@+id/od_bc"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:src="@drawable/w_badge_white" />
+
+        <TextView
+            android:id="@+id/od_b"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="주"
+            android:textColor="@color/widget_text"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </FrameLayout>
 
 </LinearLayout>

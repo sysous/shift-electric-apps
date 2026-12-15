@@ -166,8 +166,8 @@ final class ShiftWidgetUi {
         if (provider == TeamWeekWidgetProvider.class) return teamWeek(context, plan, today, p);
         if (provider == TeamMonthWidgetProvider.class) return teamMonth(context, manager, plan, today, p, widgetId);
         if (provider == TeamFourDayWidgetProvider.class) return teamFourDay(context, plan, today, p);
-        if (provider == ShiftTodayWidgetProvider.class) return legacyToday(context, plan, today);
-        if (provider == ShiftWeekWidgetProvider.class) return legacyWeek(context, manager, widgetId, plan, today);
+        if (provider == ShiftTodayWidgetProvider.class) return legacyToday(context, plan, today, p);
+        if (provider == ShiftWeekWidgetProvider.class) return legacyWeek(context, manager, widgetId, plan, today, p);
         return safeViews(context, FALLBACK);
     }
 
@@ -191,6 +191,7 @@ final class ShiftWidgetUi {
         int[] cellIds = compact ? WidgetIds.SMALL_CELL : WidgetIds.MONTH_CELL;
         int[] dateIds = compact ? WidgetIds.SMALL_DATE : WidgetIds.MONTH_DATE;
         int[] badgeIds = compact ? WidgetIds.SMALL_BADGE : WidgetIds.MONTH_BADGE;
+        int[] discIds = compact ? WidgetIds.SMALL_DISC : WidgetIds.MONTH_DISC;
         int[] rowIds = compact ? WidgetIds.SMALL_ROW : WidgetIds.MONTH_ROW;
 
         int firstDow = first.get(Calendar.DAY_OF_WEEK) - Calendar.SUNDAY;   // 0=일
@@ -201,7 +202,7 @@ final class ShiftWidgetUi {
             int dayNum = i - firstDow + 1;
             Calendar day = ShiftPlan.addDays(first, dayNum - 1);
             boolean inMonth = dayNum >= 1 && dayNum <= days;
-            paintMonthCell(context, v, p, cellIds[i], dateIds[i], badgeIds[i],
+            paintMonthCell(context, v, p, cellIds[i], dateIds[i], badgeIds[i], discIds[i],
                     day, plan.codeAt(day), inMonth, ShiftPlan.sameDay(day, today));
         }
         for (int r = 0; r < 6; r++) {
@@ -211,7 +212,7 @@ final class ShiftWidgetUi {
     }
 
     private static void paintMonthCell(Context context, RemoteViews v, P p, int cellId, int dateId,
-                                       int badgeId, Calendar day, String code, boolean inMonth,
+                                       int badgeId, int discId, Calendar day, String code, boolean inMonth,
                                        boolean isToday) {
         int bg;
         if (!inMonth) bg = R.drawable.w_cell_out;
@@ -225,7 +226,7 @@ final class ShiftWidgetUi {
         if (isToday && inMonth) dateColor = p.text;
         v.setTextColor(dateId, dateColor);
 
-        paintBadge(v, p, badgeId, code, inMonth);
+        paintBadge(v, p, badgeId, discId, code, inMonth);
     }
 
     /* ---------- 3. 일주일 (4×1) ---------- */
@@ -237,7 +238,7 @@ final class ShiftWidgetUi {
             Calendar day = ShiftPlan.addDays(today, i);
             boolean isToday = i == 0;
             paintDayStack(v, p, WidgetIds.WEEK_CELL[i], WidgetIds.WEEK_DATE[i],
-                    WidgetIds.WEEK_DOW[i], WidgetIds.WEEK_BADGE[i],
+                    WidgetIds.WEEK_DOW[i], WidgetIds.WEEK_BADGE[i], WidgetIds.WEEK_DISC[i],
                     day, plan.codeAt(day), isToday);
         }
         return v;
@@ -251,7 +252,7 @@ final class ShiftWidgetUi {
         for (int i = 0; i < 4; i++) {
             Calendar day = ShiftPlan.addDays(today, i);
             paintDayStack(v, p, WidgetIds.FOUR_CELL[i], WidgetIds.FOUR_DATE[i],
-                    WidgetIds.FOUR_DOW[i], WidgetIds.FOUR_BADGE[i],
+                    WidgetIds.FOUR_DOW[i], WidgetIds.FOUR_BADGE[i], WidgetIds.FOUR_DISC[i],
                     day, plan.codeAt(day), i == 0);
         }
         return v;
@@ -265,7 +266,7 @@ final class ShiftWidgetUi {
         for (int i = 0; i < 2; i++) {
             Calendar day = ShiftPlan.addDays(today, i);
             paintDayStack(v, p, WidgetIds.TWO_CELL[i], WidgetIds.TWO_DATE[i],
-                    WidgetIds.TWO_DOW[i], WidgetIds.TWO_BADGE[i],
+                    WidgetIds.TWO_DOW[i], WidgetIds.TWO_BADGE[i], WidgetIds.TWO_DISC[i],
                     day, plan.codeAt(day), i == 0);
         }
         return v;
@@ -281,7 +282,7 @@ final class ShiftWidgetUi {
         v.setTextColor(R.id.od_d, p.text);
         v.setTextViewText(R.id.od_w, ShiftPlan.DOW[today.get(Calendar.DAY_OF_WEEK) - 1]);
         v.setTextColor(R.id.od_w, p.dim);
-        paintBadge(v, p, R.id.od_b, code, true);
+        paintBadge(v, p, R.id.od_b, R.id.od_bc, code, true);
         return v;
     }
 
@@ -297,7 +298,7 @@ final class ShiftWidgetUi {
             v.setTextViewText(WidgetIds.THREE_DATE[i],
                     monthDay(day) + " (" + ShiftPlan.DOW[day.get(Calendar.DAY_OF_WEEK) - 1] + ")");
             v.setTextColor(WidgetIds.THREE_DATE[i], i == 0 ? p.text : dowColor(p, day));
-            paintBadge(v, p, WidgetIds.THREE_BADGE[i], code, true);
+            paintBadge(v, p, WidgetIds.THREE_BADGE[i], WidgetIds.THREE_DISC[i], code, true);
 
             String memo = plan.memoAt(day);
             boolean has = memo != null && memo.trim().length() > 0;
@@ -318,7 +319,8 @@ final class ShiftWidgetUi {
             v.setTextViewText(WidgetIds.TEAM_WEEK_DATE[i], String.valueOf(day.get(Calendar.DAY_OF_MONTH)));
             v.setTextColor(WidgetIds.TEAM_WEEK_DATE[i], isToday ? p.text : dowColor(p, day));
             for (int t = 0; t < 4; t++) {
-                paintBadge(v, p, WidgetIds.TEAM_WEEK_BADGE[t * 7 + i], plan.teamCodeAt(day, t), true);
+                paintBadge(v, p, WidgetIds.TEAM_WEEK_BADGE[t * 7 + i], WidgetIds.TEAM_WEEK_DISC[t * 7 + i],
+                        plan.teamCodeAt(day, t), true);
             }
         }
         paintTeamLetters(v, p, plan, WidgetIds.TEAM_WEEK_LETTER, 0);
@@ -336,7 +338,8 @@ final class ShiftWidgetUi {
             v.setTextViewText(WidgetIds.TEAM_FOUR_DATE[i], String.valueOf(day.get(Calendar.DAY_OF_MONTH)));
             v.setTextColor(WidgetIds.TEAM_FOUR_DATE[i], isToday ? p.text : dowColor(p, day));
             for (int t = 0; t < 4; t++) {
-                paintBadge(v, p, WidgetIds.TEAM_FOUR_BADGE[t * 4 + i], plan.teamCodeAt(day, t), true);
+                paintBadge(v, p, WidgetIds.TEAM_FOUR_BADGE[t * 4 + i], WidgetIds.TEAM_FOUR_DISC[t * 4 + i],
+                        plan.teamCodeAt(day, t), true);
             }
         }
         paintTeamLetters(v, p, plan, WidgetIds.TEAM_FOUR_LETTER, 0);
@@ -375,6 +378,7 @@ final class ShiftWidgetUi {
                 v.setTextColor(id, isToday ? p.text : dowColor(p, day));
                 for (int t = 0; t < 4; t++) {
                     paintBadge(v, p, WidgetIds.TEAM_MONTH_BADGE[(b * 4 + t) * 7 + c],
+                            WidgetIds.TEAM_MONTH_DISC[(b * 4 + t) * 7 + c],
                             plan.teamCodeAt(day, t), true);
                 }
             }
@@ -418,38 +422,58 @@ final class ShiftWidgetUi {
 
     /** 날짜 + 요일 + 뱃지가 세로로 쌓인 칸 (일주일·4일·2일 위젯). */
     private static void paintDayStack(RemoteViews v, P p, int cellId, int dateId, int dowId, int badgeId,
-                                      Calendar day, String code, boolean isToday) {
+                                      int discId, Calendar day, String code, boolean isToday) {
         v.setInt(cellId, "setBackgroundResource",
                 isToday ? R.drawable.w_cell_today : R.drawable.w_cell_none);
         v.setTextViewText(dateId, monthDay(day));
         v.setTextColor(dateId, isToday ? p.text : dowColor(p, day));
         v.setTextViewText(dowId, ShiftPlan.DOW[day.get(Calendar.DAY_OF_WEEK) - 1]);
         v.setTextColor(dowId, isToday ? p.text : p.dim);
-        paintBadge(v, p, badgeId, code, true);
+        paintBadge(v, p, badgeId, discId, code, true);
     }
 
-    /** 근무 코드 뱃지: 주=노란 원, 야=검은 원, 비·휴=주황/산호 글씨, 미지정=숨김 */
-    private static void paintBadge(RemoteViews v, P p, int badgeId, String code, boolean inMonth) {
+    /**
+     * 근무 뱃지.
+     *  - 주·야: 흰 원(ImageView)을 사용자가 고른 색으로 칠하고, 원 안 글자는 대비색으로.
+     *  - 비·휴: 원 없이 고른 색 글씨만(흰 카드에서 잘 보이게 보정된 색).
+     *  - 미지정: 글자를 지우고 원을 투명하게.
+     *
+     * 색칠은 ImageView.setColorFilter(int) — @RemotableViewMethod 라서 RemoteViews 가
+     * 그대로 호출할 수 있다(뷰를 직접 만들 수 없는 위젯에서 색을 바꾸는 방법).
+     */
+    private static void paintBadge(RemoteViews v, P p, int textId, int discId, String code, boolean inMonth) {
         if (code == null || code.length() == 0) {
-            v.setViewVisibility(badgeId, View.GONE);
+            v.setTextViewText(textId, "");
+            if (discId != 0) {
+                try {
+                    v.setInt(discId, "setImageAlpha", 0);
+                } catch (Throwable ignored) {
+                }
+            }
             return;
         }
-        v.setViewVisibility(badgeId, View.VISIBLE);
-        v.setTextViewText(badgeId, code);
-        if (ShiftPlan.DAY.equals(code)) {
-            v.setInt(badgeId, "setBackgroundResource",
-                    inMonth ? R.drawable.w_badge_day : R.drawable.w_badge_day_out);
-            v.setTextColor(badgeId, inMonth ? p.onDay : Color.WHITE);
-        } else if (ShiftPlan.NIGHT.equals(code)) {
-            v.setInt(badgeId, "setBackgroundResource",
-                    inMonth ? R.drawable.w_badge_night : R.drawable.w_badge_day_out);
-            v.setTextColor(badgeId, Color.WHITE);
-        } else if (ShiftPlan.OFF.equals(code)) {
-            v.setInt(badgeId, "setBackgroundResource", R.drawable.w_badge_none);
-            v.setTextColor(badgeId, inMonth ? p.off : p.outOff);
+        v.setTextViewText(textId, code);
+        ShiftColors c = p.sc;
+        int disc = c.discOf(code);
+        if (disc != 0) {
+            int bg = inMonth ? disc : ShiftColors.mix(disc, 0xFFFFFFFF, 0.58f);
+            int ink = inMonth ? c.inkOnDisc(code) : ShiftColors.contrastInk(bg);
+            if (discId != 0) {
+                try {
+                    v.setInt(discId, "setColorFilter", bg);
+                    v.setInt(discId, "setImageAlpha", inMonth ? 255 : 190);
+                } catch (Throwable ignored) {
+                }
+            }
+            v.setTextColor(textId, inMonth ? ink : ShiftColors.withAlpha(ink, 210));
         } else {
-            v.setInt(badgeId, "setBackgroundResource", R.drawable.w_badge_none);
-            v.setTextColor(badgeId, inMonth ? p.rest : p.outOff);
+            if (discId != 0) {
+                try {
+                    v.setInt(discId, "setImageAlpha", 0);
+                } catch (Throwable ignored) {
+                }
+            }
+            v.setTextColor(textId, inMonth ? c.inkOnCard(code) : p.outOff);
         }
     }
 
@@ -481,6 +505,7 @@ final class ShiftWidgetUi {
         int onDay;
         int outText;
         int outOff;
+        ShiftColors sc;
     }
 
     private static P palette(Context context) {
@@ -495,6 +520,12 @@ final class ShiftWidgetUi {
         p.onDay = color(context, R.color.w_badge_day_text);
         p.outText = color(context, R.color.w_out_text);
         p.outOff = color(context, R.color.w_out_off);
+        /* 사용자가 고른 근무 색(앱 → payload → SharedPreferences) */
+        try {
+            p.sc = ShiftColors.load(context);
+        } catch (Throwable t) {
+            p.sc = ShiftColors.defaults();
+        }
         return p;
     }
 
@@ -555,12 +586,12 @@ final class ShiftWidgetUi {
 
     /* ---------- 이전 버전 위젯 (2×2 · 이번 주) ---------- */
 
-    private static RemoteViews legacyToday(Context context, ShiftPlan plan, Calendar today) {
+    private static RemoteViews legacyToday(Context context, ShiftPlan plan, Calendar today, P p) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_shift_today);
         bindTap(context, v);
         String code = plan.codeAt(today);
         v.setTextViewText(R.id.w_code, labelOf(context, code));
-        v.setTextColor(R.id.w_code, codeColor(context, code));
+        v.setTextColor(R.id.w_code, legacyInk(context, p, code));
         v.setTextViewText(R.id.w_date, dateLabel(today));
         v.setTextViewText(R.id.w_next, nextOffLine(plan, today));
 
@@ -586,7 +617,7 @@ final class ShiftWidgetUi {
     };
 
     private static RemoteViews legacyWeek(Context context, AppWidgetManager manager, int widgetId,
-                                          ShiftPlan plan, Calendar today) {
+                                          ShiftPlan plan, Calendar today, P p) {
         boolean tall = isTall(manager, widgetId);
         RemoteViews v = new RemoteViews(context.getPackageName(),
                 tall ? R.layout.widget_shift_week_tall : R.layout.widget_shift_week);
@@ -601,19 +632,27 @@ final class ShiftWidgetUi {
             v.setTextColor(LEGACY_DOW_VIEWS[i],
                     color(context, isToday ? R.color.widget_text : R.color.widget_dim));
             v.setTextViewText(LEGACY_CODE_VIEWS[i], code.length() == 0 ? "·" : code);
+            /* 1.2.1 — 사용자가 고른 색을 그대로 쓴다(흰 카드에서 읽히게 보정한 글자색).
+               알약 배경은 중립색으로 둔다: 색은 글씨에만 칠해서 어떤 색을 골라도 읽힌다. */
             v.setInt(LEGACY_CODE_VIEWS[i], "setBackgroundResource",
-                    isToday ? filledChip(code) : tintedChip(code));
-            v.setTextColor(LEGACY_CODE_VIEWS[i],
-                    isToday ? color(context, R.color.widget_on_accent) : codeColor(context, code));
+                    isToday ? R.drawable.widget_chip_today : R.drawable.widget_chip_none);
+            v.setTextColor(LEGACY_CODE_VIEWS[i], legacyInk(context, p, code));
         }
         if (tall) {
             String code = plan.codeAt(today);
             v.setTextViewText(R.id.w_h_code, labelOf(context, code));
-            v.setTextColor(R.id.w_h_code, codeColor(context, code));
+            v.setTextColor(R.id.w_h_code, legacyInk(context, p, code));
             v.setTextViewText(R.id.w_h_next, nextOffHeadline(plan, today));
             v.setTextViewText(R.id.w_h_nextdate, nextOffDate(plan, today));
         }
         return v;
+    }
+
+    /** 이전 버전 위젯(오늘·이번 주)의 근무 글자색 — 사용자가 고른 색을 흰 카드 위에서 읽히게. */
+    private static int legacyInk(Context context, P p, String code) {
+        if (code == null || code.length() == 0) return color(context, R.color.widget_none);
+        int ink = p != null && p.sc != null ? p.sc.inkOnCard(code) : 0;
+        return ink != 0 ? ink : color(context, R.color.widget_none);
     }
 
     private static boolean isTall(AppWidgetManager manager, int widgetId) {
@@ -650,6 +689,7 @@ final class ShiftWidgetUi {
         return color(context, id);
     }
 
+    /** 이전 알약 drawable — 지금은 쓰지 않지만(1.2.1 부터 색은 사용자가 고름) 남겨 둔다. */
     static int tintedChip(String code) {
         if (ShiftPlan.DAY.equals(code)) return R.drawable.widget_chip_day;
         if (ShiftPlan.NIGHT.equals(code)) return R.drawable.widget_chip_night;

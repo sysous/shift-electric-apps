@@ -42,11 +42,17 @@
     var cfg = null;
     try { cfg = JSON.parse(localStorage.getItem('sc.cfg') || 'null'); } catch (e) { cfg = null; }
 
+    /* 근무 색 — 앱(설정 → 근무 색)이 저장한 sc.colors 를 그대로 넘긴다.
+       네이티브(ShiftColors)가 글자색 대비까지 계산하므로 색 하나만 보내도 된다. */
+    var colors = null;
+    try { colors = JSON.parse(localStorage.getItem('sc.colors') || 'null'); } catch (e) { colors = null; }
+
     var payload = JSON.stringify({
-      v: 1,
+      v: 3,
       cycle: cfg && cfg.cycle ? String(cfg.cycle) : '',
       start: cfg && cfg.start ? String(cfg.start) : '',
       offset: cfg ? (cfg.offset | 0) : 0,
+      colors: colors || undefined,
       overrides: overrides,
       memo: memo
     });

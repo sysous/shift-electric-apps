@@ -22,6 +22,8 @@ public class ShiftWidgetPlugin extends Plugin {
     public void sync(PluginCall call) {
         String payload = call.getString("payload", "");
         ShiftPlan.save(getContext(), payload);
+        /* 근무 색도 함께 저장 — 위젯 12종이 사용자가 고른 색으로 그려진다(1.2.1) */
+        ShiftColors.save(getContext(), payload);
         refreshWidgets();
         call.resolve(new JSObject().put("saved", true));
     }
