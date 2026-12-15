@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 자동 생성: tools/gen-widget-layouts.py (직접 고치지 말고 생성기를 고친다) -->
-<!-- 5. 3일 위젯 (3×2) — 날짜·뱃지 + 앱에서 적은 메모 · v1.3.0 머리줄 -->
+<!-- 5. 3일 위젯 (3×2) — 날짜·뱃지 + 앱에서 적은 메모 · v1.3.1 글자 확대 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -11,8 +11,8 @@
     android:paddingLeft="10dp"
     android:paddingEnd="10dp"
     android:paddingRight="10dp"
-    android:paddingTop="6dp"
-    android:paddingBottom="6dp">
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
 
     <LinearLayout
             android:layout_width="match_parent"
@@ -37,7 +37,7 @@
             android:maxLines="1"
             android:text="2026. 12"
             android:textColor="@color/widget_dim"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
         <ImageView
             android:id="@+id/td_refresh"
@@ -70,12 +70,12 @@
                 android:maxLines="1"
                 android:text="12.15 (화)"
                 android:textColor="@color/widget_text"
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <FrameLayout
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+                android:layout_width="19dp"
+                android:layout_height="19dp"
                 android:layout_marginTop="1dp">
 
                 <ImageView
@@ -94,7 +94,7 @@
                     android:maxLines="1"
                     android:text="주"
                     android:textColor="@color/widget_text"
-                    android:textSize="9sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
@@ -109,7 +109,7 @@
             android:maxLines="2"
             android:text="메모 없음"
             android:textColor="@color/widget_none"
-            android:textSize="10sp" />
+            android:textSize="11sp" />
     </LinearLayout>
 
     <TextView
@@ -138,12 +138,12 @@
                 android:maxLines="1"
                 android:text="12.15 (화)"
                 android:textColor="@color/widget_text"
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <FrameLayout
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+                android:layout_width="19dp"
+                android:layout_height="19dp"
                 android:layout_marginTop="1dp">
 
                 <ImageView
@@ -162,7 +162,7 @@
                     android:maxLines="1"
                     android:text="주"
                     android:textColor="@color/widget_text"
-                    android:textSize="9sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
@@ -177,7 +177,7 @@
             android:maxLines="2"
             android:text="메모 없음"
             android:textColor="@color/widget_none"
-            android:textSize="10sp" />
+            android:textSize="11sp" />
     </LinearLayout>
 
     <TextView
@@ -206,12 +206,12 @@
                 android:maxLines="1"
                 android:text="12.15 (화)"
                 android:textColor="@color/widget_text"
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <FrameLayout
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+                android:layout_width="19dp"
+                android:layout_height="19dp"
                 android:layout_marginTop="1dp">
 
                 <ImageView
@@ -230,7 +230,7 @@
                     android:maxLines="1"
                     android:text="주"
                     android:textColor="@color/widget_text"
-                    android:textSize="9sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
@@ -245,7 +245,7 @@
             android:maxLines="2"
             android:text="메모 없음"
             android:textColor="@color/widget_none"
-            android:textSize="10sp" />
+            android:textSize="11sp" />
     </LinearLayout>
 
 </LinearLayout>

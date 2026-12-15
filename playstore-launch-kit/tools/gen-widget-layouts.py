@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v1.3.0 · 위젯 12종 레이아웃 + id 표(WidgetIds.java) 생성기.
+"""v1.3.1 · 위젯 12종 레이아웃 + id 표(WidgetIds.java) 생성기.
 
 왜 생성기인가
   한달 위젯은 6주 × 7일 = 42칸, 동료 한달 위젯은 4주 블록 × 4조 × 7일 = 112칸이다.
@@ -17,6 +17,12 @@ v1.3.0 에서 달라진 것
   · 한달 칸에 공휴일 이름 자리(wm_h…)와 메모 점(wm_n…)을 추가
   · 칸 내용을 위쪽 정렬 → 주(week) 사이가 시원하게 벌어짐 (행은 layout_weight=1)
   · 오늘 칸은 파스텔 파랑 + 파란 테두리(w_cell_today)
+
+v1.3.1 에서 달라진 것 — 글자·뱃지 한 단계 확대
+  · 12종 모두 날짜·요일·조 이름·메모·뱃지 글자를 +1~2sp, 뱃지 원을 +1~3dp 키웠다.
+  · 키운 만큼 자리를 만들려고 패딩·여백을 조금 줄였고(위젯마다 1~3dp),
+    한달 위젯의 메모 점은 뱃지 아래 줄 → 뱃지와 같은 줄 끝으로 옮겼다(6주 높이 확보).
+  · 공휴일 이름은 칸 폭이 좁아 소폭(+1sp)만 키웠다 — 더 키우면 옆 칸 날짜를 침범한다.
 
 주의: RemoteViews 는 @RemoteView 가 붙은 클래스만 inflate 한다.
       LinearLayout / FrameLayout / TextView / ImageView 만 쓴다(<View>, <Space> 금지).
@@ -257,7 +263,10 @@ def cell_month(pfx, idx, date_size, badge_box, badge_text, badge_txt, hol_size,
                dot_size=None, pad_top="2dp", horizontal=False):
     """한달 달력 한 칸.
 
-    세로형(기본): 날짜(+공휴일 이름) 아래 뱃지, (메모 점) — 참고 디자인처럼 위쪽 정렬.
+    세로형(기본): 날짜(+공휴일 이름) 아래 뱃지, 메모 점은 뱃지 **옆**(오른쪽 끝) — 참고 디자인처럼 위쪽 정렬.
+      v1.3.1: 글자를 키우자 6주가 들어가는 세로 높이가 빠듯해져, 메모 점을 뱃지 아래 줄에서
+      뱃지와 같은 줄 끝으로 옮겼다. 한 줄을 아끼고 그만큼 뱃지·날짜를 키울 자리가 생긴다.
+      (점이 있어도 뱃지는 칸 가운데 그대로 — FrameLayout 에 겹쳐 둔다)
     가로형(작은 한달): 날짜와 뱃지를 한 줄에 둔다 — 3×2 안에 6주가 들어가야 해서 세로를 아낀다.
     """
     date_line = (
@@ -292,34 +301,40 @@ def cell_month(pfx, idx, date_size, badge_box, badge_text, badge_txt, hol_size,
         '                </LinearLayout>\n'
         % (pfx, idx, date_size, pfx, idx, hol_size))
 
-    badge_block = (
-        '                <TextView\n'
-        '                    android:id="@+id/%s_b%d"\n'
-        '                    android:layout_width="%s"\n'
-        '                    android:layout_height="%s"\n'
-        '                    android:background="@drawable/w_badge_none"\n'
-        '                    android:gravity="center"\n'
-        '                    android:includeFontPadding="false"\n'
-        '                    android:maxLines="1"\n'
-        '                    android:text="%s"\n'
-        '                    android:textColor="@color/widget_text"\n'
-        '                    android:textSize="%s"\n'
-        '                    android:textStyle="bold" />\n'
-        % (pfx, idx, badge_box, badge_box, badge_txt, badge_text))
+    def badge_tv(indent, gravity=None):
+        head = ('%s<TextView\n'
+                '%s    android:id="@+id/%s_b%d"\n'
+                '%s    android:layout_width="%s"\n'
+                '%s    android:layout_height="%s"\n'
+                % (indent, indent, pfx, idx, indent, badge_box, indent, badge_box))
+        if gravity:
+            head += '%s    android:layout_gravity="%s"\n' % (indent, gravity)
+        tail = ('%s    android:background="@drawable/w_badge_none"\n'
+                '%s    android:gravity="center"\n'
+                '%s    android:includeFontPadding="false"\n'
+                '%s    android:maxLines="1"\n'
+                '%s    android:text="%s"\n'
+                '%s    android:textColor="@color/widget_text"\n'
+                '%s    android:textSize="%s"\n'
+                '%s    android:textStyle="bold" />\n'
+                % (indent, indent, indent, indent, indent, badge_txt, indent, indent,
+                   badge_text, indent))
+        return head + tail
 
-    dot = ''
-    if dot_size:
-        dot = ('                <TextView\n'
-               '                    android:id="@+id/%s_n%d"\n'
-               '                    android:layout_width="wrap_content"\n'
-               '                    android:layout_height="wrap_content"\n'
-               '                    android:includeFontPadding="false"\n'
-               '                    android:maxLines="1"\n'
-               '                    android:text="\\u2022"\n'
-               '                    android:textColor="@color/w_dot"\n'
-               '                    android:textSize="%s"\n'
-               '                    android:visibility="invisible" />\n'
-               % (pfx, idx, dot_size))
+    def dot_tv(indent):
+        return ('%s<TextView\n'
+                '%s    android:id="@+id/%s_n%d"\n'
+                '%s    android:layout_width="wrap_content"\n'
+                '%s    android:layout_height="wrap_content"\n'
+                '%s    android:layout_gravity="center_vertical|end"\n'
+                '%s    android:includeFontPadding="false"\n'
+                '%s    android:maxLines="1"\n'
+                '%s    android:text="\\u2022"\n'
+                '%s    android:textColor="@color/w_dot"\n'
+                '%s    android:textSize="%s"\n'
+                '%s    android:visibility="invisible" />\n'
+                % (indent, indent, pfx, idx, indent, indent, indent, indent, indent, indent,
+                   indent, indent, dot_size, indent))
 
     if horizontal:
         inner = ('            <LinearLayout\n'
@@ -330,12 +345,20 @@ def cell_month(pfx, idx, date_size, badge_box, badge_text, badge_txt, hol_size,
                  '                android:gravity="center"\n'
                  '                android:orientation="horizontal">\n'
                  '\n'
-                 + date_line + '\n' + badge_block + '            </LinearLayout>\n')
+                 + date_line + '\n' + badge_tv('                ')
+                 + '            </LinearLayout>\n')
     else:
-        badge_block = badge_block.replace(
-            '                    android:layout_height="%s"\n' % badge_box,
-            '                    android:layout_height="%s"\n'
-            '                    android:layout_marginTop="2dp"\n' % badge_box, 1)
+        # 뱃지 줄 — 뱃지는 칸 가운데, 메모 점은 오른쪽 끝(점이 있어도 뱃지가 밀리지 않는다)
+        row = ['                <FrameLayout\n'
+               '                    android:layout_width="match_parent"\n'
+               '                    android:layout_height="%s"\n'
+               '                    android:clipChildren="false"\n'
+               '                    android:clipToPadding="false">\n'
+               '\n' % badge_box,
+               badge_tv('                    ', 'center')]
+        if dot_size:
+            row.append('\n' + dot_tv('                    '))
+        row.append('                </FrameLayout>\n')
         inner = ('            <LinearLayout\n'
                  '                android:layout_width="match_parent"\n'
                  '                android:layout_height="wrap_content"\n'
@@ -345,7 +368,7 @@ def cell_month(pfx, idx, date_size, badge_box, badge_text, badge_txt, hol_size,
                  '                android:orientation="vertical"\n'
                  '                android:paddingTop="%s">\n'
                  '\n' % pad_top
-                 + date_line + '\n' + badge_block + dot
+                 + date_line + '\n' + ''.join(row)
                  + '            </LinearLayout>\n')
 
     return (
@@ -368,7 +391,7 @@ def month_layout(pfx, date_size, badge_box, badge_text, badge_txt, pad, title_si
                  icon_pad, dow_size, chev_size, hol_size, dot_size=None, head_h="26dp",
                  pad_top="2dp", horizontal=False):
     out = [HEAD,
-           '<!-- 한달 달력 (6주 고정 · 남는 줄은 코드에서 GONE) · v1.3.0 머리줄/공휴일/오늘 테두리 -->\n',
+           '<!-- 한달 달력 (6주 고정 · 남는 줄은 코드에서 GONE) · v1.3.1 글자 확대 -->\n',
            root(pfx, '\n    android:padding="%s"' % pad)]
     out.append('\n' + header_hero(pfx, title_size, icon_box, icon_pad, chev_size, head_h))
     # 요일 줄
@@ -414,9 +437,9 @@ def month_layout(pfx, date_size, badge_box, badge_text, badge_txt, pad, title_si
 # ---------- 3. 일주일 (4×1) ----------
 def week7_layout():
     out = [HEAD,
-           '<!-- 3. 일주일 위젯 (4×1) — 오늘부터 7일 · v1.3.0 머리줄 -->\n',
-           root(None, '\n    android:padding="5dp"')]
-    out.append('\n' + header_mid('w7', '10sp', '20dp', '3dp', '20dp'))
+           '<!-- 3. 일주일 위젯 (4×1) — 오늘부터 7일 · v1.3.1 글자 확대 -->\n',
+           root(None, '\n    android:padding="4dp"')]
+    out.append('\n' + header_mid('w7', '11sp', '20dp', '3dp', '20dp'))
     out.append('\n    <LinearLayout\n'
                '        android:layout_width="match_parent"\n'
                '        android:layout_height="0dp"\n'
@@ -436,7 +459,7 @@ def week7_layout():
                    '            android:layout_height="wrap_content"\n'
                    '            android:gravity="center_horizontal"\n'
                    '            android:orientation="vertical"\n'
-                   '            android:paddingTop="2dp">\n'
+                   '            android:paddingTop="0dp">\n'
                    '\n'
                    '            <TextView\n'
                    '                android:id="@+id/w7_d%d"\n'
@@ -446,7 +469,7 @@ def week7_layout():
                    '                android:maxLines="1"\n'
                    '                android:text="12.15"\n'
                    '                android:textColor="@color/widget_text"\n'
-                   '                android:textSize="9sp"\n'
+                   '                android:textSize="10.5sp"\n'
                    '                android:textStyle="bold" />\n'
                    '\n'
                    '            <TextView\n'
@@ -457,20 +480,20 @@ def week7_layout():
                    '                android:maxLines="1"\n'
                    '                android:text="화"\n'
                    '                android:textColor="@color/widget_dim"\n'
-                   '                android:textSize="8sp" />\n'
+                   '                android:textSize="8.5sp" />\n'
                    '\n'
                    '            <TextView\n'
                    '                android:id="@+id/w7_b%d"\n'
-                   '                android:layout_width="20dp"\n'
-                   '                android:layout_height="20dp"\n'
-                   '                android:layout_marginTop="1dp"\n'
+                   '                android:layout_width="21dp"\n'
+                   '                android:layout_height="21dp"\n'
+                   '                android:layout_marginTop="0.5dp"\n'
                    '                android:background="@drawable/w_badge_none"\n'
                    '                android:gravity="center"\n'
                    '                android:includeFontPadding="false"\n'
                    '                android:maxLines="1"\n'
                    '                android:text="주"\n'
                    '                android:textColor="@color/widget_text"\n'
-                   '                android:textSize="9sp"\n'
+                   '                android:textSize="10sp"\n'
                    '                android:textStyle="bold" />\n'
                    '        </LinearLayout>\n'
                    '    </FrameLayout>\n' % (i, i, i, i))
@@ -540,9 +563,9 @@ def day_cell(pfx, idx, date_size, dow_size, badge_size, badge_size_txt, pad_v):
 
 def four_day_layout():
     out = [HEAD,
-           '<!-- 4. 4일 위젯 (2×2) — 오늘 + 3일 · v1.3.0 머리줄 -->\n',
-           root(None, '\n    android:padding="5dp"')]
-    out.append('\n' + header_mid('fd', '10sp', '20dp', '3dp', '20dp'))
+           '<!-- 4. 4일 위젯 (2×2) — 오늘 + 3일 · v1.3.1 글자 확대 -->\n',
+           root(None, '\n    android:padding="4dp"')]
+    out.append('\n' + header_mid('fd', '11sp', '20dp', '3dp', '20dp'))
     for r in range(2):
         out.append('\n    <LinearLayout\n'
                    '        android:layout_width="match_parent"\n'
@@ -551,7 +574,7 @@ def four_day_layout():
                    '        android:baselineAligned="false"\n'
                    '        android:orientation="horizontal">\n')
         for c in range(2):
-            out.append(day_cell("fd", r * 2 + c, "10sp", "7sp", "22dp", "10sp", "1dp"))
+            out.append(day_cell("fd", r * 2 + c, "12sp", "8.5sp", "24dp", "11.5sp", "1dp"))
         out.append('    </LinearLayout>\n')
     out.append('\n</LinearLayout>\n')
     return "".join(out)
@@ -559,8 +582,8 @@ def four_day_layout():
 
 def two_day_layout():
     out = [HEAD,
-           '<!-- 6. 2일 위젯 (2×1) — 오늘 + 내일 · v1.3.0 작은 머리줄 ⚙ ↻ -->\n',
-           root(None, '\n    android:padding="3dp"')]
+           '<!-- 6. 2일 위젯 (2×1) — 오늘 + 내일 · v1.3.1 글자 확대 -->\n',
+           root(None, '\n    android:padding="2dp"')]
     out.append('\n' + header_mini('t2', '18dp', '2dp', '18dp'))
     out.append('\n    <LinearLayout\n'
                '        android:layout_width="match_parent"\n'
@@ -569,7 +592,7 @@ def two_day_layout():
                '        android:baselineAligned="false"\n'
                '        android:orientation="horizontal">\n')
     for c in range(2):
-        out.append(day_cell("t2", c, "9sp", "7sp", "18dp", "8sp", "0dp"))
+        out.append(day_cell("t2", c, "10.5sp", "8sp", "20dp", "9.5sp", "0dp"))
     out.append('    </LinearLayout>\n')
     out.append('\n</LinearLayout>\n')
     return "".join(out)
@@ -577,8 +600,8 @@ def two_day_layout():
 
 def one_day_layout():
     out = [HEAD,
-           '<!-- 7. 하루 위젯 (1×1) — 오늘 하루만 · v1.3.0 모서리 ⚙ ↻ -->\n',
-           root(None, '\n    android:padding="3dp"')]
+           '<!-- 7. 하루 위젯 (1×1) — 오늘 하루만 · v1.3.1 글자 확대 -->\n',
+           root(None, '\n    android:padding="2dp"')]
     out.append('\n' + header_mini('od', '16dp', '1dp', '16dp'))
     out.append('\n    <LinearLayout\n'
                '        android:layout_width="match_parent"\n'
@@ -595,7 +618,7 @@ def one_day_layout():
                '            android:maxLines="1"\n'
                '            android:text="12.15"\n'
                '            android:textColor="@color/widget_text"\n'
-               '            android:textSize="11sp"\n'
+               '            android:textSize="13sp"\n'
                '            android:textStyle="bold" />\n'
                '\n'
                '        <TextView\n'
@@ -606,12 +629,12 @@ def one_day_layout():
                '            android:maxLines="1"\n'
                '            android:text="화"\n'
                '            android:textColor="@color/widget_dim"\n'
-               '            android:textSize="8sp" />\n'
+               '            android:textSize="9sp" />\n'
                '\n'
                '        <TextView\n'
                '            android:id="@+id/od_b"\n'
-               '            android:layout_width="20dp"\n'
-               '            android:layout_height="20dp"\n'
+               '            android:layout_width="21dp"\n'
+               '            android:layout_height="21dp"\n'
                '            android:layout_marginTop="1dp"\n'
                '            android:background="@drawable/w_badge_none"\n'
                '            android:gravity="center"\n'
@@ -619,7 +642,7 @@ def one_day_layout():
                '            android:maxLines="1"\n'
                '            android:text="주"\n'
                '            android:textColor="@color/widget_text"\n'
-               '            android:textSize="10sp"\n'
+               '            android:textSize="11sp"\n'
                '            android:textStyle="bold" />\n'
                '    </LinearLayout>\n')
     out.append('\n</LinearLayout>\n')
@@ -629,14 +652,14 @@ def one_day_layout():
 # ---------- 5. 3일 + 메모 (3×2) ----------
 def three_day_layout():
     out = [HEAD,
-           '<!-- 5. 3일 위젯 (3×2) — 날짜·뱃지 + 앱에서 적은 메모 · v1.3.0 머리줄 -->\n',
+           '<!-- 5. 3일 위젯 (3×2) — 날짜·뱃지 + 앱에서 적은 메모 · v1.3.1 글자 확대 -->\n',
            root(None, '\n    android:paddingStart="10dp"'
                       '\n    android:paddingLeft="10dp"'
                       '\n    android:paddingEnd="10dp"'
                       '\n    android:paddingRight="10dp"'
-                      '\n    android:paddingTop="6dp"'
-                      '\n    android:paddingBottom="6dp"')]
-    out.append('\n' + header_mid('td', '10sp', '20dp', '2dp', '20dp'))
+                      '\n    android:paddingTop="4dp"'
+                      '\n    android:paddingBottom="4dp"')]
+    out.append('\n' + header_mid('td', '11sp', '20dp', '2dp', '20dp'))
     for i in range(3):
         out.append('\n    <LinearLayout\n'
                    '        android:layout_width="match_parent"\n'
@@ -659,13 +682,13 @@ def three_day_layout():
                    '                android:maxLines="1"\n'
                    '                android:text="12.15 (화)"\n'
                    '                android:textColor="@color/widget_text"\n'
-                   '                android:textSize="11sp"\n'
+                   '                android:textSize="12sp"\n'
                    '                android:textStyle="bold" />\n'
                    '\n'
                    '            <TextView\n'
                    '                android:id="@+id/td_b%d"\n'
-                   '                android:layout_width="18dp"\n'
-                   '                android:layout_height="18dp"\n'
+                   '                android:layout_width="19dp"\n'
+                   '                android:layout_height="19dp"\n'
                    '                android:layout_marginTop="1dp"\n'
                    '                android:background="@drawable/w_badge_none"\n'
                    '                android:gravity="center"\n'
@@ -673,7 +696,7 @@ def three_day_layout():
                    '                android:maxLines="1"\n'
                    '                android:text="주"\n'
                    '                android:textColor="@color/widget_text"\n'
-                   '                android:textSize="9sp"\n'
+                   '                android:textSize="10sp"\n'
                    '                android:textStyle="bold" />\n'
                    '        </LinearLayout>\n'
                    '\n'
@@ -687,7 +710,7 @@ def three_day_layout():
                    '            android:maxLines="2"\n'
                    '            android:text="메모 없음"\n'
                    '            android:textColor="@color/widget_none"\n'
-                   '            android:textSize="10sp" />\n'
+                   '            android:textSize="11sp" />\n'
                    '    </LinearLayout>\n' % (i, i, i))
         if i < 2:
             out.append('\n    <TextView\n'
@@ -701,25 +724,25 @@ def three_day_layout():
 # ---------- 8. 동료 7일 (4×2) ----------
 def team_week_layout():
     out = [HEAD,
-           '<!-- 8. 동료 7일 위젯 (4×2) — A·B·C·D조 × 오늘부터 7일 · v1.3.0 머리줄 -->\n',
+           '<!-- 8. 동료 7일 위젯 (4×2) — A·B·C·D조 × 오늘부터 7일 · v1.3.1 글자 확대 -->\n',
            root(None, '\n    android:paddingStart="6dp"'
                       '\n    android:paddingLeft="6dp"'
                       '\n    android:paddingEnd="6dp"'
                       '\n    android:paddingRight="6dp"'
-                      '\n    android:paddingTop="4dp"'
-                      '\n    android:paddingBottom="5dp"')]
-    out.append('\n' + header_mid('tw', '10sp', '20dp', '2dp', '20dp'))
+                      '\n    android:paddingTop="3dp"'
+                      '\n    android:paddingBottom="4dp"')]
+    out.append('\n' + header_mid('tw', '11sp', '20dp', '2dp', '20dp'))
     out.append('\n    <LinearLayout\n'
                '        android:layout_width="match_parent"\n'
                '        android:layout_height="wrap_content"\n'
                '        android:orientation="horizontal">\n'
                '\n'
                '        <TextView\n'
-               '            android:layout_width="14dp"\n'
+               '            android:layout_width="15dp"\n'
                '            android:layout_height="wrap_content"\n'
                '            android:includeFontPadding="false"\n'
                '            android:text=""\n'
-               '            android:textSize="7sp" />\n')
+               '            android:textSize="8.5sp" />\n')
     for i in range(7):
         out.append('\n        <TextView\n'
                    '            android:id="@+id/tw_d%d"\n'
@@ -731,7 +754,7 @@ def team_week_layout():
                    '            android:maxLines="1"\n'
                    '            android:text="12.15"\n'
                    '            android:textColor="@color/widget_dim"\n'
-                   '            android:textSize="7sp" />\n' % i)
+                   '            android:textSize="8.5sp" />\n' % i)
     out.append('    </LinearLayout>\n')
     for t in range(4):
         out.append('\n    <LinearLayout\n'
@@ -743,14 +766,14 @@ def team_week_layout():
                    '\n'
                    '        <TextView\n'
                    '            android:id="@+id/tw_l%d"\n'
-                   '            android:layout_width="14dp"\n'
+                   '            android:layout_width="15dp"\n'
                    '            android:layout_height="match_parent"\n'
                    '            android:background="@drawable/w_cell_none"\n'
                    '            android:gravity="center"\n'
                    '            android:includeFontPadding="false"\n'
                    '            android:text="A"\n'
                    '            android:textColor="@color/widget_dim"\n'
-                   '            android:textSize="8sp"\n'
+                   '            android:textSize="9.5sp"\n'
                    '            android:textStyle="bold" />\n' % t)
         for c in range(7):
             out.append('\n        <FrameLayout\n'
@@ -760,8 +783,8 @@ def team_week_layout():
                        '\n'
                        '            <TextView\n'
                        '                android:id="@+id/tw_b%d_%d"\n'
-                       '                android:layout_width="17dp"\n'
-                       '                android:layout_height="17dp"\n'
+                       '                android:layout_width="19dp"\n'
+                       '                android:layout_height="19dp"\n'
                        '                android:layout_gravity="center"\n'
                        '                android:background="@drawable/w_badge_none"\n'
                        '                android:gravity="center"\n'
@@ -769,7 +792,7 @@ def team_week_layout():
                        '                android:maxLines="1"\n'
                        '                android:text="주"\n'
                        '                android:textColor="@color/widget_text"\n'
-                       '                android:textSize="9sp"\n'
+                       '                android:textSize="10sp"\n'
                        '                android:textStyle="bold" />\n'
                        '        </FrameLayout>\n' % (t, c))
         out.append('    </LinearLayout>\n')
@@ -780,14 +803,14 @@ def team_week_layout():
 # ---------- 9. 동료 한달 (4×4) ----------
 def team_month_layout(blocks=4):
     out = [HEAD,
-           '<!-- 9. 동료 한달 위젯 (4×4) — A·B·C·D조 × 주 단위 달력 · v1.3.0 머리줄 -->\n',
+           '<!-- 9. 동료 한달 위젯 (4×4) — A·B·C·D조 × 주 단위 달력 · v1.3.1 글자 확대 -->\n',
            root(None, '\n    android:paddingStart="7dp"'
                       '\n    android:paddingLeft="7dp"'
                       '\n    android:paddingEnd="7dp"'
                       '\n    android:paddingRight="7dp"'
                       '\n    android:paddingTop="4dp"'
                       '\n    android:paddingBottom="6dp"')]
-    out.append('\n' + header_hero('tm', '14sp', '26dp', '5dp', '12sp', '26dp'))
+    out.append('\n' + header_hero('tm', '15.5sp', '26dp', '5dp', '13sp', '26dp'))
     for b in range(blocks):
         mt = "2dp" if b == 0 else "5dp"
         out.append('\n    <LinearLayout\n'
@@ -804,11 +827,11 @@ def team_month_layout(blocks=4):
                    '            android:orientation="horizontal">\n'
                    '\n'
                    '            <TextView\n'
-                   '                android:layout_width="14dp"\n'
+                   '                android:layout_width="15dp"\n'
                    '                android:layout_height="wrap_content"\n'
                    '                android:includeFontPadding="false"\n'
                    '                android:text=""\n'
-                   '                android:textSize="7sp" />\n' % (b, mt))
+                   '                android:textSize="8.5sp" />\n' % (b, mt))
         for c in range(7):
             out.append('\n            <TextView\n'
                        '                android:id="@+id/tm_d%d_%d"\n'
@@ -820,7 +843,7 @@ def team_month_layout(blocks=4):
                        '                android:maxLines="1"\n'
                        '                android:text="1"\n'
                        '                android:textColor="@color/widget_dim"\n'
-                       '                android:textSize="7sp" />\n' % (b, c))
+                       '                android:textSize="8.5sp" />\n' % (b, c))
         out.append('        </LinearLayout>\n')
         for t in range(4):
             out.append('\n        <LinearLayout\n'
@@ -832,14 +855,14 @@ def team_month_layout(blocks=4):
                        '\n'
                        '            <TextView\n'
                        '                android:id="@+id/tm_l%d_%d"\n'
-                       '                android:layout_width="14dp"\n'
+                       '                android:layout_width="15dp"\n'
                        '                android:layout_height="match_parent"\n'
                        '                android:background="@drawable/w_cell_none"\n'
                        '                android:gravity="center"\n'
                        '                android:includeFontPadding="false"\n'
                        '                android:text="A"\n'
                        '                android:textColor="@color/widget_dim"\n'
-                       '                android:textSize="8sp"\n'
+                       '                android:textSize="9.5sp"\n'
                        '                android:textStyle="bold" />\n' % (b, t))
             for c in range(7):
                 out.append('\n            <FrameLayout\n'
@@ -849,8 +872,8 @@ def team_month_layout(blocks=4):
                            '\n'
                            '                <TextView\n'
                            '                    android:id="@+id/tm_b%d_%d_%d"\n'
-                           '                    android:layout_width="16dp"\n'
-                           '                    android:layout_height="16dp"\n'
+                           '                    android:layout_width="17.5dp"\n'
+                           '                    android:layout_height="17.5dp"\n'
                            '                    android:layout_gravity="center"\n'
                            '                    android:background="@drawable/w_badge_none"\n'
                            '                    android:gravity="center"\n'
@@ -858,7 +881,7 @@ def team_month_layout(blocks=4):
                            '                    android:maxLines="1"\n'
                            '                    android:text="주"\n'
                            '                    android:textColor="@color/widget_text"\n'
-                           '                    android:textSize="8sp"\n'
+                           '                    android:textSize="9sp"\n'
                            '                    android:textStyle="bold" />\n'
                            '            </FrameLayout>\n' % (b, t, c))
             out.append('        </LinearLayout>\n')
@@ -870,25 +893,25 @@ def team_month_layout(blocks=4):
 # ---------- 10. 동료 4일 (2×2) ----------
 def team_four_layout():
     out = [HEAD,
-           '<!-- 10. 동료 4일 위젯 (2×2) — A·B·C·D조 × 오늘부터 4일 · v1.3.0 머리줄 -->\n',
+           '<!-- 10. 동료 4일 위젯 (2×2) — A·B·C·D조 × 오늘부터 4일 · v1.3.1 글자 확대 -->\n',
            root(None, '\n    android:paddingStart="5dp"'
                       '\n    android:paddingLeft="5dp"'
                       '\n    android:paddingEnd="5dp"'
                       '\n    android:paddingRight="5dp"'
                       '\n    android:paddingTop="3dp"'
                       '\n    android:paddingBottom="4dp"')]
-    out.append('\n' + header_mid('tf', '9sp', '18dp', '2dp', '18dp'))
+    out.append('\n' + header_mid('tf', '10sp', '18dp', '2dp', '18dp'))
     out.append('\n    <LinearLayout\n'
                '        android:layout_width="match_parent"\n'
                '        android:layout_height="wrap_content"\n'
                '        android:orientation="horizontal">\n'
                '\n'
                '        <TextView\n'
-               '            android:layout_width="12dp"\n'
+               '            android:layout_width="13dp"\n'
                '            android:layout_height="wrap_content"\n'
                '            android:includeFontPadding="false"\n'
                '            android:text=""\n'
-               '            android:textSize="7sp" />\n')
+               '            android:textSize="8sp" />\n')
     for c in range(4):
         out.append('\n        <TextView\n'
                    '            android:id="@+id/tf_d%d"\n'
@@ -900,7 +923,7 @@ def team_four_layout():
                    '            android:maxLines="1"\n'
                    '            android:text="12.15"\n'
                    '            android:textColor="@color/widget_dim"\n'
-                   '            android:textSize="7sp" />\n' % c)
+                   '            android:textSize="8sp" />\n' % c)
     out.append('    </LinearLayout>\n')
     for t in range(4):
         out.append('\n    <LinearLayout\n'
@@ -912,14 +935,14 @@ def team_four_layout():
                    '\n'
                    '        <TextView\n'
                    '            android:id="@+id/tf_l%d"\n'
-                   '            android:layout_width="12dp"\n'
+                   '            android:layout_width="13dp"\n'
                    '            android:layout_height="match_parent"\n'
                    '            android:background="@drawable/w_cell_none"\n'
                    '            android:gravity="center"\n'
                    '            android:includeFontPadding="false"\n'
                    '            android:text="A"\n'
                    '            android:textColor="@color/widget_dim"\n'
-                   '            android:textSize="7sp"\n'
+                   '            android:textSize="8.5sp"\n'
                    '            android:textStyle="bold" />\n' % t)
         for c in range(4):
             out.append('\n        <FrameLayout\n'
@@ -929,8 +952,8 @@ def team_four_layout():
                        '\n'
                        '            <TextView\n'
                        '                android:id="@+id/tf_b%d_%d"\n'
-                       '                android:layout_width="16dp"\n'
-                       '                android:layout_height="16dp"\n'
+                       '                android:layout_width="18dp"\n'
+                       '                android:layout_height="18dp"\n'
                        '                android:layout_gravity="center"\n'
                        '                android:background="@drawable/w_badge_none"\n'
                        '                android:gravity="center"\n'
@@ -938,7 +961,7 @@ def team_four_layout():
                        '                android:maxLines="1"\n'
                        '                android:text="주"\n'
                        '                android:textColor="@color/widget_text"\n'
-                       '                android:textSize="8sp"\n'
+                       '                android:textSize="9.5sp"\n'
                        '                android:textStyle="bold" />\n'
                        '        </FrameLayout>\n' % (t, c))
         out.append('    </LinearLayout>\n')
@@ -968,7 +991,7 @@ def ids_java():
              " * 위젯 레이아웃의 뷰 id 표. tools/gen-widget-layouts.py 가 생성한다(직접 고치지 말 것).",
              " * RemoteViews 는 코드로 뷰를 만들 수 없어서, 칸마다 미리 만든 뷰를 id 로 채운다.",
              " *",
-             " * v1.3.0 — 머리줄(⚙ · 제목 · ↻), 공휴일 이름, 메모 점 id 가 붙었다.",
+             " * v1.3.0 — 머리줄(⚙ · 제목 · ↻), 공휴일 이름, 메모 점 id 가 붙었다(모양은 v1.3.1 에서 확대).",
              " *  HEAD_* 배열 순서: { 설정, 새로고침, (‹), 제목, (›) } — 코드에서 같은 순서로 쓴다.",
              " */",
              "final class WidgetIds {",
@@ -1061,11 +1084,11 @@ def ids_java():
 
 FILES = {
     os.path.join(LAYOUT, "widget_month.xml"):
-        month_layout("wm", "9.5sp", "15dp", "7.5sp", "주", "8dp", "17sp", "26dp", "4dp",
-                     "9sp", "15sp", "6sp", dot_size="7sp", head_h="28dp", pad_top="2dp"),
+        month_layout("wm", "11.5sp", "20dp", "10.5sp", "주", "7dp", "18.5sp", "28dp", "4dp",
+                     "10sp", "16sp", "6.5sp", dot_size="8sp", head_h="28dp", pad_top="1dp"),
     os.path.join(LAYOUT, "widget_month_small.xml"):
-        month_layout("sm", "6sp", "7dp", "5sp", "주", "3dp", "11sp", "18dp", "2dp",
-                     "6sp", "10sp", "4.5sp", dot_size=None, head_h="18dp", pad_top="1dp",
+        month_layout("sm", "7.5sp", "8.5dp", "6.5sp", "주", "3dp", "12sp", "18dp", "2dp",
+                     "7sp", "11sp", "5.5sp", dot_size=None, head_h="18dp", pad_top="1dp",
                      horizontal=True),
     os.path.join(LAYOUT, "widget_week7.xml"): week7_layout(),
     os.path.join(LAYOUT, "widget_four_day.xml"): four_day_layout(),

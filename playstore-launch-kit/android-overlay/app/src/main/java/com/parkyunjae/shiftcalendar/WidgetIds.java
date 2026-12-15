@@ -4,7 +4,7 @@ package com.parkyunjae.shiftcalendar;
  * 위젯 레이아웃의 뷰 id 표. tools/gen-widget-layouts.py 가 생성한다(직접 고치지 말 것).
  * RemoteViews 는 코드로 뷰를 만들 수 없어서, 칸마다 미리 만든 뷰를 id 로 채운다.
  *
- * v1.3.0 — 머리줄(⚙ · 제목 · ↻), 공휴일 이름, 메모 점 id 가 붙었다.
+ * v1.3.0 — 머리줄(⚙ · 제목 · ↻), 공휴일 이름, 메모 점 id 가 붙었다(모양은 v1.3.1 에서 확대).
  *  HEAD_* 배열 순서: { 설정, 새로고침, (‹), 제목, (›) } — 코드에서 같은 순서로 쓴다.
  */
 final class WidgetIds {

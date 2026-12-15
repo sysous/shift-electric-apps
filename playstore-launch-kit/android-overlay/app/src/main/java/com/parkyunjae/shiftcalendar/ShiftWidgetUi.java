@@ -492,8 +492,12 @@ final class ShiftWidgetUi {
             }
         } catch (Throwable ignored) {
         }
-        if (h >= 330) return 4;
-        if (h >= 250) return 3;
+        /* 한 블록(1주)에 날짜줄 + 4조 줄이 들어가야 한다.
+           v1.3.1 에서 뱃지를 16 → 17.5dp, 날짜를 7 → 8.5sp 로 키워 블록 하나에 약 80dp 가 필요하다
+           (날짜줄 10dp + 4 × 17.5dp). 그래서 주 수를 고르는 높이 기준도 그만큼 올렸다 —
+           예전 값(330/250)으로 두면 4주를 그릴 때 뱃지 아래가 잘린다. */
+        if (h >= 365) return 4;
+        if (h >= 285) return 3;
         return 2;
     }
 

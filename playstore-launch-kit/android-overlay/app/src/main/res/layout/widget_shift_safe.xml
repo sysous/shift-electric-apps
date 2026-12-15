@@ -27,7 +27,7 @@
         android:maxLines="1"
         android:text="교대근무표"
         android:textColor="@color/widget_text"
-        android:textSize="14sp" />
+        android:textSize="15sp" />
 
     <TextView
         android:id="@+id/w_safe_body"
@@ -37,6 +37,6 @@
         android:maxLines="2"
         android:text="불러오는 중…"
         android:textColor="@color/widget_dim"
-        android:textSize="11sp" />
+        android:textSize="12sp" />
 
 </LinearLayout>

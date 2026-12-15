@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 2×2 — 오늘 근무 · 날짜 · 다음 비번 · v1.3.0 머리줄 ⚙ · 오늘 · ↻ -->
+<!-- 2×2 — 오늘 근무 · 날짜 · 다음 비번 · v1.3.1 글자 확대 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -10,8 +10,8 @@
     android:paddingLeft="15dp"
     android:paddingEnd="15dp"
     android:paddingRight="15dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="13dp">
+    android:paddingTop="6dp"
+    android:paddingBottom="9dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -39,7 +39,7 @@
             android:maxLines="1"
             android:text="@string/widget_head_today"
             android:textColor="@color/widget_dim"
-            android:textSize="10sp" />
+            android:textSize="12sp" />
 
         <ImageView
             android:id="@+id/ls_refresh"
@@ -61,7 +61,7 @@
         android:maxLines="1"
         android:text="주간"
         android:textColor="@color/widget_day"
-        android:textSize="26sp" />
+        android:textSize="28sp" />
 
     <TextView
         android:id="@+id/w_date"
@@ -72,19 +72,19 @@
         android:maxLines="1"
         android:text="12월 15일 화"
         android:textColor="@color/widget_dim"
-        android:textSize="11sp" />
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/w_memo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="7dp"
+        android:layout_marginTop="5dp"
         android:ellipsize="end"
         android:includeFontPadding="false"
         android:maxLines="2"
         android:text=""
         android:textColor="@color/widget_none"
-        android:textSize="10sp" />
+        android:textSize="11sp" />
 
     <!-- RemoteViews 는 @RemoteView 가 붙은 클래스만 inflate 한다.
          android.view.View 는 그 목록에 없어서 <View> 를 쓰면 런처에서
@@ -98,7 +98,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginBottom="7dp"
+        android:layout_marginBottom="5dp"
         android:background="@color/widget_line" />
 
     <TextView
@@ -109,6 +109,6 @@
         android:maxLines="2"
         android:text="다음 비번 D-2 · 12/17 목"
         android:textColor="@color/widget_dim"
-        android:textSize="10sp" />
+        android:textSize="11sp" />
 
 </LinearLayout>

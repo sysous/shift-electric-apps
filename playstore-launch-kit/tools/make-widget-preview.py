@@ -5,10 +5,10 @@
 실제 위젯이 아니라 설계 미리보기다(폰에서는 런처가 같은 값을 dp 로 그린다).
 색·글자 크기·간격은 res/values/widget_colors.xml 과 레이아웃 값을 그대로 옮겼다.
 
-v1.3.0 반영
-  · 머리줄: ⚙ 설정 · ‹ 2026. 12 › · ↻ 새로고침
-  · 공휴일(빨간 글씨 + 이름), 월 첫날 12.01, 오늘 칸 파스텔 파랑 + #2563EB 테두리
-  · 칸 내용 위쪽 정렬 → 주 사이가 시원하게
+v1.3.1 반영
+  · 날짜·요일·조 이름·메모·뱃지 글자를 한 단계 키움 (SPEC 표 = res/layout/*.xml 값)
+  · 한달 위젯의 메모 점은 뱃지 오른쪽 끝으로 (6주 높이 확보)
+  · 머리줄: ⚙ 설정 · ‹ 2026. 12 › · ↻ 새로고침 / 공휴일 이름 / 오늘 파란 테두리
 
   python3 tools/make-widget-preview.py [출력경로.png]
 """
@@ -175,8 +175,8 @@ def set_colors(spec):
             SHIFT[key[k]] = (rgb, _contrast_text(rgb))
 
 
-def badge(draw, cx, cy, box, text, code, muted=False):
-    """주·야 = 고른 색 원 + 대비 글자 / 비·휴 = 고른 색 글씨 (box 는 dp)"""
+def badge(draw, cx, cy, box, text, code, muted=False, fsize=None):
+    """주·야 = 고른 색 원 + 대비 글자 / 비·휴 = 고른 색 글씨 (box 는 dp, fsize 는 sp)"""
     if not code:
         return
     px = dp(box)
@@ -191,7 +191,7 @@ def badge(draw, cx, cy, box, text, code, muted=False):
         draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill)
     else:
         col = C["out_off"] if muted else ink
-    f = font(box * 0.46, bold=True)
+    f = font(fsize if fsize else box * 0.46, bold=True)
     draw.text((cx, cy), text, font=f, fill=col, anchor="mm")
 
 
@@ -243,7 +243,7 @@ def refresh_icon(draw, cx, cy, size, color=C["icon"]):
     ], fill=color)
 
 
-def header_hero(draw, box, title, title_size=17, icon=30, chev=15):
+def header_hero(draw, box, title, title_size=18.5, icon=28, chev=16):
     """⚙ · ‹ 2026. 12 › · ↻"""
     x0, y0, x1, y1 = box
     cy = (y0 + y1) / 2.0
@@ -256,7 +256,7 @@ def header_hero(draw, box, title, title_size=17, icon=30, chev=15):
     text(draw, (cx + tw / 2 + dp(11), cy), "›", chev, C["dim"])
 
 
-def header_mid(draw, box, title, title_size=10, icon=22, color=None):
+def header_mid(draw, box, title, title_size=11, icon=20, color=None):
     """⚙ · 제목 · ↻ (달 이동 없음)"""
     x0, y0, x1, y1 = box
     cy = (y0 + y1) / 2.0
@@ -274,13 +274,50 @@ def header_mini(draw, box, icon=18):
 
 
 # ---------- 위젯 ----------
-def month_cell(draw, cx, top, col_w, row_h, day, in_month, is_today,
-               date_size, hol_size, badge_box, dot=False, pad_top=2, horizontal=False,
-               show_name=True):
-    """한 칸 — 날짜(+공휴일 이름) · 뱃지 · 메모 점.
+# v1.3.1 — 값은 res/layout/widget_*.xml 과 같다(글자 sp · 뱃지 dp · 패딩 dp).
+SPEC = {
+    "month": dict(pad=7, head=28, title=18.5, icon=28, chev=16,
+                  dow=10, date=11.5, hol=6.5, badge=20, badge_txt=10.5, dot=8),
+    "month_small": dict(pad=3, head=18, title=12, icon=18, chev=11,
+                        dow=7, date=7.5, hol=5.5, badge=8.5, badge_txt=6.5, dot=None),
+    "week7": dict(pad=4, head=20, title=11, icon=20,
+                  date=10.5, dow=8.5, badge=21, badge_txt=10),
+    "four": dict(pad=4, head=20, title=11, icon=20,
+                 date=12, dow=8.5, badge=24, badge_txt=11.5),
+    "three": dict(pad_side=10, pad_v=5, head=20, title=11, icon=20,
+                  date=12, badge=19, badge_txt=10, memo=11),
+    "two": dict(pad=2, head=18, icon=18,
+                date=10.5, dow=8, badge=20, badge_txt=9.5),
+    "one": dict(pad=2, head=16, icon=16,
+                date=13, dow=9, badge=21, badge_txt=11),
+    "team_week": dict(pad=6, pad_top=3, pad_bottom=4, head=20, title=11, icon=20,
+                      date=8.5, letter=9.5, letter_w=15, badge=19, badge_txt=10),
+    "team_month": dict(pad=7, pad_top=4, pad_bottom=6, head=26, title=15.5, icon=26, chev=13,
+                       date=8.5, letter=9.5, letter_w=15, badge=17.5, badge_txt=9),
+    "team_four": dict(pad=5, pad_top=3, pad_bottom=4, head=18, title=10, icon=18,
+                      date=8, letter=8.5, letter_w=13, badge=18, badge_txt=9.5),
+}
 
-    세로형은 위쪽 정렬(참고 디자인), 가로형(작은 한달)은 날짜와 뱃지를 한 줄에.
-    """
+LINE = 1.18          # includeFontPadding=false 한 줄 높이 ≈ 글자크기 × 1.18
+
+
+def ghost(rgb, k=0.45):
+    """이번 달이 아닌 날의 흐린 색."""
+    return tuple(int(c * (1 - k) + 255 * k) for c in rgb)
+
+
+def dow_color(day, in_month=True):
+    if not in_month:
+        return C["out_text"]
+    if holiday_of(day):
+        return C["holiday"] if in_month else ghost(C["holiday"])
+    wd = (day.weekday() + 1) % 7
+    return C["sun"] if wd == 0 else (C["sat"] if wd == 6 else C["text"])
+
+
+def month_cell(draw, cx, top, col_w, row_h, day, in_month, is_today, sp,
+               horizontal=False, show_name=True):
+    """한 칸 — 날짜(+공휴일 이름) · 뱃지 · 메모 점(뱃지 오른쪽 끝)."""
     w = col_w - dp(2)
     h = row_h - dp(2)
     box = [cx - w / 2, top + dp(1), cx + w / 2, top + dp(1) + h]
@@ -295,78 +332,67 @@ def month_cell(draw, cx, top, col_w, row_h, day, in_month, is_today,
         label = "%02d.%02d" % (day.month, day.day)
     else:
         label = str(day.day)
-    if not in_month:
-        col = C["out_text"]
-    elif holiday:
-        col = C["holiday"] if in_month else tuple(int(c * 0.55 + 255 * 0.45) for c in C["holiday"])
-    elif is_today:
-        col = C["text"]
-    else:
-        wd = (day.weekday() + 1) % 7
-        col = C["sun"] if wd == 0 else (C["sat"] if wd == 6 else C["text"])
+    col = dow_color(day, in_month)
 
-    f_date = font(date_size)
-    f_hol = font(hol_size, True)
+    f_date = font(sp["date"])
+    f_hol = font(sp["hol"], True)
     hol = holiday if (holiday and show_name) else None
-    label_w = draw.textlength(label, font=f_date)
-    hol_w = draw.textlength(hol, font=f_hol) if hol else 0
+    lw = draw.textlength(label, font=f_date)
+    hw = draw.textlength(hol, font=f_hol) if hol else 0
 
     if horizontal:
-        total = label_w + (dp(1.5) + hol_w if hol else 0) + dp(1.5) + dp(badge_box)
-        x = cx - total / 2
-        cy = box[1] + h / 2
+        total = lw + (dp(1.5) + hw if hol else 0) + dp(1.5) + dp(sp["badge"])
+        x = cx - total / 2.0
+        cy = (box[1] + box[3]) / 2.0
         draw.text((x, cy), label, font=f_date, fill=col, anchor="lm")
-        x += label_w + dp(1.5)
+        x += lw + dp(1.5)
         if hol:
-            hcol = C["holiday"] if in_month else tuple(int(c * 0.55 + 255 * 0.45) for c in C["holiday"])
-            draw.text((x, cy), hol, font=f_hol, fill=hcol, anchor="lm")
-            x += hol_w + dp(1.5)
-        badge(draw, x + dp(badge_box) / 2, cy, badge_box, shift_of(day), shift_of(day),
-              muted=not in_month)
+            draw.text((x, cy), hol, font=f_hol,
+                      fill=C["holiday"] if in_month else ghost(C["holiday"]), anchor="lm")
+            x += hw + dp(1.5)
+        badge(draw, x + dp(sp["badge"]) / 2.0, cy, sp["badge"], shift_of(day), shift_of(day),
+              muted=not in_month, fsize=sp["badge_txt"])
         return
 
-    y = box[1] + dp(pad_top) + dp(date_size * 0.62)
-    start = cx - (label_w + (dp(1.5) + hol_w if hol else 0)) / 2
-    draw.text((start, y), label, font=f_date, fill=col, anchor="lm")
+    line_h = dp(sp["date"] * LINE)
+    y = box[1] + dp(1) + line_h / 2.0
+    sx = cx - (lw + (dp(1.5) + hw if hol else 0)) / 2.0
+    draw.text((sx, y), label, font=f_date, fill=col, anchor="lm")
     if hol:
-        hcol = C["holiday"] if in_month else tuple(int(c * 0.55 + 255 * 0.45) for c in C["holiday"])
-        draw.text((start + label_w + dp(1.5), y), hol, font=f_hol, fill=hcol, anchor="lm")
-    y += dp(date_size * 0.62) + dp(2) + dp(badge_box) / 2.0
-    badge(draw, cx, y, badge_box, shift_of(day), shift_of(day), muted=not in_month)
-    if dot and MEMOS.get(day.isoformat()):
-        draw.text((cx, y + dp(badge_box) / 2.0 + dp(4)), "•",
-                  font=font(7), fill=C["dot"], anchor="mm")
+        draw.text((sx + lw + dp(1.5), y), hol, font=f_hol,
+                  fill=C["holiday"] if in_month else ghost(C["holiday"]), anchor="lm")
+    by = box[1] + dp(1) + line_h + dp(sp["badge"]) / 2.0
+    badge(draw, cx, by, sp["badge"], shift_of(day), shift_of(day),
+          muted=not in_month, fsize=sp["badge_txt"])
+    if sp.get("dot") and MEMOS.get(day.isoformat()):
+        draw.text((cx + dp(sp["badge"]) / 2.0 + dp(1.5), by), "•",
+                  font=font(sp["dot"]), fill=C["dot"], anchor="lm")
 
 
 def month_widget(draw, box, compact=False):
+    sp = SPEC["month_small" if compact else "month"]
     x0, y0, x1, y1 = box
     card(draw, box)
-    pad = dp(3 if compact else 8)
-    title_size = 11 if compact else 17
-    head_h = dp(18 if compact else 28)
-    f_dow = 6 if compact else 9
-    f_date = 6 if compact else 9.5
-    f_hol = 4.5 if compact else 6
-    badge_box = 7 if compact else 15
-    icon = 18 if compact else 26
-    chev = 10 if compact else 15
-
+    pad = dp(sp["pad"])
+    head_h = dp(sp["head"])
     header_hero(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h),
-                "2026. 12", title_size, icon, chev)
+                "2026. 12", sp["title"], sp["icon"], sp["chev"])
 
     first = dt.date(2026, 12, 1)
     grid_x0 = x0 + pad
     grid_x1 = x1 - pad
     col_w = (grid_x1 - grid_x0) / 7.0
-    hy = y0 + pad + head_h + dp(6 if compact else 9)
+    dow_h = dp(sp["dow"] * LINE)
+    hy = y0 + pad + head_h + dp(1)
     for i, name in enumerate(DOW):
         col = C["sun"] if i == 0 else (C["sat"] if i == 6 else C["dim"])
-        text(draw, (grid_x0 + col_w * (i + 0.5), hy), name, f_dow, col, bold=True)
+        draw.text((grid_x0 + col_w * (i + 0.5), hy + dow_h / 2.0), name,
+                  font=font(sp["dow"], True), fill=col, anchor="mm")
 
     first_dow = (first.weekday() + 1) % 7
     dim_days = (dt.date(2027, 1, 1) - first).days
     rows = (first_dow + dim_days + 6) // 7
-    grid_top = hy + dp(5 if compact else 9)
+    grid_top = hy + dow_h
     row_h = (y1 - pad - grid_top) / rows
     for r in range(rows):
         for c in range(7):
@@ -374,21 +400,23 @@ def month_widget(draw, box, compact=False):
             dnum = idx - first_dow + 1
             day = first + dt.timedelta(days=dnum - 1)
             in_month = 1 <= dnum <= dim_days
-            cx = grid_x0 + col_w * (c + 0.5)
-            month_cell(draw, cx, grid_top + row_h * r, col_w, row_h, day, in_month,
-                       day == TODAY and in_month, f_date, f_hol, badge_box,
-                       dot=not compact, pad_top=1 if compact else 2,
+            month_cell(draw, grid_x0 + col_w * (c + 0.5), grid_top + row_h * r, col_w, row_h,
+                       day, in_month, day == TODAY and in_month, sp,
                        horizontal=compact, show_name=not compact)
 
 
 def week7_widget(draw, box):
+    sp = SPEC["week7"]
     x0, y0, x1, y1 = box
     card(draw, box)
-    pad = dp(5)
-    head_h = dp(20)
-    header_mid(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h), "2026. 12", 10, 20)
+    pad = dp(sp["pad"])
+    head_h = dp(sp["head"])
+    header_mid(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h),
+               "2026. 12", sp["title"], sp["icon"])
     top = y0 + pad + head_h
     col_w = (x1 - x0 - 2 * pad) / 7.0
+    line_h = dp(sp["date"] * LINE)
+    dow_h = dp(sp["dow"] * LINE)
     for i in range(7):
         day = TODAY + dt.timedelta(days=i)
         cx = x0 + pad + col_w * (i + 0.5)
@@ -396,29 +424,35 @@ def week7_widget(draw, box):
         if i == 0:
             draw.rounded_rectangle(cell, radius=dp(10), fill=C["cell_today"],
                                    outline=C["today_edge"], width=max(2, dp(1.5)))
-        wd = (day.weekday() + 1) % 7
-        hol = holiday_of(day)
-        dcol = C["text"] if i == 0 else (C["holiday"] if hol else
-                                         (C["sun"] if wd == 0 else C["sat"] if wd == 6 else C["dim"]))
-        text(draw, (cx, top + dp(9)), "%d.%d" % (day.month, day.day), 9, dcol, bold=True)
-        text(draw, (cx, top + dp(19)), DOW[wd], 8, C["text"] if i == 0 else C["dim"])
-        badge(draw, cx, top + dp(32), 20, shift_of(day), shift_of(day))
+        col = C["text"] if i == 0 else dow_color(day)
+        y = top + line_h / 2.0
+        draw.text((cx, y), "%d.%d" % (day.month, day.day), font=font(sp["date"], True),
+                  fill=col, anchor="mm")
+        y += line_h / 2.0 + dow_h / 2.0
+        draw.text((cx, y), DOW[(day.weekday() + 1) % 7], font=font(sp["dow"]),
+                  fill=C["text"] if i == 0 else C["dim"], anchor="mm")
+        y += dow_h / 2.0 + dp(0.5) + dp(sp["badge"]) / 2.0
+        badge(draw, cx, y, sp["badge"], shift_of(day), shift_of(day), fsize=sp["badge_txt"])
 
 
-def day_stack_widget(draw, box, count, cols):
+def day_stack_widget(draw, box, key, count, cols):
+    """4일(2×2) · 2일(2×1) — 날짜·요일·뱃지 세로 스택."""
+    sp = SPEC[key]
     x0, y0, x1, y1 = box
     card(draw, box)
-    pad = dp(5)
-    head_h = dp(20)
-    header_mid(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h), "2026. 12", 10, 20)
+    pad = dp(sp["pad"])
+    head_h = dp(sp["head"])
+    if sp.get("title"):
+        header_mid(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h),
+                   "2026. 12", sp["title"], sp["icon"])
+    else:
+        header_mini(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h), sp["icon"])
     top = y0 + pad + head_h
     rows = (count + cols - 1) // cols
-    big = count <= 4
-    f_date = 10 if big else 9
-    f_dow = 7 if big else 7
-    badge_box = 22 if big else 18
     cw = (x1 - x0 - 2 * pad) / cols
     chh = (y1 - pad - top) / rows
+    line_h = dp(sp["date"] * LINE)
+    dow_h = dp(sp["dow"] * LINE)
     for i in range(count):
         day = TODAY + dt.timedelta(days=i)
         r, c = i // cols, i % cols
@@ -429,130 +463,138 @@ def day_stack_widget(draw, box, count, cols):
         if i == 0:
             draw.rounded_rectangle(cell, radius=dp(9), fill=C["cell_today"],
                                    outline=C["today_edge"], width=max(2, dp(1.5)))
-        wd = (day.weekday() + 1) % 7
-        hol = holiday_of(day)
-        dcol = C["text"] if i == 0 else (C["holiday"] if hol else
-                                         (C["sun"] if wd == 0 else C["sat"] if wd == 6 else C["text"]))
-        y = cell_top + dp(2) + dp(f_date * 0.62)
-        text(draw, (cx, y), "%d.%d" % (day.month, day.day), f_date, dcol, bold=True)
-        y += dp(f_date * 0.62) + dp(f_dow * 0.62)
-        text(draw, (cx, y), DOW[wd], f_dow, C["text"] if i == 0 else C["dim"])
-        y += dp(f_dow * 0.62) + dp(1) + dp(badge_box) / 2.0
-        badge(draw, cx, y, badge_box, shift_of(day), shift_of(day))
+        col = C["text"] if i == 0 else dow_color(day)
+        y = cell_top + dp(1) + line_h / 2.0
+        draw.text((cx, y), "%d.%d" % (day.month, day.day), font=font(sp["date"], True),
+                  fill=col, anchor="mm")
+        y += line_h / 2.0 + dow_h / 2.0
+        draw.text((cx, y), DOW[(day.weekday() + 1) % 7], font=font(sp["dow"]),
+                  fill=C["text"] if i == 0 else C["dim"], anchor="mm")
+        y += dow_h / 2.0 + dp(2) + dp(sp["badge"]) / 2.0
+        badge(draw, cx, y, sp["badge"], shift_of(day), shift_of(day), fsize=sp["badge_txt"])
 
 
 def one_day_widget(draw, box):
+    sp = SPEC["one"]
     x0, y0, x1, y1 = box
     card(draw, box)
-    pad = dp(3)
-    head_h = dp(16)
-    header_mini(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h), 16)
+    pad = dp(sp["pad"])
+    head_h = dp(sp["head"])
+    header_mini(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h), sp["icon"])
     top = y0 + pad + head_h
     cx = (x0 + x1) / 2.0
-    h = (y1 - pad - top)
-    badge_box = 20
-    block = dp(11 * 0.62) * 2 + dp(8 * 0.62) + dp(1) + dp(badge_box)
-    y = top + max(0.0, (h - block) / 2.0) + dp(11 * 0.62)
-    text(draw, (cx, y), "12.15", 11, C["text"], bold=True)
-    y += dp(11 * 0.62) + dp(8 * 0.62)
-    text(draw, (cx, y), "화", 8, C["dim"])
-    y += dp(8 * 0.62) + dp(1) + dp(badge_box) / 2.0
-    badge(draw, cx, y, badge_box, shift_of(TODAY), shift_of(TODAY))
+    line_h = dp(sp["date"] * LINE)
+    dow_h = dp(sp["dow"] * LINE)
+    block = line_h + dow_h + dp(1) + dp(sp["badge"])
+    y = top + max(0.0, (y1 - pad - top - block) / 2.0) + line_h / 2.0
+    draw.text((cx, y), "12.15", font=font(sp["date"], True), fill=C["text"], anchor="mm")
+    y += line_h / 2.0 + dow_h / 2.0
+    draw.text((cx, y), "화", font=font(sp["dow"]), fill=C["dim"], anchor="mm")
+    y += dow_h / 2.0 + dp(1) + dp(sp["badge"]) / 2.0
+    badge(draw, cx, y, sp["badge"], shift_of(TODAY), shift_of(TODAY), fsize=sp["badge_txt"])
 
 
 def three_day_widget(draw, box):
+    sp = SPEC["three"]
     x0, y0, x1, y1 = box
     card(draw, box)
-    pad = dp(10)
-    head_h = dp(20)
-    header_mid(draw, (x0 + pad, y0 + dp(6), x1 - pad, y0 + dp(6) + head_h), "2026. 12", 10, 20)
-    top = y0 + dp(6) + head_h + dp(2)
+    pad = dp(sp["pad_side"])
+    pv = dp(sp["pad_v"])
+    head_h = dp(sp["head"])
+    header_mid(draw, (x0 + pad, y0 + pv, x1 - pad, y0 + pv + head_h),
+               "2026. 12", sp["title"], sp["icon"])
+    top = y0 + pv + head_h
     rows = 3
-    h = (y1 - dp(6) - top) / rows
+    h = (y1 - pv - top) / rows
     for i in range(3):
         day = TODAY + dt.timedelta(days=i)
         line_top = top + h * i
-        text(draw, (x0 + pad, line_top + h * 0.34), "%d.%d (%s)" % (
-            day.month, day.day, DOW[(day.weekday() + 1) % 7]), 11, C["text"], bold=True, anchor="lm")
-        badge(draw, x0 + pad + dp(10), line_top + h * 0.70, 18, shift_of(day), shift_of(day))
+        draw.text((x0 + pad, line_top + h * 0.30), "%d.%d (%s)" % (
+            day.month, day.day, DOW[(day.weekday() + 1) % 7]),
+            font=font(sp["date"], True), fill=C["text"], anchor="lm")
+        badge(draw, x0 + pad + dp(10), line_top + h * 0.70, sp["badge"], shift_of(day),
+              shift_of(day), fsize=sp["badge_txt"])
         note = MEMOS.get(day.isoformat(), "")
-        text(draw, (x0 + pad + (x1 - x0) * 0.44, line_top + h / 2),
-             note if note else "메모 없음", 10, C["text"] if note else C["none"], anchor="lm")
+        draw.text((x0 + pad + (x1 - x0) * 0.46, line_top + h / 2.0),
+                  note if note else "메모 없음", font=font(sp["memo"]),
+                  fill=C["text"] if note else C["none"], anchor="lm")
         if i < 2:
             ly = line_top + h
             draw.line([x0 + pad, ly, x1 - pad, ly], fill=C["line"], width=max(1, dp(1)))
 
 
-def team_grid(draw, box, days, cols, letter_w, badge_box, head_size, pad_dp=5):
+def team_grid(draw, box, sp, days, pad_dp):
     x0, y0, x1, y1 = box
     pad = dp(pad_dp)
-    col_w = (x1 - x0 - 2 * pad - dp(letter_w)) / cols
-    head_h = dp(head_size * 1.6)
+    letter_w = sp["letter_w"]
+    col_w = (x1 - x0 - 2 * pad - dp(letter_w)) / len(days)
+    head_h = dp(sp["date"] * LINE)
     for c, day in enumerate(days):
         cx = x0 + pad + dp(letter_w) + col_w * (c + 0.5)
-        wd = (day.weekday() + 1) % 7
-        col = C["sun"] if wd == 0 else (C["sat"] if wd == 6 else C["dim"])
-        if holiday_of(day):
-            col = C["holiday"]
-        if day == TODAY:
-            col = C["text"]
-        text(draw, (cx, y0 + pad + head_h / 2), "%d" % day.day, head_size, col)
+        col = C["text"] if day == TODAY else dow_color(day)
+        draw.text((cx, y0 + pad + head_h / 2.0), "%d" % day.day,
+                  font=font(sp["date"]), fill=col, anchor="mm")
     row_h = (y1 - y0 - 2 * pad - head_h) / 4.0
     for t in range(4):
         ry = y0 + pad + head_h + row_h * (t + 0.5)
-        lx = x0 + pad + dp(letter_w) / 2
+        lx = x0 + pad + dp(letter_w) / 2.0
         if t == TEAM:
-            draw.rounded_rectangle([lx - dp(letter_w) / 2 + dp(1), ry - row_h / 2 + dp(1),
-                                    lx + dp(letter_w) / 2 - dp(1), ry + row_h / 2 - dp(1)],
+            draw.rounded_rectangle([lx - dp(letter_w) / 2.0 + dp(1), ry - row_h / 2.0 + dp(1),
+                                    lx + dp(letter_w) / 2.0 - dp(1), ry + row_h / 2.0 - dp(1)],
                                    radius=dp(4), fill=C["letter_me"])
-        text(draw, (lx, ry), "ABCD"[t], head_size, C["text"] if t == TEAM else C["dim"], bold=True)
+        draw.text((lx, ry), "ABCD"[t], font=font(sp["letter"], t == TEAM),
+                  fill=C["text"] if t == TEAM else C["dim"], anchor="mm")
         for c, day in enumerate(days):
             cx = x0 + pad + dp(letter_w) + col_w * (c + 0.5)
-            code = team_shift_of(day, t)
-            badge(draw, cx, ry, badge_box, code, code)
+            badge(draw, cx, ry, sp["badge"], team_shift_of(day, t), team_shift_of(day, t),
+                  fsize=sp["badge_txt"])
 
 
 def team_week_widget(draw, box):
+    sp = SPEC["team_week"]
     x0, y0, x1, y1 = box
     card(draw, box)
-    pad = dp(6)
-    head_h = dp(20)
-    header_mid(draw, (x0 + pad, y0 + dp(4), x1 - pad, y0 + dp(4) + head_h), "2026. 12", 10, 20)
-    top = y0 + dp(4) + head_h
-    team_grid(draw, (x0, top, x1, y1), [TODAY + dt.timedelta(days=i) for i in range(7)],
-              7, 14, 17, 7, pad_dp=6)
+    pad = dp(sp["pad"])
+    head_h = dp(sp["head"])
+    header_mid(draw, (x0 + pad, y0 + dp(sp["pad_top"]), x1 - pad,
+                      y0 + dp(sp["pad_top"]) + head_h), "2026. 12", sp["title"], sp["icon"])
+    top = y0 + dp(sp["pad_top"]) + head_h
+    team_grid(draw, (x0, top, x1, y1 - dp(sp["pad"] - sp["pad_bottom"])), sp,
+              [TODAY + dt.timedelta(days=i) for i in range(7)], 0)
 
 
 def team_four_widget(draw, box):
+    sp = SPEC["team_four"]
     x0, y0, x1, y1 = box
     card(draw, box)
-    pad = dp(5)
-    head_h = dp(18)
-    header_mid(draw, (x0 + pad, y0 + dp(3), x1 - pad, y0 + dp(3) + head_h), "2026. 12", 9, 18)
-    top = y0 + dp(3) + head_h
-    team_grid(draw, (x0, top, x1, y1), [TODAY + dt.timedelta(days=i) for i in range(4)],
-              4, 12, 14, 7, pad_dp=5)
+    pad = dp(sp["pad"])
+    head_h = dp(sp["head"])
+    header_mid(draw, (x0 + pad, y0 + dp(sp["pad_top"]), x1 - pad,
+                      y0 + dp(sp["pad_top"]) + head_h), "2026. 12", sp["title"], sp["icon"])
+    top = y0 + dp(sp["pad_top"]) + head_h
+    team_grid(draw, (x0, top, x1, y1 - dp(sp["pad"] - sp["pad_bottom"])), sp,
+              [TODAY + dt.timedelta(days=i) for i in range(4)], 0)
 
 
 def team_month_widget(draw, box):
+    sp = SPEC["team_month"]
     x0, y0, x1, y1 = box
     card(draw, box)
-    pad = dp(7)
-    head_h = dp(26)
-    header_hero(draw, (x0 + pad, y0 + dp(4), x1 - pad, y0 + dp(4) + head_h),
-                "2026. 12", 14, 26, 12)
+    pad = dp(sp["pad"])
+    head_h = dp(sp["head"])
+    header_hero(draw, (x0 + pad, y0 + dp(sp["pad_top"]), x1 - pad,
+                       y0 + dp(sp["pad_top"]) + head_h), "2026. 12",
+                sp["title"], sp["icon"], sp["chev"])
     first = dt.date(2026, 12, 1)
     first_dow = (first.weekday() + 1) % 7
-    dim_days = (dt.date(2027, 1, 1) - first).days
-    weeks = (first_dow + dim_days + 6) // 7
-    blocks = min(weeks, 2)
-    top = y0 + dp(4) + head_h + dp(2)
-    bh = (y1 - dp(6) - top - dp(5) * (blocks - 1)) / blocks
+    top = y0 + dp(sp["pad_top"]) + head_h + dp(2)
+    blocks = 2                     # 기본(4×4)에는 2주 — 앱이 높이를 보고 2~4주를 고른다
+    bh = (y1 - dp(sp["pad_bottom"]) - top - dp(5) * (blocks - 1)) / blocks
     for b in range(blocks):
-        bx0, bx1 = x0 + pad, x1 - pad
         by0 = top + (bh + dp(5)) * b
-        days = [first - dt.timedelta(days=first_dow) + dt.timedelta(days=b * 7 + c) for c in range(7)]
-        team_grid(draw, (bx0, by0, bx1, by0 + bh), days, 7, 14, 16, 7, pad_dp=0)
+        days = [first - dt.timedelta(days=first_dow) + dt.timedelta(days=b * 7 + c)
+                for c in range(7)]
+        team_grid(draw, (x0 + pad, by0, x1 - pad, by0 + bh), sp, days, 0)
 
 
 # 위젯 이름, (열, 행), 그리기 함수
@@ -560,9 +602,9 @@ WIDGETS = [
     ("1. 한달 위젯", 4, 4, lambda d, b: month_widget(d, b)),
     ("2. 작은 한달 위젯", 3, 2, lambda d, b: month_widget(d, b, compact=True)),
     ("3. 일주일 위젯", 4, 1, lambda d, b: week7_widget(d, b)),
-    ("4. 4일 위젯", 2, 2, lambda d, b: day_stack_widget(d, b, 4, 2)),
+    ("4. 4일 위젯", 2, 2, lambda d, b: day_stack_widget(d, b, "four", 4, 2)),
     ("5. 3일 위젯", 3, 2, lambda d, b: three_day_widget(d, b)),
-    ("6. 2일 위젯", 2, 1, lambda d, b: day_stack_widget(d, b, 2, 2)),
+    ("6. 2일 위젯", 2, 1, lambda d, b: day_stack_widget(d, b, "two", 2, 2)),
     ("7. 하루 위젯", 1, 1, lambda d, b: one_day_widget(d, b)),
     ("8. 동료 7일 위젯", 4, 2, lambda d, b: team_week_widget(d, b)),
     ("9. 동료 한달 위젯", 4, 4, lambda d, b: team_month_widget(d, b)),
@@ -575,8 +617,8 @@ GAP = 26
 
 def main():
     args = [a for a in sys.argv[1:]]
-    title = "교대근무표 홈 화면 위젯 10종 (v1.3.0 · 2026년 12월 기준)"
-    out = os.path.join("/workspace/downloads", "교대근무표-v1.3.0-위젯미리보기.png")
+    title = "교대근무표 홈 화면 위젯 10종 (v1.3.1 · 글자 크기 확대 · 2026년 12월 기준)"
+    out = os.path.join("/workspace/downloads", "교대근무표-v1.3.1-위젯미리보기.png")
     rest = []
     i = 0
     while i < len(args):
@@ -596,16 +638,18 @@ def main():
     cols = 4
     W = dp(CELL_W * cols) + dp(GAP) * (cols + 1)
     rows_layout = [
-        [0],
-        [1, 2],
-        [3, 4],
-        [5, 6],
-        [7],
-        [8],
-        [9],
+        [0],          # 한달 4×4
+        [1],          # 작은 한달 3×2
+        [2],          # 일주일 4×1
+        [3, 5],       # 4일 2×2 · 2일 2×1
+        [4, 6],       # 3일 3×2 · 하루 1×1
+        [7],          # 동료 7일 4×2
+        [8],          # 동료 한달 4×4
+        [9],          # 동료 4일 2×2
     ]
     y = dp(24)
     placed = []
+    labels = []
     for row in rows_layout:
         hmax = max(dp(CELL_H) * WIDGETS[i][2] - dp(8) for i in row)
         x = dp(GAP)
@@ -614,6 +658,7 @@ def main():
             w = dp(CELL_W) * cw - dp(8)
             h = dp(CELL_H) * ch - dp(8)
             placed.append((i, (x, y, x + w, y + h)))
+            labels.append((i, (x + w / 2.0, y + hmax + dp(18))))
             x += w + dp(GAP)
         y += hmax + dp(44)
     H = y + dp(30)
@@ -624,8 +669,9 @@ def main():
     for i, box in placed:
         name, cw, ch, fn = WIDGETS[i]
         fn(draw, box)
-        label = "%s  %d×%d" % (name, cw, ch)
-        text(draw, ((box[0] + box[2]) / 2, box[3] + dp(18)), label, 11, (70, 76, 84), bold=True)
+    for i, xy in labels:
+        name, cw, ch, fn = WIDGETS[i]
+        text(draw, xy, "%s  %d×%d" % (name, cw, ch), 11, (70, 76, 84), bold=True)
     img.save(out)
     print("저장:", out, img.size)
 
