@@ -145,6 +145,68 @@
                 android:textSize="14sp" />
         </RadioGroup>
 
+        <!-- 글자 크기 (v1.3.2) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/cfg_section_text"
+            android:textColor="#374151"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/cfg_text_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/cfg_card"
+            android:paddingStart="14dp"
+            android:paddingLeft="14dp"
+            android:paddingEnd="14dp"
+            android:paddingRight="14dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+
+            <RadioButton
+                android:id="@+id/cfg_text_base"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="@string/cfg_text_base"
+                android:textColor="#111827"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/cfg_text_large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="@string/cfg_text_large"
+                android:textColor="#111827"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/cfg_text_xlarge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="@string/cfg_text_xlarge"
+                android:textColor="#111827"
+                android:textSize="14sp" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/cfg_text_note"
+            android:textColor="#9CA3AF"
+            android:textSize="11sp" />
+
         <!-- 표시 항목 -->
         <TextView
             android:layout_width="wrap_content"

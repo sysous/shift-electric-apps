@@ -5,12 +5,12 @@
 실제 위젯이 아니라 설계 미리보기다(폰에서는 런처가 같은 값을 dp 로 그린다).
 색·글자 크기·간격은 res/values/widget_colors.xml 과 레이아웃 값을 그대로 옮겼다.
 
-v1.3.1 반영
-  · 날짜·요일·조 이름·메모·뱃지 글자를 한 단계 키움 (SPEC 표 = res/layout/*.xml 값)
-  · 한달 위젯의 메모 점은 뱃지 오른쪽 끝으로 (6주 높이 확보)
-  · 머리줄: ⚙ 설정 · ‹ 2026. 12 › · ↻ 새로고침 / 공휴일 이름 / 오늘 파란 테두리
+v1.3.2 반영
+  · v1.3.1 보다 한 단계 더 키운 글자·뱃지 (SPEC 표 = res/layout/*.xml 값)
+  · 위젯 설정의 「글자 크기」 단계도 그려 볼 수 있다 — --scale 1.1 / 1.2
+  · 6주짜리 달(예: 2026-08)에서도 칸이 넘치지 않는지 --month 로 확인한다
 
-  python3 tools/make-widget-preview.py [출력경로.png]
+  python3 tools/make-widget-preview.py [출력경로.png] [--month 2026-08] [--scale 1.2]
 """
 import os
 import re
@@ -57,6 +57,8 @@ C = {
 DOW = ["일", "월", "화", "수", "목", "금", "토"]
 SCALE = 2.6          # dp → px
 TODAY = dt.date(2026, 12, 15)
+MONTH_FIRST = dt.date(2026, 12, 1)   # 한달/동료 한달 위젯이 보여 주는 달 (--month 로 바꿈)
+TEXT_SCALE = 1.0                     # 위젯 설정의 「글자 크기」 배율 (--scale)
 CYCLE = "주주야비"    # 앱 기본 프리셋(3교대 주·주·야·비)
 START = dt.date(2026, 12, 1)
 OFFSET = 0
@@ -274,29 +276,46 @@ def header_mini(draw, box, icon=18):
 
 
 # ---------- 위젯 ----------
-# v1.3.1 — 값은 res/layout/widget_*.xml 과 같다(글자 sp · 뱃지 dp · 패딩 dp).
+# v1.3.2 — 값은 res/layout/widget_*.xml 과 같다(글자 sp · 뱃지 dp · 패딩 dp).
 SPEC = {
-    "month": dict(pad=7, head=28, title=18.5, icon=28, chev=16,
-                  dow=10, date=11.5, hol=6.5, badge=20, badge_txt=10.5, dot=8),
-    "month_small": dict(pad=3, head=18, title=12, icon=18, chev=11,
-                        dow=7, date=7.5, hol=5.5, badge=8.5, badge_txt=6.5, dot=None),
-    "week7": dict(pad=4, head=20, title=11, icon=20,
-                  date=10.5, dow=8.5, badge=21, badge_txt=10),
-    "four": dict(pad=4, head=20, title=11, icon=20,
-                 date=12, dow=8.5, badge=24, badge_txt=11.5),
-    "three": dict(pad_side=10, pad_v=5, head=20, title=11, icon=20,
-                  date=12, badge=19, badge_txt=10, memo=11),
+    "month": dict(pad=6, head=28, title=20, icon=28, chev=16,
+                   dow=11.5, date=13, hol=7.5, badge=22, badge_txt=12, dot=9),
+    "month_small": dict(pad=2, head=18, title=13, icon=18, chev=11,
+                        dow=8, date=9, hol=6.5, badge=10, badge_txt=7.5, dot=None),
+    "week7": dict(pad=3, head=20, title=12, icon=20,
+                  date=12, dow=10, badge=22, badge_txt=11.5),
+    "four": dict(pad=3, head=20, title=12, icon=20,
+                 date=13.5, dow=10, badge=25, badge_txt=13),
+    "three": dict(pad_side=8, pad_v=4, head=20, title=12, icon=20,
+                  date=13.5, badge=20, badge_txt=11.5, memo=12.5),
     "two": dict(pad=2, head=18, icon=18,
-                date=10.5, dow=8, badge=20, badge_txt=9.5),
+                date=12, dow=9.5, badge=21, badge_txt=11),
     "one": dict(pad=2, head=16, icon=16,
-                date=13, dow=9, badge=21, badge_txt=11),
-    "team_week": dict(pad=6, pad_top=3, pad_bottom=4, head=20, title=11, icon=20,
-                      date=8.5, letter=9.5, letter_w=15, badge=19, badge_txt=10),
-    "team_month": dict(pad=7, pad_top=4, pad_bottom=6, head=26, title=15.5, icon=26, chev=13,
-                       date=8.5, letter=9.5, letter_w=15, badge=17.5, badge_txt=9),
-    "team_four": dict(pad=5, pad_top=3, pad_bottom=4, head=18, title=10, icon=18,
-                      date=8, letter=8.5, letter_w=13, badge=18, badge_txt=9.5),
+                date=14.5, dow=10.5, badge=22, badge_txt=12),
+    "team_week": dict(pad=6, pad_top=2, pad_bottom=3, head=20, title=12, icon=20,
+                      date=10, letter=11, letter_w=16, badge=19, badge_txt=11.5),
+    "team_month": dict(pad=7, pad_top=4, pad_bottom=6, head=26, title=17, icon=26, chev=13,
+                       date=10, letter=11, letter_w=16, badge=19, badge_txt=10.5),
+    "team_four": dict(pad=5, pad_top=2, pad_bottom=4, head=18, title=11, icon=18,
+                      date=9.5, letter=10, letter_w=14, badge=19, badge_txt=11),
 }
+
+SP_KEYS = ("title", "date", "dow", "letter", "memo", "hol", "dot")
+
+
+def apply_text_scale(k):
+    """위젯 설정의 「글자 크기」 배율을 SPEC 에 입힌다(앱의 규칙과 같다).
+
+    배지 원 안 글자(badge_txt)는 원 지름이 dp 로 고정이라 배율을 65%만 준다.
+    """
+    if abs(k - 1.0) < 0.001:
+        return
+    for sp in SPEC.values():
+        for key in SP_KEYS:
+            if sp.get(key):
+                sp[key] = sp[key] * k
+        if sp.get("badge_txt"):
+            sp["badge_txt"] = sp["badge_txt"] * (1.0 + (k - 1.0) * 0.65)
 
 LINE = 1.18          # includeFontPadding=false 한 줄 높이 ≈ 글자크기 × 1.18
 
@@ -369,6 +388,16 @@ def month_cell(draw, cx, top, col_w, row_h, day, in_month, is_today, sp,
                   font=font(sp["dot"]), fill=C["dot"], anchor="lm")
 
 
+def month_label():
+    return "%d. %d" % (MONTH_FIRST.year, MONTH_FIRST.month)
+
+
+def next_month_first(d):
+    if d.month == 12:
+        return dt.date(d.year + 1, 1, 1)
+    return dt.date(d.year, d.month + 1, 1)
+
+
 def month_widget(draw, box, compact=False):
     sp = SPEC["month_small" if compact else "month"]
     x0, y0, x1, y1 = box
@@ -376,9 +405,9 @@ def month_widget(draw, box, compact=False):
     pad = dp(sp["pad"])
     head_h = dp(sp["head"])
     header_hero(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h),
-                "2026. 12", sp["title"], sp["icon"], sp["chev"])
+                month_label(), sp["title"], sp["icon"], sp["chev"])
 
-    first = dt.date(2026, 12, 1)
+    first = MONTH_FIRST
     grid_x0 = x0 + pad
     grid_x1 = x1 - pad
     col_w = (grid_x1 - grid_x0) / 7.0
@@ -390,7 +419,7 @@ def month_widget(draw, box, compact=False):
                   font=font(sp["dow"], True), fill=col, anchor="mm")
 
     first_dow = (first.weekday() + 1) % 7
-    dim_days = (dt.date(2027, 1, 1) - first).days
+    dim_days = (next_month_first(first) - first).days
     rows = (first_dow + dim_days + 6) // 7
     grid_top = hy + dow_h
     row_h = (y1 - pad - grid_top) / rows
@@ -583,9 +612,9 @@ def team_month_widget(draw, box):
     pad = dp(sp["pad"])
     head_h = dp(sp["head"])
     header_hero(draw, (x0 + pad, y0 + dp(sp["pad_top"]), x1 - pad,
-                       y0 + dp(sp["pad_top"]) + head_h), "2026. 12",
+                       y0 + dp(sp["pad_top"]) + head_h), month_label(),
                 sp["title"], sp["icon"], sp["chev"])
-    first = dt.date(2026, 12, 1)
+    first = MONTH_FIRST
     first_dow = (first.weekday() + 1) % 7
     top = y0 + dp(sp["pad_top"]) + head_h + dp(2)
     blocks = 2                     # 기본(4×4)에는 2주 — 앱이 높이를 보고 2~4주를 고른다
@@ -616,9 +645,10 @@ GAP = 26
 
 
 def main():
+    global TODAY, MONTH_FIRST, TEXT_SCALE
     args = [a for a in sys.argv[1:]]
-    title = "교대근무표 홈 화면 위젯 10종 (v1.3.1 · 글자 크기 확대 · 2026년 12월 기준)"
-    out = os.path.join("/workspace/downloads", "교대근무표-v1.3.1-위젯미리보기.png")
+    title = None
+    out = os.path.join("/workspace/downloads", "교대근무표-v1.3.2-위젯미리보기.png")
     rest = []
     i = 0
     while i < len(args):
@@ -631,8 +661,24 @@ def main():
             title = args[i + 1]
             i += 2
             continue
+        if a == "--month" and i + 1 < len(args):
+            y, m = args[i + 1].split("-")[:2]
+            MONTH_FIRST = dt.date(int(y), int(m), 1)
+            TODAY = dt.date(int(y), int(m), min(15, (next_month_first(MONTH_FIRST)
+                                                     - dt.timedelta(days=1)).day))
+            i += 2
+            continue
+        if a == "--scale" and i + 1 < len(args):
+            TEXT_SCALE = float(args[i + 1])
+            i += 2
+            continue
         rest.append(a)
         i += 1
+    apply_text_scale(TEXT_SCALE)
+    if title is None:
+        extra = "" if abs(TEXT_SCALE - 1.0) < 0.001 else " · 글자 %d%%" % round(TEXT_SCALE * 100)
+        title = ("교대근무표 홈 화면 위젯 10종 (v1.3.2 · 글자 확대%s · %d년 %d월 기준)"
+                 % (extra, MONTH_FIRST.year, MONTH_FIRST.month))
     if rest:
         out = rest[0]
     cols = 4

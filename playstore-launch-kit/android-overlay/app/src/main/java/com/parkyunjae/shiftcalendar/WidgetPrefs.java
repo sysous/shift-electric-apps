@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
  *   · 글자 테마   : 라이트(흰 카드) / 다크
  *   · 공휴일 이름 표시 ON/OFF
  *   · 메모 점(•) 표시 ON/OFF
+ *   · 글자 크기   : 기본(100%) / 크게(110%) / 더 크게(120%)   ← v1.3.2
  *
  * 값은 근무표와 같은 SharedPreferences(ShiftPlan.PREFS)에 따로 저장한다.
  * 앱이 근무표를 다시 보내도(ShiftWidget.sync) 이 설정은 건드리지 않는다.
@@ -20,6 +21,12 @@ final class WidgetPrefs {
     static final String KEY_THEME = "w_theme";
     static final String KEY_HOLIDAY = "w_show_holiday";
     static final String KEY_MEMO = "w_show_memo";
+    /** v1.3.2 — 글자 크기 배율(%). 위젯 레이아웃의 기준 sp 에 곱한다. */
+    static final String KEY_TEXT_SCALE = "w_text_scale";
+
+    static final int TEXT_BASE = 100;
+    static final int TEXT_LARGE = 110;
+    static final int TEXT_XLARGE = 120;
 
     static final int ALPHA_SOLID = 100;
     static final int ALPHA_SOFT = 85;
@@ -72,18 +79,47 @@ final class WidgetPrefs {
         }
     }
 
+    /** 글자 크기 배율 (1.0 = 기본). 저장값은 100·110·120 의 % 값이다. */
+    static float textScale(Context context) {
+        return normalizeTextScale(textScalePercent(context)) / 100f;
+    }
+
+    /** 글자 크기 % 값 (100·110·120 중 하나). */
+    static int textScalePercent(Context context) {
+        int v;
+        try {
+            v = prefs(context).getInt(KEY_TEXT_SCALE, TEXT_BASE);
+        } catch (Throwable t) {
+            return TEXT_BASE;
+        }
+        return normalizeTextScale(v);
+    }
+
     /* ---------- 저장 ---------- */
 
     static void save(Context context, int alpha, boolean dark, boolean holiday, boolean memo) {
+        save(context, alpha, dark, holiday, memo, textScalePercent(context));
+    }
+
+    static void save(Context context, int alpha, boolean dark, boolean holiday, boolean memo,
+                     int textScalePercent) {
         try {
             prefs(context).edit()
                     .putInt(KEY_BG, normalizeAlpha(alpha))
                     .putString(KEY_THEME, dark ? THEME_DARK : THEME_LIGHT)
                     .putBoolean(KEY_HOLIDAY, holiday)
                     .putBoolean(KEY_MEMO, memo)
+                    .putInt(KEY_TEXT_SCALE, normalizeTextScale(textScalePercent))
                     .apply();
         } catch (Throwable ignored) {
         }
+    }
+
+    /** 100·110·120 중 가까운 값으로 맞춘다(예전 값·깨진 값 방어). */
+    static int normalizeTextScale(int v) {
+        if (v >= TEXT_XLARGE - 5) return TEXT_XLARGE;   // 115 이상 → 더 크게
+        if (v >= TEXT_LARGE - 5) return TEXT_LARGE;     // 105 이상 → 크게
+        return TEXT_BASE;
     }
 
     /** 100·85·65·0 중 가까운 값으로 맞춘다(예전 값·깨진 값 방어). */

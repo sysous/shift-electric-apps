@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 4×2 — 오늘 · 다음 비번 + 이번 주 7일 · v1.3.1 글자 확대 -->
+<!-- 4×2 — 오늘 · 다음 비번 + 이번 주 7일 · v1.3.2 글자 확대 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -38,7 +38,7 @@
             android:maxLines="1"
             android:text="2026. 12"
             android:textColor="@color/widget_dim"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <ImageView
@@ -71,7 +71,7 @@
                 android:maxLines="1"
                 android:text="@string/widget_head_today"
                 android:textColor="@color/widget_dim"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/w_h_code"
@@ -82,7 +82,7 @@
                 android:maxLines="1"
                 android:text="주간"
                 android:textColor="@color/widget_day"
-                android:textSize="23sp" />
+                android:textSize="25sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -99,7 +99,7 @@
                 android:maxLines="1"
                 android:text="다음 비번 D-2"
                 android:textColor="@color/widget_dim"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/w_h_nextdate"
@@ -110,7 +110,7 @@
                 android:maxLines="1"
                 android:text="12/17 목"
                 android:textColor="@color/widget_none"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -144,7 +144,7 @@
                 android:maxLines="1"
                 android:text="일"
                 android:textColor="@color/widget_dim"
-                android:textSize="10sp" />
+                android:textSize="11.5sp" />
 
             <TextView
                 android:id="@+id/w_c0"
@@ -165,7 +165,7 @@
                 android:paddingBottom="2dp"
                 android:text="주"
                 android:textColor="@color/widget_day"
-                android:textSize="14sp" />
+                android:textSize="15.5sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -184,7 +184,7 @@
                 android:maxLines="1"
                 android:text="월"
                 android:textColor="@color/widget_dim"
-                android:textSize="10sp" />
+                android:textSize="11.5sp" />
 
             <TextView
                 android:id="@+id/w_c1"
@@ -205,7 +205,7 @@
                 android:paddingBottom="2dp"
                 android:text="주"
                 android:textColor="@color/widget_day"
-                android:textSize="14sp" />
+                android:textSize="15.5sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -224,7 +224,7 @@
                 android:maxLines="1"
                 android:text="화"
                 android:textColor="@color/widget_dim"
-                android:textSize="10sp" />
+                android:textSize="11.5sp" />
 
             <TextView
                 android:id="@+id/w_c2"
@@ -245,7 +245,7 @@
                 android:paddingBottom="2dp"
                 android:text="야"
                 android:textColor="@color/widget_night"
-                android:textSize="14sp" />
+                android:textSize="15.5sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -264,7 +264,7 @@
                 android:maxLines="1"
                 android:text="수"
                 android:textColor="@color/widget_dim"
-                android:textSize="10sp" />
+                android:textSize="11.5sp" />
 
             <TextView
                 android:id="@+id/w_c3"
@@ -285,7 +285,7 @@
                 android:paddingBottom="2dp"
                 android:text="비"
                 android:textColor="@color/widget_off"
-                android:textSize="14sp" />
+                android:textSize="15.5sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -304,7 +304,7 @@
                 android:maxLines="1"
                 android:text="목"
                 android:textColor="@color/widget_dim"
-                android:textSize="10sp" />
+                android:textSize="11.5sp" />
 
             <TextView
                 android:id="@+id/w_c4"
@@ -325,7 +325,7 @@
                 android:paddingBottom="2dp"
                 android:text="주"
                 android:textColor="@color/widget_day"
-                android:textSize="14sp" />
+                android:textSize="15.5sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -344,7 +344,7 @@
                 android:maxLines="1"
                 android:text="금"
                 android:textColor="@color/widget_dim"
-                android:textSize="10sp" />
+                android:textSize="11.5sp" />
 
             <TextView
                 android:id="@+id/w_c5"
@@ -365,7 +365,7 @@
                 android:paddingBottom="2dp"
                 android:text="주"
                 android:textColor="@color/widget_day"
-                android:textSize="14sp" />
+                android:textSize="15.5sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -384,7 +384,7 @@
                 android:maxLines="1"
                 android:text="토"
                 android:textColor="@color/widget_dim"
-                android:textSize="10sp" />
+                android:textSize="11.5sp" />
 
             <TextView
                 android:id="@+id/w_c6"
@@ -405,7 +405,7 @@
                 android:paddingBottom="2dp"
                 android:text="야"
                 android:textColor="@color/widget_night"
-                android:textSize="14sp" />
+                android:textSize="15.5sp" />
         </LinearLayout>
 
     </LinearLayout>

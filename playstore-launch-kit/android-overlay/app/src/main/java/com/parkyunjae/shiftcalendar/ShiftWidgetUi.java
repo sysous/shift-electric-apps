@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -30,6 +31,11 @@ import java.util.Calendar;
  *  · 머리줄: ⚙ 설정 · ‹ 2026. 12 › · ↻ 새로고침 (모든 위젯)
  *  · 공휴일 이름(빨간 글씨) · 오늘 칸 파란 테두리 · 위쪽 정렬로 주 사이를 시원하게
  *  · 위젯 설정(배경 투명도·라이트/다크·공휴일 이름·메모 점)을 WidgetPrefs 에서 읽어 그린다
+ *
+ * v1.3.2
+ *  · ⚙ 설정의 「글자 크기」(기본/크게/더 크게)를 위젯 12종에 그대로 적용한다 —
+ *    RemoteViews.setTextViewTextSize(id, SP, 기준sp×배율). 기준sp 는 WidgetTextSizes 가 갖고 있고,
+ *    배율이 1.0(기본)이면 아예 호출하지 않는다(XML 그대로).
  *
  * 레이아웃은 tools/gen-widget-layouts.py 가 만든다(칸마다 뷰를 미리 만들어 두고 id 로 채운다).
  */
@@ -182,8 +188,8 @@ final class ShiftWidgetUi {
     private static RemoteViews month(Context context, ShiftPlan plan, Calendar today, P p,
                                      int widgetId, boolean compact) {
         Calendar first = ShiftPlan.firstOfMonth(today, monthOffset(context, widgetId));
-        RemoteViews v = new RemoteViews(context.getPackageName(),
-                compact ? R.layout.widget_month_small : R.layout.widget_month);
+        int layoutRes = compact ? R.layout.widget_month_small : R.layout.widget_month;
+        RemoteViews v = inflate(context, layoutRes, p);
         bindCard(v, p);
         bindTap(context, v);
 
@@ -222,6 +228,7 @@ final class ShiftWidgetUi {
         for (int r = 0; r < 6; r++) {
             v.setViewVisibility(rowIds[r], r < rows ? View.VISIBLE : View.GONE);
         }
+        applyTextScale(v, layoutRes, p);
         return v;
     }
 
@@ -288,7 +295,7 @@ final class ShiftWidgetUi {
     /* ---------- 3. 일주일 (4×1) ---------- */
 
     private static RemoteViews week7(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
-        RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_week7);
+        RemoteViews v = inflate(context, R.layout.widget_week7, p);
         bindCard(v, p);
         bindTap(context, v);
         paintHeader(context, v, WeekWidgetProvider.class, widgetId, WidgetIds.WEEK_HEAD,
@@ -310,7 +317,7 @@ final class ShiftWidgetUi {
     /* ---------- 4. 4일 (2×2) ---------- */
 
     private static RemoteViews fourDay(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
-        RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_four_day);
+        RemoteViews v = inflate(context, R.layout.widget_four_day, p);
         bindCard(v, p);
         bindTap(context, v);
         paintHeader(context, v, FourDayWidgetProvider.class, widgetId, WidgetIds.FOUR_HEAD,
@@ -332,7 +339,7 @@ final class ShiftWidgetUi {
 
     private static RemoteViews twoDay(Context context, ShiftPlan plan, Calendar today, P p,
                                       int widgetId, boolean compact) {
-        RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_two_day);
+        RemoteViews v = inflate(context, R.layout.widget_two_day, p);
         bindCard(v, p);
         bindTap(context, v);
         paintHeader(context, v, TwoDayWidgetProvider.class, widgetId, WidgetIds.TWO_HEAD,
@@ -354,7 +361,7 @@ final class ShiftWidgetUi {
 
     private static RemoteViews oneDay(Context context, ShiftPlan plan, Calendar today, P p,
                                       int widgetId, boolean compact) {
-        RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_one_day);
+        RemoteViews v = inflate(context, R.layout.widget_one_day, p);
         bindCard(v, p);
         bindTap(context, v);
         paintHeader(context, v, OneDayWidgetProvider.class, widgetId, WidgetIds.ONE_HEAD,
@@ -372,7 +379,7 @@ final class ShiftWidgetUi {
     /* ---------- 5. 3일 + 메모 (3×2) ---------- */
 
     private static RemoteViews threeDay(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
-        RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_three_day);
+        RemoteViews v = inflate(context, R.layout.widget_three_day, p);
         bindCard(v, p);
         bindTap(context, v);
         paintHeader(context, v, ThreeDayWidgetProvider.class, widgetId, WidgetIds.THREE_HEAD,
@@ -398,7 +405,7 @@ final class ShiftWidgetUi {
     /* ---------- 8. 동료 7일 (4×2) ---------- */
 
     private static RemoteViews teamWeek(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
-        RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_team_week);
+        RemoteViews v = inflate(context, R.layout.widget_team_week, p);
         bindCard(v, p);
         bindTap(context, v);
         paintHeader(context, v, TeamWeekWidgetProvider.class, widgetId, WidgetIds.TEAM_WEEK_HEAD,
@@ -420,7 +427,7 @@ final class ShiftWidgetUi {
     /* ---------- 10. 동료 4일 (2×2) ---------- */
 
     private static RemoteViews teamFourDay(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
-        RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_team_four_day);
+        RemoteViews v = inflate(context, R.layout.widget_team_four_day, p);
         bindCard(v, p);
         bindTap(context, v);
         paintHeader(context, v, TeamFourDayWidgetProvider.class, widgetId, WidgetIds.TEAM_FOUR_HEAD,
@@ -443,7 +450,7 @@ final class ShiftWidgetUi {
 
     private static RemoteViews teamMonth(Context context, AppWidgetManager manager, ShiftPlan plan,
                                          Calendar today, P p, int widgetId) {
-        RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_team_month);
+        RemoteViews v = inflate(context, R.layout.widget_team_month, p);
         bindCard(v, p);
         bindTap(context, v);
         Calendar first = ShiftPlan.firstOfMonth(today, monthOffset(context, widgetId));
@@ -493,11 +500,11 @@ final class ShiftWidgetUi {
         } catch (Throwable ignored) {
         }
         /* 한 블록(1주)에 날짜줄 + 4조 줄이 들어가야 한다.
-           v1.3.1 에서 뱃지를 16 → 17.5dp, 날짜를 7 → 8.5sp 로 키워 블록 하나에 약 80dp 가 필요하다
-           (날짜줄 10dp + 4 × 17.5dp). 그래서 주 수를 고르는 높이 기준도 그만큼 올렸다 —
-           예전 값(330/250)으로 두면 4주를 그릴 때 뱃지 아래가 잘린다. */
-        if (h >= 365) return 4;
-        if (h >= 285) return 3;
+           v1.3.2 에서 뱃지를 17.5 → 19dp, 날짜를 8.5 → 10sp 로 키워 블록 하나에 약 88dp 가 필요하고,
+           블록 사이 여백 5dp 를 더하면 한 주에 93dp 다. 2주 219 · 3주 312 · 4주 405dp 이므로
+           주 수를 고르는 기준을 312/405 로 올렸다(예전 285/365 로 두면 3~4주에서 뱃지 아래가 잘린다). */
+        if (h >= 405) return 4;
+        if (h >= 312) return 3;
         return 2;
     }
 
@@ -620,6 +627,8 @@ final class ShiftWidgetUi {
         int holiday;
         int dot;
         int icon;
+        /** ⚙ 설정의 「글자 크기」 배율 (1.0 = 기본) */
+        float textScale = 1f;
         /** 이전/다음 달 뱃지를 흐리게 섞을 때 쓰는 바탕색 */
         int cardTone;
         int card;
@@ -631,6 +640,10 @@ final class ShiftWidgetUi {
     private static P palette(Context context) {
         P p = new P();
         p.dark = WidgetPrefs.dark(context);
+        try {
+            p.textScale = WidgetPrefs.textScale(context);
+        } catch (Throwable ignored) {
+        }
         if (p.dark) {
             p.text = 0xFFF3F5F7;
             p.dim = 0xFF9BA4AF;
@@ -691,6 +704,50 @@ final class ShiftWidgetUi {
         try {
             v.setInt(R.id.widget_root, "setBackgroundResource", p.card);
         } catch (Throwable ignored) {
+        }
+    }
+
+    /* ---------- 글자 크기 (v1.3.2 · ⚙ 설정의 기본/크게/더 크게) ---------- */
+
+    /** RemoteViews 를 만들고, 설정된 글자 배율을 바로 입힌다. */
+    private static RemoteViews inflate(Context context, int layoutRes, P p) {
+        RemoteViews v = new RemoteViews(context.getPackageName(), layoutRes);
+        applyTextScale(v, layoutRes, p);
+        return v;
+    }
+
+    /**
+     * 글자 크기 배율 적용 — RemoteViews 는 레이아웃을 다시 만들 수 없어서,
+     * 이미 만든 TextView 의 글자 크기만 바꿔 준다.
+     *
+     *   RemoteViews.setTextViewTextSize(viewId, COMPLEX_UNIT_SP, 기준sp × 배율)
+     *
+     * 이 API 는 리플렉션이 아니라 **전용 액션**(AOSP RemoteViews.TextViewSizeAction)이
+     * TextView.setTextSize(unit, size) 를 직접 호출한다. 그래서 setTextSize(int, float) 에
+     * @RemotableViewMethod 가 없어도 어느 API 에서나 동작한다 (setFloat 리플렉션 경로를 쓰지 않음).
+     * 기준sp 는 레이아웃 XML 의 android:textSize 이고, WidgetTextSizes 가 그 값을 그대로 갖고 있다.
+     *
+     *  · 배율 1.0(기본)이면 아예 호출하지 않는다 — XML 이 그린 그대로라 위험 요소가 없다.
+     *  · 뱃지 원 안 글자는 원 지름이 dp 로 고정이라 배율을 65%만 준다(넘치지 않게).
+     */
+    private static void applyTextScale(RemoteViews v, int layoutRes, P p) {
+        if (v == null || p == null) return;
+        float k = p.textScale;
+        if (k < 0.5f || Math.abs(k - 1f) < 0.01f) return;
+        WidgetTextSizes.Entry[] refs = WidgetTextSizes.of(layoutRes);
+        if (refs == null) return;
+        for (int i = 0; i < refs.length; i++) {
+            WidgetTextSizes.Entry e = refs[i];
+            if (e == null || e.ids == null) continue;
+            float f = e.inBox ? 1f + (k - 1f) * 0.65f : k;
+            float sp = e.sp * f;
+            for (int j = 0; j < e.ids.length; j++) {
+                try {
+                    v.setTextViewTextSize(e.ids[j], TypedValue.COMPLEX_UNIT_SP, sp);
+                } catch (Throwable ignored) {
+                    /* 한 뷰가 실패해도 나머지는 그린다 */
+                }
+            }
         }
     }
 
@@ -795,7 +852,7 @@ final class ShiftWidgetUi {
     /* ---------- 이전 버전 위젯 (2×2 · 이번 주) ---------- */
 
     private static RemoteViews legacyToday(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
-        RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_shift_today);
+        RemoteViews v = inflate(context, R.layout.widget_shift_today, p);
         bindCard(v, p);
         bindTap(context, v);
         paintLegacyHeader(context, v, ShiftTodayWidgetProvider.class, widgetId, p,
@@ -834,8 +891,8 @@ final class ShiftWidgetUi {
     private static RemoteViews legacyWeek(Context context, AppWidgetManager manager, int widgetId,
                                           ShiftPlan plan, Calendar today, P p) {
         boolean tall = isTall(manager, widgetId);
-        RemoteViews v = new RemoteViews(context.getPackageName(),
-                tall ? R.layout.widget_shift_week_tall : R.layout.widget_shift_week);
+        int layoutRes = tall ? R.layout.widget_shift_week_tall : R.layout.widget_shift_week;
+        RemoteViews v = inflate(context, layoutRes, p);
         bindCard(v, p);
         bindTap(context, v);
         paintLegacyHeader(context, v, ShiftWeekWidgetProvider.class, widgetId, p,

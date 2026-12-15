@@ -55,4 +55,11 @@
     <string name="cfg_note">저장하면 홈 화면 위젯이 바로 다시 그려집니다.</string>
     <string name="cfg_saved">위젯 설정을 저장했어요</string>
     <string name="cfg_refreshed">위젯을 새로 고쳤어요</string>
+
+    <!-- v1.3.2 — 글자 크기 3단계 -->
+    <string name="cfg_section_text">글자 크기 (위젯 12종 공통)</string>
+    <string name="cfg_text_base">기본 — 이번 버전에서 한 단계 키운 크기</string>
+    <string name="cfg_text_large">크게 (+10%)</string>
+    <string name="cfg_text_xlarge">더 크게 (+20%)</string>
+    <string name="cfg_text_note">글자를 더 키우면 1×1·1×2 처럼 작은 위젯에서는 칸을 넘칠 수 있습니다. 그때는 기본으로 돌리면 됩니다.</string>
 </resources>

@@ -15,6 +15,9 @@ import android.widget.Toast;
  * 홈 화면 위젯의 ⚙ 를 누르면 이 화면이 열린다. 여기서 고른 값은 모든 위젯에 함께 적용된다
  * (위젯마다 따로 두면 12개를 하나하나 맞춰야 해서 오히려 불편하다).
  *
+ * v1.3.2 — 「글자 크기」 3단계(기본·크게·더 크게)가 붙었다. 값은 % 로 저장하고(100·110·120),
+ * ShiftWidgetUi 가 레이아웃의 기준 sp 에 곱해 RemoteViews.setTextViewTextSize 로 바로 적용한다.
+ *
  * 저장하면 ShiftWidgetUi.updateAll() 로 홈 화면 위젯 12종을 곧바로 다시 그린다.
  */
 public class WidgetConfigActivity extends Activity {
@@ -27,6 +30,9 @@ public class WidgetConfigActivity extends Activity {
     private RadioButton dark;
     private Switch holiday;
     private Switch memo;
+    private RadioButton textBase;
+    private RadioButton textLarge;
+    private RadioButton textXLarge;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +52,9 @@ public class WidgetConfigActivity extends Activity {
         dark = (RadioButton) findViewById(R.id.cfg_theme_dark);
         holiday = (Switch) findViewById(R.id.cfg_holiday);
         memo = (Switch) findViewById(R.id.cfg_memo);
+        textBase = (RadioButton) findViewById(R.id.cfg_text_base);
+        textLarge = (RadioButton) findViewById(R.id.cfg_text_large);
+        textXLarge = (RadioButton) findViewById(R.id.cfg_text_xlarge);
 
         loadCurrent();
 
@@ -94,6 +103,21 @@ public class WidgetConfigActivity extends Activity {
         }
         if (holiday != null) holiday.setChecked(WidgetPrefs.showHoliday(this));
         if (memo != null) memo.setChecked(WidgetPrefs.showMemo(this));
+
+        int scale = WidgetPrefs.textScalePercent(this);
+        if (scale == WidgetPrefs.TEXT_XLARGE) {
+            if (textXLarge != null) textXLarge.setChecked(true);
+        } else if (scale == WidgetPrefs.TEXT_LARGE) {
+            if (textLarge != null) textLarge.setChecked(true);
+        } else {
+            if (textBase != null) textBase.setChecked(true);
+        }
+    }
+
+    private int pickedTextScale() {
+        if (textXLarge != null && textXLarge.isChecked()) return WidgetPrefs.TEXT_XLARGE;
+        if (textLarge != null && textLarge.isChecked()) return WidgetPrefs.TEXT_LARGE;
+        return WidgetPrefs.TEXT_BASE;
     }
 
     private int pickedAlpha() {
@@ -107,7 +131,7 @@ public class WidgetConfigActivity extends Activity {
         boolean isDark = dark != null && dark.isChecked();
         boolean showHoliday = holiday == null || holiday.isChecked();
         boolean showMemo = memo == null || memo.isChecked();
-        WidgetPrefs.save(this, pickedAlpha(), isDark, showHoliday, showMemo);
+        WidgetPrefs.save(this, pickedAlpha(), isDark, showHoliday, showMemo, pickedTextScale());
         try {
             ShiftWidgetUi.updateAll(this);
         } catch (Throwable ignored) {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 자동 생성: tools/gen-widget-layouts.py (직접 고치지 말고 생성기를 고친다) -->
-<!-- 6. 2일 위젯 (2×1) — 오늘 + 내일 · v1.3.1 글자 확대 -->
+<!-- 6. 2일 위젯 (2×1) — 오늘 + 내일 · v1.3.2 글자 확대 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -65,7 +65,7 @@
                     android:maxLines="1"
                     android:text="12.15"
                     android:textColor="@color/widget_text"
-                    android:textSize="10.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -76,11 +76,11 @@
                     android:maxLines="1"
                     android:text="화"
                     android:textColor="@color/widget_dim"
-                    android:textSize="8sp" />
+                    android:textSize="9.5sp" />
 
                 <FrameLayout
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
                     android:layout_marginTop="2dp">
 
                     <ImageView
@@ -99,7 +99,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9.5sp"
+                        android:textSize="11sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -127,7 +127,7 @@
                     android:maxLines="1"
                     android:text="12.15"
                     android:textColor="@color/widget_text"
-                    android:textSize="10.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -138,11 +138,11 @@
                     android:maxLines="1"
                     android:text="화"
                     android:textColor="@color/widget_dim"
-                    android:textSize="8sp" />
+                    android:textSize="9.5sp" />
 
                 <FrameLayout
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
                     android:layout_marginTop="2dp">
 
                     <ImageView
@@ -161,7 +161,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9.5sp"
+                        android:textSize="11sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
