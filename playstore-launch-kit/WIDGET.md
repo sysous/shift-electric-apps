@@ -95,8 +95,10 @@ playstore-launch-kit/android-overlay/app/src/
 │  └─ ShiftWeekWidgetProvider.java    ← 4×1 / 4×2
 ├─ main/assets/widget-sync.js         ← 앱이 열릴 때 웹뷰에 넣는 안전망 스크립트
 ├─ main/res/layout/                   ← widget_shift_today / widget_shift_week / widget_shift_week_tall
+│                                       + widget_shift_safe (initialLayout — 무조건 그려지는 안전 레이아웃)
 ├─ main/res/xml/                      ← widget_shift_today_info / widget_shift_week_info (appwidget-provider)
 ├─ main/res/drawable/                 ← widget_bg, widget_chip_*, widget_fill_*
+└─ tools/check-widget-layouts.py       ← 레이아웃이 RemoteViews 허용 클래스만 쓰는지 검사(빌드 전 자동 실행)
 ├─ main/res/values/widget_colors.xml  ← 앱 다크 테마와 같은 색 토큰
 ├─ main/res/values/widget_strings.xml
 ├─ debug/AndroidManifest.xml          ← 위젯 리시버 (debug 빌드에 merge)
