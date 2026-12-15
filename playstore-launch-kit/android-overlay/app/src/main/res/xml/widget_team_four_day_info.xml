@@ -6,11 +6,11 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_desc_team_four_day"
     android:initialLayout="@layout/widget_shift_safe"
-    android:minHeight="60dp"
+    android:minHeight="110dp"
     android:minWidth="110dp"
     android:previewLayout="@layout/widget_team_four_day"
     android:resizeMode="horizontal"
-    android:targetCellHeight="1"
+    android:targetCellHeight="2"
     android:targetCellWidth="2"
     android:updatePeriodMillis="1800000"
     android:widgetCategory="home_screen" />
