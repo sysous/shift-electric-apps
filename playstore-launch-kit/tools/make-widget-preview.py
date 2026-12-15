@@ -76,22 +76,87 @@ def team_shift_of(day, team):
 OFF_CODES = ("비", "휴")
 
 
+# ---------- 근무 색 (1.2.1) — 앱에서 고른 색을 그대로 넣어 미리보기를 그린다 ----------
+def _rgb(hexstr):
+    h = hexstr.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def _lum(rgb):
+    def ch(v):
+        c = v / 255.0
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    return 0.2126 * ch(rgb[0]) + 0.7152 * ch(rgb[1]) + 0.0722 * ch(rgb[2])
+
+
+def _ratio(a, b):
+    la, lb = _lum(a), _lum(b)
+    if la < lb:
+        la, lb = lb, la
+    return (la + 0.05) / (lb + 0.05)
+
+
+def _contrast_text(rgb):
+    white, ink = (255, 255, 255), (17, 24, 39)
+    best = ink if _ratio(rgb, ink) >= _ratio(rgb, white) else white
+    if _ratio(rgb, best) >= 4.5:
+        return best
+    return (0, 0, 0) if _ratio(rgb, (0, 0, 0)) > _ratio(rgb, best) else best
+
+
+def _ink_on_light(rgb):
+    if _ratio(rgb, (255, 255, 255)) >= 3.2:
+        return rgb
+    out = rgb
+    for _ in range(24):
+        out = tuple(int(c * 0.86) for c in out)
+        if _ratio(out, (255, 255, 255)) >= 3.2:
+            break
+    return out
+
+
+SHIFT = {
+    # code: (원 배경 or None, 글자색)
+    "주": (_rgb("#FFD600"), _contrast_text(_rgb("#FFD600"))),
+    "야": (_rgb("#33353A"), _contrast_text(_rgb("#33353A"))),
+    "비": (None, _ink_on_light(_rgb("#EA580C"))),
+    "휴": (None, _ink_on_light(_rgb("#64748B"))),
+}
+
+
+def set_colors(spec):
+    """--set D=#22C55E,N=#4C1D95,O=#E11D48,H=#14B8A6 처럼 지정한다."""
+    key = {"D": "주", "N": "야", "O": "비", "H": "휴"}
+    for part in spec.split(","):
+        if "=" not in part:
+            continue
+        k, v = part.split("=", 1)
+        k = k.strip().upper()
+        if k not in key:
+            continue
+        rgb = _rgb(v.strip())
+        if k in ("O", "H"):
+            SHIFT[key[k]] = (None, _ink_on_light(rgb))
+        else:
+            SHIFT[key[k]] = (rgb, _contrast_text(rgb))
+
+
 def badge(draw, cx, cy, box, text, code, muted=False):
-    """주=노란 원 / 야=검은 원 / 비·휴=주황 글씨 (box 는 dp)"""
+    """주·야 = 고른 색 원 + 대비 글자 / 비·휴 = 고른 색 글씨 (box 는 dp)"""
     if not code:
         return
     px = dp(box)
     r = px / 2.0
-    if code == "주":
-        fill = C["badge_out"] if muted else C["badge_day"]
+    disc, ink = SHIFT.get(code, (None, C["badge_day_text"]))
+    if disc is not None:
+        if muted:
+            fill = tuple(int(c * 0.42 + 255 * 0.58) for c in disc)
+            col = _contrast_text(fill)
+        else:
+            fill, col = disc, ink
         draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill)
-        col = (255, 255, 255) if muted else C["badge_day_text"]
-    elif code == "야":
-        fill = C["badge_out"] if muted else C["badge_night"]
-        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill)
-        col = (255, 255, 255)
     else:
-        col = C["out_off"] if muted else (C["off"] if code == "비" else C["rest"])
+        col = C["out_off"] if muted else ink
     f = font(box * 0.46, bold=True)
     draw.text((cx, cy), text, font=f, fill=col, anchor="mm")
 
@@ -309,7 +374,25 @@ GAP = 26
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join("/workspace/downloads", "교대근무표-위젯10종-미리보기.png")
+    args = [a for a in sys.argv[1:]]
+    title = "교대근무표 홈 화면 위젯 10종 (v1.2.1 설계 미리보기 · 2026년 12월 기준)"
+    out = os.path.join("/workspace/downloads", "교대근무표-위젯12종-색상커스텀-미리보기.png")
+    rest = []
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--set" and i + 1 < len(args):
+            set_colors(args[i + 1])
+            i += 2
+            continue
+        if a == "--title" and i + 1 < len(args):
+            title = args[i + 1]
+            i += 2
+            continue
+        rest.append(a)
+        i += 1
+    if rest:
+        out = rest[0]
     cols = 4
     W = dp(CELL_W * cols) + dp(GAP) * (cols + 1)
     rows_layout = [
@@ -338,8 +421,7 @@ def main():
 
     img = Image.new("RGB", (W, H), C["bg"])
     draw = ImageDraw.Draw(img)
-    text(draw, (W / 2, dp(14)), "교대근무표 홈 화면 위젯 10종 (v1.2.0 설계 미리보기 · 2026년 12월 기준)",
-         11, (90, 96, 104))
+    text(draw, (W / 2, dp(14)), title, 11, (90, 96, 104))
     for i, box in placed:
         name, cw, ch, fn = WIDGETS[i]
         fn(draw, box)

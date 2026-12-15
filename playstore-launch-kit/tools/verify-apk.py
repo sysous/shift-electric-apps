@@ -237,6 +237,10 @@ def apk_signing_cert(raw):
 
 
 # ---------------------------------------------------------------- main
+EXPECT_VERSION = "1.2.1"
+EXPECT_MIN_CODE = 6
+
+
 def main():
     path = sys.argv[1]
     raw = open(path, "rb").read()
@@ -252,10 +256,10 @@ def main():
     version_name = manifest[1].get("versionName")
     version_code = manifest[1].get("versionCode")
     print("== 패키지: %s · versionName=%s · versionCode=%s" % (pkg, version_name, version_code))
-    if not str(version_name) == "1.2.0":
-        fail("versionName 이 1.2.0 이 아니다: %s" % version_name)
-    if int(version_code or 0) < 5:
-        fail("versionCode 가 5 미만이다: %s" % version_code)
+    if not str(version_name) == EXPECT_VERSION:
+        fail("versionName 이 %s 이 아니다: %s" % (EXPECT_VERSION, version_name))
+    if int(version_code or 0) < EXPECT_MIN_CODE:
+        fail("versionCode 가 %d 미만이다: %s" % (EXPECT_MIN_CODE, version_code))
 
     # 2) 리소스 표 + 파일 경로
     arsc = parse_arsc(zf.read("resources.arsc"))

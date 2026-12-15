@@ -30,7 +30,7 @@ playstore-launch-kit/
 2. **Run workflow** → `main` → 초록색 **Run workflow** 버튼
 3. 1~3분 뒤(첫 실행은 Gradle 내려받느라 5분쯤) 실행을 열면 아래쪽 **Artifacts** 에 `shift-calendar-apk` 가 있습니다 → 내려받으면 `app-debug.apk`
 
-> 이미 만들어진 설치 파일(최신, 로그인 불필요): https://sysous.github.io/shift-electric-apps/downloads/app-debug-v1.2.0.apk
+> 이미 만들어진 설치 파일(최신, 로그인 불필요): https://sysous.github.io/shift-electric-apps/downloads/app-debug-v1.2.1.apk
 > (지인에게 이 링크만 보내도 폰에서 설치됩니다. Artifact 는 90일 뒤 사라지지만 Release 파일은 남습니다.)
 
 > 푸시할 때마다 자동으로도 돕니다(`shift-calendar/`, `playstore-launch-kit/` 가 바뀌면).
