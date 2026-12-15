@@ -47,6 +47,10 @@ Capacitor 플러그인(`ShiftWidget`)으로 네이티브에 넘기고, 네이티
 
 기록은 여전히 폰 안에만 있습니다. 서버로 나가는 값은 없습니다.
 
+> 앱을 업데이트하면 서비스 워커 캐시 때문에 첫 실행에서 예전 화면이 한 번 뜰 수 있습니다.
+> 그래서 앱이 화면에 나올 때마다 `assets/widget-sync.js` 를 웹뷰에 넣어 localStorage 만 읽어
+> 위젯 값을 채우는 안전망을 두었습니다(어떤 화면이 떠 있어도 위젯은 채워짐).
+
 ---
 
 ## 4. 문제 해결
@@ -66,13 +70,14 @@ Capacitor 플러그인(`ShiftWidget`)으로 네이티브에 넘기고, 네이티
 ```
 playstore-launch-kit/android-overlay/app/src/
 ├─ main/java/com/parkyunjae/shiftcalendar/
-│  ├─ MainActivity.java               ← 위젯 플러그인 등록 (Capacitor 기본 파일을 덮어씀)
+│  ├─ MainActivity.java               ← 위젯 플러그인 등록 + widget-sync.js 주입 (Capacitor 기본 파일을 덮어씀)
 │  ├─ ShiftWidgetPlugin.java          ← 웹앱 → 네이티브 다리 (sync / clear / ping)
 │  ├─ ShiftPlan.java                  ← 근무표 계산 (앱의 patternCode/getShift 와 같은 규칙)
 │  ├─ ShiftWidgetUi.java              ← RemoteViews 그리기·색·글자·자정 알람
 │  ├─ BaseShiftWidgetProvider.java    ← 공통 AppWidgetProvider 뼈대
 │  ├─ ShiftTodayWidgetProvider.java   ← 2×2
 │  └─ ShiftWeekWidgetProvider.java    ← 4×1 / 4×2
+├─ main/assets/widget-sync.js         ← 앱이 열릴 때 웹뷰에 넣는 안전망 스크립트
 ├─ main/res/layout/                   ← widget_shift_today / widget_shift_week / widget_shift_week_tall
 ├─ main/res/xml/                      ← widget_shift_today_info / widget_shift_week_info (appwidget-provider)
 ├─ main/res/drawable/                 ← widget_bg, widget_chip_*, widget_fill_*
