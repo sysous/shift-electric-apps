@@ -1,7 +1,7 @@
-# 홈 화면 위젯 — 주·야·비 교대근무표
+# 홈 화면 위젯 — 주·야·비 교대근무표 (v1.2.0 · 10종)
 
-앱을 열지 않아도 **오늘 근무 · 다음 비번 D-day · 이번 주 근무**가 홈 화면에 보이게 하는
-안드로이드 위젯(AppWidget)입니다. 위젯을 누르면 앱이 열립니다.
+앱을 열지 않아도 **이번 달 근무가 홈 화면에** 보이게 하는 안드로이드 위젯(AppWidget)입니다.
+위젯을 누르면 앱이 열립니다.
 
 ---
 
@@ -10,38 +10,69 @@
 1. 폰 홈 화면의 **빈 곳을 1~2초 길게 누릅니다**
 2. 아래쪽 메뉴에서 **「위젯」** 을 고릅니다
    (삼성: `위젯` · 샤오미: `위젯 추가` · 픽셀/순정: `홈 화면 설정 → 위젯`)
-3. 목록에서 **「교대근무 · 오늘」** 또는 **「교대근무 · 이번 주」** 를 찾습니다
+3. 목록에서 **「교대근무표」** 를 펼치면 위젯 10종(＋예전 위젯 2종)이 나옵니다
 4. **길게 눌러 홈 화면으로 끌어다 놓습니다**
 5. 모서리를 끌어 크기를 바꿀 수 있습니다
 
-| 위젯 | 권장 크기 | 보이는 것 |
-|---|---|---|
-| 교대근무 · 오늘 | 2×2 | 오늘 근무(주간/야간/비번/휴무), 오늘 날짜, 오늘 메모, 다음 비번까지 남은 날(D-2 등) |
-| 교대근무 · 이번 주 | 4×1 | 일~토 7일 근무 (오늘은 꽉 찬 색 알약) |
-| 교대근무 · 이번 주 (키우면) | 4×2 | 위 7일 + 오늘 근무 + 다음 비번 날짜 |
+| # | 위젯 | 크기 | 보이는 것 |
+|---|---|---|---|
+| 1 | 한달 | 4×4 | 이번 달 전체 달력 + 날짜 아래 주·야·비 뱃지, **‹ ›로 달 이동** |
+| 2 | 작은 한달 | 3×2 | 같은 달력을 3×2 로 압축 |
+| 3 | 일주일 | 4×1 | 오늘부터 7일 (날짜 + 요일 + 뱃지) |
+| 4 | 4일 | 2×2 | 2×2 격자 4일, 오늘은 파스텔 파랑 칸 |
+| 5 | 3일 | 3×2 | 3일 세로 3줄 + 그날 앱에 적은 **메모** |
+| 6 | 2일 | 2×1 | 오늘 + 내일 |
+| 7 | 하루 | 1×1 | 오늘 하루만 아주 작게 |
+| 8 | 동료 7일 | 4×2 | A·B·C·D조 × 7일 비교표 |
+| 9 | 동료 한달 | 4×4 | A·B·C·D조 × 주 단위 달력(2~4주, 높이에 맞춰) |
+| 10 | 동료 4일 | 2×2 | A·B·C·D조 × 4일 컴팩트 비교표 |
+| (예전) | 교대근무 · 오늘 | 2×2 | 오늘 근무 크게 + 다음 비번 D-day |
+| (예전) | 교대근무 · 이번 주 | 4×1 | 이번 주 7일 (4×2로 키우면 오늘·다음 비번) |
 
-> 위젯 목록에 안 보이면 **구버전 앱**입니다. 위젯이 들어간 새 APK로 다시 설치해 주세요.
+- **색**: 주(주간)=노란 원, 야(야간)=검은 원, 비·휴=주황 글씨, 오늘=파스텔 파랑 칸,
+  이전/다음 달 날짜=회색 칸, 일요일 빨강 · 토요일 파랑
+- 예전 위젯 2종은 **이미 홈 화면에 놓은 위젯이 깨지지 않도록** 지우지 않고 남겨 두었습니다
+  (색만 v1.2.0 의 밝은 카드 테마로 맞췄습니다).
+
+> 위젯 목록에 안 보이면 **구버전 앱**입니다. 위젯 10종이 들어간 1.2.0 APK로 다시 설치해 주세요.
+
+### 동료(A·B·C·D조) 위젯은 어떻게 계산하나
+
+앱 → **패턴 설정 → 내 조** 에서 A·B·C·D 중 하나를 고르면, 그 조를 기준으로
+**같은 주기를 조만큼 밀어서** 옆 조 근무를 계산합니다.
+
+```
+주기가 주·야·비·휴(4일)이고 내가 A조일 때
+  A : 주 야 비 휴
+  B : 휴 주 야 비   ← 하루 뒤로 밀림
+  C : 비 휴 주 야
+  D : 야 비 휴 주
+주기가 8일(주·주·야·야·비·비·휴·휴)이면 조 하나 차이는 이틀씩 밀립니다.
+```
+
+- 내 조 줄의 **A·B·C·D 글자에 노란 표시**가 됩니다
+- 내 조는 앱에서 **날짜를 눌러 직접 고친 값**(교대 변경·연차)이 그대로 반영되고,
+  다른 조는 패턴으로만 계산합니다
+- 앱에서 **내 조**를 정하지 않았으면 A조로 봅니다
 
 ---
 
 ## 2. 어떤 값을 보여 주나
 
-- 근무 코드와 색은 앱과 같습니다 — **주**(주간·하늘) **야**(야간·남색) **비**(비번·초록) **휴**(휴무·산호)
-- **다음 비번 D-day** 는 앱의 "다음 비번"과 같은 규칙입니다. 오늘이 비번이면 `오늘 비번`,
-  내일이면 `내일 비번`, 그 뒤는 `D-n`. 패턴에 비번이 없으면 `다음 비번 —`.
-- 날짜에 직접 고친 근무(앱에서 날짜를 눌러 바꾼 값)가 패턴보다 우선합니다.
-- 2×2 위젯에는 **오늘 날짜에 적어 둔 메모**(예: 야간 인수인계)가 함께 보입니다.
-- 패턴을 아직 설정하지 않았으면 `앱에서 패턴을 설정하세요` 가 보입니다.
+- 앱의 근무 코드·색과 같습니다 — **주**(주간·노란 원) **야**(야간·검은 원) **비**(비번·주황) **휴**(휴무·산호)
+- **3일 위젯의 메모** 는 앱에서 날짜를 눌러 적은 메모입니다. 없으면 `메모 없음`
+- 날짜에 직접 고친 근무(앱에서 날짜를 눌러 바꾼 값)가 패턴보다 우선합니다
+- 패턴을 아직 설정하지 않았으면 뱃지 없이 날짜만 보입니다 (`앱에서 패턴을 설정하세요`)
 
 ## 3. 값은 어떻게 위젯까지 오나
 
 앱(웹뷰)이 쓰는 `localStorage` 는 안드로이드가 직접 읽을 수 없습니다. 그래서 앱이 켜지거나
-근무표가 바뀔 때마다 **근무표 요약 한 덩어리**(주기·시작일·offset·직접 고친 날들·오늘 메모)를
+근무표가 바뀔 때마다 **근무표 요약 한 덩어리**(주기·시작일·offset·내 조·직접 고친 날들·앞뒤 400일 메모)를
 Capacitor 플러그인(`ShiftWidget`)으로 네이티브에 넘기고, 네이티브는 그걸
 `SharedPreferences`(`shift_widget` / `snapshot`)에 저장합니다. 위젯은 그 값으로 날짜를 직접 계산합니다.
 
 갱신 시점
-- 앱에서 근무표·패턴·메모를 바꾼 직후 (즉시 다시 그림)
+- 앱에서 근무표·패턴·메모·내 조를 바꾼 직후 (즉시 다시 그림 — **위젯 12종 모두**)
 - 앱을 다시 열었을 때 (날짜가 바뀌었을 수 있으므로 한 번 더)
 - **자정 00:05** (AlarmManager) 과 30분마다(updatePeriodMillis) — 앱을 안 열어도 날짜가 넘어가면 다시 그림
 
@@ -57,12 +88,28 @@ Capacitor 플러그인(`ShiftWidget`)으로 네이티브에 넘기고, 네이티
 
 | 증상 | 확인 |
 |---|---|
-| **`위젯을 로드할 수 없습니다`** | 1.1.0 의 버그(아래 「1.1.1 수정 내용」). **1.1.1 이상으로 업데이트**한 뒤, 홈 화면의 위젯을 **길게 눌러 삭제하고 다시 추가**하세요 |
+| **`위젯을 로드할 수 없습니다`** | 1.1.0 의 버그(아래 「1.1.1 수정 내용」). **1.2.0 이상으로 업데이트**한 뒤, 홈 화면의 위젯을 **길게 눌러 삭제하고 다시 추가**하세요 |
 | 위젯이 목록에 없다 | 구버전 APK. 새 APK 설치 후 홈 화면 새로고침(런처 재시작) |
 | `앱에서 패턴을 설정하세요` | 앱을 열어 패턴을 한 번 설정합니다(앱 → 상단 「패턴 설정」) |
 | 근무가 앱과 다르다 | 앱에서 앱을 완전히 닫았다가 다시 엽니다(값을 다시 보냄). 그래도 다르면 날짜를 직접 고친 값이 있는지 확인 |
 | 자정이 지나도 어제 근무가 보인다 | 배터리 최적화로 알람이 늦을 수 있습니다. 위젯을 눌러 앱을 열면 바로 맞습니다 |
-| 위젯 글자가 잘린다 | 모서리를 끌어 조금 키우세요 (2×2 → 2×3 등) |
+| 위젯 글자가 잘린다 | 모서리를 끌어 조금 키우세요 (예: 2×1 → 2×2). 동료 위젯은 처음부터 2칸 높이입니다 |
+| 3일 위젯에 `메모 없음` 만 보인다 | 앱에서 그 날짜를 눌러 메모를 저장하면 위젯에 바로 나타납니다 |
+| 동료 위젯의 다른 조가 이상하다 | 앱 → 패턴 설정 → **내 조**를 확인하세요. 내 조가 아니면 패턴만으로 계산합니다 |
+
+### 1.2.0 — 위젯 10종 (레이아웃을 코드로 만들지 않은 이유)
+
+- 런처는 **RemoteViews 로 넘어온 뷰만** 그릴 수 있어, 코드로 뷰를 추가할 수 없습니다.
+  그래서 한달 위젯의 42칸(6주×7일), 동료 한달 위젯의 112칸(4주×4조×7일)을
+  **XML 에 미리 만들어 두고 id 로 값을 채웁니다**(`tools/gen-widget-layouts.py` 가 생성).
+- 구분선·여백도 `<View>`/`<Space>` 대신 **1dp `TextView`** 를 씁니다(1.1.0 사고의 원인).
+- 원형 뱃지는 `shape="oval"` drawable 을 `setInt(id, "setBackgroundResource", …)` 로 갈아 끼웁니다.
+- 레이아웃에 **없는 id** 에 클릭(‹ ›)을 걸면 런처가 RemoteViews 를 적용할 때 터지므로,
+  달 이동 화살표는 레이아웃마다 그 레이아웃에 있는 id 로만 겁니다.
+- 검증 2단계:
+  - `tools/check-widget-layouts.py` — 빌드 전, 소스 레이아웃 태그·리소스 참조 검사(0건이어야 빌드 통과)
+  - `tools/verify-apk.py <apk>` — 빌드 후, **내려받은 APK 바이너리**에서 매니페스트(AXML) →
+    `resources.arsc` → 실제 레이아웃 파일까지 따라가 리시버 12개·RemoteViews 태그·서명 지문을 확인
 
 ### 1.1.1 수정 내용 — 「위젯을 로드할 수 없습니다」
 - **원인**: 두 레이아웃(`widget_shift_today.xml`, `widget_shift_week_tall.xml`)이 구분선·여백용으로
@@ -90,41 +137,45 @@ GitHub Actions 러너는 매번 초기화되어 `~/.android/debug.keystore` 가 
 - **이 키는 사이드로드 APK 전용**이다. 플레이스토어 업로드는 `signing.gradle` + GitHub Secrets
   (`KEYSTORE_BASE64`)의 release 키를 그대로 쓴다.
 - 주의: 공개 저장소에 있으니 누구나 같은 인증서로 APK 를 만들 수 있다(설치는 사용자가 직접 해야 함).
-  더 조이려면 이 키를 GitHub Secrets 로 옮기고 `debug-signing.gradle` 의 비밀번호를 Secret 에서 읽게 바꾸면 된다.
-- 1.1.1 → 1.1.2 로 한 번은 인증서가 바뀌므로, 이미 1.1.0/1.1.1 이 깔린 폰에서는 **한 번만** 앱을 지우고
-  다시 설치해야 한다.
 
 ---
 
 ## 5. 개발자용 — 파일 위치
 
 ```
-playstore-launch-kit/android-overlay/app/src/
-├─ main/java/com/parkyunjae/shiftcalendar/
-│  ├─ MainActivity.java               ← 위젯 플러그인 등록 + widget-sync.js 주입 (Capacitor 기본 파일을 덮어씀)
-│  ├─ ShiftWidgetPlugin.java          ← 웹앱 → 네이티브 다리 (sync / clear / ping)
-│  ├─ ShiftPlan.java                  ← 근무표 계산 (앱의 patternCode/getShift 와 같은 규칙)
-│  ├─ ShiftWidgetUi.java              ← RemoteViews 그리기·색·글자·자정 알람
-│  ├─ BaseShiftWidgetProvider.java    ← 공통 AppWidgetProvider 뼈대
-│  ├─ ShiftTodayWidgetProvider.java   ← 2×2
-│  └─ ShiftWeekWidgetProvider.java    ← 4×1 / 4×2
-├─ main/assets/widget-sync.js         ← 앱이 열릴 때 웹뷰에 넣는 안전망 스크립트
-├─ main/res/layout/                   ← widget_shift_today / widget_shift_week / widget_shift_week_tall
-│                                       + widget_shift_safe (initialLayout — 무조건 그려지는 안전 레이아웃)
-├─ main/res/xml/                      ← widget_shift_today_info / widget_shift_week_info (appwidget-provider)
-├─ main/res/drawable/                 ← widget_bg, widget_chip_*, widget_fill_*
-└─ tools/check-widget-layouts.py       ← 레이아웃이 RemoteViews 허용 클래스만 쓰는지 검사(빌드 전 자동 실행)
-├─ main/res/values/widget_colors.xml  ← 앱 다크 테마와 같은 색 토큰
-├─ main/res/values/widget_strings.xml
-├─ debug/AndroidManifest.xml          ← 위젯 리시버 (debug 빌드에 merge)
-└─ release/AndroidManifest.xml        ← 위젯 리시버 (release 빌드에 merge) — debug 와 같은 내용
+playstore-launch-kit/
+├─ tools/gen-widget-layouts.py         ← 위젯 10종 레이아웃 XML + WidgetIds.java 생성기
+├─ tools/check-widget-layouts.py       ← 빌드 전 검사(RemoteViews 허용 클래스·리소스 참조)
+├─ tools/verify-apk.py                 ← 빌드 후 APK 바이너리 검사(AXML·arsc·서명)
+├─ tools/make-widget-preview.py        ← 위젯 10종 미리보기 PNG(설계 확인용)
+└─ android-overlay/app/src/
+   ├─ main/java/com/parkyunjae/shiftcalendar/
+   │  ├─ MainActivity.java             ← 위젯 플러그인 등록 + widget-sync.js 주입
+   │  ├─ ShiftWidgetPlugin.java        ← 웹앱 → 네이티브 다리 (sync / clear / ping)
+   │  ├─ ShiftPlan.java                ← 근무표 계산(+ 팀 A·B·C·D 오프셋)
+   │  ├─ ShiftWidgetUi.java            ← 위젯 12종 그리기·색·뱃지·달 이동·자정 알람
+   │  ├─ WidgetIds.java                ← (생성) 레이아웃 칸 id 표
+   │  ├─ BaseShiftWidgetProvider.java  ← 공통 AppWidgetProvider 뼈대
+   │  └─ *WidgetProvider.java          ← 위젯별 12개(10종 + 예전 2종)
+   ├─ main/assets/widget-sync.js       ← 앱이 열릴 때 웹뷰에 넣는 안전망 스크립트
+   ├─ main/res/layout/                 ← widget_month / widget_month_small / widget_week7 /
+   │                                     widget_four_day / widget_three_day / widget_two_day /
+   │                                     widget_one_day / widget_team_week / widget_team_month /
+   │                                     widget_team_four_day (+ 예전 4개, safe 포함)
+   ├─ main/res/xml/                    ← appwidget-provider 12개
+   ├─ main/res/drawable/               ← w_card, w_cell_*, w_badge_*, w_letter_me
+   └─ main/res/values/                 ← widget_colors / widget_strings
+├─ debug/AndroidManifest.xml           ← 위젯 리시버 12개 (debug 빌드에 merge)
+└─ release/AndroidManifest.xml         ← 위젯 리시버 12개 (release 빌드에 merge) — 같은 내용
 ```
 
+- 레이아웃·id 표를 고칠 때는 **XML 을 직접 고치지 말고 `tools/gen-widget-layouts.py`** 를 고친 뒤
+  `python3 tools/gen-widget-layouts.py` 로 다시 만든다(`--check` 로 최신 여부 확인).
 - `main/AndroidManifest.xml` 은 Capacitor 가 만들므로 **덮어쓰지 않습니다.** 위젯 리시버는
   빌드 타입별 매니페스트(`src/debug`, `src/release`)로 넣어 manifest merge 로 합칩니다.
   → 리시버를 고칠 때는 **두 파일을 같이** 고쳐야 합니다.
 - 웹앱 쪽 코드는 `shift-calendar/index.html` 의 `widgetPayload()` / `pushWidget()` /
-  `queueWidgetSync()` 입니다. `renderAll()` 끝에서 호출되므로 근무표가 바뀌는 모든 경로를 덮습니다.
+  `queueWidgetSync()` / `pickTeam()` 입니다. `renderAll()` 끝에서 호출되므로 근무표가 바뀌는 모든 경로를 덮습니다.
 - `sw.js` 의 `VERSION` 을 올려 두었습니다. 앱을 업데이트해도 예전 캐시 HTML이 남지 않게 하려는 것입니다.
 
 ### 빌드 확인
@@ -133,11 +184,15 @@ playstore-launch-kit/android-overlay/app/src/
 # GitHub Actions: 저장소 → Actions → 「APK 빌드 (주·야·비 교대근무표)」
 # 로컬
 bash scripts/build-apk.sh
-# 결과: playstore-launch-kit/android/app/build/outputs/apk/debug/app-debug.apk
+# 결과: playstore-launch-kit/android/app/build/outputs/apk/debug/app-debug.apk (릴리스 서명본)
+
+# 내려받은 APK 검증 (SDK 없이)
+python3 playstore-launch-kit/tools/verify-apk.py <apk경로>
 ```
 
 빌드 후 APK 안에 위젯이 들어갔는지:
 
 ```bash
-unzip -l app-debug.apk | grep -E "widget_shift|widget_chip|widget_fill"
+python3 playstore-launch-kit/tools/verify-apk.py app-debug.apk
+# → 위젯 12종 리시버·provider·레이아웃이 APK 안에 있고, RemoteViews 태그 위반 0건
 ```
