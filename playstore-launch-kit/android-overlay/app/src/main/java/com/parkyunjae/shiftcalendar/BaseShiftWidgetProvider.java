@@ -6,6 +6,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Toast;
 
 /**
  * 위젯 12종이 함께 쓰는 뼈대.
@@ -76,6 +77,13 @@ abstract class BaseShiftWidgetProvider extends AppWidgetProvider {
             }
         }
         if (!month && !ShiftWidgetUi.ACTION_REFRESH.equals(action)) return;
+        if (!month) {
+            /* ↻ — 눌렀다는 것이 보이게 짧게 알려 준다(바로 다시 그리는 것은 아래에서). */
+            try {
+                Toast.makeText(context, context.getString(R.string.cfg_refreshed), Toast.LENGTH_SHORT).show();
+            } catch (Throwable ignored) {
+            }
+        }
         try {
             ShiftWidgetUi.updateAll(context);
         } catch (Throwable t) {

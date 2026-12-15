@@ -1,18 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 자동 생성: tools/gen-widget-layouts.py (직접 고치지 말고 생성기를 고친다) -->
-<!-- 3. 일주일 위젯 (4×1) — 오늘부터 7일 -->
+<!-- 3. 일주일 위젯 (4×1) — 오늘부터 7일 · v1.3.0 머리줄 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/w_card"
-    android:orientation="horizontal"
-    android:paddingStart="6dp"
-    android:paddingLeft="6dp"
-    android:paddingEnd="6dp"
-    android:paddingRight="6dp"
-    android:paddingTop="7dp"
-    android:paddingBottom="7dp">
+    android:orientation="vertical"
+    android:padding="5dp">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+        <ImageView
+            android:id="@+id/w7_cfg"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:background="@drawable/w_tap"
+            android:padding="3dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_gear" />
+        <TextView
+            android:id="@+id/w7_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="2026. 12"
+            android:textColor="@color/widget_dim"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/w7_refresh"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:background="@drawable/w_tap"
+            android:padding="3dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_refresh" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
 
     <FrameLayout
         android:id="@+id/w7_c0"
@@ -23,9 +60,10 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="2dp">
 
             <TextView
                 android:id="@+id/w7_d0"
@@ -35,7 +73,7 @@
                 android:maxLines="1"
                 android:text="12.15"
                 android:textColor="@color/widget_text"
-                android:textSize="10sp"
+                android:textSize="9sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -49,9 +87,9 @@
                 android:textSize="8sp" />
 
             <FrameLayout
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_marginTop="2dp">
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="1dp">
 
                 <ImageView
                     android:id="@+id/w7_b0c"
@@ -69,7 +107,7 @@
                     android:maxLines="1"
                     android:text="주"
                     android:textColor="@color/widget_text"
-                    android:textSize="10sp"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
@@ -84,9 +122,10 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="2dp">
 
             <TextView
                 android:id="@+id/w7_d1"
@@ -96,7 +135,7 @@
                 android:maxLines="1"
                 android:text="12.15"
                 android:textColor="@color/widget_text"
-                android:textSize="10sp"
+                android:textSize="9sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -110,9 +149,9 @@
                 android:textSize="8sp" />
 
             <FrameLayout
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_marginTop="2dp">
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="1dp">
 
                 <ImageView
                     android:id="@+id/w7_b1c"
@@ -130,7 +169,7 @@
                     android:maxLines="1"
                     android:text="주"
                     android:textColor="@color/widget_text"
-                    android:textSize="10sp"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
@@ -145,9 +184,10 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="2dp">
 
             <TextView
                 android:id="@+id/w7_d2"
@@ -157,7 +197,7 @@
                 android:maxLines="1"
                 android:text="12.15"
                 android:textColor="@color/widget_text"
-                android:textSize="10sp"
+                android:textSize="9sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -171,9 +211,9 @@
                 android:textSize="8sp" />
 
             <FrameLayout
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_marginTop="2dp">
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="1dp">
 
                 <ImageView
                     android:id="@+id/w7_b2c"
@@ -191,7 +231,7 @@
                     android:maxLines="1"
                     android:text="주"
                     android:textColor="@color/widget_text"
-                    android:textSize="10sp"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
@@ -206,9 +246,10 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="2dp">
 
             <TextView
                 android:id="@+id/w7_d3"
@@ -218,7 +259,7 @@
                 android:maxLines="1"
                 android:text="12.15"
                 android:textColor="@color/widget_text"
-                android:textSize="10sp"
+                android:textSize="9sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -232,9 +273,9 @@
                 android:textSize="8sp" />
 
             <FrameLayout
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_marginTop="2dp">
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="1dp">
 
                 <ImageView
                     android:id="@+id/w7_b3c"
@@ -252,7 +293,7 @@
                     android:maxLines="1"
                     android:text="주"
                     android:textColor="@color/widget_text"
-                    android:textSize="10sp"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
@@ -267,9 +308,10 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="2dp">
 
             <TextView
                 android:id="@+id/w7_d4"
@@ -279,7 +321,7 @@
                 android:maxLines="1"
                 android:text="12.15"
                 android:textColor="@color/widget_text"
-                android:textSize="10sp"
+                android:textSize="9sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -293,9 +335,9 @@
                 android:textSize="8sp" />
 
             <FrameLayout
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_marginTop="2dp">
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="1dp">
 
                 <ImageView
                     android:id="@+id/w7_b4c"
@@ -313,7 +355,7 @@
                     android:maxLines="1"
                     android:text="주"
                     android:textColor="@color/widget_text"
-                    android:textSize="10sp"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
@@ -328,9 +370,10 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="2dp">
 
             <TextView
                 android:id="@+id/w7_d5"
@@ -340,7 +383,7 @@
                 android:maxLines="1"
                 android:text="12.15"
                 android:textColor="@color/widget_text"
-                android:textSize="10sp"
+                android:textSize="9sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -354,9 +397,9 @@
                 android:textSize="8sp" />
 
             <FrameLayout
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_marginTop="2dp">
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="1dp">
 
                 <ImageView
                     android:id="@+id/w7_b5c"
@@ -374,7 +417,7 @@
                     android:maxLines="1"
                     android:text="주"
                     android:textColor="@color/widget_text"
-                    android:textSize="10sp"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
@@ -389,9 +432,10 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="2dp">
 
             <TextView
                 android:id="@+id/w7_d6"
@@ -401,7 +445,7 @@
                 android:maxLines="1"
                 android:text="12.15"
                 android:textColor="@color/widget_text"
-                android:textSize="10sp"
+                android:textSize="9sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -415,9 +459,9 @@
                 android:textSize="8sp" />
 
             <FrameLayout
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_marginTop="2dp">
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="1dp">
 
                 <ImageView
                     android:id="@+id/w7_b6c"
@@ -435,10 +479,11 @@
                     android:maxLines="1"
                     android:text="주"
                     android:textColor="@color/widget_text"
-                    android:textSize="10sp"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
     </FrameLayout>
+    </LinearLayout>
 
 </LinearLayout>

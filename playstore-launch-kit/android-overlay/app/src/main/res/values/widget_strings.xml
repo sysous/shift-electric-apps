@@ -34,4 +34,25 @@
     <string name="widget_desc_team_week">A·B·C·D조 7일 근무를 나란히 비교</string>
     <string name="widget_desc_team_month">A·B·C·D조 한달 근무 비교표</string>
     <string name="widget_desc_team_four_day">A·B·C·D조 4일 근무 비교</string>
+
+    <!-- v1.3.0 — 위젯 설정 화면(⚙) -->
+    <string name="widget_config_title">위젯 설정</string>
+    <string name="cfg_title">위젯 설정</string>
+    <string name="cfg_subtitle">홈 화면에 놓은 위젯 12개에 함께 적용됩니다. 저장하면 바로 바뀝니다.</string>
+    <string name="cfg_section_bg">위젯 배경 투명도</string>
+    <string name="cfg_bg_100">불투명 (100%)</string>
+    <string name="cfg_bg_85">약간 투명 (85%)</string>
+    <string name="cfg_bg_65">반투명 (65%)</string>
+    <string name="cfg_bg_0">완전 투명 (0%)</string>
+    <string name="cfg_section_theme">위젯 글자 테마</string>
+    <string name="cfg_theme_light">라이트 (흰 배경 · 어두운 글자)</string>
+    <string name="cfg_theme_dark">다크 (어두운 배경 · 밝은 글자)</string>
+    <string name="cfg_section_show">달력에 표시할 것</string>
+    <string name="cfg_holiday">공휴일 이름 표시 (성탄절 · 설날 · 추석 …)</string>
+    <string name="cfg_memo">하단 메모 점(•) 표기</string>
+    <string name="cfg_open_app">근무 패턴 · 색상 바꾸러 앱 열기</string>
+    <string name="cfg_save">저장하고 위젯 새로고치기</string>
+    <string name="cfg_note">저장하면 홈 화면 위젯이 바로 다시 그려집니다.</string>
+    <string name="cfg_saved">위젯 설정을 저장했어요</string>
+    <string name="cfg_refreshed">위젯을 새로 고쳤어요</string>
 </resources>

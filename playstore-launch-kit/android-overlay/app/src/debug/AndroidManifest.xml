@@ -12,6 +12,13 @@
 
     <application>
 
+        <!-- v1.3.0 — 위젯의 ⚙ 를 누르면 열리는 설정 화면 -->
+        <activity
+            android:name="com.parkyunjae.shiftcalendar.WidgetConfigActivity"
+            android:exported="false"
+            android:label="@string/widget_config_title"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+
         <receiver
             android:name="com.parkyunjae.shiftcalendar.ShiftTodayWidgetProvider"
             android:exported="false"

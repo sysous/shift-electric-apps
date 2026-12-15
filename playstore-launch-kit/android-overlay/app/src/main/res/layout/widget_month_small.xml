@@ -1,54 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 자동 생성: tools/gen-widget-layouts.py (직접 고치지 말고 생성기를 고친다) -->
-<!-- 한달 달력 (6주 고정 · 남는 줄은 코드에서 GONE) -->
+<!-- 한달 달력 (6주 고정 · 남는 줄은 코드에서 GONE) · v1.3.0 머리줄/공휴일/오늘 테두리 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/w_card"
     android:orientation="vertical"
-    android:padding="5dp">
+    android:padding="4dp">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/sm_prev"
-            android:layout_width="26dp"
+            android:layout_width="match_parent"
             android:layout_height="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+        <ImageView
+            android:id="@+id/sm_cfg"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:background="@drawable/w_tap"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:text="\u2039"
-            android:textColor="@color/widget_dim"
-            android:textSize="11sp" />
-
-        <TextView
-            android:id="@+id/sm_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:text="2026.12"
-            android:textColor="@color/widget_text"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/sm_next"
-            android:layout_width="26dp"
-            android:layout_height="18dp"
+            android:padding="2dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_gear" />
+        <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="horizontal">
+            <TextView
+                android:id="@+id/sm_prev"
+                android:layout_width="22dp"
+                android:layout_height="18dp"
+                android:background="@drawable/w_tap"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="\u2039"
+                android:textColor="@color/widget_dim"
+                android:textSize="10sp" />
+            <TextView
+                android:id="@+id/sm_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="2026. 12"
+                android:textColor="@color/widget_text"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/sm_next"
+                android:layout_width="22dp"
+                android:layout_height="18dp"
+                android:background="@drawable/w_tap"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="\u203a"
+                android:textColor="@color/widget_dim"
+                android:textSize="10sp" />
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/sm_refresh"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:background="@drawable/w_tap"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:text="\u203a"
-            android:textColor="@color/widget_dim"
-            android:textSize="11sp" />
+            android:padding="2dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_refresh" />
     </LinearLayout>
 
     <LinearLayout
@@ -67,7 +85,7 @@
             android:maxLines="1"
             android:text="일"
             android:textColor="@color/w_sun"
-            android:textSize="6.5sp"
+            android:textSize="6sp"
             android:textStyle="bold" />
 
         <TextView
@@ -80,7 +98,7 @@
             android:maxLines="1"
             android:text="월"
             android:textColor="@color/widget_dim"
-            android:textSize="6.5sp"
+            android:textSize="6sp"
             android:textStyle="bold" />
 
         <TextView
@@ -93,7 +111,7 @@
             android:maxLines="1"
             android:text="화"
             android:textColor="@color/widget_dim"
-            android:textSize="6.5sp"
+            android:textSize="6sp"
             android:textStyle="bold" />
 
         <TextView
@@ -106,7 +124,7 @@
             android:maxLines="1"
             android:text="수"
             android:textColor="@color/widget_dim"
-            android:textSize="6.5sp"
+            android:textSize="6sp"
             android:textStyle="bold" />
 
         <TextView
@@ -119,7 +137,7 @@
             android:maxLines="1"
             android:text="목"
             android:textColor="@color/widget_dim"
-            android:textSize="6.5sp"
+            android:textSize="6sp"
             android:textStyle="bold" />
 
         <TextView
@@ -132,7 +150,7 @@
             android:maxLines="1"
             android:text="금"
             android:textColor="@color/widget_dim"
-            android:textSize="6.5sp"
+            android:textSize="6sp"
             android:textStyle="bold" />
 
         <TextView
@@ -145,7 +163,7 @@
             android:maxLines="1"
             android:text="토"
             android:textColor="@color/w_sat"
-            android:textSize="6.5sp"
+            android:textSize="6sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -154,6 +172,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:baselineAligned="false"
         android:orientation="horizontal">
         <FrameLayout
             android:id="@+id/sm_c0"
@@ -161,28 +180,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d0"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b0c"
@@ -200,7 +244,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -211,28 +255,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d1"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b1c"
@@ -250,7 +319,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -261,28 +330,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d2"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b2c"
@@ -300,7 +394,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -311,28 +405,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d3"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b3c"
@@ -350,7 +469,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -361,28 +480,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d4"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b4c"
@@ -400,7 +544,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -411,28 +555,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d5"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b5c"
@@ -450,7 +619,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -461,28 +630,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d6"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b6c"
@@ -500,7 +694,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -512,6 +706,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:baselineAligned="false"
         android:orientation="horizontal">
         <FrameLayout
             android:id="@+id/sm_c7"
@@ -519,28 +714,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d7"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d7"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h7"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b7c"
@@ -558,7 +778,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -569,28 +789,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d8"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d8"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h8"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b8c"
@@ -608,7 +853,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -619,28 +864,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d9"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d9"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h9"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b9c"
@@ -658,7 +928,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -669,28 +939,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d10"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d10"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h10"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b10c"
@@ -708,7 +1003,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -719,28 +1014,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d11"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d11"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h11"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b11c"
@@ -758,7 +1078,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -769,28 +1089,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d12"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b12c"
@@ -808,7 +1153,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -819,28 +1164,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d13"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d13"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h13"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b13c"
@@ -858,7 +1228,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -870,6 +1240,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:baselineAligned="false"
         android:orientation="horizontal">
         <FrameLayout
             android:id="@+id/sm_c14"
@@ -877,28 +1248,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d14"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d14"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h14"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b14c"
@@ -916,7 +1312,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -927,28 +1323,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d15"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d15"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h15"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b15c"
@@ -966,7 +1387,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -977,28 +1398,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d16"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d16"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h16"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b16c"
@@ -1016,7 +1462,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1027,28 +1473,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d17"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d17"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h17"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b17c"
@@ -1066,7 +1537,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1077,28 +1548,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d18"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d18"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h18"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b18c"
@@ -1116,7 +1612,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1127,28 +1623,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d19"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d19"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h19"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b19c"
@@ -1166,7 +1687,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1177,28 +1698,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d20"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d20"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h20"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b20c"
@@ -1216,7 +1762,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1228,6 +1774,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:baselineAligned="false"
         android:orientation="horizontal">
         <FrameLayout
             android:id="@+id/sm_c21"
@@ -1235,28 +1782,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d21"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d21"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h21"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b21c"
@@ -1274,7 +1846,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1285,28 +1857,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d22"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d22"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h22"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b22c"
@@ -1324,7 +1921,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1335,28 +1932,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d23"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d23"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h23"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b23c"
@@ -1374,7 +1996,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1385,28 +2007,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d24"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d24"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h24"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b24c"
@@ -1424,7 +2071,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1435,28 +2082,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d25"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d25"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h25"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b25c"
@@ -1474,7 +2146,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1485,28 +2157,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d26"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d26"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h26"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b26c"
@@ -1524,7 +2221,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1535,28 +2232,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d27"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d27"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h27"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b27c"
@@ -1574,7 +2296,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1586,6 +2308,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:baselineAligned="false"
         android:orientation="horizontal">
         <FrameLayout
             android:id="@+id/sm_c28"
@@ -1593,28 +2316,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d28"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d28"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h28"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b28c"
@@ -1632,7 +2380,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1643,28 +2391,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d29"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d29"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h29"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b29c"
@@ -1682,7 +2455,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1693,28 +2466,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d30"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d30"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h30"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b30c"
@@ -1732,7 +2530,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1743,28 +2541,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d31"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d31"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h31"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b31c"
@@ -1782,7 +2605,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1793,28 +2616,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d32"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d32"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h32"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b32c"
@@ -1832,7 +2680,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1843,28 +2691,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d33"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b33c"
@@ -1882,7 +2755,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1893,28 +2766,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d34"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d34"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h34"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b34c"
@@ -1932,7 +2830,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -1944,6 +2842,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:baselineAligned="false"
         android:orientation="horizontal">
         <FrameLayout
             android:id="@+id/sm_c35"
@@ -1951,28 +2850,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d35"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d35"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h35"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b35c"
@@ -1990,7 +2914,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -2001,28 +2925,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d36"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d36"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h36"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b36c"
@@ -2040,7 +2989,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -2051,28 +3000,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d37"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d37"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h37"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b37c"
@@ -2090,7 +3064,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -2101,28 +3075,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d38"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d38"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h38"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b38c"
@@ -2140,7 +3139,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -2151,28 +3150,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d39"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d39"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h39"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b39c"
@@ -2190,7 +3214,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -2201,28 +3225,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d40"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d40"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h40"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b40c"
@@ -2240,7 +3289,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>
@@ -2251,28 +3300,53 @@
             android:layout_height="match_parent"
             android:layout_margin="1dp"
             android:layout_weight="1"
-            android:background="@drawable/w_cell_none">
+            android:background="@drawable/w_cell_none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="1dp">
 
-                <TextView
-                    android:id="@+id/sm_d41"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:text="1"
-                    android:textColor="@color/widget_text"
-                    android:textSize="6.5sp" />
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sm_d41"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="1"
+                        android:textColor="@color/widget_text"
+                        android:textSize="6sp" />
+
+                    <TextView
+                        android:id="@+id/sm_h41"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="1.5dp"
+                        android:layout_marginLeft="1.5dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/w_holiday"
+                        android:textSize="4.5sp" />
+                </LinearLayout>
 
                 <FrameLayout
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="1dp">
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="2dp">
 
                     <ImageView
                         android:id="@+id/sm_b41c"
@@ -2290,7 +3364,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="5.5sp"
+                        android:textSize="5sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </LinearLayout>

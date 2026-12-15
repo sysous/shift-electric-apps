@@ -3,6 +3,9 @@ package com.parkyunjae.shiftcalendar;
 /**
  * 위젯 레이아웃의 뷰 id 표. tools/gen-widget-layouts.py 가 생성한다(직접 고치지 말 것).
  * RemoteViews 는 코드로 뷰를 만들 수 없어서, 칸마다 미리 만든 뷰를 id 로 채운다.
+ *
+ * v1.3.0 — 머리줄(⚙ · 제목 · ↻), 공휴일 이름, 메모 점 id 가 붙었다.
+ *  HEAD_* 배열 순서: { 설정, 새로고침, (‹), 제목, (›) } — 코드에서 같은 순서로 쓴다.
  */
 final class WidgetIds {
 
@@ -28,6 +31,15 @@ final class WidgetIds {
         R.id.wm_d32, R.id.wm_d33, R.id.wm_d34, R.id.wm_d35, R.id.wm_d36, R.id.wm_d37,
         R.id.wm_d38, R.id.wm_d39, R.id.wm_d40, R.id.wm_d41,
     };
+    static final int[] MONTH_HOL = {
+        R.id.wm_h0, R.id.wm_h1, R.id.wm_h2, R.id.wm_h3, R.id.wm_h4, R.id.wm_h5, R.id.wm_h6,
+        R.id.wm_h7, R.id.wm_h8, R.id.wm_h9, R.id.wm_h10, R.id.wm_h11, R.id.wm_h12, R.id.wm_h13,
+        R.id.wm_h14, R.id.wm_h15, R.id.wm_h16, R.id.wm_h17, R.id.wm_h18, R.id.wm_h19,
+        R.id.wm_h20, R.id.wm_h21, R.id.wm_h22, R.id.wm_h23, R.id.wm_h24, R.id.wm_h25,
+        R.id.wm_h26, R.id.wm_h27, R.id.wm_h28, R.id.wm_h29, R.id.wm_h30, R.id.wm_h31,
+        R.id.wm_h32, R.id.wm_h33, R.id.wm_h34, R.id.wm_h35, R.id.wm_h36, R.id.wm_h37,
+        R.id.wm_h38, R.id.wm_h39, R.id.wm_h40, R.id.wm_h41,
+    };
     static final int[] MONTH_BADGE = {
         R.id.wm_b0, R.id.wm_b1, R.id.wm_b2, R.id.wm_b3, R.id.wm_b4, R.id.wm_b5, R.id.wm_b6,
         R.id.wm_b7, R.id.wm_b8, R.id.wm_b9, R.id.wm_b10, R.id.wm_b11, R.id.wm_b12, R.id.wm_b13,
@@ -46,8 +58,24 @@ final class WidgetIds {
         R.id.wm_b30c, R.id.wm_b31c, R.id.wm_b32c, R.id.wm_b33c, R.id.wm_b34c, R.id.wm_b35c,
         R.id.wm_b36c, R.id.wm_b37c, R.id.wm_b38c, R.id.wm_b39c, R.id.wm_b40c, R.id.wm_b41c,
     };
+    static final int[] MONTH_DOT = {
+        R.id.wm_n0, R.id.wm_n1, R.id.wm_n2, R.id.wm_n3, R.id.wm_n4, R.id.wm_n5, R.id.wm_n6,
+        R.id.wm_n7, R.id.wm_n8, R.id.wm_n9, R.id.wm_n10, R.id.wm_n11, R.id.wm_n12, R.id.wm_n13,
+        R.id.wm_n14, R.id.wm_n15, R.id.wm_n16, R.id.wm_n17, R.id.wm_n18, R.id.wm_n19,
+        R.id.wm_n20, R.id.wm_n21, R.id.wm_n22, R.id.wm_n23, R.id.wm_n24, R.id.wm_n25,
+        R.id.wm_n26, R.id.wm_n27, R.id.wm_n28, R.id.wm_n29, R.id.wm_n30, R.id.wm_n31,
+        R.id.wm_n32, R.id.wm_n33, R.id.wm_n34, R.id.wm_n35, R.id.wm_n36, R.id.wm_n37,
+        R.id.wm_n38, R.id.wm_n39, R.id.wm_n40, R.id.wm_n41,
+    };
     static final int[] MONTH_ROW = {
         R.id.wm_row0, R.id.wm_row1, R.id.wm_row2, R.id.wm_row3, R.id.wm_row4, R.id.wm_row5,
+    };
+    static final int[] MONTH_DOW = {
+        R.id.wm_dow0, R.id.wm_dow1, R.id.wm_dow2, R.id.wm_dow3, R.id.wm_dow4, R.id.wm_dow5,
+        R.id.wm_dow6,
+    };
+    static final int[] MONTH_HEAD = {
+        R.id.wm_cfg, R.id.wm_refresh, R.id.wm_prev, R.id.wm_title, R.id.wm_next,
     };
 
     /** 작은 한달 달력: 6주 × 7일 */
@@ -68,6 +96,15 @@ final class WidgetIds {
         R.id.sm_d26, R.id.sm_d27, R.id.sm_d28, R.id.sm_d29, R.id.sm_d30, R.id.sm_d31,
         R.id.sm_d32, R.id.sm_d33, R.id.sm_d34, R.id.sm_d35, R.id.sm_d36, R.id.sm_d37,
         R.id.sm_d38, R.id.sm_d39, R.id.sm_d40, R.id.sm_d41,
+    };
+    static final int[] SMALL_HOL = {
+        R.id.sm_h0, R.id.sm_h1, R.id.sm_h2, R.id.sm_h3, R.id.sm_h4, R.id.sm_h5, R.id.sm_h6,
+        R.id.sm_h7, R.id.sm_h8, R.id.sm_h9, R.id.sm_h10, R.id.sm_h11, R.id.sm_h12, R.id.sm_h13,
+        R.id.sm_h14, R.id.sm_h15, R.id.sm_h16, R.id.sm_h17, R.id.sm_h18, R.id.sm_h19,
+        R.id.sm_h20, R.id.sm_h21, R.id.sm_h22, R.id.sm_h23, R.id.sm_h24, R.id.sm_h25,
+        R.id.sm_h26, R.id.sm_h27, R.id.sm_h28, R.id.sm_h29, R.id.sm_h30, R.id.sm_h31,
+        R.id.sm_h32, R.id.sm_h33, R.id.sm_h34, R.id.sm_h35, R.id.sm_h36, R.id.sm_h37,
+        R.id.sm_h38, R.id.sm_h39, R.id.sm_h40, R.id.sm_h41,
     };
     static final int[] SMALL_BADGE = {
         R.id.sm_b0, R.id.sm_b1, R.id.sm_b2, R.id.sm_b3, R.id.sm_b4, R.id.sm_b5, R.id.sm_b6,
@@ -90,6 +127,13 @@ final class WidgetIds {
     static final int[] SMALL_ROW = {
         R.id.sm_row0, R.id.sm_row1, R.id.sm_row2, R.id.sm_row3, R.id.sm_row4, R.id.sm_row5,
     };
+    static final int[] SMALL_DOW = {
+        R.id.sm_dow0, R.id.sm_dow1, R.id.sm_dow2, R.id.sm_dow3, R.id.sm_dow4, R.id.sm_dow5,
+        R.id.sm_dow6,
+    };
+    static final int[] SMALL_HEAD = {
+        R.id.sm_cfg, R.id.sm_refresh, R.id.sm_prev, R.id.sm_title, R.id.sm_next,
+    };
 
     /** 일주일 (4×1) */
     static final int[] WEEK_CELL = {
@@ -108,6 +152,9 @@ final class WidgetIds {
         R.id.w7_b0c, R.id.w7_b1c, R.id.w7_b2c, R.id.w7_b3c, R.id.w7_b4c, R.id.w7_b5c,
         R.id.w7_b6c,
     };
+    static final int[] WEEK_HEAD = {
+        R.id.w7_cfg, R.id.w7_refresh, R.id.w7_title,
+    };
 
     /** 4일 (2×2) */
     static final int[] FOUR_CELL = {
@@ -125,6 +172,9 @@ final class WidgetIds {
     static final int[] FOUR_DISC = {
         R.id.fd_b0c, R.id.fd_b1c, R.id.fd_b2c, R.id.fd_b3c,
     };
+    static final int[] FOUR_HEAD = {
+        R.id.fd_cfg, R.id.fd_refresh, R.id.fd_title,
+    };
 
     /** 3일 + 메모 (3×2) */
     static final int[] THREE_DATE = {
@@ -138,6 +188,9 @@ final class WidgetIds {
     };
     static final int[] THREE_MEMO = {
         R.id.td_m0, R.id.td_m1, R.id.td_m2,
+    };
+    static final int[] THREE_HEAD = {
+        R.id.td_cfg, R.id.td_refresh, R.id.td_title,
     };
 
     /** 2일 (2×1) */
@@ -156,8 +209,16 @@ final class WidgetIds {
     static final int[] TWO_DISC = {
         R.id.t2_b0c, R.id.t2_b1c,
     };
+    static final int[] TWO_HEAD = {
+        R.id.t2_cfg, R.id.t2_refresh,
+    };
 
-    /** 동료 7일 (4×1): 4조 × 7일 */
+    /** 하루 (1×1) */
+    static final int[] ONE_HEAD = {
+        R.id.od_cfg, R.id.od_refresh,
+    };
+
+    /** 동료 7일 (4×2): 4조 × 7일 */
     static final int[] TEAM_WEEK_DATE = {
         R.id.tw_d0, R.id.tw_d1, R.id.tw_d2, R.id.tw_d3, R.id.tw_d4, R.id.tw_d5, R.id.tw_d6,
     };
@@ -178,6 +239,9 @@ final class WidgetIds {
         R.id.tw_b2_1c, R.id.tw_b2_2c, R.id.tw_b2_3c, R.id.tw_b2_4c, R.id.tw_b2_5c,
         R.id.tw_b2_6c, R.id.tw_b3_0c, R.id.tw_b3_1c, R.id.tw_b3_2c, R.id.tw_b3_3c,
         R.id.tw_b3_4c, R.id.tw_b3_5c, R.id.tw_b3_6c,
+    };
+    static final int[] TEAM_WEEK_HEAD = {
+        R.id.tw_cfg, R.id.tw_refresh, R.id.tw_title,
     };
 
     /** 동료 한달 (4×4): 4주 블록 × 4조 × 7일 */
@@ -246,8 +310,11 @@ final class WidgetIds {
         R.id.tm_b3_3_0c, R.id.tm_b3_3_1c, R.id.tm_b3_3_2c, R.id.tm_b3_3_3c, R.id.tm_b3_3_4c,
         R.id.tm_b3_3_5c, R.id.tm_b3_3_6c,
     };
+    static final int[] TEAM_MONTH_HEAD = {
+        R.id.tm_cfg, R.id.tm_refresh, R.id.tm_prev, R.id.tm_title, R.id.tm_next,
+    };
 
-    /** 동료 4일 (2×1): 4조 × 4일 */
+    /** 동료 4일 (2×2): 4조 × 4일 */
     static final int[] TEAM_FOUR_DATE = {
         R.id.tf_d0, R.id.tf_d1, R.id.tf_d2, R.id.tf_d3,
     };
@@ -264,5 +331,8 @@ final class WidgetIds {
         R.id.tf_b1_1c, R.id.tf_b1_2c, R.id.tf_b1_3c, R.id.tf_b2_0c, R.id.tf_b2_1c,
         R.id.tf_b2_2c, R.id.tf_b2_3c, R.id.tf_b3_0c, R.id.tf_b3_1c, R.id.tf_b3_2c,
         R.id.tf_b3_3c,
+    };
+    static final int[] TEAM_FOUR_HEAD = {
+        R.id.tf_cfg, R.id.tf_refresh, R.id.tf_title,
     };
 }

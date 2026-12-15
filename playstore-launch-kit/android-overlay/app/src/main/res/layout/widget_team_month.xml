@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 자동 생성: tools/gen-widget-layouts.py (직접 고치지 말고 생성기를 고친다) -->
-<!-- 9. 동료 한달 위젯 (4×4) — A·B·C·D조 × 주 단위 달력 -->
+<!-- 9. 동료 한달 위젯 (4×4) — A·B·C·D조 × 주 단위 달력 · v1.3.0 머리줄 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -11,54 +11,74 @@
     android:paddingLeft="7dp"
     android:paddingEnd="7dp"
     android:paddingRight="7dp"
-    android:paddingTop="6dp"
+    android:paddingTop="4dp"
     android:paddingBottom="6dp">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/tm_prev"
-            android:layout_width="22dp"
-            android:layout_height="18dp"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:text="\u2039"
-            android:textColor="@color/widget_dim"
-            android:textSize="11sp" />
-
-        <TextView
-            android:id="@+id/tm_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:text="2026.12"
-            android:textColor="@color/widget_text"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tm_next"
-            android:layout_width="22dp"
-            android:layout_height="18dp"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:text="\u203a"
-            android:textColor="@color/widget_dim"
-            android:textSize="11sp" />
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+        <ImageView
+            android:id="@+id/tm_cfg"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/w_tap"
+            android:padding="5dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_gear" />
+        <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="horizontal">
+            <TextView
+                android:id="@+id/tm_prev"
+                android:layout_width="22dp"
+                android:layout_height="24dp"
+                android:background="@drawable/w_tap"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="\u2039"
+                android:textColor="@color/widget_dim"
+                android:textSize="12sp" />
+            <TextView
+                android:id="@+id/tm_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="2026. 12"
+                android:textColor="@color/widget_text"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tm_next"
+                android:layout_width="22dp"
+                android:layout_height="24dp"
+                android:background="@drawable/w_tap"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="\u203a"
+                android:textColor="@color/widget_dim"
+                android:textSize="12sp" />
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/tm_refresh"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/w_tap"
+            android:padding="5dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_refresh" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/tm_blk0"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="0dp"
+        android:layout_marginTop="2dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -163,6 +183,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -183,8 +204,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -203,7 +224,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -214,8 +235,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -234,7 +255,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -245,8 +266,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -265,7 +286,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -276,8 +297,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -296,7 +317,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -307,8 +328,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -327,7 +348,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -338,8 +359,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -358,7 +379,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -369,8 +390,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -389,7 +410,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -399,6 +420,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -419,8 +441,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -439,7 +461,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -450,8 +472,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -470,7 +492,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -481,8 +503,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -501,7 +523,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -512,8 +534,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -532,7 +554,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -543,8 +565,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -563,7 +585,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -574,8 +596,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -594,7 +616,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -605,8 +627,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -625,7 +647,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -635,6 +657,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -655,8 +678,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -675,7 +698,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -686,8 +709,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -706,7 +729,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -717,8 +740,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -737,7 +760,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -748,8 +771,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -768,7 +791,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -779,8 +802,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -799,7 +822,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -810,8 +833,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -830,7 +853,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -841,8 +864,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -861,7 +884,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -871,6 +894,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -891,8 +915,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -911,7 +935,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -922,8 +946,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -942,7 +966,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -953,8 +977,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -973,7 +997,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -984,8 +1008,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1004,7 +1028,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1015,8 +1039,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1035,7 +1059,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1046,8 +1070,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1066,7 +1090,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1077,8 +1101,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1097,7 +1121,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1108,7 +1132,7 @@
         android:id="@+id/tm_blk1"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="5dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -1213,6 +1237,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -1233,8 +1258,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1253,7 +1278,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1264,8 +1289,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1284,7 +1309,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1295,8 +1320,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1315,7 +1340,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1326,8 +1351,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1346,7 +1371,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1357,8 +1382,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1377,7 +1402,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1388,8 +1413,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1408,7 +1433,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1419,8 +1444,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1439,7 +1464,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1449,6 +1474,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -1469,8 +1495,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1489,7 +1515,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1500,8 +1526,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1520,7 +1546,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1531,8 +1557,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1551,7 +1577,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1562,8 +1588,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1582,7 +1608,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1593,8 +1619,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1613,7 +1639,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1624,8 +1650,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1644,7 +1670,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1655,8 +1681,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1675,7 +1701,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1685,6 +1711,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -1705,8 +1732,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1725,7 +1752,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1736,8 +1763,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1756,7 +1783,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1767,8 +1794,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1787,7 +1814,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1798,8 +1825,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1818,7 +1845,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1829,8 +1856,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1849,7 +1876,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1860,8 +1887,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1880,7 +1907,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1891,8 +1918,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1911,7 +1938,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1921,6 +1948,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -1941,8 +1969,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1961,7 +1989,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -1972,8 +2000,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -1992,7 +2020,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2003,8 +2031,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2023,7 +2051,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2034,8 +2062,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2054,7 +2082,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2065,8 +2093,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2085,7 +2113,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2096,8 +2124,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2116,7 +2144,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2127,8 +2155,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2147,7 +2175,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2158,7 +2186,7 @@
         android:id="@+id/tm_blk2"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="5dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -2263,6 +2291,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -2283,8 +2312,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2303,7 +2332,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2314,8 +2343,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2334,7 +2363,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2345,8 +2374,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2365,7 +2394,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2376,8 +2405,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2396,7 +2425,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2407,8 +2436,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2427,7 +2456,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2438,8 +2467,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2458,7 +2487,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2469,8 +2498,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2489,7 +2518,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2499,6 +2528,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -2519,8 +2549,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2539,7 +2569,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2550,8 +2580,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2570,7 +2600,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2581,8 +2611,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2601,7 +2631,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2612,8 +2642,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2632,7 +2662,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2643,8 +2673,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2663,7 +2693,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2674,8 +2704,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2694,7 +2724,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2705,8 +2735,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2725,7 +2755,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2735,6 +2765,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -2755,8 +2786,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2775,7 +2806,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2786,8 +2817,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2806,7 +2837,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2817,8 +2848,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2837,7 +2868,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2848,8 +2879,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2868,7 +2899,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2879,8 +2910,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2899,7 +2930,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2910,8 +2941,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2930,7 +2961,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2941,8 +2972,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -2961,7 +2992,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -2971,6 +3002,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -2991,8 +3023,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3011,7 +3043,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3022,8 +3054,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3042,7 +3074,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3053,8 +3085,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3073,7 +3105,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3084,8 +3116,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3104,7 +3136,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3115,8 +3147,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3135,7 +3167,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3146,8 +3178,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3166,7 +3198,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3177,8 +3209,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3197,7 +3229,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3208,7 +3240,7 @@
         android:id="@+id/tm_blk3"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="5dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -3313,6 +3345,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -3333,8 +3366,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3353,7 +3386,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3364,8 +3397,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3384,7 +3417,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3395,8 +3428,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3415,7 +3448,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3426,8 +3459,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3446,7 +3479,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3457,8 +3490,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3477,7 +3510,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3488,8 +3521,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3508,7 +3541,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3519,8 +3552,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3539,7 +3572,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3549,6 +3582,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -3569,8 +3603,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3589,7 +3623,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3600,8 +3634,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3620,7 +3654,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3631,8 +3665,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3651,7 +3685,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3662,8 +3696,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3682,7 +3716,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3693,8 +3727,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3713,7 +3747,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3724,8 +3758,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3744,7 +3778,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3755,8 +3789,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3775,7 +3809,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3785,6 +3819,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -3805,8 +3840,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3825,7 +3860,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3836,8 +3871,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3856,7 +3891,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3867,8 +3902,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3887,7 +3922,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3898,8 +3933,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3918,7 +3953,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3929,8 +3964,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3949,7 +3984,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3960,8 +3995,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -3980,7 +4015,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -3991,8 +4026,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -4011,7 +4046,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -4021,6 +4056,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <TextView
@@ -4041,8 +4077,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -4061,7 +4097,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -4072,8 +4108,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -4092,7 +4128,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -4103,8 +4139,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -4123,7 +4159,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -4134,8 +4170,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -4154,7 +4190,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -4165,8 +4201,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -4185,7 +4221,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -4196,8 +4232,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -4216,7 +4252,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>
@@ -4227,8 +4263,8 @@
                 android:layout_weight="1">
 
                 <FrameLayout
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:layout_gravity="center">
 
                     <ImageView
@@ -4247,7 +4283,7 @@
                         android:maxLines="1"
                         android:text="주"
                         android:textColor="@color/widget_text"
-                        android:textSize="9sp"
+                        android:textSize="8sp"
                         android:textStyle="bold" />
                 </FrameLayout>
             </FrameLayout>

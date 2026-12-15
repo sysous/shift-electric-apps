@@ -16,7 +16,7 @@ import android.widget.RemoteViews;
 import java.util.Calendar;
 
 /**
- * 위젯 10종(+이전 버전 2종)의 화면을 만들고(RemoteViews) 갱신 시각을 예약한다.
+ * 위젯 12종(+이전 버전 2종)의 화면을 만들고(RemoteViews) 갱신 시각을 예약한다.
  *
  * 원칙: 어떤 경우에도 "런처가 그릴 수 있는 RemoteViews" 를 넘긴다.
  *  - RemoteViews 는 @RemoteView 가 붙은 클래스(LinearLayout·FrameLayout·RelativeLayout·TextView·
@@ -25,6 +25,11 @@ import java.util.Calendar;
  *    런처에서 InflateException → "위젯을 로드할 수 없습니다" 가 된다(1.1.0 의 실제 버그).
  *  - 한 위젯을 그리다 터져도 다른 위젯은 그려지게 위젯마다 try-catch 로 격리한다.
  *  - 그래도 비면 safeViews() 로 떨어져 위젯 자체는 뜨게 한다.
+ *
+ * v1.3.0
+ *  · 머리줄: ⚙ 설정 · ‹ 2026. 12 › · ↻ 새로고침 (모든 위젯)
+ *  · 공휴일 이름(빨간 글씨) · 오늘 칸 파란 테두리 · 위쪽 정렬로 주 사이를 시원하게
+ *  · 위젯 설정(배경 투명도·라이트/다크·공휴일 이름·메모 점)을 WidgetPrefs 에서 읽어 그린다
  *
  * 레이아웃은 tools/gen-widget-layouts.py 가 만든다(칸마다 뷰를 미리 만들어 두고 id 로 채운다).
  */
@@ -156,17 +161,18 @@ final class ShiftWidgetUi {
 
     private static RemoteViews render(Context context, AppWidgetManager manager, Class<?> provider,
                                       ShiftPlan plan, Calendar today, P p, int widgetId) {
+        if (p == null) p = palette(context);
         if (provider == MonthWidgetProvider.class) return month(context, plan, today, p, widgetId, false);
         if (provider == MonthSmallWidgetProvider.class) return month(context, plan, today, p, widgetId, true);
-        if (provider == WeekWidgetProvider.class) return week7(context, plan, today, p);
-        if (provider == FourDayWidgetProvider.class) return fourDay(context, plan, today, p);
-        if (provider == ThreeDayWidgetProvider.class) return threeDay(context, plan, today, p);
-        if (provider == TwoDayWidgetProvider.class) return twoDay(context, plan, today, p);
-        if (provider == OneDayWidgetProvider.class) return oneDay(context, plan, today, p);
-        if (provider == TeamWeekWidgetProvider.class) return teamWeek(context, plan, today, p);
+        if (provider == WeekWidgetProvider.class) return week7(context, plan, today, p, widgetId);
+        if (provider == FourDayWidgetProvider.class) return fourDay(context, plan, today, p, widgetId);
+        if (provider == ThreeDayWidgetProvider.class) return threeDay(context, plan, today, p, widgetId);
+        if (provider == TwoDayWidgetProvider.class) return twoDay(context, plan, today, p, widgetId, false);
+        if (provider == OneDayWidgetProvider.class) return oneDay(context, plan, today, p, widgetId, true);
+        if (provider == TeamWeekWidgetProvider.class) return teamWeek(context, plan, today, p, widgetId);
         if (provider == TeamMonthWidgetProvider.class) return teamMonth(context, manager, plan, today, p, widgetId);
-        if (provider == TeamFourDayWidgetProvider.class) return teamFourDay(context, plan, today, p);
-        if (provider == ShiftTodayWidgetProvider.class) return legacyToday(context, plan, today, p);
+        if (provider == TeamFourDayWidgetProvider.class) return teamFourDay(context, plan, today, p, widgetId);
+        if (provider == ShiftTodayWidgetProvider.class) return legacyToday(context, plan, today, p, widgetId);
         if (provider == ShiftWeekWidgetProvider.class) return legacyWeek(context, manager, widgetId, plan, today, p);
         return safeViews(context, FALLBACK);
     }
@@ -178,32 +184,40 @@ final class ShiftWidgetUi {
         Calendar first = ShiftPlan.firstOfMonth(today, monthOffset(context, widgetId));
         RemoteViews v = new RemoteViews(context.getPackageName(),
                 compact ? R.layout.widget_month_small : R.layout.widget_month);
+        bindCard(v, p);
         bindTap(context, v);
-        v.setTextViewText(compact ? R.id.sm_title : R.id.wm_title, monthTitle(first));
-        if (compact) {
-            bindArrows(context, v, MonthSmallWidgetProvider.class, widgetId,
-                    R.id.sm_prev, R.id.sm_next, 3, 4);
-        } else {
-            bindArrows(context, v, MonthWidgetProvider.class, widgetId,
-                    R.id.wm_prev, R.id.wm_next, 1, 2);
-        }
+
+        int[] head = compact ? WidgetIds.SMALL_HEAD : WidgetIds.MONTH_HEAD;
+        paintHeader(context, v,
+                compact ? MonthSmallWidgetProvider.class : MonthWidgetProvider.class,
+                widgetId, head, monthTitle(first), p,
+                compact ? 3 : 1, compact ? 4 : 2);
 
         int[] cellIds = compact ? WidgetIds.SMALL_CELL : WidgetIds.MONTH_CELL;
         int[] dateIds = compact ? WidgetIds.SMALL_DATE : WidgetIds.MONTH_DATE;
+        int[] holIds = compact ? WidgetIds.SMALL_HOL : WidgetIds.MONTH_HOL;
         int[] badgeIds = compact ? WidgetIds.SMALL_BADGE : WidgetIds.MONTH_BADGE;
         int[] discIds = compact ? WidgetIds.SMALL_DISC : WidgetIds.MONTH_DISC;
         int[] rowIds = compact ? WidgetIds.SMALL_ROW : WidgetIds.MONTH_ROW;
+        int[] dowIds = compact ? WidgetIds.SMALL_DOW : WidgetIds.MONTH_DOW;
+        int[] dotIds = compact ? null : WidgetIds.MONTH_DOT;
+
+        paintDowLabels(v, dowIds, p);
 
         int firstDow = first.get(Calendar.DAY_OF_WEEK) - Calendar.SUNDAY;   // 0=일
         int days = first.getActualMaximum(Calendar.DAY_OF_MONTH);
         int rows = (firstDow + days + 6) / 7;
+        boolean showHoliday = WidgetPrefs.showHoliday(context);
+        boolean showMemo = WidgetPrefs.showMemo(context);
 
         for (int i = 0; i < 42; i++) {
             int dayNum = i - firstDow + 1;
             Calendar day = ShiftPlan.addDays(first, dayNum - 1);
             boolean inMonth = dayNum >= 1 && dayNum <= days;
-            paintMonthCell(context, v, p, cellIds[i], dateIds[i], badgeIds[i], discIds[i],
-                    day, plan.codeAt(day), inMonth, ShiftPlan.sameDay(day, today));
+            paintMonthCell(context, v, p, plan, cellIds[i], dateIds[i], holIds[i],
+                    badgeIds[i], discIds[i], dotIds == null ? 0 : dotIds[i],
+                    day, plan.codeAt(day), inMonth, ShiftPlan.sameDay(day, today),
+                    showHoliday, showMemo);
         }
         for (int r = 0; r < 6; r++) {
             v.setViewVisibility(rowIds[r], r < rows ? View.VISIBLE : View.GONE);
@@ -211,72 +225,140 @@ final class ShiftWidgetUi {
         return v;
     }
 
-    private static void paintMonthCell(Context context, RemoteViews v, P p, int cellId, int dateId,
-                                       int badgeId, int discId, Calendar day, String code, boolean inMonth,
-                                       boolean isToday) {
+    private static void paintMonthCell(Context context, RemoteViews v, P p, ShiftPlan plan,
+                                       int cellId, int dateId, int holId, int badgeId, int discId,
+                                       int dotId, Calendar day, String code, boolean inMonth,
+                                       boolean isToday, boolean showHoliday, boolean showMemo) {
         int bg;
-        if (!inMonth) bg = R.drawable.w_cell_out;
-        else if (isToday) bg = R.drawable.w_cell_today;
+        if (!inMonth) bg = p.cellOut;
+        else if (isToday) bg = p.cellToday;
         else bg = R.drawable.w_cell_none;
         v.setInt(cellId, "setBackgroundResource", bg);
 
+        int month = day.get(Calendar.MONTH) + 1;
+        int dayOfMonth = day.get(Calendar.DAY_OF_MONTH);
+        String holiday = showHoliday && Holidays.hasYear(day.get(Calendar.YEAR))
+                ? Holidays.nameOf(day) : null;
+
+        /* 날짜 글자 — 1일은 "12.01" 처럼 달을 붙여 달 경계를 보여 준다(참고 디자인). */
+        String text = dayOfMonth == 1
+                ? pad2(month) + "." + pad2(dayOfMonth)
+                : String.valueOf(dayOfMonth);
+        v.setTextViewText(dateId, text);
+
         int dateColor;
-        if (!inMonth) dateColor = p.outText;
-        else dateColor = dowColor(p, day);
-        if (isToday && inMonth) dateColor = p.text;
+        if (holiday != null) {
+            dateColor = inMonth ? p.holiday : withAlpha(p.holiday, 165);
+        } else if (!inMonth) {
+            dateColor = p.outText;
+        } else if (isToday) {
+            dateColor = p.text;
+        } else {
+            dateColor = dowColor(p, day);
+        }
         v.setTextColor(dateId, dateColor);
 
+        if (holId != 0) {
+            v.setTextViewText(holId, holiday == null ? "" : holiday);
+            v.setTextColor(holId, inMonth ? p.holiday : withAlpha(p.holiday, 165));
+        }
+
         paintBadge(v, p, badgeId, discId, code, inMonth);
+
+        if (dotId != 0) {
+            String memo = plan == null ? "" : plan.memoAt(day);
+            boolean has = showMemo && memo != null && memo.trim().length() > 0;
+            v.setTextColor(dotId, p.dot);
+            v.setViewVisibility(dotId, has ? View.VISIBLE : View.INVISIBLE);
+        }
+    }
+
+    /** 요일 줄 색 — 일요일 빨강, 토요일 파랑, 나머지 회색(참고 디자인). */
+    private static void paintDowLabels(RemoteViews v, int[] ids, P p) {
+        if (ids == null) return;
+        for (int i = 0; i < ids.length && i < 7; i++) {
+            int color = p.dim;
+            if (i == 0) color = p.sun;
+            else if (i == 6) color = p.sat;
+            v.setTextColor(ids[i], color);
+        }
     }
 
     /* ---------- 3. 일주일 (4×1) ---------- */
 
-    private static RemoteViews week7(Context context, ShiftPlan plan, Calendar today, P p) {
+    private static RemoteViews week7(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_week7);
+        bindCard(v, p);
         bindTap(context, v);
+        paintHeader(context, v, WeekWidgetProvider.class, widgetId, WidgetIds.WEEK_HEAD,
+                monthTitle(today), p, 0, 0);
+
+        boolean showHoliday = WidgetPrefs.showHoliday(context);
         for (int i = 0; i < 7; i++) {
             Calendar day = ShiftPlan.addDays(today, i);
             boolean isToday = i == 0;
+            String holiday = showHoliday && Holidays.hasYear(day.get(Calendar.YEAR))
+                    ? Holidays.nameOf(day) : null;
             paintDayStack(v, p, WidgetIds.WEEK_CELL[i], WidgetIds.WEEK_DATE[i],
                     WidgetIds.WEEK_DOW[i], WidgetIds.WEEK_BADGE[i], WidgetIds.WEEK_DISC[i],
-                    day, plan.codeAt(day), isToday);
+                    day, plan.codeAt(day), isToday, holiday);
         }
         return v;
     }
 
     /* ---------- 4. 4일 (2×2) ---------- */
 
-    private static RemoteViews fourDay(Context context, ShiftPlan plan, Calendar today, P p) {
+    private static RemoteViews fourDay(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_four_day);
+        bindCard(v, p);
         bindTap(context, v);
+        paintHeader(context, v, FourDayWidgetProvider.class, widgetId, WidgetIds.FOUR_HEAD,
+                monthTitle(today), p, 0, 0);
+
+        boolean showHoliday = WidgetPrefs.showHoliday(context);
         for (int i = 0; i < 4; i++) {
             Calendar day = ShiftPlan.addDays(today, i);
+            String holiday = showHoliday && Holidays.hasYear(day.get(Calendar.YEAR))
+                    ? Holidays.nameOf(day) : null;
             paintDayStack(v, p, WidgetIds.FOUR_CELL[i], WidgetIds.FOUR_DATE[i],
                     WidgetIds.FOUR_DOW[i], WidgetIds.FOUR_BADGE[i], WidgetIds.FOUR_DISC[i],
-                    day, plan.codeAt(day), i == 0);
+                    day, plan.codeAt(day), i == 0, holiday);
         }
         return v;
     }
 
     /* ---------- 6. 2일 (2×1) ---------- */
 
-    private static RemoteViews twoDay(Context context, ShiftPlan plan, Calendar today, P p) {
+    private static RemoteViews twoDay(Context context, ShiftPlan plan, Calendar today, P p,
+                                      int widgetId, boolean compact) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_two_day);
+        bindCard(v, p);
         bindTap(context, v);
+        paintHeader(context, v, TwoDayWidgetProvider.class, widgetId, WidgetIds.TWO_HEAD,
+                monthTitle(today), p, 0, 0);
+
+        boolean showHoliday = WidgetPrefs.showHoliday(context);
         for (int i = 0; i < 2; i++) {
             Calendar day = ShiftPlan.addDays(today, i);
+            String holiday = showHoliday && Holidays.hasYear(day.get(Calendar.YEAR))
+                    ? Holidays.nameOf(day) : null;
             paintDayStack(v, p, WidgetIds.TWO_CELL[i], WidgetIds.TWO_DATE[i],
                     WidgetIds.TWO_DOW[i], WidgetIds.TWO_BADGE[i], WidgetIds.TWO_DISC[i],
-                    day, plan.codeAt(day), i == 0);
+                    day, plan.codeAt(day), i == 0, holiday);
         }
         return v;
     }
 
     /* ---------- 7. 하루 (1×1) ---------- */
 
-    private static RemoteViews oneDay(Context context, ShiftPlan plan, Calendar today, P p) {
+    private static RemoteViews oneDay(Context context, ShiftPlan plan, Calendar today, P p,
+                                      int widgetId, boolean compact) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_one_day);
+        bindCard(v, p);
         bindTap(context, v);
+        paintHeader(context, v, OneDayWidgetProvider.class, widgetId, WidgetIds.ONE_HEAD,
+                monthTitle(today), p, 0, 0);
+
         String code = plan.codeAt(today);
         v.setTextViewText(R.id.od_d, monthDay(today));
         v.setTextColor(R.id.od_d, p.text);
@@ -288,9 +370,13 @@ final class ShiftWidgetUi {
 
     /* ---------- 5. 3일 + 메모 (3×2) ---------- */
 
-    private static RemoteViews threeDay(Context context, ShiftPlan plan, Calendar today, P p) {
+    private static RemoteViews threeDay(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_three_day);
+        bindCard(v, p);
         bindTap(context, v);
+        paintHeader(context, v, ThreeDayWidgetProvider.class, widgetId, WidgetIds.THREE_HEAD,
+                monthTitle(today), p, 0, 0);
+
         String none = context.getString(R.string.widget_memo_none);
         for (int i = 0; i < 3; i++) {
             Calendar day = ShiftPlan.addDays(today, i);
@@ -308,11 +394,14 @@ final class ShiftWidgetUi {
         return v;
     }
 
-    /* ---------- 8. 동료 7일 (4×1) ---------- */
+    /* ---------- 8. 동료 7일 (4×2) ---------- */
 
-    private static RemoteViews teamWeek(Context context, ShiftPlan plan, Calendar today, P p) {
+    private static RemoteViews teamWeek(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_team_week);
+        bindCard(v, p);
         bindTap(context, v);
+        paintHeader(context, v, TeamWeekWidgetProvider.class, widgetId, WidgetIds.TEAM_WEEK_HEAD,
+                monthTitle(today), p, 0, 0);
         for (int i = 0; i < 7; i++) {
             Calendar day = ShiftPlan.addDays(today, i);
             boolean isToday = i == 0;
@@ -327,11 +416,14 @@ final class ShiftWidgetUi {
         return v;
     }
 
-    /* ---------- 10. 동료 4일 (2×1) ---------- */
+    /* ---------- 10. 동료 4일 (2×2) ---------- */
 
-    private static RemoteViews teamFourDay(Context context, ShiftPlan plan, Calendar today, P p) {
+    private static RemoteViews teamFourDay(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_team_four_day);
+        bindCard(v, p);
         bindTap(context, v);
+        paintHeader(context, v, TeamFourDayWidgetProvider.class, widgetId, WidgetIds.TEAM_FOUR_HEAD,
+                monthTitle(today), p, 0, 0);
         for (int i = 0; i < 4; i++) {
             Calendar day = ShiftPlan.addDays(today, i);
             boolean isToday = i == 0;
@@ -351,11 +443,11 @@ final class ShiftWidgetUi {
     private static RemoteViews teamMonth(Context context, AppWidgetManager manager, ShiftPlan plan,
                                          Calendar today, P p, int widgetId) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_team_month);
+        bindCard(v, p);
         bindTap(context, v);
         Calendar first = ShiftPlan.firstOfMonth(today, monthOffset(context, widgetId));
-        v.setTextViewText(R.id.tm_title, monthTitle(first));
-        bindArrows(context, v, TeamMonthWidgetProvider.class, widgetId,
-                R.id.tm_prev, R.id.tm_next, 5, 6);
+        paintHeader(context, v, TeamMonthWidgetProvider.class, widgetId, WidgetIds.TEAM_MONTH_HEAD,
+                monthTitle(first), p, 5, 6);
 
         int firstDow = first.get(Calendar.DAY_OF_WEEK) - Calendar.SUNDAY;
         int days = first.getActualMaximum(Calendar.DAY_OF_MONTH);
@@ -422,11 +514,16 @@ final class ShiftWidgetUi {
 
     /** 날짜 + 요일 + 뱃지가 세로로 쌓인 칸 (일주일·4일·2일 위젯). */
     private static void paintDayStack(RemoteViews v, P p, int cellId, int dateId, int dowId, int badgeId,
-                                      int discId, Calendar day, String code, boolean isToday) {
+                                      int discId, Calendar day, String code, boolean isToday,
+                                      String holiday) {
         v.setInt(cellId, "setBackgroundResource",
-                isToday ? R.drawable.w_cell_today : R.drawable.w_cell_none);
+                isToday ? p.cellToday : R.drawable.w_cell_none);
         v.setTextViewText(dateId, monthDay(day));
-        v.setTextColor(dateId, isToday ? p.text : dowColor(p, day));
+        if (holiday != null && !isToday) {
+            v.setTextColor(dateId, p.holiday);
+        } else {
+            v.setTextColor(dateId, isToday ? p.text : dowColor(p, day));
+        }
         v.setTextViewText(dowId, ShiftPlan.DOW[day.get(Calendar.DAY_OF_WEEK) - 1]);
         v.setTextColor(dowId, isToday ? p.text : p.dim);
         paintBadge(v, p, badgeId, discId, code, true);
@@ -435,7 +532,7 @@ final class ShiftWidgetUi {
     /**
      * 근무 뱃지.
      *  - 주·야: 흰 원(ImageView)을 사용자가 고른 색으로 칠하고, 원 안 글자는 대비색으로.
-     *  - 비·휴: 원 없이 고른 색 글씨만(흰 카드에서 잘 보이게 보정된 색).
+     *  - 비·휴: 원 없이 고른 색 글씨만(카드에서 잘 보이게 보정된 색).
      *  - 미지정: 글자를 지우고 원을 투명하게.
      *
      * 색칠은 ImageView.setColorFilter(int) — @RemotableViewMethod 라서 RemoteViews 가
@@ -456,7 +553,7 @@ final class ShiftWidgetUi {
         ShiftColors c = p.sc;
         int disc = c.discOf(code);
         if (disc != 0) {
-            int bg = inMonth ? disc : ShiftColors.mix(disc, 0xFFFFFFFF, 0.58f);
+            int bg = inMonth ? disc : ShiftColors.mix(disc, p.cardTone, 0.58f);
             int ink = inMonth ? c.inkOnDisc(code) : ShiftColors.contrastInk(bg);
             if (discId != 0) {
                 try {
@@ -488,13 +585,23 @@ final class ShiftWidgetUi {
         return (day.get(Calendar.MONTH) + 1) + "." + day.get(Calendar.DAY_OF_MONTH);
     }
 
+    /** "2026. 12" — 참고 디자인처럼 마침표 뒤에 한 칸 띄운다. */
     private static String monthTitle(Calendar first) {
-        return first.get(Calendar.YEAR) + "." + (first.get(Calendar.MONTH) + 1);
+        return first.get(Calendar.YEAR) + ". " + (first.get(Calendar.MONTH) + 1);
+    }
+
+    private static String pad2(int v) {
+        return (v < 10 ? "0" : "") + v;
+    }
+
+    private static int withAlpha(int color, int alpha) {
+        return ShiftColors.withAlpha(color, alpha);
     }
 
     /* ---------- 색 ---------- */
 
     private static final class P {
+        boolean dark;
         int text;
         int dim;
         int none;
@@ -505,21 +612,57 @@ final class ShiftWidgetUi {
         int onDay;
         int outText;
         int outOff;
+        int holiday;
+        int dot;
+        int icon;
+        /** 이전/다음 달 뱃지를 흐리게 섞을 때 쓰는 바탕색 */
+        int cardTone;
+        int card;
+        int cellOut;
+        int cellToday;
         ShiftColors sc;
     }
 
     private static P palette(Context context) {
         P p = new P();
-        p.text = color(context, R.color.widget_text);
-        p.dim = color(context, R.color.widget_dim);
-        p.none = color(context, R.color.widget_none);
-        p.sun = color(context, R.color.w_sun);
-        p.sat = color(context, R.color.w_sat);
+        p.dark = WidgetPrefs.dark(context);
+        if (p.dark) {
+            p.text = 0xFFF3F5F7;
+            p.dim = 0xFF9BA4AF;
+            p.none = 0xFF6B7280;
+            p.sun = 0xFFFF7A6B;
+            p.sat = 0xFF7FA9F5;
+            p.holiday = 0xFFFF8A75;
+            p.dot = 0xFFFBBF24;
+            p.icon = 0xFFC9D0D8;
+            p.outText = ShiftColors.withAlpha(0xFFF3F5F7, 90);
+            p.outOff = ShiftColors.withAlpha(0xFFF3F5F7, 80);
+            p.cardTone = 0xFF1C1F24;
+        } else {
+            p.text = color(context, R.color.widget_text);
+            p.dim = color(context, R.color.widget_dim);
+            p.none = color(context, R.color.widget_none);
+            p.sun = color(context, R.color.w_sun);
+            p.sat = color(context, R.color.w_sat);
+            p.holiday = color(context, R.color.w_holiday);
+            p.dot = color(context, R.color.w_dot);
+            p.icon = color(context, R.color.w_light_icon);
+            p.outText = color(context, R.color.w_out_text);
+            p.outOff = color(context, R.color.w_out_off);
+            p.cardTone = 0xFFFFFFFF;
+        }
         p.off = color(context, R.color.w_off_text);
         p.rest = color(context, R.color.w_rest_text);
         p.onDay = color(context, R.color.w_badge_day_text);
-        p.outText = color(context, R.color.w_out_text);
-        p.outOff = color(context, R.color.w_out_off);
+        try {
+            p.card = WidgetPrefs.cardDrawable(context);
+            p.cellOut = WidgetPrefs.cellOutDrawable(context);
+            p.cellToday = WidgetPrefs.cellTodayDrawable(context);
+        } catch (Throwable t) {
+            p.card = R.drawable.w_card;
+            p.cellOut = R.drawable.w_cell_out;
+            p.cellToday = R.drawable.w_cell_today;
+        }
         /* 사용자가 고른 근무 색(앱 → payload → SharedPreferences) */
         try {
             p.sc = ShiftColors.load(context);
@@ -538,20 +681,80 @@ final class ShiftWidgetUi {
         }
     }
 
-    /* ---------- 달 이동 (‹ ›) ---------- */
+    /** 카드 배경(투명도·테마)을 입힌다. */
+    private static void bindCard(RemoteViews v, P p) {
+        try {
+            v.setInt(R.id.widget_root, "setBackgroundResource", p.card);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /* ---------- 머리줄 (⚙ · 제목 · ↻) ---------- */
 
     /**
-     * ‹ › 로 달을 넘긴다. 레이아웃에 없는 id 에 setOnClickPendingIntent 를 걸면
-     * 런처가 RemoteViews 를 적용할 때 NullPointerException 이 나므로,
-     * 그 레이아웃에 실제로 있는 id 만 넘긴다.
+     * head 배열 순서(생성기 WidgetIds 참고)
+     *   hero 4종: { 설정, 새로고침, ‹, 제목, › }
+     *   mid  6종: { 설정, 새로고침, 제목 }
+     *   mini 2종: { 설정, 새로고침 }
      */
-    private static void bindArrows(Context context, RemoteViews v, Class<?> provider, int widgetId,
-                                   int prevId, int nextId, int prevSlot, int nextSlot) {
-        v.setOnClickPendingIntent(prevId, monthIntent(context, provider, widgetId,
-                ACTION_MONTH_PREV, widgetId * 4 + prevSlot));
-        v.setOnClickPendingIntent(nextId, monthIntent(context, provider, widgetId,
-                ACTION_MONTH_NEXT, widgetId * 4 + nextSlot));
+    private static void paintHeader(Context context, RemoteViews v, Class<?> provider, int widgetId,
+                                    int[] head, String title, P p, int prevSlot, int nextSlot) {
+        if (head == null || head.length < 2) return;
+        try {
+            v.setInt(head[0], "setColorFilter", p.icon);
+            v.setInt(head[1], "setColorFilter", p.icon);
+        } catch (Throwable ignored) {
+        }
+        try {
+            v.setOnClickPendingIntent(head[0], configIntent(context, widgetId));
+        } catch (Throwable ignored) {
+        }
+        try {
+            v.setOnClickPendingIntent(head[1], refreshIntent(context, provider, widgetId));
+        } catch (Throwable ignored) {
+        }
+        if (head.length >= 5) {
+            try {
+                v.setTextViewText(head[3], title == null ? "" : title);
+                v.setTextColor(head[3], p.text);
+                v.setTextColor(head[2], p.dim);
+                v.setTextColor(head[4], p.dim);
+                v.setOnClickPendingIntent(head[2], monthIntent(context, provider, widgetId,
+                        ACTION_MONTH_PREV, widgetId * 4 + prevSlot));
+                v.setOnClickPendingIntent(head[4], monthIntent(context, provider, widgetId,
+                        ACTION_MONTH_NEXT, widgetId * 4 + nextSlot));
+            } catch (Throwable ignored) {
+            }
+        } else if (head.length == 3) {
+            try {
+                v.setTextViewText(head[2], title == null ? "" : title);
+                v.setTextColor(head[2], p.dim);
+            } catch (Throwable ignored) {
+            }
+        }
     }
+
+    /** ⚙ → 위젯 설정 화면 */
+    private static PendingIntent configIntent(Context context, int widgetId) {
+        Intent i = new Intent(context, WidgetConfigActivity.class);
+        i.putExtra(EXTRA_WIDGET_ID, widgetId);
+        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+        return PendingIntent.getActivity(context, 100000 + widgetId, i, flags);
+    }
+
+    /** ↻ → 지금 바로 다시 그리기 */
+    private static PendingIntent refreshIntent(Context context, Class<?> provider, int widgetId) {
+        Intent i = new Intent(context, provider);
+        i.setAction(ACTION_REFRESH);
+        i.putExtra(EXTRA_WIDGET_ID, widgetId);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+        return PendingIntent.getBroadcast(context, 200000 + widgetId, i, flags);
+    }
+
+    /* ---------- 달 이동 (‹ ›) ---------- */
 
     private static PendingIntent monthIntent(Context context, Class<?> provider, int widgetId,
                                              String action, int requestCode) {
@@ -586,23 +789,30 @@ final class ShiftWidgetUi {
 
     /* ---------- 이전 버전 위젯 (2×2 · 이번 주) ---------- */
 
-    private static RemoteViews legacyToday(Context context, ShiftPlan plan, Calendar today, P p) {
+    private static RemoteViews legacyToday(Context context, ShiftPlan plan, Calendar today, P p, int widgetId) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_shift_today);
+        bindCard(v, p);
         bindTap(context, v);
+        paintLegacyHeader(context, v, ShiftTodayWidgetProvider.class, widgetId, p,
+                R.id.ls_cfg, R.id.ls_refresh);
         String code = plan.codeAt(today);
         v.setTextViewText(R.id.w_code, labelOf(context, code));
         v.setTextColor(R.id.w_code, legacyInk(context, p, code));
         v.setTextViewText(R.id.w_date, dateLabel(today));
+        v.setTextColor(R.id.w_date, p.dim);
         v.setTextViewText(R.id.w_next, nextOffLine(plan, today));
+        v.setTextColor(R.id.w_next, p.text);
 
         String memo = plan.memoAt(today);
         if (memo != null && memo.length() > 0) {
             v.setTextViewText(R.id.w_memo, memo);
+            v.setTextColor(R.id.w_memo, p.none);
             v.setViewVisibility(R.id.w_memo, View.VISIBLE);
         } else {
             v.setViewVisibility(R.id.w_memo, View.GONE);
         }
         v.setTextViewText(R.id.w_head, context.getString(R.string.widget_head_today));
+        v.setTextColor(R.id.w_head, p.dim);
         if (!plan.configured() && code.length() == 0) {
             v.setTextViewText(R.id.w_next, context.getString(R.string.widget_no_plan));
         }
@@ -621,7 +831,14 @@ final class ShiftWidgetUi {
         boolean tall = isTall(manager, widgetId);
         RemoteViews v = new RemoteViews(context.getPackageName(),
                 tall ? R.layout.widget_shift_week_tall : R.layout.widget_shift_week);
+        bindCard(v, p);
         bindTap(context, v);
+        paintLegacyHeader(context, v, ShiftWeekWidgetProvider.class, widgetId, p,
+                R.id.lw_cfg, R.id.lw_refresh);
+        try {
+            v.setTextColor(R.id.lw_title, p.dim);
+        } catch (Throwable ignored) {
+        }
         Calendar sunday = ShiftPlan.startOfWeek(today);
         String todayKey = ShiftPlan.keyOf(today);
         for (int i = 0; i < 7; i++) {
@@ -629,10 +846,9 @@ final class ShiftWidgetUi {
             String code = plan.codeAt(day);
             boolean isToday = todayKey.equals(ShiftPlan.keyOf(day));
             v.setTextViewText(LEGACY_DOW_VIEWS[i], ShiftPlan.DOW[i]);
-            v.setTextColor(LEGACY_DOW_VIEWS[i],
-                    color(context, isToday ? R.color.widget_text : R.color.widget_dim));
+            v.setTextColor(LEGACY_DOW_VIEWS[i], isToday ? p.text : p.dim);
             v.setTextViewText(LEGACY_CODE_VIEWS[i], code.length() == 0 ? "·" : code);
-            /* 1.2.1 — 사용자가 고른 색을 그대로 쓴다(흰 카드에서 읽히게 보정한 글자색).
+            /* 1.2.1 — 사용자가 고른 색을 그대로 쓴다(카드 위에서 읽히게 보정한 글자색).
                알약 배경은 중립색으로 둔다: 색은 글씨에만 칠해서 어떤 색을 골라도 읽힌다. */
             v.setInt(LEGACY_CODE_VIEWS[i], "setBackgroundResource",
                     isToday ? R.drawable.widget_chip_today : R.drawable.widget_chip_none);
@@ -643,16 +859,36 @@ final class ShiftWidgetUi {
             v.setTextViewText(R.id.w_h_code, labelOf(context, code));
             v.setTextColor(R.id.w_h_code, legacyInk(context, p, code));
             v.setTextViewText(R.id.w_h_next, nextOffHeadline(plan, today));
+            v.setTextColor(R.id.w_h_next, p.dim);
             v.setTextViewText(R.id.w_h_nextdate, nextOffDate(plan, today));
+            v.setTextColor(R.id.w_h_nextdate, p.text);
         }
         return v;
     }
 
-    /** 이전 버전 위젯(오늘·이번 주)의 근무 글자색 — 사용자가 고른 색을 흰 카드 위에서 읽히게. */
+    /** 이전 버전 위젯(오늘·이번 주)의 머리줄 — ⚙ · 제목 · ↻ */
+    private static void paintLegacyHeader(Context context, RemoteViews v, Class<?> provider, int widgetId,
+                                          P p, int cfgId, int refreshId) {
+        try {
+            v.setInt(cfgId, "setColorFilter", p.icon);
+            v.setInt(refreshId, "setColorFilter", p.icon);
+        } catch (Throwable ignored) {
+        }
+        try {
+            v.setOnClickPendingIntent(cfgId, configIntent(context, widgetId));
+        } catch (Throwable ignored) {
+        }
+        try {
+            v.setOnClickPendingIntent(refreshId, refreshIntent(context, provider, widgetId));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 이전 버전 위젯(오늘·이번 주)의 근무 글자색 — 사용자가 고른 색을 카드 위에서 읽히게. */
     private static int legacyInk(Context context, P p, String code) {
-        if (code == null || code.length() == 0) return color(context, R.color.widget_none);
+        if (code == null || code.length() == 0) return p == null ? color(context, R.color.widget_none) : p.none;
         int ink = p != null && p.sc != null ? p.sc.inkOnCard(code) : 0;
-        return ink != 0 ? ink : color(context, R.color.widget_none);
+        return ink != 0 ? ink : (p == null ? color(context, R.color.widget_none) : p.none);
     }
 
     private static boolean isTall(AppWidgetManager manager, int widgetId) {
@@ -677,33 +913,6 @@ final class ShiftWidgetUi {
         if (ShiftPlan.OFF.equals(code)) return "비번";
         if (ShiftPlan.REST.equals(code)) return "휴무";
         return code;
-    }
-
-    static int codeColor(Context context, String code) {
-        int id;
-        if (ShiftPlan.DAY.equals(code)) id = R.color.widget_day;
-        else if (ShiftPlan.NIGHT.equals(code)) id = R.color.widget_night;
-        else if (ShiftPlan.OFF.equals(code)) id = R.color.widget_off;
-        else if (ShiftPlan.REST.equals(code)) id = R.color.widget_rest;
-        else id = R.color.widget_none;
-        return color(context, id);
-    }
-
-    /** 이전 알약 drawable — 지금은 쓰지 않지만(1.2.1 부터 색은 사용자가 고름) 남겨 둔다. */
-    static int tintedChip(String code) {
-        if (ShiftPlan.DAY.equals(code)) return R.drawable.widget_chip_day;
-        if (ShiftPlan.NIGHT.equals(code)) return R.drawable.widget_chip_night;
-        if (ShiftPlan.OFF.equals(code)) return R.drawable.widget_chip_off;
-        if (ShiftPlan.REST.equals(code)) return R.drawable.widget_chip_rest;
-        return R.drawable.widget_chip_none;
-    }
-
-    static int filledChip(String code) {
-        if (ShiftPlan.DAY.equals(code)) return R.drawable.widget_fill_day;
-        if (ShiftPlan.NIGHT.equals(code)) return R.drawable.widget_fill_night;
-        if (ShiftPlan.OFF.equals(code)) return R.drawable.widget_fill_off;
-        if (ShiftPlan.REST.equals(code)) return R.drawable.widget_fill_rest;
-        return R.drawable.widget_chip_today;
     }
 
     static String dateLabel(Calendar c) {
@@ -765,7 +974,7 @@ final class ShiftWidgetUi {
             next.set(Calendar.MINUTE, 5);
             next.set(Calendar.SECOND, 0);
             next.set(Calendar.MILLISECOND, 0);
-            am.set(AlarmManager.RTC, next.getTimeInMillis(), refreshIntent(context));
+            am.set(AlarmManager.RTC, next.getTimeInMillis(), refreshIntent2(context));
         } catch (Throwable ignored) {
         }
     }
@@ -775,12 +984,12 @@ final class ShiftWidgetUi {
         try {
             AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
             if (am == null) return;
-            am.cancel(refreshIntent(context));
+            am.cancel(refreshIntent2(context));
         } catch (Throwable ignored) {
         }
     }
 
-    private static PendingIntent refreshIntent(Context context) {
+    private static PendingIntent refreshIntent2(Context context) {
         Intent i = new Intent(context, MonthWidgetProvider.class);
         i.setAction(ACTION_REFRESH);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT;

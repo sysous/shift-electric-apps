@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 위젯 카드 — 반투명(65%). 벽지가 꽤 비치지만 글자는 읽힌다. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#A6FFFFFF" />
+    <corners android:radius="20dp" />
+    <stroke android:width="1dp" android:color="#80E8EBF0" />
+</shape>

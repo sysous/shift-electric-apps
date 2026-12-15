@@ -1,138 +1,171 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 자동 생성: tools/gen-widget-layouts.py (직접 고치지 말고 생성기를 고친다) -->
-<!-- 6. 2일 위젯 (2×1) — 오늘 + 내일 -->
+<!-- 6. 2일 위젯 (2×1) — 오늘 + 내일 · v1.3.0 작은 머리줄 ⚙ ↻ -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/w_card"
-    android:orientation="horizontal"
-    android:padding="4dp">
+    android:orientation="vertical"
+    android:padding="3dp">
 
-    <FrameLayout
-        android:id="@+id/t2_c0"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:background="@drawable/w_cell_none"
-        android:paddingTop="0dp"
-        android:paddingBottom="0dp">
-
-        <LinearLayout
+    <LinearLayout
             android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+        <ImageView
+            android:id="@+id/t2_cfg"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:background="@drawable/w_tap"
+            android:padding="2dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_gear" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+        <ImageView
+            android:id="@+id/t2_refresh"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:background="@drawable/w_tap"
+            android:padding="2dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_refresh" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+        <FrameLayout
+            android:id="@+id/t2_c0"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_weight="1"
+            android:background="@drawable/w_cell_none"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp">
 
-            <TextView
-                android:id="@+id/t2_d0"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="12.15"
-                android:textColor="@color/widget_text"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/t2_w0"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="화"
-                android:textColor="@color/widget_dim"
-                android:textSize="8sp" />
-
-            <FrameLayout
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="3dp">
-
-                <ImageView
-                    android:id="@+id/t2_b0c"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/w_badge_white" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/t2_b0"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
+                    android:id="@+id/t2_d0"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:text="주"
+                    android:text="12.15"
                     android:textColor="@color/widget_text"
-                    android:textSize="9sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
-            </FrameLayout>
-        </LinearLayout>
-    </FrameLayout>
-
-    <FrameLayout
-        android:id="@+id/t2_c1"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:background="@drawable/w_cell_none"
-        android:paddingTop="0dp"
-        android:paddingBottom="0dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/t2_d1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="12.15"
-                android:textColor="@color/widget_text"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/t2_w1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="화"
-                android:textColor="@color/widget_dim"
-                android:textSize="8sp" />
-
-            <FrameLayout
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="3dp">
-
-                <ImageView
-                    android:id="@+id/t2_b1c"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/w_badge_white" />
 
                 <TextView
-                    android:id="@+id/t2_b1"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
+                    android:id="@+id/t2_w0"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:text="주"
+                    android:text="화"
+                    android:textColor="@color/widget_dim"
+                    android:textSize="8sp" />
+
+                <FrameLayout
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="2dp">
+
+                    <ImageView
+                        android:id="@+id/t2_b0c"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/w_badge_white" />
+
+                    <TextView
+                        android:id="@+id/t2_b0"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="주"
+                        android:textColor="@color/widget_text"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+            </LinearLayout>
+        </FrameLayout>
+        <FrameLayout
+            android:id="@+id/t2_c1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/w_cell_none"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/t2_d1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="12.15"
                     android:textColor="@color/widget_text"
-                    android:textSize="9sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
-            </FrameLayout>
-        </LinearLayout>
-    </FrameLayout>
+
+                <TextView
+                    android:id="@+id/t2_w1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="화"
+                    android:textColor="@color/widget_dim"
+                    android:textSize="8sp" />
+
+                <FrameLayout
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="2dp">
+
+                    <ImageView
+                        android:id="@+id/t2_b1c"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/w_badge_white" />
+
+                    <TextView
+                        android:id="@+id/t2_b1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="주"
+                        android:textColor="@color/widget_text"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
 
 </LinearLayout>
