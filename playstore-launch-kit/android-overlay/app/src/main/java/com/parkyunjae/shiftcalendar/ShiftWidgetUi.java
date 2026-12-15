@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.RemoteViews;
 
 import java.util.Calendar;
@@ -57,6 +58,14 @@ final class ShiftWidgetUi {
         v.setTextColor(R.id.w_code, color(context, code));
         v.setTextViewText(R.id.w_date, dateLabel(today));
         v.setTextViewText(R.id.w_next, nextOffLine(plan, today));
+
+        String memo = plan.memoAt(today);
+        if (memo != null && memo.length() > 0) {
+            v.setTextViewText(R.id.w_memo, memo);
+            v.setViewVisibility(R.id.w_memo, View.VISIBLE);
+        } else {
+            v.setViewVisibility(R.id.w_memo, View.GONE);
+        }
 
         v.setTextViewText(R.id.w_head, context.getString(R.string.widget_head_today));
         if (!plan.configured() && code.length() == 0) {

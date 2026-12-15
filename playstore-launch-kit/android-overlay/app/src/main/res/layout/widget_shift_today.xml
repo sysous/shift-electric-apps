@@ -47,6 +47,18 @@
         android:textColor="@color/widget_dim"
         android:textSize="11sp" />
 
+    <TextView
+        android:id="@+id/w_memo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="2"
+        android:text=""
+        android:textColor="@color/widget_none"
+        android:textSize="10sp" />
+
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
