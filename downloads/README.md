@@ -2,17 +2,27 @@
 
 폰에서 아래 주소를 열면 바로 내려받아 설치할 수 있습니다(로그인 불필요).
 
-- 최신: https://sysous.github.io/shift-electric-apps/downloads/app-debug-v1.1.1.apk
+- 최신: https://sysous.github.io/shift-electric-apps/downloads/app-debug-v1.1.2.apk
 
 | 파일 | 버전 | 내용 |
 |---|---|---|
-| app-debug-v1.1.1.apk | 1.1.1 (versionCode 3) | **위젯 로드 오류 수정** — `위젯을 로드할 수 없습니다` 해결 |
-| app-debug-v1.1.0.apk | 1.1.0 (versionCode 2) | 홈 화면 위젯 추가. **위젯을 붙이면 로드 오류가 나는 버그 있음** — 쓰지 마세요 |
+| **app-debug-v1.1.2.apk** | 1.1.2 (versionCode 4) | **위젯 로드 오류 수정 + 고정 서명 키** — 이 파일을 설치하세요 |
+| app-debug-v1.1.0.apk | 1.1.0 (versionCode 2) | 홈 화면 위젯 추가. **위젯을 붙이면 로드 오류** — 쓰지 마세요 |
 
-1.1.1 에서 고친 것: 2×2 위젯이 `<View>` 태그를 써서 런처가 레이아웃을 inflate 하지 못했다
-(RemoteViews 는 `@RemoteView` 가 붙은 클래스만 허용). `<View>` → `TextView` 로 바꾸고,
-처음 그리는 `initialLayout` 을 무조건 그려지는 안전 레이아웃으로 교체했다.
-자세한 원인과 재발 방지 검사는 `playstore-launch-kit/WIDGET.md` 의 「1.1.1 수정 내용」.
+## 1.1.1 · 1.1.2 에서 고친 것
+
+1. **위젯 로드 오류** — 2×2 위젯이 `<View>` 태그를 써서 런처가 레이아웃을 inflate 하지 못했다
+   (RemoteViews 는 `@RemoteView` 가 붙은 클래스만 허용). `<View>` → `TextView` 로 바꾸고,
+   처음 그리는 `initialLayout` 을 무조건 그려지는 안전 레이아웃(`widget_shift_safe`)으로 교체.
+2. **덮어 설치(업데이트) 불가** — GitHub Actions 러너가 빌드마다 새 `debug.keystore` 를 만들어
+   인증서가 달라졌다. 그래서 새 APK 가 기존 앱 위에 설치되지 않고, 지웠다 다시 설치하면
+   근무 패턴이 사라졌다. → 저장소에 커밋한 고정 키(`playstore-launch-kit/android-overlay/app/ci-signing.p12`)로
+   서명하게 바꿔 **다음부터는 그냥 덮어 설치**된다.
+
+**이번 한 번만**: 폰에 1.1.0(또는 1.1.1)이 이미 깔려 있으면 인증서가 달라서 바로 설치되지 않습니다.
+`앱이 설치되지 않았습니다` 가 나오면 **기존 앱을 지우고** 1.1.2 를 설치한 뒤, 앱을 열어
+**근무 패턴을 한 번 다시 설정**해 주세요(지우면서 앱 안 데이터가 초기화됩니다).
+1.1.2 부터는 이 과정이 필요 없습니다.
 
 설치 후 홈 화면을 길게 눌러 「위젯」 → 「교대근무 · 오늘」/「교대근무 · 이번 주」를 골라 놓으면 됩니다.
-(1.1.0 에서 오류가 났던 위젯이 남아 있으면 길게 눌러 지우고 다시 추가하세요.)
+자세한 안내·원인·재발 방지는 `playstore-launch-kit/WIDGET.md`.

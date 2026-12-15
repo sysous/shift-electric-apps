@@ -65,7 +65,6 @@ Capacitor 플러그인(`ShiftWidget`)으로 네이티브에 넘기고, 네이티
 | 위젯 글자가 잘린다 | 모서리를 끌어 조금 키우세요 (2×2 → 2×3 등) |
 
 ### 1.1.1 수정 내용 — 「위젯을 로드할 수 없습니다」
-
 - **원인**: 두 레이아웃(`widget_shift_today.xml`, `widget_shift_week_tall.xml`)이 구분선·여백용으로
   `<View>` 를 썼다. RemoteViews 는 `@RemoteViews.RemoteView` 가 붙은 클래스만 inflate 하므로
   (`RemoteViews.onLoadClass`) `android.view.View` 는 거부되고,
@@ -78,6 +77,22 @@ Capacitor 플러그인(`ShiftWidget`)으로 네이티브에 넘기고, 네이티
 - **재발 방지**: `tools/check-widget-layouts.py` 가 레이아웃의 모든 태그가 RemoteViews 허용
   클래스인지, provider XML·`R.*` 참조가 맞는지 검사한다. `scripts/build-apk.sh` 가 빌드 전에
   이 검사를 돌리므로 위반이 있으면 빌드가 실패한다.
+
+### 1.1.2 추가 — 업데이트(덮어 설치)가 되게
+
+GitHub Actions 러너는 매번 초기화되어 `~/.android/debug.keystore` 가 빌드마다 새로 만들어진다.
+그래서 빌드마다 인증서가 달라져 폰에서 `앱이 설치되지 않았습니다`(INSTALL_FAILED_UPDATE_INCOMPATIBLE)
+가 나고, 지웠다 다시 설치하면 앱 데이터(근무 패턴·메모)가 날아갔다.
+
+- 저장소에 고정 키를 두고 서명하도록 바꿨다:
+  `android-overlay/app/ci-signing.p12`(PKCS12) + `debug-signing.gradle`, 공개 인증서는 `ci-signing-cert.pem`
+  (SHA-256 `3F:F3:CC:67:92:E7:27:9B:92:DB:A4:90:F9:17:4D:80:48:CD:ED:9D:BF:B8:E8:6C:57:33:5D:F2:D5:EA:91:14`).
+- **이 키는 사이드로드 APK 전용**이다. 플레이스토어 업로드는 `signing.gradle` + GitHub Secrets
+  (`KEYSTORE_BASE64`)의 release 키를 그대로 쓴다.
+- 주의: 공개 저장소에 있으니 누구나 같은 인증서로 APK 를 만들 수 있다(설치는 사용자가 직접 해야 함).
+  더 조이려면 이 키를 GitHub Secrets 로 옮기고 `debug-signing.gradle` 의 비밀번호를 Secret 에서 읽게 바꾸면 된다.
+- 1.1.1 → 1.1.2 로 한 번은 인증서가 바뀌므로, 이미 1.1.0/1.1.1 이 깔린 폰에서는 **한 번만** 앱을 지우고
+  다시 설치해야 한다.
 
 ---
 

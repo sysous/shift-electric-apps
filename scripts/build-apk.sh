@@ -55,9 +55,22 @@ echo "== 앱 버전 표시 (위젯 포함 빌드 구분용)"
 # Capacitor 가 새로 만드는 build.gradle 은 versionCode 1 / versionName "1.0" 이지만,
 # android/ 가 남아 있는 경우(재빌드)도 있으니 값과 무관하게 덮어쓴다.
 if [ -f "$KIT/android/app/build.gradle" ]; then
-  sed -i -E 's/^(\s*versionCode)[[:space:]]+[0-9]+/\1 3/' "$KIT/android/app/build.gradle" || true
-  sed -i -E 's/^(\s*versionName)[[:space:]]+"[^"]*"/\1 "1.1.1"/' "$KIT/android/app/build.gradle" || true
+  sed -i -E 's/^(\s*versionCode)[[:space:]]+[0-9]+/\1 4/' "$KIT/android/app/build.gradle" || true
+  sed -i -E 's/^(\s*versionName)[[:space:]]+"[^"]*"/\1 "1.1.2"/' "$KIT/android/app/build.gradle" || true
   grep -E 'versionCode|versionName' "$KIT/android/app/build.gradle" || true
+fi
+
+echo "== 고정 서명 키 주입 (모든 빌드가 같은 인증서 → 폰에서 덮어 설치 가능)"
+# 러너의 기본 debug.keystore 는 실행마다 새로 생겨 인증서가 달라진다 → 업데이트 설치 실패.
+if [ -f "$KIT/android-overlay/app/ci-signing.p12" ]; then
+  cp "$KIT/android-overlay/app/debug-signing.gradle" "$KIT/android/app/debug-signing.gradle"
+  cp "$KIT/android-overlay/app/ci-signing.p12" "$KIT/android/app/ci-signing.p12"
+  if ! grep -q "debug-signing.gradle" "$KIT/android/app/build.gradle"; then
+    printf "\napply from: 'debug-signing.gradle'\n" >> "$KIT/android/app/build.gradle"
+  fi
+  grep -n "debug-signing" "$KIT/android/app/build.gradle" || true
+else
+  echo "경고: ci-signing.p12 가 없어 기본 디버그 키로 서명합니다(업데이트 설치가 안 될 수 있음)"
 fi
 
 echo "== 앱 아이콘·스플래시·위젯 리소스·자바 소스 덮어쓰기"
