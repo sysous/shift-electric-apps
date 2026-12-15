@@ -237,8 +237,8 @@ def apk_signing_cert(raw):
 
 
 # ---------------------------------------------------------------- main
-EXPECT_VERSION = "1.2.2"
-EXPECT_MIN_CODE = 7
+EXPECT_VERSION = "1.2.3"
+EXPECT_MIN_CODE = 8
 
 
 def main():

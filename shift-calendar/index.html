@@ -1365,7 +1365,7 @@
     void el.offsetWidth;   /* 같은 애니메이션을 다시 틀기 위해 한 번 읽어 준다 */
     el.classList.add(dir > 0 ? 'anim-r' : 'anim-l');
   }
-  /* 하루씩 이동 — 오른쪽(또는 ›)이면 다음 날, 왼쪽(또는 ‹)이면 이전 날 */
+  /* 하루씩 이동 — › 이면 다음 날, ‹ 이면 이전 날 */
   function stepDay(n) {
     if (!editing.key) return;
     flushMemo();  /* 지금 날짜의 메모를 먼저 저장 */
@@ -1376,7 +1376,8 @@
   $('#dayPrev').addEventListener('click', function () { stepDay(-1); });
   $('#dayNext').addEventListener('click', function () { stepDay(1); });
 
-  /* 시트를 좌우로 쓸어 넘겨도 이동 — 오른쪽으로 넘기면 다음 날, 왼쪽으로 넘기면 이전 날 */
+  /* 시트를 좌우로 쓸어 넘겨도 이동
+     — 손가락을 왼쪽으로 밀면 다음 날, 오른쪽으로 밀면 이전 날 (v1.2.3 에서 방향을 바꿈) */
   (function bindDaySwipe() {
     var el = $('#sheet');
     if (!el || !el.addEventListener) return;
@@ -1400,7 +1401,8 @@
       var dx = t.clientX - sx, dy = t.clientY - sy;
       if (Date.now() - st > 800) return;
       if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
-      stepDay(dx > 0 ? 1 : -1);
+      /* 왼쪽으로 밀면(dx<0) 다음 날, 오른쪽으로 밀면(dx>0) 이전 날 */
+      stepDay(dx < 0 ? 1 : -1);
     }, { passive: true });
   })();
   $('#grid').addEventListener('click', function (ev) {
