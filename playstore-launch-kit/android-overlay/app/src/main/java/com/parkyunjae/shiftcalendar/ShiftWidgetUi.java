@@ -6,13 +6,24 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.RemoteViews;
 
 import java.util.Calendar;
 
-/** 위젯 화면을 만들고(RemoteViews) 갱신 시각을 예약한다. */
+/**
+ * 위젯 화면을 만들고(RemoteViews) 갱신 시각을 예약한다.
+ *
+ * 원칙: 어떤 경우에도 "런처가 그릴 수 있는 RemoteViews" 를 넘긴다.
+ *  - RemoteViews 는 @RemoteView 가 붙은 클래스(LinearLayout·FrameLayout·RelativeLayout·TextView·
+ *    ImageView·Button·ProgressBar·GridLayout·StackView·ViewFlipper 등)만 inflate 한다.
+ *    android.view.View / android.widget.Space 는 목록에 없어서 <View> 를 쓰면
+ *    런처에서 InflateException → "위젯을 로드할 수 없습니다" 가 된다(1.1.0 의 실제 버그).
+ *  - 값 계산·바인딩에서 무엇이 터져도 safeViews() 로 떨어져 위젯 자체는 뜨게 한다.
+ */
 final class ShiftWidgetUi {
 
     static final String ACTION_REFRESH = "com.parkyunjae.shiftcalendar.action.WIDGET_REFRESH";
@@ -31,20 +42,104 @@ final class ShiftWidgetUi {
 
     static void updateAll(Context context) {
         if (context == null) return;
-        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        AppWidgetManager manager;
+        try {
+            manager = AppWidgetManager.getInstance(context);
+        } catch (Throwable t) {
+            return;
+        }
         if (manager == null) return;
-        ShiftPlan plan = ShiftPlan.load(context);
+
+        ShiftPlan plan;
+        try {
+            plan = ShiftPlan.load(context);
+        } catch (Throwable t) {
+            plan = ShiftPlan.empty();
+        }
         Calendar today = Calendar.getInstance();
 
-        int[] todayIds = manager.getAppWidgetIds(new ComponentName(context, ShiftTodayWidgetProvider.class));
-        for (int i = 0; todayIds != null && i < todayIds.length; i++) {
-            manager.updateAppWidget(todayIds[i], todayViews(context, plan, today));
+        int[] todayIds = idsOf(manager, context, ShiftTodayWidgetProvider.class);
+        for (int i = 0; i < todayIds.length; i++) {
+            RemoteViews views = null;
+            try {
+                views = todayViews(context, plan, today);
+            } catch (Throwable t) {
+                views = null;
+            }
+            if (views == null) views = safeViews(context, TODAY_FALLBACK);
+            if (views != null) {
+                try {
+                    manager.updateAppWidget(todayIds[i], views);
+                } catch (Throwable ignored) {
+                }
+            }
         }
 
-        int[] weekIds = manager.getAppWidgetIds(new ComponentName(context, ShiftWeekWidgetProvider.class));
-        for (int i = 0; weekIds != null && i < weekIds.length; i++) {
-            manager.updateAppWidget(weekIds[i], weekViews(context, manager, weekIds[i], plan, today));
+        int[] weekIds = idsOf(manager, context, ShiftWeekWidgetProvider.class);
+        for (int i = 0; i < weekIds.length; i++) {
+            RemoteViews views = null;
+            try {
+                views = weekViews(context, manager, weekIds[i], plan, today);
+            } catch (Throwable t) {
+                views = null;
+            }
+            if (views == null) views = safeViews(context, WEEK_FALLBACK);
+            if (views != null) {
+                try {
+                    manager.updateAppWidget(weekIds[i], views);
+                } catch (Throwable ignored) {
+                }
+            }
         }
+    }
+
+    /** onUpdate 자체가 실패했을 때 — 최소한 안전 레이아웃이라도 그려 둔다. */
+    static void updateFallback(Context context, AppWidgetManager manager, int[] appWidgetIds) {
+        if (context == null || manager == null || appWidgetIds == null) return;
+        RemoteViews views = safeViews(context, TODAY_FALLBACK);
+        if (views == null) return;
+        for (int i = 0; i < appWidgetIds.length; i++) {
+            try {
+                manager.updateAppWidget(appWidgetIds[i], views);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private static int[] idsOf(AppWidgetManager manager, Context context, Class<?> provider) {
+        try {
+            int[] ids = manager.getAppWidgetIds(new ComponentName(context, provider));
+            return ids == null ? new int[0] : ids;
+        } catch (Throwable t) {
+            return new int[0];
+        }
+    }
+
+    private static final String TODAY_FALLBACK = "앱을 열어 근무표를 확인하세요";
+    private static final String WEEK_FALLBACK = "앱을 열어 근무표를 확인하세요";
+
+    /** 무조건 inflate 되는 안전 레이아웃 (initialLayout 과 같은 파일). */
+    static RemoteViews safeViews(Context context, String message) {
+        if (context == null) return null;
+        RemoteViews v;
+        try {
+            v = new RemoteViews(context.getPackageName(), R.layout.widget_shift_safe);
+        } catch (Throwable t) {
+            return null;
+        }
+        try {
+            v.setTextViewText(R.id.w_safe_title, context.getString(R.string.widget_label_today_short));
+        } catch (Throwable ignored) {
+        }
+        try {
+            v.setTextViewText(R.id.w_safe_body, message == null ? "" : message);
+        } catch (Throwable ignored) {
+        }
+        try {
+            bindTap(context, v);
+        } catch (Throwable ignored) {
+        }
+        return v;
     }
 
     /* ---------- 2×2 : 오늘 + 다음 비번 ---------- */
@@ -102,7 +197,7 @@ final class ShiftWidgetUi {
                 int h = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
                 if (h > 0) return h >= 110;
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
         return false;
     }
@@ -115,13 +210,12 @@ final class ShiftWidgetUi {
             String code = plan.codeAt(day);
             boolean isToday = todayKey.equals(ShiftPlan.keyOf(day));
             v.setTextViewText(DOW_VIEWS[i], ShiftPlan.DOW[i]);
-            v.setTextColor(DOW_VIEWS[i], context.getResources().getColor(
-                    isToday ? R.color.widget_text : R.color.widget_dim));
+            v.setTextColor(DOW_VIEWS[i], colorRes(context, isToday ? R.color.widget_text : R.color.widget_dim));
             v.setTextViewText(CODE_VIEWS[i], code.length() == 0 ? "·" : code);
             v.setInt(CODE_VIEWS[i], "setBackgroundResource",
                     isToday ? filledChip(code) : tintedChip(code));
             v.setTextColor(CODE_VIEWS[i], isToday
-                    ? context.getResources().getColor(R.color.widget_on_accent)
+                    ? colorRes(context, R.color.widget_on_accent)
                     : color(context, code));
         }
     }
@@ -144,7 +238,16 @@ final class ShiftWidgetUi {
         else if ("비".equals(code)) id = R.color.widget_off;
         else if ("휴".equals(code)) id = R.color.widget_rest;
         else id = R.color.widget_none;
-        return context.getResources().getColor(id);
+        return colorRes(context, id);
+    }
+
+    /** getColor(int) 는 deprecated 지만 모든 API 에서 동작한다. 실패하면 흰색. */
+    private static int colorRes(Context context, int id) {
+        try {
+            return context.getResources().getColor(id);
+        } catch (Throwable t) {
+            return Color.WHITE;
+        }
     }
 
     static int tintedChip(String code) {
@@ -197,41 +300,50 @@ final class ShiftWidgetUi {
     static void bindTap(Context context, RemoteViews v) {
         Intent i = new Intent(context, MainActivity.class);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent pi = PendingIntent.getActivity(context, 0, i,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+        PendingIntent pi = PendingIntent.getActivity(context, 0, i, flags);
         v.setOnClickPendingIntent(R.id.widget_root, pi);
     }
 
     /* ---------- 날짜가 바뀌면 다시 그리기 ---------- */
 
+    /**
+     * 자정 00:05 알람. setExact 는 SCHEDULE_EXACT_ALARM 권한이 없으면
+     * SecurityException 이 나므로 쓰지 않고, 일반 set() 으로 느슨하게 건다.
+     * 어떤 예외가 나도 위젯 로드에는 영향이 없어야 한다.
+     */
     static void scheduleNextMidnight(Context context) {
-        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        if (am == null) return;
-        Calendar next = Calendar.getInstance();
-        next.add(Calendar.DAY_OF_MONTH, 1);
-        next.set(Calendar.HOUR_OF_DAY, 0);
-        next.set(Calendar.MINUTE, 5);
-        next.set(Calendar.SECOND, 0);
-        next.set(Calendar.MILLISECOND, 0);
+        if (context == null) return;
         try {
+            AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return;
+            Calendar next = Calendar.getInstance();
+            next.add(Calendar.DAY_OF_MONTH, 1);
+            next.set(Calendar.HOUR_OF_DAY, 0);
+            next.set(Calendar.MINUTE, 5);
+            next.set(Calendar.SECOND, 0);
+            next.set(Calendar.MILLISECOND, 0);
             am.set(AlarmManager.RTC, next.getTimeInMillis(), refreshIntent(context));
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 
     static void cancelMidnight(Context context) {
-        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        if (am == null) return;
+        if (context == null) return;
         try {
+            AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return;
             am.cancel(refreshIntent(context));
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 
     private static PendingIntent refreshIntent(Context context) {
         Intent i = new Intent(context, ShiftTodayWidgetProvider.class);
         i.setAction(ACTION_REFRESH);
-        return PendingIntent.getBroadcast(context, 1, i,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+        return PendingIntent.getBroadcast(context, 1, i, flags);
     }
 }

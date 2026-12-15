@@ -77,7 +77,8 @@
         </LinearLayout>
     </LinearLayout>
 
-    <View
+    <!-- <View> 대신 빈 TextView (RemoteViews 허용 클래스) -->
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginBottom="7dp"

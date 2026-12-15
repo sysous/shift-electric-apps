@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  최후 안전 레이아웃 (initialLayout).
+  런처가 위젯을 처음 붙일 때 이 파일을 inflate 한다. 여기가 깨지면
+  "위젯을 로드할 수 없습니다" 가 뜨므로, RemoteViews 가 확실히 허용하는
+  LinearLayout + TextView 만 쓴다. (drawable·<View>·weight 없는 단순 구조)
+  첫 onUpdate 가 오면 실제 레이아웃(widget_shift_today / widget_shift_week)으로 바뀐다.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/widget_card"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:paddingStart="14dp"
+    android:paddingLeft="14dp"
+    android:paddingEnd="14dp"
+    android:paddingRight="14dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <TextView
+        android:id="@+id/w_safe_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:text="교대근무표"
+        android:textColor="@color/widget_text"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/w_safe_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="2"
+        android:text="불러오는 중…"
+        android:textColor="@color/widget_dim"
+        android:textSize="11sp" />
+
+</LinearLayout>

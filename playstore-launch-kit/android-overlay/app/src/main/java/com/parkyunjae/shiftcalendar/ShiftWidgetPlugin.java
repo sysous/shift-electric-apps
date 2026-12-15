@@ -46,11 +46,18 @@ public class ShiftWidgetPlugin extends Plugin {
             getActivity().runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    ShiftWidgetUi.updateAll(context);
+                    try {
+                        ShiftWidgetUi.updateAll(context);
+                    } catch (Throwable ignored) {
+                        // 위젯 갱신 실패가 웹뷰(앱 화면)를 죽이지 않게 한다
+                    }
                 }
             });
         } else {
-            ShiftWidgetUi.updateAll(context);
+            try {
+                ShiftWidgetUi.updateAll(context);
+            } catch (Throwable ignored) {
+            }
         }
     }
 }

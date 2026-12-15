@@ -52,9 +52,11 @@ else
 fi
 
 echo "== 앱 버전 표시 (위젯 포함 빌드 구분용)"
+# Capacitor 가 새로 만드는 build.gradle 은 versionCode 1 / versionName "1.0" 이지만,
+# android/ 가 남아 있는 경우(재빌드)도 있으니 값과 무관하게 덮어쓴다.
 if [ -f "$KIT/android/app/build.gradle" ]; then
-  sed -i 's/^\s*versionCode 1$/        versionCode 2/' "$KIT/android/app/build.gradle" || true
-  sed -i 's/^\s*versionName "1.0"$/        versionName "1.1.0"/' "$KIT/android/app/build.gradle" || true
+  sed -i -E 's/^(\s*versionCode)[[:space:]]+[0-9]+/\1 3/' "$KIT/android/app/build.gradle" || true
+  sed -i -E 's/^(\s*versionName)[[:space:]]+"[^"]*"/\1 "1.1.1"/' "$KIT/android/app/build.gradle" || true
   grep -E 'versionCode|versionName' "$KIT/android/app/build.gradle" || true
 fi
 
@@ -74,6 +76,11 @@ echo "-- 위젯 자바·리소스 확인"
 ls "$KIT/android/app/src/main/java/com/parkyunjae/shiftcalendar/"
 ls "$KIT/android/app/src/main/res/layout/" | grep widget || true
 ls "$KIT/android/app/src/main/res/xml/" | grep widget || true
+
+echo "== 위젯 레이아웃 사전 검사 (RemoteViews 가 inflate 못 하는 뷰가 있으면 빌드 중단)"
+# 컴파일은 <View> 를 써도 통과하지만 폰에서는 "위젯을 로드할 수 없습니다" 가 된다(v1.1.0 사고).
+python3 "$KIT/tools/check-widget-layouts.py" "$KIT/android-overlay/app/src/main"
+python3 "$KIT/tools/check-widget-layouts.py" "$KIT/android/app/src/main"
 
 echo "== 디버그 APK 빌드"
 cd "$KIT/android"

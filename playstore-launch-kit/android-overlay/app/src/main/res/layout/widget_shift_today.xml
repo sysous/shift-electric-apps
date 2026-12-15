@@ -59,12 +59,16 @@
         android:textColor="@color/widget_none"
         android:textSize="10sp" />
 
-    <View
+    <!-- RemoteViews 는 @RemoteView 가 붙은 클래스만 inflate 한다.
+         android.view.View 는 그 목록에 없어서 <View> 를 쓰면 런처에서
+         "위젯을 로드할 수 없습니다"(InflateException) 가 난다.
+         빈 TextView 로 대신한다. -->
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <View
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginBottom="7dp"

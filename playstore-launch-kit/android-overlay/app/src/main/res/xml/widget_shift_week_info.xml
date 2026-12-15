@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- initialLayout 은 안전 레이아웃(widget_shift_safe), previewLayout 은 실제 디자인.
+     자세한 이유는 widget_shift_today_info.xml 주석 참고. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_desc_week"
-    android:initialLayout="@layout/widget_shift_week"
+    android:initialLayout="@layout/widget_shift_safe"
     android:minHeight="60dp"
     android:minWidth="250dp"
     android:previewLayout="@layout/widget_shift_week"

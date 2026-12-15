@@ -57,11 +57,27 @@ Capacitor 플러그인(`ShiftWidget`)으로 네이티브에 넘기고, 네이티
 
 | 증상 | 확인 |
 |---|---|
+| **`위젯을 로드할 수 없습니다`** | 1.1.0 의 버그(아래 「1.1.1 수정 내용」). **1.1.1 이상으로 업데이트**한 뒤, 홈 화면의 위젯을 **길게 눌러 삭제하고 다시 추가**하세요 |
 | 위젯이 목록에 없다 | 구버전 APK. 새 APK 설치 후 홈 화면 새로고침(런처 재시작) |
 | `앱에서 패턴을 설정하세요` | 앱을 열어 패턴을 한 번 설정합니다(앱 → 상단 「패턴 설정」) |
 | 근무가 앱과 다르다 | 앱에서 앱을 완전히 닫았다가 다시 엽니다(값을 다시 보냄). 그래도 다르면 날짜를 직접 고친 값이 있는지 확인 |
 | 자정이 지나도 어제 근무가 보인다 | 배터리 최적화로 알람이 늦을 수 있습니다. 위젯을 눌러 앱을 열면 바로 맞습니다 |
 | 위젯 글자가 잘린다 | 모서리를 끌어 조금 키우세요 (2×2 → 2×3 등) |
+
+### 1.1.1 수정 내용 — 「위젯을 로드할 수 없습니다」
+
+- **원인**: 두 레이아웃(`widget_shift_today.xml`, `widget_shift_week_tall.xml`)이 구분선·여백용으로
+  `<View>` 를 썼다. RemoteViews 는 `@RemoteViews.RemoteView` 가 붙은 클래스만 inflate 하므로
+  (`RemoteViews.onLoadClass`) `android.view.View` 는 거부되고,
+  런처에서 `InflateException: Class not allowed to be inflated android.view.View` 가 나
+  "위젯을 로드할 수 없습니다" 화면이 뜬다. 컴파일은 통과해서 빌드만으로는 잡히지 않는다.
+- **수정**: `<View>` → 빈 `TextView`. `initialLayout` 을 "무조건 그려지는" `widget_shift_safe.xml`
+  (LinearLayout + TextView 만) 로 바꾸고 실제 화면은 첫 `onUpdate` 에서 채운다.
+  `onUpdate`/`onReceive`/플러그인 갱신을 모두 `try-catch(Throwable)` 로 감싸 어떤 예외에서도
+  `AppWidgetManager.updateAppWidget` 이 반드시 불리게 했다.
+- **재발 방지**: `tools/check-widget-layouts.py` 가 레이아웃의 모든 태그가 RemoteViews 허용
+  클래스인지, provider XML·`R.*` 참조가 맞는지 검사한다. `scripts/build-apk.sh` 가 빌드 전에
+  이 검사를 돌리므로 위반이 있으면 빌드가 실패한다.
 
 ---
 
