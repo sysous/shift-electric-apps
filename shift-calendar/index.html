@@ -598,6 +598,8 @@
   </section>
 
   <p class="note">날짜를 누르면 근무를 바꾸고 메모를 남길 수 있어요. <b>기록은 이 폰 안에만 저장</b>되며 서버로 보내지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 사라지니, 폰을 바꾸기 전에는 화면을 캡처해 두세요.</p>
+
+  <p class="note" id="widgetNote" style="display:none">홈 화면 위젯: 홈 화면을 길게 눌러 <b>위젯</b> → <b>교대근무 · 오늘</b>(2×2) 또는 <b>교대근무 · 이번 주</b>(4×1)를 고르면 오늘 근무와 다음 비번이 늘 보입니다.</p>
 </div>
 
 <!-- 날짜 편집 시트 -->
@@ -909,7 +911,71 @@
     }).join('');
   }
 
-  function renderAll() { renderHead(); renderNext(); renderStats(); renderGrid(); }
+  function renderAll() { renderHead(); renderNext(); renderStats(); renderGrid(); queueWidgetSync(); }
+
+  /* ---------- 홈 화면 위젯(안드로이드 앱) 동기화 ----------
+     웹뷰의 localStorage 는 네이티브가 읽을 수 없어서, 근무표 요약을
+     Capacitor 플러그인(ShiftWidget)으로 네이티브에 넘겨 위젯이 그리게 한다. */
+  var widgetTimer = null, widgetLast = '';
+
+  function widgetNative() {
+    var C = window.Capacitor;
+    if (!C || typeof C.isNativePlatform !== 'function' || !C.isNativePlatform()) return null;
+    return C;
+  }
+
+  function widgetPayload() {
+    var t = todayKey();
+    var from = shiftKey(t, -400).key;
+    var to = shiftKey(t, 400).key;
+    var ov = {};
+    keysWith('sc.d.').forEach(function (k) {
+      var key = k.slice(5);
+      if (key.length !== 10 || key < from || key > to) return;
+      var v = read(k);
+      if (v) ov[key] = v;
+    });
+    var memos = {};
+    var mv = getMemo(t);
+    if (mv) memos[t] = mv;
+    return {
+      v: 1,
+      cycle: cfg ? cfg.cycle : '',
+      start: cfg ? cfg.start : '',
+      offset: cfg ? (cfg.offset | 0) : 0,
+      overrides: ov,
+      memo: memos
+    };
+  }
+
+  function pushWidget() {
+    var C = widgetNative();
+    if (!C) return;
+    var payload;
+    try { payload = JSON.stringify(widgetPayload()); } catch (e) { return; }
+    if (payload === widgetLast) return;
+    widgetLast = payload;
+    try {
+      if (C.Plugins && C.Plugins.ShiftWidget && C.Plugins.ShiftWidget.sync) {
+        C.Plugins.ShiftWidget.sync({ payload: payload });
+      } else if (typeof C.nativePromise === 'function') {
+        C.nativePromise('ShiftWidget', 'sync', { payload: payload }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function queueWidgetSync() {
+    if (!widgetNative()) return;
+    if (widgetTimer) clearTimeout(widgetTimer);
+    widgetTimer = setTimeout(function () { widgetTimer = null; pushWidget(); }, 80);
+  }
+
+  /* 앱을 다시 열었을 때 — 날짜가 바뀌었을 수 있으니 한 번 더 보낸다 */
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    widgetLast = '';
+    queueWidgetSync();
+  });
 
   /* ---------- 달 이동 ---------- */
   $('#prevM').addEventListener('click', function () {
@@ -1279,6 +1345,11 @@
   renderTodos();
   if (read('sc.seen') !== '1') showOnboard();
   else setTimeout(function () { showInstallHint(); }, 1200);
+
+  if (widgetNative()) {
+    var wn = $('#widgetNote');
+    if (wn) wn.style.display = 'block';
+  }
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

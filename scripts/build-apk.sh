@@ -51,10 +51,29 @@ else
   npx --yes cap sync android
 fi
 
-echo "== 앱 아이콘·스플래시·배경색 덮어쓰기"
+echo "== 앱 버전 표시 (위젯 포함 빌드 구분용)"
+if [ -f "$KIT/android/app/build.gradle" ]; then
+  sed -i 's/^\s*versionCode 1$/        versionCode 2/' "$KIT/android/app/build.gradle" || true
+  sed -i 's/^\s*versionName "1.0"$/        versionName "1.1.0"/' "$KIT/android/app/build.gradle" || true
+  grep -E 'versionCode|versionName' "$KIT/android/app/build.gradle" || true
+fi
+
+echo "== 앱 아이콘·스플래시·위젯 리소스·자바 소스 덮어쓰기"
 find "$KIT/android/app/src/main/res" -name 'splash.png' -delete || true
 cp -R "$KIT/android-overlay/app/src/main/." "$KIT/android/app/src/main/"
+
+# 위젯 리시버는 빌드 타입별 매니페스트(src/debug, src/release)로 넣는다.
+# Capacitor 가 만든 src/main/AndroidManifest.xml 을 덮어쓰지 않고 manifest merge 로 합친다.
+for variant in debug release; do
+  mkdir -p "$KIT/android/app/src/$variant"
+  cp -R "$KIT/android-overlay/app/src/$variant/." "$KIT/android/app/src/$variant/"
+done
+
 ls "$KIT/android/app/src/main/res/mipmap-xxxhdpi/"
+echo "-- 위젯 자바·리소스 확인"
+ls "$KIT/android/app/src/main/java/com/parkyunjae/shiftcalendar/"
+ls "$KIT/android/app/src/main/res/layout/" | grep widget || true
+ls "$KIT/android/app/src/main/res/xml/" | grep widget || true
 
 echo "== 디버그 APK 빌드"
 cd "$KIT/android"

@@ -8,8 +8,10 @@
 playstore-launch-kit/
 ├─ package.json              Capacitor 패키지·스크립트
 ├─ capacitor.config.json      앱 ID·앱 이름·웹 자산 경로
-├─ android-overlay/          안드로이드 프로젝트에 덮어쓸 파일(아이콘·스플래시·서명 설정)
-│  └─ app/src/main/res/…      mipmap-*/ic_launcher.png, drawable/splash.png …
+├─ android-overlay/          안드로이드 프로젝트에 덮어쓸 파일(아이콘·스플래시·위젯·서명 설정)
+│  ├─ app/src/main/…         mipmap-*/ic_launcher.png, drawable/splash.png, 위젯 리소스·자바
+│  └─ app/src/debug|release/AndroidManifest.xml   위젯 리시버
+├─ WIDGET.md                 홈 화면 위젯 안내(설치 방법·구조)
 ├─ graphics/                 스토어 아이콘·피처 그래픽
 ├─ store-listing-ko.md       스토어 등록 문구·데이터 보안 답변
 ├─ privacy.html              개인정보처리방침 (그대로 호스팅)
@@ -61,8 +63,12 @@ npm run android:add
 # 4) 웹 자산 동기화
 npm run android:sync
 
-# 5) 아이콘·스플래시 덮어쓰기 (PowerShell)
+# 5) 아이콘·스플래시·위젯 리소스 덮어쓰기 (PowerShell)
 Copy-Item -Recurse -Force .\android-overlay\app\src\main\* .\android\app\src\main\
+# 위젯 리시버가 들어 있는 빌드 타입별 매니페스트 (manifest merge 로 합쳐짐)
+New-Item -ItemType Directory -Force .\android\app\src\debug, .\android\app\src\release | Out-Null
+Copy-Item -Recurse -Force .\android-overlay\app\src\debug\* .\android\app\src\debug\
+Copy-Item -Recurse -Force .\android-overlay\app\src\release\* .\android\app\src\release\
 
 # 6) APK 만들기
 npm run apk
