@@ -348,7 +348,7 @@ def month_widget(draw, box, compact=False):
     f_date = 6 if compact else 9.5
     f_hol = 4.5 if compact else 6
     badge_box = 7 if compact else 15
-    icon = 18 if compact else 30
+    icon = 18 if compact else 26
     chev = 10 if compact else 15
 
     header_hero(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h),
@@ -386,7 +386,7 @@ def week7_widget(draw, box):
     card(draw, box)
     pad = dp(5)
     head_h = dp(20)
-    header_mid(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h), "2026. 12", 10, 22)
+    header_mid(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h), "2026. 12", 10, 20)
     top = y0 + pad + head_h
     col_w = (x1 - x0 - 2 * pad) / 7.0
     for i in range(7):
@@ -410,7 +410,7 @@ def day_stack_widget(draw, box, count, cols):
     card(draw, box)
     pad = dp(5)
     head_h = dp(20)
-    header_mid(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h), "2026. 12", 10, 22)
+    header_mid(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h), "2026. 12", 10, 20)
     top = y0 + pad + head_h
     rows = (count + cols - 1) // cols
     big = count <= 4
@@ -445,7 +445,7 @@ def one_day_widget(draw, box):
     x0, y0, x1, y1 = box
     card(draw, box)
     pad = dp(3)
-    head_h = dp(14)
+    head_h = dp(16)
     header_mini(draw, (x0 + pad, y0 + pad, x1 - pad, y0 + pad + head_h), 16)
     top = y0 + pad + head_h
     cx = (x0 + x1) / 2.0
@@ -464,7 +464,7 @@ def three_day_widget(draw, box):
     x0, y0, x1, y1 = box
     card(draw, box)
     pad = dp(10)
-    head_h = dp(18)
+    head_h = dp(20)
     header_mid(draw, (x0 + pad, y0 + dp(6), x1 - pad, y0 + dp(6) + head_h), "2026. 12", 10, 20)
     top = y0 + dp(6) + head_h + dp(2)
     rows = 3
@@ -516,7 +516,7 @@ def team_week_widget(draw, box):
     x0, y0, x1, y1 = box
     card(draw, box)
     pad = dp(6)
-    head_h = dp(18)
+    head_h = dp(20)
     header_mid(draw, (x0 + pad, y0 + dp(4), x1 - pad, y0 + dp(4) + head_h), "2026. 12", 10, 20)
     top = y0 + dp(4) + head_h
     team_grid(draw, (x0, top, x1, y1), [TODAY + dt.timedelta(days=i) for i in range(7)],
@@ -527,7 +527,7 @@ def team_four_widget(draw, box):
     x0, y0, x1, y1 = box
     card(draw, box)
     pad = dp(5)
-    head_h = dp(16)
+    head_h = dp(18)
     header_mid(draw, (x0 + pad, y0 + dp(3), x1 - pad, y0 + dp(3) + head_h), "2026. 12", 9, 18)
     top = y0 + dp(3) + head_h
     team_grid(draw, (x0, top, x1, y1), [TODAY + dt.timedelta(days=i) for i in range(4)],
@@ -538,9 +538,9 @@ def team_month_widget(draw, box):
     x0, y0, x1, y1 = box
     card(draw, box)
     pad = dp(7)
-    head_h = dp(24)
+    head_h = dp(26)
     header_hero(draw, (x0 + pad, y0 + dp(4), x1 - pad, y0 + dp(4) + head_h),
-                "2026. 12", 14, 28, 12)
+                "2026. 12", 14, 26, 12)
     first = dt.date(2026, 12, 1)
     first_dow = (first.weekday() + 1) % 7
     dim_days = (dt.date(2027, 1, 1) - first).days
