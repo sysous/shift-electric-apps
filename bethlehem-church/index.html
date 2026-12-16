@@ -498,7 +498,7 @@ function homeView() {
       <div class="blue-head">
         <div class="who">
           <h2>${esc(K.CHURCH_NAME)}</h2>
-          <p class="addr">${esc(K.ADDRESS)} · ${esc(todayLabel())}</p>
+          <p class="addr">${esc(K.ADDRESS)} · <span style="white-space:nowrap">${esc(todayLabel())}</span></p>
         </div>
         <div class="quick">
           ${quick.map(q => q.ext
