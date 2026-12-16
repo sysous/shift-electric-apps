@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>베들레헴교회</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="경남 양산시 원동면 베들레헴교회 안내 앱 — 예배 시간과 오시는 길, 주일 설교 영상과 요약, 주보 소식, 다소니 미니스트리와 다소니 농원 안내.">
+<meta name="theme-color" content="#F8FAFC">
+<meta name="color-scheme" content="light">
+
+<!-- iOS 홈 화면 앱 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="베들레헴교회">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<style>
+  :root{
+    --bg:#F8FAFC; --ink:#103458; --body:#2A3440; --sub:#647280; --faint:#94A2B0; --line:#DBE6EF;
+    --accent:#0077B6; --gold:#7DD3FC; --sage:#009688; --clay:#E66E50;
+    --sage-bg:#E0F2F1; --field:#FFFFFF; --blue-top:#1B8CC7; --blue-bot:#084A8A;
+    --ts:1;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --serif:ui-serif,"AppleMyungjo","Nanum Myeongjo","NanumMyeongjo","Batang","Noto Serif KR",serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.5;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; word-break:keep-all;
+    overflow:hidden; -webkit-tap-highlight-color:transparent;
+  }
+  h1,h2,h3,p,ul,ol{margin:0; padding:0}
+  a{color:var(--accent); text-decoration:none}
+  button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:8px}
+  .sr{position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  /* ── 구조 ───────────────────────────────────────────── */
+  #shell{display:flex; flex-direction:column; height:100vh; height:100dvh; background:var(--bg)}
+  #view{
+    flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden;
+    -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain;
+    padding-top:env(safe-area-inset-top);
+    padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right);
+    scrollbar-width:none;
+  }
+  #view::-webkit-scrollbar{display:none}
+
+  .page{padding:20px 24px 36px}
+  .home{padding:0 0 36px}
+  .wrap{padding:24px 24px 0}
+
+  /* ── 공통 활자 ───────────────────────────────────────── */
+  .label{font-size:calc(11.5px * var(--ts)); font-weight:700; letter-spacing:.18em; line-height:1.5}
+  .serif{font-family:var(--serif)}
+
+  .hd-top{display:flex; align-items:flex-end; justify-content:space-between; gap:12px}
+  .hd-top .label{color:var(--accent)}
+  .hd-top .church{font-size:calc(12.5px * var(--ts)); color:var(--faint); flex:none}
+  .hd-rule{height:3px; background:var(--accent); margin-top:12px; border-radius:2px}
+  .hd-title{font-family:var(--serif); font-weight:700; font-size:calc(30px * var(--ts)); line-height:1.22; color:var(--ink); margin-top:22px; letter-spacing:-.02em}
+  .hd-sub{font-size:calc(14.5px * var(--ts)); color:var(--sub); margin-top:8px; line-height:1.55}
+
+  .hair{height:1px; background:var(--line); flex:none}
+
+  /* ── 홈 : 히어로 ─────────────────────────────────────── */
+  .hero{position:relative; height:238px; overflow:hidden; background:var(--blue-bot)}
+  .hero img{display:block; width:100%; height:100%; object-fit:cover; object-position:center 40%}
+  .hero .veil{position:absolute; inset:0; background:linear-gradient(to bottom, rgba(8,74,138,0) 0%, rgba(8,74,138,.35) 45%, rgba(8,74,138,.92) 100%)}
+  .hero-txt{position:absolute; top:22px; left:24px; right:24px; text-align:center; color:#fff}
+  .hero-txt h1{
+    font-family:var(--serif); font-weight:700; font-size:calc(25px * var(--ts)); line-height:1.3;
+    letter-spacing:-.02em; text-shadow:0 1px 3px rgba(8,40,70,.63);
+  }
+  .hero-txt p{
+    font-size:calc(12.5px * var(--ts)); color:rgba(255,255,255,.92); margin-top:8px;
+    text-shadow:0 1px 3px rgba(8,40,70,.63);
+  }
+
+  /* ── 홈 : 파란 블록 ──────────────────────────────────── */
+  .blue{background:linear-gradient(to bottom, var(--blue-top), var(--blue-bot)); padding:20px 24px 18px; color:#fff}
+  .blue-head{display:flex; align-items:center; gap:6px}
+  .blue-head .who{flex:1 1 auto; min-width:0}
+  .blue-head h2{font-size:calc(27px * var(--ts)); font-weight:800; letter-spacing:-.03em; line-height:1.2}
+  .blue-head .addr{font-size:calc(12.5px * var(--ts)); color:rgba(255,255,255,.86); margin-top:4px}
+  .quick{display:flex; align-items:center; gap:2px; flex:none}
+  .quick a{display:block; width:52px; height:52px; color:#fff; display:grid; place-items:center}
+  .quick svg{width:34px; height:34px}
+
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); column-gap:0; row-gap:2px; margin-top:14px}
+  .cell{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;
+    min-height:108px; padding:10px 0; color:#fff; width:100%;
+  }
+  .cell svg{width:72px; height:72px}
+  .cell .t{font-size:calc(15.5px * var(--ts)); font-weight:700; letter-spacing:-.01em}
+
+  /* ── 홈 : 다음 예배 · 공지 · 말씀 ────────────────────── */
+  .next{
+    display:flex; align-items:center; gap:14px; width:100%; text-align:left;
+    background:var(--accent); border-radius:20px; padding:20px 22px; min-height:84px; color:#fff;
+    box-shadow:0 6px 18px rgba(0,119,182,.18);
+  }
+  .next .lab{display:block; color:var(--gold); font-size:calc(11.5px * var(--ts)); font-weight:700; letter-spacing:.18em}
+  .next .name{display:block; font-family:var(--serif); font-weight:700; font-size:calc(19px * var(--ts)); margin-top:6px; line-height:1.3}
+  .next .r{display:block; margin-left:auto; text-align:right; flex:none}
+  .next .ampm{display:block; color:var(--gold); font-weight:700; font-size:calc(12.5px * var(--ts))}
+  .next .time{display:block; font-family:var(--serif); font-weight:700; font-size:calc(38px * var(--ts)); line-height:1.1; letter-spacing:-.02em}
+
+  .bar{display:flex; gap:0; margin-top:18px}
+  .bar > .line{width:2px; flex:none; border-radius:2px}
+  .bar > .inner{padding:2px 0 2px 20px; flex:1 1 auto; min-width:0}
+  .notice .line{background:var(--gold)}
+  .notice .lab{color:var(--clay)}
+  .notice h3{font-family:var(--serif); font-weight:700; font-size:calc(18px * var(--ts)); line-height:1.35; margin-top:6px; color:var(--ink)}
+  .notice p{font-size:calc(14px * var(--ts)); color:var(--sub); margin-top:5px; line-height:1.55}
+  .notice .acts{display:flex; align-items:center; gap:18px; margin-top:2px}
+  .notice .acts button{min-height:48px; display:inline-flex; align-items:center; font-size:calc(14px * var(--ts))}
+  .notice .more{color:var(--accent); font-weight:700}
+  .notice .hide{color:var(--faint)}
+
+  .word{display:flex; margin-top:30px; align-items:stretch}
+  .word .line{width:2px; background:var(--sage); flex:none; border-radius:2px}
+  .word .inner{display:block; flex:1 1 auto; min-width:0; padding:4px 0 4px 20px}
+  .word .quote{display:block; font-family:var(--serif); font-size:calc(18px * var(--ts)); color:var(--body); line-height:1.5}
+  .word .ref{display:block; font-size:calc(12.5px * var(--ts)); color:var(--faint); margin-top:8px}
+
+  .sec-label{margin-top:32px}
+
+  /* ── 행 목록 ─────────────────────────────────────────── */
+  .row{display:flex; align-items:center; gap:0; min-height:58px; padding:17px 0; width:100%; text-align:left; color:inherit}
+  .row .num{width:40px; flex:none; font-family:var(--serif); font-size:calc(13px * var(--ts)); font-weight:700; color:var(--accent)}
+  .row .txt{flex:1 1 auto; min-width:0}
+  .row .ttl{display:block; font-size:calc(17px * var(--ts)); font-weight:700; color:var(--ink); line-height:1.4}
+  .row .sub{display:block; font-size:calc(13.5px * var(--ts)); color:var(--sub); margin-top:3px; line-height:1.45}
+  .row .arrow{color:var(--faint); font-size:calc(16px * var(--ts)); flex:none; padding-left:10px}
+  .num.accent{color:var(--accent)} .num.sage{color:var(--sage)} .num.clay{color:var(--clay)}
+
+  /* ── 검색 ────────────────────────────────────────────── */
+  .search{display:flex; align-items:center; gap:10px; margin-top:28px}
+  .field{
+    flex:1 1 auto; min-width:0; background:var(--field); border:1px solid var(--line); border-radius:16px;
+    padding:13px 14px; font:inherit; font-size:calc(15.5px * var(--ts)); color:var(--ink);
+    -webkit-appearance:none; appearance:none;
+  }
+  .field::placeholder{color:var(--faint)}
+  .field:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,119,182,.12)}
+  .btn-search{flex:none; color:var(--bg); background:var(--accent); border-radius:999px; padding:15px 20px; font-weight:700; font-size:calc(15.5px * var(--ts)); min-height:54px}
+
+  /* ── 버튼 ────────────────────────────────────────────── */
+  .btn{
+    display:flex; align-items:center; justify-content:center; width:100%; text-align:center;
+    font-weight:700; font-size:calc(15.5px * var(--ts)); min-height:54px; padding:15px 20px;
+    border:1px solid var(--accent); border-radius:999px; color:var(--ink); background:transparent;
+  }
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:var(--bg)}
+  .btn-note{font-size:calc(12.5px * var(--ts)); color:var(--faint); margin-top:10px; line-height:1.5}
+  .back{display:inline-flex; align-items:center; gap:6px; min-height:54px; padding:20px 0 10px; font-size:calc(15px * var(--ts)); font-weight:700; color:var(--accent)}
+
+  /* ── 상세 ────────────────────────────────────────────── */
+  .body-text{font-size:calc(16.5px * var(--ts)); color:var(--body); line-height:1.65; margin-top:22px}
+  .body-text p{margin:0 0 15px}
+  .body-text p:last-child{margin-bottom:0}
+  .detail-sub{font-size:calc(15px * var(--ts)); color:var(--sub); margin-top:10px; line-height:1.5}
+
+  /* ── 예배 시간표 ─────────────────────────────────────── */
+  .time-row{display:flex; align-items:center; padding:20px 0}
+  .time-row .day{width:52px; flex:none; font-size:calc(14px * var(--ts)); font-weight:700; align-self:flex-start; padding-top:3px}
+  .time-row .txt{flex:1 1 auto; min-width:0}
+  .time-row .name{font-size:calc(18px * var(--ts)); font-weight:700; color:var(--ink); line-height:1.35}
+  .time-row .who{font-size:calc(13.5px * var(--ts)); color:var(--sub); margin-top:3px}
+  .time-row .r{text-align:right; flex:none; padding-left:8px}
+  .time-row .ampm{font-size:calc(12px * var(--ts)); color:var(--faint); font-weight:700}
+  .time-row .t{font-family:var(--serif); font-weight:700; font-size:calc(27px * var(--ts)); color:var(--ink); line-height:1.2}
+
+  /* ── 소식 일정 ───────────────────────────────────────── */
+  .event{display:flex; align-items:flex-start; width:100%; text-align:left; padding:20px 0; color:inherit}
+  .event .d{width:84px; flex:none}
+  .event .num{font-family:var(--serif); font-weight:700; font-size:calc(40px * var(--ts)); line-height:1; color:var(--ink)}
+  .event .mon{font-size:calc(12.5px * var(--ts)); font-weight:700; margin-top:4px}
+  .event .txt{flex:1 1 auto; min-width:0}
+  .event .ttl{font-family:var(--serif); font-weight:700; font-size:calc(18px * var(--ts)); line-height:1.4; color:var(--ink)}
+  .event p{font-size:calc(14.5px * var(--ts)); color:var(--sub); margin-top:6px; line-height:1.55}
+
+  /* ── 미니스트리 안내 박스 ────────────────────────────── */
+  .note{background:var(--sage-bg); border-radius:20px; padding:16px 18px; margin-top:12px; font-size:calc(14.5px * var(--ts)); color:var(--body); line-height:1.6}
+
+  /* ── 설교 ────────────────────────────────────────────── */
+  .yt{
+    display:flex; align-items:center; gap:18px; width:100%; text-align:left; color:#fff;
+    background:var(--accent); border-radius:20px; padding:20px; min-height:84px; margin-top:24px;
+    box-shadow:0 6px 18px rgba(0,119,182,.18);
+  }
+  .yt .play{
+    width:56px; height:56px; flex:none; display:grid; place-items:center; color:var(--gold);
+    border:1px solid var(--gold); border-radius:4px; font-size:calc(17px * var(--ts)); font-weight:700;
+  }
+  .yt .ttl{display:block; font-family:var(--serif); font-weight:700; font-size:calc(19px * var(--ts)); color:#fff}
+  .yt .sub{display:block; font-size:calc(13.5px * var(--ts)); color:var(--gold); margin-top:3px}
+  .yt .arrow{margin-left:auto; color:var(--gold); font-size:calc(16px * var(--ts))}
+
+  .sermon-title{font-family:var(--serif); font-weight:700; font-size:calc(26px * var(--ts)); line-height:1.3; color:var(--ink); margin-top:8px}
+  .sermon-ref{font-size:calc(13.5px * var(--ts)); color:var(--accent); font-weight:700; margin-top:6px}
+  .sermon-body{font-size:calc(16px * var(--ts)); color:var(--body); line-height:1.62; margin-top:16px}
+  .sermon-body p{margin:0 0 14px}
+
+  .h-row{display:flex; padding:18px 0; align-items:flex-start}
+  .h-row .n{width:40px; flex:none; font-family:var(--serif); font-weight:700; font-size:calc(24px * var(--ts)); line-height:1.1}
+  .h-row .q{font-family:var(--serif); font-weight:700; font-size:calc(17px * var(--ts)); line-height:1.45; color:var(--ink)}
+  .h-row .a{font-size:calc(14.5px * var(--ts)); color:var(--sub); margin-top:6px; line-height:1.62}
+
+  .prayer-topic{font-family:var(--serif); font-size:calc(15.5px * var(--ts)); color:var(--body); line-height:1.55; margin-top:12px}
+
+  .memo-row{display:flex; align-items:center; gap:10px; padding:14px 0}
+  .memo-row .t{flex:1 1 auto; min-width:0; font-size:calc(15.5px * var(--ts)); color:var(--ink); line-height:1.45}
+  .memo-del{flex:none; color:var(--accent); font-weight:700; font-size:calc(13.5px * var(--ts)); padding:10px 4px 10px 12px; min-height:48px}
+
+  .scales{display:flex; gap:0; margin-top:14px}
+  .scale{
+    flex:1 1 0; text-align:center; min-height:50px; padding:13px 10px; border:1px solid var(--line);
+    border-radius:999px; font-size:calc(14.5px * var(--ts)); color:var(--sub); margin-left:8px;
+  }
+  .scale:first-child{margin-left:0}
+  .scale[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--bg); font-weight:700}
+
+  /* ── 탭 바 ───────────────────────────────────────────── */
+  #tabs{
+    flex:none; display:flex; background:var(--bg); border-top:1px solid var(--line);
+    padding:4px 0 6px; padding-bottom:calc(6px + env(safe-area-inset-bottom));
+    padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right);
+  }
+  .tab{
+    flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:54px; color:var(--faint); text-align:center;
+  }
+  .tab .dot{width:4px; height:4px; border-radius:50%; background:transparent; margin-bottom:3px}
+  .tab svg{width:24px; height:24px; display:block; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+  .tab span{font-size:calc(11.5px * var(--ts)); margin-top:2px; letter-spacing:-.01em}
+  .tab[aria-current="page"]{color:var(--accent); font-weight:700}
+  .tab[aria-current="page"] .dot{background:var(--accent)}
+
+  /* ── 홈 화면 추가 안내 ───────────────────────────────── */
+  #a2hs{position:fixed; left:12px; right:12px; bottom:calc(72px + env(safe-area-inset-bottom)); z-index:50; display:none}
+  #a2hs.show{display:block; animation:rise .28s ease-out}
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  .a2hs-card{
+    position:relative; background:#fff; border:1px solid var(--line); border-radius:20px;
+    padding:16px 16px 14px; box-shadow:0 12px 32px rgba(16,52,88,.18);
+  }
+  .a2hs-top{display:flex; align-items:center; gap:12px; padding-right:26px}
+  .a2hs-top img{width:40px; height:40px; border-radius:11px; flex:none; display:block}
+  .a2hs-top b{display:block; font-size:calc(14.5px * var(--ts)); font-weight:800; color:var(--ink); letter-spacing:-.02em}
+  .a2hs-top span{display:block; font-size:calc(12px * var(--ts)); color:var(--sub); margin-top:2px}
+  .a2hs-close{position:absolute; top:8px; right:8px; width:34px; height:34px; color:var(--faint); font-size:16px; display:grid; place-items:center}
+  .a2hs-steps{list-style:none; margin-top:12px; display:grid; gap:8px}
+  .a2hs-steps li{display:flex; align-items:center; gap:9px; font-size:calc(13px * var(--ts)); color:var(--body); line-height:1.45}
+  .a2hs-steps .n{
+    flex:none; width:20px; height:20px; border-radius:50%; background:var(--sage-bg); color:#0B7A6E;
+    font-size:11.5px; font-weight:800; display:grid; place-items:center;
+  }
+  .a2hs-steps svg{width:15px; height:15px; stroke:var(--accent); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-2px}
+
+  /* ── 토스트 ──────────────────────────────────────────── */
+  #toast{
+    position:fixed; left:50%; bottom:calc(88px + env(safe-area-inset-bottom)); transform:translate(-50%, 8px);
+    background:rgba(16,52,88,.94); color:#fff; font-size:13.5px; line-height:1.4; padding:10px 16px;
+    border-radius:999px; max-width:82vw; text-align:center; opacity:0; pointer-events:none;
+    transition:opacity .18s, transform .18s; z-index:60;
+  }
+  #toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  .foot{font-size:calc(12.5px * var(--ts)); color:var(--faint); line-height:1.7; margin-top:28px}
+  .foot a{color:var(--faint); text-decoration:underline; text-underline-offset:2px}
+  .tap-help{display:inline-flex; align-items:center; min-height:44px; color:var(--faint); font-size:calc(12.5px * var(--ts)); text-decoration:underline; text-underline-offset:2px}
+
+  @media (min-width:520px){
+    #shell{max-width:520px; margin:0 auto; border-left:1px solid var(--line); border-right:1px solid var(--line)}
+    #a2hs{max-width:496px; left:50%; transform:translateX(-50%)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div id="shell">
+  <main id="view" tabindex="-1"><noscript><p style="padding:24px">이 안내 앱은 자바스크립트가 필요합니다. 베들레헴교회(경남 양산시 원동면 어곡로 543)로 문의해 주세요.</p></noscript></main>
+
+  <nav id="tabs" aria-label="주요 화면">
+    <a class="tab" href="#/home"      data-tab="home">     <i class="dot"></i><span class="ic"></span><span>홈</span></a>
+    <a class="tab" href="#/worship"   data-tab="worship">  <i class="dot"></i><span class="ic"></span><span>예배</span></a>
+    <a class="tab" href="#/news"      data-tab="news">     <i class="dot"></i><span class="ic"></span><span>소식</span></a>
+    <a class="tab" href="#/ministry"  data-tab="ministry"> <i class="dot"></i><span class="ic"></span><span>미니스트리</span></a>
+    <a class="tab" href="#/sermon"    data-tab="sermon">   <i class="dot"></i><span class="ic"></span><span>설교</span></a>
+  </nav>
+</div>
+
+<div id="a2hs" role="dialog" aria-label="홈 화면에 추가 안내"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="content.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   베들레헴교회 웹앱 (iOS PWA)
+   원본 APK(BethlehemChurch 3.0.0)의 MainActivity/Content를
+   화면·문구·동작 그대로 옮긴 버전입니다.
+   ============================================================ */
+
+const C = window.CONTENT;
+const K = C.consts, A = C.arrays, ITEMS = C.items;
+
+const byId = id => ITEMS.find(i => i.id === id);
+const bySection = s => ITEMS.filter(i => i.section === s);
+const pad2 = n => String(n).padStart(2, "0");
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => (
+  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+));
+const br = s => esc(s).replace(/\n/g, "<br>");
+const para = s => String(s || "").split("\n\n")
+  .map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+
+/* ---------- 저장소 (원본 SharedPreferences에 대응) ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("bethlehem." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("bethlehem." + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const prayers   = () => store.get("prayers", []);
+const favorites = () => store.get("favorites", []);
+const textScale = () => { const v = Number(store.get("textScale", 1)); return (v > 0 && v < 2) ? v : 1; };
+
+/* ---------- 아이콘 ---------- */
+/* 원본 IconView : 하단 탭 아이콘 (24dp, stroke 1.6 ) */
+const navIcon = {
+  home: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.32 11.52 12 4.32l7.68 7.2"/><path d="M6.72 10.08v10.08M17.28 10.08v10.08M6.72 20.16h10.56"/></svg>`,
+  worship: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 21.12v-8.64a4.8 4.8 0 0 1 9.6 0v8.64"/><path d="M7.2 21.12h9.6M12 7.2v13.92"/></svg>`,
+  news: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.32" y="5.76" width="15.36" height="14.88" rx="1"/><path d="M4.32 10.08h15.36M8.64 3.6v4.08M15.36 3.6v4.08"/></svg>`,
+  ministry: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.12V11.04"/><path d="M12 12.96q-7.2 0-6.72-7.2Q12 6.24 12 12.96Z"/><path d="M12 11.04q7.2 0 6.72-7.2Q12 4.32 12 11.04Z"/></svg>`,
+  sermon: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.64"/><path d="M9.84 8.4v7.2L16.08 12Z" fill="currentColor" stroke="none"/></svg>`
+};
+
+/* 원본 CircleIconView : 홈 그리드·바로가기 아이콘 (100 단위) */
+function circleIcon(kind) {
+  const open = `<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">`;
+  const dot = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="currentColor" stroke="none"/>`;
+  switch (kind) {
+    case 0: /* 십자가 */
+      return open + `<circle cx="50" cy="50" r="47"/>` +
+        `<path d="M50 21v61M31.2 39.9h37.6"/></svg>`;
+    case 1: /* 시계 */
+      return open + `<circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="27.6"/>` +
+        `<path d="M50 50V32.6M50 50l13 5.8"/></svg>`;
+    case 2: /* 위치 */
+      return open + `<circle cx="50" cy="50" r="47"/>` +
+        `<path d="M50 83.4C34 70 26.4 60.4 26.4 44.6a23.6 23.6 0 0 1 47.2 0C73.6 60.4 66 70 50 83.4Z"/>` +
+        `<circle cx="50" cy="39.9" r="9.4"/></svg>`;
+    case 3: /* 영상 */
+      return open + `<circle cx="50" cy="50" r="47"/>` +
+        `<rect x="18.1" y="29.7" width="43.5" height="40.6" rx="7.3"/>` +
+        `<path d="M61.6 41.3 83.4 28.3v43.4L61.6 58.7"/>` +
+        `<circle cx="31.2" cy="21" r="8.7"/><circle cx="51.5" cy="21" r="8.7"/></svg>`;
+    case 4: /* 종이비행기 */
+      return open + `<circle cx="50" cy="50" r="47"/>` +
+        `<path d="M18.1 52.9 83.4 22.5 60.2 80.5 45.7 60.2Z"/><path d="M45.7 60.2 83.4 22.5"/></svg>`;
+    default: /* 말풍선 */
+      return open + `<circle cx="50" cy="50" r="47"/>` +
+        `<rect x="19.6" y="25.4" width="60.9" height="39.2" rx="14.5"/>` +
+        `<path d="M38.4 64.6 31.2 81.9 55.8 64.6"/>` +
+        dot(35.5, 45.6, 3.5) + dot(50, 45.6, 3.5) + dot(64.5, 45.6, 3.5) + `</svg>`;
+  }
+}
+
+const shareGlyph = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 12H4.8A1.8 1.8 0 0 0 3 13.8v5.4A1.8 1.8 0 0 0 4.8 21h14.4a1.8 1.8 0 0 0 1.8-1.8v-5.4a1.8 1.8 0 0 0-1.8-1.8H18"/></svg>`;
+
+/* ---------- 날짜 : 원본 nextWorship / todayLabel / dailyWord ---------- */
+const WEEKDAY = ["", "주일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+
+function nextWorship() {
+  /* 원본: [Calendar 요일(1=주일), 시, 분, 이름, 시각, 오전/오후] */
+  const defs = [
+    { dow: 0, h: 11, m: 0,  name: "주일 오전 예배",           time: "11:00", ampm: "오전" },
+    { dow: 0, h: 13, m: 30, name: "주일 오후 예배 · 셀모임",  time: "1:30",  ampm: "오후" },
+    { dow: 3, h: 20, m: 0,  name: "수요기도회",               time: "8:00",  ampm: "오후" },
+    { dow: 5, h: 20, m: 0,  name: "금요기도회",               time: "8:00",  ampm: "오후" }
+  ];
+  const now = new Date();
+  let best = null, bestDiff = Infinity;
+  for (const d of defs) {
+    for (let k = 0; k < 8; k++) {
+      const c = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k, d.h, d.m, 0, 0);
+      if (c.getDay() !== d.dow) continue;
+      const diff = c.getTime() - now.getTime();
+      if (diff <= 0 || diff >= bestDiff) continue;
+      best = {
+        name: d.name, time: d.time, ampm: d.ampm,
+        when: k === 0 ? "오늘" : k === 1 ? "내일" : WEEKDAY[c.getDay() + 1]
+      };
+      bestDiff = diff;
+    }
+  }
+  return best || { name: defs[0].name, time: defs[0].time, ampm: defs[0].ampm, when: "주일" };
+}
+
+function todayLabel() {
+  const d = new Date();
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WEEKDAY[d.getDay() + 1]}`;
+}
+
+function dayOfYear(d) {
+  return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+}
+function dailyWord() {
+  return A.DAILY_WORD[dayOfYear(new Date()) % A.DAILY_WORD.length];
+}
+
+function nextEventIndex(y, m, d) {
+  if (y < 2026 || (y === 2026 && m < 12)) return 0;
+  if (y > 2026 || m > 12) return -1;
+  for (let i = 0; i < A.EVENTS.length; i++) {
+    if (d <= parseInt(A.EVENTS[i][1], 10)) return i;
+  }
+  return -1;
+}
+
+/* ---------- 공통 조각 ---------- */
+const pageHeader = (no, kicker, title, sub) => `
+  <div class="hd-top">
+    <div class="label">${esc(no)}&nbsp;&nbsp;${esc(kicker)}</div>
+    <div class="church">${esc(K.CHURCH_NAME)}</div>
+  </div>
+  <div class="hd-rule"></div>
+  <h1 class="hd-title">${esc(title)}</h1>
+  ${sub ? `<p class="hd-sub">${esc(sub)}</p>` : ""}
+`;
+
+function itemRow(item, n) {
+  return `<a class="row" href="#/item/${encodeURIComponent(item.id)}">
+    <span class="num">${pad2(n)}</span>
+    <span class="txt"><span class="ttl">${esc(item.title)}</span><span class="sub">${esc(item.subtitle)}</span></span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>`;
+}
+function itemRowC(item, n, color) {
+  return `<a class="row" href="#/item/${encodeURIComponent(item.id)}">
+    <span class="num" style="color:var(--${color})">${pad2(n)}</span>
+    <span class="txt"><span class="ttl">${esc(item.title)}</span><span class="sub">${esc(item.subtitle)}</span></span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>`;
+}
+
+const tabHash = section => ({ "예배": "#/worship", "소식": "#/news", "미니스트리": "#/ministry", "농원": "#/ministry", "설교": "#/sermon" }[section] || "#/home");
+
+/* ---------- 홈 ---------- */
+function homeView() {
+  const nw = nextWorship(), dw = dailyWord();
+  const y = new Date();
+  const evIdx = nextEventIndex(y.getFullYear(), y.getMonth() + 1, y.getDate());
+  const todayKey = `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}`;
+  const showNotice = evIdx >= 0 && store.get("noticeDismissedDate", "") !== todayKey;
+  const ev = showNotice ? A.EVENTS[evIdx] : null;
+
+  const quick = [
+    { href: "#/worship", label: "예배시간", kind: 1, ext: false },
+    { href: K.MAP_URL, label: "오시는길", kind: 2, ext: true },
+    { href: K.YOUTUBE_URL, label: "설교영상", kind: 3, ext: true }
+  ];
+
+  const cells = [
+    { label: "교회소개", kind: 0, href: "#/item/church-intro" },
+    { label: "예배시간", kind: 1, href: "#/worship" },
+    { label: "오시는길", kind: 2, href: K.MAP_URL, ext: true },
+    { label: "설교영상", kind: 3, href: K.YOUTUBE_URL, ext: true },
+    { label: "교회소식", kind: 4, href: "#/news" },
+    { label: "초대하기", kind: 5, act: "share-invite" }
+  ];
+
+  return `<div class="home">
+    <div class="hero">
+      <img src="img/home_building.jpg" alt="베들레헴교회 건물 전경" width="804" height="416" fetchpriority="high">
+      <div class="veil"></div>
+      <div class="hero-txt">
+        <h1>${br(K.THEME)}</h1>
+        <p>${esc(K.MOTTO)} · ${esc(K.MOTTO_REF)}</p>
+      </div>
+    </div>
+
+    <div class="blue">
+      <div class="blue-head">
+        <div class="who">
+          <h2>${esc(K.CHURCH_NAME)}</h2>
+          <p class="addr">${esc(K.ADDRESS)} · ${esc(todayLabel())}</p>
+        </div>
+        <div class="quick">
+          ${quick.map(q => q.ext
+            ? `<a href="${esc(q.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(q.label)}">${circleIcon(q.kind)}</a>`
+            : `<a href="${esc(q.href)}" aria-label="${esc(q.label)}">${circleIcon(q.kind)}</a>`).join("")}
+        </div>
+      </div>
+      <div class="grid">
+        ${cells.map(c => c.act
+          ? `<button class="cell" type="button" data-act="${c.act}">${circleIcon(c.kind)}<span class="t">${esc(c.label)}</span></button>`
+          : c.ext
+            ? `<a class="cell" href="${esc(c.href)}" target="_blank" rel="noopener noreferrer">${circleIcon(c.kind)}<span class="t">${esc(c.label)}</span></a>`
+            : `<a class="cell" href="${esc(c.href)}">${circleIcon(c.kind)}<span class="t">${esc(c.label)}</span></a>`).join("")}
+      </div>
+    </div>
+
+    <div class="wrap">
+      <a class="next" href="#/worship">
+        <span>
+          <span class="lab">다음 예배 · ${esc(nw.when)}</span>
+          <span class="name">${esc(nw.name)}</span>
+        </span>
+        <span class="r">
+          <span class="ampm">${esc(nw.ampm)}</span>
+          <span class="time">${esc(nw.time)}</span>
+        </span>
+      </a>
+
+      ${ev ? `<div class="bar notice">
+        <span class="line"></span>
+        <div class="inner">
+          <div class="label lab">공지 · ${esc(ev[0])}월 ${esc(ev[1])}일 ${esc(ev[2])}</div>
+          <h3>${esc(ev[3])}</h3>
+          <p>${esc(ev[4])}</p>
+          <div class="acts">
+            <a class="more" href="#/item/news-events">자세히 보기 →</a>
+            <button class="hide" type="button" data-act="dismiss-notice" data-key="${esc(todayKey)}">오늘 그만보기</button>
+          </div>
+        </div>
+      </div>` : ""}
+
+      <a class="word" href="#/sermon" style="margin-top:30px">
+        <span class="line"></span>
+        <span class="inner">
+          <span class="quote">${esc(dw[1])}</span>
+          <span class="ref">오늘의 말씀 · ${esc(dw[0])}</span>
+        </span>
+      </a>
+
+      <div class="label sec-label" style="color:var(--sage)">사역과 농원</div>
+      <a class="row" href="#/ministry">
+        <span class="num" style="color:var(--sage)">◆</span>
+        <span class="txt"><span class="ttl">다소니 미니스트리</span><span class="sub">다음세대 교육 · 다소니 공동체</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="#/item/farm-intro">
+        <span class="num" style="color:var(--clay)">◆</span>
+        <span class="txt"><span class="ttl">다소니 농원</span><span class="sub">유황블루베리 · 새싹인삼</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <form class="search" id="searchForm" role="search">
+        <input class="field" type="search" name="q" placeholder="검색 — 예배, 설교, 블루베리" aria-label="앱 안에서 검색" autocomplete="off" enterkeyhint="search">
+        <button class="btn-search" type="submit">검색</button>
+      </form>
+
+      <p class="foot">${esc(K.DENOMINATION)} · ${esc(K.PASTOR)}<br>${esc(K.ADDRESS)}</p>
+      <p class="foot" style="margin-top:10px">
+        <a href="privacy.html">개인정보처리방침</a>
+        <span aria-hidden="true"> · </span>
+        <a href="#" class="tap-help" data-act="a2hs-help" style="text-decoration:underline">홈 화면에 추가하는 방법</a>
+      </p>
+    </div>
+  </div>`;
+}
+
+/* ---------- 상세 ---------- */
+function itemView(item) {
+  if (!item) { location.replace("#/home"); return ""; }
+  const fav = favorites().indexOf(item.id) >= 0;
+  const isOrder = item.id === "farm-order";
+  const copies = isOrder ? [
+    ["전화번호  010-4125-7680", K.FARM_PHONE, "전화번호를 복사했습니다"],
+    ["계좌  농협(정*희)", K.FARM_ACCOUNT_1, "계좌번호를 복사했습니다"],
+    ["계좌  농협(배*택)", K.FARM_ACCOUNT_2, "계좌번호를 복사했습니다"]
+  ] : [];
+
+  return `<div class="page">
+    <div class="hd-top">
+      <div class="label">${esc(item.section)}</div>
+      <div class="church">${esc(K.CHURCH_NAME)}</div>
+    </div>
+    <div class="hd-rule"></div>
+    <h1 class="hd-title" style="margin-top:24px">${esc(item.title)}</h1>
+    <p class="detail-sub">${esc(item.subtitle)}</p>
+    <div class="hair" style="margin-top:22px"></div>
+    <div class="body-text">${para(item.body)}</div>
+
+    ${item.url ? `
+      <a class="btn primary" style="margin-top:30px" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.badge)}&nbsp;&nbsp;→</a>
+      <p class="btn-note">누르면 외부 앱이나 브라우저로 이동합니다.</p>` : ""}
+
+    ${isOrder ? `
+      <div class="label sec-label" style="color:var(--clay)">복사하기</div>
+      ${copies.map(c => `<button class="row" type="button" data-act="copy" data-value="${esc(c[1])}" data-msg="${esc(c[2])}">
+        <span class="txt"><span class="ttl">${esc(c[0])}</span></span>
+        <span class="arrow" aria-hidden="true">⧉</span>
+      </button>`).join("")}
+      <div class="hair"></div>
+      <a class="btn primary" style="margin-top:24px" href="tel:010-4125-7680">전화 걸기&nbsp;&nbsp;→</a>` : ""}
+
+    <button class="btn" style="margin-top:14px" type="button" data-act="fav" data-id="${esc(item.id)}">${fav ? "즐겨찾기 해제" : "즐겨찾기에 추가"}</button>
+    <a class="back" href="${tabHash(item.section)}">←&nbsp;&nbsp;돌아가기</a>
+  </div>`;
+}
+
+/* ---------- 예배 ---------- */
+function worshipView() {
+  const colors = ["accent", "sage", "clay"];
+  const times = A.WORSHIP_TIMES.map((t, i) => `
+    <div class="hair"></div>
+    <div class="time-row">
+      <div class="day" style="color:var(--${colors[i % 3]})">${esc(t[1])}</div>
+      <div class="txt">
+        <div class="name">${esc(t[0])}</div>
+        <div class="who">${esc(t[3])}</div>
+      </div>
+      <div class="r">
+        <div class="ampm">${esc(t[2].startsWith("오전") ? "오전" : "오후")}</div>
+        <div class="t">${esc(t[2].slice(3))}</div>
+      </div>
+    </div>`).join("");
+
+  const churchItems = bySection("예배").map((it, i) => itemRow(it, i + 1)).join("");
+
+  return `<div class="page">
+    ${pageHeader("02", "예배", "예배 시간", "새벽기도와 어린이·청소년 예배 시간은 확인 후 안내합니다.")}
+    ${times}
+    <div class="hair"></div>
+    <div class="label sec-label" style="color:var(--accent)">교회 안내</div>
+    ${churchItems}
+    <div class="hair"></div>
+    <div class="label sec-label" style="color:var(--sage)">연락과 공유</div>
+    <a class="row" href="${esc(K.MAP_URL)}" target="_blank" rel="noopener noreferrer">
+      <span class="txt"><span class="ttl">지도에서 오시는 길</span><span class="sub">${esc(K.ADDRESS)}</span></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <button class="row" type="button" data-act="copy" data-value="${esc(K.ADDRESS)}" data-msg="주소를 복사했습니다">
+      <span class="txt"><span class="ttl">주소 복사하기</span></span>
+      <span class="arrow" aria-hidden="true">⧉</span>
+    </button>
+    <a class="row" href="${esc(K.YOUTUBE_URL)}" target="_blank" rel="noopener noreferrer">
+      <span class="txt"><span class="ttl">설교 영상</span><span class="sub">베들레헴교회 유튜브</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="row" href="${esc(K.INSTAGRAM_URL)}" target="_blank" rel="noopener noreferrer">
+      <span class="txt"><span class="ttl">인스타그램</span><span class="sub">다소니미니스트리</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="row" href="${esc(K.BLOG_URL)}" target="_blank" rel="noopener noreferrer">
+      <span class="txt"><span class="ttl">블로그</span><span class="sub">다소니미니스트리 네이버 블로그</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <button class="row" type="button" data-act="share-invite">
+      <span class="txt"><span class="ttl">초대하기</span><span class="sub">예배 시간과 주소를 문자로 보내기</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </button>
+    <div class="hair"></div>
+    <p class="foot">교회 전화번호와 이메일은 확인 후 안내합니다.</p>
+  </div>`;
+}
+
+/* ---------- 소식 ---------- */
+function newsView() {
+  const colors = ["clay", "accent", "sage"];
+  const events = A.EVENTS.map((e, i) => `
+    <div class="hair"></div>
+    <a class="event" href="#/item/news-events">
+      <div class="d">
+        <div class="num">${esc(e[1])}</div>
+        <div class="mon" style="color:var(--${colors[i % 3]})">${esc(e[0])}월 · ${esc(e[2])}</div>
+      </div>
+      <div class="txt">
+        <div class="ttl">${esc(e[3])}</div>
+        <p>${esc(e[4])}</p>
+      </div>
+    </a>`).join("");
+
+  const list = bySection("소식").map((it, i) => itemRow(it, i + 1)).join("");
+
+  return `<div class="page">
+    ${pageHeader("03", "소식", "12월 일정", "2026년 12월 13일 주보 · 574호 기준입니다.")}
+    ${events}
+    <div class="hair"></div>
+    <div class="label sec-label" style="color:var(--accent)">주보 소식</div>
+    ${list}
+    <div class="hair"></div>
+    <p class="foot">개인 건강 기도제목과 헌금 내역은 앱에 올리지 않습니다.</p>
+  </div>`;
+}
+
+/* ---------- 미니스트리 ---------- */
+function ministryView() {
+  const ministry = bySection("미니스트리").map((it, i) => itemRowC(it, i + 1, "sage")).join("");
+  const farm = bySection("농원").map((it, i) => itemRowC(it, i + 1, "clay")).join("");
+
+  return `<div class="page">
+    ${pageHeader("04", "미니스트리", "다소니 미니스트리", "베들레헴교회 안에서 다음세대 교육을 맡는 부서입니다.")}
+    <div class="label sec-label" style="color:var(--sage)">사역</div>
+    ${ministry}
+    <div class="hair"></div>
+    <div class="label" style="color:var(--clay); margin-top:36px">다소니 농원</div>
+    <p class="note">교회에서 운영하는 농원입니다. 유황블루베리와 새싹인삼을 기릅니다.</p>
+    ${farm}
+    <div class="hair"></div>
+  </div>`;
+}
+
+/* ---------- 설교 ---------- */
+function sermonView() {
+  const dw = dailyWord();
+  const scale = textScale();
+  const list = prayers();
+  const favs = favorites();
+  const favItems = favs.map(id => byId(id)).filter(Boolean);
+
+  return `<div class="page">
+    ${pageHeader("05", "설교", "설교 영상과 요약", "영상은 유튜브에서 봅니다. 새 설교가 올라오면 앱을 고치지 않아도 그대로 보입니다.")}
+
+    <a class="yt" href="${esc(K.YOUTUBE_URL)}" target="_blank" rel="noopener noreferrer">
+      <span class="play" aria-hidden="true">▶</span>
+      <span><span class="ttl">목사님 설교 영상</span><span class="sub">베들레헴교회 유튜브 채널</span></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <div class="label" style="color:var(--sage); margin-top:30px">오늘의 말씀 · ${esc(dw[0])}</div>
+    <div class="word" style="margin-top:10px">
+      <span class="line"></span>
+      <div class="inner">
+        <span class="quote" style="font-size:calc(19px * var(--ts))">${esc(dw[1])}</span>
+      </div>
+    </div>
+    <button class="tap-help" type="button" style="color:var(--sage); font-weight:700; font-size:calc(14px * var(--ts)); text-decoration:none" data-act="share-word">말씀 나누기 →</button>
+
+    <div style="height:2px; background:var(--gold); margin-top:26px; border-radius:2px"></div>
+    <div class="label" style="color:var(--accent); margin-top:20px">주일 설교 요약</div>
+    <h2 class="sermon-title">${esc(K.SERMON_TITLE)}</h2>
+    <div class="sermon-ref">${esc(K.SERMON_REF)} · 이준호 목사</div>
+    <div class="sermon-body">${para(K.SERMON_SUMMARY)}</div>
+
+    <div class="label" style="color:var(--accent); margin-top:36px">하브루타 질문</div>
+    ${A.HAVRUTA.map((h, i) => `
+      <div class="hair"></div>
+      <div class="h-row">
+        <div class="n" style="color:var(--${["accent", "sage", "clay"][i % 3]})">${i + 1}</div>
+        <div>
+          <div class="q">${esc(h[1])}</div>
+          <div class="a">${esc(h[2])}</div>
+        </div>
+      </div>`).join("")}
+    <div class="hair"></div>
+
+    <div class="label" style="color:var(--sage); margin-top:34px">함께 기도할 제목</div>
+    ${A.PRAYER_TOPICS.map(t => `<p class="prayer-topic">${esc(t)}</p>`).join("")}
+
+    <div class="label" style="color:var(--accent); margin-top:36px">기도 메모</div>
+    <p class="foot" style="margin-top:6px">메모는 이 휴대전화 안에만 저장됩니다.</p>
+    <form class="search" id="prayerForm" style="margin-top:16px">
+      <input class="field" type="text" name="memo" placeholder="기도제목을 적어 보세요" aria-label="기도 메모 입력" autocomplete="off" enterkeyhint="done">
+      <button class="btn-search" type="submit">저장</button>
+    </form>
+    ${list.length === 0
+      ? `<p class="foot" style="margin-top:16px">저장한 메모가 없습니다.</p>`
+      : list.map((memo, i) => `<div class="hair"></div>
+        <div class="memo-row">
+          <span class="t">${esc(memo)}</span>
+          <button class="memo-del" type="button" data-act="memo-del" data-i="${i}">삭제</button>
+        </div>`).join("") + `<div class="hair"></div>`}
+
+    <div class="label" style="color:var(--clay); margin-top:36px">즐겨찾기</div>
+    ${favItems.length === 0
+      ? `<p class="foot" style="margin-top:10px">안내 화면에서 즐겨찾기를 눌러 모아 둘 수 있습니다.</p>`
+      : favItems.map((it, i) => itemRow(it, i + 1)).join("") + `<div class="hair"></div>`}
+
+    <div class="label" style="color:var(--sub); margin-top:36px">글자 크기</div>
+    <div class="scales" role="group" aria-label="글자 크기">
+      ${[["기본", 1], ["크게", 1.15], ["아주 크게", 1.3]].map(([name, v]) =>
+        `<button class="scale" type="button" data-act="scale" data-v="${v}" aria-pressed="${Math.abs(scale - v) < 0.01}">${name}</button>`).join("")}
+    </div>
+  </div>`;
+}
+
+/* ---------- 검색 ---------- */
+function searchView(q) {
+  const query = (q || "").trim();
+  const found = query
+    ? ITEMS.filter(it => [it.title, it.subtitle, it.body, it.section].some(f => f.indexOf(query) >= 0))
+    : [];
+  return `<div class="page">
+    ${pageHeader("—", "검색", "검색 결과", query ? `“${query}”` : "")}
+    ${found.length === 0
+      ? `<p class="body-text">찾는 안내가 없습니다. 예배, 설교, 블루베리처럼 짧게 입력해 보세요.</p>`
+      : `<div class="label sec-label" style="color:var(--sub)">${found.length}건</div>
+         ${found.map((it, i) => itemRow(it, i + 1)).join("")}
+         <div class="hair"></div>`}
+    <a class="back" href="#/home">←&nbsp;&nbsp;홈으로</a>
+  </div>`;
+}
+
+/* ---------- 라우팅 ---------- */
+const view = document.getElementById("view");
+const tabs = document.getElementById("tabs");
+
+function parseRoute() {
+  const raw = decodeURI(location.hash.replace(/^#\/?/, ""));
+  const parts = raw.split("/");
+  if (parts[0] === "item" && parts[1]) return { name: "item", id: parts[1] };
+  if (parts[0] === "search") return { name: "search", q: parts.slice(1).join("/") };
+  if (["worship", "news", "ministry", "sermon"].indexOf(parts[0]) >= 0) return { name: parts[0] };
+  return { name: "home" };
+}
+
+function render() {
+  const r = parseRoute();
+  let html = "", tab = "home", title = K.CHURCH_NAME;
+
+  if (r.name === "item") {
+    const item = byId(r.id);
+    html = itemView(item);
+    if (item) {
+      tab = r.id.startsWith("farm") ? "ministry" : (r.id === "news-events" || r.id === "news-weekly" || r.id === "news-prayer") ? "news" : ({ "예배": "worship", "소식": "news", "미니스트리": "ministry", "설교": "sermon" }[item.section] || "home");
+      title = item.title + " · " + K.CHURCH_NAME;
+    }
+  } else if (r.name === "search") {
+    html = searchView(r.q); tab = "home"; title = "검색 · " + K.CHURCH_NAME;
+  } else if (r.name === "worship") {
+    html = worshipView(); tab = "worship"; title = "예배 · " + K.CHURCH_NAME;
+  } else if (r.name === "news") {
+    html = newsView(); tab = "news"; title = "소식 · " + K.CHURCH_NAME;
+  } else if (r.name === "ministry") {
+    html = ministryView(); tab = "ministry"; title = "미니스트리 · " + K.CHURCH_NAME;
+  } else if (r.name === "sermon") {
+    html = sermonView(); tab = "sermon"; title = "설교 · " + K.CHURCH_NAME;
+  } else {
+    html = homeView(); tab = "home"; title = K.CHURCH_NAME;
+  }
+
+  view.innerHTML = html;
+  document.title = title;
+  for (const a of tabs.querySelectorAll(".tab")) {
+    if (a.dataset.tab === tab) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  view.scrollTop = 0;
+  syncA2hs();
+}
+
+/* ---------- 동작 ---------- */
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+async function copyText(text, msg) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; }
+  } catch (e) { ok = false; }
+  if (!ok) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed; top:-1000px; opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+  }
+  toast(ok ? msg : "복사하지 못했습니다. 길게 눌러 복사해 주세요");
+}
+
+async function shareText(text, title, fallbackMsg) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text });
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+  }
+  copyText(text, fallbackMsg);
+}
+
+/* iOS 「공유 → 홈 화면에 추가」 안내 */
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = window.navigator.standalone === true ||
+  (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+
+function bannerHtml() {
+  return `<div class="a2hs-card">
+    <button class="a2hs-close" type="button" data-act="a2hs-close" aria-label="안내 닫기">✕</button>
+    <div class="a2hs-top">
+      <img src="icon-192.png" alt="" width="40" height="40">
+      <div>
+        <b>홈 화면에 추가하면 앱처럼 열립니다</b>
+        <span>아이폰 사파리에서 두 번만 누르면 됩니다</span>
+      </div>
+    </div>
+    <ol class="a2hs-steps">
+      <li><span class="n">1</span><span>화면 아래(아이패드는 위)의 ${shareGlyph} 공유 버튼을 누르세요</span></li>
+      <li><span class="n">2</span><span><b>홈 화면에 추가</b>를 고르고 <b>추가</b>를 누르세요</span></li>
+    </ol>
+  </div>`;
+}
+
+const a2hs = document.getElementById("a2hs");
+function syncA2hs() {
+  const dismissed = store.get("a2hsDismissed", false);
+  const show = isIOS && !isStandalone && !dismissed;
+  a2hs.innerHTML = show ? bannerHtml() : "";
+  a2hs.classList.toggle("show", !!show);
+}
+
+a2hs.addEventListener("click", e => {
+  if (e.target.closest("[data-act='a2hs-close']")) {
+    store.set("a2hsDismissed", true);
+    syncA2hs();
+  }
+});
+
+function setScale(v) {
+  store.set("textScale", v);
+  document.documentElement.style.setProperty("--ts", String(v));
+  render();
+}
+
+document.documentElement.style.setProperty("--ts", String(textScale()));
+
+/* 탭 아이콘 주입 */
+tabs.querySelectorAll(".tab").forEach(a => {
+  a.querySelector(".ic").outerHTML = navIcon[a.dataset.tab];
+});
+
+/* 위임 이벤트 */
+view.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  if (el.tagName === "A" && el.getAttribute("href") === "#") e.preventDefault();
+  const act = el.dataset.act;
+
+  if (act === "share-invite") {
+    shareText(C.invitationText, "베들레헴교회 초대", "초대 문구를 복사했습니다. 붙여넣어 보내세요.");
+  } else if (act === "share-word") {
+    const dw = dailyWord();
+    shareText(`${dw[0]} — ${dw[1]}\n양산베들레헴교회`, "말씀 나누기", "말씀을 복사했습니다. 붙여넣어 보내세요.");
+  } else if (act === "copy") {
+    copyText(el.dataset.value, el.dataset.msg);
+  } else if (act === "fav") {
+    const id = el.dataset.id;
+    const list = favorites();
+    const i = list.indexOf(id);
+    if (i >= 0) { list.splice(i, 1); toast("즐겨찾기에서 뺐습니다"); }
+    else { list.push(id); toast("즐겨찾기에 추가했습니다"); }
+    store.set("favorites", list);
+    render();
+  } else if (act === "dismiss-notice") {
+    store.set("noticeDismissedDate", el.dataset.key);
+    render();
+  } else if (act === "memo-del") {
+    const list = prayers();
+    list.splice(Number(el.dataset.i), 1);
+    store.set("prayers", list);
+    render();
+  } else if (act === "scale") {
+    setScale(Number(el.dataset.v));
+  } else if (act === "a2hs-help") {
+    if (isStandalone) { toast("이미 홈 화면에서 열려 있습니다"); return; }
+    store.set("a2hsDismissed", false);
+    syncA2hs();
+    if (!isIOS) toast("사파리에서 공유 → 홈 화면에 추가를 눌러 주세요");
+  }
+});
+
+view.addEventListener("submit", e => {
+  const form = e.target;
+  if (form.id === "searchForm") {
+    e.preventDefault();
+    const q = (form.elements.q.value || "").trim();
+    location.hash = "#/search/" + encodeURIComponent(q);
+    form.elements.q.blur();
+  } else if (form.id === "prayerForm") {
+    e.preventDefault();
+    const input = form.elements.memo;
+    const memo = (input.value || "").trim();
+    if (!memo) { toast("기도제목을 입력해 주세요"); return; }
+    const list = prayers();
+    list.unshift(memo);
+    store.set("prayers", list);
+    toast("저장했습니다");
+    render();
+  }
+});
+
+window.addEventListener("hashchange", render);
+window.addEventListener("online", render);
+
+/* 시작 */
+if (!location.hash) history.replaceState(null, "", "#/home");
+render();
+syncA2hs();
+
+/* 서비스 워커 (오프라인에서도 열리도록) */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

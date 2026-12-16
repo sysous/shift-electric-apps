@@ -1,0 +1,21 @@
+{
+  "name": "베들레헴교회",
+  "short_name": "베들레헴교회",
+  "description": "경남 양산시 원동면 베들레헴교회 안내 — 예배 시간과 오시는 길, 설교 영상·요약, 주보 소식, 다소니 미니스트리·농원.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/shift-electric-apps/bethlehem-church/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#084A8A",
+  "theme_color": "#F8FAFC",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
