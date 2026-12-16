@@ -5,7 +5,7 @@
 <title>베들레헴교회</title>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="경남 양산시 원동면 베들레헴교회 안내 앱 — 예배 시간과 오시는 길, 주일 설교 영상과 요약, 주보 소식, 다소니 미니스트리와 다소니 농원 안내.">
+<meta name="description" content="경남 양산시 원동면 베들레헴교회 안내 앱 — 예배 시간과 오시는 길, 설교 영상, 교회 소식과 다소니 미니스트리·다소니 농원 안내.">
 <meta name="theme-color" content="#F8FAFC">
 <meta name="color-scheme" content="light">
 
@@ -423,15 +423,6 @@ function dailyWord() {
   return A.DAILY_WORD[dayOfYear(new Date()) % A.DAILY_WORD.length];
 }
 
-function nextEventIndex(y, m, d) {
-  if (y < 2026 || (y === 2026 && m < 12)) return 0;
-  if (y > 2026 || m > 12) return -1;
-  for (let i = 0; i < A.EVENTS.length; i++) {
-    if (d <= parseInt(A.EVENTS[i][1], 10)) return i;
-  }
-  return -1;
-}
-
 /* ---------- 공통 조각 ---------- */
 const pageHeader = (no, kicker, title, sub) => `
   <div class="hd-top">
@@ -463,11 +454,6 @@ const tabHash = section => ({ "예배": "#/worship", "소식": "#/news", "미니
 /* ---------- 홈 ---------- */
 function homeView() {
   const nw = nextWorship(), dw = dailyWord();
-  const y = new Date();
-  const evIdx = nextEventIndex(y.getFullYear(), y.getMonth() + 1, y.getDate());
-  const todayKey = `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}`;
-  const showNotice = evIdx >= 0 && store.get("noticeDismissedDate", "") !== todayKey;
-  const ev = showNotice ? A.EVENTS[evIdx] : null;
 
   const quick = [
     { href: "#/worship", label: "예배시간", kind: 1, ext: false },
@@ -526,19 +512,6 @@ function homeView() {
           <span class="time">${esc(nw.time)}</span>
         </span>
       </a>
-
-      ${ev ? `<div class="bar notice">
-        <span class="line"></span>
-        <div class="inner">
-          <div class="label lab">공지 · ${esc(ev[0])}월 ${esc(ev[1])}일 ${esc(ev[2])}</div>
-          <h3>${esc(ev[3])}</h3>
-          <p>${esc(ev[4])}</p>
-          <div class="acts">
-            <a class="more" href="#/item/news-events">자세히 보기 →</a>
-            <button class="hide" type="button" data-act="dismiss-notice" data-key="${esc(todayKey)}">오늘 그만보기</button>
-          </div>
-        </div>
-      </div>` : ""}
 
       <a class="word" href="#/sermon" style="margin-top:30px">
         <span class="line"></span>
@@ -673,30 +646,24 @@ function worshipView() {
 
 /* ---------- 소식 ---------- */
 function newsView() {
-  const colors = ["clay", "accent", "sage"];
-  const events = A.EVENTS.map((e, i) => `
-    <div class="hair"></div>
-    <a class="event" href="#/item/news-events">
-      <div class="d">
-        <div class="num">${esc(e[1])}</div>
-        <div class="mon" style="color:var(--${colors[i % 3]})">${esc(e[0])}월 · ${esc(e[2])}</div>
-      </div>
-      <div class="txt">
-        <div class="ttl">${esc(e[3])}</div>
-        <p>${esc(e[4])}</p>
-      </div>
+  const channels = [
+    { ttl: "인스타그램", sub: "다소니미니스트리 @dasonian_20", url: K.INSTAGRAM_URL },
+    { ttl: "블로그", sub: "다소니미니스트리 네이버 블로그", url: K.BLOG_URL },
+    { ttl: "유튜브", sub: "베들레헴교회 설교·예배 영상", url: K.YOUTUBE_URL }
+  ].map(c => `<a class="row" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="txt"><span class="ttl">${esc(c.ttl)}</span><span class="sub">${esc(c.sub)}</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
     </a>`).join("");
 
-  const list = bySection("소식").map((it, i) => itemRow(it, i + 1)).join("");
-
   return `<div class="page">
-    ${pageHeader("03", "소식", "12월 일정", "2026년 12월 13일 주보 · 574호 기준입니다.")}
-    ${events}
+    ${pageHeader("03", "소식", "교회 소식", "최신 소식과 공지는 공식 채널에서 확인하세요. 앱은 변하지 않는 안내만 담았습니다.")}
+    <div class="label sec-label" style="color:var(--accent)">공식 채널</div>
+    ${channels}
     <div class="hair"></div>
-    <div class="label sec-label" style="color:var(--accent)">주보 소식</div>
-    ${list}
+    <div class="label sec-label" style="color:var(--sage)">소식 안내</div>
+    ${itemRow(byId("news-guide"), 1)}
     <div class="hair"></div>
-    <p class="foot">개인 건강 기도제목과 헌금 내역은 앱에 올리지 않습니다.</p>
+    <p class="foot">개인 건강 기도제목과 헌금 내역은 앱과 채널에 공개하지 않습니다.</p>
   </div>`;
 }
 
@@ -726,7 +693,7 @@ function sermonView() {
   const favItems = favs.map(id => byId(id)).filter(Boolean);
 
   return `<div class="page">
-    ${pageHeader("05", "설교", "설교 영상과 요약", "영상은 유튜브에서 봅니다. 새 설교가 올라오면 앱을 고치지 않아도 그대로 보입니다.")}
+    ${pageHeader("05", "설교", "설교 영상", "영상은 유튜브에서 봅니다. 새 설교가 올라오면 앱을 고치지 않아도 그대로 보입니다.")}
 
     <a class="yt" href="${esc(K.YOUTUBE_URL)}" target="_blank" rel="noopener noreferrer">
       <span class="play" aria-hidden="true">▶</span>
@@ -744,25 +711,13 @@ function sermonView() {
     <button class="tap-help" type="button" style="color:var(--sage); font-weight:700; font-size:calc(14px * var(--ts)); text-decoration:none" data-act="share-word">말씀 나누기 →</button>
 
     <div style="height:2px; background:var(--gold); margin-top:26px; border-radius:2px"></div>
-    <div class="label" style="color:var(--accent); margin-top:20px">주일 설교 요약</div>
-    <h2 class="sermon-title">${esc(K.SERMON_TITLE)}</h2>
-    <div class="sermon-ref">${esc(K.SERMON_REF)} · 이준호 목사</div>
-    <div class="sermon-body">${para(K.SERMON_SUMMARY)}</div>
-
-    <div class="label" style="color:var(--accent); margin-top:36px">하브루타 질문</div>
-    ${A.HAVRUTA.map((h, i) => `
-      <div class="hair"></div>
-      <div class="h-row">
-        <div class="n" style="color:var(--${["accent", "sage", "clay"][i % 3]})">${i + 1}</div>
-        <div>
-          <div class="q">${esc(h[1])}</div>
-          <div class="a">${esc(h[2])}</div>
-        </div>
-      </div>`).join("")}
+    <div class="label" style="color:var(--accent); margin-top:20px">최신 설교와 소식</div>
+    <p class="body-text" style="margin-top:8px">새 설교와 교회 소식은 공식 채널에 가장 먼저 올라옵니다. 채널에 올라온 가장 최근 글이 가장 정확한 안내입니다.</p>
+    <a class="row" href="#/news">
+      <span class="txt"><span class="ttl">교회 소식 · 공식 채널 보기</span><span class="sub">인스타그램 · 블로그 · 유튜브</span></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
     <div class="hair"></div>
-
-    <div class="label" style="color:var(--sage); margin-top:34px">함께 기도할 제목</div>
-    ${A.PRAYER_TOPICS.map(t => `<p class="prayer-topic">${esc(t)}</p>`).join("")}
 
     <div class="label" style="color:var(--accent); margin-top:36px">기도 메모</div>
     <p class="foot" style="margin-top:6px">메모는 이 휴대전화 안에만 저장됩니다.</p>
@@ -829,7 +784,7 @@ function render() {
     const item = byId(r.id);
     html = itemView(item);
     if (item) {
-      tab = r.id.startsWith("farm") ? "ministry" : (r.id === "news-events" || r.id === "news-weekly" || r.id === "news-prayer") ? "news" : ({ "예배": "worship", "소식": "news", "미니스트리": "ministry", "설교": "sermon" }[item.section] || "home");
+      tab = r.id.startsWith("farm") ? "ministry" : ({ "예배": "worship", "소식": "news", "미니스트리": "ministry", "설교": "sermon" }[item.section] || "home");
       title = item.title + " · " + K.CHURCH_NAME;
     }
   } else if (r.name === "search") {
@@ -968,9 +923,6 @@ view.addEventListener("click", e => {
     if (i >= 0) { list.splice(i, 1); toast("즐겨찾기에서 뺐습니다"); }
     else { list.push(id); toast("즐겨찾기에 추가했습니다"); }
     store.set("favorites", list);
-    render();
-  } else if (act === "dismiss-notice") {
-    store.set("noticeDismissedDate", el.dataset.key);
     render();
   } else if (act === "memo-del") {
     const list = prayers();

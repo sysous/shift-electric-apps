@@ -1,5 +1,5 @@
 /* 베들레헴교회 웹앱 서비스 워커 — 첫 방문 뒤에는 인터넷 없이도 열립니다. */
-const VERSION = "bethlehem-church-v1";
+const VERSION = "bethlehem-church-v2";
 
 const CORE = [
   "./",
