@@ -3,8 +3,6 @@ package com.parkyunjae.shiftcalendar;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Rect;
@@ -33,18 +31,31 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 근무표 사진 → 글자 좌표 (v1.4.0).
+ * 근무표 사진 → 글자 좌표 (v1.4.1).
  *
  * 구글 ML Kit 한국어 문자 인식(text-recognition-korean)을 앱 안에 넣어
  * 인터넷도, 유료 API 키도 없이 폰에서 바로 읽는다.
  *
  *   (JS) window.Capacitor.Plugins.ShiftOcr.recognize({ image: base64, id, rotate, max })
  *        → { ok, width, height, tokens: [{ t, l, tp, r, b }] }
- *   (JS) window.Capacitor.Plugins.ShiftOcr.crop({ id, rects: [{x,y,w,h}], targetH, gray, contrast })
- *        → { ok, cells: ['주', '야', ''] }
+ *   (JS) window.Capacitor.Plugins.ShiftOcr.crop({ id, rects: [{x,y,w,h}], targetH, mode })
+ *        → { ok, cells: ['주','야',''], sigs: [base64…], inkRB: [int…], inkGB: [int…] }
  *
- * 표의 칸 하나(주·야·비·연)는 글자가 작아서 전체 사진을 한 번에 읽으면 잘 놓친다.
- * 그래서 웹뷰가 표 좌표를 먼저 잡고, 칸마다 잘라 크게 늘려서 다시 읽는다(crop).
+ * v1.4.0 은 칸을 그대로(표 선까지) 잘라 회색조·대비만 걸었다. 그런데 이 근무표의
+ * 비(비번)·연(연차)는 **어두운 회색 음영 위에 빨간 글씨**로 인쇄되어 있어서,
+ * 흑백 밝기로 바꾸면 빨간 글씨가 회색 배경과 비슷해져 사라진다(그래서 ? 또는 휴).
+ *
+ * v1.4.1 은 칸마다 이렇게 처리한다.
+ *   1) 표 선이 들어오지 않게 칸 안쪽으로 11~15% 들어가 자른다.
+ *   2) 잉크 지도(ink map)를 만든다 — 밝기(min(R,G,B))만으로는 빨간 글씨가 약하므로
+ *      국소 배경보다 얼마나 어두운가 + 얼마나 색이 진한가(chroma)를 더한다.
+ *   3) 테두리에 닿은 성분(표 선·음영 경계)을 버리고 가운데 글자 성분만 남긴다.
+ *   4) 글자 상자에 맞춰 타이트하게 자르고, 사방에 흰 여백을 두고 3~5배 키운다.
+ *      (ML Kit 은 글자 주위 여백이 있어야 경계를 잘 잡는다)
+ *   5) 같은 칸의 16×16 모양 서명(sig)과 잉크 색(R-B, G-B)도 함께 돌려준다.
+ *      JS 는 이 서명으로 "이 표 안에서 모양이 같은 칸"끼리 묶어, 잘 읽힌 칸의
+ *      글자를 못 읽은 칸에 채운다(비/휴 오인식 보정).
+ *
  * 같은 사진을 여러 번 넘기지 않도록 디코딩한 비트맵은 id 로 잠깐 재사용한다.
  */
 @CapacitorPlugin(name = "ShiftOcr")
@@ -64,6 +75,9 @@ public class ShiftOcrPlugin extends Plugin {
         }
     };
 
+    /** 모양 서명 한 변 (16×16 = 256바이트 → base64) */
+    private static final int SIG = 16;
+
     /** 한국어 인식기 옵션 — ML Kit 16.0.1 은 Builder 로 만든다 */
     private static KoreanTextRecognizerOptions koreanOptions() {
         return new KoreanTextRecognizerOptions.Builder().build();
@@ -71,7 +85,7 @@ public class ShiftOcrPlugin extends Plugin {
 
     @PluginMethod
     public void ping(PluginCall call) {
-        call.resolve(new JSObject().put("native", true).put("engine", "mlkit-korean"));
+        call.resolve(new JSObject().put("native", true).put("engine", "mlkit-korean").put("v", "1.4.1"));
     }
 
     /* ---------- 1) 사진 전체에서 글자와 좌표를 뽑는다 ---------- */
@@ -159,10 +173,8 @@ public class ShiftOcrPlugin extends Plugin {
         JSArray rects = call.getArray("rects");
         int rotate = call.getInt("rotate", 0);
         int max = call.getInt("max", 0);
-        int targetH = call.getInt("targetH", 128);
-        boolean gray = Boolean.TRUE.equals(call.getBoolean("gray", Boolean.FALSE));
-        Double contrastIn = call.getDouble("contrast", 1.0);
-        double contrast = contrastIn == null ? 1.0 : contrastIn.doubleValue();
+        int targetH = call.getInt("targetH", 96);
+        String mode = call.getString("mode", "auto");
 
         final Bitmap bitmap = bitmapFor(image, id, rotate, max);
         if (bitmap == null) {
@@ -195,7 +207,12 @@ public class ShiftOcrPlugin extends Plugin {
 
         final TextRecognizer recognizer = TextRecognition.getClient(koreanOptions());
         final JSArray out = new JSArray();
-        recognizeCell(call, recognizer, bitmap, cropped, 0, out, targetH, gray, contrast);
+        final JSArray sigs = new JSArray();
+        final JSArray inkRB = new JSArray();
+        final JSArray inkGB = new JSArray();
+        final int glyphH = Math.max(48, targetH);
+        recognizeCell(call, recognizer, bitmap, cropped, 0, out, sigs, inkRB, inkGB,
+            glyphH, "strong".equals(mode));
     }
 
     private void recognizeCell(
@@ -205,9 +222,11 @@ public class ShiftOcrPlugin extends Plugin {
         final List<Rect> rects,
         final int idx,
         final JSArray out,
+        final JSArray sigs,
+        final JSArray inkRB,
+        final JSArray inkGB,
         final int targetH,
-        final boolean gray,
-        final double contrast
+        final boolean strong
     ) {
         if (idx >= rects.size()) {
             try {
@@ -217,19 +236,28 @@ public class ShiftOcrPlugin extends Plugin {
             JSObject res = new JSObject();
             res.put("ok", true);
             res.put("cells", out);
+            res.put("sigs", sigs);
+            res.put("inkRB", inkRB);
+            res.put("inkGB", inkGB);
+            res.put("version", "1.4.1");
             call.resolve(res);
             return;
         }
 
-        final Bitmap cell = cellBitmap(bitmap, rects.get(idx), targetH, gray, contrast);
-        if (cell == null) {
+        CellPrep prep = prepareCell(bitmap, rects.get(idx), targetH, strong);
+        sigs.put(prep == null ? "" : prep.sig);
+        inkRB.put(String.valueOf(prep == null ? 0 : prep.rb));
+        inkGB.put(String.valueOf(prep == null ? 0 : prep.gb));
+
+        if (prep == null || prep.image == null) {
             out.put("");
-            recognizeCell(call, recognizer, bitmap, rects, idx + 1, out, targetH, gray, contrast);
+            recognizeCell(call, recognizer, bitmap, rects, idx + 1, out, sigs, inkRB, inkGB, targetH, strong);
             return;
         }
 
+        final CellPrep ready = prep;
         recognizer
-            .process(InputImage.fromBitmap(cell, 0))
+            .process(InputImage.fromBitmap(ready.image, 0))
             .addOnSuccessListener(
                 new OnSuccessListener<Text>() {
                     @Override
@@ -237,8 +265,8 @@ public class ShiftOcrPlugin extends Plugin {
                         String s = text == null ? "" : text.getText();
                         s = s == null ? "" : s.replace("\n", " ").trim();
                         out.put(s);
-                        if (!cell.isRecycled()) cell.recycle();
-                        recognizeCell(call, recognizer, bitmap, rects, idx + 1, out, targetH, gray, contrast);
+                        if (ready.image != null && !ready.image.isRecycled()) ready.image.recycle();
+                        recognizeCell(call, recognizer, bitmap, rects, idx + 1, out, sigs, inkRB, inkGB, targetH, strong);
                     }
                 }
             )
@@ -247,11 +275,278 @@ public class ShiftOcrPlugin extends Plugin {
                     @Override
                     public void onFailure(Exception e) {
                         out.put("");
-                        if (!cell.isRecycled()) cell.recycle();
-                        recognizeCell(call, recognizer, bitmap, rects, idx + 1, out, targetH, gray, contrast);
+                        if (ready.image != null && !ready.image.isRecycled()) ready.image.recycle();
+                        recognizeCell(call, recognizer, bitmap, rects, idx + 1, out, sigs, inkRB, inkGB, targetH, strong);
                     }
                 }
             );
+    }
+
+    /* ---------- 칸 하나 전처리 결과 ---------- */
+    private static final class CellPrep {
+        Bitmap image;      // ML Kit 에 넘길 흰 바탕·검은 글씨
+        String sig;        // 16×16 모양 서명 (base64, 0=검정 … 255=흰색)
+        int rb;            // 남은 잉크의 평균 R−B (빨간 글씨면 큼)
+        int gb;            // 남은 잉크의 평균 G−B
+    }
+
+    /**
+     * 칸 하나를 "흰 바탕에 또렷한 한 글자"로 만든다.
+     *
+     * 1) 칸 안쪽으로 들어가 자르고(표 선 제거)
+     * 2) 잉크 지도 v = (국소 배경 − min(R,G,B)) + gain·(chroma−3)
+     * 3) 테두리에 닿은 성분·작은 잡음 제거 (연결 요소)
+     * 4) 글자 상자로 타이트 크롭 → 흰 여백 → 확대
+     */
+    private CellPrep prepareCell(Bitmap src, Rect rect, int glyphH, boolean strong) {
+        if (src == null || rect == null) return null;
+
+        double inset = strong ? 0.15 : 0.11;
+        double gain = strong ? 1.85 : 0.70;
+        double tkeep = strong ? 0.32 : 0.45;
+
+        int ix = (int) Math.round(rect.width() * inset);
+        int iy = (int) Math.round(rect.height() * inset);
+        int left = rect.left + ix;
+        int top = rect.top + iy;
+        int right = rect.right - ix;
+        int bottom = rect.bottom - iy;
+        if (left < 0) left = 0;
+        if (top < 0) top = 0;
+        if (right > src.getWidth()) right = src.getWidth();
+        if (bottom > src.getHeight()) bottom = src.getHeight();
+        int w = right - left;
+        int h = bottom - top;
+        if (w < 6 || h < 6) return null;
+
+        int[] px = new int[w * h];
+        try {
+            src.getPixels(px, 0, w, left, top, w, h);
+        } catch (Throwable t) {
+            return null;
+        }
+
+        final int n = w * h;
+        int[] mn = new int[n];
+        int[] chr = new int[n];
+        int[] rr = new int[n];
+        int[] gg = new int[n];
+        int[] bb = new int[n];
+        for (int i = 0; i < n; i++) {
+            int p = px[i];
+            int R = (p >> 16) & 0xff;
+            int G = (p >> 8) & 0xff;
+            int B = p & 0xff;
+            rr[i] = R;
+            gg[i] = G;
+            bb[i] = B;
+            int lo = R < G ? R : G;
+            if (B < lo) lo = B;
+            int hi = R > G ? R : G;
+            if (B > hi) hi = B;
+            mn[i] = lo;
+            chr[i] = hi - lo;
+        }
+
+        // 국소 배경 — 주변에서 가장 밝은 값 (음영진 칸에서도 배경을 알아낸다)
+        int radius = Math.min(7, Math.max(2, Math.min(w, h) / 5));
+        int[] bg = maxFilter(mn, w, h, radius);
+
+        float[] v = new float[n];
+        float vmax = 0f;
+        for (int i = 0; i < n; i++) {
+            float val = (bg[i] - mn[i]);
+            if (val < 0f) val = 0f;
+            int cExtra = chr[i] - 3;
+            if (cExtra > 0) val += (float) gain * (float) cExtra;
+            v[i] = val;
+            if (val > vmax) vmax = val;
+        }
+        if (vmax < 6f) return null;
+
+        boolean[] mask = new boolean[n];
+        float thr = vmax * (float) tkeep;
+        for (int i = 0; i < n; i++) mask[i] = v[i] >= thr;
+
+        boolean[] keep = keepInk(mask, w, h);
+        int bx0 = w, by0 = h, bx1 = -1, by1 = -1;
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                if (!keep[y * w + x]) continue;
+                if (x < bx0) bx0 = x;
+                if (x > bx1) bx1 = x;
+                if (y < by0) by0 = y;
+                if (y > by1) by1 = y;
+            }
+        }
+        if (bx1 < bx0 || by1 < by0) return null;
+
+        int gw = bx1 - bx0 + 1;
+        int gh = by1 - by0 + 1;
+
+        // 글자 그림 — 흰 바탕(255), 잉크는 진하게
+        int[] gray = new int[gw * gh];
+        long sumRB = 0, sumGB = 0;
+        int inkCount = 0;
+        for (int y = 0; y < gh; y++) {
+            for (int x = 0; x < gw; x++) {
+                int si = (y + by0) * w + (x + bx0);
+                float val = v[si];
+                if (val > 255f) val = 255f;
+                int g = (int) (255f - val);
+                if (g < 0) g = 0;
+                gray[y * gw + x] = 0xFF000000 | (g << 16) | (g << 8) | g;
+                if (keep[si]) {
+                    sumRB += (rr[si] - bb[si]);
+                    sumGB += (gg[si] - bb[si]);
+                    inkCount++;
+                }
+            }
+        }
+
+        CellPrep res = new CellPrep();
+        res.rb = inkCount > 0 ? (int) Math.round((double) sumRB / inkCount) : 0;
+        res.gb = inkCount > 0 ? (int) Math.round((double) sumGB / inkCount) : 0;
+
+        // 16×16 모양 서명은 글자 그림을 그대로 줄여서 만든다
+        try {
+            Bitmap glyph = Bitmap.createBitmap(gray, gw, gh, Bitmap.Config.ARGB_8888);
+            res.sig = signatureOf(glyph);
+            int pad = Math.max(8, (int) Math.round(gh * 0.30));
+            int cw = gw + pad * 2;
+            int ch = gh + pad * 2;
+            Bitmap canvas = Bitmap.createBitmap(cw, ch, Bitmap.Config.ARGB_8888);
+            Canvas c = new Canvas(canvas);
+            c.drawColor(0xFFFFFFFF);
+            Paint p = new Paint(Paint.FILTER_BITMAP_FLAG);
+            c.drawBitmap(glyph, pad, pad, p);
+            if (!glyph.isRecycled()) glyph.recycle();
+
+            float k = (float) glyphH / (float) ch;   // 글자 높이가 glyphH/1.6 쯤 되게
+            int tw = Math.max(1, Math.round(cw * k));
+            int th = Math.max(1, Math.round(ch * k));
+            Bitmap scaled = Bitmap.createScaledBitmap(canvas, tw, th, true);
+            if (scaled != canvas && !canvas.isRecycled()) canvas.recycle();
+            res.image = scaled;
+        } catch (Throwable t) {
+            res.image = null;
+        }
+        return res;
+    }
+
+    /** 가로·세로 두 번 훑는 최대값 필터 (창 안에서 가장 밝은 배경) */
+    private int[] maxFilter(int[] src, int w, int h, int r) {
+        int[] tmp = new int[w * h];
+        int[] out = new int[w * h];
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                int m = 0;
+                int x0 = x - r < 0 ? 0 : x - r;
+                int x1 = x + r >= w ? w - 1 : x + r;
+                for (int xx = x0; xx <= x1; xx++) {
+                    int val = src[y * w + xx];
+                    if (val > m) m = val;
+                }
+                tmp[y * w + x] = m;
+            }
+        }
+        for (int y = 0; y < h; y++) {
+            int y0 = y - r < 0 ? 0 : y - r;
+            int y1 = y + r >= h ? h - 1 : y + r;
+            for (int x = 0; x < w; x++) {
+                int m = 0;
+                for (int yy = y0; yy <= y1; yy++) {
+                    int val = tmp[yy * w + x];
+                    if (val > m) m = val;
+                }
+                out[y * w + x] = m;
+            }
+        }
+        return out;
+    }
+
+    /**
+     * 테두리에 닿은 성분(표 선·음영 경계)을 떼어 낸다.
+     * 남는 것이 거의 없으면 원래 마스크를 그대로 쓴다.
+     */
+    private boolean[] keepInk(boolean[] mask, int w, int h) {
+        int n = w * h;
+        int[] lab = new int[n];
+        int[] stack = new int[n];
+        int[] sizes = new int[n + 1];
+        boolean[] touch = new boolean[n + 1];
+        int labels = 0;
+        for (int i = 0; i < n; i++) {
+            if (!mask[i] || lab[i] != 0) continue;
+            int id = ++labels;
+            int sp = 0;
+            stack[sp++] = i;
+            lab[i] = id;
+            int size = 0;
+            boolean border = false;
+            while (sp > 0) {
+                int cur = stack[--sp];
+                size++;
+                int cx = cur % w;
+                int cy = cur / w;
+                if (cx == 0 || cy == 0 || cx == w - 1 || cy == h - 1) border = true;
+                if (cx > 0) {
+                    int nb = cur - 1;
+                    if (mask[nb] && lab[nb] == 0) { lab[nb] = id; stack[sp++] = nb; }
+                }
+                if (cx < w - 1) {
+                    int nb = cur + 1;
+                    if (mask[nb] && lab[nb] == 0) { lab[nb] = id; stack[sp++] = nb; }
+                }
+                if (cy > 0) {
+                    int nb = cur - w;
+                    if (mask[nb] && lab[nb] == 0) { lab[nb] = id; stack[sp++] = nb; }
+                }
+                if (cy < h - 1) {
+                    int nb = cur + w;
+                    if (mask[nb] && lab[nb] == 0) { lab[nb] = id; stack[sp++] = nb; }
+                }
+            }
+            sizes[id] = size;
+            touch[id] = border;
+        }
+
+        boolean[] keep = new boolean[n];
+        int kept = 0;
+        for (int i = 0; i < n; i++) {
+            int id = lab[i];
+            if (id > 0 && !touch[id]) {
+                keep[i] = true;
+                kept++;
+            }
+        }
+        if (kept < 12) {
+            System.arraycopy(mask, 0, keep, 0, n);
+        }
+        return keep;
+    }
+
+    /** 글자를 16×16 으로 줄여 평균 밝기 서명을 만든다 (JS 가 상관계수로 비교) */
+    private String signatureOf(Bitmap glyph) {
+        if (glyph == null || glyph.isRecycled()) return "";
+        Bitmap small = null;
+        try {
+            small = Bitmap.createScaledBitmap(glyph, SIG, SIG, true);
+            int[] sp = new int[SIG * SIG];
+            small.getPixels(sp, 0, SIG, 0, 0, SIG, SIG);
+            byte[] out = new byte[SIG * SIG];
+            for (int i = 0; i < SIG * SIG; i++) {
+                int g = sp[i] & 0xff;
+                if (g < 0) g = 0;
+                if (g > 255) g = 255;
+                out[i] = (byte) g;
+            }
+            return Base64.encodeToString(out, Base64.NO_WRAP);
+        } catch (Throwable t) {
+            return "";
+        } finally {
+            if (small != null && small != glyph && !small.isRecycled()) small.recycle();
+        }
     }
 
     /* ---------- 비트맵 준비 ---------- */
@@ -326,49 +621,5 @@ public class ShiftOcrPlugin extends Plugin {
             }
         }
         return out;
-    }
-
-    /** 칸 하나를 잘라서 — 테두리 글자가 잘리지 않게 살짝 여유를 두고 — 크게 늘린다 */
-    private Bitmap cellBitmap(Bitmap src, Rect rect, int targetH, boolean gray, double contrast) {
-        if (src == null || rect == null) return null;
-        int padX = Math.max(2, (int) (rect.width() * 0.14));
-        int padY = Math.max(2, (int) (rect.height() * 0.14));
-        int left = Math.max(0, rect.left - padX);
-        int top = Math.max(0, rect.top - padY);
-        int right = Math.min(src.getWidth(), rect.right + padX);
-        int bottom = Math.min(src.getHeight(), rect.bottom + padY);
-        if (right - left < 2 || bottom - top < 2) return null;
-
-        try {
-            Bitmap sub = Bitmap.createBitmap(src, left, top, right - left, bottom - top);
-            int h = Math.max(16, targetH);
-            double k = (double) h / (double) sub.getHeight();
-            if (k < 1.0) k = 1.0;
-            if (k > 8.0) k = 8.0;
-            int nw = Math.max(1, (int) Math.round(sub.getWidth() * k));
-            int nh = Math.max(1, (int) Math.round(sub.getHeight() * k));
-            Bitmap big = Bitmap.createScaledBitmap(sub, nw, nh, true);
-            if (big != sub && !sub.isRecycled()) sub.recycle();
-
-            if (!gray && Math.abs(contrast - 1.0) < 0.01) return big;
-
-            Bitmap out = Bitmap.createBitmap(big.getWidth(), big.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(out);
-            ColorMatrix cm = new ColorMatrix();
-            if (gray) cm.setSaturation(0f);
-            ColorMatrix gain = new ColorMatrix();
-            float c = (float) contrast;
-            // 대비: 중간 회색(128)을 기준으로 벌린다
-            float t = (1f - c) * 127.5f;
-            gain.set(new float[] { c, 0, 0, 0, t, 0, c, 0, 0, t, 0, 0, c, 0, t, 0, 0, 0, 1, 0 });
-            cm.postConcat(gain);
-            Paint p = new Paint(Paint.FILTER_BITMAP_FLAG);
-            p.setColorFilter(new ColorMatrixColorFilter(cm));
-            canvas.drawBitmap(big, 0, 0, p);
-            if (!big.isRecycled()) big.recycle();
-            return out;
-        } catch (Throwable t) {
-            return null;
-        }
     }
 }
