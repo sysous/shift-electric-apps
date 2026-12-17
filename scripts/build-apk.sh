@@ -55,9 +55,19 @@ echo "== 앱 버전 표시 (위젯 포함 빌드 구분용)"
 # Capacitor 가 새로 만드는 build.gradle 은 versionCode 1 / versionName "1.0" 이지만,
 # android/ 가 남아 있는 경우(재빌드)도 있으니 값과 무관하게 덮어쓴다.
 if [ -f "$KIT/android/app/build.gradle" ]; then
-  sed -i -E 's/^(\s*versionCode)[[:space:]]+[0-9]+/\1 11/' "$KIT/android/app/build.gradle" || true
-  sed -i -E 's/^(\s*versionName)[[:space:]]+"[^"]*"/\1 "1.3.2"/' "$KIT/android/app/build.gradle" || true
+  sed -i -E 's/^(\s*versionCode)[[:space:]]+[0-9]+/\1 12/' "$KIT/android/app/build.gradle" || true
+  sed -i -E 's/^(\s*versionName)[[:space:]]+"[^"]*"/\1 "1.4.0"/' "$KIT/android/app/build.gradle" || true
   grep -E 'versionCode|versionName' "$KIT/android/app/build.gradle" || true
+fi
+
+# 1.4.0 — 사진으로 근무표 채우기(오프라인 한국어 OCR). ML Kit 한국어 모델을 앱에 넣는다.
+# Gradle 은 같은 이름의 dependencies 블록을 여러 번 써도 합쳐 주므로, 끝에 한 블록만 덧붙인다.
+MLKIT="com.google.mlkit:text-recognition-korean:16.0.1"
+if [ -f "$KIT/android/app/build.gradle" ]; then
+  if ! grep -q "$MLKIT" "$KIT/android/app/build.gradle"; then
+    printf "\n// v1.4.0 — 근무표 사진 OCR (오프라인)\ndependencies {\n    implementation '%s'\n}\n" "$MLKIT" >> "$KIT/android/app/build.gradle"
+  fi
+  grep -n "mlkit" "$KIT/android/app/build.gradle" || true
 fi
 
 echo "== 고정 서명 키 주입 (모든 빌드가 같은 인증서 → 폰에서 덮어 설치 가능)"

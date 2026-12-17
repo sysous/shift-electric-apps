@@ -631,6 +631,62 @@
   }
   .chipdot.on{box-shadow:0 0 0 1.5px var(--ink)}
 
+
+  /* ---------- 📷 사진으로 근무표 채우기 (v1.4.0) ---------- */
+  .cal-top-r{display:flex; align-items:center; gap:6px; flex:none}
+  .ocr{position:fixed; inset:0; z-index:70; background:var(--bg); overflow-y:auto; -webkit-overflow-scrolling:touch; display:none}
+  .ocr.on{display:block}
+  .ocr-wrap{max-width:560px; margin:0 auto; padding:max(14px, env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:12px}
+  .ocr-top{display:flex; align-items:center; gap:10px; padding:2px}
+  .ocr-back{appearance:none; cursor:pointer; border:1px solid var(--line); background:var(--surface); color:var(--ink); width:38px; height:38px; border-radius:999px; font-size:20px; line-height:1; display:grid; place-items:center; flex:none}
+  .ocr-top .tt{flex:1; min-width:0}
+  .ocr-top h2{margin:0; font-size:19px; font-weight:800; letter-spacing:-.03em; color:var(--ink)}
+  .ocr-top p{margin:1px 0 0; font-size:10px; font-weight:800; letter-spacing:.14em; color:var(--ink-3); text-transform:uppercase}
+  .ocr-badge{flex:none; font-size:10px; font-weight:800; letter-spacing:-.01em; color:var(--ink-3); border:1px solid var(--line); border-radius:999px; padding:5px 9px; background:var(--surface-2)}
+  .ocr-card{background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:14px; box-shadow:var(--shadow)}
+  .ocr-card[hidden]{display:none}
+  .ocr-h{display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:12.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink)}
+  .ocr-h b{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:999px; background:var(--ink); color:var(--surface); font-size:10px}
+  .ocr-pick{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .ocr-pick button{appearance:none; cursor:pointer; font-family:var(--sans); border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:15px; min-height:52px; font-size:13px; font-weight:800; letter-spacing:-.02em}
+  .ocr-pick button:active{background:var(--fill)}
+  .ocr-prev{margin-top:10px; border-radius:16px; overflow:hidden; background:var(--surface-2); border:1px solid var(--line)}
+  .ocr-prev canvas{display:block; width:100%; height:auto; max-height:44vh; object-fit:contain; background:#fff}
+  .ocr-prev-foot{display:flex; gap:8px; padding:8px}
+  .ocr-prev-foot button{flex:1; appearance:none; cursor:pointer; font-family:var(--sans); border:1px solid var(--line); background:var(--surface); color:var(--ink-2); border-radius:12px; min-height:40px; font-size:12px; font-weight:800}
+  .ocr-hint{margin:9px 2px 0; font-size:11px; line-height:1.65; color:var(--ink-3); letter-spacing:-.01em}
+  .ocr-field{display:block; margin-top:8px}
+  .ocr-field span{display:block; margin:0 2px 5px; font-size:10.5px; font-weight:800; color:var(--ink-3)}
+  .ocr-field input{width:100%; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:13px; padding:12px 13px; font-family:var(--sans); font-size:14px; font-weight:700; outline:none; min-height:46px}
+  .ocr-field input:focus{border-color:color-mix(in srgb,var(--ink) 30%,var(--line)); background:var(--surface)}
+  .ocr-ym{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .ocr-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+  .ocr-chips button{appearance:none; cursor:pointer; font-family:var(--sans); border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:999px; padding:8px 12px; font-size:12.5px; font-weight:800; letter-spacing:-.02em}
+  .ocr-chips button.on{background:var(--ink); color:var(--surface); border-color:transparent}
+  .ocr-chip-none{font-size:11px; color:var(--ink-3); font-weight:600}
+  .ocr-go{width:100%; margin-top:12px; appearance:none; cursor:pointer; border:0; border-radius:15px; min-height:50px; background:var(--ink); color:var(--surface); font-family:var(--sans); font-size:14px; font-weight:800; letter-spacing:-.015em}
+  .ocr-go:disabled{opacity:.42}
+  .ocr-grid{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:5px}
+  .oc{appearance:none; cursor:pointer; border:1px solid var(--line); background:var(--surface-2); border-radius:11px; padding:5px 1px 4px; display:flex; flex-direction:column; align-items:center; gap:3px; font-family:var(--sans); min-height:52px}
+  .oc:active{transform:scale(.97)}
+  .oc em{font-style:normal; font-size:10px; font-weight:800; color:var(--ink-3); letter-spacing:-.02em; line-height:1}
+  .oc i.b{font-style:normal; display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:19px; padding:0 6px; border-radius:999px; font-size:10.5px; font-weight:800; line-height:1; background:var(--fill); color:var(--ink-3)}
+  .oc i.b.c-주{background:var(--scD); color:var(--scD-tx)}
+  .oc i.b.c-야{background:var(--scN); color:var(--scN-tx)}
+  .oc i.b.c-비{background:var(--scO); color:var(--scO-tx)}
+  .oc i.b.c-휴{background:var(--scH); color:var(--scH-tx)}
+  .oc i.b.c-none{border:1px dashed var(--line-2); background:transparent; color:var(--ink-3)}
+  .oc small.wk{font-size:9px; font-weight:700; color:var(--ink-3); letter-spacing:0}
+  .oc small.wk.sun{color:var(--sun)}
+  .oc small.wk.sat{color:var(--sat)}
+  .ocr-sum{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; font-size:11px; font-weight:800; color:var(--ink-2)}
+  .ocr-sum span{display:inline-flex; align-items:center; gap:4px}
+  .ocr-sum i{width:7px; height:7px; border-radius:999px; flex:none}
+  .ocr-status{margin:2px 4px 0; font-size:11.5px; line-height:1.6; color:var(--ink-3); min-height:18px; letter-spacing:-.01em}
+  .ocr-status.err{color:var(--coral-tx)}
+  .toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(6px); z-index:80; max-width:88vw; padding:11px 15px; border-radius:14px; background:rgba(13,17,23,.93); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:-.01em; box-shadow:0 12px 30px -14px rgba(0,0,0,.7); opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease}
+  .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
 </style>
 </head>
 <body>
@@ -671,7 +727,10 @@
   <section class="cal">
     <div class="cal-top">
       <h2>이 달 근무</h2>
-      <button class="ghostbtn" id="patOpen">패턴 설정</button>
+      <div class="cal-top-r">
+        <button class="ghostbtn" id="ocrOpen">📷 사진</button>
+        <button class="ghostbtn" id="patOpen">패턴 설정</button>
+      </div>
     </div>
     <div class="wdays">
       <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
@@ -842,6 +901,70 @@
     <p class="ob-note">기록은 이 폰 안에만 남습니다. 회원가입도, 서버도 없는 앱입니다.</p>
   </div>
 </div>
+
+
+<!-- 📷 사진으로 근무표 채우기 (v1.4.0) -->
+<div class="ocr" id="ocrScreen" role="dialog" aria-modal="true" aria-label="사진으로 근무표 채우기">
+  <div class="ocr-wrap">
+    <div class="ocr-top">
+      <button type="button" class="ocr-back" id="ocrClose" aria-label="닫기">‹</button>
+      <div class="tt">
+        <p>Shift Calendar</p>
+        <h2>사진으로 근무표 채우기</h2>
+      </div>
+      <span class="ocr-badge" id="ocrNativeBadge">앱 전용</span>
+    </div>
+
+    <section class="ocr-card">
+      <div class="ocr-h"><b>1</b>근무표 사진</div>
+      <div class="ocr-pick">
+        <button type="button" id="ocrCamBtn">📷 카메라로 찍기</button>
+        <button type="button" id="ocrFileBtn">🖼️ 앨범에서 선택</button>
+      </div>
+      <input type="file" id="ocrCam" accept="image/*" capture="environment" hidden>
+      <input type="file" id="ocrFile" accept="image/*" hidden>
+      <div class="ocr-prev" id="ocrPrev" hidden>
+        <canvas id="ocrCanvas"></canvas>
+        <div class="ocr-prev-foot">
+          <button type="button" id="ocrRotate">🔄 90° 돌리기</button>
+          <button type="button" id="ocrRetake">다시 고르기</button>
+        </div>
+      </div>
+      <button type="button" class="ocr-go" id="ocrRead">글자 읽기</button>
+      <p class="ocr-hint">근무표 전체가 사진에 나오게 찍어 주세요. 살짝 기울어져 있어도 괜찮습니다. 사진은 폰 밖으로 나가지 않고 이 기기에서만 읽습니다.</p>
+    </section>
+
+    <section class="ocr-card" id="ocrNameCard" hidden>
+      <div class="ocr-h"><b>2</b>내 이름 · 연월</div>
+      <label class="ocr-field"><span>이름</span>
+        <input type="text" id="ocrName" placeholder="예: 박윤재" maxlength="12" autocomplete="off">
+      </label>
+      <div class="ocr-chips" id="ocrNameChips"></div>
+      <div class="ocr-ym">
+        <label class="ocr-field"><span>연도</span>
+          <input type="number" id="ocrYear" inputmode="numeric" min="2000" max="2100" placeholder="2027">
+        </label>
+        <label class="ocr-field"><span>월</span>
+          <input type="number" id="ocrMonth" inputmode="numeric" min="1" max="12" placeholder="1">
+        </label>
+      </div>
+      <button type="button" class="ocr-go" id="ocrExtract">이 이름 줄 읽기</button>
+      <p class="ocr-hint">사진 위쪽 제목에서 연·월을 자동으로 읽습니다. 다르면 고쳐 주세요.</p>
+    </section>
+
+    <section class="ocr-card" id="ocrReviewCard" hidden>
+      <div class="ocr-h"><b>3</b>1초 검수</div>
+      <div class="ocr-grid" id="ocrGrid"></div>
+      <div class="ocr-sum" id="ocrSum"></div>
+      <button type="button" class="ocr-go" id="ocrApply">달력에 적용</button>
+      <p class="ocr-hint">빈칸이나 잘못 읽은 날은 눌러서 바꾸세요. 누를 때마다 주 → 야 → 비 → 휴 → 빈칸 순서로 바뀝니다. 사진의 <b>연</b>(연차)은 <b>휴</b>로 들어갑니다.</p>
+    </section>
+
+    <p class="ocr-status" id="ocrStatus"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
 <script>
@@ -1807,6 +1930,801 @@
     if (ev.key === 'ArrowRight') { ev.preventDefault(); stepDay(1); }
     else if (ev.key === 'ArrowLeft') { ev.preventDefault(); stepDay(-1); }
   });
+
+  /* =========================================================
+     📷 사진으로 근무표 채우기 (v1.4.0)
+     사진 → 글자 좌표 → 날짜 열(1~31)·이름 행 찾기 → 칸마다 잘라 읽기 → 검수 → 적용
+     인식은 APK 안의 ML Kit 한국어(오프라인)에서만 돈다. 브라우저(PWA)는 안내만.
+     ========================================================= */
+  var OCR_ORDER = ['주', '야', '비', '휴', ''];
+  var OCR_NAME_KEY = 'sc.ocr.name';
+  /* 글자 하나를 읽을 때 흔히 나오는 오인식 — 모양이 닮은 글자를 같은 근무로 본다.
+     '연'은 이 앱에서 휴무(연차·휴가)로 들어간다(설정 → 휴무 = 연차·휴가). */
+  var OCR_CONFUSE = {
+    '주': '주수추쥬우즈조두쭈즛쥬',
+    '야': '야아약양얌여나앗',
+    '비': '비바버네미배피빈벼븨',
+    '휴': '휴유율윤연역언현혐얀'
+  };
+  var ocrS = {
+    img: null, rot: 0, imgId: '', tokens: null, geom: null,
+    name: '', y: 0, m: 0, cells: {}, row: -1, busy: false
+  };
+
+  function ocrNative() {
+    var C = window.Capacitor;
+    if (!C || !C.Plugins) return null;
+    var P = C.Plugins.ShiftOcr;
+    if (!P || typeof P.recognize !== 'function' || typeof P.crop !== 'function') return null;
+    return P;
+  }
+
+  /* Capacitor 플러그인 호출 — 버전에 따라 Promise 를 바로 주기도 하고 nativePromise 만 있기도 하다 */
+  function ocrCall(method, args) {
+    var C = window.Capacitor, P = ocrNative();
+    if (!P) return Promise.reject(new Error('no_native'));
+    try {
+      var r = P[method](args);
+      if (r && typeof r.then === 'function') return r;
+      return Promise.resolve(r);
+    } catch (e) {
+      if (C && typeof C.nativePromise === 'function') {
+        try { return C.nativePromise('ShiftOcr', method, args); } catch (e2) { return Promise.reject(e2); }
+      }
+      return Promise.reject(e);
+    }
+  }
+
+  function ocrStatus(msg, isErr) {
+    var el = $('#ocrStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'ocr-status' + (isErr ? ' err' : '');
+  }
+
+  var toastTimer = null;
+  function ocrToast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+
+  /* ---------- 사진 그리기 (회전·축소) ---------- */
+  function ocrDrawInto(cv, maxSide, rotDeg) {
+    var img = ocrS.img;
+    if (!img || !cv) return false;
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    if (!w || !h) return false;
+    var r = ((rotDeg % 360) + 360) % 360;
+    var swap = (r === 90 || r === 270);
+    var sw = swap ? h : w, sh = swap ? w : h;
+    var k = Math.min(1, maxSide / Math.max(sw, sh));
+    var cw = Math.max(1, Math.round(sw * k)), ch = Math.max(1, Math.round(sh * k));
+    cv.width = cw;
+    cv.height = ch;
+    var ctx = cv.getContext('2d');
+    if (!ctx) return false;
+    ctx.save();
+    ctx.translate(cw / 2, ch / 2);
+    ctx.rotate(r * Math.PI / 180);
+    var dw = swap ? ch : cw, dh = swap ? cw : ch;
+    ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+    ctx.restore();
+    return true;
+  }
+
+  function ocrPreview() {
+    if (!ocrS.img) return;
+    ocrDrawInto($('#ocrCanvas'), 1000, ocrS.rot);
+  }
+
+  function ocrSnap(maxSide, rotDeg) {
+    var cv = document.createElement('canvas');
+    if (!ocrDrawInto(cv, maxSide, rotDeg)) return null;
+    var r = ((rotDeg % 360) + 360) % 360;
+    var b64;
+    try {
+      b64 = cv.toDataURL('image/jpeg', 0.86).split(',')[1];
+    } catch (e) {
+      return null;
+    }
+    if (!b64) return null;
+    return { canvas: cv, w: cv.width, h: cv.height, rot: r, b64: b64 };
+  }
+
+  function ocrSnapId(rot) { return ocrS.imgId + '@' + rot + '@1600'; }
+
+  /* ---------- 사진 넣기 · 돌리기 ---------- */
+  function ocrLoadFile(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type || '')) {
+      ocrStatus('사진 파일을 골라 주세요.', true);
+      return;
+    }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      ocrS.img = img;
+      ocrS.rot = 0;
+      ocrS.imgId = 'i' + Date.now();
+      ocrS.tokens = null;
+      ocrS.geom = null;
+      ocrS.cells = {};
+      ocrS.row = -1;
+      $('#ocrPrev').hidden = false;
+      $('#ocrNameCard').hidden = true;
+      $('#ocrReviewCard').hidden = true;
+      ocrPreview();
+      $('#ocrRead').disabled = !ocrNative();
+      ocrStatus(ocrNative()
+        ? '사진을 넣었어요. 표가 옆으로 누워 보이면 「90° 돌리기」로 세워 주세요.'
+        : '사진 인식은 폰에 설치한 앱(APK)에서만 됩니다.');
+    };
+    img.onerror = function () {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      ocrStatus('사진을 열지 못했어요. 다른 사진으로 다시 시도해 주세요.', true);
+    };
+    img.src = url;
+  }
+
+  function ocrRotate() {
+    if (!ocrS.img || ocrS.busy) return;
+    ocrS.rot = (ocrS.rot + 90) % 360;
+    ocrS.imgId = 'i' + Date.now();
+    ocrS.tokens = null;
+    ocrS.geom = null;
+    ocrS.cells = {};
+    ocrS.row = -1;
+    $('#ocrNameCard').hidden = true;
+    $('#ocrReviewCard').hidden = true;
+    ocrPreview();
+    ocrStatus('90° 돌렸어요. 표의 제목이 위쪽에 똑바로 오면 좋아요. 「글자 읽기」를 눌러 주세요.');
+  }
+
+  /* ---------- 1) 글자 읽기 ---------- */
+  function ocrRead() {
+    if (ocrS.busy) return;
+    if (!ocrS.img) { ocrStatus('먼저 근무표 사진을 넣어 주세요.', true); return; }
+    if (!ocrNative()) {
+      ocrStatus('사진 인식은 폰에 설치한 앱(APK)에서만 됩니다. 브라우저(PWA)에서는 이 기능을 쓸 수 없어요.', true);
+      return;
+    }
+    ocrS.busy = true;
+    ocrSetBusy(true);
+    var base = ocrS.rot, order = [0, 90, 180, 270], idx = 0;
+
+    function next() {
+      if (idx >= order.length) {
+        ocrS.busy = false;
+        ocrSetBusy(false);
+        ocrStatus('근무표를 찾지 못했어요. 표 전체가 나오게, 밝은 곳에서 다시 찍어 주세요.', true);
+        return;
+      }
+      var rot = base + order[idx];
+      var snap = ocrSnap(1600, rot);
+      if (!snap) {
+        idx++;
+        next();
+        return;
+      }
+      ocrStatus('글자를 읽는 중… (' + (idx + 1) + '/4)');
+      ocrCall('recognize', { image: snap.b64, id: ocrSnapId(snap.rot), rotate: 0, width: snap.w, height: snap.h })
+        .then(function (res) {
+          var tokens = ocrTokensOf(res);
+          var g = ocrGeometry(tokens, snap.w, snap.h);
+          if (g && g.dayCount >= 8) {
+            ocrS.rot = snap.rot;
+            ocrS.tokens = tokens;
+            ocrS.geom = g;
+            ocrAfterRead(g);
+            return;
+          }
+          idx++;
+          next();
+        })
+        .catch(function () { idx++; next(); });
+    }
+    next();
+  }
+
+  function ocrSetBusy(on) {
+    ['#ocrRead', '#ocrExtract', '#ocrApply', '#ocrRotate', '#ocrCamBtn', '#ocrFileBtn'].forEach(function (sel) {
+      var b = $(sel);
+      if (b) b.disabled = !!on;
+    });
+    if (!on) {
+      var read = $('#ocrRead');
+      if (read) read.disabled = !ocrS.img || !ocrNative();
+    }
+  }
+
+  function ocrAfterRead(g) {
+    var t = g.title || {};
+    if (t.y) $('#ocrYear').value = t.y;
+    if (t.m) $('#ocrMonth').value = t.m;
+    if (!$('#ocrYear').value) $('#ocrYear').value = view.y;
+    if (!$('#ocrMonth').value) $('#ocrMonth').value = view.m;
+    ocrS.y = +$('#ocrYear').value || view.y;
+    ocrS.m = +$('#ocrMonth').value || view.m;
+
+    var names = g.names.map(function (n) { return n.text; });
+    $('#ocrNameCard').hidden = false;
+    var want = ($('#ocrName').value || read(OCR_NAME_KEY) || '').trim();
+    var hit = ocrFindName(g, want);
+    var yearTxt = t.y && t.m ? (t.y + '년 ' + t.m + '월') : '이 달';
+    if (hit >= 0) {
+      ocrS.name = g.names[hit].text;
+      $('#ocrName').value = ocrS.name;
+      ocrRenderNames(names);
+      ocrStatus(yearTxt + ' 근무표에서 「' + ocrS.name + '」 줄을 찾았어요. 칸을 읽는 중…');
+      ocrExtract();
+      return;
+    }
+    ocrRenderNames(names);
+    ocrStatus(names.length
+      ? (yearTxt + ' 근무표에서 이름 ' + names.length + '개를 읽었어요. 내 이름을 골라 주세요.')
+      : '연·월을 확인하고 이름을 직접 입력해 주세요.');
+  }
+
+  function ocrRenderNames(names) {
+    var box = $('#ocrNameChips');
+    if (!box) return;
+    var cur = ocrNormName($('#ocrName').value);
+    var html = (names || []).map(function (n) {
+      var on = ocrNormName(n) === cur;
+      return '<button type="button" class="' + (on ? 'on' : '') + '" data-ocrname="' + esc(n) + '">' + esc(n) + '</button>';
+    }).join('');
+    box.innerHTML = html || '<span class="ocr-chip-none">사진에서 이름을 못 읽었어요. 직접 입력해 주세요.</span>';
+  }
+
+  /* ---------- 2) 내 줄 칸마다 읽기 ---------- */
+  function ocrExtract(auto) {
+    if (ocrS.busy) return;
+    if (!ocrS.geom) {
+      if (!auto) ocrStatus('먼저 「글자 읽기」로 사진을 읽어 주세요.', true);
+      return;
+    }
+    var name = ($('#ocrName').value || ocrS.name || '').trim();
+    if (!name) { ocrStatus('이름을 입력해 주세요.', true); return; }
+    var idx = ocrFindName(ocrS.geom, name);
+    if (idx < 0) {
+      var sug = ocrSuggest(ocrS.geom, name);
+      ocrStatus('사진에서 「' + name + '」 줄을 찾지 못했어요.' +
+        (sug.length ? ' 혹시 ' + sug.slice(0, 4).join(' · ') + ' 인가요?' : ' 이름을 다시 확인해 주세요.'), true);
+      return;
+    }
+    ocrS.name = ocrS.geom.names[idx].text;
+    ocrS.row = idx;
+    ocrS.cells = {};
+    store(OCR_NAME_KEY, ocrS.name);
+
+    var rects = ocrCellRects(ocrS.geom, idx);
+    var snap = ocrSnap(1600, ocrS.rot);
+    if (!snap) { ocrStatus('사진을 다시 그리지 못했어요. 사진을 새로 넣어 주세요.', true); return; }
+
+    ocrS.busy = true;
+    ocrSetBusy(true);
+    $('#ocrReviewCard').hidden = false;
+    ocrRenderGrid();
+    ocrStatus('「' + ocrS.name + '」 줄의 31칸을 읽는 중…');
+
+    var i = 0;
+    var STEP = 6;
+
+    function batch() {
+      if (i >= rects.length) { retry(); return; }
+      var part = rects.slice(i, i + STEP);
+      var args = { id: ocrSnapId(ocrS.rot), rects: part, targetH: 128 };
+      if (i === 0) args.image = snap.b64;
+      ocrCall('crop', args)
+        .then(function (res) {
+          var arr = (res && (res.cells || res.results)) || [];
+          for (var k = 0; k < part.length; k++) {
+            var d = i + k + 1;
+            var code = ocrClassify(arr[k]);
+            if (code) ocrS.cells[d] = code;
+          }
+          i += part.length;
+          ocrRenderGrid();
+          ocrStatus('읽는 중… ' + Math.min(i, rects.length) + '/' + rects.length);
+          batch();
+        })
+        .catch(function () {
+          i += part.length;
+          batch();
+        });
+    }
+
+    /* 한 번에 못 읽은 칸은 회색조·대비 강조로 한 번 더 시도한다 */
+    function retry() {
+      var miss = [];
+      for (var d = 1; d <= 31; d++) if (!ocrS.cells[d]) miss.push(d);
+      if (!miss.length || miss.length === 31) { finish(); return; }
+      var parts = [];
+      for (var j = 0; j < miss.length; j += 8) {
+        parts.push(miss.slice(j, j + 8).map(function (d) { return rects[d - 1]; }));
+      }
+      var p = 0;
+      function step() {
+        if (p >= parts.length) { finish(); return; }
+        ocrStatus('빈칸 다시 읽는 중… (' + (p + 1) + '/' + parts.length + ')');
+        ocrCall('crop', { id: ocrSnapId(ocrS.rot), rects: parts[p], targetH: 168, gray: true, contrast: 1.85 })
+          .then(function (res) {
+            var arr2 = (res && (res.cells || res.results)) || [];
+            for (var k = 0; k < parts[p].length; k++) {
+              var code = ocrClassify(arr2[k]);
+              var d = miss[p * 8 + k];
+              if (code && d) ocrS.cells[d] = code;
+            }
+            p++;
+            ocrRenderGrid();
+            step();
+          })
+          .catch(function () { p++; step(); });
+      }
+      step();
+    }
+
+    function finish() {
+      ocrS.busy = false;
+      ocrSetBusy(false);
+      ocrRenderGrid();
+      var filled = 0, blank = 0;
+      for (var d = 1; d <= 31; d++) { if (ocrS.cells[d]) filled++; else blank++; }
+      ocrStatus(filled + '일을 읽었어요.' + (blank ? ' 빈칸 ' + blank + '일은 눌러서 골라 주세요.' : ' 아래 「달력에 적용」을 눌러 주세요.'));
+    }
+
+    batch();
+  }
+
+  /* ---------- 3) 검수 · 적용 ---------- */
+  function ocrRenderGrid() {
+    var el = $('#ocrGrid');
+    if (!el) return;
+    var y = +$('#ocrYear').value || view.y;
+    var m = +$('#ocrMonth').value || view.m;
+    var total = daysInMonth(y, m);
+    var html = '';
+    for (var d = 1; d <= total; d++) {
+      var code = ocrS.cells[d] || '';
+      var dow = dowOf(y, m, d);
+      html += '<button type="button" class="oc" data-ocrday="' + d + '" data-code="' + code + '">' +
+        '<em>' + d + '</em>' +
+        '<i class="b c-' + (code || 'none') + '">' + (code || '?') + '</i>' +
+        '<small class="wk' + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '') + '">' + DOW[dow] + '</small>' +
+        '</button>';
+    }
+    el.innerHTML = html;
+
+    var c = { '주': 0, '야': 0, '비': 0, '휴': 0 }, blank = 0;
+    for (var k = 1; k <= total; k++) {
+      var v = ocrS.cells[k];
+      if (v && c[v] !== undefined) c[v]++;
+      else blank++;
+    }
+    $('#ocrSum').innerHTML = CODES.map(function (code) {
+      return '<span><i style="background:var(--sc' + COLOR_KEY[code] + ')"></i>' + CODE_NAME[code] + ' ' + c[code] + '</span>';
+    }).join('') + '<span><i style="background:var(--line-2)"></i>빈칸 ' + blank + '</span>';
+  }
+
+  function ocrApply() {
+    var y = +$('#ocrYear').value, m = +$('#ocrMonth').value;
+    if (!y || !m || m < 1 || m > 12 || y < 2000 || y > 2100) {
+      ocrStatus('연도와 월을 확인해 주세요.', true);
+      return;
+    }
+    var total = daysInMonth(y, m), filled = 0, blank = 0;
+    for (var d = 1; d <= total; d++) {
+      var code = ocrS.cells[d] || '';
+      if (!code) { blank++; continue; }
+      store('sc.d.' + keyOf(y, m, d), code);
+      filled++;
+    }
+    if (ocrS.name) store(OCR_NAME_KEY, ocrS.name);
+    view.y = y;
+    view.m = m;
+    renderAll();
+    pushWidget();
+    ocrCloseScreen();
+    ocrToast(y + '년 ' + m + '월 ' + filled + '일을 채웠어요' + (blank ? ' (빈칸 ' + blank + '일은 그대로 두었어요)' : ''));
+  }
+
+  /* ---------- 화면 열고 닫기 ---------- */
+  function ocrOpenScreen() {
+    var box = $('#ocrScreen');
+    if (!box) return;
+    box.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    if (!$('#ocrName').value) $('#ocrName').value = read(OCR_NAME_KEY) || '';
+    if (!$('#ocrYear').value) $('#ocrYear').value = view.y;
+    if (!$('#ocrMonth').value) $('#ocrMonth').value = view.m;
+    var native = !!ocrNative();
+    $('#ocrNativeBadge').textContent = native ? '오프라인 인식' : '앱 전용';
+    $('#ocrRead').disabled = !native || !ocrS.img;
+    if (!native) {
+      ocrStatus('사진 인식은 폰에 설치한 앱(APK)에서만 됩니다. 브라우저(PWA)에서는 달력·위젯 기능만 그대로 쓸 수 있어요.', true);
+    } else if (ocrS.busy) {
+      ocrStatus('읽는 중이에요…');
+    } else if (ocrS.geom) {
+      ocrStatus('사진을 이미 읽었어요. 이름을 바꾸면 그 줄을 다시 읽습니다.');
+    } else {
+      ocrStatus(ocrS.img ? '사진이 준비되어 있어요. 「글자 읽기」를 눌러 주세요.' : '근무표 사진을 찍거나 앨범에서 골라 주세요.');
+    }
+  }
+
+  function ocrCloseScreen() {
+    var box = $('#ocrScreen');
+    if (box) box.classList.remove('on');
+    document.body.style.overflow = '';
+  }
+
+  /* ---------- OCR 결과 → 날짜 표 좌표 ---------- */
+  function ocrTokensOf(res) {
+    var arr = (res && (res.tokens || res.elements)) || [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var t = arr[i];
+      if (!t) continue;
+      var s = String(t.t == null ? (t.text == null ? '' : t.text) : t.t).replace(/\s+/g, '');
+      if (!s) continue;
+      var l = +t.l, tp = +t.tp, r = +t.r, b = +t.b;
+      if (!isFinite(l) || !isFinite(tp) || !isFinite(r) || !isFinite(b)) continue;
+      if (r <= l || b <= tp) continue;
+      out.push({ s: s, l: l, tp: tp, r: r, b: b, w: r - l, h: b - tp, cx: (l + r) / 2, cy: (tp + b) / 2 });
+    }
+    return out;
+  }
+
+  function ocrMedian(a) {
+    if (!a || !a.length) return 0;
+    var b = a.slice().sort(function (x, y) { return x - y; });
+    var mid = b.length >> 1;
+    return (b.length % 2) ? b[mid] : (b[mid - 1] + b[mid]) / 2;
+  }
+
+  /* cy(또는 cx)가 비슷한 것끼리 띠로 묶는다 */
+  function ocrBands(list, tol, axis) {
+    var key = axis === 'x' ? 'cx' : 'cy';
+    var sorted = list.slice().sort(function (a, b) { return a[key] - b[key]; });
+    var bands = [], cur = [], sum = 0;
+    for (var i = 0; i < sorted.length; i++) {
+      var t = sorted[i];
+      if (!cur.length) { cur.push(t); sum = t[key]; continue; }
+      var mean = sum / cur.length;
+      if (Math.abs(t[key] - mean) <= tol) { cur.push(t); sum += t[key]; }
+      else { bands.push(cur); cur = [t]; sum = t[key]; }
+    }
+    if (cur.length) bands.push(cur);
+    return bands;
+  }
+
+  /* cy 가 비슷한 것끼리 묶되, 사진이 기울어 줄이 비스듬해도 한 줄로 묶는다
+     (줄의 y = a·x + b 를 계속 다시 맞춰 가며 넣는다) */
+  function ocrBandsLine(list, tol) {
+    var sorted = list.slice().sort(function (a, b) { return a.cy - b.cy; });
+    var bands = [], cur = null;
+
+    function fitY(band) {
+      var n = band.length, sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (var i = 0; i < n; i++) {
+        var t = band[i];
+        sx += t.cx; sy += t.cy; sxx += t.cx * t.cx; sxy += t.cx * t.cy;
+      }
+      var den = n * sxx - sx * sx;
+      var a = Math.abs(den) < 1e-6 ? 0 : (n * sxy - sx * sy) / den;
+      return { a: a, b: (sy - a * sx) / n };
+    }
+
+    for (var i = 0; i < sorted.length; i++) {
+      var t = sorted[i];
+      if (!cur) { cur = [t]; bands.push(cur); continue; }
+      var f = cur.length >= 3 ? fitY(cur) : { a: 0, b: cur[cur.length - 1].cy };
+      if (Math.abs(t.cy - (f.a * t.cx + f.b)) <= tol) cur.push(t);
+      else { cur = [t]; bands.push(cur); }
+    }
+    return bands;
+  }
+
+  /* 날짜 숫자 1~31 이 한 줄로 늘어선 곳(표 머리)을 찾는다.
+     표 아래 주간/야간 근무자 합계 줄에도 숫자가 늘어서 있으므로,
+     "값이 커질수록 오른쪽" 이라는 직선에 잘 맞는 띠를 고른다. */
+  function ocrFindDays(nums, H) {
+    var list = nums.filter(function (t) { return t.h < H * 0.05; });
+    var bands = ocrBandsLine(list, Math.max(7, H * 0.014));
+    var best = null;
+    for (var i = 0; i < bands.length; i++) {
+      if (bands[i].length < 8) continue;
+      var fit = ocrFitDays(bands[i]);
+      if (!fit) continue;
+      if (!best || fit.inliers.length > best.inliers.length) best = fit;
+    }
+    return best;
+  }
+
+  function ocrFitDays(band) {
+    var pts = band.map(function (t) { return { v: t.v, x: t.cx, y: t.cy }; });
+    if (pts.length < 8) return null;
+
+    /* 1) 기울기 중앙값 (값 차이가 6 이상인 짝만) — 잡음 숫자에 덜 흔들린다 */
+    var slopes = [];
+    for (var i = 0; i < pts.length; i++) {
+      for (var j = i + 1; j < pts.length; j++) {
+        var dv = pts[i].v - pts[j].v;
+        if (Math.abs(dv) >= 6) slopes.push((pts[i].x - pts[j].x) / dv);
+      }
+    }
+    if (slopes.length < 3) return null;
+    var a = ocrMedian(slopes);
+    if (!(a > 0)) return null;
+    var b = ocrMedian(pts.map(function (p) { return p.x - a * p.v; }));
+    var tol = Math.max(3, a * 0.3);
+    var inl = pts.filter(function (p) { return Math.abs(p.x - (a * p.v + b)) <= tol; });
+    if (inl.length < 8) return null;
+
+    /* 2) 최소제곱으로 다시 맞춘다 (x = a·v + b, y = slope·x + c) */
+    var n = inl.length, sv = 0, sx = 0, svv = 0, sxv = 0, sy = 0, sxx = 0, sxy = 0;
+    inl.forEach(function (p) {
+      sv += p.v; sx += p.x; svv += p.v * p.v; sxv += p.x * p.v;
+      sy += p.y; sxx += p.x * p.x; sxy += p.x * p.y;
+    });
+    var den = n * svv - sv * sv;
+    if (Math.abs(den) < 1e-6) return null;
+    a = (n * sxv - sv * sx) / den;
+    b = (sx - a * sv) / n;
+    if (!(a > 1.2)) return null;
+    var den2 = n * sxx - sx * sx;
+    var slope = Math.abs(den2) < 1e-6 ? 0 : (n * sxy - sx * sy) / den2;
+    return { a: a, b: b, slope: slope || 0, inliers: inl };
+  }
+
+  function ocrGeometry(tokens, W, H) {
+    if (!tokens || tokens.length < 15) return null;
+    var nums = [];
+    tokens.forEach(function (t) {
+      var digits = t.s.replace(/[^0-9]/g, '');
+      if (!digits || digits.length > 2) return;
+      var v = parseInt(digits, 10);
+      if (!(v >= 1 && v <= 31)) return;
+      nums.push({ v: v, cx: t.cx, cy: t.cy, h: t.h });
+    });
+    if (nums.length < 10) return null;
+
+    var fit = ocrFindDays(nums, H);
+    if (!fit) return null;
+
+    var x = function (v) { return fit.a * v + fit.b; };
+    var headerCy = ocrMedian(fit.inliers.map(function (p) { return p.y; }));
+
+    /* 이름 열 — 1일 열보다 왼쪽에 있는 한글 2~4자 */
+    var nameMaxX = x(1) - fit.a * 0.55;
+    var cand = tokens.filter(function (t) {
+      if (t.cx >= nameMaxX) return false;
+      if (t.cy <= headerCy + H * 0.005) return false;
+      if (t.h > H * 0.045) return false;
+      return /^[가-힣]{2,4}$/.test(t.s);
+    });
+    if (cand.length < 2) return null;
+
+    /* 이름은 한 열에 모여 있다 — cx 가 가장 붐비는 묶음을 고른다 */
+    var groups = [], sorted = cand.slice().sort(function (p, q) { return p.cx - q.cx; });
+    sorted.forEach(function (t) {
+      var g = groups[groups.length - 1];
+      if (g && Math.abs(t.cx - g.items[g.items.length - 1].cx) <= Math.max(10, fit.a * 0.55)) g.items.push(t);
+      else groups.push({ items: [t] });
+    });
+    var pick = null;
+    groups.forEach(function (g) { if (!pick || g.items.length > pick.items.length) pick = g; });
+    if (!pick || pick.items.length < 2) return null;
+
+    var names = pick.items.slice().sort(function (p, q) { return p.cy - q.cy; }).map(function (t) {
+      return { text: t.s, cy: t.cy, cx: t.cx };
+    });
+
+    /* 행 간격(글자 높이 기준) — 이웃 줄 사이 거리의 중앙값 */
+    var diffs = [];
+    for (var i = 1; i < names.length; i++) diffs.push(names[i].cy - names[i - 1].cy);
+    var rowH = ocrMedian(diffs.filter(function (d) { return d > 4; }));
+    if (!rowH || !isFinite(rowH)) rowH = Math.max(10, H * 0.022);
+
+    return {
+      W: W, H: H, a: fit.a, b: fit.b, colW: fit.a, slope: fit.slope,
+      dayCount: fit.inliers.length, headerCy: headerCy, rowH: rowH,
+      names: names, title: ocrTitleOf(tokens, H), x: x
+    };
+  }
+
+  /* 사진 위쪽 제목에서 '2027년 1월' 같은 연·월을 읽는다 (글자가 잘게 쪼개져 있어도 합쳐서 본다) */
+  function ocrTitleOf(tokens, H) {
+    var out = { y: 0, m: 0, raw: '' };
+    var groups = ocrBands(tokens.filter(function (t) { return t.h < H * 0.1; }), Math.max(7, H * 0.012), 'y');
+    groups.forEach(function (g) {
+      var line = g.slice().sort(function (p, q) { return p.l - q.l; }).map(function (t) { return t.s; }).join('');
+      var mo = /([0-9]{2,4})\s*년\s*([0-9]{1,2})\s*월/.exec(line) || /([0-9]{4})\s*[.\-\/]\s*([0-9]{1,2})/.exec(line);
+      if (!mo) return;
+      var y = +mo[1], m = +mo[2];
+      if (y < 100) y += 2000;
+      if (!(y >= 2000 && y <= 2100) || !(m >= 1 && m <= 12)) return;
+      if (!out.y || line.length > out.raw.length) { out.y = y; out.m = m; out.raw = line; }
+    });
+    return out;
+  }
+
+  /* 선택한 이름 줄의 1~31일 칸 좌표 (사진 픽셀) */
+  function ocrCellRects(g, rowIdx) {
+    var row = g.names[rowIdx];
+    var out = [];
+    for (var d = 1; d <= 31; d++) {
+      var cx = g.x(d);
+      /* 표가 살짝 기울어도 칸을 놓치지 않게 — 이름칸에서 읽은 줄 위치를
+         머리글 기울기만큼 옆으로 옮겨 그 칸의 y 를 잡는다 */
+      var cy = row.cy + g.slope * (cx - row.cx);
+      out.push({
+        x: Math.max(0, Math.round(cx - g.colW * 0.43)),
+        y: Math.max(0, Math.round(cy - g.rowH * 0.41)),
+        w: Math.max(6, Math.round(g.colW * 0.86)),
+        h: Math.max(6, Math.round(g.rowH * 0.82))
+      });
+    }
+    return out;
+  }
+
+  /* ---------- 이름 찾기 · 글자 판별 ---------- */
+  function ocrNormName(s) { return String(s == null ? '' : s).replace(/[^가-힣]/g, ''); }
+
+  function ocrLev(a, b) {
+    a = String(a || ''); b = String(b || '');
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  function ocrFindName(g, name) {
+    var want = ocrNormName(name);
+    if (!g || !g.names || !want) return -1;
+    var i, t;
+    for (i = 0; i < g.names.length; i++) if (ocrNormName(g.names[i].text) === want) return i;
+    for (i = 0; i < g.names.length; i++) {
+      t = ocrNormName(g.names[i].text);
+      if (t && t.length >= 2 && (t.indexOf(want) >= 0 || want.indexOf(t) >= 0)) return i;
+    }
+    var best = -1, bestD = 99;
+    for (i = 0; i < g.names.length; i++) {
+      var d = ocrLev(ocrNormName(g.names[i].text), want);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return bestD <= 1 ? best : -1;
+  }
+
+  function ocrSuggest(g, name) {
+    var want = ocrNormName(name);
+    if (!g || !g.names || !want) return [];
+    return g.names
+      .map(function (n) { return { t: n.text, d: ocrLev(ocrNormName(n.text), want) }; })
+      .filter(function (o) { return o.d <= 2; })
+      .sort(function (p, q) { return p.d - q.d; })
+      .map(function (o) { return o.t; });
+  }
+
+  /* 표의 한 칸 글자 → 주 / 야 / 비 / 휴 (모르면 '') */
+  function ocrClassify(raw) {
+    var s = String(raw == null ? '' : raw).replace(/[^가-힣]/g, '');
+    if (!s) return '';
+    var i, c;
+    for (i = 0; i < s.length && i < 4; i++) {
+      c = s.charAt(i);
+      if (c && CODES.indexOf(c) >= 0) return c;
+    }
+    for (var code in OCR_CONFUSE) {
+      if (!OCR_CONFUSE.hasOwnProperty(code)) continue;
+      var set = OCR_CONFUSE[code];
+      for (i = 0; i < s.length && i < 4; i++) {
+        if (set.indexOf(s.charAt(i)) >= 0) return code;
+      }
+    }
+    return '';
+  }
+
+  /* ---------- 화면 조작 ---------- */
+  (function bindOcr() {
+    var open = $('#ocrOpen');
+    if (open) open.addEventListener('click', ocrOpenScreen);
+    var close = $('#ocrClose');
+    if (close) close.addEventListener('click', ocrCloseScreen);
+
+    var camBtn = $('#ocrCamBtn'), fileBtn = $('#ocrFileBtn');
+    var cam = $('#ocrCam'), file = $('#ocrFile');
+    if (camBtn && cam) camBtn.addEventListener('click', function () { cam.click(); });
+    if (fileBtn && file) fileBtn.addEventListener('click', function () { file.click(); });
+    if (cam) cam.addEventListener('change', function (ev) {
+      ocrLoadFile(ev.target.files && ev.target.files[0]);
+      ev.target.value = '';
+    });
+    if (file) file.addEventListener('change', function (ev) {
+      ocrLoadFile(ev.target.files && ev.target.files[0]);
+      ev.target.value = '';
+    });
+
+    var rot = $('#ocrRotate');
+    if (rot) rot.addEventListener('click', ocrRotate);
+    var retake = $('#ocrRetake');
+    if (retake) retake.addEventListener('click', function () { if (file) file.click(); });
+    var read2 = $('#ocrRead');
+    if (read2) read2.addEventListener('click', ocrRead);
+    var ext = $('#ocrExtract');
+    if (ext) ext.addEventListener('click', function () { ocrExtract(); });
+    var apply = $('#ocrApply');
+    if (apply) apply.addEventListener('click', ocrApply);
+
+    ['#ocrYear', '#ocrMonth'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) el.addEventListener('input', function () { ocrRenderGrid(); });
+    });
+    var nameIn = $('#ocrName');
+    if (nameIn) nameIn.addEventListener('change', function () {
+      ocrRenderNames(ocrS.geom ? ocrS.geom.names.map(function (n) { return n.text; }) : []);
+    });
+
+    var screen = $('#ocrScreen');
+    if (screen) screen.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || typeof t.closest !== 'function') return;
+      var cell = t.closest('[data-ocrday]');
+      if (cell) {
+        var d = +cell.getAttribute('data-ocrday');
+        var cur = ocrS.cells[d] || '';
+        var i = OCR_ORDER.indexOf(cur);
+        ocrS.cells[d] = OCR_ORDER[(i + 1) % OCR_ORDER.length];
+        ocrRenderGrid();
+        return;
+      }
+      var chip = t.closest('[data-ocrname]');
+      if (chip) {
+        $('#ocrName').value = chip.getAttribute('data-ocrname');
+        ocrS.name = $('#ocrName').value;
+        ocrRenderNames(ocrS.geom ? ocrS.geom.names.map(function (n) { return n.text; }) : []);
+        ocrExtract();
+      }
+    });
+  })();
+
+  /* 테스트 도구(tools/test-ocr-parser.py)가 쓰는 작은 창구 */
+  window.__shiftOcr = {
+    classify: ocrClassify,
+    geometry: function (tokens, W, H) {
+      var g = ocrGeometry(ocrTokensOf({ tokens: tokens }), W, H);
+      if (!g) return null;
+      return {
+        colW: g.colW, dayCount: g.dayCount, headerCy: Math.round(g.headerCy),
+        rowH: g.rowH, slope: g.slope, title: g.title,
+        names: g.names.map(function (n) { return { text: n.text, cy: Math.round(n.cy) }; }),
+        x1: Math.round(g.x(1)), x31: Math.round(g.x(31))
+      };
+    },
+    rects: function (tokens, W, H, name) {
+      var g = ocrGeometry(ocrTokensOf({ tokens: tokens }), W, H);
+      if (!g) return null;
+      var i = ocrFindName(g, name);
+      if (i < 0) return null;
+      return ocrCellRects(g, i);
+    },
+    state: function () {
+      return { cells: ocrS.cells, name: ocrS.name, row: ocrS.row, y: ocrS.y, m: ocrS.m, busy: ocrS.busy };
+    }
+  };
 
   /* ---------- 시작 ---------- */
   loadCfg();

@@ -9,7 +9,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 
 /**
- * Capacitor 기본 MainActivity 에 위젯 플러그인만 등록한다.
+ * Capacitor 기본 MainActivity 에 위젯·사진인식 플러그인만 등록한다.
  * (registerPlugin 은 super.onCreate 전에 불러야 한다 — Capacitor 6 기준)
  *
  * 앱이 앞으로 나올 때마다 assets/widget-sync.js 를 웹뷰에 넣어 한 번 실행한다.
@@ -22,6 +22,8 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(ShiftWidgetPlugin.class);
+        // v1.4.0 — 근무표 사진 읽기(ML Kit 한국어, 오프라인)
+        registerPlugin(ShiftOcrPlugin.class);
         super.onCreate(savedInstanceState);
         syncScript = readAsset("widget-sync.js");
     }
