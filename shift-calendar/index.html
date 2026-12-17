@@ -2271,7 +2271,26 @@
       step();
     }
 
+    /* 마지막 안전망 — 전체 사진에서 이미 읽어 둔 글자 중 이 칸 안에 있는 것을 쓴다
+       (칸 잘라 읽기가 놓친 날도 표 전체 읽기에서 잡혔을 수 있다) */
+    function fillFromTokens() {
+      if (!ocrS.tokens) return;
+      for (var d = 1; d <= 31; d++) {
+        if (ocrS.cells[d]) continue;
+        var r = rects[d - 1];
+        if (!r) continue;
+        var x0 = r.x, y0 = r.y, x1 = r.x + r.w, y1 = r.y + r.h;
+        for (var i = 0; i < ocrS.tokens.length; i++) {
+          var t = ocrS.tokens[i];
+          if (t.cx < x0 || t.cx > x1 || t.cy < y0 || t.cy > y1) continue;
+          var code = ocrClassify(t.s);
+          if (code) { ocrS.cells[d] = code; break; }
+        }
+      }
+    }
+
     function finish() {
+      fillFromTokens();
       ocrS.busy = false;
       ocrSetBusy(false);
       ocrRenderGrid();
