@@ -169,9 +169,11 @@
   .stat .n small{font-family:var(--sans); font-size:10.5px; font-weight:700; color:var(--ink-3); letter-spacing:0}
 
   /* ---------- calendar ---------- */
-  .cal{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:14px 12px 12px; box-shadow:var(--shadow)}
+  .cal{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:14px 12px 12px; box-shadow:var(--shadow); touch-action:pan-y}
   .cal-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 2px 10px}
-  .cal-top h2{margin:0; font-size:12px; font-weight:800; letter-spacing:-.01em; color:var(--ink-2)}
+  .cal-title{display:flex; align-items:center; gap:7px; min-width:0}
+  .cal-top h2{margin:0; font-size:12px; font-weight:800; letter-spacing:-.01em; color:var(--ink-2); white-space:nowrap}
+  .cal-ym{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:-.03em; color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:3px 7px; white-space:nowrap; font-variant-numeric:tabular-nums}
   .ghostbtn{
     appearance:none; cursor:pointer; font-family:var(--sans);
     border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2);
@@ -726,7 +728,10 @@
 
   <section class="cal">
     <div class="cal-top">
-      <h2>이 달 근무</h2>
+      <div class="cal-title">
+        <h2>이 달 근무</h2>
+        <span class="cal-ym" id="calYm" aria-live="polite">2026.12</span>
+      </div>
       <div class="cal-top-r">
         <button class="ghostbtn" id="ocrOpen">📷 사진</button>
         <button class="ghostbtn" id="patOpen">패턴 설정</button>
@@ -765,7 +770,7 @@
     </form>
   </section>
 
-  <p class="note">날짜를 누르면 근무를 바꾸고 메모를 남길 수 있어요. 시트를 <b>왼쪽으로 넘기면 다음 날, 오른쪽으로 넘기면 이전 날</b>로 이동합니다. <b>기록은 이 폰 안에만 저장</b>되며 서버로 보내지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 사라지니, 폰을 바꾸기 전에는 화면을 캡처해 두세요.</p>
+  <p class="note">날짜를 누르면 근무를 바꾸고 메모를 남길 수 있어요. 시트를 <b>왼쪽으로 넘기면 다음 날, 오른쪽으로 넘기면 이전 날</b>로 이동합니다. 달력도 <b>왼쪽으로 넘기면 다음 달, 오른쪽으로 넘기면 이전 달</b>로 이동합니다. <b>기록은 이 폰 안에만 저장</b>되며 서버로 보내지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 사라지니, 폰을 바꾸기 전에는 화면을 캡처해 두세요.</p>
 
   <p class="note" id="widgetNote" style="display:none">홈 화면 위젯 12종: 홈 화면을 길게 눌러 <b>위젯</b> → <b>교대근무표</b>를 고르면 <b>1. 한달(4×4)</b>·<b>4. 4일(2×2)</b>·<b>7. 하루(1×1)</b>·<b>8. 동료 7일(4×2)</b> 처럼 크기별로 골라 놓을 수 있습니다. 위젯을 누르면 앱이 열립니다. 여기서 고른 <b>근무 색</b>은 위젯 12종에도 그대로 적용됩니다.</p>
 </div>
@@ -1303,6 +1308,7 @@
   function renderHead() {
     setText('yearLabel', view.y + '년');
     setText('monthLabel', view.m + '월');
+    setText('calYm', view.y + '.' + pad2(view.m));
   }
 
   function renderTodayChip() {
@@ -1429,15 +1435,50 @@
   });
 
   /* ---------- 달 이동 ---------- */
-  $('#prevM').addEventListener('click', function () {
-    view.m--; if (view.m < 1) { view.m = 12; view.y--; } renderAll();
-  });
-  $('#nextM').addEventListener('click', function () {
-    view.m++; if (view.m > 12) { view.m = 1; view.y++; } renderAll();
-  });
+  function moveMonth(n) {
+    view.m += n;
+    if (view.m < 1) { view.m = 12; view.y--; }
+    if (view.m > 12) { view.m = 1; view.y++; }
+    renderAll();
+  }
+  $('#prevM').addEventListener('click', function () { moveMonth(-1); });
+  $('#nextM').addEventListener('click', function () { moveMonth(1); });
   $('#toBeHere').addEventListener('click', function () {
     view.y = new Date().getFullYear(); view.m = new Date().getMonth() + 1; renderAll();
   });
+
+  /* 이 달 근무 달력(카드)을 좌우로 쓸어 넘겨 달 이동 (v1.4.2)
+     — 손가락을 왼쪽으로 밀면(dx<0) 다음 달, 오른쪽으로 밀면(dx>0) 이전 달.
+     세로 스크롤을 방해하지 않도록 수평 이동이 세로보다 1.4배 넘게 클 때만 움직인다. */
+  var monthSwipedAt = 0;
+  (function bindMonthSwipe() {
+    var el = document.querySelector('.cal');
+    if (!el || !el.addEventListener) return;
+    var sx = 0, sy = 0, st = 0, skip = false;
+    var NO_SWIPE = ['textarea', 'input', '.ghostbtn', '.cal-top-r'];
+    el.addEventListener('touchstart', function (ev) {
+      var t = ev.touches && ev.touches[0];
+      if (!t || ev.touches.length > 1) { skip = true; return; }
+      skip = false;
+      var n = ev.target;
+      if (n && typeof n.closest === 'function') {
+        NO_SWIPE.forEach(function (sel) { if (!skip && n.closest(sel)) skip = true; });
+      }
+      sx = t.clientX; sy = t.clientY; st = Date.now();
+    }, { passive: true });
+    el.addEventListener('touchcancel', function () { skip = false; });
+    el.addEventListener('touchend', function (ev) {
+      if (skip) { skip = false; return; }
+      var t = ev.changedTouches && ev.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Date.now() - st > 800) return;
+      if (Math.abs(dx) < 48) return;
+      if (Math.abs(dx) <= Math.abs(dy) * 1.4) return;
+      monthSwipedAt = Date.now();
+      moveMonth(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
 
   /* ---------- 시트 공통 ---------- */
   function openSheet(el) { el.classList.add('on'); $('#back').classList.add('on'); }
@@ -1529,6 +1570,7 @@
     }, { passive: true });
   })();
   $('#grid').addEventListener('click', function (ev) {
+    if (Date.now() - monthSwipedAt < 400) return;  /* 달 넘김 스와이프 직후의 클릭은 무시 */
     var btn = ev.target.closest('.day');
     if (!btn || btn.classList.contains('blank')) return;
     var key = btn.getAttribute('data-key');

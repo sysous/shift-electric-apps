@@ -66,6 +66,40 @@ def main():
         stats = page.inner_text('#stats').replace('\n', ' ')
         ok('16' in stats, '12월 집계에 주 16일 포함 (%s)' % stats[:40])
 
+        print('== 이 달 근무 달력 좌우 스와이프 (v1.4.2)')
+        swipe_js = """(args) => {
+          const el = document.querySelector(args.sel);
+          if (!el) return 'no-element';
+          const r = el.getBoundingClientRect();
+          const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+          const mk = (type, x, y) => {
+            const t = new Touch({identifier: 7, target: el, clientX: x, clientY: y});
+            const act = type === 'touchend' ? [] : [t];
+            return new TouchEvent(type, {bubbles: true, cancelable: true,
+              touches: act, targetTouches: act, changedTouches: [t]});
+          };
+          el.dispatchEvent(mk('touchstart', x0, y0));
+          el.dispatchEvent(mk('touchmove', x0 + args.dx / 2, y0 + args.dy / 2));
+          el.dispatchEvent(mk('touchend', x0 + args.dx, y0 + args.dy));
+        }"""
+        dec_stats = stats
+        page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': -90, 'dy': 4})
+        page.wait_for_timeout(200)
+        ok(page.inner_text('#monthLabel') == '1월' and page.inner_text('#yearLabel') == '2027년',
+           '달력 왼쪽 스와이프 → 다음 달 2027년 1월 (%s %s)' % (page.inner_text('#yearLabel'), page.inner_text('#monthLabel')))
+        ok(page.inner_text('#calYm') == '2027.01', '카드 월 표시 2027.01 (%s)' % page.inner_text('#calYm'))
+        ok(page.locator('#grid .day[data-key="2027-01-01"]').count() == 1, '그리드가 2027년 1월로 바뀜')
+        ok(page.inner_text('#stats').replace('\n', ' ') != dec_stats, '일수 요약도 1월 값으로 바뀜')
+        page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2027-01-15"]', 'dx': 90, 'dy': 0})
+        page.wait_for_timeout(200)
+        ok(page.inner_text('#monthLabel') == '12월' and page.inner_text('#calYm') == '2026.12' and
+           page.inner_text('#stats').replace('\n', ' ') == dec_stats, '달력 오른쪽 스와이프 → 12월로 복귀(요약 포함)')
+        page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': 0, 'dy': -160})
+        page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': -90, 'dy': 80})
+        page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': -20, 'dy': 0})
+        page.wait_for_timeout(200)
+        ok(page.inner_text('#monthLabel') == '12월', '세로·대각선·짧은 이동은 달을 바꾸지 않음')
+
         print('== 새로고침 후 유지')
         page.reload(wait_until='load')
         page.wait_for_timeout(400)
