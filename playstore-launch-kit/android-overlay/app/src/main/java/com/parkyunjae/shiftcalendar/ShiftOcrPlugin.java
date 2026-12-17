@@ -64,6 +64,11 @@ public class ShiftOcrPlugin extends Plugin {
         }
     };
 
+    /** 한국어 인식기 옵션 — ML Kit 16.0.1 은 Builder 로 만든다 */
+    private static KoreanTextRecognizerOptions koreanOptions() {
+        return new KoreanTextRecognizerOptions.Builder().build();
+    }
+
     @PluginMethod
     public void ping(PluginCall call) {
         call.resolve(new JSObject().put("native", true).put("engine", "mlkit-korean"));
@@ -83,7 +88,7 @@ public class ShiftOcrPlugin extends Plugin {
             return;
         }
 
-        final TextRecognizer recognizer = TextRecognition.getClient(KoreanTextRecognizerOptions.DEFAULT_OPTIONS);
+        final TextRecognizer recognizer = TextRecognition.getClient(koreanOptions());
         recognizer
             .process(InputImage.fromBitmap(bitmap, 0))
             .addOnSuccessListener(
@@ -188,7 +193,7 @@ public class ShiftOcrPlugin extends Plugin {
             cropped.add(r);
         }
 
-        final TextRecognizer recognizer = TextRecognition.getClient(KoreanTextRecognizerOptions.DEFAULT_OPTIONS);
+        final TextRecognizer recognizer = TextRecognition.getClient(koreanOptions());
         final JSArray out = new JSArray();
         recognizeCell(call, recognizer, bitmap, cropped, 0, out, targetH, gray, contrast);
     }

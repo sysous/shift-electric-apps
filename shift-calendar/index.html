@@ -2120,6 +2120,8 @@
             ocrS.rot = snap.rot;
             ocrS.tokens = tokens;
             ocrS.geom = g;
+            ocrS.busy = false;
+            ocrSetBusy(false);
             ocrAfterRead(g);
             return;
           }
@@ -2507,7 +2509,27 @@
       if (t.h > H * 0.045) return false;
       return /^[가-힣]{2,4}$/.test(t.s);
     });
-    if (cand.length < 2) return null;
+    if (cand.length < 2) {
+      /* 이름이 글자 하나씩 따로 읽힌 경우 — 같은 줄의 한 글자들을 이어 붙인다 */
+      var lone = tokens.filter(function (t) {
+        if (t.cx >= nameMaxX) return false;
+        if (t.cy <= headerCy + H * 0.005) return false;
+        if (t.h > H * 0.045) return false;
+        return /^[가-힣]$/.test(t.s);
+      });
+      if (lone.length < 4) return null;
+      var lines = ocrBands(lone, Math.max(6, H * 0.012), 'y');
+      cand = [];
+      lines.forEach(function (line) {
+        var parts = line.slice().sort(function (p, q) { return p.cx - q.cx; });
+        var text = parts.map(function (t) { return t.s; }).join('');
+        if (!/^[가-힣]{2,4}$/.test(text)) return;
+        var cx = 0, cy = 0;
+        parts.forEach(function (t) { cx += t.cx; cy += t.cy; });
+        cand.push({ s: text, cx: cx / parts.length, cy: cy / parts.length, h: parts[0].h });
+      });
+      if (cand.length < 2) return null;
+    }
 
     /* 이름은 한 열에 모여 있다 — cx 가 가장 붐비는 묶음을 고른다 */
     var groups = [], sorted = cand.slice().sort(function (p, q) { return p.cx - q.cx; });
