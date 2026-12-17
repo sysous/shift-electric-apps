@@ -2035,7 +2035,7 @@
     return { canvas: cv, w: cv.width, h: cv.height, rot: r, b64: b64 };
   }
 
-  function ocrSnapId(rot) { return ocrS.imgId + '@' + rot + '@1600'; }
+  function ocrSnapId(rot) { return ocrS.imgId + '@' + rot + '@2000'; }
 
   /* ---------- 사진 넣기 · 돌리기 ---------- */
   function ocrLoadFile(file) {
@@ -2105,7 +2105,7 @@
         return;
       }
       var rot = base + order[idx];
-      var snap = ocrSnap(1600, rot);
+      var snap = ocrSnap(2000, rot);
       if (!snap) {
         idx++;
         next();
@@ -2205,7 +2205,7 @@
     store(OCR_NAME_KEY, ocrS.name);
 
     var rects = ocrCellRects(ocrS.geom, idx);
-    var snap = ocrSnap(1600, ocrS.rot);
+    var snap = ocrSnap(2000, ocrS.rot);
     if (!snap) { ocrStatus('사진을 다시 그리지 못했어요. 사진을 새로 넣어 주세요.', true); return; }
 
     ocrS.busy = true;
