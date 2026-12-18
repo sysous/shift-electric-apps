@@ -54,7 +54,7 @@ DEFS = """
 """
 
 
-def phone(shot_key, x, y, w, h, radius=34, frame="#101A18"):
+def phone(shot_key, x, y, w, h, radius=34, frame="#0F131A"):
     """스크린샷을 폰 프레임에 넣는다."""
     return ('<g filter="url(#phone)">'
             '<rect x="%d" y="%d" width="%d" height="%d" rx="%d" fill="%s"/>'
