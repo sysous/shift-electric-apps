@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 위젯 색 — 라이트. values-night/widget_grad_colors.xml 이 다크 값을 덮어쓴다.
+     앱(index.html)의 v1.1.0 팔레트와 같은 값이다. -->
+<resources>
+    <color name="widget_grad_card_bg">#FFFFFF</color>
+    <color name="widget_grad_card_line">#E6E8ED</color>
+    <color name="widget_grad_text">#0B1120</color>
+    <color name="widget_grad_muted">#8B93A3</color>
+    <color name="widget_grad_accent">#3A4DA8</color>
+    <color name="widget_grad_gold">#8A6A32</color>
+    <color name="widget_grad_gold_bg">#F7F2E7</color>
+    <color name="widget_grad_track">#EEF0F5</color>
+    <color name="widget_grad_ok">#2F6B57</color>
+    <color name="widget_grad_warn">#A94742</color>
+</resources>

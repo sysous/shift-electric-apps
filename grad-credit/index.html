@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>졸업까지 · 학점·졸업요건 관리</title>
 <meta name="description" content="학기별 성적을 넣으면 누적 평점과 이수학점, 졸업요건 충족도, 졸업까지 남은 학점과 학기를 한눈에 계산합니다. 회원가입 없이 폰 안에만 저장되고 인터넷 없이도 열립니다.">
-<meta name="theme-color" content="#F5F7F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#070C0B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A0F" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
@@ -19,433 +19,518 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
 <style>
+  /* ══════════════════════════════════════════════════════════
+     v1.1.0 — Quiet Navy 디자인 시스템
+     흰 종이 + 딥 네이비 + 은은한 인디고. 장식은 최소, 여백과
+     숫자 정렬(tabular-nums)로 위계를 만든다.
+     ══════════════════════════════════════════════════════════ */
   :root{
-    --bg:#F4F7F5;
+    --bg:#F6F7F9;
+    --bg-elev:#FFFFFF;
     --surface:#FFFFFF;
-    --surface-2:#F7FAF8;
-    --fill:#EDF2F0;
-    --line:#E2E9E6;
-    --line-2:#D2DCD8;
-    --ink:#0C1917;
-    --ink-2:#52625D;
-    --ink-3:#879792;
-    --brand:#0F766E;
-    --brand-2:#12A594;   /* 그라데이션 짝 */
-    --brand-ink:#0B5A54;
-    --brand-bg:#E1F3EF;
-    --gold:#A8791A;
-    --gold-bg:#FBF2DC;
-    --danger:#B93B27;
-    --danger-bg:#FBE9E5;
-    --violet:#6D5BD0;
-    --violet-bg:#EEEAFB;
-    --shadow:0 1px 2px rgba(12,25,23,.04), 0 14px 32px -26px rgba(12,25,23,.34);
-    --shadow-lg:0 2px 6px rgba(12,25,23,.06), 0 26px 50px -28px rgba(12,25,23,.42);
+    --surface-2:#FAFBFC;
+    --fill:#F1F3F6;
+    --fill-2:#E9ECF1;
+    --line:#E6E8ED;
+    --line-2:#D6DAE1;
+    --ink:#0B1120;
+    --ink-2:#4A5364;
+    --ink-3:#8B93A3;
+    --accent:#3A4DA8;
+    --accent-2:#5A6BD0;
+    --accent-soft:#EEF0FA;
+    --accent-ink:#2C3C8C;
+    --gold:#8A6A32;
+    --gold-soft:#F7F2E7;
+    --danger:#A94742;
+    --danger-soft:#FBEFEE;
+    --ok:#2F6B57;
+    --ok-soft:#ECF4F1;
+    --violet:#5B4B9E;
+    --violet-soft:#F1EEFA;
+    --shadow:0 1px 2px rgba(11,17,32,.045), 0 8px 24px -22px rgba(11,17,32,.35);
+    --shadow-lg:0 2px 6px rgba(11,17,32,.06), 0 22px 44px -30px rgba(11,17,32,.45);
     --sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",Roboto,"Helvetica Neue","Malgun Gothic",system-ui,"Segoe UI",Arial,sans-serif;
     --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-    --r-lg:24px; --r-md:18px; --r-sm:12px;
+    --r-xl:22px; --r-lg:18px; --r-md:14px; --r-sm:10px;
+    --tab-h:64px;
   }
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
-      --bg:#070C0B;
-      --surface:#111917;
-      --surface-2:#0C1312;
-      --fill:#18211F;
-      --line:#212C29;
-      --line-2:#2C3936;
-      --ink:#E9F1EE;
-      --ink-2:#9DABA7;
-      --ink-3:#6E7D79;
-      --brand:#2DD4BF;
-      --brand-2:#5EEAD4;
-      --brand-ink:#7FE6D8;
-      --brand-bg:#0C2B27;
-      --gold:#E7BF62;
-      --gold-bg:#2B2314;
-      --danger:#F09180;
-      --danger-bg:#301713;
-      --violet:#B0A4F5;
-      --violet-bg:#1D1B33;
-      --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -28px rgba(0,0,0,.9);
-      --shadow-lg:0 2px 8px rgba(0,0,0,.5), 0 30px 60px -30px rgba(0,0,0,1);
+      --bg:#080A0F;
+      --bg-elev:#0C0F15;
+      --surface:#0F131A;
+      --surface-2:#0B0E14;
+      --fill:#171B23;
+      --fill-2:#1E232D;
+      --line:#1E232E;
+      --line-2:#2A303C;
+      --ink:#ECEFF4;
+      --ink-2:#A3ABB9;
+      --ink-3:#6E7686;
+      --accent:#A9B4FF;
+      --accent-2:#8B99F5;
+      --accent-soft:#181D31;
+      --accent-ink:#C2CAFF;
+      --gold:#D9BC7F;
+      --gold-soft:#241F15;
+      --danger:#E4958F;
+      --danger-soft:#2A1514;
+      --ok:#8FC7B3;
+      --ok-soft:#12241F;
+      --violet:#B6A8F0;
+      --violet-soft:#1B1830;
+      --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 28px -24px rgba(0,0,0,.9);
+      --shadow-lg:0 2px 8px rgba(0,0,0,.55), 0 26px 54px -32px rgba(0,0,0,1);
     }
   }
   :root[data-theme="light"]{
-    --bg:#F4F7F5; --surface:#FFFFFF; --surface-2:#F7FAF8; --fill:#EDF2F0;
-    --line:#E2E9E6; --line-2:#D2DCD8; --ink:#0C1917; --ink-2:#52625D; --ink-3:#879792;
-    --brand:#0F766E; --brand-2:#12A594; --brand-ink:#0B5A54; --brand-bg:#E1F3EF;
-    --gold:#A8791A; --gold-bg:#FBF2DC; --danger:#B93B27; --danger-bg:#FBE9E5;
-    --violet:#6D5BD0; --violet-bg:#EEEAFB;
+    --bg:#F6F7F9; --bg-elev:#FFFFFF; --surface:#FFFFFF; --surface-2:#FAFBFC;
+    --fill:#F1F3F6; --fill-2:#E9ECF1; --line:#E6E8ED; --line-2:#D6DAE1;
+    --ink:#0B1120; --ink-2:#4A5364; --ink-3:#8B93A3;
+    --accent:#3A4DA8; --accent-2:#5A6BD0; --accent-soft:#EEF0FA; --accent-ink:#2C3C8C;
+    --gold:#8A6A32; --gold-soft:#F7F2E7; --danger:#A94742; --danger-soft:#FBEFEE;
+    --ok:#2F6B57; --ok-soft:#ECF4F1; --violet:#5B4B9E; --violet-soft:#F1EEFA;
+    --shadow:0 1px 2px rgba(11,17,32,.045), 0 8px 24px -22px rgba(11,17,32,.35);
+    --shadow-lg:0 2px 6px rgba(11,17,32,.06), 0 22px 44px -30px rgba(11,17,32,.45);
   }
   :root[data-theme="dark"]{
-    --bg:#070C0B; --surface:#111917; --surface-2:#0C1312; --fill:#18211F;
-    --line:#212C29; --line-2:#2C3936; --ink:#E9F1EE; --ink-2:#9DABA7; --ink-3:#6E7D79;
-    --brand:#2DD4BF; --brand-2:#5EEAD4; --brand-ink:#7FE6D8; --brand-bg:#0C2B27;
-    --gold:#E7BF62; --gold-bg:#2B2314; --danger:#F09180; --danger-bg:#301713;
-    --violet:#B0A4F5; --violet-bg:#1D1B33;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -28px rgba(0,0,0,.9);
-    --shadow-lg:0 2px 8px rgba(0,0,0,.5), 0 30px 60px -30px rgba(0,0,0,1);
+    --bg:#080A0F; --bg-elev:#0C0F15; --surface:#0F131A; --surface-2:#0B0E14;
+    --fill:#171B23; --fill-2:#1E232D; --line:#1E232E; --line-2:#2A303C;
+    --ink:#ECEFF4; --ink-2:#A3ABB9; --ink-3:#6E7686;
+    --accent:#A9B4FF; --accent-2:#8B99F5; --accent-soft:#181D31; --accent-ink:#C2CAFF;
+    --gold:#D9BC7F; --gold-soft:#241F15; --danger:#E4958F; --danger-soft:#2A1514;
+    --ok:#8FC7B3; --ok-soft:#12241F; --violet:#B6A8F0; --violet-soft:#1B1830;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 28px -24px rgba(0,0,0,.9);
+    --shadow-lg:0 2px 8px rgba(0,0,0,.55), 0 26px 54px -32px rgba(0,0,0,1);
   }
-  :root[data-theme="dark"] #toast{background:#E9F1EE; color:#0B1A18}
+
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-  html,body{margin:0; padding:0; height:100%}
+  html,body{margin:0; padding:0; min-height:100%}
+  html{background:var(--bg)}
   body{
     background:var(--bg); color:var(--ink); font-family:var(--sans);
-    font-size:15px; line-height:1.55; letter-spacing:-.01em;
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-    word-break:keep-all; overflow-wrap:anywhere;
+    font-size:15px; line-height:1.55; letter-spacing:-.012em;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility; word-break:keep-all; overflow-wrap:anywhere;
   }
   button, input, select, textarea{font:inherit; color:inherit}
   button{background:none; border:0; padding:0; cursor:pointer}
-  a{color:var(--brand); text-decoration:none}
-  ::selection{background:var(--brand-bg); color:var(--brand-ink)}
+  a{color:var(--accent); text-decoration:none}
+  ::selection{background:var(--accent-soft); color:var(--accent-ink)}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
 
   /* ── 뼈대 ───────────────────────────────────────────── */
-  #app{max-width:520px; margin:0 auto; min-height:100%; position:relative; padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  #app{max-width:500px; margin:0 auto; min-height:100vh; position:relative;
+       padding-bottom:calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
   .topbar{
     position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px;
-    padding:calc(14px + env(safe-area-inset-top)) 18px 12px;
-    background:linear-gradient(180deg, var(--bg) 62%, color-mix(in srgb, var(--bg) 60%, transparent) 100%);
-    backdrop-filter:saturate(1.2) blur(10px);
+    padding:calc(16px + env(safe-area-inset-top)) 20px 10px;
+    background:var(--bg);
+    border-bottom:1px solid transparent;
   }
-  .brandmark{display:flex; align-items:center; gap:9px; min-width:0}
+  .topbar.stuck{border-bottom-color:var(--line)}
+  .brandmark{display:flex; align-items:center; gap:10px; min-width:0}
   .brandmark .seal{
-    width:30px; height:30px; border-radius:10px; flex:none; display:grid; place-items:center;
-    background:linear-gradient(150deg, var(--brand) 0%, var(--brand-2) 100%); color:#fff;
-    box-shadow:0 4px 12px -6px color-mix(in srgb, var(--brand) 70%, transparent);
+    width:32px; height:32px; border-radius:10px; flex:none; display:grid; place-items:center;
+    background:var(--ink); color:var(--bg-elev);
   }
-  .brandmark .seal svg{width:17px; height:17px}
-  .brandmark b{font-size:16px; font-weight:800; letter-spacing:-.035em; white-space:nowrap}
-  .brandmark small{display:block; font-size:10.5px; font-weight:700; color:var(--ink-3); letter-spacing:.01em; margin-top:-1px}
-  .topbar .spacer{flex:1}
+  .brandmark .seal svg{width:18px; height:18px; display:block}
+  .brandmark .bm{min-width:0}
+  .brandmark b{display:block; font-size:15.5px; font-weight:700; letter-spacing:-.045em; white-space:nowrap; line-height:1.15}
+  .brandmark small{display:block; font-size:11px; font-weight:500; color:var(--ink-3); letter-spacing:-.005em; margin-top:2px;
+                   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px}
+  .tb-actions{display:flex; align-items:center; gap:8px; margin-left:auto}
   .iconbtn{
-    width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
-    background:var(--surface); border:1px solid var(--line); color:var(--ink-2); box-shadow:var(--shadow);
+    width:40px; height:40px; border-radius:12px; display:grid; place-items:center;
+    background:var(--surface); border:1px solid var(--line); color:var(--ink-2);
+    box-shadow:var(--shadow); transition:transform .12s ease, background .12s ease;
   }
-  .iconbtn:active{transform:scale(.96)}
-  .iconbtn svg{width:18px; height:18px}
-  main{padding:2px 16px 0}
-  .scr{display:none; animation:fade .22s ease both}
-  .scr.on{display:block}
-  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  .iconbtn:active{transform:scale(.95)}
+  .iconbtn svg{width:19px; height:19px; display:block}
+  main{padding:6px 18px 0}
+  .scr{display:none}
+  .scr.on{display:block; animation:rise .26s cubic-bezier(.22,.9,.24,1) both}
+  @keyframes rise{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:none}}
 
   /* ── 타이포 ─────────────────────────────────────────── */
-  h1,h2,h3{margin:0; letter-spacing:-.035em}
-  .h-sec{font-size:13px; font-weight:800; color:var(--ink-2); margin:22px 2px 10px; display:flex; align-items:center; justify-content:space-between}
-  .h-sec span{font-size:11.5px; font-weight:700; color:var(--ink-3); letter-spacing:0}
+  h1,h2,h3{margin:0; letter-spacing:-.04em}
+  .pagehead{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:10px 1px 16px}
+  .pagehead h1{font-size:25px; font-weight:700; letter-spacing:-.055em; line-height:1.2}
+  .pagehead p{margin:5px 0 0; font-size:12.5px; font-weight:500; color:var(--ink-3); letter-spacing:-.01em}
+  .h-sec{font-size:12px; font-weight:600; color:var(--ink-2); margin:26px 2px 10px;
+         display:flex; align-items:baseline; justify-content:space-between; letter-spacing:.01em}
+  .h-sec span{font-size:11.5px; font-weight:500; color:var(--ink-3); letter-spacing:-.01em}
+  .eyebrow{font-size:10.5px; font-weight:600; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
   .muted{color:var(--ink-3)}
-  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+  .ico{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; flex:none}
+  .ico svg{width:100%; height:100%; display:block}
 
   /* ── 카드 ───────────────────────────────────────────── */
   .card{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-xl);
     padding:18px; box-shadow:var(--shadow);
   }
-  .card + .card{margin-top:12px}
-  .card.tight{padding:14px}
-  .card.flat{box-shadow:none; background:var(--surface-2)}
+  .card + .card{margin-top:10px}
+  .card.tight{padding:14px 16px}
+  .card.plain{box-shadow:none; background:var(--surface-2)}
 
   /* 히어로 */
   .hero{
-    position:relative; overflow:hidden; border-radius:var(--r-lg); padding:20px;
-    border:1px solid var(--line);
-    background:
-      radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--brand) 12%, transparent) 0%, transparent 60%),
-      linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
-    box-shadow:var(--shadow-lg);
+    position:relative; overflow:hidden; border-radius:24px; padding:20px 20px 0;
+    background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-lg);
   }
-  .hero-top{display:flex; align-items:center; gap:6px; justify-content:space-between}
-  .hero-top .eyebrow{font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--ink-3)}
-  .pill{
-    display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800;
-    padding:5px 10px; border-radius:999px; background:var(--brand-bg); color:var(--brand-ink);
-    letter-spacing:-.01em; white-space:nowrap;
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(120% 90% at 100% 0%, var(--accent-soft) 0%, transparent 62%);
+    opacity:.85;
   }
-  .pill.gold{background:var(--gold-bg); color:var(--gold)}
-  .pill.soft{background:var(--fill); color:var(--ink-2)}
-  .hero-body{display:flex; align-items:center; gap:16px; margin-top:14px}
-  .ringwrap{position:relative; width:118px; height:118px; flex:none}
-  .ring{width:118px; height:118px; transform:rotate(-90deg); overflow:visible}
-  .ring circle{fill:none; stroke-width:9; stroke-linecap:round}
-  .ring .bg{stroke:var(--fill)}
-  .ring .fg{stroke:url(#gr); transition:stroke-dashoffset .7s cubic-bezier(.2,.9,.2,1)}
-  .ringtxt{
-    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; gap:1px;
+  .hero > *{position:relative; z-index:1}
+  .hero-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .badge{
+    display:inline-flex; align-items:center; gap:5px; height:24px; padding:0 9px; border-radius:7px;
+    font-size:11px; font-weight:600; letter-spacing:-.015em; white-space:nowrap;
+    background:var(--fill); color:var(--ink-2);
   }
-  .ringtxt b{font-size:25px; font-weight:800; letter-spacing:-.05em; line-height:1}
-  .ringtxt b i{font-style:normal; font-size:13px; font-weight:800; margin-left:1px}
-  .ringtxt small{font-size:10.5px; font-weight:700; color:var(--ink-3)}
+  .badge.gold{background:var(--gold-soft); color:var(--gold)}
+  .badge.accent{background:var(--accent-soft); color:var(--accent-ink)}
+  .badge .num{font-weight:700}
+  .hero-main{display:flex; align-items:center; gap:18px; margin-top:16px}
+  .ringwrap{position:relative; width:112px; height:112px; flex:none}
+  .ring{width:112px; height:112px; transform:rotate(-90deg); overflow:visible; display:block}
+  .ring circle{fill:none; stroke-width:7; stroke-linecap:round}
+  .ring .bg{stroke:var(--fill-2)}
+  .ring .fg{stroke:var(--accent); transition:stroke-dashoffset .8s cubic-bezier(.2,.9,.2,1)}
+  .ringtxt{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px}
+  .ringtxt b{font-size:23px; font-weight:700; letter-spacing:-.055em; line-height:1; font-variant-numeric:tabular-nums}
+  .ringtxt b i{font-style:normal; font-size:11px; font-weight:600; margin-left:1px; color:var(--ink-3)}
+  .ringtxt small{font-size:10.5px; font-weight:500; color:var(--ink-3); letter-spacing:-.01em}
   .hero-copy{min-width:0; flex:1}
-  .hero-copy .big{font-size:17px; font-weight:800; letter-spacing:-.035em; line-height:1.35}
-  .hero-copy .big em{font-style:normal; color:var(--brand)}
-  .hero-copy p{margin:6px 0 0; font-size:12.5px; color:var(--ink-2); line-height:1.6}
-  .hero-copy .lines{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .hero-title{font-size:19px; font-weight:700; letter-spacing:-.05em; line-height:1.35}
+  .hero-title em{font-style:normal; color:var(--accent)}
+  .hero-copy p{margin:7px 0 0; font-size:12px; font-weight:500; color:var(--ink-2); line-height:1.6}
+  .hero-foot{display:flex; margin:18px -20px 0; border-top:1px solid var(--line)}
+  .hero-foot div{flex:1; padding:13px 6px 15px; text-align:center; position:relative}
+  .hero-foot div + div::before{content:""; position:absolute; left:0; top:14px; bottom:14px; width:1px; background:var(--line)}
+  .hero-foot span{display:block; font-size:10.5px; font-weight:500; color:var(--ink-3); letter-spacing:-.01em}
+  .hero-foot b{display:block; margin-top:3px; font-size:16px; font-weight:700; letter-spacing:-.045em; font-variant-numeric:tabular-nums}
+  .hero-foot b small{font-size:10.5px; font-weight:500; color:var(--ink-3); margin-left:1px; letter-spacing:0}
 
-  /* 지표 타일 */
-  .tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px}
-  .tile{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md);
-    padding:12px 11px; box-shadow:var(--shadow); min-width:0;
-  }
-  .tile .k{font-size:10.5px; font-weight:800; color:var(--ink-3); letter-spacing:.02em; white-space:nowrap}
-  .tile .v{font-size:18px; font-weight:800; letter-spacing:-.045em; margin-top:5px; line-height:1.15}
-  .tile .v small{font-size:11px; font-weight:700; color:var(--ink-3); letter-spacing:0; margin-left:2px}
-  .tile .d{font-size:10.5px; font-weight:700; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  /* 지표 */
+  .metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:0; background:var(--surface);
+           border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow); overflow:hidden}
+  .metric{padding:13px 12px 14px; position:relative; min-width:0}
+  .metric + .metric::before{content:""; position:absolute; left:0; top:12px; bottom:12px; width:1px; background:var(--line)}
+  .metric .k{font-size:10.5px; font-weight:500; color:var(--ink-3); letter-spacing:-.01em; white-space:nowrap}
+  .metric .v{margin-top:4px; font-size:18px; font-weight:700; letter-spacing:-.05em; line-height:1.15; font-variant-numeric:tabular-nums}
+  .metric .v small{font-size:10.5px; font-weight:500; color:var(--ink-3); margin-left:2px; letter-spacing:0}
+  .metric .d{font-size:10.5px; font-weight:500; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 
   /* 진행 바 */
-  .bar{height:8px; border-radius:999px; background:var(--fill); overflow:hidden; display:flex}
-  .bar > i{display:block; height:100%; background:linear-gradient(90deg, var(--brand) 0%, var(--brand-2) 100%); border-radius:999px; transition:width .5s ease}
-  .bar.thin{height:6px}
+  .bar{height:6px; border-radius:999px; background:var(--fill); overflow:hidden; display:flex}
+  .bar > i{display:block; height:100%; border-radius:999px; background:var(--accent); transition:width .55s cubic-bezier(.2,.9,.2,1)}
+  .bar.thin{height:4px}
+  .bar.muted > i{background:var(--ink-3)}
 
-  .reqrow{padding:12px 2px; display:flex; flex-direction:column; gap:7px}
+  /* 요건 행 */
+  .reqrow{padding:12px 0; display:flex; flex-direction:column; gap:8px}
   .reqrow + .reqrow{border-top:1px solid var(--line)}
-  .reqrow .top{display:flex; align-items:center; gap:8px}
-  .reqrow .name{font-size:13.5px; font-weight:800; letter-spacing:-.02em; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .reqrow .val{font-size:12px; font-weight:800; color:var(--ink-2); margin-left:auto; white-space:nowrap}
-  .reqrow .val b{color:var(--ink)}
-  .reqrow .val i{font-style:normal; color:var(--ink-3); font-weight:700}
-  .dot{width:7px; height:7px; border-radius:999px; flex:none}
-  .statechip{font-size:10px; font-weight:800; padding:3px 7px; border-radius:999px; background:var(--fill); color:var(--ink-2); white-space:nowrap}
-  .statechip.ok{background:var(--brand-bg); color:var(--brand-ink)}
-  .statechip.near{background:var(--gold-bg); color:var(--gold)}
-  .statechip.no{background:var(--danger-bg); color:var(--danger)}
+  .reqrow .top{display:flex; align-items:center; gap:8px; min-height:20px}
+  .reqrow .name{font-size:13.5px; font-weight:600; letter-spacing:-.025em; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .reqrow .val{font-size:12px; font-weight:600; color:var(--ink-2); margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .reqrow .val b{color:var(--ink); font-weight:700}
+  .reqrow .val i{font-style:normal; color:var(--ink-3); font-weight:500}
+  .dot{width:6px; height:6px; border-radius:999px; flex:none}
+  .statechip{font-size:10.5px; font-weight:600; padding:2px 7px; border-radius:6px; background:var(--fill); color:var(--ink-2); white-space:nowrap}
+  .statechip.ok{background:var(--ok-soft); color:var(--ok)}
+  .statechip.near{background:var(--gold-soft); color:var(--gold)}
+  .statechip.no{background:var(--danger-soft); color:var(--danger)}
 
   /* 목록 */
   .list{display:flex; flex-direction:column}
   .item{
-    display:flex; align-items:center; gap:11px; padding:12px 0; width:100%; text-align:left;
-    border-top:1px solid var(--line);
+    display:flex; align-items:center; gap:12px; padding:12px 0; width:100%; text-align:left;
+    border-top:1px solid var(--line); min-height:52px;
   }
-  .item:first-child{border-top:0; padding-top:4px}
-  .item:active .it-name{color:var(--brand)}
+  .item:first-child{border-top:0; padding-top:2px}
+  .item:last-child{padding-bottom:2px}
+  .item:active .it-name{color:var(--accent)}
   .it-main{flex:1; min-width:0}
-  .it-name{font-size:14px; font-weight:750; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .it-sub{font-size:11.5px; color:var(--ink-3); font-weight:600; margin-top:2px; display:flex; gap:6px; align-items:center; flex-wrap:wrap}
-  .it-sub .sep{width:2px; height:2px; border-radius:2px; background:var(--ink-3); opacity:.7}
+  .it-name{font-size:14px; font-weight:600; letter-spacing:-.025em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.35}
+  .it-sub{font-size:11.5px; color:var(--ink-3); font-weight:500; margin-top:3px; display:flex; gap:7px; align-items:center; flex-wrap:wrap}
+  .it-sub .sep{width:2px; height:2px; border-radius:2px; background:var(--ink-3); opacity:.6}
   .grade{
-    font-family:var(--mono); font-size:12.5px; font-weight:800; letter-spacing:-.02em;
-    min-width:40px; text-align:center; padding:5px 8px; border-radius:9px;
-    background:var(--fill); color:var(--ink-2); flex:none;
+    font-family:var(--mono); font-size:12.5px; font-weight:700; letter-spacing:-.02em;
+    min-width:38px; text-align:right; padding:2px 0; color:var(--ink-2); flex:none; font-variant-numeric:tabular-nums;
   }
-  .grade.hi{background:var(--brand-bg); color:var(--brand-ink)}
-  .grade.mid{background:var(--gold-bg); color:var(--gold)}
-  .grade.low{background:var(--danger-bg); color:var(--danger)}
+  .grade.hi{color:var(--accent-ink)}
+  .grade.mid{color:var(--gold)}
+  .grade.low{color:var(--danger)}
+  .grade.none{color:var(--ink-3)}
 
-  .semhead{display:flex; align-items:baseline; gap:8px; padding:14px 2px 6px; border-top:1px solid var(--line); margin-top:6px}
-  .semhead:first-child{border-top:0; margin-top:0; padding-top:0}
-  .semhead b{font-size:14.5px; font-weight:800; letter-spacing:-.03em}
-  .semhead span{font-size:11.5px; font-weight:700; color:var(--ink-3); margin-left:auto; white-space:nowrap}
-  .semhead .sp{font-size:11.5px; font-weight:800; color:var(--brand-ink); background:var(--brand-bg); padding:2px 7px; border-radius:7px}
+  .semhead{display:flex; align-items:baseline; gap:8px; padding:16px 2px 7px; margin-top:4px}
+  .semhead:first-child{padding-top:0}
+  .semhead b{font-size:14px; font-weight:700; letter-spacing:-.035em}
+  .semhead .sp{font-size:11.5px; font-weight:700; color:var(--accent-ink); background:var(--accent-soft); padding:2px 7px; border-radius:6px; font-variant-numeric:tabular-nums}
+  .semhead span{font-size:11.5px; font-weight:500; color:var(--ink-3); margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums}
 
   /* 버튼 */
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:7px;
-    height:46px; padding:0 18px; border-radius:14px; font-size:14px; font-weight:800; letter-spacing:-.02em;
+    height:46px; padding:0 18px; border-radius:13px; font-size:14px; font-weight:600; letter-spacing:-.03em;
     background:var(--fill); color:var(--ink); border:1px solid transparent;
+    transition:transform .12s ease, opacity .12s ease;
   }
-  .btn:active{transform:scale(.985)}
-  .btn.primary{background:linear-gradient(160deg, var(--brand) 0%, var(--brand-2) 100%); color:#fff; box-shadow:0 10px 22px -14px color-mix(in srgb, var(--brand) 80%, transparent)}
+  .btn:active{transform:scale(.985); opacity:.92}
+  .btn .ico{width:18px; height:18px}
+  .btn.primary{background:var(--ink); color:var(--bg-elev); box-shadow:var(--shadow)}
   .btn.ghost{background:var(--surface); border-color:var(--line-2); color:var(--ink)}
-  .btn.sm{height:38px; padding:0 13px; font-size:12.5px; border-radius:11px}
+  .btn.sm{height:36px; padding:0 12px; font-size:12.5px; border-radius:10px; gap:5px}
+  .btn.sm .ico{width:15px; height:15px}
   .btn.block{display:flex; width:100%}
-  .btn.danger{background:var(--danger-bg); color:var(--danger)}
-  .btn svg{width:16px; height:16px}
+  .btn.danger{background:var(--danger-soft); color:var(--danger)}
   .rowbtns{display:flex; gap:8px}
   .rowbtns > *{flex:1}
 
-  .quick{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+  .quick{display:grid; grid-template-columns:1fr 1fr; gap:9px}
   .quick button{
-    display:flex; align-items:center; gap:10px; padding:13px 12px; border-radius:var(--r-md);
+    display:flex; align-items:center; gap:11px; padding:13px 14px; border-radius:var(--r-lg);
     background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); text-align:left;
+    transition:transform .12s ease;
   }
   .quick button:active{transform:scale(.985)}
-  .quick .qi{width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:var(--brand-bg); color:var(--brand-ink); flex:none}
-  .quick .qi svg{width:16px; height:16px}
-  .quick b{font-size:12.5px; font-weight:800; letter-spacing:-.02em; display:block}
-  .quick small{font-size:10.5px; color:var(--ink-3); font-weight:700; display:block; margin-top:1px}
+  .quick .qi{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-ink); flex:none}
+  .quick .qi svg{width:17px; height:17px; display:block}
+  .quick b{font-size:12.5px; font-weight:600; letter-spacing:-.03em; display:block; line-height:1.25}
+  .quick small{font-size:10.5px; color:var(--ink-3); font-weight:500; display:block; margin-top:2px}
 
   /* 빈 상태 */
-  .empty{text-align:center; padding:26px 10px 20px}
-  .empty .ic{width:56px; height:56px; border-radius:18px; margin:0 auto 12px; display:grid; place-items:center; background:var(--fill); color:var(--ink-3)}
-  .empty .ic svg{width:26px; height:26px}
-  .empty b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.02em}
-  .empty p{margin:6px auto 0; max-width:290px; font-size:12.5px; color:var(--ink-3); line-height:1.6}
-  .empty .btn{margin-top:14px}
+  .empty{text-align:center; padding:26px 10px 22px}
+  .empty .ic{width:52px; height:52px; border-radius:16px; margin:0 auto 12px; display:grid; place-items:center; background:var(--fill); color:var(--ink-3)}
+  .empty .ic svg{width:24px; height:24px}
+  .empty b{display:block; font-size:14px; font-weight:600; letter-spacing:-.03em}
+  .empty p{margin:7px auto 0; max-width:290px; font-size:12.5px; color:var(--ink-3); line-height:1.65; font-weight:500}
+  .empty .btn{margin-top:16px}
 
   /* 입력 */
-  .field{display:flex; flex-direction:column; gap:6px; margin-top:12px}
-  .field > label{font-size:11.5px; font-weight:800; color:var(--ink-2); letter-spacing:.01em}
+  .field{display:flex; flex-direction:column; gap:7px; margin-top:13px}
+  .field > label{font-size:11.5px; font-weight:600; color:var(--ink-2); letter-spacing:-.01em}
   .input, select.input, textarea.input{
-    width:100%; height:46px; border-radius:13px; border:1px solid var(--line-2);
-    background:var(--surface-2); padding:0 13px; font-size:14px; font-weight:650; letter-spacing:-.01em;
-    appearance:none; outline:none; transition:border-color .15s, box-shadow .15s;
+    width:100%; height:46px; border-radius:12px; border:1px solid var(--line-2);
+    background:var(--surface-2); padding:0 13px; font-size:14px; font-weight:500; letter-spacing:-.01em;
+    appearance:none; outline:none; transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
   }
   textarea.input{height:auto; min-height:74px; padding:11px 13px; resize:vertical; line-height:1.55}
   select.input{
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23879792' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B93A3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
     background-repeat:no-repeat; background-position:right 12px center; background-size:17px; padding-right:36px;
   }
-  .input:focus{border-color:var(--brand); box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent)}
-  .hint{font-size:11px; color:var(--ink-3); font-weight:650; line-height:1.5}
-  .seg{display:flex; gap:4px; padding:4px; background:var(--fill); border-radius:13px}
+  .input:focus{border-color:var(--accent); background:var(--surface); box-shadow:0 0 0 3px var(--accent-soft)}
+  .hint{font-size:11px; color:var(--ink-3); font-weight:500; line-height:1.55}
+  .seg{display:flex; gap:3px; padding:3px; background:var(--fill); border-radius:11px}
   .seg button{
-    flex:1; height:38px; border-radius:10px; font-size:12.5px; font-weight:800; color:var(--ink-2);
-    letter-spacing:-.01em;
+    flex:1; height:36px; border-radius:9px; font-size:12.5px; font-weight:600; color:var(--ink-2);
+    letter-spacing:-.02em; white-space:nowrap;
   }
-  .seg button.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.1)}
-  .switch{display:flex; align-items:center; gap:10px; padding:12px 0; width:100%; text-align:left}
-  .switch .sw{
-    width:44px; height:26px; border-radius:999px; background:var(--line-2); position:relative; flex:none; transition:background .18s;
-  }
-  .switch .sw::after{
-    content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:999px;
-    background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .18s;
-  }
-  .switch.on .sw{background:var(--brand)}
-  .switch.on .sw::after{transform:translateX(18px)}
+  .seg button.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(11,17,32,.1)}
+  .switch{display:flex; align-items:center; gap:12px; padding:13px 0; width:100%; text-align:left}
+  .switch .sw{width:42px; height:25px; border-radius:999px; background:var(--line-2); position:relative; flex:none; transition:background .18s}
+  .switch .sw::after{content:""; position:absolute; top:3px; left:3px; width:19px; height:19px; border-radius:999px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.22); transition:transform .18s}
+  .switch.on .sw{background:var(--accent)}
+  .switch.on .sw::after{transform:translateX(17px)}
   .switch .st{flex:1; min-width:0}
-  .switch .st b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
-  .switch .st small{display:block; font-size:11px; color:var(--ink-3); font-weight:600; margin-top:1px}
+  .switch .st b{display:block; font-size:13.5px; font-weight:600; letter-spacing:-.025em}
+  .switch .st small{display:block; font-size:11px; color:var(--ink-3); font-weight:500; margin-top:2px; line-height:1.45}
 
   /* 요건 카드 */
-  .reqcard{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:14px; box-shadow:var(--shadow)}
+  .reqcard{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:15px 16px; box-shadow:var(--shadow)}
   .reqcard + .reqcard{margin-top:9px}
-  .reqcard .rt{display:flex; align-items:center; gap:8px}
-  .reqcard .rt b{font-size:14px; font-weight:800; letter-spacing:-.025em}
-  .reqcard .rt .edit{margin-left:auto; color:var(--ink-3); font-size:11.5px; font-weight:800; padding:5px 9px; border-radius:9px; background:var(--fill)}
-  .reqcard .rmeta{display:flex; align-items:baseline; gap:6px; margin:9px 0 8px}
-  .reqcard .rmeta b{font-size:20px; font-weight:800; letter-spacing:-.045em}
-  .reqcard .rmeta i{font-style:normal; font-size:12px; font-weight:700; color:var(--ink-3)}
-  .reqcard .rmeta .rem{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--gold)}
+  .reqcard .rt{display:flex; align-items:center; gap:8px; min-height:22px}
+  .reqcard .rt b{font-size:13.5px; font-weight:600; letter-spacing:-.025em}
+  .reqcard .rt .edit{margin-left:auto; color:var(--ink-3); font-size:11px; font-weight:600; padding:4px 8px; border-radius:7px; background:var(--fill)}
+  .reqcard .rmeta{display:flex; align-items:baseline; gap:6px; margin:10px 0 9px}
+  .reqcard .rmeta b{font-size:21px; font-weight:700; letter-spacing:-.05em; font-variant-numeric:tabular-nums}
+  .reqcard .rmeta i{font-style:normal; font-size:12px; font-weight:500; color:var(--ink-3)}
+  .reqcard .rmeta .rem{margin-left:auto; font-size:11.5px; font-weight:600; color:var(--gold)}
 
   /* 설정 리스트 */
-  .setcard{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:4px 14px; box-shadow:var(--shadow)}
-  .setrow{display:flex; align-items:center; gap:12px; padding:14px 0; width:100%; text-align:left; border-top:1px solid var(--line)}
+  .setcard{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:2px 14px; box-shadow:var(--shadow)}
+  .setrow{display:flex; align-items:center; gap:12px; padding:14px 0; width:100%; text-align:left; border-top:1px solid var(--line); min-height:56px}
   .setrow:first-child{border-top:0}
+  .setrow.static{cursor:default}
+  .setrow .si{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:var(--fill); color:var(--ink-2); flex:none}
+  .setrow .si svg{width:17px; height:17px; display:block}
   .setrow .st{flex:1; min-width:0}
-  .setrow .st b{display:block; font-size:13.5px; font-weight:750; letter-spacing:-.02em}
-  .setrow .st small{display:block; font-size:11px; color:var(--ink-3); font-weight:600; margin-top:2px}
-  .setrow .go{color:var(--ink-3); font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:4px; white-space:nowrap}
-  .setrow .go svg{width:14px; height:14px}
+  .setrow .st b{display:block; font-size:13.5px; font-weight:600; letter-spacing:-.025em}
+  .setrow .st small{display:block; font-size:11px; color:var(--ink-3); font-weight:500; margin-top:2px; line-height:1.45}
+  .setrow .go{color:var(--ink-3); font-size:12px; font-weight:600; display:inline-flex; align-items:center; gap:3px; white-space:nowrap}
+  .setrow .go svg{width:14px; height:14px; display:block}
+  .setrow .go.danger{color:var(--danger)}
 
   /* 탭바 */
   .tabbar{
-    position:fixed; left:0; right:0; bottom:0; z-index:40;
-    display:flex; justify-content:center;
-    padding:0 10px calc(8px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 86%, transparent) 34%, var(--bg) 70%);
+    position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; justify-content:center;
+    padding:0 12px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg, transparent 0%, var(--bg) 56%);
     pointer-events:none;
   }
   .tabinner{
-    pointer-events:auto; width:100%; max-width:500px; display:flex; gap:2px;
-    background:color-mix(in srgb, var(--surface) 88%, transparent);
-    border:1px solid var(--line); border-radius:20px; padding:7px 6px;
-    box-shadow:var(--shadow-lg); backdrop-filter:saturate(1.4) blur(14px);
+    pointer-events:auto; width:100%; max-width:476px; display:flex; align-items:stretch; gap:0;
+    background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    padding:6px 4px; box-shadow:var(--shadow-lg);
   }
   .tab{
-    flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 2px 4px;
-    border-radius:14px; color:var(--ink-3); font-size:10px; font-weight:800; letter-spacing:-.01em;
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    padding:5px 0 3px; border-radius:12px; color:var(--ink-3); font-size:10px; font-weight:600; letter-spacing:-.01em;
+    min-height:48px;
   }
-  .tab svg{width:21px; height:21px}
-  .tab.on{color:var(--brand-ink); background:var(--brand-bg)}
+  .tab .ico{width:21px; height:21px}
+  .tab.on{color:var(--accent-ink)}
+  .tab.on .ico{color:var(--accent)}
   .tab:active{transform:scale(.97)}
 
   /* 시트 */
   .backdrop{
-    position:fixed; inset:0; z-index:60; background:rgba(6,14,13,.42);
-    backdrop-filter:blur(3px); display:none; align-items:flex-end; justify-content:center;
+    position:fixed; inset:0; z-index:60; background:rgba(8,12,20,.42);
+    backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+    display:none; align-items:flex-end; justify-content:center;
   }
   .backdrop.on{display:flex; animation:fadein .16s ease}
   @keyframes fadein{from{opacity:0} to{opacity:1}}
   .sheet{
-    width:100%; max-width:520px; max-height:90vh; overflow:auto; overscroll-behavior:contain;
-    background:var(--surface); border-radius:26px 26px 0 0; border:1px solid var(--line); border-bottom:0;
-    padding:8px 18px calc(20px + env(safe-area-inset-bottom)); box-shadow:var(--shadow-lg);
-    animation:up .24s cubic-bezier(.2,.9,.2,1) both;
+    width:100%; max-width:500px; max-height:90vh; overflow:auto; overscroll-behavior:contain;
+    background:var(--surface); border-radius:24px 24px 0 0; border:1px solid var(--line); border-bottom:0;
+    padding:8px 20px calc(22px + env(safe-area-inset-bottom)); box-shadow:var(--shadow-lg);
+    animation:up .26s cubic-bezier(.2,.9,.2,1) both;
   }
-  @keyframes up{from{transform:translateY(30px)} to{transform:none}}
-  .sheet .grab{width:38px; height:4px; border-radius:999px; background:var(--line-2); margin:6px auto 10px}
-  .sheet h3{font-size:17px; font-weight:800; letter-spacing:-.035em}
-  .sheet .sub{font-size:12px; color:var(--ink-3); font-weight:650; margin-top:4px; line-height:1.5}
-  .sheet .foot{display:flex; gap:8px; margin-top:18px}
+  @keyframes up{from{transform:translateY(28px)} to{transform:none}}
+  .sheet .grab{width:36px; height:4px; border-radius:999px; background:var(--line-2); margin:6px auto 12px}
+  .sheet h3{font-size:18px; font-weight:700; letter-spacing:-.04em}
+  .sheet .sub{font-size:12px; color:var(--ink-3); font-weight:500; margin-top:5px; line-height:1.55}
+  .sheet .foot{display:flex; gap:8px; margin-top:20px}
   .sheet .foot > *{flex:1}
 
   /* 토스트 */
   #toast{
-    position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px);
-    z-index:80; background:#0C1917; color:#F2F8F6; font-size:12.5px; font-weight:750; letter-spacing:-.01em;
-    padding:11px 16px; border-radius:14px; box-shadow:0 18px 40px -20px rgba(0,0,0,.7);
+    position:fixed; left:50%; bottom:calc(88px + env(safe-area-inset-bottom)); transform:translate(-50%, 14px);
+    z-index:80; background:var(--ink); color:var(--bg-elev); font-size:12.5px; font-weight:600; letter-spacing:-.01em;
+    padding:11px 16px; border-radius:12px; box-shadow:0 18px 40px -20px rgba(0,0,0,.55);
     opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; max-width:86vw; text-align:center;
   }
   #toast.on{opacity:1; transform:translate(-50%, 0)}
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]) #toast{background:#E9F1EE; color:#0B1A18}
-  }
+  :root[data-theme="dark"] #toast{background:var(--ink); color:#0B1120}
 
   /* 온보딩 */
   #onboard{
-    position:fixed; inset:0; z-index:70; display:none; overflow:auto;
-    background:var(--bg); padding:calc(26px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));
+    position:fixed; inset:0; z-index:70; display:none; overflow:auto; background:var(--bg);
+    padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
   }
-  #onboard.on{display:block; animation:fade .25s ease}
-  .obwrap{max-width:440px; margin:0 auto; min-height:100%; display:flex; flex-direction:column}
+  #onboard.on{display:block; animation:fadein .24s ease}
+  .obwrap{max-width:430px; margin:0 auto; min-height:100%; display:flex; flex-direction:column}
   .obseal{
-    width:62px; height:62px; border-radius:20px; display:grid; place-items:center; color:#fff;
-    background:linear-gradient(150deg, var(--brand) 0%, var(--brand-2) 100%);
-    box-shadow:0 18px 36px -20px color-mix(in srgb, var(--brand) 80%, transparent);
+    width:56px; height:56px; border-radius:16px; display:grid; place-items:center;
+    background:var(--ink); color:var(--bg-elev);
   }
-  .obseal svg{width:32px; height:32px}
-  .ob h1{font-size:27px; font-weight:800; letter-spacing:-.05em; line-height:1.25; margin-top:18px}
-  .ob p{font-size:13.5px; color:var(--ink-2); line-height:1.65; margin:10px 0 0}
-  .ob .steps{display:flex; gap:5px; margin:20px 0 4px}
-  .ob .steps i{height:4px; border-radius:999px; background:var(--line-2); flex:1}
-  .ob .steps i.on{background:var(--brand)}
-  .oblabel{font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--ink-3); margin-top:22px}
+  .obseal svg{width:28px; height:28px; display:block}
+  .ob h1{font-size:26px; font-weight:700; letter-spacing:-.055em; line-height:1.28; margin-top:20px}
+  .ob p{font-size:13.5px; color:var(--ink-2); line-height:1.7; margin:11px 0 0; font-weight:500}
+  .ob .steps{display:flex; gap:5px; margin:24px 0 4px}
+  .ob .steps i{height:3px; border-radius:999px; background:var(--line-2); flex:1; transition:background .2s}
+  .ob .steps i.on{background:var(--accent)}
+  .oblabel{font-size:10.5px; font-weight:600; letter-spacing:.14em; color:var(--ink-3); margin-top:24px}
   .ob .grow{flex:1}
-  .ob .foot{display:flex; gap:8px; margin-top:26px}
+  .ob .foot{display:flex; gap:8px; margin-top:28px}
   .ob .foot .btn{flex:1}
-  .obcard{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px; box-shadow:var(--shadow); margin-top:18px}
-  .oblist{display:flex; flex-direction:column; gap:11px; margin-top:14px}
-  .oblist div{display:flex; gap:10px; align-items:flex-start; font-size:12.5px; color:var(--ink-2); line-height:1.5; font-weight:600}
-  .oblist svg{width:17px; height:17px; color:var(--brand); flex:none; margin-top:1px}
+  .oblist{display:flex; flex-direction:column; gap:12px; margin-top:20px}
+  .oblist div{display:flex; gap:10px; align-items:flex-start; font-size:12.5px; color:var(--ink-2); line-height:1.55; font-weight:500}
+  .oblist svg{width:16px; height:16px; color:var(--accent); flex:none; margin-top:2px}
   .kbd{font-family:var(--mono); font-size:11px; background:var(--fill); padding:1px 5px; border-radius:5px; color:var(--ink-2)}
 
   /* 유틸 */
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:9px}
   .stack{display:flex; flex-direction:column; gap:10px}
   .between{display:flex; align-items:center; justify-content:space-between; gap:10px}
-  .kv{display:flex; align-items:baseline; gap:6px}
-  .kv b{font-size:15px; font-weight:800; letter-spacing:-.03em}
-  .kv span{font-size:11.5px; color:var(--ink-3); font-weight:700}
-  .divider{height:1px; background:var(--line); margin:12px 0}
+  .divider{height:1px; background:var(--line); margin:13px 0}
   .note{
-    display:flex; gap:9px; padding:12px 13px; border-radius:14px; background:var(--surface-2);
-    border:1px solid var(--line); font-size:11.5px; color:var(--ink-2); line-height:1.55; font-weight:600;
+    display:flex; gap:9px; padding:12px 13px; border-radius:12px; background:var(--surface-2);
+    border:1px solid var(--line); font-size:11.5px; color:var(--ink-2); line-height:1.6; font-weight:500;
   }
-  .note svg{width:15px; height:15px; flex:none; margin-top:1px; color:var(--ink-3)}
-  .note.warn{background:var(--gold-bg); border-color:transparent; color:var(--gold)}
-  .note.warn svg{color:var(--gold)}
+  .note .ico{width:16px; height:16px; margin-top:1px; color:var(--ink-3)}
+  .note.warn{background:var(--gold-soft); border-color:transparent; color:var(--gold)}
+  .note.warn .ico{color:var(--gold)}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+  /* ── 성적 흐름 그래프 ───────────────────────────────── */
+  .chartcard{padding:18px 14px 12px; overflow:visible}
+  .chart-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:0 4px}
+  .chart-head h2{font-size:14.5px; font-weight:700; letter-spacing:-.035em}
+  .chart-head p{margin:3px 0 0; font-size:11px; font-weight:500; color:var(--ink-3)}
+  .legend{display:flex; gap:10px; padding-top:2px}
+  .legend span{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:500; color:var(--ink-3); white-space:nowrap}
+  .legend i{width:7px; height:7px; border-radius:999px; display:block}
+  .legend .l-all i{background:var(--accent)}
+  .legend .l-major i{background:var(--gold)}
+  .chartwrap{position:relative; margin:8px -2px 0}
+  .chartwrap svg{display:block; width:100%; height:auto; overflow:visible; touch-action:manipulation}
+  .chartwrap .gridline{stroke:var(--line); stroke-width:1}
+  .chartwrap .gridline.base{stroke:var(--line-2)}
+  .chartwrap .axis{fill:var(--ink-3); font-size:8.5px; font-weight:500; font-variant-numeric:tabular-nums}
+  .chartwrap .xlab{fill:var(--ink-3); font-size:8.5px; font-weight:500}
+  .chartwrap .xlab.on{fill:var(--ink); font-weight:700}
+  .chartwrap .target{stroke:var(--ink-3); stroke-width:1; stroke-dasharray:3 4; opacity:.55}
+  .chartwrap .guide{stroke:var(--accent); stroke-width:1; stroke-dasharray:2 4; opacity:.32}
+  .chartwrap .targetlab{fill:var(--ink-3); font-size:8px; font-weight:500}
+  .chartwrap .line-all{fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  .chartwrap .line-major{fill:none; stroke:var(--gold); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; opacity:.9}
+  .chartwrap .pt-hit{fill:transparent; cursor:pointer}
+  .chartwrap .pt-all{fill:var(--surface); stroke:var(--accent); stroke-width:2}
+  .chartwrap .pt-major{fill:var(--surface); stroke:var(--gold); stroke-width:1.8}
+  .chartwrap .pt-all.sel{fill:var(--accent); stroke:var(--surface); stroke-width:2.5}
+  .chartwrap .pt-major.sel{fill:var(--gold); stroke:var(--surface); stroke-width:2.2}
+  .chartread{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-height:34px;
+    margin:10px 4px 0; padding:6px 10px; border-radius:10px; background:var(--surface-2);
+    border:1px solid transparent; font-size:10.5px; font-weight:500; color:var(--ink-3);
+  }
+  .chartread.on{border-color:var(--line); color:var(--ink-2)}
+  .chartread .when{font-size:11px; font-weight:700; color:var(--ink); letter-spacing:-.02em}
+  .chartread .it{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+  .chartread .it i{width:6px; height:6px; border-radius:999px; display:block}
+  .chartread .it i.all{background:var(--accent)}
+  .chartread .it i.major{background:var(--gold)}
+  .chartread .it b{font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; font-size:11px}
+  .chartread .dotsep{width:2px; height:2px; border-radius:2px; background:var(--ink-3); opacity:.55}
+  .chartfoot{display:flex; align-items:center; justify-content:space-between; padding:6px 4px 0; gap:8px}
+  .chartfoot span{font-size:10.5px; font-weight:500; color:var(--ink-3); line-height:1.45}
+  .chartfoot b{font-weight:600; color:var(--ink-2)}
+  .chart-empty{padding:26px 8px 20px; text-align:center}
+  .chart-empty b{display:block; font-size:13px; font-weight:600}
+  .chart-empty p{margin:5px 0 0; font-size:11.5px; color:var(--ink-3); font-weight:500; line-height:1.55}
+
   @media (min-width:560px){
     #app{border-left:1px solid var(--line); border-right:1px solid var(--line); background:var(--bg)}
-    body{background:color-mix(in srgb, var(--bg) 92%, #000 8%)}
+    body{background:var(--surface-2)}
   }
 </style>
 </head>
 <body>
 <div id="app">
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="brandmark">
       <span class="seal" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5-9 5.5z"/><path d="M7 12.4V17c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.6"/></svg>
       </span>
-      <span><b>졸업까지</b><small id="tbSub">학점·졸업요건 관리</small></span>
+      <span class="bm"><b>졸업까지</b><small id="tbSub">학점·졸업요건 관리</small></span>
     </div>
-    <span class="spacer"></span>
-    <button class="iconbtn" id="btnQuickAdd" aria-label="과목 추가">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    </button>
+    <div class="tb-actions">
+      <button class="iconbtn" id="btnTheme" aria-label="라이트·다크 테마 바꾸기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+      </button>
+      <button class="iconbtn" id="btnQuickAdd" aria-label="과목 추가">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -456,22 +541,22 @@
     <section class="scr" id="scr-settings"></section>
   </main>
 
-  <nav class="tabbar">
+  <nav class="tabbar" aria-label="주요 화면">
     <div class="tabinner" id="tabs">
-      <button class="tab on" data-tab="home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>홈
+      <button class="tab on" data-tab="home" aria-label="홈">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.4 12 4l8 6.4V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19z"/><path d="M9.6 20.4v-5.8h4.8v5.8"/></svg></span>홈
       </button>
-      <button class="tab" data-tab="grades">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8.5 8h6M8.5 12h6"/></svg>성적
+      <button class="tab" data-tab="grades" aria-label="성적">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.8A1.8 1.8 0 0 1 6.8 3H19v18H6.8A1.8 1.8 0 0 1 5 19.2z"/><path d="M9 8.2h6M9 12h6M9 15.8h3.5"/></svg></span>성적
       </button>
-      <button class="tab" data-tab="req">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>요건
+      <button class="tab" data-tab="req" aria-label="요건">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.4 12 2.5 2.5 4.7-5.2"/></svg></span>요건
       </button>
-      <button class="tab" data-tab="plan">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M13 15V8M18 15v-6"/></svg>계획
+      <button class="tab" data-tab="plan" aria-label="계획">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5v15h14.5"/><path d="M9 16v-4M13.3 16V7.5M17.6 16v-6.5"/></svg></span>계획
       </button>
-      <button class="tab" data-tab="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6h.09A1.7 1.7 0 0 0 10 3.04V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>설정
+      <button class="tab" data-tab="settings" aria-label="설정">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h8M17.5 7.5H20M4 16.5h3.5M13 16.5h7"/><circle cx="14.8" cy="7.5" r="2.2"/><circle cx="10.3" cy="16.5" r="2.2"/></svg></span>설정
       </button>
     </div>
   </nav>
@@ -479,9 +564,14 @@
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
-    <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--brand)"/>
-      <stop offset="1" stop-color="var(--brand-2)"/>
+    <linearGradient id="area-all" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity=".11"/>
+      <stop offset=".5" stop-color="var(--accent)" stop-opacity=".035"/>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="area-major" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--gold)" stop-opacity=".09"/>
+      <stop offset="1" stop-color="var(--gold)" stop-opacity="0"/>
     </linearGradient>
   </defs>
 </svg>
@@ -498,7 +588,7 @@
    1. 데이터
    ══════════════════════════════════════════════════════════ */
 var KEY = "grad.v1";
-var VERSION = "1.0.0";
+var VERSION = "1.1.0";
 
 var GRADES = {
   "4.5":[["A+",4.5],["A0",4.0],["B+",3.5],["B0",3.0],["C+",2.5],["C0",2.0],["D+",1.5],["D0",1.0],["F",0],["P",null],["NP",null]],
@@ -513,7 +603,6 @@ var DEFAULT_CATS = [
   {id:"gen-sel",   name:"교양선택", need:0, color:"ink"},
   {id:"free",      name:"일반선택", need:0, color:"ink"}
 ];
-var COLORS = {brand:"var(--brand)", violet:"var(--violet)", gold:"var(--gold)", ink:"var(--ink-3)", danger:"var(--danger)"};
 
 function todayISO(){
   var d = new Date();
@@ -568,6 +657,7 @@ function save(){
     S.updated = new Date().toISOString();
     localStorage.setItem(KEY, JSON.stringify(S));
   }catch(e){ toast("저장 공간이 부족해 저장하지 못했어요"); }
+  queueWidgetSync();
 }
 function uid(){ return Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-3); }
 
@@ -580,25 +670,42 @@ function gradeMap(){
   return m;
 }
 function maxPoint(){ return Number(S.scale); }
+function isMajorCat(cat){
+  if(!cat) return false;
+  return /전공/.test(cat.name || "") || /^major/.test(cat.id || "");
+}
 
 function calc(){
   var map = gradeMap();
   var earned = 0, gpaCred = 0, gpaPts = 0, catEarn = {}, failed = 0, passedCount = 0;
+  var majorCred = 0, majorPts = 0;
   var bySem = {};
+  var catIndex = {};
+  S.cats.forEach(function(c){ catIndex[c.id] = c; });
+
   S.courses.forEach(function(c){
     var credit = Number(c.credit) || 0;
     var point = map[c.grade];
     var passed = (c.grade !== "F" && c.grade !== "NP");
     if(passed && !c.exclude){ earned += credit; catEarn[c.cat] = (catEarn[c.cat]||0) + credit; passedCount++; }
     if(!passed) failed++;
-    if(point !== null && point !== undefined && !c.exclude){ gpaCred += credit; gpaPts += point * credit; }
+    var graded = (point !== null && point !== undefined && !c.exclude);
+    if(graded){
+      gpaCred += credit; gpaPts += point * credit;
+      if(isMajorCat(catIndex[c.cat])){ majorCred += credit; majorPts += point * credit; }
+    }
     var sem = c.sem || "기타";
-    if(!bySem[sem]) bySem[sem] = {cred:0, pts:0, credits:0, list:[]};
+    if(!bySem[sem]) bySem[sem] = {cred:0, pts:0, credits:0, majorCred:0, majorPts:0, list:[]};
     bySem[sem].list.push(c);
-    if(point !== null && point !== undefined && !c.exclude){ bySem[sem].cred += credit; bySem[sem].pts += point * credit; }
+    if(graded){
+      bySem[sem].cred += credit; bySem[sem].pts += point * credit;
+      if(isMajorCat(catIndex[c.cat])){ bySem[sem].majorCred += credit; bySem[sem].majorPts += point * credit; }
+    }
     if(passed && !c.exclude) bySem[sem].credits += credit;
   });
+
   var gpa = gpaCred ? gpaPts / gpaCred : 0;
+  var majorGpa = majorCred ? majorPts / majorCred : null;
   var reqTotal = Number(S.reqTotal) || 0;
   var remaining = Math.max(0, reqTotal - earned);
   var pct = reqTotal ? Math.min(100, Math.round(earned / reqTotal * 1000)/10) : 0;
@@ -609,16 +716,17 @@ function calc(){
     return {cat:cat, got:got, need:need, left:Math.max(0, need-got), pct: need ? Math.min(100, Math.round(got/need*1000)/10) : 0};
   });
 
-  var sems = Object.keys(bySem).sort(semSort);
+  var sems = Object.keys(bySem).filter(function(s){ return /^\d{4}-\d$/.test(s); }).sort(semSort);
+  var semsAll = Object.keys(bySem).sort(semSort);
   var semsLeft = semestersLeftToGrad();
   var perSem = Math.max(1, Number(S.plan.perSem) || 15);
   var needSems = remaining ? Math.ceil(remaining / perSem) : 0;
 
   return {
-    earned:earned, gpa:gpa, gpaCred:gpaCred, remaining:remaining, pct:pct,
-    catStat:catStat, bySem:bySem, sems:sems, semsLeft:semsLeft,
-    perSem:perSem, needSems:needSems, failed:failed, passedCount:passedCount,
-    reqTotal:reqTotal
+    earned:earned, gpa:gpa, gpaCred:gpaCred, majorGpa:majorGpa, majorCred:majorCred,
+    remaining:remaining, pct:pct, catStat:catStat, bySem:bySem,
+    sems:sems, semsAll:semsAll, semsLeft:semsLeft, perSem:perSem, needSems:needSems,
+    failed:failed, passedCount:passedCount, reqTotal:reqTotal
   };
 }
 
@@ -681,6 +789,34 @@ function fmtDate(s){
   return m[1] + "년 " + Number(m[2]) + "월 " + Number(m[3]) + "일";
 }
 function fmtGpa(v){ return (Math.round(v*100)/100).toFixed(2); }
+function fmtPct(v){ return (v % 1 === 0) ? String(v) : v.toFixed(1); }
+
+/* ── 아이콘 (모두 24 격자 · 같은 선 굵기) ─────────────── */
+var ICO = {
+  cap:'<path d="M3 9.5 12 4l9 5.5-9 5.5z"/><path d="M7 12.4V17c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/>',
+  alert:'<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',
+  down:'<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>',
+  up:'<path d="M12 21V9"/><path d="m7 13 5-5 5 5"/><path d="M5 3h14"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/>',
+  trash:'<path d="M4 7h16M9.5 7V5h5v2M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10 11v6M14 11v6"/>',
+  shield:'<path d="M12 3.5 19 6v5.4c0 4.2-2.9 7.4-7 9.1-4.1-1.7-7-4.9-7-9.1V6z"/><path d="m9.3 12 2 2 3.4-3.8"/>',
+  widget:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="4" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="10" width="7" height="10" rx="2"/>',
+  refresh:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5V9h-4.5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+  moon:'<path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5z"/>',
+  book:'<path d="M5 4.8A1.8 1.8 0 0 1 6.8 3H19v18H6.8A1.8 1.8 0 0 1 5 19.2z"/><path d="M9 8.2h6M9 12h6"/>',
+  person:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.3 3.1-5.6 7-5.6s7 2.3 7 5.6"/>',
+  sliders:'<path d="M4 7.5h8M17.5 7.5H20M4 16.5h3.5M13 16.5h7"/><circle cx="14.8" cy="7.5" r="2.2"/><circle cx="10.3" cy="16.5" r="2.2"/>',
+  award:'<circle cx="12" cy="9" r="5"/><path d="m8.7 13.2-1.2 7 4.5-2.4 4.5 2.4-1.2-7"/>'
+};
+function icon(name, cls){
+  return '<span class="ico' + (cls ? " " + cls : "") + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + (ICO[name]||"") + '</svg></span>';
+}
 
 /* ══════════════════════════════════════════════════════════
    3. 화면 그리기
@@ -697,75 +833,89 @@ function render(){
   document.getElementById("scr-plan").innerHTML = viewPlan(st);
   document.getElementById("scr-settings").innerHTML = viewSettings(st);
   document.querySelectorAll(".tab").forEach(function(b){
-    b.classList.toggle("on", b.getAttribute("data-tab") === TAB);
+    var on = b.getAttribute("data-tab") === TAB;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
   });
   document.querySelectorAll(".scr").forEach(function(sec){
     sec.classList.toggle("on", sec.id === "scr-" + TAB);
   });
+  paintThemeButton();
+  queueWidgetSync();
 }
 
 function pageHead(title, sub, right){
-  return '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 2px 12px">' +
-    '<div><h1 style="font-size:22px;font-weight:800;letter-spacing:-.045em">'+title+'</h1>' +
-    (sub ? '<p style="margin:4px 0 0;font-size:12px;color:var(--ink-3);font-weight:650">'+sub+'</p>' : '') + '</div>' +
+  return '<div class="pagehead"><div><h1>'+title+'</h1>' +
+    (sub ? '<p>'+sub+'</p>' : '') + '</div>' +
     (right||'') + '</div>';
 }
 
 /* ── 홈 ─────────────────────────────────────────────────── */
 function viewHome(st){
   var has = S.courses.length > 0;
-  var hero, body;
+  var hero;
 
   if(!has){
-    hero = '<div class="hero"><div class="hero-top"><span class="eyebrow">START</span><span class="pill soft">3분이면 끝</span></div>' +
-      '<div class="hero-body"><div class="hero-copy" style="flex:1">' +
-      '<div class="big">성적을 넣으면<br><em>졸업까지 남은 학점</em>이 보여요</div>' +
-      '<p>학기별 과목과 학점을 넣고, 우리 학교 졸업요건만 한 번 적어 두면 그다음부터는 자동으로 계산합니다.</p></div></div>' +
-      '<div class="rowbtns" style="margin-top:14px"><button class="btn primary" data-act="add-course">과목 넣기</button>' +
+    hero = '<div class="hero" style="padding-bottom:20px">' +
+      '<div class="hero-head"><span class="eyebrow">시작하기</span><span class="badge accent">3분이면 끝</span></div>' +
+      '<div class="hero-main"><div class="hero-copy">' +
+        '<div class="hero-title">성적을 넣으면<br><em>졸업까지 남은 학점</em>이 보여요</div>' +
+        '<p>학기별 과목과 학점을 넣고, 우리 학교 졸업요건만 한 번 적어 두면 그다음부터는 자동으로 계산합니다.</p>' +
+      '</div></div>' +
+      '<div class="rowbtns" style="margin-top:18px"><button class="btn primary" data-act="add-course">' + icon("plus") + '과목 넣기</button>' +
       '<button class="btn ghost" data-act="demo">예시로 보기</button></div></div>';
   } else {
     var left = st.remaining;
     var pace;
     if(st.remaining === 0) pace = "졸업 학점을 모두 채웠어요";
-    else if(st.semsLeft === null) pace = "학기당 " + st.perSem + "학점이면 " + st.needSems + "학기 남았어요";
+    else if(st.semsLeft === null) pace = "학기당 " + st.perSem + "학점이면 " + st.needSems + "학기가 더 필요해요";
     else if(st.needSems > st.semsLeft) pace = "학기당 " + st.perSem + "학점으로는 " + st.needSems + "학기 필요 · 남은 " + st.semsLeft + "학기";
     else pace = "학기당 " + st.perSem + "학점이면 " + st.needSems + "학기 · 남은 " + st.semsLeft + "학기";
     var dd = dday(S.profile.gradDate);
     hero = '<div class="hero">' +
-      '<div class="hero-top"><span class="eyebrow">졸업 진척도</span>' +
-      (dd !== null ? '<span class="pill gold">졸업까지 ' + (dd >= 0 ? "D-" + dd : "D+" + Math.abs(dd)) + '</span>' : '<span class="pill soft">' + esc(semLabel(currentSem())) + '</span>') +
+      '<div class="hero-head"><span class="eyebrow">졸업 진척도</span>' +
+      (dd !== null ? '<span class="badge gold"><span class="num">' + (dd >= 0 ? "D-" + dd : "D+" + Math.abs(dd)) + '</span></span>'
+                   : '<span class="badge">' + esc(semLabel(currentSem())) + '</span>') +
       '</div>' +
-      '<div class="hero-body">' +
-        '<div class="ringwrap">' +
-          ringSvg(st.pct) +
-          '<div class="ringtxt"><b class="num">' + (st.pct >= 100 ? "100" : (st.pct % 1 === 0 ? st.pct : st.pct.toFixed(1))) + '<i>%</i></b><small>이수 ' + st.earned + ' / ' + st.reqTotal + '</small></div>' +
+      '<div class="hero-main">' +
+        '<div class="ringwrap">' + ringSvg(st.pct) +
+          '<div class="ringtxt"><b>' + fmtPct(st.pct) + '<i>%</i></b><small>이수 ' + st.earned + ' / ' + st.reqTotal + '</small></div>' +
         '</div>' +
         '<div class="hero-copy">' +
-          '<div class="big">' + (left > 0 ? '졸업까지 <em>' + left + '학점</em> 남았어요' : '졸업 학점을 <em>모두</em> 채웠어요') + '</div>' +
+          '<div class="hero-title">' + (left > 0 ? '졸업까지 <em>' + left + '학점</em> 남았어요' : '졸업 학점을 <em>모두</em> 채웠어요') + '</div>' +
           '<p>' + pace + '</p>' +
-          '<div class="lines">' +
-            (S.profile.major ? '<span class="pill soft">' + esc(S.profile.major) + '</span>' : '') +
-            '<span class="pill soft">' + S.scale + ' 만점</span>' +
-          '</div>' +
         '</div>' +
+      '</div>' +
+      '<div class="hero-foot">' +
+        '<div><span>누적 평점</span><b>' + fmtGpa(st.gpa) + '<small> / ' + S.scale + '</small></b></div>' +
+        '<div><span>전공 평점</span><b>' + (st.majorGpa === null ? "-" : fmtGpa(st.majorGpa)) + '</b></div>' +
+        '<div><span>이수 학점</span><b>' + st.earned + '<small>학점</small></b></div>' +
       '</div>' +
     '</div>';
   }
 
-  // 지표 타일
-  var minGpa = Number(S.minGpa)||0;
-  var gpaOk = st.gpa >= minGpa;
-  var conv = "";
-  if(S.scale === "4.5") conv = "4.3 환산 " + fmtGpa(st.gpa * 4.3 / 4.5);
-  else if(S.scale === "4.3") conv = "4.5 환산 " + fmtGpa(st.gpa * 4.5 / 4.3);
+  var tips = [];
+  if(has){
+    var minGpa = Number(S.minGpa)||0;
+    if(minGpa > 0){
+      tips.push(st.gpa >= minGpa
+        ? {k:"ok", t:"졸업 최소 평점 " + minGpa.toFixed(2) + "을 넘겼어요", d:"현재 " + fmtGpa(st.gpa) + " · 여유 " + fmtGpa(st.gpa - minGpa)}
+        : {k:"no", t:"졸업 최소 평점에 " + fmtGpa(minGpa - st.gpa) + " 모자라요", d:"현재 " + fmtGpa(st.gpa) + " · 기준 " + minGpa.toFixed(2)});
+    }
+    var short = st.catStat.filter(function(c){ return c.need > 0 && c.left > 0; }).sort(function(a,b){ return b.left - a.left; })[0];
+    if(short) tips.push({k:"warn", t:esc(short.cat.name) + " " + short.left + "학점이 남았어요", d:"남은 학기 중 " + Math.ceil(short.left / Math.max(1,st.perSem)) + "학기는 이 과목에 써야 해요"});
+  }
+  var tipBlock = tips.length ? '<div class="stack" style="margin-top:10px">' + tips.map(function(t){
+    var cls = t.k === "no" ? "note warn" : "note";
+    var ic = t.k === "ok" ? icon("check") : icon("alert");
+    return '<div class="' + cls + '">' + ic + '<span><b style="font-weight:600">' + t.t + '</b><br>' + t.d + '</span></div>';
+  }).join('') + '</div>' : '';
 
-  var tiles = has ? '<div class="tiles">' +
-    '<div class="tile"><div class="k">누적 평점</div><div class="v num">' + fmtGpa(st.gpa) + '<small> / ' + S.scale + '</small></div><div class="d">' + (conv || "평점 기준") + '</div></div>' +
-    '<div class="tile"><div class="k">이수 학점</div><div class="v num">' + st.earned + '<small>학점</small></div><div class="d">' + st.passedCount + '과목 통과</div></div>' +
-    '<div class="tile"><div class="k">남은 학기</div><div class="v num">' + (st.semsLeft === null ? "-" : st.semsLeft) + '<small>학기</small></div><div class="d">' + (st.semsLeft === null ? "졸업일을 넣어 주세요" : "학기당 " + st.perSem + "학점 기준") + '</div></div>' +
-  '</div>' : '';
+  var quick = '<div class="h-sec">바로가기</div><div class="quick">' +
+    '<button data-act="add-course"><span class="qi">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' + '</span><span><b>과목 추가</b><small>성적·학점 입력</small></span></button>' +
+    '<button data-act="go" data-tab="plan"><span class="qi">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/></svg>' + '</span><span><b>목표 계산</b><small>필요 평점 계산</small></span></button>' +
+  '</div>';
 
-  // 요건 미리보기
   var reqBlock = '';
   if(has){
     var shown = st.catStat.filter(function(c){ return c.need > 0; }).slice(0,4);
@@ -774,20 +924,19 @@ function viewHome(st){
       reqBlock = '<div class="h-sec">요건 충족 <span>' + (shortN ? shortN + '개 부족' : '모두 충족') + '</span></div><div class="card tight">' +
         shown.map(function(c){
           var state = c.left === 0 ? '<span class="statechip ok">충족</span>' : (c.pct >= 70 ? '<span class="statechip near">' + c.left + '학점</span>' : '<span class="statechip no">' + c.left + '학점</span>');
-          return '<div class="reqrow"><div class="top"><span class="dot" style="background:' + (COLORS[c.cat.color]||COLORS.ink) + '"></span>' +
-            '<span class="name">' + esc(c.cat.name) + '</span>' + state + '<span class="val"><b class="num">' + c.got + '</b><i> / ' + c.need + '</i></span></div>' +
+          return '<div class="reqrow"><div class="top"><span class="dot" style="background:' + catColor(c.cat) + '"></span>' +
+            '<span class="name">' + esc(c.cat.name) + '</span>' + state + '<span class="val"><b>' + c.got + '</b><i> / ' + c.need + '</i></span></div>' +
             '<div class="bar thin"><i style="width:' + c.pct + '%"></i></div></div>';
         }).join('') +
-        '<button class="btn sm ghost block" style="margin-top:12px" data-act="go" data-tab="req">요건 전체 보기</button></div>';
+        '<button class="btn sm ghost block" style="margin-top:12px" data-act="go" data-tab="req">요건 전체 보기' + icon("chev") + '</button></div>';
     } else {
-      reqBlock = '<div class="h-sec">요건 충족</div><div class="card tight"><div class="empty" style="padding:14px 6px">' +
-        '<b style="font-size:13.5px">아직 졸업요건을 적지 않았어요</b>' +
+      reqBlock = '<div class="h-sec">요건 충족</div><div class="card tight"><div class="empty" style="padding:14px 6px 12px">' +
+        '<b>아직 졸업요건을 적지 않았어요</b>' +
         '<p>전공·교양별로 몇 학점이 필요한지 넣으면 부족한 항목을 계속 짚어 드려요.</p>' +
         '<button class="btn sm primary" data-act="go" data-tab="req">요건 적기</button></div></div>';
     }
   }
 
-  // 이번 학기 / 최근
   var recentBlock = '';
   if(has){
     var cur = currentSem();
@@ -800,42 +949,22 @@ function viewHome(st){
     }
   }
 
-  var tips = [];
-  if(has){
-    if(minGpa > 0){
-      tips.push(gpaOk
-        ? {k:"ok", t:"졸업 최소 평점 " + minGpa.toFixed(2) + "을 넘겼어요", d:"현재 " + fmtGpa(st.gpa) + " · 여유 " + fmtGpa(st.gpa - minGpa)}
-        : {k:"no", t:"졸업 최소 평점에 " + fmtGpa(minGpa - st.gpa) + " 모자라요", d:"현재 " + fmtGpa(st.gpa) + " · 기준 " + minGpa.toFixed(2)});
-    }
-    var short = st.catStat.filter(function(c){ return c.need > 0 && c.left > 0; }).sort(function(a,b){ return b.left - a.left; })[0];
-    if(short) tips.push({k:"warn", t:esc(short.cat.name) + " " + short.left + "학점이 남았어요", d:"남은 학기 중 " + Math.ceil(short.left / Math.max(1,st.perSem)) + "학기에는 넣어야 해요"});
-  }
-
-  var tipBlock = tips.length ? '<div class="stack" style="margin-top:12px">' + tips.map(function(t){
-    var cls = t.k === "no" ? "note warn" : "note";
-    var ic = t.k === "ok"
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>';
-    return '<div class="' + cls + '">' + ic + '<span><b style="font-weight:800">' + t.t + '</b><br>' + t.d + '</span></div>';
-  }).join('') + '</div>' : '';
-
-  var quick = '<div class="quick">' +
-    '<button data-act="add-course"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span><b>과목 추가</b><small>성적·학점 입력</small></span></button>' +
-    '<button data-act="go" data-tab="plan"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>목표 계산</b><small>필요 평점 계산</small></span></button>' +
-  '</div>';
-
-  return '<div style="padding-bottom:8px">' + hero + tiles + tipBlock +
-    (has ? '<div class="h-sec">바로가기</div>' + quick : '') +
-    reqBlock + recentBlock + '</div>';
+  return '<div style="padding-bottom:6px">' + hero + tipBlock +
+    (has ? quick : '') + reqBlock + recentBlock + '</div>';
 }
 
 function ringSvg(pct){
-  var r = 52, c = 2 * Math.PI * r;
+  var r = 47, c = 2 * Math.PI * r;
   var off = c * (1 - Math.min(100, Math.max(0, pct)) / 100);
-  return '<svg class="ring" viewBox="0 0 120 120" aria-hidden="true">' +
-    '<circle class="bg" cx="60" cy="60" r="' + r + '"/>' +
-    '<circle class="fg" cx="60" cy="60" r="' + r + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
+  return '<svg class="ring" viewBox="0 0 112 112" aria-hidden="true">' +
+    '<circle class="bg" cx="56" cy="56" r="' + r + '"/>' +
+    '<circle class="fg" cx="56" cy="56" r="' + r + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
   '</svg>';
+}
+
+function catColor(cat){
+  var m = {brand:"var(--accent)", violet:"var(--violet)", gold:"var(--gold)", ink:"var(--ink-3)", danger:"var(--danger)"};
+  return m[cat && cat.color] || m.ink;
 }
 
 function courseCard(list){
@@ -851,11 +980,12 @@ function courseSort(a,b){
 function courseRow(c){
   var map = gradeMap();
   var p = map[c.grade];
-  var cls = (p === null || p === undefined) ? "" : (p >= Number(S.scale)*0.87 ? "hi" : p >= Number(S.scale)*0.6 ? "mid" : "low");
+  var cls = (p === null || p === undefined) ? "none" : (p >= Number(S.scale)*0.87 ? "hi" : p >= Number(S.scale)*0.6 ? "mid" : "low");
   var cat = S.cats.filter(function(x){ return x.id === c.cat; })[0];
   return '<button class="item" data-act="edit-course" data-id="' + c.id + '">' +
     '<span class="it-main"><span class="it-name">' + esc(c.name) + '</span>' +
-      '<span class="it-sub">' + esc(cat ? cat.name : "기타") + '<span class="sep"></span>' + (Number(c.credit)||0) + '학점' +
+      '<span class="it-sub"><span class="dot" style="background:' + catColor(cat) + '"></span>' + esc(cat ? cat.name : "기타") +
+      '<span class="sep"></span>' + (Number(c.credit)||0) + '학점' +
       (c.retake ? '<span class="sep"></span>재수강' : '') + (c.exclude ? '<span class="sep"></span>평점 제외' : '') +
       '</span></span>' +
     '<span class="grade ' + cls + '">' + esc(c.grade) + '</span></button>';
@@ -866,33 +996,175 @@ function viewGrades(st){
   if(!S.courses.length){
     return pageHead("성적", "학기별 과목과 학점을 기록합니다") +
       '<div class="card"><div class="empty">' +
-      '<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8.5 8h6M8.5 12h6"/></svg></div>' +
+      '<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.8A1.8 1.8 0 0 1 6.8 3H19v18H6.8A1.8 1.8 0 0 1 5 19.2z"/><path d="M9 8.2h6M9 12h6"/></svg></div>' +
       '<b>아직 넣은 성적이 없어요</b><p>지난 학기 성적표를 보며 과목·학점·등급만 넣으면 누적 평점과 이수학점이 바로 계산됩니다.</p>' +
-      '<button class="btn primary" data-act="add-course">첫 과목 넣기</button>' +
+      '<button class="btn primary" data-act="add-course">' + icon("plus") + '첫 과목 넣기</button>' +
       '<div style="margin-top:10px"><button class="btn sm ghost" data-act="demo">예시 데이터로 먼저 보기</button></div>' +
       '</div></div>';
   }
 
   var head = pageHead("성적", st.sems.length + "개 학기 · " + S.courses.length + "과목",
-    '<button class="btn sm primary" data-act="add-course">+ 과목</button>');
+    '<button class="btn sm ghost" data-act="add-course">' + icon("plus") + '과목</button>');
 
-  var summary = '<div class="card tight" style="display:flex;gap:14px">' +
-    '<div class="kv" style="flex:1"><b class="num">' + fmtGpa(st.gpa) + '</b><span>누적 평점</span></div>' +
-    '<div class="kv" style="flex:1"><b class="num">' + st.earned + '</b><span>이수 학점</span></div>' +
-    '<div class="kv" style="flex:1"><b class="num">' + (st.gpaCred||0) + '</b><span>평점 반영</span></div>' +
+  var summary = '<div class="metrics">' +
+    '<div class="metric"><div class="k">누적 평점</div><div class="v">' + fmtGpa(st.gpa) + '<small>/ ' + S.scale + '</small></div><div class="d">평점 반영 ' + st.gpaCred + '학점</div></div>' +
+    '<div class="metric"><div class="k">전공 평점</div><div class="v">' + (st.majorGpa === null ? "-" : fmtGpa(st.majorGpa)) + '</div><div class="d">전공 ' + st.majorCred + '학점</div></div>' +
+    '<div class="metric"><div class="k">이수 학점</div><div class="v">' + st.earned + '<small>/ ' + st.reqTotal + '</small></div><div class="d">' + st.passedCount + '과목 통과</div></div>' +
   '</div>';
 
   var body = st.sems.slice().reverse().map(function(sem){
     var g = st.bySem[sem];
     var sgpa = g.cred ? g.pts / g.cred : 0;
     return '<div class="semhead"><b>' + esc(semLabel(sem)) + '</b>' +
-      (g.cred ? '<span class="sp num">' + fmtGpa(sgpa) + '</span>' : '') +
+      (g.cred ? '<span class="sp">' + fmtGpa(sgpa) + '</span>' : '') +
       '<span>' + g.credits + '학점 · ' + g.list.length + '과목</span></div>' +
       '<div class="card tight"><div class="list">' + g.list.slice().sort(courseSort).map(courseRow).join('') + '</div></div>';
   }).join('');
 
-  return head + summary + '<div style="margin-top:6px">' + body + '</div>' +
-    '<button class="btn ghost block" style="margin-top:14px" data-act="add-course">과목 추가하기</button>';
+  return head + summary + '<div style="margin-top:10px">' + trendChart(st) + '</div>' + body +
+    '<button class="btn ghost block" style="margin-top:14px" data-act="add-course">' + icon("plus") + '과목 추가하기</button>';
+}
+
+/* 학기별 흐름 — 순수 SVG (외부 라이브러리 없음) */
+var CHART_SEL = null;
+
+function trendChart(st){
+  var series = st.sems.map(function(s){
+    var g = st.bySem[s];
+    return {
+      sem: s, short: semShort(s), label: semLabel(s),
+      gpa: g.cred ? g.pts / g.cred : null,
+      major: g.majorCred ? g.majorPts / g.majorCred : null,
+      credits: g.credits, count: g.list.length
+    };
+  });
+  var head = '<div class="chart-head"><div><h2>학기별 평점 흐름</h2><p>학기마다 평점이 어떻게 움직였는지 봅니다</p></div>' +
+    '<div class="legend"><span class="l-all"><i></i>전체</span><span class="l-major"><i></i>전공</span></div></div>';
+
+  if(series.length < 2){
+    return '<div class="card chartcard">' + head +
+      '<div class="chart-empty"><b>학기를 두 개 이상 넣으면 흐름이 그려져요</b>' +
+      '<p>지금은 ' + (series.length ? esc(series[0].label) + ' 한 학기만' : '아직 학기가') + ' 있어요. 과목을 더 넣으면 학기별 곡선이 나타납니다.</p>' +
+      '<button class="btn sm ghost" style="margin-top:12px" data-act="add-course">' + icon("plus") + '과목 넣기</button></div></div>';
+  }
+
+  var W = 340, H = 196, L = 30, R = 12, T = 16, B = 30;
+  var maxV = maxPoint();
+  var minVal = maxV;
+  series.forEach(function(s){
+    if(s.gpa !== null) minVal = Math.min(minVal, s.gpa);
+    if(s.major !== null) minVal = Math.min(minVal, s.major);
+  });
+  /* 0부터 그리면 3.7~4.3 같은 차이가 뭉개져서, 데이터가 높으면 아래를 잘라
+     읽기 좋은 구간만 보여 준다(축에 실제 시작값을 적는다). */
+  var yMin = minVal > 2.6 ? Math.max(0, Math.floor((minVal - 0.4) * 2) / 2) : 0;
+  var span = maxV - yMin;
+  if(span <= 0) span = maxV;
+  var plotW = W - L - R, plotH = H - T - B;
+  var n = series.length;
+  var stepX = n > 1 ? plotW / (n - 1) : 0;
+  var xAt = function(i){ return n === 1 ? L + plotW/2 : L + stepX * i; };
+  var yAt = function(v){ return T + (1 - (Math.max(yMin, Math.min(maxV, v)) - yMin) / span) * plotH; };
+
+  function smooth(pts){
+    if(pts.length < 2) return "";
+    var d = "M" + pts[0].x.toFixed(1) + "," + pts[0].y.toFixed(1);
+    for(var i=0; i<pts.length-1; i++){
+      var p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || p2;
+      var t = 0.16;
+      var c1x = p1.x + (p2.x - p0.x) * t, c1y = p1.y + (p2.y - p0.y) * t;
+      var c2x = p2.x - (p3.x - p1.x) * t, c2y = p2.y - (p3.y - p1.y) * t;
+      d += " C" + c1x.toFixed(1) + "," + c1y.toFixed(1) + " " + c2x.toFixed(1) + "," + c2y.toFixed(1) + " " + p2.x.toFixed(1) + "," + p2.y.toFixed(1);
+    }
+    return d;
+  }
+
+  var allPts = [], majorPts = [];
+  series.forEach(function(s, i){
+    var x = xAt(i);
+    if(s.gpa !== null) allPts.push({x:x, y:yAt(s.gpa), i:i});
+    if(s.major !== null) majorPts.push({x:x, y:yAt(s.major), i:i});
+  });
+
+  var tickStep = span >= 4 ? 1.5 : (span >= 1.2 ? 0.5 : 0.25);
+  var ticks = [];
+  for(var tv = yMin; tv <= maxV + 1e-9; tv += tickStep) ticks.push(Math.round(tv * 100) / 100);
+  if(ticks.length < 2 || ticks[ticks.length-1] < maxV - 0.01) ticks.push(maxV);
+  var grid = ticks.map(function(v){
+    var y = yAt(v).toFixed(1);
+    var base = (v <= yMin + 0.001) ? " base" : "";
+    return '<line class="gridline' + base + '" x1="' + L + '" y1="' + y + '" x2="' + (W-R) + '" y2="' + y + '"/>' +
+      '<text class="axis" x="' + (L-7) + '" y="' + (Number(y)+3).toFixed(1) + '" text-anchor="end">' + v.toFixed(1) + '</text>';
+  }).join("");
+
+  var baseY = yAt(yMin).toFixed(1);
+  var area = "";
+  if(allPts.length > 1){
+    area = '<path d="' + smooth(allPts) + ' L' + allPts[allPts.length-1].x.toFixed(1) + ',' + baseY + ' L' + allPts[0].x.toFixed(1) + ',' + baseY + ' Z" fill="url(#area-all)"/>';
+  }
+  var areaMajor = "";
+
+  var target = Number(S.plan.targetGpa) || 0;
+  var targetLine = "";
+  if(target > 0 && target <= maxV){
+    var ty = yAt(target).toFixed(1);
+    targetLine = '<line class="target" x1="' + L + '" y1="' + ty + '" x2="' + (W-R) + '" y2="' + ty + '"/>' +
+      '<text class="targetlab" x="' + (W-R) + '" y="' + (Number(ty)-4).toFixed(1) + '" text-anchor="end">목표 ' + target.toFixed(2) + '</text>';
+  }
+
+  var xlabs = series.map(function(s, i){
+    var show = (n <= 7) || (i % 2 === 0) || (i === n-1);
+    if(!show) return "";
+    var on = (CHART_SEL === String(i)) ? " on" : "";
+    return '<text class="xlab' + on + '" x="' + xAt(i).toFixed(1) + '" y="' + (H-9) + '" text-anchor="middle">' + esc(s.short) + '</text>';
+  }).join("");
+
+  var majorLine = majorPts.length > 1 ? '<path class="line-major" d="' + smooth(majorPts) + '"/>' : "";
+  var allLine = allPts.length > 1 ? '<path class="line-all" d="' + smooth(allPts) + '"/>' : "";
+
+  var hitW = Math.max(20, Math.min(48, stepX > 0 ? stepX : 44));
+  var points = series.map(function(s, i){
+    var x = xAt(i), on = (CHART_SEL === String(i)) ? " sel" : "";
+    var out = '<g data-point="' + i + '" role="button" tabindex="0" aria-label="' + esc(s.label) + ' 평점 보기">' +
+      '<rect class="pt-hit" x="' + (x - hitW/2).toFixed(1) + '" y="' + T + '" width="' + hitW.toFixed(1) + '" height="' + plotH + '"/>';
+    if(s.major !== null) out += '<circle class="pt-major' + on + '" cx="' + x.toFixed(1) + '" cy="' + yAt(s.major).toFixed(1) + '" r="3.2"/>';
+    if(s.gpa !== null) out += (on ? '<circle cx="' + x.toFixed(1) + '" cy="' + yAt(s.gpa).toFixed(1) + '" r="8" fill="var(--accent)" opacity=".14"/>' : '') +
+      '<circle class="pt-all' + on + '" cx="' + x.toFixed(1) + '" cy="' + yAt(s.gpa).toFixed(1) + '" r="4.2"/>';
+    return out + '</g>';
+  }).join("");
+
+  var guide = "";
+  var selIdx = CHART_SEL === null ? -1 : Number(CHART_SEL);
+  var readout;
+  if(selIdx >= 0 && series[selIdx]){
+    var s = series[selIdx];
+    var vals = [];
+    if(s.gpa !== null) vals.push(s.gpa);
+    if(s.major !== null) vals.push(s.major);
+    var topY = yAt(vals.length ? Math.max.apply(null, vals) : maxV);
+    guide = '<line class="guide" x1="' + xAt(selIdx).toFixed(1) + '" y1="' + topY.toFixed(1) + '" x2="' + xAt(selIdx).toFixed(1) + '" y2="' + baseY + '"/>';
+    readout = '<div class="chartread on" id="chartTip" aria-live="polite">' +
+      '<span class="when">' + esc(s.label) + '</span>' +
+      '<span class="it"><i class="all"></i>전체 <b>' + (s.gpa === null ? "-" : fmtGpa(s.gpa)) + '</b></span>' +
+      '<span class="it"><i class="major"></i>전공 <b>' + (s.major === null ? "-" : fmtGpa(s.major)) + '</b></span>' +
+      '<span class="dotsep"></span>' +
+      '<span class="it">이수 <b>' + s.credits + '학점</b></span>' +
+    '</div>';
+  } else {
+    readout = '<div class="chartread" id="chartTip">점을 눌러 학기별 전체·전공 평점을 확인하세요</div>';
+  }
+
+  var best = null;
+  series.forEach(function(s){ if(s.gpa !== null && (!best || s.gpa > best.gpa)) best = s; });
+  var foot = '<div class="chartfoot"><span>' + (yMin > 0 ? '눈금은 ' + yMin.toFixed(1) + '~' + maxV.toFixed(1) + ' 구간' : '눈금은 0~' + maxV.toFixed(1)) + '</span>' +
+    (best ? '<span>최고 <b>' + esc(best.short) + ' · ' + fmtGpa(best.gpa) + '</b></span>' : '') + '</div>';
+
+  return '<div class="card chartcard" id="chartCard">' + head + readout +
+    '<div class="chartwrap">' +
+      '<svg id="trendChart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="학기별 전체·전공 평점 흐름 그래프" data-sems="' + n + '">' +
+        grid + targetLine + areaMajor + area + guide + majorLine + allLine + points + xlabs +
+      '</svg>' +
+    '</div>' + foot + '</div>';
 }
 
 /* ── 요건 ───────────────────────────────────────────────── */
@@ -901,33 +1173,33 @@ function viewReq(st){
   var mismatch = sumNeed !== st.reqTotal && sumNeed > 0;
 
   var head = pageHead("졸업요건", "우리 학교 기준으로 한 번만 적어 두세요",
-    '<button class="btn sm ghost" data-act="add-cat">+ 항목</button>');
+    '<button class="btn sm ghost" data-act="add-cat">' + icon("plus") + '항목</button>');
 
   var total = '<div class="card">' +
-    '<div class="between"><div><div style="font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.06em">졸업 이수학점</div>' +
-    '<div style="font-size:26px;font-weight:800;letter-spacing:-.05em;margin-top:2px" class="num">' + st.reqTotal + '<span style="font-size:13px;color:var(--ink-3);font-weight:800;margin-left:3px">학점</span></div></div>' +
+    '<div class="between"><div><div class="eyebrow">졸업 이수학점</div>' +
+    '<div style="font-size:30px;font-weight:700;letter-spacing:-.055em;margin-top:3px" class="num">' + st.reqTotal + '<span style="font-size:13px;color:var(--ink-3);font-weight:500;margin-left:4px">학점</span></div></div>' +
     '<button class="btn sm ghost" data-act="edit-total">수정</button></div>' +
     '<div class="divider"></div>' +
-    '<div class="between"><span style="font-size:12.5px;font-weight:750;color:var(--ink-2)">지금까지 이수</span><span style="font-size:13px;font-weight:800" class="num">' + st.earned + ' / ' + st.reqTotal + ' <span style="color:var(--ink-3)">(' + st.pct + '%)</span></span></div>' +
-    '<div class="bar" style="margin-top:9px"><i style="width:' + st.pct + '%"></i></div>' +
-    '<div class="between" style="margin-top:12px"><span style="font-size:12.5px;font-weight:750;color:var(--ink-2)">졸업 최소 평점</span>' +
+    '<div class="between"><span style="font-size:12.5px;font-weight:500;color:var(--ink-2)">지금까지 이수</span><span style="font-size:13px;font-weight:600" class="num">' + st.earned + ' / ' + st.reqTotal + ' <span style="color:var(--ink-3);font-weight:500">(' + fmtPct(st.pct) + '%)</span></span></div>' +
+    '<div class="bar" style="margin-top:10px"><i style="width:' + st.pct + '%"></i></div>' +
+    '<div class="between" style="margin-top:14px"><span style="font-size:12.5px;font-weight:500;color:var(--ink-2)">졸업 최소 평점</span>' +
     '<button class="btn sm ghost" data-act="edit-mingpa" style="height:30px;font-size:12px">' + (Number(S.minGpa) > 0 ? Number(S.minGpa).toFixed(2) + " 이상" : "설정 안 함") + '</button></div>' +
-    (mismatch ? '<div class="note warn" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg><span>항목별 요건 합계가 <b>' + sumNeed + '학점</b>으로 졸업 이수학점(' + st.reqTotal + ')과 달라요. 일반선택을 포함해 합계를 맞추면 계산이 더 정확해집니다.</span></div>' : '') +
+    (mismatch ? '<div class="note warn" style="margin-top:12px">' + icon("alert") + '<span>항목별 요건 합계가 <b>' + sumNeed + '학점</b>으로 졸업 이수학점(' + st.reqTotal + ')과 달라요. 일반선택을 포함해 합계를 맞추면 계산이 더 정확해집니다.</span></div>' : '') +
   '</div>';
 
   var cards = st.catStat.map(function(c){
-    var col = COLORS[c.cat.color] || COLORS.ink;
+    var col = catColor(c.cat);
     return '<div class="reqcard">' +
       '<div class="rt"><span class="dot" style="background:' + col + '"></span><b>' + esc(c.cat.name) + '</b>' +
       (c.need === 0 ? '<span class="statechip">요건 미설정</span>' : (c.left === 0 ? '<span class="statechip ok">충족</span>' : '<span class="statechip no">' + c.left + ' 부족</span>')) +
       '<button class="edit" data-act="edit-cat" data-id="' + c.cat.id + '">수정</button></div>' +
-      '<div class="rmeta"><b class="num">' + c.got + '</b><i>/ ' + (c.need || "-") + ' 학점</i>' +
-      (c.left ? '<span class="rem num">' + c.left + '학점 남음</span>' : (c.need ? '<span class="rem" style="color:var(--brand-ink)">완료</span>' : '')) + '</div>' +
+      '<div class="rmeta"><b>' + c.got + '</b><i>/ ' + (c.need || "-") + ' 학점</i>' +
+      (c.left ? '<span class="rem">' + c.left + '학점 남음</span>' : (c.need ? '<span class="rem" style="color:var(--ok)">완료</span>' : '')) + '</div>' +
       '<div class="bar thin"><i style="width:' + (c.need ? c.pct : 0) + '%;background:' + col + '"></i></div>' +
     '</div>';
   }).join("");
 
-  var help = '<div class="note" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1 1-1.1 1.8v.3"/><path d="M12 17v.01"/></svg>' +
+  var help = '<div class="note" style="margin-top:14px">' + icon("info") +
     '<span>학과 사무실이나 학사 안내의 <b>졸업 이수 기준표</b>에 적힌 숫자를 그대로 옮겨 적으면 됩니다. 복수전공·부전공이 있다면 <b>+ 항목</b>으로 추가하세요.</span></div>';
 
   return head + total + '<div class="h-sec">항목별 요건 <span>합계 ' + sumNeed + '학점</span></div>' + cards + help;
@@ -937,7 +1209,6 @@ function viewReq(st){
 function viewPlan(st){
   var head = pageHead("졸업 계획", "목표 평점과 남은 학기를 계산합니다");
 
-  // 목표 평점 계산기
   var target = Number(S.plan.targetGpa) || 0;
   var remainCred = Number(S.plan.targetCredits) || st.remaining;
   var curCred = st.gpaCred;
@@ -948,43 +1219,40 @@ function viewPlan(st){
     if(need < 0) need = 0;
   }
   var targetCard = '<div class="card">' +
-    '<div class="between"><b style="font-size:14.5px;font-weight:800;letter-spacing:-.03em">목표 평점 계산기</b>' +
-    '<span class="pill soft">' + S.scale + ' 만점</span></div>' +
-    '<div class="grid2" style="margin-top:12px">' +
+    '<div class="between"><b style="font-size:14.5px;font-weight:700;letter-spacing:-.035em">목표 평점 계산기</b>' +
+    '<span class="badge">' + S.scale + ' 만점</span></div>' +
+    '<div class="grid2" style="margin-top:14px">' +
       '<div class="field" style="margin-top:0"><label>목표 누적 평점</label><input class="input num" id="inpTarget" type="number" inputmode="decimal" step="0.01" min="0" max="' + maxPoint() + '" value="' + target.toFixed(2) + '"></div>' +
       '<div class="field" style="margin-top:0"><label>앞으로 들을 학점</label><input class="input num" id="inpRemain" type="number" inputmode="numeric" step="1" min="0" value="' + remainCred + '"></div>' +
     '</div>' +
     (remainCred <= 0
       ? '<div class="note" style="margin-top:12px"><span>앞으로 들을 학점을 1학점 이상 넣어 주세요.</span></div>'
-      : '<div style="margin-top:14px;padding:14px;border-radius:16px;background:' + (reachable ? 'var(--brand-bg)' : 'var(--danger-bg)') + '">' +
-        '<div style="font-size:11px;font-weight:800;letter-spacing:.05em;color:' + (reachable ? 'var(--brand-ink)' : 'var(--danger)') + '">남은 ' + remainCred + '학점에서 필요한 평균</div>' +
-        '<div style="font-size:27px;font-weight:800;letter-spacing:-.05em;margin-top:3px;color:' + (reachable ? 'var(--brand-ink)' : 'var(--danger)') + '" class="num">' + (reachable ? fmtGpa(need) : "불가능") + '<span style="font-size:13px;margin-left:4px">/ ' + S.scale + '</span></div>' +
-        '<div style="font-size:11.5px;font-weight:700;margin-top:4px;color:' + (reachable ? 'var(--brand-ink)' : 'var(--danger)') + ';opacity:.9">' +
+      : '<div style="margin-top:14px;padding:15px;border-radius:14px;background:' + (reachable ? 'var(--accent-soft)' : 'var(--danger-soft)') + '">' +
+        '<div style="font-size:10.5px;font-weight:600;letter-spacing:.04em;color:' + (reachable ? 'var(--accent-ink)' : 'var(--danger)') + '">남은 ' + remainCred + '학점에서 필요한 평균</div>' +
+        '<div style="font-size:28px;font-weight:700;letter-spacing:-.055em;margin-top:4px;color:' + (reachable ? 'var(--accent-ink)' : 'var(--danger)') + '" class="num">' + (reachable ? fmtGpa(need) : "불가능") + '<span style="font-size:13px;font-weight:500;margin-left:4px">/ ' + S.scale + '</span></div>' +
+        '<div style="font-size:11.5px;font-weight:500;margin-top:5px;color:' + (reachable ? 'var(--accent-ink)' : 'var(--danger)') + ';opacity:.85">' +
           (reachable ? (need <= 0 ? "이미 목표를 넘었어요. 지금 페이스를 유지하면 됩니다." : "앞으로 이 평균을 받으면 누적 " + fmtGpa(target) + "이 됩니다.") : "남은 학점으로는 " + fmtGpa(target) + "에 닿지 않아요. 목표를 낮추거나 학점을 더 들어야 합니다.") +
         '</div></div>') +
     '<div class="hint" style="margin-top:10px">현재 ' + fmtGpa(st.gpa) + ' · 평점 반영 ' + curCred + '학점 기준</div>' +
   '</div>';
 
-  // 학기 배분
   var perSem = st.perSem;
   var leftTxt = st.semsLeft === null ? "졸업 예정일을 넣으면 남은 학기를 계산해 드려요" :
     (st.semsLeft === 0 ? "졸업 예정일이 지났어요" : "남은 " + st.semsLeft + "학기");
   var fit = st.semsLeft === null ? null : (st.needSems <= st.semsLeft);
   var paceCard = '<div class="card">' +
-    '<div class="between"><b style="font-size:14.5px;font-weight:800;letter-spacing:-.03em">학기당 학점 배분</b>' +
-    '<span style="font-size:12px;font-weight:800;color:var(--ink-2)" class="num">' + perSem + '학점</span></div>' +
-    '<input type="range" id="rngPerSem" min="6" max="24" step="1" value="' + perSem + '" style="width:100%;margin:14px 0 6px;accent-color:var(--brand)">' +
-    '<div class="between" style="font-size:10.5px;font-weight:700;color:var(--ink-3)"><span>6</span><span>15</span><span>24</span></div>' +
+    '<div class="between"><b style="font-size:14.5px;font-weight:700;letter-spacing:-.035em">학기당 학점 배분</b>' +
+    '<span style="font-size:12.5px;font-weight:600;color:var(--ink-2)" class="num">' + perSem + '학점</span></div>' +
+    '<input type="range" id="rngPerSem" min="6" max="24" step="1" value="' + perSem + '" aria-label="학기당 학점" style="width:100%;margin:18px 0 6px;accent-color:var(--accent)">' +
+    '<div class="between" style="font-size:10.5px;font-weight:500;color:var(--ink-3)"><span>6</span><span>15</span><span>24</span></div>' +
     '<div class="divider"></div>' +
-    '<div class="between"><span style="font-size:12.5px;font-weight:750;color:var(--ink-2)">남은 학점</span><span style="font-size:13px;font-weight:800" class="num">' + st.remaining + '학점</span></div>' +
-    '<div class="between" style="margin-top:8px"><span style="font-size:12.5px;font-weight:750;color:var(--ink-2)">필요한 학기</span><span style="font-size:13px;font-weight:800" class="num">' + st.needSems + '학기</span></div>' +
-    '<div class="between" style="margin-top:8px"><span style="font-size:12.5px;font-weight:750;color:var(--ink-2)">졸업까지</span><span style="font-size:13px;font-weight:800">' + esc(leftTxt) + '</span></div>' +
-    (fit === null ? '' : '<div class="note ' + (fit ? '' : 'warn') + '" style="margin-top:12px">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' +
+    '<div class="between"><span style="font-size:12.5px;font-weight:500;color:var(--ink-2)">남은 학점</span><span style="font-size:13px;font-weight:600" class="num">' + st.remaining + '학점</span></div>' +
+    '<div class="between" style="margin-top:9px"><span style="font-size:12.5px;font-weight:500;color:var(--ink-2)">필요한 학기</span><span style="font-size:13px;font-weight:600" class="num">' + st.needSems + '학기</span></div>' +
+    '<div class="between" style="margin-top:9px"><span style="font-size:12.5px;font-weight:500;color:var(--ink-2)">졸업까지</span><span style="font-size:13px;font-weight:600">' + esc(leftTxt) + '</span></div>' +
+    (fit === null ? '' : '<div class="note ' + (fit ? '' : 'warn') + '" style="margin-top:13px">' + icon(fit ? "check" : "alert") +
       '<span>' + (fit ? '이 속도면 졸업 예정일 안에 학점을 채울 수 있어요.' : '학기당 학점을 ' + Math.ceil(st.remaining / Math.max(1,st.semsLeft)) + '학점까지 올려야 졸업 예정일에 맞출 수 있어요.') + '</span></div>') +
   '</div>';
 
-  // 요건 배분 미리보기
   var dist = '';
   var shorts = st.catStat.filter(function(c){ return c.left > 0; }).sort(function(a,b){ return b.left - a.left; });
   if(shorts.length){
@@ -994,20 +1262,28 @@ function viewPlan(st){
         var sems = Math.ceil(c.left / Math.max(1, perSem));
         return '<div class="item" style="cursor:default"><span class="it-main"><span class="it-name">' + esc(c.cat.name) + '</span>' +
           '<span class="it-sub">' + c.got + ' / ' + c.need + '학점<span class="sep"></span>' + sems + '학기 필요</span></span>' +
-          '<span class="grade ' + (c.pct >= 70 ? 'mid' : 'low') + '" style="min-width:52px">' + c.left + '학점</span></div>';
+          '<span class="grade ' + (c.pct >= 70 ? 'mid' : 'low') + '" style="min-width:46px">' + c.left + '학점</span></div>';
       }).join('') + '</div></div>';
   }
 
-  // 졸업일
   var dd = dday(S.profile.gradDate);
   var gradCard = '<div class="card">' +
-    '<div class="between"><b style="font-size:14.5px;font-weight:800;letter-spacing:-.03em">졸업 예정일</b>' +
-    (dd !== null ? '<span class="pill ' + (dd >= 0 ? 'gold' : 'soft') + '">' + (dd >= 0 ? "D-" + dd : "D+" + Math.abs(dd)) + '</span>' : '') + '</div>' +
+    '<div class="between"><b style="font-size:14.5px;font-weight:700;letter-spacing:-.035em">졸업 예정일</b>' +
+    (dd !== null ? '<span class="badge ' + (dd >= 0 ? 'gold' : '') + '">' + (dd >= 0 ? "D-" + dd : "D+" + Math.abs(dd)) + '</span>' : '') + '</div>' +
     '<div class="field"><label>날짜</label><input class="input" id="inpGrad" type="date" value="' + esc(S.profile.gradDate) + '"></div>' +
-    '<div class="hint" style="margin-top:8px">' + (S.profile.gradDate ? fmtDate(S.profile.gradDate) + ' · 남은 학기 ' + (st.semsLeft === null ? "-" : st.semsLeft) + '학기' : '학위수여식 날짜나 졸업 예정 학기 말일을 넣어 주세요.') + '</div>' +
+    '<div class="hint" style="margin-top:9px">' + (S.profile.gradDate ? fmtDate(S.profile.gradDate) + ' · 남은 학기 ' + (st.semsLeft === null ? "-" : st.semsLeft) + '학기' : '학위수여식 날짜나 졸업 예정 학기 말일을 넣어 주세요.') + '</div>' +
   '</div>';
 
-  return head + targetCard + paceCard + dist + gradCard;
+  var bestSem = null;
+  st.sems.forEach(function(sem){
+    var g = st.bySem[sem];
+    var v = g.cred ? g.pts / g.cred : null;
+    if(v !== null && (!bestSem || v > bestSem.v)) bestSem = {sem:sem, v:v};
+  });
+  var insight = bestSem ? '<div class="note" style="margin-top:10px">' + icon("award") +
+    '<span>가장 좋은 학기는 <b>' + esc(semLabel(bestSem.sem)) + ' (' + fmtGpa(bestSem.v) + ')</b>입니다. 성적 탭의 그래프에서 전체 흐름을 볼 수 있어요.</span></div>' : '';
+
+  return head + targetCard + paceCard + insight + dist + gradCard;
 }
 
 /* ── 설정 ───────────────────────────────────────────────── */
@@ -1016,50 +1292,115 @@ function viewSettings(st){
   var themeName = {system:"시스템 설정", light:"라이트", dark:"다크"}[S.theme] || "시스템 설정";
 
   var profileCard = '<div class="card">' +
-    '<div class="between"><b style="font-size:14px;font-weight:800;letter-spacing:-.02em">내 정보</b>' +
-    '<span class="pill soft">' + (S.profile.school ? esc(S.profile.school) : "학교 미설정") + '</span></div>' +
+    '<div class="between"><b style="font-size:14px;font-weight:700;letter-spacing:-.03em">내 정보</b>' +
+    '<span class="badge">' + (S.profile.school ? esc(S.profile.school) : "학교 미설정") + '</span></div>' +
     '<div class="field"><label>학교</label><input class="input" id="inpSchool" placeholder="예: 양산대학교" value="' + esc(S.profile.school) + '"></div>' +
     '<div class="grid2">' +
       '<div class="field"><label>학과 / 전공</label><input class="input" id="inpMajor" placeholder="예: 전기공학과" value="' + esc(S.profile.major) + '"></div>' +
       '<div class="field"><label>입학년도</label><input class="input num" id="inpEntry" type="number" inputmode="numeric" placeholder="2023" value="' + esc(S.profile.entryYear) + '"></div>' +
     '</div>' +
-    '<button class="btn sm ghost block" style="margin-top:12px" data-act="save-profile">저장</button>' +
+    '<button class="btn sm ghost block" style="margin-top:13px" data-act="save-profile">저장</button>' +
   '</div>';
 
   var calcCard = '<div class="h-sec">계산 기준</div><div class="card tight">' +
-    '<div class="setrow" style="cursor:default"><span class="st"><b>평점 만점</b><small>학교 성적표 기준을 고르세요</small></span></div>' +
-    '<div class="seg" style="margin:2px 0 12px">' +
+    '<div class="setrow static" style="min-height:44px;padding:10px 0"><span class="st"><b>평점 만점</b><small>학교 성적표 기준을 고르세요</small></span></div>' +
+    '<div class="seg" style="margin:2px 0 14px">' +
       ["4.5","4.3","4.0"].map(function(v){ return '<button data-act="scale" data-v="' + v + '" class="' + (S.scale === v ? "on" : "") + '">' + v + ' 만점</button>'; }).join("") +
     '</div>' +
-    '<div class="setrow" style="cursor:default"><span class="st"><b>테마</b><small>현재 ' + themeName + '</small></span></div>' +
-    '<div class="seg" style="margin:2px 0 0">' +
+    '<div class="setrow static" style="min-height:44px;padding:10px 0"><span class="st"><b>테마</b><small>현재 ' + themeName + '</small></span></div>' +
+    '<div class="seg" style="margin:2px 0 2px">' +
       [["system","시스템"],["light","라이트"],["dark","다크"]].map(function(t){ return '<button data-act="theme" data-v="' + t[0] + '" class="' + (S.theme === t[0] ? "on" : "") + '">' + t[1] + '</button>'; }).join("") +
     '</div>' +
   '</div>';
 
+  var widgetCard = '<div class="h-sec">홈 화면 위젯 <span>안드로이드 앱</span></div><div class="setcard">' +
+    '<div class="setrow static"><span class="si">' + icon("widget") + '</span><span class="st"><b>위젯 3종</b><small>졸업 진행률 · 평점 요약 · 요건 대시보드</small></span></div>' +
+    '<button class="setrow" data-act="widget-help"><span class="si">' + icon("info") + '</span><span class="st"><b>위젯 놓는 방법</b><small>홈 화면을 길게 누르고 「위젯」에서 추가</small></span><span class="go">보기' + icon("chev") + '</span></button>' +
+    '<button class="setrow" data-act="widget-sync"><span class="si">' + icon("refresh") + '</span><span class="st"><b>위젯 지금 새로고침</b><small>앱에서 고친 값으로 홈 화면 위젯을 다시 그립니다</small></span><span class="go">실행</span></button>' +
+  '</div>';
+
   var dataCard = '<div class="h-sec">데이터</div><div class="setcard">' +
-    '<button class="setrow" data-act="export-json"><span class="st"><b>백업 파일 내려받기</b><small>JSON · 폰을 바꿀 때 쓰세요</small></span><span class="go">저장 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg></span></button>' +
-    '<button class="setrow" data-act="export-csv"><span class="st"><b>과목 목록 CSV</b><small>엑셀로 열어 확인하기</small></span><span class="go">저장 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg></span></button>' +
-    '<button class="setrow" data-act="import-json"><span class="st"><b>백업 불러오기</b><small>내려받은 JSON 파일 복원</small></span><span class="go">열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>' +
-    '<button class="setrow" data-act="copy-summary"><span class="st"><b>성적 요약 복사</b><small>장학금·교직 신청에 붙여넣기</small></span><span class="go">복사 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></span></button>' +
+    '<button class="setrow" data-act="export-json"><span class="si">' + icon("down") + '</span><span class="st"><b>백업 파일 내려받기</b><small>JSON · 폰을 바꿀 때 쓰세요</small></span><span class="go">저장' + icon("chev") + '</span></button>' +
+    '<button class="setrow" data-act="export-csv"><span class="si">' + icon("down") + '</span><span class="st"><b>과목 목록 CSV</b><small>엑셀로 열어 확인하기</small></span><span class="go">저장' + icon("chev") + '</span></button>' +
+    '<button class="setrow" data-act="import-json"><span class="si">' + icon("up") + '</span><span class="st"><b>백업 불러오기</b><small>내려받은 JSON 파일 복원</small></span><span class="go">열기' + icon("chev") + '</span></button>' +
+    '<button class="setrow" data-act="copy-summary"><span class="si">' + icon("copy") + '</span><span class="st"><b>성적 요약 복사</b><small>장학금·교직 신청에 붙여넣기</small></span><span class="go">복사' + icon("chev") + '</span></button>' +
   '</div>';
 
   var etcCard = '<div class="h-sec">기타</div><div class="setcard">' +
-    '<button class="setrow" data-act="demo"><span class="st"><b>예시 데이터 채우기</b><small>샘플 성적·요건으로 둘러보기</small></span><span class="go">넣기</span></button>' +
-    '<button class="setrow" data-act="reset"><span class="st"><b>모두 지우기</b><small>기록과 설정을 초기화합니다</small></span><span class="go" style="color:var(--danger)">초기화</span></button>' +
-    '<a class="setrow" href="privacy.html" style="text-decoration:none;color:inherit"><span class="st"><b>개인정보처리방침</b><small>수집하는 정보가 없습니다</small></span><span class="go">보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></a>' +
+    '<button class="setrow" data-act="demo"><span class="si">' + icon("award") + '</span><span class="st"><b>예시 데이터 채우기</b><small>샘플 성적·요건으로 둘러보기</small></span><span class="go">넣기</span></button>' +
+    '<button class="setrow" data-act="reset"><span class="si">' + icon("trash") + '</span><span class="st"><b>모두 지우기</b><small>기록과 설정을 초기화합니다</small></span><span class="go danger">초기화</span></button>' +
+    '<a class="setrow" href="privacy.html" style="text-decoration:none;color:inherit"><span class="si">' + icon("shield") + '</span><span class="st"><b>개인정보처리방침</b><small>수집하는 정보가 없습니다</small></span><span class="go">보기' + icon("chev") + '</span></a>' +
   '</div>';
 
-  var about = '<div style="margin:18px 2px 0;font-size:11px;color:var(--ink-3);line-height:1.7;font-weight:600">' +
+  var about = '<div style="margin:20px 2px 0;font-size:11px;color:var(--ink-3);line-height:1.75;font-weight:500">' +
     '졸업까지 v' + VERSION + ' · 하얀포도<br>' +
     '이 앱은 대학의 공식 학사 시스템이 아니며, 입력한 값으로 계산한 참고 결과를 보여 줍니다. 졸업 가능 여부와 학점 인정은 반드시 소속 대학의 학사 안내로 확인하세요.' +
   '</div>';
 
-  return head + profileCard + calcCard + dataCard + etcCard + about;
+  return head + profileCard + calcCard + widgetCard + dataCard + etcCard + about;
 }
 
 /* ══════════════════════════════════════════════════════════
-   4. 시트 · 토스트
+   4. 홈 화면 위젯 다리 (Capacitor → SharedPreferences)
+   ══════════════════════════════════════════════════════════ */
+var widgetTimer = null;
+function widgetPayload(st){
+  st = st || calc();
+  var dd = dday(S.profile.gradDate);
+  var cats = st.catStat.filter(function(c){ return c.need > 0; })
+    .sort(function(a,b){ return b.need - a.need; })
+    .slice(0,3)
+    .map(function(c){
+      return { name: c.cat.name, got: c.got, need: c.need, left: c.left, pct: c.pct };
+    });
+  return {
+    v: 1,
+    ts: new Date().toISOString(),
+    school: S.profile.school || "",
+    major: S.profile.major || "",
+    scale: S.scale,
+    gpa: Math.round(st.gpa * 100) / 100,
+    majorGpa: st.majorGpa === null ? null : Math.round(st.majorGpa * 100) / 100,
+    earned: st.earned,
+    reqTotal: st.reqTotal,
+    pct: Math.round(st.pct * 10) / 10,
+    remaining: st.remaining,
+    semsLeft: st.semsLeft,
+    needSems: st.needSems,
+    perSem: st.perSem,
+    gradDate: S.profile.gradDate || "",
+    dday: dd,
+    cats: cats,
+    semCount: st.sems.length,
+    courseCount: S.courses.length
+  };
+}
+function syncWidgetNow(silent){
+  var C = window.Capacitor;
+  if(!C || typeof C.isNativePlatform !== "function" || !C.isNativePlatform()) return false;
+  var sent = false;
+  try{
+    var payload = JSON.stringify(widgetPayload());
+    if(C.Plugins && C.Plugins.GradWidget && typeof C.Plugins.GradWidget.sync === "function"){
+      C.Plugins.GradWidget.sync({payload: payload});
+      sent = true;
+    } else if(typeof C.nativePromise === "function"){
+      C.nativePromise("GradWidget", "sync", {payload: payload});
+      sent = true;
+    }
+  }catch(e){ sent = false; }
+  if(!silent) toast(sent ? "홈 화면 위젯을 새로고침했어요" : "웹에서는 위젯을 쓸 수 없어요 · 앱에서 열어 주세요");
+  return sent;
+}
+function queueWidgetSync(){
+  if(window.__gradNoWidget) return;
+  clearTimeout(widgetTimer);
+  widgetTimer = setTimeout(function(){ syncWidgetNow(true); }, 60);
+}
+window.__gradWidgetPayload = function(){ return widgetPayload(); };
+
+/* ══════════════════════════════════════════════════════════
+   5. 시트 · 토스트
    ══════════════════════════════════════════════════════════ */
 var backdrop = document.getElementById("backdrop");
 var sheet = document.getElementById("sheet");
@@ -1076,7 +1417,14 @@ function closeSheet(){
   document.body.style.overflow = "";
 }
 backdrop.addEventListener("click", function(e){ if(e.target === backdrop) closeSheet(); });
-document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") closeSheet();
+  if((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute && e.target.getAttribute("data-point") !== null){
+    e.preventDefault();
+    CHART_SEL = e.target.getAttribute("data-point");
+    render();
+  }
+});
 
 var toastTimer = null;
 function toast(msg){
@@ -1150,7 +1498,6 @@ function openCourseSheet(id){
         S.courses.push(obj);
       }
       if(obj.retake){
-        // 같은 과목명의 이전 기록은 평점·이수학점에서 제외
         S.courses.forEach(function(x){
           if(x.id !== obj.id && x.name === obj.name){ x.exclude = true; x.retake = true; }
         });
@@ -1176,8 +1523,8 @@ function openCatSheet(id){
     '<div class="field"><label>항목 이름</label><input class="input" id="cName" placeholder="예: 복수전공 필수" value="' + esc(cat.name) + '"></div>' +
     '<div class="field"><label>필요 학점</label><input class="input num" id="cNeed" type="number" inputmode="numeric" min="0" step="1" placeholder="0" value="' + (cat.need || "") + '"></div>' +
     '<div class="field"><label>색</label><div class="seg" id="cColors">' +
-      [["brand","초록"],["violet","보라"],["gold","금색"],["ink","회색"]].map(function(x){
-        return '<button type="button" data-c="' + x[0] + '" class="' + (cat.color === x[0] ? "on" : "") + '"><span class="dot" style="display:inline-block;vertical-align:-1px;margin-right:5px;background:' + COLORS[x[0]] + '"></span>' + x[1] + '</button>';
+      [["brand","인디고"],["violet","보라"],["gold","브론즈"],["ink","회색"]].map(function(x){
+        return '<button type="button" data-c="' + x[0] + '" class="' + (cat.color === x[0] ? "on" : "") + '"><span class="dot" style="display:inline-block;vertical-align:-1px;margin-right:5px;background:' + catColor({color:x[0]}) + '"></span>' + x[1] + '</button>';
       }).join("") +
     '</div></div>' +
     '<div class="foot">' +
@@ -1241,6 +1588,25 @@ function openMinGpaSheet(){
   });
 }
 
+function openWidgetHelp(){
+  openSheet('<h3>홈 화면 위젯</h3><div class="sub">앱을 열지 않아도 졸업 진행률과 요건이 홈 화면에 보입니다.</div>' +
+    '<div class="card plain" style="margin-top:14px">' +
+      '<div class="between" style="align-items:flex-start"><b style="font-size:13.5px;font-weight:600">졸업 진행률 · 2×2</b><span class="badge accent">D-day</span></div>' +
+      '<div class="hint" style="margin-top:4px">이수율과 남은 학점, 졸업까지 남은 날을 보여 줍니다.</div>' +
+      '<div class="divider"></div>' +
+      '<div class="between" style="align-items:flex-start"><b style="font-size:13.5px;font-weight:600">평점 요약 · 4×1</b><span class="badge">한 줄</span></div>' +
+      '<div class="hint" style="margin-top:4px">누적 평점·전공 평점·남은 학점과 진행 바를 한 줄에 담았습니다.</div>' +
+      '<div class="divider"></div>' +
+      '<div class="between" style="align-items:flex-start"><b style="font-size:13.5px;font-weight:600">졸업요건 대시보드 · 4×2</b><span class="badge">3개 항목</span></div>' +
+      '<div class="hint" style="margin-top:4px">전공·교양 요건 세 개의 충족도와 부족 학점을 보여 줍니다.</div>' +
+    '</div>' +
+    '<div class="note" style="margin-top:14px">' + icon("info") + '<span>홈 화면 빈 곳을 1~2초 길게 누른 뒤 <b>위젯 → 졸업까지</b>를 고르고, 원하는 위젯을 끌어다 놓으세요. 위젯을 누르면 앱이 열립니다.</span></div>' +
+    '<div class="foot"><button class="btn primary" id="whClose">확인</button></div>',
+  function(root){
+    root.querySelector("#whClose").addEventListener("click", closeSheet);
+  });
+}
+
 /* ── 온보딩 ─────────────────────────────────────────────── */
 var obStep = 0;
 function openOnboard(){
@@ -1258,14 +1624,15 @@ function paintOnboard(){
   var body = "";
 
   if(obStep === 0){
-    body = '<div class="obseal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>' +
+    body = '<div class="obseal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5-9 5.5z"/><path d="M7 12.4V17c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.6"/></svg></div>' +
       '<h1>졸업까지<br>남은 학점부터 볼까요</h1>' +
       '<p>성적과 졸업요건을 한 번만 넣어 두면, 학기가 바뀔 때마다 “지금 몇 학점 남았고 다음 학기에 뭘 들어야 하는지” 바로 보여 드립니다.</p>' +
       '<div class="oblist">' +
         li("성적표 그대로 넣으면 누적 평점·이수학점 자동 계산") +
+        li("학기별 평점 흐름을 그래프로 한눈에") +
         li("전공·교양별 요건 충족도와 부족 학점 표시") +
         li("졸업 D-day와 학기당 학점 배분 계산") +
-        li("회원가입 없이, 기록은 이 폰에만") +
+        li("홈 화면 위젯으로 앱을 열지 않아도 확인") +
       '</div>';
   } else if(obStep === 1){
     body = '<div class="oblabel">STEP 1 · 기본</div><h1 style="font-size:22px">학교와 평점 기준</h1>' +
@@ -1313,7 +1680,7 @@ function paintOnboard(){
   });
 }
 function li(t){
-  return '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>' + t + '</span></div>';
+  return '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>' + t + '</span></div>';
 }
 function catNeed(id){
   var c = S.cats.filter(function(x){ return x.id === id; })[0];
@@ -1447,7 +1814,7 @@ function copySummary(){
   var st = calc();
   var lines = [];
   lines.push((S.profile.school || "학교") + " " + (S.profile.major || "") + " 성적 요약");
-  lines.push("만점 " + S.scale + " · 누적 평점 " + fmtGpa(st.gpa) + " · 이수 " + st.earned + "/" + st.reqTotal + "학점");
+  lines.push("만점 " + S.scale + " · 누적 평점 " + fmtGpa(st.gpa) + (st.majorGpa === null ? "" : " · 전공 평점 " + fmtGpa(st.majorGpa)) + " · 이수 " + st.earned + "/" + st.reqTotal + "학점");
   lines.push("");
   st.sems.slice().reverse().forEach(function(sem){
     var g = st.bySem[sem];
@@ -1478,20 +1845,32 @@ function confirmReset(){
 }
 
 /* ══════════════════════════════════════════════════════════
-   5. 이벤트
+   6. 이벤트
    ══════════════════════════════════════════════════════════ */
 document.getElementById("tabs").addEventListener("click", function(e){
   var b = e.target.closest(".tab");
   if(!b) return;
   var t = b.getAttribute("data-tab");
-  if(TAB === t) { window.scrollTo({top:0, behavior:"smooth"}); return; }
+  if(TAB === t){ window.scrollTo({top:0, behavior:"smooth"}); return; }
   TAB = t;
   window.scrollTo({top:0});
   render();
 });
 document.getElementById("btnQuickAdd").addEventListener("click", function(){ openCourseSheet(); });
+document.getElementById("btnTheme").addEventListener("click", function(){
+  var dark = document.documentElement.getAttribute("data-theme");
+  var isDark = dark ? dark === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  setTheme(isDark ? "light" : "dark");
+});
 
 document.addEventListener("click", function(e){
+  var pt = e.target.closest("[data-point]");
+  if(pt){
+    var idx = pt.getAttribute("data-point");
+    CHART_SEL = (CHART_SEL === idx) ? null : idx;
+    render();
+    return;
+  }
   var el = e.target.closest("[data-act]");
   if(!el) return;
   var act = el.getAttribute("data-act");
@@ -1501,6 +1880,8 @@ document.addEventListener("click", function(e){
   else if(act === "add-cat"){ openCatSheet(); }
   else if(act === "edit-total"){ openTotalSheet(); }
   else if(act === "edit-mingpa"){ openMinGpaSheet(); }
+  else if(act === "widget-help"){ openWidgetHelp(); }
+  else if(act === "widget-sync"){ syncWidgetNow(false); }
   else if(act === "go"){ TAB = el.getAttribute("data-tab"); window.scrollTo({top:0}); render(); }
   else if(act === "demo"){ demoData(); }
   else if(act === "scale"){ S.scale = el.getAttribute("data-v"); save(); render(); toast("만점 기준을 바꿨어요"); }
@@ -1547,6 +1928,17 @@ function renderPlanPartial(){
   }
   document.getElementById("scr-home").innerHTML = viewHome(st);
   document.getElementById("scr-req").innerHTML = viewReq(st);
+  queueWidgetSync();
+}
+
+function paintThemeButton(){
+  var b = document.getElementById("btnTheme");
+  if(!b) return;
+  var dark = document.documentElement.getAttribute("data-theme");
+  var isDark = dark ? dark === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + (isDark ? ICO.sun : ICO.moon) + '</svg>';
+  b.setAttribute("aria-label", isDark ? "라이트 테마로 바꾸기" : "다크 테마로 바꾸기");
+  b.setAttribute("data-mode", isDark ? "dark" : "light");
 }
 
 function setTheme(v){
@@ -1555,17 +1947,25 @@ function setTheme(v){
   if(v === "system") root.removeAttribute("data-theme");
   else root.setAttribute("data-theme", v);
   var meta = document.querySelector('meta[name="theme-color"]:not([media])');
-  if(meta) meta.setAttribute("content", v === "dark" ? "#070C0B" : "#F5F7F6");
+  if(meta) meta.setAttribute("content", v === "dark" ? "#080A0F" : "#F6F7F9");
   render();
 }
 
+// 스크롤하면 상단 머리에 얇은 구분선
+window.addEventListener("scroll", function(){
+  var tb = document.getElementById("topbar");
+  if(tb) tb.classList.toggle("stuck", window.scrollY > 6);
+}, {passive:true});
+
 /* ══════════════════════════════════════════════════════════
-   6. 시작
+   7. 시작
    ══════════════════════════════════════════════════════════ */
 load();
 if(S.theme && S.theme !== "system") document.documentElement.setAttribute("data-theme", S.theme);
 render();
 if(!S.onboarded) setTimeout(openOnboard, 260);
+window.addEventListener("pageshow", function(){ queueWidgetSync(); });
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) queueWidgetSync(); });
 
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){

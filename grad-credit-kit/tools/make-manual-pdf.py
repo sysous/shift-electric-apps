@@ -20,52 +20,52 @@ CSS = """
 *{box-sizing:border-box}
 body{
   font-family:"Pretendard","Noto Sans KR","Noto Sans CJK KR",-apple-system,sans-serif;
-  color:#16211F; font-size:10.4pt; line-height:1.72; margin:0; word-break:keep-all;
+  color:#0B1120; font-size:10.4pt; line-height:1.72; margin:0; word-break:keep-all;
 }
-a{color:#0F766E; text-decoration:none}
-h1{font-size:20pt; letter-spacing:-.03em; color:#0B3F3A; margin:0 0 10px; page-break-before:always; padding-top:4mm;}
+a{color:#3A4DA8; text-decoration:none}
+h1{font-size:20pt; letter-spacing:-.03em; color:#1B2440; margin:0 0 10px; page-break-before:always; padding-top:4mm;}
 h1:first-of-type{page-break-before:avoid}
 h2,h3{page-break-after:avoid; break-after:avoid}
-h2{font-size:14pt; letter-spacing:-.02em; color:#0F766E; margin:20px 0 8px; padding-bottom:5px; border-bottom:1.5px solid #DCEAE6;}
+h2{font-size:14pt; letter-spacing:-.02em; color:#3A4DA8; margin:20px 0 8px; padding-bottom:5px; border-bottom:1.5px solid #E3E7F0;}
 h3{font-size:11.6pt; margin:16px 0 6px; color:#123}
 h4{font-size:10.6pt; margin:12px 0 4px}
 p{margin:6px 0}
-strong{font-weight:700; color:#0B1A18}
+strong{font-weight:700; color:#0B1120}
 ul,ol{margin:6px 0 8px; padding-left:20px}
 li{margin:3px 0}
-code{font-family:"SF Mono",Menlo,monospace; font-size:9.2pt; background:#F1F6F4; padding:1px 4px; border-radius:4px; color:#0B5A54}
-pre{background:#0C1917; color:#DDEDE9; padding:12px 14px; border-radius:8px; font-size:8.8pt; line-height:1.6; overflow:auto; page-break-inside:avoid}
+code{font-family:"SF Mono",Menlo,monospace; font-size:9.2pt; background:#F1F3F8; padding:1px 4px; border-radius:4px; color:#2C3C8C}
+pre{background:#0B1120; color:#E6E9F2; padding:12px 14px; border-radius:8px; font-size:8.8pt; line-height:1.6; overflow:auto; page-break-inside:avoid}
 pre code{background:none; color:inherit; padding:0}
-blockquote{margin:10px 0; padding:9px 13px; background:#F4F9F7; border-left:3px solid #12A594; color:#2C4440; border-radius:0 8px 8px 0; page-break-inside:avoid}
+blockquote{margin:10px 0; padding:9px 13px; background:#F5F6FA; border-left:3px solid #3A4DA8; color:#3A4356; border-radius:0 8px 8px 0; page-break-inside:avoid}
 blockquote p{margin:0}
 table{width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:9.4pt; page-break-inside:avoid}
-th{background:#EDF5F2; text-align:left; font-weight:700; color:#0B3F3A; padding:7px 9px; border:1px solid #D6E6E1}
-td{padding:7px 9px; border:1px solid #E1ECE8; vertical-align:top}
-tr:nth-child(even) td{background:#FAFCFB}
-img{max-width:100%; max-height:132mm; width:auto; display:block; margin-left:auto; margin-right:auto; border-radius:10px; border:1px solid #E1ECE8; box-shadow:0 6px 18px -12px rgba(0,0,0,.35); margin:8px 0 4px}
+th{background:#EDF0F9; text-align:left; font-weight:700; color:#1B2440; padding:7px 9px; border:1px solid #DFE4EF}
+td{padding:7px 9px; border:1px solid #E6E8ED; vertical-align:top}
+tr:nth-child(even) td{background:#FAFBFC}
+img{max-width:100%; max-height:132mm; width:auto; display:block; margin-left:auto; margin-right:auto; border-radius:10px; border:1px solid #E6E8ED; box-shadow:0 6px 18px -12px rgba(0,0,0,.35); margin:8px 0 4px}
 figure{margin:8px 0 14px; text-align:center; page-break-inside:avoid; break-inside:avoid}
-figcaption{font-size:8.8pt; color:#6C7C78; margin-top:4px}
-hr{border:0; border-top:1px solid #E1ECE8; margin:18px 0}
-.toc{background:#F4F9F7; border:1px solid #DCEAE6; border-radius:12px; padding:14px 18px; margin:12px 0 6px}
+figcaption{font-size:8.8pt; color:#7A8294; margin-top:4px}
+hr{border:0; border-top:1px solid #E6E8ED; margin:18px 0}
+.toc{background:#F5F6FA; border:1px solid #E3E7F0; border-radius:12px; padding:14px 18px; margin:12px 0 6px}
 .toc ol{margin:4px 0; padding-left:18px}
 .note{font-size:9pt}
 """
 
 COVER = """
 <div style="height:250mm; display:flex; flex-direction:column; page-break-after:always;">
-  <div style="height:6mm; background:linear-gradient(90deg,#0F766E,#2DD4BF); border-radius:3px;"></div>
+  <div style="height:6mm; background:linear-gradient(90deg,#3A4DA8,#5A6BD0); border-radius:3px;"></div>
   <div style="margin-top:26mm;">
     <img src="__ICON__" style="width:34mm; height:34mm; border-radius:9mm; border:0; box-shadow:0 14px 30px -16px rgba(15,118,110,.7);">
   </div>
-  <div style="margin-top:14mm; font-size:9.6pt; letter-spacing:.18em; color:#12A594; font-weight:700;">USER MANUAL</div>
-  <div style="font-size:38pt; font-weight:800; letter-spacing:-.045em; color:#0B3F3A; margin-top:3mm; line-height:1.15;">__TITLE__</div>
-  <div style="font-size:15pt; color:#3E5B55; margin-top:6mm; font-weight:600;">__SUB__</div>
-  <div style="margin-top:12mm; font-size:10pt; color:#6C7C78; line-height:2;">
+  <div style="margin-top:14mm; font-size:9.6pt; letter-spacing:.18em; color:#3A4DA8; font-weight:700;">USER MANUAL</div>
+  <div style="font-size:38pt; font-weight:800; letter-spacing:-.045em; color:#1B2440; margin-top:3mm; line-height:1.15;">__TITLE__</div>
+  <div style="font-size:15pt; color:#4A5364; margin-top:6mm; font-weight:600;">__SUB__</div>
+  <div style="margin-top:12mm; font-size:10pt; color:#7A8294; line-height:2;">
     버전 __VERSION__ · __DATE__<br>
     만든 곳 하얀포도<br>
     문의 speed0447@naver.com
   </div>
-  <div style="margin-top:auto; font-size:8.8pt; color:#8B9A96; line-height:1.7; border-top:1px solid #E1ECE8; padding-top:6mm;">
+  <div style="margin-top:auto; font-size:8.8pt; color:#8B93A3; line-height:1.7; border-top:1px solid #E6E8ED; padding-top:6mm;">
     이 설명서는 ‘졸업까지’ 앱 v__VERSION__ 의 실제 동작을 기준으로 작성했습니다.<br>
     이 앱은 대학의 공식 학사 시스템이 아니며, 계산 결과는 참고용입니다.
   </div>
@@ -237,10 +237,10 @@ def main():
         page.wait_for_timeout(500)
         page.pdf(path=out_path, format="A4", print_background=True,
                  display_header_footer=True,
-                 header_template="<div style='width:100%;font-size:7.5pt;color:#8B9A96;"
+                 header_template="<div style='width:100%;font-size:7.5pt;color:#8B93A3;"
                                  "font-family:sans-serif;padding:0 16mm;display:flex;justify-content:space-between;'>"
                                  "<span>졸업까지 · 사용 설명서 v" + version + "</span><span>하얀포도</span></div>",
-                 footer_template="<div style='width:100%;font-size:7.5pt;color:#8B9A96;font-family:sans-serif;"
+                 footer_template="<div style='width:100%;font-size:7.5pt;color:#8B93A3;font-family:sans-serif;"
                                  "padding:0 16mm;text-align:right;'><span class='pageNumber'></span> / <span class='totalPages'></span></div>",
                  margin={"top": "18mm", "bottom": "16mm", "left": "16mm", "right": "16mm"})
         browser.close()

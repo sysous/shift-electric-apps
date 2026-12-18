@@ -1,6 +1,6 @@
 /* 졸업까지 · 오프라인 서비스 워커
    한 번 열어 두면 이후에는 인터넷이 없어도 앱이 켜집니다. */
-var VERSION = 'grad-credit-v1.0.0';
+var VERSION = 'grad-credit-v1.1.0';
 var CORE = [
   './',
   './index.html',

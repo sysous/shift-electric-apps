@@ -66,7 +66,7 @@ def main():
 
         # ── 1. 데스크톱 맥락에서 문법·콘솔 검사 ──────────────────────────
         errors = []
-        ctx = browser.new_context(viewport={"width": 390, "height": 844})
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR")
         page = ctx.new_page()
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append("pageerror: " + str(e)))
@@ -121,6 +121,47 @@ def main():
         st = page.evaluate("() => JSON.parse(localStorage.getItem('grad.v1'))")
         check(sum(1 for c in st["courses"] if c.get("exclude")) == 1, "재수강 시 이전 기록이 평점에서 제외")
 
+        # 다른 학기에 과목을 하나 더 (그래프는 학기 2개부터)
+        page.click("[data-act='add-course']")
+        page.wait_for_timeout(400)
+        page.fill("#fName", "전자기학")
+        page.select_option("#fSem", "2025-1")
+        page.select_option("#fCat", "major-req")
+        page.select_option("#fCredit", "3")
+        page.click("#fGrades button[data-g='B+']")
+        page.click("#fSave")
+        page.wait_for_timeout(500)
+
+        # ── 성적 흐름 그래프 ──────────────────────────────────────────
+        page.click(".tab[data-tab='grades']")
+        page.wait_for_timeout(500)
+        chart = page.query_selector("#trendChart")
+        check(chart is not None, "성적 탭에 학기별 흐름 그래프가 그려짐")
+        sems = page.get_attribute("#trendChart", "data-sems")
+        check(sems is not None and int(sems) >= 2, "그래프 학기 축 2개 이상 (%s)" % sems)
+        check(page.locator("#trendChart path.line-all").count() >= 1, "전체 평점 곡선이 있음")
+        check(page.locator("#trendChart circle.pt-all").count() >= 2, "학기별 포인트가 찍힘")
+        page.click("#trendChart [data-point='0']")
+        page.wait_for_timeout(350)
+        tip = page.inner_text("#chartTip")
+        check("전공" in tip and "학점" in tip, "포인트를 누르면 학기 상세가 표시됨")
+        # 과목을 바꾸면 그래프가 즉시 다시 그려진다
+        page.click("#scr-grades [data-act='add-course']")
+        page.wait_for_timeout(400)
+        page.fill("#fName", "그래프반응")
+        page.select_option("#fSem", "2025-2")
+        page.select_option("#fCredit", "3")
+        page.click("#fGrades button[data-g='A+']")
+        page.click("#fSave")
+        page.wait_for_timeout(500)
+        check(page.get_attribute("#trendChart", "data-sems") == "3", "과목 추가 후 그래프가 즉시 갱신")
+        # 지운다(요건 계산에 영향이 없게)
+        page.click("#scr-grades .item:has-text('그래프반응')")
+        page.wait_for_timeout(400)
+        if page.locator("#fDelete").count():
+            page.click("#fDelete")
+            page.wait_for_timeout(400)
+
         # 요건 탭
         page.click(".tab[data-tab='req']")
         page.wait_for_timeout(400)
@@ -163,6 +204,37 @@ def main():
                 over = page.evaluate("() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)")
                 check(over <= 0, "%dpx · %s 탭 가로 오버플로 없음 (초과 %s)" % (width, tab, over))
 
+        # ── 위젯 다리 (Capacitor 스텁으로 payload 확인) ──────────────
+        wctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR")
+        wctx.add_init_script(
+            "window.Capacitor={isNativePlatform:function(){return true;},"
+            "Plugins:{GradWidget:{sync:function(o){window.__widgetPayload=o.payload;}}}};")
+        wp = wctx.new_page()
+        wp.goto(base, wait_until="load")
+        wp.wait_for_timeout(700)
+        wp.click("#obDemo")
+        wp.wait_for_timeout(900)
+        raw = wp.evaluate("() => window.__widgetPayload || null")
+        payload = json.loads(raw) if raw else None
+        check(payload is not None, "위젯으로 값이 전달됨 (GradWidget.sync)")
+        if payload:
+            check(payload.get("reqTotal") == 130 and payload.get("earned", 0) > 0, "위젯 payload 에 이수학점·졸업학점")
+            check(len(payload.get("cats", [])) == 3, "위젯 payload 에 요건 3개")
+            check(payload.get("dday") is not None, "위젯 payload 에 D-day")
+            check(payload.get("majorGpa") is not None, "위젯 payload 에 전공 평점")
+            before = payload.get("earned", 0)
+            wp.click("#scr-home [data-act='add-course']")
+            wp.wait_for_timeout(400)
+            wp.fill("#fName", "위젯동기화")
+            wp.select_option("#fCredit", "3")
+            wp.click("#fGrades button[data-g='A+']")
+            wp.click("#fSave")
+            wp.wait_for_timeout(700)
+            raw2 = wp.evaluate("() => window.__widgetPayload || null")
+            payload2 = json.loads(raw2) if raw2 else {}
+            check(payload2.get("earned", 0) == before + 3, "과목을 넣으면 위젯 값도 즉시 갱신")
+        wctx.close()
+
         # ── 3. manifest ─────────────────────────────────────────────
         man = page.evaluate("() => fetch('manifest.json').then(r => r.json())")
         check(bool(man.get("name")) and bool(man.get("start_url")), "manifest 필수 필드")
@@ -194,7 +266,7 @@ def main():
 
         # ── 6. 스토어용 스크린샷 (720×1280 = 360×640 @2) ──────────────
         actx = browser.new_context(viewport={"width": 360, "height": 640}, device_scale_factor=2,
-                                   has_touch=True, is_mobile=True,
+                                   has_touch=True, is_mobile=True, locale="ko-KR",
                                    user_agent=("Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 "
                                                "(KHTML, like Gecko) Chrome/124 Mobile Safari/537.36"))
         ap = actx.new_page()
@@ -249,6 +321,10 @@ def main():
         ap.reload(wait_until="load")
         ap.wait_for_timeout(800)
         snap("phone-6-home-dark.png")
+        ap.click(".tab[data-tab='grades']")
+        ap.wait_for_timeout(700)
+        snap("phone-7-grades-dark.png")
+
         ap.evaluate("() => { const s = JSON.parse(localStorage.getItem('grad.v1')); s.theme='system'; localStorage.setItem('grad.v1', JSON.stringify(s)); }")
 
         actx.close()

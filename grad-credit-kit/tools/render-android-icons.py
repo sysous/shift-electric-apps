@@ -62,7 +62,7 @@ def main():
     os.makedirs(os.path.join(RES, "values"), exist_ok=True)
     with open(os.path.join(RES, "values", "ic_launcher_background.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
-                '    <color name="ic_launcher_background">#0F766E</color>\n</resources>\n')
+                '    <color name="ic_launcher_background">#141C33</color>\n</resources>\n')
 
     print("완료 — %d개 아이콘" % len(made))
     for m in made:

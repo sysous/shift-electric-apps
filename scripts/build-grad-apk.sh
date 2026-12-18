@@ -12,8 +12,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/grad-credit-kit"
 SIGN_KIT="$ROOT/playstore-launch-kit"
 APP_NAME="졸업까지"
-VERSION_NAME="1.0.0"
-VERSION_CODE="1"
+VERSION_NAME="1.1.0"
+VERSION_CODE="2"
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
 if [ -d /usr/lib/jvm ]; then
@@ -39,6 +39,9 @@ echo "ANDROID_HOME=${ANDROID_HOME:-'(없음)'}"
 echo "== Capacitor 패키지 설치"
 cd "$KIT"
 if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+
+echo "== 위젯 레이아웃 · 리소스 검사 (RemoteViews 안전)"
+python3 "$KIT/tools/check-widgets.py"
 
 echo "== 웹앱(PWA) → www 복사"
 rm -rf "$KIT/www"
@@ -71,6 +74,14 @@ fi
 echo "== 앱 이름·아이콘·스플래시 리소스 덮어쓰기"
 find "$KIT/android/app/src/main/res" -name 'splash.png' -delete || true
 cp -R "$KIT/android-overlay/app/src/main/." "$KIT/android/app/src/main/"
+# 빌드 타입별 매니페스트(위젯 리시버 등록)도 overlay 에서 가져온다.
+mkdir -p "$KIT/android/app/src/release" "$KIT/android/app/src/debug"
+if [ -d "$KIT/android-overlay/app/src/release" ]; then
+  cp -R "$KIT/android-overlay/app/src/release/." "$KIT/android/app/src/release/"
+fi
+if [ -d "$KIT/android-overlay/app/src/debug" ]; then
+  cp -R "$KIT/android-overlay/app/src/debug/." "$KIT/android/app/src/debug/"
+fi
 ls "$KIT/android/app/src/main/res/mipmap-xxxhdpi/"
 
 echo "== 앱 표시 이름 확인"
@@ -92,7 +103,7 @@ if [ ! -f "$APK" ]; then
   echo "== APK 가 만들어지지 않았습니다"
   exit 1
 fi
-echo "== 완료: $APK ($(du -h "$APK" | cut -f1))"
+echo "== 완료: v${VERSION_NAME} (${VERSION_CODE}) $APK ($(du -h "$APK" | cut -f1))"
 
 # 워크플로(.github/workflows/build-apk.yml)는 이 자리에서만 APK 를 업로드한다.
 # workflows 권한이 없어 경로를 바꿀 수 없으므로, 이번 빌드의 APK 를 그 자리에 놓는다.

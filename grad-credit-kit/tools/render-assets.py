@@ -15,8 +15,8 @@ APP = os.path.join(ROOT, "grad-credit")
 ICONS = os.path.join(APP, "icons")
 GFX = os.path.join(KIT, "graphics")
 
-BRAND_D, BRAND, BRAND_L = "#0A4F4A", "#0F766E", "#1BB3A1"
-GOLD = "#F2C566"
+BRAND_D, BRAND, BRAND_L = "#080C18", "#141C33", "#2E3D78"
+GOLD = "#D9BC7F"
 
 ART_CORE = """
 <defs>
@@ -26,15 +26,15 @@ ART_CORE = """
     <stop offset="1" stop-color="{bl}"/>
   </linearGradient>
   <radialGradient id="glow" cx="0.26" cy="0.10" r="0.85">
-    <stop offset="0" stop-color="#7FF3DF" stop-opacity="0.34"/>
-    <stop offset="1" stop-color="#7FF3DF" stop-opacity="0"/>
+    <stop offset="0" stop-color="#B9C3FF" stop-opacity="0.34"/>
+    <stop offset="1" stop-color="#B9C3FF" stop-opacity="0"/>
   </radialGradient>
   <filter id="sh" x="-30%" y="-20%" width="160%" height="150%">
-    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#00201D" flood-opacity="0.35"/>
+    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#04070F" flood-opacity="0.35"/>
   </filter>
 </defs>
 <circle cx="256" cy="256" r="186" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="14"/>
-<circle cx="256" cy="256" r="186" fill="none" stroke="{g}" stroke-width="14" stroke-linecap="round"
+<circle cx="256" cy="256" r="186" fill="none" stroke="{ring}" stroke-width="14" stroke-linecap="round"
         stroke-dasharray="1168.7" stroke-dashoffset="409"
         transform="rotate(-90 256 256)"/>
 <g filter="url(#sh)">
@@ -47,7 +47,7 @@ ART_CORE = """
   <path d="M420 206 v52" stroke="{g}" stroke-width="13" stroke-linecap="round"/>
   <circle cx="420" cy="272" r="19" fill="{g}"/>
 </g>
-""".format(bd=BRAND_D, b=BRAND, bl=BRAND_L, g=GOLD)
+""".format(bd=BRAND_D, b=BRAND, bl=BRAND_L, g=GOLD, ring="#8E9BF0")
 
 _cut = ART_CORE.index("</defs>") + len("</defs>")
 DEFS, BODY = ART_CORE[:_cut], ART_CORE[_cut:]
@@ -86,35 +86,35 @@ def svg_maskable(w, h):
 FEATURE = """
 <defs>
   <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#07110F"/>
-    <stop offset="0.45" stop-color="#0B2420"/>
-    <stop offset="1" stop-color="#0F3A34"/>
+    <stop offset="0" stop-color="#070A12"/>
+    <stop offset="0.45" stop-color="#0B1220"/>
+    <stop offset="1" stop-color="#1A2142"/>
   </linearGradient>
   <radialGradient id="fglow" cx="0.16" cy="0.1" r="0.75">
-    <stop offset="0" stop-color="#2DD4BF" stop-opacity="0.30"/>
-    <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    <stop offset="0" stop-color="#A9B4FF" stop-opacity="0.30"/>
+    <stop offset="1" stop-color="#A9B4FF" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="fglow2" cx="0.88" cy="0.95" r="0.6">
-    <stop offset="0" stop-color="#F2C566" stop-opacity="0.22"/>
-    <stop offset="1" stop-color="#F2C566" stop-opacity="0"/>
+    <stop offset="0" stop-color="#D9BC7F" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#D9BC7F" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="gtxt" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#F2C566"/>
+    <stop offset="0" stop-color="#C7CEFF"/><stop offset="1" stop-color="#D9BC7F"/>
   </linearGradient>
 </defs>
 <rect width="1024" height="578" fill="url(#fbg)"/>
 <rect width="1024" height="578" fill="url(#fglow)"/>
 <rect width="1024" height="578" fill="url(#fglow2)"/>
-<g opacity="0.14" stroke="#7FF3DF" stroke-width="1" fill="none">
+<g opacity="0.14" stroke="#B9C3FF" stroke-width="1" fill="none">
   <path d="M0 486 H1024"/><path d="M0 512 H1024"/><path d="M0 538 H1024"/>
 </g>
 <g transform="translate(56,74)">
-  <rect width="86" height="86" rx="24" fill="#0F766E"/>
+  <rect width="86" height="86" rx="24" fill="#2C3C8C"/>
   <g transform="translate(8,8) scale(0.137)">
     __ICON__
   </g>
   <text x="108" y="40" font-family="Pretendard, 'Noto Sans KR', sans-serif" font-size="20" font-weight="800"
-        fill="#7FF3DF" letter-spacing="3">학점 · 졸업요건 관리</text>
+        fill="#B9C3FF" letter-spacing="3">학점 · 졸업요건 관리</text>
   <text x="0" y="188" font-family="Pretendard, 'Noto Sans KR', sans-serif" font-size="70" font-weight="800"
         fill="#FFFFFF" letter-spacing="-3">졸업까지</text>
   <text x="0" y="250" font-family="Pretendard, 'Noto Sans KR', sans-serif" font-size="33" font-weight="700"
@@ -161,9 +161,9 @@ FEATURE = """
     <text x="16" y="28" font-family="Pretendard, sans-serif" font-size="11.5" font-weight="800" fill="#52625D">요건 충족</text>
     <!-- rows -->
     <g font-family="Pretendard, sans-serif">
-      <circle cx="22" cy="56" r="3.5" fill="#0F766E"/><text x="34" y="60" font-size="11" font-weight="800" fill="#0C1917">전공필수</text>
+      <circle cx="22" cy="56" r="3.5" fill="#2C3C8C"/><text x="34" y="60" font-size="11" font-weight="800" fill="#0C1917">전공필수</text>
       <text x="196" y="60" font-size="10.5" font-weight="800" fill="#0C1917">24/24</text>
-      <rect x="16" y="70" width="216" height="6" rx="3" fill="#EDF2F0"/><rect x="16" y="70" width="216" height="6" rx="3" fill="#0F766E"/>
+      <rect x="16" y="70" width="216" height="6" rx="3" fill="#EDF2F0"/><rect x="16" y="70" width="216" height="6" rx="3" fill="#2C3C8C"/>
       <circle cx="22" cy="100" r="3.5" fill="#6D5BD0"/><text x="34" y="104" font-size="11" font-weight="800" fill="#0C1917">전공선택</text>
       <text x="196" y="104" font-size="10.5" font-weight="800" fill="#0C1917">30/36</text>
       <rect x="16" y="114" width="216" height="6" rx="3" fill="#EDF2F0"/><rect x="16" y="114" width="180" height="6" rx="3" fill="#6D5BD0"/>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- initialLayout 은 "무조건 inflate 되는" 안전 레이아웃.
+     실제 화면은 첫 onUpdate 에서 RemoteViews 로 채워진다.
+     previewLayout 은 위젯 고르는 화면의 미리보기(Android 12+), previewImage 는 그 이전 기기용. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_grad_desc_progress"
+    android:initialLayout="@layout/widget_grad_safe"
+    android:minHeight="110dp"
+    android:minWidth="110dp"
+    android:previewImage="@drawable/widget_grad_preview_progress"
+    android:previewLayout="@layout/widget_grad_progress"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="2"
+    android:targetCellWidth="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

@@ -32,14 +32,17 @@
 | 무엇 | 주소/경로 |
 |---|---|
 | 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/grad-credit/ |
-| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/grad-credit-v1.0.0.apk |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/grad-credit-v1.1.0.apk |
 | 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/grad-credit/privacy.html |
 | 웹앱 소스 | `grad-credit/` |
 | 빌드 키트 | `grad-credit-kit/` (Capacitor · 아이콘 · splash · tools) |
 
-- 패키지 `com.parkyunjae.gradtracker`, v1.0.0(versionCode 1), 원스토어 AID `OA01015291`(2026-12-18 검증요청).
+- 패키지 `com.parkyunjae.gradtracker`, **v1.1.0(versionCode 2)**, 원스토어 AID `OA01015291`(v1.0.0으로 검증요청 · v1.1.0은 사용자 확인 후 업데이트 제출).
+- **홈 화면 위젯 3종**: 진행률(2×2) · 평점 요약(4×1) · 요건(4×2). 웹앱이 `GradWidget.sync` 로 요약 JSON 을 보내면 네이티브가 `SharedPreferences("grad_widget")` 에 저장하고 위젯을 바로 다시 그립니다.
 - 빌드 대상 전환: 저장소 루트 **`.artifact-target`** 값이 `grad-credit`이면 `scripts/build-grad-apk.sh`가 실행됩니다. 교대근무표 빌드로 돌아가려면 값을 `shift-calendar`로 바꾸세요(워크플로는 APK 1개만 업로드할 수 있어 이 파일로 대상을 고릅니다).
-- 검수: `python3 grad-credit-kit/tools/test-grad-app.py` (크로미움 실제 렌더·오프라인·오버플로·흐름 검사 + 스크린샷 생성)
+- 검수: `python3 grad-credit-kit/tools/test-grad-app.py` (크로미움 실제 렌더·그래프·위젯 payload·오프라인·오버플로 검사 + 스크린샷 생성)
+- 위젯 검사: `python3 grad-credit-kit/tools/check-widgets.py` (RemoteViews 금지 태그·리소스·리시버) — 빌드 스크립트가 gradle 전에 자동 실행
+- 위젯 미리보기: `python3 grad-credit-kit/tools/render-widget-previews.py`
 - 그래픽: `python3 grad-credit-kit/tools/render-assets.py`, `render-promo.py`, `render-android-icons.py`, `make-manual-pdf.py`
 
 ## 폴더
