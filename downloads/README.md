@@ -19,6 +19,13 @@
 | app-debug-v1.1.2.apk | 1.1.2 (versionCode 4) | 위젯 로드 오류 수정 + 고정 서명 키 |
 | app-debug-v1.1.0.apk | 1.1.0 (versionCode 2) | 홈 화면 위젯 추가. **위젯을 붙이면 로드 오류** — 쓰지 마세요 |
 
+
+## 졸업까지 (학점·졸업요건 관리) — 별도 앱
+
+- **grad-credit-v1.0.0.apk** — https://sysous.github.io/shift-electric-apps/downloads/grad-credit-v1.0.0.apk
+- 패키지 `com.parkyunjae.gradtracker` · v1.0.0 (versionCode 1) · 릴리스 서명(개인키)
+- 교대근무표와 **다른 앱**입니다(같은 서명키라 나란히 설치됨). 웹앱: https://sysous.github.io/shift-electric-apps/grad-credit/
+
 > 1.2.0 이상이 깔려 있으면 **그냥 덮어 설치**하면 됩니다(서명이 같아서 앱 데이터·근무 패턴·색·홈 화면 위젯이 그대로 남습니다).
 > 1.1.2 이전(1.1.0/1.1.1)에서 올라오는 경우에만 한 번 지웠다 다시 설치해야 합니다.
 
