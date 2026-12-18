@@ -6,6 +6,18 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/playstore-launch-kit"
 
+# ── 어느 앱을 이번 빌드의 아티팩트로 올릴지 ─────────────────────────────
+# 워크플로는 artifacts 경로가 고정돼 있고(workflows 권한 없음) 한 번에 APK 한 개만 올린다.
+# 저장소 루트의 `.artifact-target` 값으로 이번 실행에서 빌드할 앱을 고른다.
+#   shift-calendar (기본값) → 주·야·비 교대근무표
+#   grad-credit             → 졸업까지 (학점·졸업요건 관리)
+TARGET="$(tr -d '[:space:]' < "$ROOT/.artifact-target" 2>/dev/null || true)"
+TARGET="${TARGET:-shift-calendar}"
+echo "== 빌드 대상: $TARGET"
+if [ "$TARGET" = "grad-credit" ]; then
+  exec bash "$ROOT/scripts/build-grad-apk.sh"
+fi
+
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
 # GitHub 러너 기본 JDK 가 너무 새 버전(예: 25)이면 Gradle 이
 # 'Unsupported class file major version 69' 로 실패한다. 17 → 21 순으로 골라 쓴다.

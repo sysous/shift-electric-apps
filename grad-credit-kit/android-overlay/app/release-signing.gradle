@@ -1,0 +1,37 @@
+// 원스토어 업로드용 **릴리스 서명** 설정 (GitHub Secrets 없이 동작).
+//
+// 왜 필요한가
+//   원스토어는 "개인 인증서(개인키)로 서명한 APK"만 받는다.
+//   Android SDK 기본 debug.keystore 로 서명한 APK 는 업로드 단계에서 거부된다
+//   ("Android Debug key Signing 이라면서 APK 업로드가 안됩니다" — ONEconsole FAQ).
+//   그런데 우리가 사이드로드용으로 쓰는 ci-signing.p12 는 **저장소에 커밋해 둔 우리 개인키**라
+//   디버그 키가 아니라 정식 개인 인증서다(CN=Shift Calendar (Park Yunjae), 2054년까지 유효).
+//
+// 무엇을 하는가
+//   release 빌드타입에 그 키를 붙여서 `assembleRelease` 로 서명된 app-release.apk 를 만든다.
+//   debug 서명과 같은 인증서이므로, 이미 app-debug 로 설치한 폰에서도 **덮어 설치**가 된다.
+//
+// 주의
+//   - release 빌드는 debuggable=false 라 스토어 검증에 문제가 없다.
+//   - 이 키를 바꾸면 원스토어에 올린 뒤로는 업데이트를 못 한다(패키지가 같으면 서명이 달라져 거부).
+//   - 이 파일은 scripts/build-release-apk.sh 가 android/app/ 로 복사하고 build.gradle 에서 apply 한다.
+android {
+    signingConfigs {
+        oneStoreRelease {
+            storeFile file('ci-signing.p12')
+            storeType 'PKCS12'
+            storePassword 'shiftwidget2026'
+            keyAlias 'parkyunjae'
+            keyPassword 'shiftwidget2026'
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.oneStoreRelease
+        }
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

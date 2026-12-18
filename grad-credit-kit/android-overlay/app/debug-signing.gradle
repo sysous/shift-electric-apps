@@ -1,0 +1,30 @@
+// 사이드로드(직접 설치) APK 의 **고정 서명 키** 설정.
+//
+// 왜 필요한가
+//   GitHub Actions 러너는 매번 새로 만들어지고 ~/.android/debug.keystore 도 매번 새로 생성된다.
+//   그래서 기본 디버그 빌드는 실행마다 인증서가 달라지고, 폰에서는
+//     "앱이 설치되지 않았습니다" (INSTALL_FAILED_UPDATE_INCOMPATIBLE)
+//   가 나서 **덮어 설치가 안 된다**(지우고 다시 설치하면 앱 데이터·근무 패턴이 사라진다).
+//   → 저장소에 커밋해 둔 키(ci-signing.p12)로 항상 같은 인증서가 되게 한다.
+//
+// 무엇이 아닌가
+//   플레이스토어 업로드용 키가 아니다. 그건 signing.gradle + GitHub Secrets(KEYSTORE_BASE64)를 쓴다.
+//   이 키는 "지인에게 링크로 나눠 주는 .apk"의 신원을 일정하게 유지하는 용도다.
+//
+// 이 파일은 scripts/build-apk.sh 가 android/app/ 로 복사하고 build.gradle 에서 apply 한다.
+android {
+    signingConfigs {
+        ciDebug {
+            storeFile file('ci-signing.p12')
+            storeType 'PKCS12'
+            storePassword 'shiftwidget2026'
+            keyAlias 'parkyunjae'
+            keyPassword 'shiftwidget2026'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.ciDebug
+        }
+    }
+}
