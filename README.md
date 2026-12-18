@@ -26,6 +26,22 @@
 2. 아래 공유 버튼 → **홈 화면에 추가**
 3. 아이콘을 누르면 앱처럼 열린다
 
+
+## 2026-12-18 추가 — 졸업까지 (학점·졸업요건 관리)
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/grad-credit/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/grad-credit-v1.0.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/grad-credit/privacy.html |
+| 웹앱 소스 | `grad-credit/` |
+| 빌드 키트 | `grad-credit-kit/` (Capacitor · 아이콘 · splash · tools) |
+
+- 패키지 `com.parkyunjae.gradtracker`, v1.0.0(versionCode 1), 원스토어 AID `OA01015291`(2026-12-18 검증요청).
+- 빌드 대상 전환: 저장소 루트 **`.artifact-target`** 값이 `grad-credit`이면 `scripts/build-grad-apk.sh`가 실행됩니다. 교대근무표 빌드로 돌아가려면 값을 `shift-calendar`로 바꾸세요(워크플로는 APK 1개만 업로드할 수 있어 이 파일로 대상을 고릅니다).
+- 검수: `python3 grad-credit-kit/tools/test-grad-app.py` (크로미움 실제 렌더·오프라인·오버플로·흐름 검사 + 스크린샷 생성)
+- 그래픽: `python3 grad-credit-kit/tools/render-assets.py`, `render-promo.py`, `render-android-icons.py`, `make-manual-pdf.py`
+
 ## 폴더
 
 ```
