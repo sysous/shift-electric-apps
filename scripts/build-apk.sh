@@ -11,11 +11,15 @@ KIT="$ROOT/playstore-launch-kit"
 # 저장소 루트의 `.artifact-target` 값으로 이번 실행에서 빌드할 앱을 고른다.
 #   shift-calendar (기본값) → 주·야·비 교대근무표
 #   grad-credit             → 졸업까지 (학점·졸업요건 관리)
+#   electric-calc           → 현장 전기·안전 계산기
 TARGET="$(tr -d '[:space:]' < "$ROOT/.artifact-target" 2>/dev/null || true)"
 TARGET="${TARGET:-shift-calendar}"
 echo "== 빌드 대상: $TARGET"
 if [ "$TARGET" = "grad-credit" ]; then
   exec bash "$ROOT/scripts/build-grad-apk.sh"
+fi
+if [ "$TARGET" = "electric-calc" ]; then
+  exec bash "$ROOT/scripts/build-electric-apk.sh"
 fi
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"

@@ -45,16 +45,33 @@
 - 위젯 미리보기: `python3 grad-credit-kit/tools/render-widget-previews.py`
 - 그래픽: `python3 grad-credit-kit/tools/render-assets.py`, `render-promo.py`, `render-android-icons.py`, `make-manual-pdf.py`
 
+## 2026-12-19 추가 — 현장 전기·안전 계산기 v1.1.0
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/electric-calc/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/electric-calc-v1.1.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/electric-calc/privacy.html |
+| 웹앱 소스 | `electric-calc/` |
+| 빌드 키트 | `electric-calc-kit/` (Capacitor · 아이콘 · splash · 검수 도구) |
+
+- 패키지 `com.parkyunjae.electriccalc`, **v1.1.0(versionCode 1)**. 원스토어 미제출(사용자 확인 후 업로드).
+- 4개 탭: **전압강하**(KEC 232.3.9, 100m 초과 가산) · **차단기·전선**(MCB/MCCB/ELB, IEC 60364-5-52 허용전류표·온도/집합 보정) · **변압기·역률**(표준 용량, 콘덴서 kVAR·µF, 단위 변환) · **접지·단락**(봉 접지저항·4전극법·병렬, 변압기 %Z 단락전류).
+- 최근 기록 자동 저장(60건) · ★ 즐겨찾기 · 결과 복사 · 라이트/다크(현장 모드) · 100% 오프라인(PWA 서비스워커, 외부 요청 0).
+- 빌드 대상 전환: `.artifact-target` 이 `electric-calc`이면 `scripts/build-electric-apk.sh` 실행.
+- 검수: `python3 electric-calc-kit/tools/test-electric-app.py` (계산식 독립 검증 · UI 흐름 · 자동 저장/복사 · 반응형 · 오프라인 + 스크린샷 10장)
+
 ## 폴더
 
 ```
 apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ index.html               두 앱으로 가는 안내 페이지
 ├─ shift-calendar/          주·야·비 교대근무표 (index.html, manifest.json, sw.js, icons/)
-├─ electric-calc/           현장 전기·안전 계산기 (index.html, manifest.json, sw.js, icons/)
+├─ electric-calc/           현장 전기·안전 계산기 (index.html, manifest.json, sw.js, privacy.html, icons/)
+├─ electric-calc-kit/       전기 계산기 안드로이드 빌드 키트·검수 도구
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
-├─ scripts/                 build-apk.sh · build-aab.sh (Actions 가 실행하는 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh (Actions 가 실행하는 빌드)
 ├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서
