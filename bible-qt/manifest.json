@@ -1,0 +1,23 @@
+{
+  "name": "말씀 암송·QT 노트",
+  "short_name": "말씀 암송",
+  "description": "오늘의 말씀, 5단계 QT 묵상 노트, 빈칸 가리기·플래시카드·퀴즈 암송, 성경 일독 진도표. 100% 오프라인, 광고 없음, 기록은 기기 안에만 저장됩니다.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f3eee0",
+  "theme_color": "#f3eee0",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": ["books", "education", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

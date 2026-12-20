@@ -10,6 +10,7 @@
 | 앱 안내(첫 화면) | https://sysous.github.io/shift-electric-apps/ |
 | 주·야·비 교대근무표 | https://sysous.github.io/shift-electric-apps/shift-calendar/ |
 | 현장 전기·안전 계산기 | https://sysous.github.io/shift-electric-apps/electric-calc/ |
+| 말씀 암송·QT 노트 | https://sysous.github.io/shift-electric-apps/bible-qt/ |
 | 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/playstore-launch-kit/privacy.html |
 | 안드로이드 설치 파일(.apk) | https://sysous.github.io/shift-electric-apps/downloads/app-debug-v1.3.2.apk |
 | **원스토어 업로드용 APK(서명본)** | https://sysous.github.io/shift-electric-apps/onestore-launch-kit/build/app-release-v1.3.2.apk |
@@ -61,6 +62,22 @@
 - 빌드 대상 전환: `.artifact-target` 이 `electric-calc`이면 `scripts/build-electric-apk.sh` 실행.
 - 검수: `python3 electric-calc-kit/tools/test-electric-app.py` (계산식 독립 검증 · UI 흐름 · 자동 저장/복사 · 반응형 · 오프라인 + 스크린샷 10장)
 
+## 2026-12-20 추가 — 말씀 암송·QT 노트 v1.1.0
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/bible-qt/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/bible-qt-v1.1.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/bible-qt/privacy.html |
+| 웹앱 소스 | `bible-qt/` |
+| 빌드 키트 | `bible-qt-kit/` (Capacitor · 아이콘 · splash · 검수/홍보 도구) |
+
+- 패키지 `com.parkyunjae.bibleqt`, **v1.1.0(versionCode 1)**. 원스토어 미제출(사용자 확인 후 업로드).
+- 5개 탭: **오늘**(오늘의 말씀·QT 요약·이번 주·일독 미니) · **QT**(5단계 관찰·묵상·적용·기도·감사 / 4단계 간단 노트, 지난 날 노트) · **암송**(빈칸 가리기 4단계·플래시카드·4지선다 퀴즈) · **일독**(성경 66권 1,189장 진도표, 6개월/1년/2년 목표, 오늘의 분량) · **기록**(달력·검색·태그·내 말씀·JSON 백업/복원·테마).
+- 성경 본문: **개역한글(저작권 만료) 24구절 내장**. 사용자 말씀 추가·검색·태그 지원, 모든 기록은 기기 안에만 저장.
+- 빌드 대상 전환: `.artifact-target` 이 `bible-qt`이면 `scripts/build-bible-apk.sh` 실행.
+- 검수: `python3 bible-qt-kit/tools/test-bible-app.py` (기능 흐름 · 백업/복원 · 반응형 360/390 · 오프라인 PWA + 스크린샷 12장)
+
 ## 폴더
 
 ```
@@ -69,9 +86,11 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ shift-calendar/          주·야·비 교대근무표 (index.html, manifest.json, sw.js, icons/)
 ├─ electric-calc/           현장 전기·안전 계산기 (index.html, manifest.json, sw.js, privacy.html, icons/)
 ├─ electric-calc-kit/       전기 계산기 안드로이드 빌드 키트·검수 도구
+├─ bible-qt/                말씀 암송·QT 노트 (index.html, manifest.json, sw.js, privacy.html, icons/)
+├─ bible-qt-kit/            말씀 암송·QT 노트 안드로이드 빌드 키트·검수/홍보 도구
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
-├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh (Actions 가 실행하는 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh (Actions 가 실행하는 빌드)
 ├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서

@@ -1,0 +1,20 @@
+{
+  "name": "bible-qt-app",
+  "version": "1.1.0",
+  "private": true,
+  "description": "말씀 암송·QT 노트 — 오늘의 말씀·QT 묵상 노트·암송(가리기/플래시카드/퀴즈)·성경 일독 진도표 (Capacitor 안드로이드 래퍼 · PWA 를 APK로 감싼다)",
+  "scripts": {
+    "www": "rm -rf www && mkdir -p www && cp -R ../bible-qt/. www/",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "apk": "cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

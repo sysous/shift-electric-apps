@@ -12,6 +12,7 @@ KIT="$ROOT/playstore-launch-kit"
 #   shift-calendar (기본값) → 주·야·비 교대근무표
 #   grad-credit             → 졸업까지 (학점·졸업요건 관리)
 #   electric-calc           → 현장 전기·안전 계산기
+#   bible-qt                → 말씀 암송·QT 노트
 TARGET="$(tr -d '[:space:]' < "$ROOT/.artifact-target" 2>/dev/null || true)"
 TARGET="${TARGET:-shift-calendar}"
 echo "== 빌드 대상: $TARGET"
@@ -20,6 +21,9 @@ if [ "$TARGET" = "grad-credit" ]; then
 fi
 if [ "$TARGET" = "electric-calc" ]; then
   exec bash "$ROOT/scripts/build-electric-apk.sh"
+fi
+if [ "$TARGET" = "bible-qt" ]; then
+  exec bash "$ROOT/scripts/build-bible-apk.sh"
 fi
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"

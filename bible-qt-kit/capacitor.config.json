@@ -1,0 +1,16 @@
+{
+  "appId": "com.parkyunjae.bibleqt",
+  "appName": "말씀 암송·QT 노트",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "loggingBehavior": "none",
+  "backgroundColor": "#f3eee0",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
