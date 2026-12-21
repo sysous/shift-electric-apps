@@ -78,21 +78,22 @@
 - 빌드 대상 전환: `.artifact-target` 이 `bible-qt`이면 `scripts/build-bible-apk.sh` 실행.
 - 검수: `python3 bible-qt-kit/tools/test-bible-app.py` (기능 흐름 · 백업/복원 · 반응형 360/390 · 오프라인 PWA + 스크린샷 12장)
 
-## 2026-12-21 추가 — 교회 다이어리 v1.0.0
+## 2026-12-21 추가 — 교회 다이어리 v1.1.0
 
 | 무엇 | 주소/경로 |
 |---|---|
 | 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/church-diary/ |
-| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/church-diary-v1.0.0.apk |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/church-diary-v1.1.0.apk |
 | 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/church-diary/privacy.html |
 | 웹앱 소스 | `church-diary/` |
-| 빌드 키트 | `church-diary-kit/` (Capacitor · 아이콘 · splash · 검수/홍보 도구) |
+| 빌드 키트 | `church-diary-kit/` (Capacitor · 아이콘 · splash · 위젯 리소스 · 검수/홍보 도구) |
 
-- 패키지 `com.parkyunjae.churchdiary`, **v1.0.0(versionCode 1)**, 고정 개인 서명키(교대근무표·졸업까지와 동일 인증서).
-- 5개 탭: **오늘**(날짜·절기·QT·감사 3가지·이번 주 설교·일독·기도·다가오는 절기) · **달력**(2027년 절기·공휴일 24일·주일 교회력 52주·기록 배지·날짜 상세) · **설교**(제목·본문·설교자·핵심 메시지 3줄·적용 한 걸음·실천 체크·검색·복사) · **QT·기도**(본문·묵상·감사 3가지·기도제목 응답 체크/응답일) · **일독**(성경 66권 1,189장 진행률·오늘의 제안·권별 장 체크).
-- 100% 오프라인, `localStorage` 자동 저장, 미색 페이퍼 라이트/딥 네이비 다크 테마, JSON 전체 백업/복원, 성경 본문 미수록(저작권 안전).
-- 검수: `python3 church-diary-kit/tools/test-church-app.py` (기능 흐름 · 백업/복원 · 반응형 360/390 가로 오버플로 0 · 오프라인 서비스워커 · 실제 앱 스크린샷 720×1280 11장)
-- 그래픽: `python3 church-diary-kit/tools/render-assets.py`, `render-promo.py`, `make-manual-pdf.py`
+- 패키지 `com.parkyunjae.churchdiary`, **v1.1.0(versionCode 2)**, 고정 개인 서명키(교대근무표·졸업까지와 동일 인증서).
+- 6개 탭: **오늘**(날짜·절기·오늘 할 일 카드·QT·감사 3가지·이번 주 설교·일독·기도·다가오는 절기) · **달력**(2027년 절기·공휴일 24일·주일 교회력 52주·설교/QT/기도/할 일 배지·날짜 상세) · **설교**(제목·본문·설교자·핵심 메시지 3줄·적용 한 걸음·실천 체크·검색·공유하기) · **QT·기도**(본문·묵상·감사 3가지·기도제목 응답 체크/응답일·공유하기) · **할 일**(To-Do — 날짜/상시·카테고리 사역·봉사/말씀·기도/일상·★중요·완료 체크·수정/삭제·필터·완료 일괄 정리) · **일독**(성경 66권 1,189장 진행률·오늘의 제안·권별 장 체크·진행 현황 공유하기).
+- v1.1.0 추가: **안드로이드 홈 화면 위젯 2종**(오늘·할 일 4×2 / 말씀·일독 요약 4×1, `DiaryTodayWidgetProvider`·`DiarySummaryWidgetProvider`), **공유하기**(카카오톡 등 — Android `Intent.ACTION_SEND` 브릿지 `ChurchDiaryBridge.shareText`, 웹은 `navigator.share` → 클립보드 복사 폴백).
+- 100% 오프라인, `localStorage` 자동 저장, 미색 페이퍼 라이트/딥 네이비 다크 테마, JSON 전체 백업/복원(할 일 포함), 성경 본문 미수록(저작권 안전).
+- 검수: `python3 church-diary-kit/tools/test-church-app.py` (기능 흐름 · 할 일 · 공유 · 위젯 브릿지 · 백업/복원 · 반응형 360/390 가로 오버플로 0 · 오프라인 서비스워커 · 실제 앱 스크린샷 720×1280 13장) · `python3 church-diary-kit/tools/check-widgets.py`
+- 그래픽: `python3 church-diary-kit/tools/render-assets.py`, `render-promo.py`, `render-widget-previews.py`, `make-manual-pdf.py`
 
 ## 폴더
 

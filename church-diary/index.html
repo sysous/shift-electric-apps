@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#12233d">
-<meta name="description" content="주일 설교 노트, 말씀 QT·감사·기도제목, 성경 66권 1,189장 통독표, 2027 절기·공휴일 달력. 100% 오프라인, 광고 없음, 기록은 기기 안에만 저장됩니다.">
+<meta name="description" content="주일 설교 노트, 말씀 QT·감사·기도제목, 할 일 To-Do 체크리스트, 성경 66권 1,189장 통독표, 2027 절기·공휴일 달력. 홈 화면 위젯과 카카오톡 공유까지. 100% 오프라인, 광고 없음, 기록은 기기 안에만 저장됩니다.">
 <title>교회 다이어리</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -236,7 +236,7 @@
   .day .dl.none{visibility:hidden}
   .day .dots{display:flex; gap:2px; height:4px; align-items:center}
   .dot{width:4.5px; height:4.5px; border-radius:999px; display:inline-block; flex:0 0 auto}
-  .dot.s{background:var(--gold-2)} .dot.q{background:var(--emerald-2)} .dot.p{background:var(--blue)}
+  .dot.s{background:var(--gold-2)} .dot.q{background:var(--emerald-2)} .dot.p{background:var(--blue)} .dot.t{background:var(--red)}
   .legend{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px; font-size:10.5px; font-weight:600; color:var(--ink-3)}
   .legend span{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
   .legend .lg-gold{color:var(--gold); font-weight:800} .legend .lg-hol{color:var(--red); font-weight:800}
@@ -283,6 +283,38 @@
   .prayer.answered .pmeta{color:var(--emerald)}
   .pdel{border:0; background:none; color:var(--ink-3); font-size:19px; line-height:1; cursor:pointer; padding:2px 4px; flex:0 0 auto}
 
+  /* ---------- to-do ---------- */
+  .todo-quick{display:flex; gap:7px; margin-bottom:4px}
+  .todo-quick input{flex:1}
+  .todo-quick .btn{flex:0 0 auto}
+  .todo-list{margin-top:8px; display:flex; flex-direction:column}
+  .todo-item{display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid var(--line-2)}
+  .todo-item:last-child{border-bottom:0; padding-bottom:2px}
+  .tcheck{flex:0 0 23px; width:23px; height:23px; border-radius:8px; border:1.6px solid var(--line); background:var(--card-2); cursor:pointer; display:grid; place-items:center; padding:0; margin-top:2px; color:#fffdf6}
+  .tcheck svg{width:13px; height:13px}
+  .todo-item.done .tcheck{background:var(--emerald); border-color:var(--emerald)}
+  .tbody{flex:1; min-width:0}
+  .tbody p{margin:0; font-size:13.5px; line-height:1.5; color:var(--ink); font-weight:600; overflow-wrap:anywhere}
+  .todo-item.done .tbody p{color:var(--ink-3); text-decoration:line-through; text-decoration-color:var(--line); font-weight:600}
+  .tmeta{display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:3px}
+  .tmeta .tag{font-size:10px; padding:2px 7px}
+  .tdate{font-size:10.5px; color:var(--ink-3); font-weight:700}
+  .tdate.today{color:var(--emerald)}
+  .tdate.over{color:var(--red)}
+  .tstar{color:var(--gold); font-weight:800; font-size:12.5px}
+  .tact{display:flex; gap:2px; flex:0 0 auto}
+  .tact button{border:0; background:none; color:var(--ink-3); font-size:15px; line-height:1; cursor:pointer; padding:4px 5px; border-radius:8px}
+  .todo-empty{color:var(--ink-3); font-size:13px; margin:6px 0 8px; line-height:1.7}
+  .todo-add-row{display:flex; gap:8px; align-items:center; margin-top:12px; flex-wrap:wrap}
+  .todo-add-row .btn{flex:1 1 120px}
+  .imp-btn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:0 13px; border-radius:14px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-3); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .imp-btn.on{background:var(--gold-soft); border-color:var(--gold-line); color:var(--gold)}
+  .share-btn svg{width:15px; height:15px; flex:0 0 auto}
+  .quad{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+  .quad .mini{padding:10px 4px}
+  .quad .mini b{font-size:17px}
+  .quad .mini span{font-size:10px}
+
   /* ---------- reading ---------- */
   .read-sum{display:flex; align-items:center; gap:14px}
   .read-sum-main{flex:1; min-width:0}
@@ -311,7 +343,7 @@
   .book-foot{grid-column:1 / -1; display:flex; justify-content:flex-end; padding-top:3px}
 
   /* ---------- tabbar ---------- */
-  .tabbar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom)); width:min(calc(100% - 20px), 600px); display:grid; grid-template-columns:repeat(5,1fr); gap:2px; background:var(--nav-bg); border:1px solid var(--line); border-radius:22px; padding:6px; box-shadow:0 18px 40px -20px rgba(0,0,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:40}
+  .tabbar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom)); width:min(calc(100% - 20px), 600px); display:grid; grid-template-columns:repeat(6,1fr); gap:2px; background:var(--nav-bg); border:1px solid var(--line); border-radius:22px; padding:6px; box-shadow:0 18px 40px -20px rgba(0,0,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:40}
   .tab{display:flex; flex-direction:column; align-items:center; gap:2px; border:0; background:none; border-radius:16px; padding:7px 2px 6px; font-size:10px; font-weight:700; color:var(--ink-3); cursor:pointer; letter-spacing:-.01em; min-width:0}
   .tab svg{width:21px; height:21px}
   .tab.on{color:var(--emerald); background:var(--emerald-soft)}
@@ -330,6 +362,13 @@
 
   /* ---------- toast ---------- */
   .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + env(safe-area-inset-bottom)); background:#12233d; color:#f7f1e2; border:1px solid rgba(224,187,110,.36); font-size:12.5px; font-weight:700; padding:10px 16px; border-radius:999px; box-shadow:0 16px 30px -14px rgba(0,0,0,.6); z-index:80; max-width:calc(100% - 32px); text-align:center}
+  @media (max-width:374px){
+    .tab{font-size:9px; padding:7px 1px 6px}
+    .tab svg{width:20px; height:20px}
+    .quad{gap:4px}
+    .quad .mini b{font-size:15.5px}
+    .quad .mini span{font-size:9.5px}
+  }
   @media (max-width:359px){
     .day{min-height:51px} .day .dl{font-size:7.5px}
     .bname{flex-basis:66px; font-size:13px}
@@ -371,6 +410,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
       <span>QT·기도</span>
     </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="todo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.2l2.7 2.7L16 9.3"/></svg>
+      <span>할 일</span>
+    </button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="read">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/><path d="M9 9l2 2 4-4"/></svg>
       <span>일독</span>
@@ -386,7 +429,9 @@
 <script>
 (function(){
 'use strict';
-var K = 'cd.', VERSION = '1.0.0', TOTAL_CH = 1189, TOTAL_DAYS_YEAR = 365;
+var K = 'cd.', VERSION = '1.1.0', TOTAL_CH = 1189, TOTAL_DAYS_YEAR = 365;
+var TODO_CATS = ['사역·봉사', '말씀·기도', '일상'];
+var TODO_CAT_CLS = {'사역·봉사':'gold', '말씀·기도':'emerald', '일상':'blue'};
 
 /* ────────────────────────── 공통 유틸 ────────────────────────── */
 function $(sel, root){ return (root || document).querySelector(sel); }
@@ -511,12 +556,13 @@ var OT_TOTAL = 929, NT_TOTAL = 260;
 var ICON = {
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6L6 18M18 6l1.6-1.6"/></svg>',
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.2A8.3 8.3 0 1 1 9.8 3.8a6.6 6.6 0 0 0 10.4 10.4z"/></svg>',
-  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>'
 };
 
 /* ────────────────────────── 설정 · 상태 ────────────────────────── */
 var settings = {theme:'auto'};
-var state = { tab:'today', calY:2027, calM:0, selDay:null, showLists:false, qtDay:null, sf:null, sfOrig:null, readFt:'ot', openBook:null, pFilter:'all', sermonQuery:'' };
+var state = { tab:'today', calY:2027, calM:0, selDay:null, showLists:false, qtDay:null, sf:null, sfOrig:null, readFt:'ot', openBook:null, pFilter:'all', sermonQuery:'', todoFilter:'open', todoDraft:{ text:'', date:'', mode:'date', cat:'일상', imp:false }, todoEditCat:'일상', todayTodoText:'' };
 var pendingConfirm = null, toastTimer = null;
 
 function loadSettings(){ var s = loadJSON('settings', {}); return { theme: (s && (s.theme === 'light' || s.theme === 'dark' || s.theme === 'auto')) ? s.theme : 'auto' }; }
@@ -536,7 +582,7 @@ function cycleTheme(){
 
 /* ────────────────────────── 저장 데이터 ────────────────────────── */
 function getSermon(dk){ var s = loadJSON('sermon.' + dk, null); return (s && typeof s === 'object') ? s : null; }
-function saveSermon(dk, obj){ saveJSON('sermon.' + dk, obj); }
+function saveSermon(dk, obj){ saveJSON('sermon.' + dk, obj); scheduleWidgetSync(); }
 function delSermon(dk){ delRaw('sermon.' + dk); }
 function allSermonKeys(){ return keysDk('sermon.'); }
 function normalizeSermon(s){
@@ -556,14 +602,66 @@ function getQt(dk){
 function qtHas(q){ return !!(q && ((q.passage || '').trim() || (q.meditation || '').trim() || (q.thanks || []).some(function(t){ return (t || '').trim(); }))); }
 function thanksCount(q){ return (q.thanks || []).filter(function(t){ return (t || '').trim(); }).length; }
 function saveQt(dk, q){
-  if (!qtHas(q)) { delRaw('qt.' + dk); return; }
+  if (!qtHas(q)) { delRaw('qt.' + dk); scheduleWidgetSync(); return; }
   saveJSON('qt.' + dk, { passage: q.passage || '', meditation: q.meditation || '', thanks: [q.thanks[0] || '', q.thanks[1] || '', q.thanks[2] || ''], updatedAt: Date.now() });
+  scheduleWidgetSync();
 }
 function allQtKeys(){ return keysDk('qt.'); }
 function loadPrayers(){ var p = loadJSON('prayers', []); return Array.isArray(p) ? p : []; }
-function savePrayers(p){ saveJSON('prayers', p); }
+function savePrayers(p){ saveJSON('prayers', p); scheduleWidgetSync(); }
+/* ── 할 일(To-Do) ── */
+function loadTodos(){
+  var t = loadJSON('todos', []);
+  if (!Array.isArray(t)) return [];
+  return t.filter(function(x){ return x && typeof x === 'object' && String(x.text || '').trim(); }).map(function(x){
+    return { id: x.id || ('t' + Math.random().toString(36).slice(2, 9)), text: String(x.text).trim(),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') ? x.date : '',
+      cat: TODO_CATS.indexOf(x.cat) >= 0 ? x.cat : '일상', imp: !!x.imp, done: !!x.done, doneAt: x.doneAt || null,
+      createdAt: x.createdAt || Date.now(), updatedAt: x.updatedAt || Date.now() };
+  });
+}
+function saveTodos(t){ saveJSON('todos', t); scheduleWidgetSync(); }
+function sortTodos(list){
+  return list.slice().sort(function(a, b){
+    if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+    if (!!a.imp !== !!b.imp) return a.imp ? -1 : 1;
+    if (a.date !== b.date){ if (!a.date) return 1; if (!b.date) return -1; return a.date < b.date ? -1 : 1; }
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  });
+}
+function todosByDate(dk){ return sortTodos(loadTodos().filter(function(t){ return t.date === dk; })); }
+function todayTodos(){ var tk = todayKey(); return sortTodos(loadTodos().filter(function(t){ return !t.done && (t.date === tk || !t.date); })); }
+function addTodo(text, date, cat, imp){
+  var txt = String(text || '').trim(); if (!txt) return false;
+  var list = loadTodos();
+  list.push({ id: 't' + Date.now() + Math.floor(Math.random() * 900 + 100), text: txt,
+    date: /^\d{4}-\d{2}-\d{2}$/.test(date || '') ? date : '',
+    cat: TODO_CATS.indexOf(cat) >= 0 ? cat : '일상', imp: !!imp, done: false, doneAt: null, createdAt: Date.now(), updatedAt: Date.now() });
+  saveTodos(list); return true;
+}
+function toggleTodo(id){
+  var list = loadTodos(), it = null, nowDone = false;
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) it = list[i];
+  if (!it) return;
+  it.done = !it.done; it.doneAt = it.done ? todayKey() : null; it.updatedAt = Date.now(); nowDone = it.done;
+  saveTodos(list); renderTabKeepScroll();
+  toast(nowDone ? '할 일을 완료했어요' : '할 일을 되돌렸어요');
+}
+function deleteTodoConfirm(id){
+  var it = loadTodos().filter(function(x){ return x.id === id; })[0]; if (!it) return;
+  confirmSheet('할 일 삭제', '「' + it.text + '」 할 일을 지울까요?', '삭제', function(){
+    saveTodos(loadTodos().filter(function(x){ return x.id !== id; })); renderAll(); toast('할 일을 삭제했어요');
+  }, true);
+}
+function clearDoneTodos(){
+  var n = loadTodos().filter(function(x){ return x.done; }).length;
+  if (!n){ toast('완료한 할 일이 없어요'); return; }
+  confirmSheet('완료한 할 일 정리', '완료 체크한 할 일 ' + n + '개를 지울까요? 되돌릴 수 없어요.', '정리', function(){
+    saveTodos(loadTodos().filter(function(x){ return !x.done; })); state.todoFilter = 'open'; renderAll(); toast('완료한 할 일 ' + n + '개를 정리했어요');
+  }, true);
+}
 function loadRead(){ var r = loadJSON('read', {}); var out = {}; if (!r || typeof r !== 'object') return out; Object.keys(r).forEach(function(k){ var bi = +k; if (bi >= 0 && bi < BOOKS.length && Array.isArray(r[k])) out[k] = r[k].filter(function(c){ return c >= 1 && c <= BOOKS[bi].ch; }); }); return out; }
-function saveRead(r){ saveJSON('read', r); }
+function saveRead(r){ saveJSON('read', r); scheduleWidgetSync(); }
 function loadPlan(){ var p = loadJSON('plan', {}) || {}; return { start: /^\d{4}-\d{2}-\d{2}$/.test(p.start) ? p.start : '2027-01-01', target: /^\d{4}-\d{2}-\d{2}$/.test(p.target) ? p.target : '2027-12-31' }; }
 function savePlan(p){ saveJSON('plan', p); }
 function bookSet(r, bi){ var set = {}; (r[bi] || []).forEach(function(c){ set[c] = 1; }); return set; }
@@ -667,6 +765,15 @@ function renderToday(){
   if (tEvents.length){ tEvents.forEach(function(ev){ chips += '<span class="hchip"><b>' + esc(ev.tag) + '</b>' + esc(ev.name) + '</span>'; }); }
   else { var up1 = upcomingEvents(1)[0]; if (up1) chips += '<span class="hchip"><b>다음 절기 · 공휴일</b>' + esc(up1.name) + ' · D-' + daysBetween(tk, up1.dk) + '</span>'; }
   var qtBtnLabel = qtHas(qt) ? '오늘 QT 이어 쓰기' : '오늘 QT 쓰기';
+  var todOpen = todayTodos();
+  var todDoneToday = loadTodos().filter(function(t){ return t.done && t.doneAt === tk; }).length;
+  var todRows = todOpen.slice(0, 6).map(function(t){ return todoItemHtml(t, true); }).join('');
+  var todoCard = '<section class="card todo-card">' +
+    '<div class="sh"><h2>오늘 할 일</h2><span class="mini-count">' + (todOpen.length ? '남은 ' + todOpen.length + '개' : '모두 완료') + (todDoneToday ? ' · 완료 ' + todDoneToday : '') + '</span></div>' +
+    '<div class="todo-quick"><input type="text" id="todayTodoInput" data-bind="today.todo" value="' + esc(state.todayTodoText) + '" placeholder="오늘 할 일을 한 줄로 적어 보세요" aria-label="오늘 할 일 추가"><button type="button" class="btn btn-primary sm" data-act="today-todo-add">추가</button></div>' +
+    (todOpen.length ? '<div class="todo-list">' + todRows + (todOpen.length > 6 ? '<p class="hint">외 ' + (todOpen.length - 6) + '개 더 있어요.</p>' : '') + '</div>' : '<p class="todo-empty">' + (todDoneToday ? '오늘 할 일을 모두 마쳤어요. 수고하셨어요!' : '오늘 예정된 할 일이 없어요. 위에 적거나 「할 일」 탭에서 날짜·상시·카테고리와 함께 정리해 보세요.') + '</p>') +
+    '<div class="d-actions"><button type="button" class="btn btn-ghost sm" data-act="tab" data-tab="todo">할 일 전체 보기</button><button type="button" class="btn btn-ghost sm share-btn" data-act="share-todo">' + ICON.share + '공유하기</button></div>' +
+    '</section>';
 
   var hero = '<section class="hero">' +
     '<svg class="orn" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="#e0bb6e" stroke-width="1.6"/><circle cx="100" cy="100" r="64" fill="none" stroke="#e0bb6e" stroke-width="1" stroke-dasharray="2 6"/><path d="M100 46v108M76 78h48" stroke="#e0bb6e" stroke-width="3.2" stroke-linecap="round"/></svg>' +
@@ -682,7 +789,7 @@ function renderToday(){
     '<label class="field"><span>오늘의 본문</span><input type="text" data-bind="qt.passage" data-day="' + tk + '" value="' + esc(qt.passage) + '" placeholder="예: 시편 23:1-6"></label>' +
     '<label class="field"><span>내게 주신 음성 (묵상)</span><textarea rows="3" data-bind="qt.meditation" data-day="' + tk + '" placeholder="오늘 말씀 앞에서 마음에 남은 한 문장을 적어 보세요">' + esc(qt.meditation) + '</textarea></label>' +
     '<div class="qt-stats" data-qt-stats data-day="' + tk + '">' + qtStatsHtml(qt) + '</div>' +
-    '<div style="display:flex;justify-content:flex-end;margin-top:6px"><span class="savehint" data-savehint>자동 저장</span></div>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px"><span class="savehint" data-savehint>자동 저장</span><button type="button" class="btn btn-ghost sm share-btn" data-act="share-qt" data-day="' + tk + '">' + ICON.share + '공유하기</button></div>' +
     '</section>';
 
   var thanksCard = '<section class="card">' +
@@ -700,7 +807,7 @@ function renderToday(){
       '<div class="sm-title">' + esc(sl.s.title || '(제목 없음)') + '</div>' +
       '<div class="sm-desc">' + esc(sl.s.passage || '본문 미기록') + (sl.s.preacher ? ' · ' + esc(sl.s.preacher) : '') + '</div>' +
       (pts.length ? '<p class="sm-point">' + esc(pts[0]) + '</p>' : '') + '</div>' +
-      '<div class="d-actions"><button type="button" class="btn btn-ghost sm" data-act="sermon-edit" data-id="' + sl.dk + '">노트 보기 · 수정</button><button type="button" class="btn btn-ghost sm" data-act="sermon-copy" data-id="' + sl.dk + '">텍스트 복사</button></div>' +
+      '<div class="d-actions"><button type="button" class="btn btn-ghost sm" data-act="sermon-edit" data-id="' + sl.dk + '">노트 보기 · 수정</button><button type="button" class="btn btn-ghost sm share-btn" data-act="share-sermon" data-id="' + sl.dk + '">' + ICON.share + '공유하기</button></div>' +
       '</section>';
   } else {
     sermonCard = '<section class="card"><div class="sh"><h2>주일 설교 노트</h2><button type="button" class="link" data-act="tab" data-tab="sermon">전체 보기 ›</button></div>' +
@@ -729,19 +836,19 @@ function renderToday(){
       '</div></section>';
   }
 
-  return hero + qtCard + thanksCard + sermonCard + readCard + prayerCard + upHtml;
+  return hero + todoCard + qtCard + thanksCard + sermonCard + readCard + prayerCard + upHtml;
 }
 
 /* ────────────────────────── 달력 화면 ────────────────────────── */
-function marksFor(dk, P){
-  return { s: !!getSermon(dk), q: qtHas(getQt(dk)), p: P.some(function(x){ return x.createdAt === dk || x.answeredAt === dk; }) };
+function marksFor(dk, P, T){
+  return { s: !!getSermon(dk), q: qtHas(getQt(dk)), p: P.some(function(x){ return x.createdAt === dk || x.answeredAt === dk; }), t: (T || loadTodos()).some(function(x){ return x.date === dk; }) };
 }
 function renderCalendar(){
   var y = state.calY, m = state.calM;
   var first = new Date(y, m, 1, 12), startDow = first.getDay();
   var dim = new Date(y, m + 1, 0).getDate(), prevDim = new Date(y, m, 0).getDate();
   var total = Math.ceil((startDow + dim) / 7) * 7;
-  var P = loadPrayers(), tk = todayKey(); var meta = MONTH_META[m];
+  var P = loadPrayers(), T = loadTodos(), tk = todayKey(); var meta = MONTH_META[m];
   var cells = '';
   for (var i = 0; i < total; i++){
     var n = i - startDow + 1, cy = y, cm = m, out = false;
@@ -751,8 +858,8 @@ function renderCalendar(){
     var dow = new Date(cy, cm, n, 12).getDay();
     var hol = HOLIDAYS[dk], ch = CHURCH_BY_DAY[dk];
     var lab = hol ? hol.s : (ch ? ch.s : ''); var lcls = hol ? 'dl-hol' : (ch ? 'dl-ch' : 'none');
-    var mk = marksFor(dk, P);
-    cells += '<button type="button" class="day' + (out ? ' out' : '') + (dow === 0 ? ' sun' : '') + (dow === 6 ? ' sat' : '') + (hol ? ' holiday' : '') + (dk === tk ? ' today' : '') + (state.selDay === dk ? ' sel' : '') + '" data-act="cal-day" data-day="' + dk + '" aria-label="' + esc(prettyDate(dk) + (lab ? ' ' + lab : '')) + '"><span class="dn">' + n + '</span><span class="dl ' + lcls + '">' + (lab ? esc(lab) : '·') + '</span><span class="dots">' + (mk.s ? '<i class="dot s"></i>' : '') + (mk.q ? '<i class="dot q"></i>' : '') + (mk.p ? '<i class="dot p"></i>' : '') + '</span></button>';
+    var mk = marksFor(dk, P, T);
+    cells += '<button type="button" class="day' + (out ? ' out' : '') + (dow === 0 ? ' sun' : '') + (dow === 6 ? ' sat' : '') + (hol ? ' holiday' : '') + (dk === tk ? ' today' : '') + (state.selDay === dk ? ' sel' : '') + '" data-act="cal-day" data-day="' + dk + '" aria-label="' + esc(prettyDate(dk) + (lab ? ' ' + lab : '')) + '"><span class="dn">' + n + '</span><span class="dl ' + lcls + '">' + (lab ? esc(lab) : '·') + '</span><span class="dots">' + (mk.s ? '<i class="dot s"></i>' : '') + (mk.q ? '<i class="dot q"></i>' : '') + (mk.p ? '<i class="dot p"></i>' : '') + (mk.t ? '<i class="dot t"></i>' : '') + '</span></button>';
   }
   var tools = '<div class="cal-tools"><button type="button" class="chip-btn" data-act="cal-today-date">오늘로</button>' + (y !== 2027 ? '<button type="button" class="chip-btn" data-act="cal-2027">2027년 1월</button>' : '') + '</div>';
   return '<section class="card">' +
@@ -762,27 +869,30 @@ function renderCalendar(){
     tools +
     '<div class="wdrow">' + WD_S.map(function(w, idx){ return '<span class="wd' + (idx === 0 ? ' sun' : idx === 6 ? ' sat' : '') + '">' + w + '</span>'; }).join('') + '</div>' +
     '<div class="cal-grid">' + cells + '</div>' +
-    '<div class="legend"><span><i class="dot s"></i>설교</span><span><i class="dot q"></i>QT</span><span><i class="dot p"></i>기도</span><span class="lg-gold">◆ 절기</span><span class="lg-hol">■ 공휴일</span></div>' +
+    '<div class="legend"><span><i class="dot s"></i>설교</span><span><i class="dot q"></i>QT</span><span><i class="dot p"></i>기도</span><span><i class="dot t"></i>할 일</span><span class="lg-gold">◆ 절기</span><span class="lg-hol">■ 공휴일</span></div>' +
     '<button type="button" class="btn btn-ghost btn-block sm" data-act="toggle-lists" style="margin-top:12px">' + (state.showLists ? '목록 접기 ▴' : '2027 공휴일 24일 · 교회 절기 24개 한눈에 보기 ▾') + '</button>' +
     '</section>' + renderDayDetail() + (state.showLists ? renderEventLists() : '');
 }
 function renderDayDetail(){
   var dk = state.selDay;
   if (!dk){
-    var y = state.calY, m = state.calM, dim = new Date(y, m + 1, 0).getDate(), P = loadPrayers(), c = {s:0, q:0, p:0};
-    for (var d = 1; d <= dim; d++){ var k = y + '-' + pad(m + 1) + '-' + pad(d); var mk = marksFor(k, P); if (mk.s) c.s++; if (mk.q) c.q++; if (mk.p) c.p++; }
-    return '<section class="card detail"><div class="sh"><h2>이 달의 기록</h2></div><div class="trio"><div class="mini gold"><b>' + c.s + '</b><span>설교 노트</span></div><div class="mini emerald"><b>' + c.q + '</b><span>QT 기록</span></div><div class="mini blue"><b>' + c.p + '</b><span>기도 기록</span></div></div><p class="hint">날짜를 누르면 그날의 절기와 기록을 보여 드립니다.</p></section>';
+    var y = state.calY, m = state.calM, dim = new Date(y, m + 1, 0).getDate(), P = loadPrayers(), T = loadTodos(), c = {s:0, q:0, p:0, t:0};
+    for (var d = 1; d <= dim; d++){ var k = y + '-' + pad(m + 1) + '-' + pad(d); var mk = marksFor(k, P, T); if (mk.s) c.s++; if (mk.q) c.q++; if (mk.p) c.p++; if (mk.t) c.t++; }
+    return '<section class="card detail"><div class="sh"><h2>이 달의 기록</h2></div><div class="quad"><div class="mini gold"><b>' + c.s + '</b><span>설교 노트</span></div><div class="mini emerald"><b>' + c.q + '</b><span>QT 기록</span></div><div class="mini blue"><b>' + c.p + '</b><span>기도 기록</span></div><div class="mini"><b style="color:var(--red)">' + c.t + '</b><span>할 일</span></div></div><p class="hint">날짜를 누르면 그날의 절기와 기록을 보여 드립니다.</p></section>';
   }
   var evs = dayEvents(dk), s = getSermon(dk), q = getQt(dk), P = loadPrayers();
   var pr = P.filter(function(x){ return x.createdAt === dk || x.answeredAt === dk; });
   var evHtml = evs.map(function(ev){ return '<div class="ev-line"><span class="tag ' + ev.cls + '">' + esc(ev.tag) + '</span><span>' + esc(ev.name) + '</span></div>'; }).join('');
-  var sHtml = (s && sermonHas(s)) ? '<p><b>' + esc(s.title || '(제목 없음)') + '</b><br>' + esc(s.passage || '본문 미기록') + (s.preacher ? ' · ' + esc(s.preacher) : '') + '</p><div class="d-actions"><button type="button" class="btn btn-ghost sm" data-act="day-sermon" data-day="' + dk + '">수정</button><button type="button" class="btn btn-ghost sm" data-act="sermon-copy" data-id="' + dk + '">복사</button></div>' : '<p class="empty" style="margin:0 0 6px">아직 기록한 설교 노트가 없어요.</p><button type="button" class="btn btn-primary sm" data-act="day-sermon" data-day="' + dk + '">설교 노트 쓰기</button>';
+  var sHtml = (s && sermonHas(s)) ? '<p><b>' + esc(s.title || '(제목 없음)') + '</b><br>' + esc(s.passage || '본문 미기록') + (s.preacher ? ' · ' + esc(s.preacher) : '') + '</p><div class="d-actions"><button type="button" class="btn btn-ghost sm" data-act="day-sermon" data-day="' + dk + '">수정</button><button type="button" class="btn btn-ghost sm share-btn" data-act="share-sermon" data-id="' + dk + '">' + ICON.share + '공유하기</button></div>' : '<p class="empty" style="margin:0 0 6px">아직 기록한 설교 노트가 없어요.</p><button type="button" class="btn btn-primary sm" data-act="day-sermon" data-day="' + dk + '">설교 노트 쓰기</button>';
   var qPrev = (q.passage.trim() || q.meditation.trim()) ? '<p style="margin-top:8px">' + (q.passage.trim() ? '<b>' + esc(q.passage.trim()) + '</b>' + (q.meditation.trim() ? '<br>' : '') : '') + (q.meditation.trim() ? esc(q.meditation.trim()) : '') + '</p>' : '';
   var pHtml = pr.length ? pr.map(function(x){ return '<div class="ev-line"><span class="tag ' + (x.answered ? 'emerald' : 'blue') + '">' + (x.answered ? '응답' : '기도') + '</span><span>' + esc(x.text) + '</span></div>'; }).join('') : '<p class="muted" style="font-size:12.5px;margin:0">이 날 기록된 기도제목은 없어요.</p>';
+  var tdList = todosByDate(dk);
+  var tdHtml = tdList.length ? '<div class="todo-list">' + tdList.map(function(t){ return todoItemHtml(t, true); }).join('') + '</div>' : '<p class="muted" style="font-size:12.5px;margin:0">이 날 예정된 할 일이 없어요.</p>';
   return '<section class="card detail"><div class="sh"><h2 class="d-title">' + esc(prettyDate(dk)) + '</h2><button type="button" class="link" data-act="cal-clear-day">선택 해제</button></div>' + evHtml +
     '<div class="d-block"><h4>주일 설교 노트</h4>' + sHtml + '</div>' +
     '<div class="d-block"><h4>말씀 QT · 감사</h4><div class="qt-stats" data-qt-stats data-day="' + dk + '" style="margin-top:0">' + qtStatsHtml(q) + '</div>' + qPrev + '<div class="d-actions"><button type="button" class="btn btn-ghost sm" data-act="day-qt" data-day="' + dk + '">' + (qtHas(q) ? 'QT 이어 쓰기' : 'QT 쓰기') + '</button></div></div>' +
-    '<div class="d-block"><h4>기도</h4>' + pHtml + '</div></section>';
+    '<div class="d-block"><h4>기도</h4>' + pHtml + '</div>' +
+    '<div class="d-block"><h4>할 일</h4>' + tdHtml + '<div class="todo-quick" style="margin-top:8px"><input type="text" id="dayTodoInput" data-day="' + dk + '" placeholder="이 날 할 일 추가" aria-label="이 날 할 일 추가"><button type="button" class="btn btn-primary sm" data-act="day-todo-add" data-day="' + dk + '">추가</button></div></div></section>';
 }
 function renderEventLists(){
   var holRows = Object.keys(HOLIDAYS).sort().map(function(dk){ var d = parseDk(dk); return '<button type="button" class="ev-row hol" data-act="goto-day" data-day="' + dk + '"><span class="ev-date">' + (d.getMonth() + 1) + '.' + d.getDate() + ' <i>' + WD_S[d.getDay()] + '</i></span><span class="ev-name">' + esc(HOLIDAYS[dk].f) + '</span></button>'; }).join('');
@@ -822,7 +932,7 @@ function renderSermonList(){
       '<div class="s-meta">' + esc(s.passage || '본문 미기록') + (s.preacher ? ' · ' + esc(s.preacher) : '') + '</div>' +
       (pts.length ? '<ol class="points">' + pts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' : '') +
       (s.step ? '<div class="step-line"><span>한 걸음</span>' + esc(s.step) + '</div>' : '') +
-      '<div class="card-actions"><button type="button" class="link" data-act="sermon-edit" data-id="' + k + '">수정</button><button type="button" class="link" data-act="sermon-copy" data-id="' + k + '">텍스트 복사</button><button type="button" class="link danger" data-act="sermon-del" data-id="' + k + '">삭제</button></div></article>';
+      '<div class="card-actions"><button type="button" class="link" data-act="sermon-edit" data-id="' + k + '">수정</button><button type="button" class="link" data-act="share-sermon" data-id="' + k + '">공유하기</button><button type="button" class="link" data-act="sermon-copy" data-id="' + k + '">텍스트 복사</button><button type="button" class="link danger" data-act="sermon-del" data-id="' + k + '">삭제</button></div></article>';
   }).join('');
 }
 function readSermonForm(){
@@ -902,7 +1012,7 @@ function renderQt(){
   var P = loadPrayers(); var openN = P.filter(function(p){ return !p.answered; }).length, ansN = P.length - openN;
   var evHtml = dayEvents(dk).map(function(ev){ return '<span class="tag ' + ev.cls + '" style="display:inline-block;margin-top:3px">' + esc(ev.name) + '</span>'; }).join(' ');
   var fc = [['all', '전체 ' + P.length], ['open', '기도 중 ' + openN], ['answered', '응답 ' + ansN]].map(function(x){ return '<button type="button" class="fchip ' + (state.pFilter === x[0] ? 'on' : '') + '" data-act="prayer-filter" data-filter="' + x[0] + '">' + x[1] + '</button>'; }).join('');
-  return '<div class="vhead"><div><h2 class="vtitle">말씀 QT · 감사 · 기도</h2><p class="vsub">오늘의 본문을 붙들고, 내게 주신 음성과 감사·기도제목을 남깁니다.</p></div><span class="savehint" data-savehint>자동 저장</span></div>' +
+  return '<div class="vhead"><div><h2 class="vtitle">말씀 QT · 감사 · 기도</h2><p class="vsub">오늘의 본문을 붙들고, 내게 주신 음성과 감사·기도제목을 남깁니다.</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto"><span class="savehint" data-savehint>자동 저장</span><button type="button" class="btn btn-ghost sm share-btn" data-act="share-qt" data-day="' + dk + '">' + ICON.share + '공유하기</button></div></div>' +
     '<section class="card date-nav"><button type="button" class="icon-btn sm" data-act="qt-prev" aria-label="이전 날">‹</button><div class="dn-title"><b>' + esc(prettyDate(dk)) + '</b>' + evHtml + '</div><button type="button" class="icon-btn sm" data-act="qt-next" aria-label="다음 날">›</button>' + (dk !== todayKey() ? '<button type="button" class="chip-btn" data-act="qt-today">오늘</button>' : '') + '</section>' +
     '<section class="card"><div class="sh"><h2>오늘의 본문</h2><button type="button" class="link" data-act="qt-copy" data-day="' + dk + '">QT 복사</button></div>' +
       '<label class="field"><span>본문 (책 · 장 · 절)</span><input type="text" data-bind="qt.passage" data-day="' + dk + '" value="' + esc(q.passage) + '" placeholder="예: 시편 23:1-6"></label>' +
@@ -949,6 +1059,165 @@ function copyQt(dk){
   copyText(text).then(function(ok){ toast(ok ? 'QT 노트를 복사했어요' : '복사하지 못했어요'); });
 }
 
+/* ────────────────────────── 할 일 (To-Do) ────────────────────────── */
+function todoDateLabel(t){
+  if (!t.date) return { text: '상시', cls: '' };
+  var tk = todayKey();
+  if (t.date === tk) return { text: '오늘', cls: 'today' };
+  if (t.date < tk) return { text: dotDate(t.date), cls: 'over' };
+  return { text: dotDate(t.date), cls: '' };
+}
+function todoItemHtml(t, simple){
+  var dl = todoDateLabel(t);
+  var cls = TODO_CAT_CLS[t.cat] || 'blue';
+  return '<div class="todo-item' + (t.done ? ' done' : '') + '" data-todo-id="' + esc(t.id) + '">' +
+    '<button type="button" class="tcheck" data-act="todo-toggle" data-id="' + esc(t.id) + '" aria-label="' + (t.done ? '완료 취소' : '할 일 완료') + '" aria-pressed="' + (t.done ? 'true' : 'false') + '">' + (t.done ? ICON.check : '') + '</button>' +
+    '<div class="tbody"><p>' + (t.imp ? '<span class="tstar" aria-label="중요">★</span> ' : '') + esc(t.text) + '</p>' +
+    '<div class="tmeta"><span class="tdate ' + dl.cls + '">' + esc(dl.text) + '</span><span class="tag ' + cls + '">' + esc(t.cat) + '</span>' + (t.imp ? '<span class="tag gold">중요</span>' : '') + (t.done && t.doneAt ? '<span class="tdate">✓ ' + dotDate(t.doneAt) + '</span>' : '') + '</div></div>' +
+    (simple ? '' : '<div class="tact"><button type="button" data-act="todo-edit" data-id="' + esc(t.id) + '" aria-label="할 일 수정">✎</button><button type="button" data-act="todo-del" data-id="' + esc(t.id) + '" aria-label="할 일 삭제">×</button></div>') +
+    '</div>';
+}
+function renderTodo(){
+  var all = loadTodos();
+  var open = all.filter(function(t){ return !t.done; });
+  var done = all.filter(function(t){ return t.done; });
+  var f = state.todoFilter;
+  var list = sortTodos(f === 'open' ? open : f === 'done' ? done : all);
+  var d = state.todoDraft;
+  if (!d.date) d.date = todayKey();
+  var catChips = TODO_CATS.map(function(c){ return '<button type="button" class="fchip ' + (d.cat === c ? 'on' : '') + '" data-act="todo-cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  var fchips = [['open', '할 일 ' + open.length], ['done', '완료 ' + done.length], ['all', '전체 ' + all.length]].map(function(x){ return '<button type="button" class="fchip ' + (f === x[0] ? 'on' : '') + '" data-act="todo-filter" data-filter="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+  var listHtml = list.length ? list.map(function(t){ return todoItemHtml(t, false); }).join('') :
+    '<p class="todo-empty">' + (f === 'open' ? '남은 할 일이 없어요. 위에서 새 할 일을 더해 보세요.' : f === 'done' ? '완료한 할 일이 아직 없어요.' : '아직 등록한 할 일이 없어요. 위에서 첫 할 일을 더해 보세요.') + '</p>';
+  return '<div class="vhead"><div><h2 class="vtitle">할 일</h2><p class="vsub">사역·봉사, 말씀·기도, 일상 할 일을 날짜별·상시로 정리하고 체크합니다. (남은 ' + open.length + '개)</p></div><span class="savehint" data-savehint>자동 저장</span></div>' +
+    '<section class="card form-card" id="todoForm"><div class="sh"><h2>새 할 일</h2><span class="mini-count">' + esc(d.mode === 'always' ? '상시' : dotDate(d.date)) + '</span></div>' +
+      '<label class="field"><span>할 일</span><input type="text" id="todoInput" data-bind="todo.draft.text" value="' + esc(d.text) + '" placeholder="예: 주일 식당 봉사 준비" aria-label="새 할 일"></label>' +
+      '<div class="two"><label class="field"><span>날짜</span><input type="date" id="todoDate" data-change="todo.draft.date" value="' + esc(d.date) + '"' + (d.mode === 'always' ? ' disabled' : '') + '></label>' +
+      '<div class="field"><span>언제</span><div class="chips-row" style="margin-top:0"><button type="button" class="fchip ' + (d.mode === 'date' ? 'on' : '') + '" data-act="todo-mode" data-mode="date">날짜 지정</button><button type="button" class="fchip ' + (d.mode === 'always' ? 'on' : '') + '" data-act="todo-mode" data-mode="always">상시</button></div></div></div>' +
+      '<div class="field"><span>카테고리</span><div class="chips-row">' + catChips + '</div></div>' +
+      '<div class="todo-add-row"><button type="button" class="imp-btn ' + (d.imp ? 'on' : '') + '" data-act="todo-imp" aria-pressed="' + (d.imp ? 'true' : 'false') + '">★ 중요</button><button type="button" class="btn btn-primary" data-act="todo-add">할 일 추가</button></div>' +
+    '</section>' +
+    '<section class="card"><div class="sh"><h2>할 일 목록</h2><button type="button" class="link danger" data-act="todo-clear-done">완료 일괄 정리</button></div>' +
+      '<div class="chips-row" style="margin-top:0">' + fchips + '</div>' +
+      '<div class="todo-list">' + listHtml + '</div>' +
+      '<div class="d-actions"><button type="button" class="btn btn-ghost sm share-btn" data-act="share-todo">' + ICON.share + '오늘의 할 일 공유하기</button></div>' +
+    '</section>';
+}
+function addTodoFromForm(){
+  var inp = $('#todoInput'); if (!inp) return;
+  var txt = inp.value.trim();
+  if (!txt){ toast('할 일을 입력해 주세요'); if (inp.focus) inp.focus(); return; }
+  var d = state.todoDraft;
+  var date = d.mode === 'always' ? '' : (d.date || todayKey());
+  addTodo(txt, date, d.cat, d.imp);
+  state.todoDraft = { text:'', date: d.date || todayKey(), mode: d.mode, cat: d.cat, imp: false };
+  renderTabKeepScroll(); toast('할 일을 더했어요');
+}
+function todayTodoAdd(){
+  var inp = $('#todayTodoInput'); if (!inp) return;
+  var txt = inp.value.trim();
+  if (!txt){ toast('할 일을 입력해 주세요'); if (inp.focus) inp.focus(); return; }
+  addTodo(txt, todayKey(), '일상', false);
+  state.todayTodoText = '';
+  renderTabKeepScroll(); toast('오늘 할 일을 더했어요');
+}
+function dayTodoAdd(dk){
+  var inp = $('#dayTodoInput'); if (!inp) return;
+  var txt = inp.value.trim();
+  if (!txt){ toast('할 일을 입력해 주세요'); if (inp.focus) inp.focus(); return; }
+  addTodo(txt, dk, '일상', false);
+  renderTabKeepScroll(); toast('할 일을 더했어요');
+}
+function openTodoEdit(id){
+  var t = loadTodos().filter(function(x){ return x.id === id; })[0]; if (!t) return;
+  state.todoEditCat = t.cat;
+  var always = !t.date;
+  var cats = TODO_CATS.map(function(c){ return '<button type="button" class="fchip ' + (t.cat === c ? 'on' : '') + '" data-act="todo-edit-cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  openSheet('<div class="sheet-head"><h2>할 일 수정</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+    '<label class="field"><span>할 일</span><input type="text" id="todoEditText" value="' + esc(t.text) + '"></label>' +
+    '<div class="two"><label class="field"><span>날짜</span><input type="date" id="todoEditDate" value="' + esc(t.date || todayKey()) + '"' + (always ? ' disabled' : '') + '></label><label class="check" style="margin-top:26px"><input type="checkbox" id="todoEditAlways"' + (always ? ' checked' : '') + '><span>상시 (날짜 없음)</span></label></div>' +
+    '<div class="field"><span>카테고리</span><div class="chips-row" id="todoEditCats">' + cats + '</div></div>' +
+    '<label class="check"><input type="checkbox" id="todoEditImp"' + (t.imp ? ' checked' : '') + '><span>중요 표시</span></label>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="todo-edit-save" data-id="' + esc(id) + '">저장</button><button type="button" class="btn btn-ghost" data-act="sheet-close">취소</button><button type="button" class="btn btn-danger-ghost" data-act="todo-del" data-id="' + esc(id) + '">삭제</button></div>');
+}
+function saveTodoEdit(id){
+  var txtEl = $('#todoEditText'); var txt = txtEl ? txtEl.value.trim() : '';
+  if (!txt){ toast('할 일을 입력해 주세요'); return; }
+  var alwaysEl = $('#todoEditAlways'); var always = !!(alwaysEl && alwaysEl.checked);
+  var dateEl = $('#todoEditDate');
+  var date = always ? '' : ((dateEl && /^\d{4}-\d{2}-\d{2}$/.test(dateEl.value)) ? dateEl.value : todayKey());
+  var impEl = $('#todoEditImp');
+  var list = loadTodos(); var found = false;
+  for (var i = 0; i < list.length; i++) if (list[i].id === id){ list[i].text = txt; list[i].date = date; list[i].cat = state.todoEditCat; list[i].imp = !!(impEl && impEl.checked); list[i].updatedAt = Date.now(); found = true; }
+  if (!found) return;
+  saveTodos(list); closeSheet(); renderAll(); toast('할 일을 수정했어요');
+}
+
+/* ────────────────────────── 공유하기 (카카오톡 등) ────────────────────────── */
+function shareText(title, text){
+  function fallback(){
+    return copyText(text).then(function(ok){ toast(ok ? '공유 내용을 복사했어요. 카카오톡에 붙여 넣어 보내세요.' : '복사하지 못했어요'); return ok ? 'copy' : 'fail'; });
+  }
+  try {
+    var C = window.Capacitor;
+    if (C && typeof C.isNativePlatform === 'function' && C.isNativePlatform() && C.Plugins && C.Plugins.ChurchDiaryBridge && typeof C.Plugins.ChurchDiaryBridge.shareText === 'function'){
+      return Promise.resolve(C.Plugins.ChurchDiaryBridge.shareText({ title: title, text: text })).then(function(){ toast('공유 시트를 열었어요'); return 'native'; }, function(){ return fallback(); });
+    }
+  } catch(e){}
+  try {
+    if (navigator.share){
+      return navigator.share({ title: title, text: text }).then(function(){ return 'share'; }, function(err){ if (err && err.name === 'AbortError') return 'cancel'; return fallback(); });
+    }
+  } catch(e){}
+  return fallback();
+}
+function buildSermonShareText(dk){
+  var raw = getSermon(dk); if (!raw) return '';
+  var s = normalizeSermon(raw);
+  var L = ['📖 주일 설교 노트', '━━━━━━━━━━━━', '🗓 ' + prettyDate(dk)];
+  L.push('✨ 제목: ' + (s.title || '(제목 없음)'));
+  if (s.passage) L.push('📜 본문: ' + s.passage + (s.preacher ? ' · ' + s.preacher : ''));
+  else if (s.preacher) L.push('👤 설교자: ' + s.preacher);
+  var pts = s.points.filter(function(p){ return p.trim(); });
+  if (pts.length){ L.push('', '💡 핵심 메시지'); pts.forEach(function(p, i){ L.push((i + 1) + '. ' + p); }); }
+  if (s.step) L.push('', '👣 적용 한 걸음', s.step + (s.done ? ' (실천 완료 ✓)' : ''));
+  return L.join('\n');
+}
+function buildQtShareText(dk){
+  var q = getQt(dk);
+  var P = loadPrayers().filter(function(p){ return !p.answered; }).slice(0, 5);
+  if (!qtHas(q) && !P.length) return '';
+  var L = ['🙏 오늘의 QT · 감사 · 기도제목', '━━━━━━━━━━━━', '🗓 ' + prettyDate(dk)];
+  if (q.passage.trim()) L.push('📖 본문: ' + q.passage.trim());
+  if (q.meditation.trim()) L.push('💭 묵상: ' + q.meditation.trim());
+  var th = q.thanks.filter(function(t){ return t.trim(); });
+  if (th.length){ L.push('', '✨ 감사 3가지'); th.forEach(function(t, i){ L.push((i + 1) + '. ' + t.trim()); }); }
+  if (P.length){ L.push('', '🙌 기도제목'); P.forEach(function(p){ L.push('· ' + p.text); }); }
+  return L.join('\n');
+}
+function buildTodoShareText(){
+  var tk = todayKey(); var all = loadTodos();
+  var openToday = sortTodos(all.filter(function(t){ return !t.done && (t.date === tk || !t.date); }));
+  var doneToday = all.filter(function(t){ return t.done && t.doneAt === tk; });
+  if (!openToday.length && !doneToday.length) return '';
+  var L = ['✅ 오늘의 할 일', '━━━━━━━━━━━━', '🗓 ' + prettyDate(tk)];
+  if (openToday.length){
+    L.push('', '☐ 해야 할 일 ' + openToday.length + '개');
+    openToday.forEach(function(t){ L.push('· ' + (t.imp ? '⭐ ' : '') + t.text + ' [' + t.cat + (t.date ? '' : ' · 상시') + ']'); });
+  } else L.push('', '🎉 오늘 해야 할 일을 모두 마쳤어요!');
+  if (doneToday.length){ L.push('', '☑ 완료 ' + doneToday.length + '개'); doneToday.forEach(function(t){ L.push('· ' + t.text + ' [✓]'); }); }
+  return L.join('\n');
+}
+function buildReadShareText(){
+  var total = totalReadCount(), otN = testamentReadCount('ot'), ntN = testamentReadCount('nt');
+  var pct = Math.round(total / TOTAL_CH * 100), plan = loadPlan();
+  var L = ['📚 성경 일독 진행 현황', '━━━━━━━━━━━━', '📖 전체 ' + fmtNum(total) + ' / ' + fmtNum(TOTAL_CH) + '장 (' + pct + '%)', '· 구약 ' + fmtNum(otN) + ' / ' + fmtNum(OT_TOTAL) + '장', '· 신약 ' + fmtNum(ntN) + ' / ' + fmtNum(NT_TOTAL) + '장'];
+  var sug = nextUnread(3);
+  if (sug.length){ L.push('', '🌱 다음 읽을 말씀'); sug.forEach(function(x){ L.push('· ' + BOOKS[x[0]].name + ' ' + x[1] + '장'); }); }
+  L.push('', '🗓 일독 계획 · ' + dotDate(plan.start) + ' ~ ' + dotDate(plan.target));
+  return L.join('\n');
+}
+
 /* ────────────────────────── 성경 통독표 ────────────────────────── */
 function ringSvg(pct){
   var C = 2 * Math.PI * 52; var off = C * (1 - Math.max(0, Math.min(1, pct)));
@@ -982,7 +1251,7 @@ function renderRead(){
     '<section class="card read-sum"><div class="ring-wrap">' + ringSvg(pct) + '<div class="ring-center"><b>' + Math.round(pct * 100) + '%</b><span>' + fmtNum(total) + '/' + fmtNum(TOTAL_CH) + '장</span></div></div><div class="read-sum-main">' +
       '<div class="rs-row"><span>구약 39권</span><b>' + fmtNum(otN) + ' / ' + fmtNum(OT_TOTAL) + '장</b></div><div class="bar"><i style="width:' + (otN / OT_TOTAL * 100).toFixed(1) + '%"></i></div>' +
       '<div class="rs-row"><span>신약 27권</span><b>' + fmtNum(ntN) + ' / ' + fmtNum(NT_TOTAL) + '장</b></div><div class="bar"><i style="width:' + (ntN / NT_TOTAL * 100).toFixed(1) + '%"></i></div>' +
-      '<p class="pace">' + pace + '</p></div></section>' +
+      '<p class="pace">' + pace + '</p><div class="d-actions"><button type="button" class="btn btn-ghost sm share-btn" data-act="share-read">' + ICON.share + '진행 현황 공유하기</button></div></div></section>' +
     '<section class="card"><div class="sh"><h2>오늘의 읽기 제안</h2><button type="button" class="link danger" data-act="read-reset">진행률 초기화</button></div>' +
       (sug.length ? '<div class="sug-list">' + sug.map(function(x){ var bk = BOOKS[x[0]]; return '<button type="button" class="sug-chip" data-act="quick-read" data-bi="' + x[0] + '" data-ch="' + x[1] + '"><span>' + esc(bk.name) + ' ' + x[1] + '장</span><i>읽음 체크</i></button>'; }).join('') + '</div>' : '<p class="empty" style="margin:0">1,189장을 모두 읽었어요. 참 잘하셨어요!</p>') + '</section>' +
     seg + '<div class="books">' + booksHtml + '</div>' +
@@ -994,19 +1263,21 @@ function recordStats(){
   var sk = allSermonKeys().filter(function(k){ return sermonHas(normalizeSermon(getSermon(k))); });
   var qk = allQtKeys().filter(function(k){ return qtHas(getQt(k)); });
   var pr = loadPrayers();
-  return { sermons: sk.length, qtDays: qk.length, prayers: pr.length, answered: pr.filter(function(p){ return p.answered; }).length, read: totalReadCount() };
+  var td = loadTodos();
+  return { sermons: sk.length, qtDays: qk.length, prayers: pr.length, answered: pr.filter(function(p){ return p.answered; }).length, read: totalReadCount(), todos: td.length, todoOpen: td.filter(function(t){ return !t.done; }).length };
 }
 function openSettings(){
   var st = recordStats();
   openSheet('<div class="sheet-head"><h2>설정과 백업</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
     '<div class="sheet-body"><div class="set-block"><h3>테마</h3><div class="seg"><button type="button" class="' + (settings.theme === 'auto' ? 'on' : '') + '" data-act="set-theme" data-theme="auto">자동</button><button type="button" class="' + (settings.theme === 'light' ? 'on' : '') + '" data-act="set-theme" data-theme="light">미색 라이트</button><button type="button" class="' + (settings.theme === 'dark' ? 'on' : '') + '" data-act="set-theme" data-theme="dark">딥 네이비</button></div></div>' +
-    '<div class="set-block"><h3>기록 현황</h3><div class="trio"><div class="mini gold"><b>' + st.sermons + '</b><span>설교 노트</span></div><div class="mini emerald"><b>' + st.qtDays + '</b><span>QT 기록</span></div><div class="mini blue"><b>' + st.answered + '/' + st.prayers + '</b><span>기도 응답</span></div></div><p class="hint">성경 일독 ' + fmtNum(st.read) + ' / ' + fmtNum(TOTAL_CH) + '장 · 모든 기록은 이 기기의 저장소에만 보관됩니다.</p></div>' +
+    '<div class="set-block"><h3>기록 현황</h3><div class="quad"><div class="mini gold"><b>' + st.sermons + '</b><span>설교 노트</span></div><div class="mini emerald"><b>' + st.qtDays + '</b><span>QT 기록</span></div><div class="mini blue"><b>' + st.answered + '/' + st.prayers + '</b><span>기도 응답</span></div><div class="mini"><b style="color:var(--red)">' + st.todoOpen + '</b><span>할 일 남음</span></div></div><p class="hint">성경 일독 ' + fmtNum(st.read) + ' / ' + fmtNum(TOTAL_CH) + '장 · 할 일 ' + st.todos + '개 중 남은 ' + st.todoOpen + '개 · 모든 기록은 이 기기의 저장소에만 보관됩니다.</p></div>' +
+    '<div class="set-block"><h3>홈 화면 위젯 · 공유</h3><div class="btn-col"><button type="button" class="btn btn-ghost btn-block" data-act="widget-help">위젯 놓는 방법 보기 (안드로이드)</button><button type="button" class="btn btn-ghost btn-block" data-act="widget-sync">위젯 지금 새로고침</button></div><p class="hint">홈 화면 위젯 2종 — 「오늘·할 일」(4×2)과 「말씀·일독 요약」(4×1). 안드로이드 앱에서 홈 화면을 길게 누르고 「위젯 → 교회 다이어리」를 고르세요. 작성한 기록은 공유하기 버튼으로 카카오톡 등 메신저에 바로 보낼 수 있어요.</p></div>' +
     '<div class="set-block"><h3>백업 · 복원</h3><div class="btn-col"><button type="button" class="btn btn-primary btn-block" data-act="export-json">JSON 파일로 내보내기</button><button type="button" class="btn btn-ghost btn-block" data-act="import-json">JSON 백업 불러오기</button><input type="file" id="importFile" accept="application/json,.json" hidden><button type="button" class="btn btn-ghost btn-block" data-act="copy-summary">전체 기록 텍스트 복사</button></div><p class="hint">폰을 바꾸거나 앱을 지우기 전에 꼭 내보내 두세요. 불러오기는 지금 기록을 백업 내용으로 바꿉니다.</p></div>' +
     '<div class="set-block"><h3>안내</h3><div class="btn-col"><a class="btn btn-ghost btn-block" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></div><p class="hint">교회 다이어리 v' + VERSION + ' · 100% 오프라인 · 광고 없음 · 회원가입 없음 · 성경 본문 미수록(사용자가 직접 기록)</p></div>' +
     '<div class="set-block"><button type="button" class="btn btn-danger-ghost btn-block" data-act="reset-all">모든 기록 지우기</button></div></div>');
 }
 function buildBackup(){
-  var data = { sermons: {}, qt: {}, prayers: loadPrayers(), read: loadRead(), plan: loadPlan(), settings: { theme: settings.theme } };
+  var data = { sermons: {}, qt: {}, prayers: loadPrayers(), todos: loadTodos(), read: loadRead(), plan: loadPlan(), settings: { theme: settings.theme } };
   allSermonKeys().forEach(function(k){ var s = getSermon(k); if (s && sermonHas(normalizeSermon(s))) data.sermons[k] = s; });
   allQtKeys().forEach(function(k){ var q = getQt(k); if (qtHas(q)) data.qt[k] = q; });
   return { app: 'church-diary', appVersion: VERSION, version: 1, exportedAt: new Date().toISOString(), data: data };
@@ -1028,8 +1299,9 @@ function handleImportFile(input){
     var d = obj.data, ns = d.sermons && typeof d.sermons === 'object' ? Object.keys(d.sermons).length : 0;
     var nq = d.qt && typeof d.qt === 'object' ? Object.keys(d.qt).length : 0;
     var np = Array.isArray(d.prayers) ? d.prayers.length : 0, nr = 0;
+    var nt = Array.isArray(d.todos) ? d.todos.length : 0;
     if (d.read && typeof d.read === 'object') Object.keys(d.read).forEach(function(k){ if (Array.isArray(d.read[k])) nr += d.read[k].length; });
-    confirmSheet('백업 불러오기', '설교 ' + ns + '편 · QT ' + nq + '일 · 기도제목 ' + np + '개 · 일독 ' + fmtNum(nr) + '장이 들어 있어요. 지금 기록을 모두 지우고 이 백업으로 바꿀까요?', '불러오기', function(){ applyBackup(obj); });
+    confirmSheet('백업 불러오기', '설교 ' + ns + '편 · QT ' + nq + '일 · 기도제목 ' + np + '개 · 할 일 ' + nt + '개 · 일독 ' + fmtNum(nr) + '장이 들어 있어요. 지금 기록을 모두 지우고 이 백업으로 바꿀까요?', '불러오기', function(){ applyBackup(obj); });
   };
   reader.readAsText(file);
 }
@@ -1041,23 +1313,26 @@ function applyBackup(obj){
   if (d.sermons && typeof d.sermons === 'object') Object.keys(d.sermons).forEach(function(k){ if (/^\d{4}-\d{2}-\d{2}$/.test(k)) saveJSON('sermon.' + k, d.sermons[k]); });
   if (d.qt && typeof d.qt === 'object') Object.keys(d.qt).forEach(function(k){ if (/^\d{4}-\d{2}-\d{2}$/.test(k)) saveJSON('qt.' + k, d.qt[k]); });
   if (Array.isArray(d.prayers)) savePrayers(d.prayers.filter(function(p){ return p && typeof p === 'object' && p.text; }));
+  if (Array.isArray(d.todos)) saveJSON('todos', d.todos.filter(function(t){ return t && typeof t === 'object' && String(t.text || '').trim(); }));
   if (d.read && typeof d.read === 'object') saveRead(d.read);
   if (d.plan && typeof d.plan === 'object') savePlan({ start: d.plan.start || '2027-01-01', target: d.plan.target || '2027-12-31' });
-  settings = loadSettings(); state.sf = null; state.sfOrig = null; state.qtDay = todayKey(); state.selDay = null; state.openBook = null; state.sermonQuery = ''; state.pFilter = 'all';
-  applyTheme(); closeSheet(); renderAll(); toast('백업을 불러왔어요');
+  settings = loadSettings(); state.sf = null; state.sfOrig = null; state.qtDay = todayKey(); state.selDay = null; state.openBook = null; state.sermonQuery = ''; state.pFilter = 'all'; state.todoFilter = 'open'; state.todoDraft = { text:'', date: todayKey(), mode:'date', cat:'일상', imp:false }; state.todayTodoText = '';
+  applyTheme(); closeSheet(); renderAll(); scheduleWidgetSync(); toast('백업을 불러왔어요');
 }
 function resetRecords(){
-  confirmSheet('모든 기록 지우기', '설교 노트, QT·감사, 기도제목, 성경 일독 기록을 모두 지웁니다. 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 내보내 주세요.', '모두 지우기', function(){
-    allStorageKeys().forEach(function(k){ var key = k.slice(K.length); if (key.indexOf('sermon.') === 0 || key.indexOf('qt.') === 0 || key === 'prayers' || key === 'read' || key === 'plan'){ try { localStorage.removeItem(k); } catch(e){} } });
-    state.sf = null; state.sfOrig = null; state.qtDay = todayKey(); state.selDay = null; state.openBook = null; closeSheet(); renderAll(); toast('모든 기록을 지웠어요');
+  confirmSheet('모든 기록 지우기', '설교 노트, QT·감사, 기도제목, 할 일, 성경 일독 기록을 모두 지웁니다. 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 내보내 주세요.', '모두 지우기', function(){
+    allStorageKeys().forEach(function(k){ var key = k.slice(K.length); if (key.indexOf('sermon.') === 0 || key.indexOf('qt.') === 0 || key === 'prayers' || key === 'todos' || key === 'read' || key === 'plan'){ try { localStorage.removeItem(k); } catch(e){} } });
+    state.sf = null; state.sfOrig = null; state.qtDay = todayKey(); state.selDay = null; state.openBook = null; state.todoFilter = 'open'; state.todoDraft = { text:'', date: todayKey(), mode:'date', cat:'일상', imp:false }; state.todayTodoText = ''; closeSheet(); renderAll(); scheduleWidgetSync(); toast('모든 기록을 지웠어요');
   }, true);
 }
 function buildSummaryText(){
-  var st = recordStats(); var L = ['[교회 다이어리 기록 요약] ' + dotDate(todayKey()), '· 설교 노트 ' + st.sermons + '편', '· QT 기록 ' + st.qtDays + '일', '· 기도제목 ' + st.prayers + '개 (응답 ' + st.answered + ')', '· 성경 일독 ' + fmtNum(st.read) + ' / ' + fmtNum(TOTAL_CH) + '장'];
+  var st = recordStats(); var L = ['[교회 다이어리 기록 요약] ' + dotDate(todayKey()), '· 설교 노트 ' + st.sermons + '편', '· QT 기록 ' + st.qtDays + '일', '· 기도제목 ' + st.prayers + '개 (응답 ' + st.answered + ')', '· 할 일 ' + st.todos + '개 (남은 ' + st.todoOpen + ')', '· 성경 일독 ' + fmtNum(st.read) + ' / ' + fmtNum(TOTAL_CH) + '장'];
   var sk = allSermonKeys().filter(function(k){ return sermonHas(normalizeSermon(getSermon(k))); }).sort().reverse();
   if (sk.length){ L.push('', '설교 노트'); sk.forEach(function(k){ var s = normalizeSermon(getSermon(k)); L.push('- ' + dotDate(k) + ' ' + (s.title || '(제목 없음)') + (s.passage ? ' · ' + s.passage : '')); }); }
   var ap = loadPrayers().filter(function(p){ return p.answered; });
   if (ap.length){ L.push('', '응답한 기도제목'); ap.forEach(function(p){ L.push('- ' + p.text + (p.answeredAt ? ' (' + dotDate(p.answeredAt) + ')' : '')); }); }
+  var todoAll = loadTodos();
+  if (todoAll.length){ L.push('', '할 일'); sortTodos(todoAll).forEach(function(t){ L.push('- ' + (t.done ? '[완료] ' : '[ ] ') + (t.date ? dotDate(t.date) : '상시') + ' · ' + t.cat + (t.imp ? ' · 중요' : '') + ' · ' + t.text); }); }
   return L.join('\n');
 }
 
@@ -1074,6 +1349,10 @@ function onBindInput(el){
     state.sermonQuery = el.value; var l = $('#sermonList'); if (l) l.innerHTML = renderSermonList();
   } else if (bind.indexOf('sermon.') === 0){
     autosaveSermonForm(); markSaved();
+  } else if (bind === 'today.todo'){
+    state.todayTodoText = el.value;
+  } else if (bind === 'todo.draft.text'){
+    state.todoDraft.text = el.value;
   }
 }
 function onChangeEl(el){
@@ -1091,6 +1370,8 @@ function onChangeEl(el){
     var p = loadPlan(); if (ch === 'plan.start') p.start = el.value; else p.target = el.value;
     if (p.start > p.target){ toast('시작일이 목표일보다 늦을 수 없어요'); p = loadPlan(); }
     savePlan(p); renderTabKeepScroll();
+  } else if (ch === 'todo.draft.date'){
+    if (/^\d{4}-\d{2}-\d{2}$/.test(el.value)) state.todoDraft.date = el.value;
   }
 }
 
@@ -1136,6 +1417,25 @@ function handleAct(act, el){
     case 'book-all': { var bj = +el.dataset.bi, rr = loadRead(); if ((rr[bj] || []).length === BOOKS[bj].ch) delete rr[bj]; else { var arr = []; for (var c = 1; c <= BOOKS[bj].ch; c++) arr.push(c); rr[bj] = arr; } saveRead(rr); renderTabKeepScroll(); break; }
     case 'read-reset': confirmSheet('일독 진행률 초기화', '성경 일독 체크를 모두 해제할까요? 설교·QT·기도 기록은 그대로 남습니다.', '초기화', function(){ delRaw('read'); renderAll(); toast('일독 체크를 초기화했어요'); }, true); break;
     case 'set-theme': settings.theme = el.dataset.theme; saveSettings(); applyTheme(); openSettings(); break;
+    case 'today-todo-add': todayTodoAdd(); break;
+    case 'day-todo-add': dayTodoAdd(el.dataset.day); break;
+    case 'todo-add': addTodoFromForm(); break;
+    case 'todo-toggle': toggleTodo(el.dataset.id); break;
+    case 'todo-edit': openTodoEdit(el.dataset.id); break;
+    case 'todo-del': deleteTodoConfirm(el.dataset.id); break;
+    case 'todo-edit-cat': state.todoEditCat = el.dataset.cat; $$('#todoEditCats .fchip').forEach(function(b){ b.classList.toggle('on', b.dataset.cat === state.todoEditCat); }); break;
+    case 'todo-edit-save': saveTodoEdit(el.dataset.id); break;
+    case 'todo-filter': state.todoFilter = el.dataset.filter; renderTabKeepScroll(); break;
+    case 'todo-mode': { var tm = $('#todoInput'); if (tm) state.todoDraft.text = tm.value; state.todoDraft.mode = el.dataset.mode; renderTabKeepScroll(); break; }
+    case 'todo-cat': { var tcIn = $('#todoInput'); if (tcIn) state.todoDraft.text = tcIn.value; state.todoDraft.cat = el.dataset.cat; renderTabKeepScroll(); break; }
+    case 'todo-imp': { var tiIn = $('#todoInput'); if (tiIn) state.todoDraft.text = tiIn.value; state.todoDraft.imp = !state.todoDraft.imp; renderTabKeepScroll(); break; }
+    case 'todo-clear-done': clearDoneTodos(); break;
+    case 'widget-help': openWidgetHelp(); break;
+    case 'widget-sync': { if (!syncWidgetNow(false)) toast('안드로이드 앱에서만 위젯을 새로 고칠 수 있어요. 앱을 열 때마다 자동으로 맞춰집니다.'); break; }
+    case 'share-sermon': { var stxt = buildSermonShareText(el.dataset.id); if (!stxt){ toast('공유할 설교 노트가 없어요'); break; } shareText('주일 설교 노트 · ' + prettyDate(el.dataset.id, true), stxt); break; }
+    case 'share-qt': { var qtTxt = buildQtShareText(el.dataset.day || todayKey()); if (!qtTxt){ toast('공유할 QT 내용이 없어요'); break; } shareText('오늘의 QT · 감사 · 기도제목', qtTxt); break; }
+    case 'share-todo': { var tdTxt = buildTodoShareText(); if (!tdTxt){ toast('공유할 할 일이 없어요'); break; } shareText('오늘의 할 일', tdTxt); break; }
+    case 'share-read': shareText('성경 일독 진행 현황', buildReadShareText()); break;
     case 'export-json': exportBackup(); break;
     case 'import-json': { var fi = $('#importFile'); if (fi) fi.click(); break; }
     case 'copy-summary': copyText(buildSummaryText()).then(function(ok){ toast(ok ? '전체 기록 요약을 복사했어요' : '복사하지 못했어요'); }); break;
@@ -1143,17 +1443,65 @@ function handleAct(act, el){
   }
 }
 
+/* ────────────────────────── 홈 화면 위젯 · 공유 브릿지 ────────────────────────── */
+var widgetTimer = null;
+function widgetPayload(){
+  var tk = todayKey(); var td = parseDk(tk); var evs = dayEvents(tk);
+  var qt = getQt(tk); var readN = totalReadCount();
+  var open = sortTodos(loadTodos().filter(function(t){ return !t.done; }));
+  return {
+    v: 1, ts: new Date().toISOString(), today: tk,
+    dateLabel: (td.getMonth() + 1) + '월 ' + td.getDate() + '일 ' + WD[td.getDay()],
+    event: evs.length ? evs.map(function(e){ return e.name; }).join(' · ') : '',
+    dday: heroDday(tk),
+    todos: open.slice(0, 60).map(function(t){ return { text: t.text, cat: t.cat, imp: !!t.imp, date: t.date || '' }; }),
+    todoOpen: open.length,
+    qtDay: tk, qtPassage: qt.passage.trim(), qtMeditation: qt.meditation.trim().replace(/\s+/g, ' ').slice(0, 90),
+    readPct: Math.round(readN / TOTAL_CH * 100), readCount: readN, readTotal: TOTAL_CH
+  };
+}
+function syncWidgetNow(silent){
+  var payload;
+  try { payload = widgetPayload(); } catch(e){ return false; }
+  try { setRaw('widgetPayload', JSON.stringify(payload)); } catch(e){}
+  try {
+    var C = window.Capacitor;
+    if (!C || typeof C.isNativePlatform !== 'function' || !C.isNativePlatform()) return false;
+    var json = JSON.stringify(payload);
+    if (C.Plugins && C.Plugins.ChurchDiaryBridge && typeof C.Plugins.ChurchDiaryBridge.syncWidget === 'function'){
+      var r = C.Plugins.ChurchDiaryBridge.syncWidget({ payload: json });
+      if (r && typeof r.catch === 'function') r.catch(function(){});
+    } else if (typeof C.nativePromise === 'function'){
+      C.nativePromise('ChurchDiaryBridge', 'syncWidget', { payload: json }).catch(function(){});
+    } else return false;
+    if (!silent) toast('홈 화면 위젯을 새로 고쳤어요');
+    return true;
+  } catch(e){ return false; }
+}
+function scheduleWidgetSync(){ clearTimeout(widgetTimer); widgetTimer = setTimeout(function(){ syncWidgetNow(true); }, 80); }
+function openWidgetHelp(){
+  openSheet('<div class="sheet-head"><h2>홈 화면 위젯 놓는 방법</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+    '<p class="confirm-text">안드로이드 앱(설치 파일)에서 홈 화면 위젯을 놓을 수 있습니다.</p>' +
+    '<ol style="margin:0 0 12px; padding-left:20px; font-size:13px; line-height:1.9; color:var(--ink-2)"><li>홈 화면의 빈곳을 길게 누릅니다.</li><li><b>위젯</b>을 고르고 목록에서 <b>교회 다이어리</b>를 찾습니다.</li><li><b>교회 다이어리 · 오늘·할 일</b>(4×2) 또는 <b>교회 다이어리 · 말씀·일독 요약</b>(4×1)을 골라 원하는 자리에 놓습니다.</li><li>위젯을 누르면 앱이 열리고, 할 일·QT·일독을 저장할 때마다 위젯이 자동으로 새로 그려집니다.</li></ol>' +
+    '<p class="hint">위젯에는 오늘 날짜·절기, 오늘 할 일과 남은 개수, 오늘의 QT 본문·묵상 한 줄, 성경 일독 진행률이 보입니다. iOS와 웹앱(PWA)에서는 위젯을 지원하지 않습니다.</p>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="sheet-close">확인</button></div>');
+}
+window.__churchDiaryWidgetPayload = function(){ return widgetPayload(); };
+window.__churchDiaryOpenTab = function(t){ if (t && ({ today:1, calendar:1, sermon:1, qt:1, todo:1, read:1 })[t]){ closeSheet(); switchTab(t); return true; } return false; };
+window.__churchDiaryShareText = function(title, text){ return shareText(title, text); };
+
 /* ────────────────────────── 렌더 · 초기화 ────────────────────────── */
 function renderAll(){
   applyTheme();
   $$('.tab').forEach(function(b){ var on = b.dataset.tab === state.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   var sub = $('#hdrSub');
-  if (sub) sub.textContent = ({ today: '오늘의 말씀과 기록', calendar: '2027년 절기 · 공휴일 달력', sermon: '주일 설교 노트', qt: '말씀 QT · 감사 · 기도', read: '성경 66권 1,189장 통독표' })[state.tab] || '';
+  if (sub) sub.textContent = ({ today: '오늘의 말씀과 기록', calendar: '2027년 절기 · 공휴일 달력', sermon: '주일 설교 노트', qt: '말씀 QT · 감사 · 기도', todo: '할 일 · 오늘과 상시 To-Do', read: '성경 66권 1,189장 통독표' })[state.tab] || '';
   var view = $('#view'), html = '';
   if (state.tab === 'today') html = renderToday();
   else if (state.tab === 'calendar') html = renderCalendar();
   else if (state.tab === 'sermon') html = renderSermon();
   else if (state.tab === 'qt') html = renderQt();
+  else if (state.tab === 'todo') html = renderTodo();
   else if (state.tab === 'read') html = renderRead();
   view.innerHTML = html; view.setAttribute('data-tab', state.tab);
 }
@@ -1162,8 +1510,16 @@ function renderTabKeepScroll(){ var y = window.scrollY; renderAll(); window.scro
 function bindGlobal(){
   document.addEventListener('click', function(e){ var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null; if (!el) return; handleAct(el.dataset.act, el); });
   document.addEventListener('input', function(e){ var el = e.target; if (el && el.dataset && el.dataset.bind) onBindInput(el); });
-  document.addEventListener('change', function(e){ var el = e.target; if (!el) return; if (el.id === 'importFile'){ handleImportFile(el); return; } if (el.dataset && el.dataset.change) onChangeEl(el); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ if (!$('#sheetBack').hidden) closeSheet(); } if (e.key === 'Enter' && e.target && e.target.id === 'prayerInput'){ e.preventDefault(); addPrayerFromInput(); } });
+  document.addEventListener('change', function(e){ var el = e.target; if (!el) return; if (el.id === 'importFile'){ handleImportFile(el); return; } if (el.id === 'todoEditAlways'){ var de = $('#todoEditDate'); if (de) de.disabled = !!el.checked; return; } if (el.dataset && el.dataset.change) onChangeEl(el); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ if (!$('#sheetBack').hidden) closeSheet(); }
+    if (e.key === 'Enter' && e.target){
+      if (e.target.id === 'prayerInput'){ e.preventDefault(); addPrayerFromInput(); }
+      else if (e.target.id === 'todoInput'){ e.preventDefault(); addTodoFromForm(); }
+      else if (e.target.id === 'todayTodoInput'){ e.preventDefault(); todayTodoAdd(); }
+      else if (e.target.id === 'dayTodoInput'){ e.preventDefault(); dayTodoAdd(e.target.dataset.day); }
+    }
+  });
   var sb = $('#sheetBack'); sb.addEventListener('click', function(e){ if (e.target === sb) closeSheet(); });
   if (window.matchMedia){ var mq = window.matchMedia('(prefers-color-scheme: dark)'); var fn = function(){ if (settings.theme === 'auto') applyTheme(); }; if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
 }
@@ -1175,6 +1531,7 @@ function init(){
   else { state.calY = 2027; state.calM = 0; state.selDay = null; }
   bindGlobal(); renderAll();
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch(e){} }
+  setTimeout(function(){ syncWidgetNow(true); }, 400);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

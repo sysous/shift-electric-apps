@@ -10,6 +10,9 @@
   · 콘솔 에러 0 · 페이지 에러 0 · 외부 오리진 요청 0
   · 360px / 390px 모바일 뷰포트 가로 오버플로 0 (모든 화면·폼·시트·목록 펼침)
   · 오늘 화면 자동 저장 · 새로고침 유지 · 오프라인 서비스워커 렌더
+  · 할 일(To-Do): 오늘 화면 빠른 추가·체크, 할 일 탭 추가·필터·수정·삭제·완료 일괄 정리, 달력 날짜 상세 연동
+  · 공유하기: 설교·QT·할 일·일독 공유 텍스트 포맷, 클립보드 폴백, navigator.share 및 네이티브 브릿지
+  · 홈 화면 위젯 브릿지: 위젯 페이로드·저장 즉시 동기화·위젯 탭 화면 이동 (Capacitor 목)
   · 설교 노트 작성·자동 저장·수정·날짜 이동·복사·검색·삭제
   · QT 날짜 이동·감사 3가지·텍스트 복사 / 기도제목 추가·응답 체크·필터·삭제
   · 달력 2027년 1월·3월 이동, 공휴일 24일·절기 24개 목록, 기록 배지, 날짜 상세
@@ -157,12 +160,13 @@ def run_flow_tests(browser):
     # ── 1. 첫 로드 · 오늘 ──────────────────────────────────────────────
     check(page.title() == "교회 다이어리", "문서 제목 = 교회 다이어리")
     check("교회 다이어리" in page.inner_text(".brand h1"), "헤더 브랜드 = 교회 다이어리")
-    check(page.locator(".tab").count() == 5, "하단 탭 5개 (오늘·달력·설교·QT·기도·일독)")
+    check(page.locator(".tab").count() == 6, "하단 탭 6개 (오늘·달력·설교·QT·기도·할일·일독)")
     body = page.inner_text("#view")
     check("1월 10일" in body and "주일" in body, "오늘 화면 날짜 = 1월 10일 주일")
     check("2027년 · 10일째 / 365일" in body, "오늘 화면 D-day = 2027년 10일째")
     check("예수 수세 주일" in body, "오늘 화면 절기 = 예수 수세 주일")
     check("본문" in body and "묵상" in body, "오늘의 말씀 QT 입력 카드 표시")
+    check("오늘 할 일" in body, "오늘 화면에 오늘 할 일 카드 표시")
 
     # ── 2. 오늘 화면 자동 저장 + 새로고침 유지 ────────────────────────
     tk = "2027-01-10"
@@ -183,6 +187,86 @@ def run_flow_tests(browser):
     check(page.input_value('[data-bind="qt.passage"][data-day="%s"]' % tk) == "마태복음 3:13-17", "새로고침 후 QT 본문 유지")
     check("사랑받는 존재다" in page.input_value('[data-bind="qt.meditation"][data-day="%s"]' % tk), "새로고침 후 묵상 유지")
     check(page.input_value('[data-bind="qt.thanks.0"][data-day="%s"]' % tk).startswith("주일 예배로"), "새로고침 후 감사 유지")
+
+    # ── 2-1. 오늘 화면 할 일(To-Do) 빠른 추가·체크 ──────────────────────
+    page.fill("#todayTodoInput", "주일 식당 봉사 준비")
+    page.press("#todayTodoInput", "Enter")
+    page.wait_for_timeout(220)
+    check(page.locator(".todo-card .todo-item").count() == 1 and "주일 식당 봉사 준비" in page.inner_text(".todo-card"), "오늘 화면 할 일 Enter 추가")
+    todos0 = page.evaluate("() => JSON.parse(localStorage.getItem('cd.todos')||'[]')")
+    check(len(todos0) == 1 and todos0[0]["date"] == tk and todos0[0]["text"] == "주일 식당 봉사 준비", "할 일 localStorage 저장 (오늘 날짜)")
+    page.locator(".todo-card .tcheck").first.click()
+    page.wait_for_timeout(220)
+    todos1 = page.evaluate("() => JSON.parse(localStorage.getItem('cd.todos')||'[]')")
+    check(todos1[0]["done"] is True and todos1[0]["doneAt"] == tk, "오늘 화면에서 할 일 완료 체크")
+    check("모두 마쳤어요" in page.inner_text(".todo-card"), "오늘 할 일 모두 완료 안내")
+    page.reload(wait_until="load")
+    page.wait_for_timeout(380)
+    check("완료 1" in page.inner_text(".todo-card"), "새로고침 후 완료 1 유지")
+
+    # ── 2-2. 할 일(To-Do) 탭 — 추가 · 카테고리 · 중요 · 필터 · 수정 · 삭제 ──
+    tab(page, "todo")
+    check("할 일" in page.inner_text(".vtitle"), "할 일 탭 열림")
+    check(page.locator(".todo-list .todo-item").count() == 0 and "남은 할 일이 없어요" in page.inner_text(".todo-list"), "기본 필터: 남은 할 일 없음")
+    page.fill("#todoInput", "주일 예배 안내 카톡 보내기")
+    page.dispatch_event("#todoDate", "change")
+    page.click('[data-act="todo-cat"][data-cat="사역·봉사"]')
+    page.wait_for_timeout(160)
+    page.click('[data-act="todo-imp"]')
+    page.wait_for_timeout(160)
+    check(page.input_value("#todoInput") == "주일 예배 안내 카톡 보내기", "할 일 입력값 유지 (카테고리·중요 전환)")
+    page.click('[data-act="todo-add"]')
+    page.wait_for_timeout(220)
+    check(page.locator(".todo-list .todo-item").count() == 1, "할 일 추가 1")
+    item1 = page.locator(".todo-list .todo-item").first.inner_text()
+    check("주일 예배 안내 카톡 보내기" in item1 and "사역·봉사" in item1 and "중요" in item1 and "오늘" in item1, "할 일 카드 표시 (제목·카테고리·중요·오늘)")
+    page.fill("#todoInput", "매일 QT · 감사 3가지 적기")
+    page.click('[data-act="todo-mode"][data-mode="always"]')
+    page.wait_for_timeout(160)
+    page.click('[data-act="todo-cat"][data-cat="말씀·기도"]')
+    page.wait_for_timeout(160)
+    check(page.input_value("#todoInput") == "매일 QT · 감사 3가지 적기", "할 일 입력값 유지 (상시 전환)")
+    page.press("#todoInput", "Enter")
+    page.wait_for_timeout(220)
+    check(page.locator(".todo-list .todo-item").count() == 2, "할 일 추가 2")
+    item2 = page.locator(".todo-list .todo-item").nth(1).inner_text()
+    check("매일 QT · 감사 3가지 적기" in item2 and "상시" in item2 and "말씀·기도" in item2, "상시 할 일 표시")
+    page.click('[data-act="todo-filter"][data-filter="done"]')
+    page.wait_for_timeout(180)
+    check(page.locator(".todo-list .todo-item").count() == 1 and "주일 식당 봉사 준비" in page.inner_text(".todo-list"), "할 일 필터: 완료 1")
+    page.click('[data-act="todo-filter"][data-filter="all"]')
+    page.wait_for_timeout(180)
+    check(page.locator(".todo-list .todo-item").count() == 3, "할 일 필터: 전체 3")
+    page.click('[data-act="todo-filter"][data-filter="open"]')
+    page.wait_for_timeout(180)
+    check(page.locator(".todo-list .todo-item").count() == 2, "할 일 필터: 할 일 2")
+    page.locator(".todo-list .todo-item .tcheck").first.click()
+    page.wait_for_timeout(220)
+    done_cnt = page.evaluate("() => JSON.parse(localStorage.getItem('cd.todos')).filter(t => t.done).length")
+    check(done_cnt == 2 and page.locator(".todo-list .todo-item").count() == 1, "할 일 탭에서 완료 체크 (완료 2개·남은 1개)")
+    page.locator(".todo-list .todo-item", has_text="매일 QT · 감사 3가지 적기").locator('[data-act="todo-edit"]').click()
+    page.wait_for_timeout(220)
+    check(page.locator("#sheetBack").is_visible() and "할 일 수정" in page.inner_text("#sheet"), "할 일 수정 시트 열림")
+    check(page.is_checked("#todoEditAlways") is True and page.is_disabled("#todoEditDate") is True, "상시 할 일은 날짜 비활성")
+    page.fill("#todoEditText", "매일 QT · 감사 3가지 · 기도제목 적기")
+    page.click('#todoEditCats .fchip[data-cat="일상"]')
+    page.uncheck("#todoEditAlways")
+    page.fill("#todoEditDate", "2027-01-11")
+    page.click('[data-act="todo-edit-save"]')
+    page.wait_for_timeout(240)
+    edited = page.evaluate("() => JSON.parse(localStorage.getItem('cd.todos')).filter(t => t.text.indexOf('매일 QT') === 0)[0]")
+    check(edited and edited["text"] == "매일 QT · 감사 3가지 · 기도제목 적기" and edited["date"] == "2027-01-11" and edited["cat"] == "일상", "할 일 수정 저장 (제목·날짜·카테고리)")
+    page.click('[data-act="todo-filter"][data-filter="done"]')
+    page.wait_for_timeout(180)
+    page.locator(".todo-list .todo-item", has_text="주일 예배 안내 카톡 보내기").locator('[data-act="todo-del"]').click()
+    page.wait_for_timeout(180)
+    check("할 일 삭제" in page.inner_text("#sheet"), "할 일 삭제 확인 시트")
+    page.click('[data-act="confirm-ok"]')
+    page.wait_for_timeout(240)
+    check(page.locator(".todo-list .todo-item").count() == 1 and "주일 식당 봉사 준비" in page.inner_text(".todo-list"), "할 일 삭제 후 완료 1개")
+    page.click('[data-act="todo-filter"][data-filter="open"]')
+    page.wait_for_timeout(180)
+    check(page.locator(".todo-list .todo-item").count() == 1 and "매일 QT · 감사 3가지 · 기도제목 적기" in page.inner_text(".todo-list"), "할 일 수정 후 할 일 필터 1개")
 
     # ── 3. 설교 노트 작성 ─────────────────────────────────────────────
     tab(page, "sermon")
@@ -346,6 +430,14 @@ def run_flow_tests(browser):
     detail = page.inner_text(".detail")
     check("2027년 1월 10일 (주일)" in detail and "예수 수세 주일" in detail, "날짜 상세에 날짜·절기 표시")
     check("마태복음 3:13-17" in detail and "이번 주 설교 준비" in detail, "날짜 상세에 QT·기도 기록 표시")
+    check(d10.locator(".dot.t").count() == 1, "1/10 달력 날짜에 할 일 배지")
+    check("할 일" in detail and "주일 식당 봉사 준비" in detail, "날짜 상세에 1/10 할 일 표시")
+    page.fill("#dayTodoInput", "월요일 전기 점검표 제출")
+    page.click('[data-act="day-todo-add"]')
+    page.wait_for_timeout(240)
+    day_todos = page.evaluate("() => JSON.parse(localStorage.getItem('cd.todos')).filter(t => t.date === '2027-01-10')")
+    check(len(day_todos) == 2 and any(t["text"] == "월요일 전기 점검표 제출" for t in day_todos), "날짜 상세에서 그 날 할 일 추가")
+    check("월요일 전기 점검표 제출" in page.inner_text(".detail"), "날짜 상세에 추가한 할 일 표시")
 
     # 월 이동 및 목록
     page.click('[data-act="cal-next"]')
@@ -435,6 +527,54 @@ def run_flow_tests(browser):
     check("49장 · 4%" in page.inner_text("#view"), "오늘 화면에 일독 49장·4% 반영")
     check("이번 주 설교 준비" in page.inner_text("#view"), "오늘 화면 기도제목 카드")
     check("창세기 50장" in page.inner_text("#view") or "창세기 50" in page.inner_text("#view"), "오늘 화면 다음 읽을 말씀")
+    check("월요일 전기 점검표 제출" in page.inner_text(".todo-card"), "오늘 화면에 오늘 날짜 할 일 표시")
+
+    # ── 6-1. 할 일 완료 일괄 정리 ──────────────────────────────────────
+    tab(page, "todo")
+    page.click('[data-act="todo-filter"][data-filter="done"]')
+    page.wait_for_timeout(180)
+    check(page.locator(".todo-list .todo-item").count() == 1 and "주일 식당 봉사 준비" in page.inner_text(".todo-list"), "완료 필터 1 (주일 식당 봉사 준비)")
+    page.click('[data-act="todo-clear-done"]')
+    page.wait_for_timeout(180)
+    check("완료한 할 일 정리" in page.inner_text("#sheet"), "완료 일괄 정리 확인 시트")
+    page.click('[data-act="confirm-ok"]')
+    page.wait_for_timeout(240)
+    todos_after_clear = page.evaluate("() => JSON.parse(localStorage.getItem('cd.todos')||'[]')")
+    check(len(todos_after_clear) == 2 and all(not t["done"] for t in todos_after_clear), "완료 일괄 정리 후 남은 할 일 2")
+    check("완료한 할 일 1개를 정리했어요" in page.inner_text("#toast"), "완료 정리 토스트")
+
+    # ── 6-2. 공유하기 (카카오톡 등) — 브라우저 폴백 · navigator.share ──────────
+    page.evaluate("() => { try { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); } catch(e) {} }")
+    tab(page, "sermon")
+    page.locator('.sermon-card [data-act="share-sermon"]').first.click()
+    page.wait_for_timeout(260)
+    clip = page.evaluate("() => navigator.clipboard.readText()")
+    check(clip.startswith("📖 주일 설교 노트") and "━━━━━━━━━━━━" in clip and "제목: 사랑받는 자여, 일어나라 (수정)" in clip and "적용 한 걸음" in clip and "실천 완료" in clip, "설교 노트 공유 텍스트 포맷")
+    check("공유 내용을 복사했어요" in page.inner_text("#toast"), "공유 폴백: 클립보드 복사 안내")
+    tab(page, "qt")
+    page.click('.vhead [data-act="share-qt"]')
+    page.wait_for_timeout(260)
+    clip = page.evaluate("() => navigator.clipboard.readText()")
+    check(clip.startswith("🙏 오늘의 QT · 감사 · 기도제목") and "본문: 마태복음 3:13-17" in clip and "✨ 감사 3가지" in clip and "1. 주일 예배로" in clip and "🙌 기도제목" in clip and "이번 주 설교 준비" in clip, "QT·감사·기도제목 공유 텍스트 포맷")
+    tab(page, "todo")
+    page.click('[data-act="share-todo"]')
+    page.wait_for_timeout(260)
+    clip = page.evaluate("() => navigator.clipboard.readText()")
+    check(clip.startswith("✅ 오늘의 할 일") and "☐ 해야 할 일 1개" in clip and "월요일 전기 점검표 제출" in clip, "오늘의 To-Do 공유 텍스트 포맷")
+    tab(page, "read")
+    page.click('[data-act="share-read"]')
+    page.wait_for_timeout(260)
+    clip = page.evaluate("() => navigator.clipboard.readText()")
+    check(clip.startswith("📚 성경 일독 진행 현황") and "49 / 1,189장 (4%)" in clip and "· 구약 49 / 929장" in clip and "🌱 다음 읽을 말씀" in clip and "창세기 50장" in clip, "성경 일독 진행 현황 공유 텍스트 포맷")
+    page.evaluate("() => { window.__shared = null; Object.defineProperty(navigator, 'share', { value: function(d){ window.__shared = d; return Promise.resolve(); }, configurable: true }); }")
+    page.click('[data-act="share-read"]')
+    page.wait_for_timeout(220)
+    shared = page.evaluate("() => window.__shared")
+    check(shared and shared.get("title") == "성경 일독 진행 현황" and "📚 성경 일독 진행 현황" in shared.get("text", ""), "navigator.share 우선 호출")
+    page.evaluate("() => { try { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); } catch(e) {} }")
+    tab(page, "today")
+    check(page.locator('.todo-card [data-act="share-todo"]').count() == 1 and page.locator('.card [data-act="share-qt"]').count() >= 1 and page.locator('.card [data-act="share-sermon"]').count() >= 1, "오늘 화면 공유 버튼 (할 일·QT·설교)")
+
 
     # ── 7. 설정 · 테마 · 백업 ────────────────────────────────────────
     page.click("#settingsBtn")
@@ -442,6 +582,18 @@ def run_flow_tests(browser):
     check(page.locator("#sheetBack").is_visible() and "설정과 백업" in page.inner_text("#sheet"), "설정 시트 열림")
     st_text = page.inner_text("#sheet")
     check("1" in st_text and "48" in st_text or "49" in st_text, "설정 현황 표시")
+    check("할 일 남음" in st_text and "홈 화면 위젯" in st_text and "교회 다이어리 v1.1.0" in st_text, "설정: 할 일 현황·위젯·버전 1.1.0 표시")
+    page.click('[data-act="widget-help"]')
+    page.wait_for_timeout(200)
+    help_txt = page.inner_text("#sheet")
+    check("위젯 놓는 방법" in help_txt and "4×2" in help_txt and "4×1" in help_txt and "교회 다이어리" in help_txt, "위젯 놓는 방법 안내 시트")
+    page.click('#sheet .form-actions [data-act="sheet-close"]')
+    page.wait_for_timeout(160)
+    page.click("#settingsBtn")
+    page.wait_for_timeout(180)
+    page.click('[data-act="widget-sync"]')
+    page.wait_for_timeout(200)
+    check("안드로이드 앱에서만" in page.inner_text("#toast"), "브라우저에서 위젯 새로고침 폴백 안내")
     page.click('[data-act="set-theme"][data-theme="dark"]')
     page.wait_for_timeout(220)
     check(page.evaluate("() => document.documentElement.getAttribute('data-theme')") == "dark", "설정에서 다크 테마 적용")
@@ -473,9 +625,10 @@ def run_flow_tests(browser):
     check(dl.suggested_filename == "church-diary-backup-20270110.json", "백업 파일명 (%s)" % dl.suggested_filename)
     with open(backup_path, encoding="utf-8") as f:
         bk = json.load(f)
-    check(bk.get("app") == "church-diary" and bk.get("appVersion") == "1.0.0", "백업 JSON 메타")
+    check(bk.get("app") == "church-diary" and bk.get("appVersion") == "1.1.0", "백업 JSON 메타 (v1.1.0)")
     check("2027-01-03" in bk["data"]["sermons"] and "2027-01-10" in bk["data"]["qt"], "백업에 설교·QT 포함")
     check(len(bk["data"]["prayers"]) == 1 and sum(len(v) for v in bk["data"]["read"].values()) == 49, "백업에 기도·일독 포함")
+    check(len(bk["data"]["todos"]) == 2 and any(t["text"] == "월요일 전기 점검표 제출" for t in bk["data"]["todos"]), "백업에 할 일 포함")
     check(bk["data"]["plan"]["target"] == "2027-12-31", "백업에 일독 계획 포함")
 
     # 잘못된 백업
@@ -492,8 +645,8 @@ def run_flow_tests(browser):
     check("모든 기록 지우기" in page.inner_text("#sheet"), "모두 지우기 확인 시트")
     page.click('[data-act="confirm-ok"]')
     page.wait_for_timeout(250)
-    stats_after = page.evaluate("() => ({ s: Object.keys(localStorage).filter(k => k.indexOf('cd.sermon.')===0).length, q: Object.keys(localStorage).filter(k => k.indexOf('cd.qt.')===0).length, p: localStorage.getItem('cd.prayers'), r: localStorage.getItem('cd.read') })")
-    check(stats_after["s"] == 0 and stats_after["q"] == 0 and stats_after["p"] is None and stats_after["r"] is None, "모두 지우기 → 기록 삭제")
+    stats_after = page.evaluate("() => ({ s: Object.keys(localStorage).filter(k => k.indexOf('cd.sermon.')===0).length, q: Object.keys(localStorage).filter(k => k.indexOf('cd.qt.')===0).length, p: localStorage.getItem('cd.prayers'), t: localStorage.getItem('cd.todos'), r: localStorage.getItem('cd.read') })")
+    check(stats_after["s"] == 0 and stats_after["q"] == 0 and stats_after["p"] is None and stats_after["t"] is None and stats_after["r"] is None, "모두 지우기 → 기록 삭제 (할 일 포함)")
     check(page.evaluate("() => localStorage.getItem('cd.settings') !== null"), "모두 지워도 테마 설정은 유지")
 
     # 백업 불러오기(복원)
@@ -502,14 +655,14 @@ def run_flow_tests(browser):
     page.set_input_files("#importFile", backup_path)
     page.wait_for_timeout(260)
     st = page.inner_text("#sheet")
-    check("백업 불러오기" in st and "설교 1편" in st and "QT 2일" in st, "복원 확인 시트에 기록 수 표시")
+    check("백업 불러오기" in st and "설교 1편" in st and "QT 2일" in st and "할 일 2개" in st, "복원 확인 시트에 기록 수 표시 (할 일 포함)")
     page.click('[data-act="confirm-ok"]')
     page.wait_for_timeout(320)
     check("백업을 불러왔어요" in page.inner_text("#toast"), "복원 완료 토스트")
-    restored = page.evaluate("() => ({ s: JSON.parse(localStorage.getItem('cd.sermon.2027-01-03')||'null'), q: JSON.parse(localStorage.getItem('cd.qt.2027-01-10')||'null'), p: JSON.parse(localStorage.getItem('cd.prayers')||'[]').length, r: JSON.parse(localStorage.getItem('cd.read')||'{}') })")
+    restored = page.evaluate("() => ({ s: JSON.parse(localStorage.getItem('cd.sermon.2027-01-03')||'null'), q: JSON.parse(localStorage.getItem('cd.qt.2027-01-10')||'null'), p: JSON.parse(localStorage.getItem('cd.prayers')||'[]').length, t: JSON.parse(localStorage.getItem('cd.todos')||'[]').length, r: JSON.parse(localStorage.getItem('cd.read')||'{}') })")
     check(restored["s"] and restored["s"]["title"].startswith("사랑받는 자여"), "백업 복원: 설교 노트")
     check(restored["q"] and restored["q"]["passage"] == "마태복음 3:13-17", "백업 복원: QT")
-    check(restored["p"] == 1 and sum(len(v) for v in restored["r"].values()) == 49, "백업 복원: 기도·일독")
+    check(restored["p"] == 1 and restored["t"] == 2 and sum(len(v) for v in restored["r"].values()) == 49, "백업 복원: 기도·할 일·일독")
     tab(page, "today")
     check("사랑받는 자여" in page.inner_text("#view"), "복원 후 오늘 화면에 설교 반영")
 
@@ -547,7 +700,7 @@ def run_responsive_tests(browser, backup_path):
         page.wait_for_timeout(420)
 
         # 빈 상태
-        for t in ("today", "calendar", "sermon", "qt", "read"):
+        for t in ("today", "calendar", "sermon", "qt", "todo", "read"):
             tab(page, t)
             check_overflow(page, "%dpx · 빈 화면 %s" % (width, t))
 
@@ -562,8 +715,19 @@ def run_responsive_tests(browser, backup_path):
         tab(page, "today")
         check_overflow(page, "%dpx · 오늘(기록 있음)" % width)
 
+        tab(page, "todo")
+        check_overflow(page, "%dpx · 할 일 목록(기록 있음)" % width)
+        page.locator('.todo-list .todo-item [data-act="todo-edit"]').first.click()
+        page.wait_for_timeout(220)
+        check_overflow(page, "%dpx · 할 일 수정 시트" % width)
+        page.click('[data-act="sheet-close"]')
+        page.wait_for_timeout(160)
+
         tab(page, "calendar")
         check_overflow(page, "%dpx · 달력(1월)" % width)
+        page.click('.day[data-day="2027-01-10"]')
+        page.wait_for_timeout(220)
+        check_overflow(page, "%dpx · 날짜 상세(할 일 포함)" % width)
         page.click('[data-act="toggle-lists"]')
         page.wait_for_timeout(220)
         check_overflow(page, "%dpx · 달력 목록 펼침" % width)
@@ -607,7 +771,7 @@ def run_responsive_tests(browser, backup_path):
         page.wait_for_timeout(120)
         page.click("#themeBtn")
         page.wait_for_timeout(120)
-        for t in ("today", "calendar", "sermon", "qt", "read"):
+        for t in ("today", "calendar", "sermon", "qt", "todo", "read"):
             tab(page, t)
             check_overflow(page, "%dpx · 다크 %s" % (width, t))
 
@@ -651,8 +815,87 @@ def run_offline_test(browser):
     page.fill('input[data-bind="qt.passage"][data-day="2027-01-10"]', "시편 23:1-6 (오프라인 수정)")
     page.wait_for_timeout(150)
     check("오프라인 수정" in page.evaluate("() => localStorage.getItem('cd.qt.2027-01-10')"), "오프라인에서 자동 저장")
+    tab(page, "todo")
+    page.fill("#todoInput", "오프라인에서 추가한 할 일")
+    page.click('[data-act="todo-add"]')
+    page.wait_for_timeout(200)
+    check("오프라인에서 추가한 할 일" in page.evaluate("() => localStorage.getItem('cd.todos')||''"), "오프라인에서 할 일 저장")
     ctx.set_offline(False)
     check(len(bag["console"]) == 0 and len(bag["pageerrors"]) == 0, "오프라인 콘솔·페이지 에러 0")
+    ctx.close()
+
+
+NATIVE_MOCK_JS = r"""
+(function(){
+  window.__nativeCalls = [];
+  window.Capacitor = {
+    isNativePlatform: function(){ return true; },
+    Plugins: {
+      ChurchDiaryBridge: {
+        syncWidget: function(o){ try { window.__nativeCalls.push({ m: 'syncWidget', payload: JSON.parse(o.payload) }); } catch(e) { window.__nativeCalls.push({ m: 'syncWidget', raw: o && o.payload }); } return Promise.resolve({ saved: true }); },
+        shareText: function(o){ window.__nativeCalls.push({ m: 'shareText', title: o.title, text: o.text }); return Promise.resolve({ shared: true }); }
+      }
+    }
+  };
+})();
+"""
+
+
+def run_native_bridge_test(browser):
+    """Capacitor 안드로이드 앱 흉내: 위젯 동기화 페이로드 + 네이티브 공유 브릿지 + 위젯 탭 이동."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 860}, locale="ko-KR",
+                              timezone_id="Asia/Seoul", color_scheme="light")
+    ctx.add_init_script(MOCK_DATE)
+    ctx.add_init_script(NATIVE_MOCK_JS)
+    bag = {"console": [], "pageerrors": []}
+    page = ctx.new_page()
+    attach_monitors(page, bag)
+    page.goto(BASE_URL + "index.html", wait_until="load")
+    page.wait_for_timeout(900)
+    calls = page.evaluate("() => window.__nativeCalls")
+    syncs = [c for c in calls if c.get("m") == "syncWidget"]
+    check(len(syncs) >= 1, "네이티브 브릿지: 앱 시작 시 위젯 동기화 호출")
+    p = syncs[-1]["payload"] if syncs else {}
+    check(p.get("today") == "2027-01-10" and p.get("dateLabel", "").startswith("1월 10일"), "위젯 페이로드: 오늘 날짜·요일")
+    check("예수 수세 주일" in p.get("event", "") and isinstance(p.get("todos"), list), "위젯 페이로드: 오늘 절기·할 일 배열")
+    # 오늘 할 일 추가 → 즉시 위젯 동기화
+    page.fill("#todayTodoInput", "위젯 동기화 테스트 할 일")
+    page.click('[data-act="today-todo-add"]')
+    page.wait_for_timeout(350)
+    calls = page.evaluate("() => window.__nativeCalls")
+    syncs = [c for c in calls if c.get("m") == "syncWidget"]
+    p2 = syncs[-1]["payload"] if syncs else {}
+    check(len(syncs) >= 2 and any(t.get("text") == "위젯 동기화 테스트 할 일" and t.get("date") == "2027-01-10" for t in p2.get("todos", [])), "할 일 저장 즉시 위젯 페이로드 갱신")
+    # QT 저장 → 위젯 QT 반영
+    page.fill('[data-bind="qt.passage"][data-day="2027-01-10"]', "마태복음 3:13-17")
+    page.fill('[data-bind="qt.meditation"][data-day="2027-01-10"]', "나는 사랑받는 존재다")
+    page.wait_for_timeout(320)
+    calls = page.evaluate("() => window.__nativeCalls")
+    p3 = [c for c in calls if c.get("m") == "syncWidget"][-1]["payload"]
+    check(p3.get("qtPassage") == "마태복음 3:13-17" and "사랑받는" in p3.get("qtMeditation", ""), "QT 저장 즉시 위젯 페이로드 반영")
+    # 일독 체크 → 진행률 반영
+    tab(page, "read")
+    page.locator(".sug-chip").first.click()
+    page.wait_for_timeout(320)
+    calls = page.evaluate("() => window.__nativeCalls")
+    p4 = [c for c in calls if c.get("m") == "syncWidget"][-1]["payload"]
+    check(p4.get("readCount") == 1 and p4.get("readTotal") == 1189, "일독 체크 즉시 위젯 페이로드 반영")
+    # 네이티브 공유 브릿지 (카카오톡 등 시스템 공유 시트)
+    tab(page, "qt")
+    page.click('.vhead [data-act="share-qt"]')
+    page.wait_for_timeout(220)
+    calls = page.evaluate("() => window.__nativeCalls")
+    sh = [c for c in calls if c.get("m") == "shareText"]
+    check(len(sh) == 1 and sh[0]["title"] == "오늘의 QT · 감사 · 기도제목" and sh[0]["text"].startswith("🙏 오늘의 QT · 감사 · 기도제목") and "본문: 마태복음 3:13-17" in sh[0]["text"], "네이티브 공유 브릿지 shareText 호출 (시스템 공유 시트)")
+    check("공유 시트를 열었어요" in page.inner_text("#toast"), "네이티브 공유 토스트")
+    # 위젯 탭 → 특정 화면 열기
+    opened = page.evaluate("() => window.__churchDiaryOpenTab('todo')")
+    page.wait_for_timeout(220)
+    check(opened is True and "할 일" in page.inner_text(".vtitle"), "위젯 탭 화면 이동: __churchDiaryOpenTab('todo')")
+    opened2 = page.evaluate("() => window.__churchDiaryOpenTab('qt')")
+    page.wait_for_timeout(200)
+    check(opened2 is True and "QT" in page.inner_text(".vtitle"), "위젯 탭 화면 이동: __churchDiaryOpenTab('qt')")
+    check(len(bag["console"]) == 0 and len(bag["pageerrors"]) == 0, "네이티브 브릿지 세션 콘솔·페이지 에러 0")
     ctx.close()
 
 
@@ -689,6 +932,13 @@ SEED_JS = r"""
       { id: 'p2', text: '다음세대 아이들이 말씀을 사랑하게 하소서', createdAt: '2027-01-05', answered: false, answeredAt: null },
       { id: 'p3', text: '교회 리모델링 공사가 안전하게 마무리되도록', createdAt: '2027-01-04', answered: false, answeredAt: null },
       { id: 'p4', text: '아내와 자녀들의 건강과 평안', createdAt: '2027-01-01', answered: true, answeredAt: '2027-01-10' }
+    ]);
+    set('todos', [
+      { id: 't1', text: '주일 식당 봉사 준비', date: '2027-01-10', cat: '사역·봉사', imp: true, done: false, doneAt: null, createdAt: 1768000100000, updatedAt: 1768000100000 },
+      { id: 't2', text: '성경 일독 창세기 31~33장', date: '2027-01-10', cat: '말씀·기도', imp: false, done: false, doneAt: null, createdAt: 1768000000000, updatedAt: 1768000000000 },
+      { id: 't3', text: '다음세대 주일학교 교재 챙기기', date: '', cat: '일상', imp: false, done: false, doneAt: null, createdAt: 1768000200000, updatedAt: 1768000200000 },
+      { id: 't4', text: '주보 인쇄실에 맡기기', date: '2027-01-10', cat: '사역·봉사', imp: false, done: true, doneAt: '2027-01-10', createdAt: 1767900000000, updatedAt: 1767900000000 },
+      { id: 't5', text: '매일 QT · 감사 3가지 적기', date: '', cat: '말씀·기도', imp: false, done: false, doneAt: null, createdAt: 1768000300000, updatedAt: 1768000300000 }
     ]);
     set('read', { '0': chs(1, 30), '1': chs(1, 2), '39': chs(1, 10) });
   } catch (e) {}
@@ -733,9 +983,16 @@ def generate_screenshots(browser):
     page.wait_for_timeout(250)
     shot(page, "phone-2-calendar-light.png")
 
-    # 3. 날짜 상세 (1/10 — 예수 수세 주일 + QT·기도)
+    # 3. 날짜 상세 (1/10 — 예수 수세 주일 + QT·기도·할 일)
     scroll_to_el(page, ".detail", 8)
     shot(page, "phone-3-day-detail-light.png")
+
+    # 3-2. 할 일 (To-Do) 탭 — 목록·필터
+    tab(page, "todo")
+    page.wait_for_timeout(400)
+    page.evaluate("""() => { const hs = Array.from(document.querySelectorAll('.card .sh h2')); for (const h of hs) { if (h.textContent.trim() === '할 일 목록') { const c = h.closest('.card'); window.scrollTo(0, Math.max(0, c.getBoundingClientRect().top + window.scrollY - 70)); break; } } }""")
+    page.wait_for_timeout(250)
+    shot(page, "phone-12-todo-light.png")
 
     # 4. 설교 노트 목록
     tab(page, "sermon")
@@ -780,6 +1037,13 @@ def generate_screenshots(browser):
     page.wait_for_timeout(450)
     shot(page, "phone-10-qt-dark.png")
 
+    # 10-2. 딥 네이비 다크 — 할 일
+    tab(page, "todo")
+    page.wait_for_timeout(450)
+    page.evaluate("""() => { const hs = Array.from(document.querySelectorAll('.card .sh h2')); for (const h of hs) { if (h.textContent.trim() === '할 일 목록') { const c = h.closest('.card'); window.scrollTo(0, Math.max(0, c.getBoundingClientRect().top + window.scrollY - 70)); break; } } }""")
+    page.wait_for_timeout(250)
+    shot(page, "phone-13-todo-dark.png")
+
     # 11. 성경 통독표 — 창세기 펼침 (라이트)
     page.click("#settingsBtn")
     page.wait_for_timeout(250)
@@ -812,6 +1076,8 @@ def main():
             run_responsive_tests(browser, backup_path)
             print("\n== 3) 오프라인 서비스워커 검수 ==")
             run_offline_test(browser)
+            print("\n== 3-2) 네이티브 브릿지(위젯·공유) 검수 ==")
+            run_native_bridge_test(browser)
             print("\n== 4) 스크린샷 720×1280 생성 ==")
             generate_screenshots(browser)
             browser.close()

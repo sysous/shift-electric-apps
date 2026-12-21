@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- initialLayout — 어떤 런처에서도 반드시 inflate 되는 최소 레이아웃.
+     RemoteViews 가 허용하지 않는 <View>·<Space> 를 쓰지 않는다. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_safe_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@drawable/widget_church_card">
+
+    <TextView
+        android:id="@+id/w_safe_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/widget_church_brand"
+        android:textColor="@color/widget_church_text"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/w_safe_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="3"
+        android:text="@string/widget_church_empty_body"
+        android:textColor="@color/widget_church_muted"
+        android:textSize="10.5sp" />
+</LinearLayout>
