@@ -78,6 +78,22 @@
 - 빌드 대상 전환: `.artifact-target` 이 `bible-qt`이면 `scripts/build-bible-apk.sh` 실행.
 - 검수: `python3 bible-qt-kit/tools/test-bible-app.py` (기능 흐름 · 백업/복원 · 반응형 360/390 · 오프라인 PWA + 스크린샷 12장)
 
+## 2026-12-21 추가 — 교회 다이어리 v1.0.0
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/church-diary/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/church-diary-v1.0.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/church-diary/privacy.html |
+| 웹앱 소스 | `church-diary/` |
+| 빌드 키트 | `church-diary-kit/` (Capacitor · 아이콘 · splash · 검수/홍보 도구) |
+
+- 패키지 `com.parkyunjae.churchdiary`, **v1.0.0(versionCode 1)**, 고정 개인 서명키(교대근무표·졸업까지와 동일 인증서).
+- 5개 탭: **오늘**(날짜·절기·QT·감사 3가지·이번 주 설교·일독·기도·다가오는 절기) · **달력**(2027년 절기·공휴일 24일·주일 교회력 52주·기록 배지·날짜 상세) · **설교**(제목·본문·설교자·핵심 메시지 3줄·적용 한 걸음·실천 체크·검색·복사) · **QT·기도**(본문·묵상·감사 3가지·기도제목 응답 체크/응답일) · **일독**(성경 66권 1,189장 진행률·오늘의 제안·권별 장 체크).
+- 100% 오프라인, `localStorage` 자동 저장, 미색 페이퍼 라이트/딥 네이비 다크 테마, JSON 전체 백업/복원, 성경 본문 미수록(저작권 안전).
+- 검수: `python3 church-diary-kit/tools/test-church-app.py` (기능 흐름 · 백업/복원 · 반응형 360/390 가로 오버플로 0 · 오프라인 서비스워커 · 실제 앱 스크린샷 720×1280 11장)
+- 그래픽: `python3 church-diary-kit/tools/render-assets.py`, `render-promo.py`, `make-manual-pdf.py`
+
 ## 폴더
 
 ```
@@ -86,11 +102,15 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ shift-calendar/          주·야·비 교대근무표 (index.html, manifest.json, sw.js, icons/)
 ├─ electric-calc/           현장 전기·안전 계산기 (index.html, manifest.json, sw.js, privacy.html, icons/)
 ├─ electric-calc-kit/       전기 계산기 안드로이드 빌드 키트·검수 도구
+├─ grad-credit/             졸업까지 · 학점·졸업요건 관리 (index.html, manifest.json, sw.js, privacy.html, icons/)
+├─ grad-credit-kit/         졸업까지 안드로이드 빌드 키트·홈 위젯·검수/홍보 도구
 ├─ bible-qt/                말씀 암송·QT 노트 (index.html, manifest.json, sw.js, privacy.html, icons/)
 ├─ bible-qt-kit/            말씀 암송·QT 노트 안드로이드 빌드 키트·검수/홍보 도구
+├─ church-diary/            교회 다이어리 (index.html, manifest.json, sw.js, privacy.html, icons/)
+├─ church-diary-kit/        교회 다이어리 안드로이드 빌드 키트·검수/홍보 도구
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
-├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh (Actions 가 실행하는 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh (Actions 가 실행하는 빌드)
 ├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서

@@ -1,0 +1,16 @@
+{
+  "appId": "com.parkyunjae.churchdiary",
+  "appName": "교회 다이어리",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "loggingBehavior": "none",
+  "backgroundColor": "#f5efe0",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
