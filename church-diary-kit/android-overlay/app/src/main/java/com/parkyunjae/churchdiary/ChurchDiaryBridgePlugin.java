@@ -68,7 +68,7 @@ public class ChurchDiaryBridgePlugin extends Plugin {
             }
             call.resolve(new JSObject().put("shared", true));
         } catch (Throwable t) {
-            call.reject("share failed", t);
+            call.reject("share failed: " + t.getMessage());
         }
     }
 
