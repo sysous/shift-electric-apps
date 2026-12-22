@@ -1,8 +1,8 @@
 {
   "name": "church-diary-app",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
-  "description": "교회 다이어리 v1.2.0 — 주일 설교 노트·QT·감사·기도·할 일 To-Do·성경 통독·홈 화면 위젯·카카오톡 공유 (Capacitor 안드로이드 래퍼 · PWA 를 APK로 감싼다)",
+  "description": "교회 다이어리 v1.3.0 — 주일 설교 노트·실시간 음성 받아쓰기(SpeechRecognizer)·기기 내 자동 요약·QT·감사·기도·할 일 To-Do·성경 통독·홈 화면 위젯·카카오톡 공유 (Capacitor 안드로이드 래퍼 · PWA 를 APK로 감싼다)",
   "scripts": {
     "www": "rm -rf www && mkdir -p www && cp -R ../church-diary/. www/",
     "android:add": "npx cap add android",
