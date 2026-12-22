@@ -49,10 +49,10 @@ final class WidgetTextSizes {
     static final Entry[] WIDGET_MONTH = {
             new Entry(new int[] {
                     R.id.wm_prev, R.id.wm_next,
-            }, 16.0f, false),
+            }, 30.0f, false),
             new Entry(new int[] {
                     R.id.wm_title,
-            }, 20.0f, false),
+            }, 26.0f, false),
             new Entry(new int[] {
                     R.id.wm_dow0, R.id.wm_dow1, R.id.wm_dow2, R.id.wm_dow3, R.id.wm_dow4,
                     R.id.wm_dow5, R.id.wm_dow6,
@@ -103,10 +103,10 @@ final class WidgetTextSizes {
     static final Entry[] WIDGET_MONTH_SMALL = {
             new Entry(new int[] {
                     R.id.sm_prev, R.id.sm_next,
-            }, 11.0f, false),
+            }, 15.0f, false),
             new Entry(new int[] {
                     R.id.sm_title,
-            }, 13.0f, false),
+            }, 14.0f, false),
             new Entry(new int[] {
                     R.id.sm_dow0, R.id.sm_dow1, R.id.sm_dow2, R.id.sm_dow3, R.id.sm_dow4,
                     R.id.sm_dow5, R.id.sm_dow6,
@@ -179,10 +179,10 @@ final class WidgetTextSizes {
     static final Entry[] WIDGET_TEAM_MONTH = {
             new Entry(new int[] {
                     R.id.tm_prev, R.id.tm_next,
-            }, 13.0f, false),
+            }, 28.0f, false),
             new Entry(new int[] {
                     R.id.tm_title,
-            }, 17.0f, false),
+            }, 22.0f, false),
             new Entry(new int[] {
                     R.id.tm_d0_0, R.id.tm_d0_1, R.id.tm_d0_2, R.id.tm_d0_3, R.id.tm_d0_4,
                     R.id.tm_d0_5, R.id.tm_d0_6, R.id.tm_d1_0, R.id.tm_d1_1, R.id.tm_d1_2,

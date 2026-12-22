@@ -158,25 +158,27 @@ def icon(eid, box, size_dp, indent='    ', src='ic_w_gear'):
                indent, indent, size_dp, indent, indent, src))
 
 
-def chevron(pfx, side, size, height, indent):
-    """‹ / › — 달 이동 버튼. 폭은 22dp 고정(누를 자리), 글자 크기만 위젯 크기에 맞춘다."""
+def chevron(pfx, side, size, width, height, indent):
+    """‹ / › — 달 이동 버튼 (v1.5.0). 폭·높이를 크게(기본 44dp) 잡아 손가락으로 쉽게 누르게 한다."""
     glyph = '\\u2039' if side == 'prev' else '\\u203a'
     return ('%s<TextView\n'
             '%s    android:id="@+id/%s_%s"\n'
-            '%s    android:layout_width="22dp"\n'
+            '%s    android:layout_width="%s"\n'
             '%s    android:layout_height="%s"\n'
             '%s    android:background="@drawable/w_tap"\n'
             '%s    android:gravity="center"\n'
             '%s    android:includeFontPadding="false"\n'
+            '%s    android:maxLines="1"\n'
             '%s    android:text="%s"\n'
             '%s    android:textColor="@color/widget_dim"\n'
-            '%s    android:textSize="%s" />\n'
-            % (indent, indent, pfx, side, indent, indent, height, indent, indent, indent,
-               indent, glyph, indent, indent, size))
+            '%s    android:textSize="%s"\n'
+            '%s    android:textStyle="bold" />\n'
+            % (indent, indent, pfx, side, indent, width, indent, height, indent, indent,
+               indent, indent, indent, glyph, indent, indent, size, indent))
 
 
-def header_hero(pfx, title_size, icon_box, icon_pad, chev_size, height, indent='    '):
-    """⚙ · ‹ 제목 › · ↻ — 한달 달력 계열의 머리줄(넓은 위젯)."""
+def header_hero(pfx, title_size, icon_box, icon_pad, chev_size, height, chev_w='44dp', indent='    '):
+    """⚙ · ‹ 제목 › · ↻ — 한달 달력 계열의 머리줄(넓은 위젯). v1.5.0: 연·월·‹› 크게 + 터치 칸 44dp."""
     i1 = indent + '    '
     i2 = indent + '        '
     out = ['%s<LinearLayout\n'
@@ -193,19 +195,22 @@ def header_hero(pfx, title_size, icon_box, icon_pad, chev_size, height, indent='
            '%s    android:gravity="center"\n'
            '%s    android:orientation="horizontal">\n'
            % (i1, i2, i2, i2, i2, i2),
-           chevron(pfx, 'prev', chev_size, height, i2),
+           chevron(pfx, 'prev', chev_size, chev_w, height, i2),
            '%s<TextView\n'
            '%s    android:id="@+id/%s_title"\n'
-           '%s    android:layout_width="wrap_content"\n'
+           '%s    android:layout_width="0dp"\n'
            '%s    android:layout_height="wrap_content"\n'
+           '%s    android:layout_weight="1"\n'
+           '%s    android:ellipsize="end"\n'
+           '%s    android:gravity="center"\n'
            '%s    android:includeFontPadding="false"\n'
            '%s    android:maxLines="1"\n'
            '%s    android:text="2026. 12"\n'
            '%s    android:textColor="@color/widget_text"\n'
            '%s    android:textSize="%s"\n'
            '%s    android:textStyle="bold" />\n'
-           % (i2, i2, pfx, i2, i2, i2, i2, i2, i2, i2, title_size, i2),
-           chevron(pfx, 'next', chev_size, height, i2),
+           % (i2, i2, pfx, i2, i2, i2, i2, i2, i2, i2, i2, i2, i2, title_size, i2),
+           chevron(pfx, 'next', chev_size, chev_w, height, i2),
            '%s</LinearLayout>\n' % i1,
            icon('%s_refresh' % pfx, icon_box, icon_pad, i1, 'ic_w_refresh'),
            '%s</LinearLayout>\n' % indent]
@@ -399,11 +404,11 @@ def cell_month(pfx, idx, date_size, badge_box, badge_text, badge_txt, hol_size,
 
 def month_layout(pfx, date_size, badge_box, badge_text, badge_txt, pad, title_size, icon_box,
                  icon_pad, dow_size, chev_size, hol_size, dot_size=None, head_h="26dp",
-                 pad_top="2dp", horizontal=False, cell_margin="1dp"):
+                 pad_top="2dp", horizontal=False, cell_margin="1dp", chev_w='44dp'):
     out = [HEAD,
-           '<!-- 한달 달력 (6주 고정 · 남는 줄은 코드에서 GONE) · v1.3.2 글자 확대 -->\n',
+           '<!-- 한달 달력 (6주 고정 · 남는 줄은 코드에서 GONE) · v1.5.0 연월·‹› 크게 -->\n',
            root(pfx, '\n    android:padding="%s"' % pad)]
-    out.append('\n' + header_hero(pfx, title_size, icon_box, icon_pad, chev_size, head_h))
+    out.append('\n' + header_hero(pfx, title_size, icon_box, icon_pad, chev_size, head_h, chev_w))
     # 요일 줄
     out.append('\n    <LinearLayout\n'
                '        android:layout_width="match_parent"\n'
@@ -820,7 +825,7 @@ def team_month_layout(blocks=4):
                       '\n    android:paddingRight="7dp"'
                       '\n    android:paddingTop="4dp"'
                       '\n    android:paddingBottom="6dp"')]
-    out.append('\n' + header_hero('tm', '17sp', '26dp', '5dp', '13sp', '24dp'))
+    out.append('\n' + header_hero('tm', '22sp', '28dp', '5dp', '28sp', '44dp', '44dp'))
     for b in range(blocks):
         mt = "2dp" if b == 0 else "5dp"
         out.append('\n    <LinearLayout\n'
@@ -1208,13 +1213,13 @@ def ids_java():
 
 FILES = {
     os.path.join(LAYOUT, "widget_month.xml"):
-        month_layout("wm", "13sp", "22dp", "12sp", "주", "6dp", "20sp", "28dp", "4dp",
-                     "11.5sp", "16sp", "7.5sp", dot_size="9sp", head_h="28dp", pad_top="0dp",
-                     cell_margin="0.5dp"),
+        month_layout("wm", "13sp", "22dp", "12sp", "주", "6dp", "26sp", "28dp", "4dp",
+                     "11.5sp", "30sp", "7.5sp", dot_size="9sp", head_h="44dp", pad_top="0dp",
+                     cell_margin="0.5dp", chev_w="44dp"),
     os.path.join(LAYOUT, "widget_month_small.xml"):
-        month_layout("sm", "9sp", "10dp", "7.5sp", "주", "2dp", "13sp", "18dp", "2dp",
-                     "8sp", "11sp", "6.5sp", dot_size=None, head_h="18dp", pad_top="1dp",
-                     horizontal=True, cell_margin="0.5dp"),
+        month_layout("sm", "9sp", "10dp", "7.5sp", "주", "2dp", "14sp", "20dp", "2dp",
+                     "8sp", "15sp", "6.5sp", dot_size=None, head_h="22dp", pad_top="1dp",
+                     horizontal=True, cell_margin="0.5dp", chev_w="24dp"),
     os.path.join(LAYOUT, "widget_week7.xml"): week7_layout(),
     os.path.join(LAYOUT, "widget_four_day.xml"): four_day_layout(),
     os.path.join(LAYOUT, "widget_three_day.xml"): three_day_layout(),

@@ -50,6 +50,7 @@ def main():
         print('== 첫 실행')
         ok(page.is_visible('#onboard'), '첫 실행에 온보딩이 뜬다')
         ok(page.inner_text('#nextOffDate').find('패턴을 설정') >= 0, '패턴 없을 때 안내 문구')
+        ok(page.inner_text('#ymText') == page.inner_text('#ymText') and '. ' in page.inner_text('#ymText'), 'v1.5.0 헤더 연월 표시 (%s)' % page.inner_text('#ymText'))
 
         print('== 패턴 적용 (주·주·야·비, 2026-12-01, 주)')
         page.fill('#obStart', '2026-12-01')
@@ -85,20 +86,20 @@ def main():
         dec_stats = stats
         page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': -90, 'dy': 4})
         page.wait_for_timeout(200)
-        ok(page.inner_text('#monthLabel') == '1월' and page.inner_text('#yearLabel') == '2027년',
-           '달력 왼쪽 스와이프 → 다음 달 2027년 1월 (%s %s)' % (page.inner_text('#yearLabel'), page.inner_text('#monthLabel')))
-        ok(page.inner_text('#calYm') == '2027.01', '카드 월 표시 2027.01 (%s)' % page.inner_text('#calYm'))
+        ok(page.inner_text('#ymText') == '2027. 01' and page.inner_text('#monthLabel') == '1월',
+           '달력 왼쪽 스와이프 → 다음 달 2027년 1월 (%s)' % page.inner_text('#ymText'))
+        ok(page.inner_text('#mpTitle') == '2027. 01', '달 선택 표시 2027. 01 (%s)' % page.inner_text('#mpTitle'))
         ok(page.locator('#grid .day[data-key="2027-01-01"]').count() == 1, '그리드가 2027년 1월로 바뀜')
         ok(page.inner_text('#stats').replace('\n', ' ') != dec_stats, '일수 요약도 1월 값으로 바뀜')
         page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2027-01-15"]', 'dx': 90, 'dy': 0})
         page.wait_for_timeout(200)
-        ok(page.inner_text('#monthLabel') == '12월' and page.inner_text('#calYm') == '2026.12' and
+        ok(page.inner_text('#ymText') == '2026. 12' and
            page.inner_text('#stats').replace('\n', ' ') == dec_stats, '달력 오른쪽 스와이프 → 12월로 복귀(요약 포함)')
         page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': 0, 'dy': -160})
         page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': -90, 'dy': 80})
         page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': -20, 'dy': 0})
         page.wait_for_timeout(200)
-        ok(page.inner_text('#monthLabel') == '12월', '세로·대각선·짧은 이동은 달을 바꾸지 않음')
+        ok(page.inner_text('#ymText') == '2026. 12', '세로·대각선·짧은 이동은 달을 바꾸지 않음')
 
         print('== 새로고침 후 유지')
         page.reload(wait_until='load')
@@ -128,6 +129,8 @@ def main():
         ok(cell(page, '2026-12-20') == '비', '원래대로 → 패턴값(비)으로 돌아온다 (실제 %s)' % cell(page, '2026-12-20'))
 
         print('== 설정에서 패턴 변경 (주·야·비, 12/15~)')
+        page.click('#menuBtn')
+        page.wait_for_timeout(300)
         page.click('#patOpen')
         page.wait_for_timeout(350)
         page.click('#setList .patcard[data-cycle="주야비"]')
@@ -141,6 +144,8 @@ def main():
         ok(cell(page, '2026-12-13') == '주', '시작일 이전 날짜는 이전 패턴 그대로 (13일 주, 실제 %s)' % cell(page, '2026-12-13'))
 
         print('== 체크리스트')
+        page.click('#tabbar button[data-tab="todo"]')
+        page.wait_for_timeout(250)
         page.fill('#todoInput', '야간 점검')
         page.click('#todoForm button[type="submit"]')
         page.wait_for_timeout(250)
@@ -150,6 +155,9 @@ def main():
         ok('on' in (page.get_attribute('#todoList li:last-child .chk', 'class') or ''), '완료 표시')
 
         print('== 모든 기록 지우기')
+        page.click('#tabbar button[data-tab="cal"]')
+        page.click('#menuBtn')
+        page.wait_for_timeout(300)
         page.click('#patOpen')
         page.wait_for_timeout(300)
         page.click('#setReset')

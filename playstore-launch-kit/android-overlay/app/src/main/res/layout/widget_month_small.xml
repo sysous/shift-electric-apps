@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 자동 생성: tools/gen-widget-layouts.py (직접 고치지 말고 생성기를 고친다) -->
-<!-- 한달 달력 (6주 고정 · 남는 줄은 코드에서 GONE) · v1.3.2 글자 확대 -->
+<!-- 한달 달력 (6주 고정 · 남는 줄은 코드에서 GONE) · v1.5.0 연월·‹› 크게 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -11,13 +11,13 @@
 
     <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="18dp"
+            android:layout_height="22dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
         <ImageView
             android:id="@+id/sm_cfg"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:background="@drawable/w_tap"
             android:padding="2dp"
             android:scaleType="fitCenter"
@@ -30,39 +30,46 @@
                 android:orientation="horizontal">
             <TextView
                 android:id="@+id/sm_prev"
-                android:layout_width="22dp"
-                android:layout_height="18dp"
+                android:layout_width="24dp"
+                android:layout_height="22dp"
                 android:background="@drawable/w_tap"
                 android:gravity="center"
                 android:includeFontPadding="false"
+                android:maxLines="1"
                 android:text="\u2039"
                 android:textColor="@color/widget_dim"
-                android:textSize="11sp" />
+                android:textSize="15sp"
+                android:textStyle="bold" />
             <TextView
                 android:id="@+id/sm_title"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="center"
                 android:includeFontPadding="false"
                 android:maxLines="1"
                 android:text="2026. 12"
                 android:textColor="@color/widget_text"
-                android:textSize="13sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
             <TextView
                 android:id="@+id/sm_next"
-                android:layout_width="22dp"
-                android:layout_height="18dp"
+                android:layout_width="24dp"
+                android:layout_height="22dp"
                 android:background="@drawable/w_tap"
                 android:gravity="center"
                 android:includeFontPadding="false"
+                android:maxLines="1"
                 android:text="\u203a"
                 android:textColor="@color/widget_dim"
-                android:textSize="11sp" />
+                android:textSize="15sp"
+                android:textStyle="bold" />
         </LinearLayout>
         <ImageView
             android:id="@+id/sm_refresh"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:background="@drawable/w_tap"
             android:padding="2dp"
             android:scaleType="fitCenter"

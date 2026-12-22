@@ -24,6 +24,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ShiftWidgetPlugin.class);
         // v1.4.0 — 근무표 사진 읽기(ML Kit 한국어, 오프라인)
         registerPlugin(ShiftOcrPlugin.class);
+        // v1.5.0 — 달력 캡쳐 PNG·요약 글 공유 (FileProvider + ACTION_SEND → 카카오톡 등)
+        registerPlugin(ShiftSharePlugin.class);
         super.onCreate(savedInstanceState);
         syncScript = readAsset("widget-sync.js");
     }

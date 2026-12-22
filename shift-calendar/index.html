@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>주·야·비 교대근무표</title>
 <meta name="description" content="3교대·4조 2교대 패턴을 5초에 넣고 다음 비번까지 남은 날을 한눈에 보는 교대근무 달력. 폰에 설치하면 인터넷 없이도 열립니다.">
-<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#08090C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0C0F" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
@@ -19,7 +19,6 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
 <style>
-
   :root{
     --bg:#F5F6F8;
     --surface:#FFFFFF;
@@ -689,92 +688,776 @@
   .toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(6px); z-index:80; max-width:88vw; padding:11px 15px; border-radius:14px; background:rgba(13,17,23,.93); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:-.01em; box-shadow:0 12px 30px -14px rgba(0,0,0,.7); opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease}
   .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
 
+
+  /* =========================================================
+     v1.5.0 첫 화면 리뉴얼 — 화이트 미니멀 달력 (레퍼런스 반영)
+     · 위쪽 : ≡ · 2026. 12 · 메모/공유/요약
+     · 가운데 : 화면을 꽉 채우는 월간 달력 (주 노란 원 · 야 다크 원 · 비 붉은 글씨)
+     · 아래 : 월별 메모 바 · 파란 FAB · 5아이콘 탭바
+     기본 테마는 레퍼런스처럼 깔끔한 라이트. (다크/시스템은 도구 탭에서)
+     ========================================================= */
+  :root, :root[data-theme="light"]{
+    --bg:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F7F8FA;
+    --fill:#F1F3F6;
+    --line:#ECEFF3;
+    --line-2:#D9DEE6;
+    --ink:#111418;
+    --ink-2:#5B6470;
+    --ink-3:#98A1AD;
+    --grid:#EDF0F4;
+    --out-bg:#FAFBFC;
+    --out-tx:#C5CBD3;
+    --blue:#1E8BFF;
+    --blue-2:#0B6FE0;
+    --blue-bg:#E8F2FF;
+    --hol-bg:#FDE8EA;
+    --hol-tx:#E5484D;
+    --sun:#E5484D;
+    --sat:#2F6FE4;
+    --coral:#E5484D;   --coral-bg:#FDE8EA;   --coral-tx:#C33B40;
+    --emerald:#10B981; --emerald-bg:#D8F5EA; --emerald-tx:#047857;
+    --tab-bg:#FFFFFF;
+    --tab-off:#A3ABB6;
+    --shadow:0 1px 2px rgba(13,17,23,.04), 0 16px 34px -26px rgba(13,17,23,.25);
+    --shadow-lg:0 2px 4px rgba(13,17,23,.05), 0 26px 50px -30px rgba(13,17,23,.35);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0C0F;
+    --surface:#12161B;
+    --surface-2:#0F1317;
+    --fill:#1A1F26;
+    --line:#232A33;
+    --line-2:#303945;
+    --ink:#EEF2F7;
+    --ink-2:#9AA5B3;
+    --ink-3:#6E7987;
+    --grid:#1E252D;
+    --out-bg:#0C0F13;
+    --out-tx:#3C4552;
+    --blue:#4BA3FF;
+    --blue-2:#7DBBFF;
+    --blue-bg:#10253B;
+    --hol-bg:#3A1C20;
+    --hol-tx:#FF8A8E;
+    --sun:#FF7B80;
+    --sat:#7FB0E8;
+    --coral:#FF9782;   --coral-bg:#3A1A15;   --coral-tx:#FFA899;
+    --emerald:#34D399; --emerald-bg:#0C2E24; --emerald-tx:#6EE7B7;
+    --tab-bg:#12161B;
+    --tab-off:#6E7987;
+    --shadow:0 1px 0 rgba(255,255,255,.03), 0 18px 36px -28px rgba(0,0,0,.9);
+    --shadow-lg:0 1px 0 rgba(255,255,255,.04), 0 30px 60px -34px rgba(0,0,0,1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root[data-theme="system"]{
+      --bg:#0A0C0F; --surface:#12161B; --surface-2:#0F1317; --fill:#1A1F26;
+      --line:#232A33; --line-2:#303945; --ink:#EEF2F7; --ink-2:#9AA5B3; --ink-3:#6E7987;
+      --grid:#1E252D; --out-bg:#0C0F13; --out-tx:#3C4552;
+      --blue:#4BA3FF; --blue-2:#7DBBFF; --blue-bg:#10253B;
+      --hol-bg:#3A1C20; --hol-tx:#FF8A8E; --sun:#FF7B80; --sat:#7FB0E8;
+      --coral:#FF9782; --coral-bg:#3A1A15; --coral-tx:#FFA899;
+      --emerald:#34D399; --emerald-bg:#0C2E24; --emerald-tx:#6EE7B7;
+      --tab-bg:#12161B; --tab-off:#6E7987;
+    }
+  }
+
+  html, body{height:100%; overscroll-behavior:none}
+  body{background:var(--bg); font-size:15px}
+  .sr{position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:-1px; padding:0; border:0}
+
+  /* ---------- 앱 껍데기 : 화면 높이를 꽉 채운다 ---------- */
+  .app{
+    position:relative; width:100%; max-width:560px; margin:0 auto;
+    height:100vh; height:100dvh; min-height:0; padding:0; gap:0;
+    display:flex; flex-direction:column; overflow:hidden;
+    background:var(--surface);
+  }
+  @media (min-width:561px){
+    .app{box-shadow:0 0 0 1px var(--line), 0 30px 80px -40px rgba(13,17,23,.25)}
+  }
+  /* ---------- 헤더 ---------- */
+  .hdr{
+    flex:none; display:flex; align-items:center; gap:0;
+    padding: max(6px, env(safe-area-inset-top)) 8px 4px 8px;
+    background:var(--surface); position:relative; z-index:6;
+  }
+  .hbtn{
+    appearance:none; -webkit-appearance:none; cursor:pointer; flex:none;
+    width:44px; height:44px; border:0; border-radius:999px; padding:0;
+    background:transparent; color:var(--ink);
+    display:grid; place-items:center;
+    transition:background .14s ease, transform .1s ease;
+  }
+  .hbtn:active{background:var(--fill); transform:scale(.94)}
+  .hbtn svg{display:block}
+  .ym{
+    flex:1; min-width:0; appearance:none; border:0; background:transparent; cursor:pointer;
+    display:flex; align-items:center; gap:6px; min-height:44px; padding:4px 6px;
+    font-family:var(--sans); color:var(--ink); text-align:left;
+  }
+  .ym-t{font-size:25px; font-weight:800; letter-spacing:-.045em; line-height:1; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ym-caret{width:16px; height:16px; color:var(--ink-3); flex:none}
+  .hdr-r{display:flex; align-items:center; gap:2px; flex:none}
+
+  /* ---------- 화면(탭) ---------- */
+  .screens{position:relative; flex:1; min-height:0}
+  .screen{
+    position:absolute; inset:0; display:none; overflow-y:auto;
+    -webkit-overflow-scrolling:touch; background:var(--surface);
+  }
+  .screen.on{display:flex; flex-direction:column}
+  .screen#scrCal{overflow:hidden}
+
+  /* ---------- 달력 ---------- */
+  .cal{
+    flex:1; min-height:0; display:flex; flex-direction:column;
+    background:var(--surface); touch-action:pan-y;
+    padding:0; border:0; border-radius:0; box-shadow:none;
+  }
+  .wdays{
+    flex:none; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:0;
+    padding:2px 0 6px; margin:0;
+  }
+  .wdays span{
+    text-align:center; font-size:11.5px; font-weight:700; color:var(--ink-2);
+    letter-spacing:0;
+  }
+  .wdays span.sun{color:var(--sun)}
+  .wdays span.sat{color:var(--sat)}
+  .grid{
+    flex:1; min-height:0; display:grid; gap:0; padding:0;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    grid-template-rows:repeat(var(--rows, 5), minmax(0, 1fr));
+    border-top:1px solid var(--grid);
+    background:var(--surface);
+  }
+  .day, .day[data-code]{
+    position:relative; appearance:none; -webkit-appearance:none; cursor:pointer;
+    border:0; border-radius:0; background:var(--surface); color:var(--ink);
+    padding:0; min-height:0; margin:0; font-family:var(--sans); overflow:hidden;
+    border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+    transition:background .12s ease;
+    display:block; gap:0; box-shadow:none;
+  }
+  .day:nth-child(7n){border-right:0}
+  .day:active{background:var(--fill)}
+  .day.out, .day.out[data-code]{background:var(--out-bg)}
+  .day .dtop{
+    position:absolute; left:0; right:0; top:0; height:26px; z-index:2;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:3px 6px 0 6px; pointer-events:none;
+  }
+  .day .dnum{
+    display:inline-flex; align-items:center; justify-content:center; flex:none;
+    width:auto; height:auto; border-radius:0; background:transparent;
+    font-size:14px; font-weight:700; letter-spacing:-.02em; line-height:1;
+    color:var(--ink); font-variant-numeric:tabular-nums; padding:2px 0 2px 0;
+  }
+  .day .dnum.sun{color:var(--sun)}
+  .day .dnum.sat{color:var(--sat)}
+  .day .lunar{
+    font-size:9.5px; font-weight:600; color:var(--ink-3); letter-spacing:-.01em;
+    line-height:1; white-space:nowrap; padding-top:1px;
+  }
+  .day.out .dnum, .day.out .lunar{color:var(--out-tx)}
+  .day .bwrap{
+    position:absolute; left:0; right:0; top:25px; bottom:5px;
+    display:flex; align-items:center; justify-content:center; padding-bottom:7%;
+    pointer-events:none;
+  }
+  .day .badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; min-width:0; padding:0; border-radius:999px;
+    font-size:15px; font-weight:800; line-height:1; letter-spacing:-.02em;
+    background:transparent;
+  }
+  .day .badge.c-주{background:var(--scD); color:var(--scD-tx)}
+  .day .badge.c-야{background:var(--scN); color:var(--scN-tx)}
+  .day .badge.c-비{background:transparent; color:var(--scO-ink, #E5484D); width:auto; height:auto; min-width:0; padding:0; font-size:17px; border-radius:0}
+  .day .badge.c-휴{background:color-mix(in srgb, var(--scH) 16%, var(--surface)); color:var(--scH-ink, var(--scH))}
+  .day .badge.c-none{width:26px; height:26px; min-width:0; padding:0; border:1.5px dashed var(--line-2); background:transparent}
+  .day.out .badge{opacity:.30}
+  .day .mdot{
+    position:absolute; right:6px; bottom:6px; width:5px; height:5px; border-radius:999px;
+    background:var(--blue); opacity:.85; z-index:2;
+  }
+  .day.out .mdot{opacity:.25}
+
+  /* 공휴일 리본 (25 성탄절) */
+  .day.hol .dtop{
+    left:3px; right:3px; top:4px; height:22px; padding:0 3px;
+    background:var(--hol-bg); border-radius:5px; gap:3px; justify-content:flex-start;
+  }
+  .day.hol .dtop .dnum{color:var(--hol-tx); font-size:11px; padding:0}
+  .day.hol .holname{
+    flex:1; min-width:0; font-size:9px; font-weight:700; color:var(--hol-tx);
+    letter-spacing:-.06em; line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .day.hol .holname.long{font-size:7.5px; letter-spacing:-.09em}
+  .day.hol.out .dtop{background:color-mix(in srgb, var(--hol-bg) 55%, var(--out-bg))}
+  .day.hol.out .holname, .day.hol.out .dnum{color:color-mix(in srgb, var(--hol-tx) 42%, var(--surface))}
+
+  /* 오늘 · 선택한 날 (연한 하늘색 + 파란 테두리 + 파란 날짜 탭) */
+  .day.today .dnum, .day.today .dnum.sun, .day.today .dnum.sat{color:var(--blue); font-weight:800}
+  .day.today.sel .dnum, .day.today.sel .dnum.sun, .day.today.sel .dnum.sat{color:#fff}
+  .day.sel, .day.sel[data-code]{
+    background:var(--blue-bg);
+    box-shadow:inset 0 0 0 2px var(--blue);
+    z-index:3;
+  }
+  .day.sel .dtop{padding:0}
+  .day.sel .dnum{
+    background:var(--blue); color:#fff; font-weight:800;
+    padding:4px 6px 3px 6px; border-radius:0 0 5px 0; font-size:13px;
+  }
+  .day.sel .lunar{padding-right:6px; color:var(--ink-3)}
+  .day.sel.hol .dtop{left:0; right:0; top:0; background:transparent; border-radius:0; height:26px}
+  .day.sel.hol .dnum{padding:4px 6px 3px 6px}
+  .day.sel.hol .holname{color:var(--hol-tx); padding-right:6px}
+
+  /* 달력 아래 월별 메모 바 */
+  .mmemo{
+    flex:none; display:flex; align-items:center; gap:8px; width:100%;
+    min-height:46px; padding:0 16px; border:0; border-top:1px solid var(--grid);
+    background:var(--surface); color:var(--ink-3); cursor:pointer;
+    font-family:var(--sans); font-size:13px; font-weight:500; letter-spacing:-.01em;
+    text-align:left;
+  }
+  .mmemo:active{background:var(--surface-2)}
+  .mmemo .mmtxt{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink-2); font-weight:600}
+  .mmemo .mmph{flex:1; min-width:0; color:var(--ink-3); font-weight:500}
+  .mmemo svg{flex:none; color:var(--ink-3)}
+
+  /* ---------- 플로팅 버튼 ---------- */
+  .fab{
+    position:absolute; right:16px; bottom:calc(58px + env(safe-area-inset-bottom) + 60px);
+    z-index:12; width:56px; height:56px; border-radius:999px; border:0; cursor:pointer;
+    background:var(--blue); color:#fff; display:grid; place-items:center;
+    box-shadow:0 10px 22px -8px rgba(30,139,255,.65), 0 3px 8px rgba(13,17,23,.12);
+    transition:transform .12s ease, opacity .15s ease;
+  }
+  .fab:active{transform:scale(.94)}
+  .app:not([data-tab="cal"]) .fab{opacity:0; pointer-events:none}
+
+  /* ---------- 하단 탭바 (5아이콘) ---------- */
+  .tabbar{
+    flex:none; position:relative; z-index:20; display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+    height:calc(58px + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom);
+    background:var(--tab-bg); border-top:1px solid var(--line);
+  }
+  .tabbar button{
+    position:relative; appearance:none; -webkit-appearance:none; border:0; background:transparent;
+    cursor:pointer; color:var(--tab-off); display:grid; place-items:center; padding:0;
+    min-height:56px; font-family:var(--sans);
+    transition:color .14s ease;
+  }
+  .tabbar button svg{display:block}
+  .tabbar button.on{color:var(--blue)}
+  .tabbar button.on::before{
+    content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:44px; height:3px; border-radius:0 0 3px 3px; background:var(--blue);
+  }
+  .tabbar button:active{color:var(--blue)}
+
+  /* ---------- 탭 화면 공통 ---------- */
+  .pane{padding:6px 16px calc(28px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:12px}
+  .pane-t{margin:2px 2px 0; font-size:21px; font-weight:800; letter-spacing:-.035em; color:var(--ink)}
+  .pane-s{margin:-4px 2px 2px; font-size:12.5px; line-height:1.6; color:var(--ink-3); letter-spacing:-.01em}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    padding:14px 14px 14px; box-shadow:var(--shadow);
+  }
+  .card-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px}
+  .card-h b{font-size:14px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .card-h span{font-size:11.5px; font-weight:700; color:var(--ink-3); letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+  .card p{margin:0; font-size:12.5px; line-height:1.6; color:var(--ink-2); letter-spacing:-.01em}
+  .hint{margin:8px 2px 0; font-size:11px; line-height:1.6; color:var(--ink-3); letter-spacing:-.01em}
+  .btnrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .pillbtn{
+    appearance:none; -webkit-appearance:none; cursor:pointer; font-family:var(--sans);
+    flex:1; min-width:0; min-height:46px; padding:0 12px; border-radius:14px;
+    border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+    font-size:13px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+    transition:transform .1s ease, background .14s ease;
+  }
+  .pillbtn:active{transform:scale(.98); background:var(--fill)}
+  .pillbtn.blue{background:var(--blue); border-color:transparent; color:#fff}
+  .pillbtn.wide{width:100%; flex:none; margin-top:10px}
+  .version{margin:6px 2px 0; font-size:10.5px; color:var(--ink-3); text-align:center; letter-spacing:.01em}
+
+  /* 설정 시트 안의 구분 제목 */
+  .sheet .sec-t{margin:16px 0 8px; font-size:11px; font-weight:800; color:var(--ink-3); letter-spacing:.01em}
+
+  /* ---------- 요약(통계) 시트 ---------- */
+  .nxt{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:15px 15px; border-radius:18px; background:var(--surface-2);
+    border:1px solid var(--line); margin-bottom:10px;
+  }
+  .nxt .nx-l{min-width:0}
+  .nxt .nx-cap{display:flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--ink-3)}
+  .nxt .nx-big{margin:6px 0 0; font-size:28px; font-weight:800; letter-spacing:-.045em; color:var(--ink); line-height:1.05}
+  .nxt .nx-date{margin:4px 0 0; font-size:11.5px; font-weight:600; color:var(--ink-3); letter-spacing:-.01em}
+  .nxt .nx-r{flex:none; text-align:right}
+  .nxt .nx-n{font-size:24px; font-weight:800; letter-spacing:-.04em; color:var(--ink); line-height:1}
+  .nxt .nx-n em{font-style:normal; font-size:11.5px; font-weight:700; color:var(--ink-3); margin-left:2px}
+  .nxt .nx-c{margin-top:4px; font-size:10px; font-weight:800; letter-spacing:.06em; color:var(--ink-3)}
+  .chip{
+    display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px;
+    font-size:10.5px; font-weight:800; letter-spacing:-.01em;
+    background:var(--fill); color:var(--ink-2);
+  }
+  .chip i{width:5px; height:5px; border-radius:999px; background:currentColor; flex:none}
+  .chip.c-주{background:color-mix(in srgb, var(--scD) 26%, var(--surface)); color:color-mix(in srgb, var(--scD) 52%, var(--ink))}
+  .chip.c-야{background:color-mix(in srgb, var(--scN) 16%, var(--surface)); color:var(--ink)}
+  .chip.c-비{background:color-mix(in srgb, var(--scO) 14%, var(--surface)); color:color-mix(in srgb, var(--scO) 78%, var(--ink))}
+  .chip.c-휴{background:color-mix(in srgb, var(--scH) 16%, var(--surface)); color:var(--ink-2)}
+  .stats{background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:none}
+  .stats .stat{padding:12px 10px}
+  .stats .stat .row{font-size:10.5px; color:var(--ink-3)}
+  .stats .stat .n{color:var(--ink)}
+
+  /* ---------- 달 선택 시트 ---------- */
+  .mpick{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 0 6px}
+  .mpick button{
+    appearance:none; cursor:pointer; width:52px; height:52px; border-radius:16px;
+    border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+    font-size:24px; font-weight:700; line-height:1; display:grid; place-items:center;
+  }
+  .mpick button:active{background:var(--fill)}
+  .mpick b{flex:1; text-align:center; font-size:26px; font-weight:800; letter-spacing:-.04em; color:var(--ink); font-variant-numeric:tabular-nums}
+  .mpick-quick button{
+    width:100%; min-height:46px; margin-top:8px; appearance:none; cursor:pointer;
+    border:1px solid var(--line); border-radius:14px; background:var(--surface-2);
+    color:var(--ink); font-family:var(--sans); font-size:13px; font-weight:800;
+  }
+  .mpick-note{margin:10px 2px 0; font-size:11px; color:var(--ink-3); line-height:1.6}
+
+  /* ---------- 햄버거 메뉴 (왼쪽 서랍) ---------- */
+  .drawer{
+    position:fixed; left:0; top:0; bottom:0; z-index:45; width:min(84vw, 320px);
+    background:var(--surface); border-right:1px solid var(--line);
+    box-shadow:24px 0 60px -30px rgba(8,12,20,.45);
+    transform:translateX(-104%); transition:transform .26s cubic-bezier(.22,.85,.2,1);
+    display:flex; flex-direction:column; overflow-y:auto;
+    padding:max(16px, env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+  }
+  .drawer.on{transform:translateX(0)}
+  .dr-head{display:flex; align-items:center; gap:8px; padding:4px 8px 14px}
+  .dr-head .dr-t{flex:1; min-width:0}
+  .dr-head b{display:block; font-size:18px; font-weight:800; letter-spacing:-.03em; color:var(--ink)}
+  .dr-head span{display:block; margin-top:2px; font-size:10.5px; font-weight:600; color:var(--ink-3)}
+  .dr-head button{
+    appearance:none; cursor:pointer; width:40px; height:40px; border-radius:999px;
+    border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); font-size:15px;
+  }
+  .dr-list{display:flex; flex-direction:column; gap:2px}
+  .dr-item{
+    appearance:none; -webkit-appearance:none; cursor:pointer; width:100%;
+    display:flex; align-items:center; gap:12px; padding:0 10px; min-height:50px;
+    border:0; border-radius:13px; background:transparent; color:var(--ink);
+    font-family:var(--sans); font-size:14px; font-weight:700; letter-spacing:-.02em; text-align:left;
+  }
+  .dr-item:active{background:var(--fill)}
+  .dr-item .di{
+    flex:none; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--fill); color:var(--ink-2);
+  }
+  .dr-item small{display:block; margin-top:1px; font-size:10.5px; font-weight:600; color:var(--ink-3); letter-spacing:-.01em}
+  .dr-item .dm{flex:1; min-width:0}
+
+  /* ---------- 공유 · 캡쳐 시트 (레퍼런스) ---------- */
+  .share-row{
+    appearance:none; -webkit-appearance:none; cursor:pointer; width:100%;
+    display:flex; align-items:center; gap:16px; padding:16px 6px; border:0; background:transparent;
+    font-family:var(--sans); text-align:left; color:var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .share-row:last-of-type{border-bottom:0}
+  .share-row:active{background:var(--surface-2)}
+  .share-row .si{flex:none; width:38px; height:38px; display:grid; place-items:center; color:#3B424C}
+  .share-row .sm{flex:1; min-width:0}
+  .share-row .st{display:block; font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .share-row .ss{display:block; margin-top:2px; font-size:11.5px; font-weight:500; color:var(--ink-3); line-height:1.5; letter-spacing:-.01em}
+  .share-row .tag{
+    display:inline-block; margin-left:6px; padding:2px 7px; border-radius:999px;
+    background:var(--blue); color:#fff; font-size:10px; font-weight:800; vertical-align:2px; letter-spacing:0;
+  }
+
+  /* 캡쳐 옵션 시트 */
+  .cap-title{margin:0 0 12px; font-size:19px; font-weight:800; letter-spacing:-.03em; color:var(--ink)}
+  .bigblue{
+    appearance:none; -webkit-appearance:none; cursor:pointer; width:100%; min-height:56px;
+    border:0; border-radius:999px; background:var(--blue); color:#fff;
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    font-family:var(--sans); font-size:16.5px; font-weight:800; letter-spacing:-.02em;
+    transition:transform .1s ease, filter .12s ease;
+  }
+  .bigblue:active{transform:scale(.985); filter:brightness(.96)}
+  .bigblue svg{flex:none}
+  .caprow{
+    display:flex; align-items:center; gap:12px; width:100%; min-height:56px;
+    padding:8px 4px; border:0; background:transparent; text-align:left;
+    font-family:var(--sans); color:var(--ink); cursor:default;
+  }
+  .caprow .ct{flex:1; min-width:0}
+  .caprow .ct b{display:block; font-size:15px; font-weight:700; letter-spacing:-.02em; color:var(--ink)}
+  .caprow .ct small{display:block; margin-top:2px; font-size:10.5px; font-weight:500; color:var(--ink-3); letter-spacing:-.01em}
+  .caprow.tap{cursor:pointer}
+  .caprow.tap:active{background:var(--surface-2)}
+  .sw2{
+    flex:none; width:50px; height:30px; border-radius:999px; border:0; padding:0; cursor:pointer;
+    background:#C9CED6; position:relative; transition:background .16s ease;
+  }
+  .sw2::after{
+    content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:999px;
+    background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .16s ease;
+  }
+  .sw2.on{background:var(--blue)}
+  .sw2.on::after{transform:translateX(20px)}
+  .caplabel{
+    flex:none; min-width:52px; text-align:center; padding:7px 11px; border-radius:8px;
+    background:var(--blue-bg); color:var(--blue-2); font-size:12.5px; font-weight:800; letter-spacing:-.01em;
+  }
+  .cap-div{height:1px; background:var(--line); margin:14px 0 18px}
+  .caprow .tagicon{color:var(--ink-3)}
+
+  /* 캡쳐 미리보기 */
+  .capprev{
+    border:1px solid var(--line); border-radius:16px; background:var(--surface-2);
+    max-height:46vh; overflow:auto; -webkit-overflow-scrolling:touch;
+  }
+  .capprev img{display:block; width:100%; height:auto}
+  .sheet-foot .primary.blue{background:var(--blue); color:#fff}
+
+  /* 동료 목록 */
+  .colist{display:flex; flex-direction:column; gap:8px}
+  .coempty{padding:14px 4px; font-size:12.5px; color:var(--ink-3); line-height:1.6}
+  .coitem{
+    display:flex; align-items:center; gap:10px; padding:10px 10px; border-radius:14px;
+    border:1px solid var(--line); background:var(--surface-2);
+  }
+  .coitem .ci{flex:1; min-width:0}
+  .coitem .ci b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .coitem .ci span{display:block; margin-top:2px; font-size:11px; font-weight:600; color:var(--ink-3); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .coitem .co-seq{display:flex; gap:2px; flex:none}
+  .coitem .co-seq i{
+    display:grid; place-items:center; width:19px; height:19px; border-radius:999px; font-style:normal;
+    font-size:10px; font-weight:800; line-height:1;
+  }
+  .coitem .co-seq i.c-주{background:var(--scD); color:var(--scD-tx)}
+  .coitem .co-seq i.c-야{background:var(--scN); color:var(--scN-tx)}
+  .coitem .co-seq i.c-비{background:transparent; color:var(--scO-ink, #E5484D); width:auto}
+  .coitem .co-seq i.c-휴{background:color-mix(in srgb, var(--scH) 16%, var(--surface)); color:var(--scH-ink, var(--scH))}
+  .coitem .cobtn{
+    appearance:none; cursor:pointer; flex:none; min-height:40px; padding:0 10px; border-radius:11px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    font-family:var(--sans); font-size:12px; font-weight:800; letter-spacing:-.02em;
+  }
+  .coitem .cobtn.blue{background:var(--blue); border-color:transparent; color:#fff}
+  .coitem .cobtn.del{color:var(--ink-3)}
+  .coitem .cobtn.del.armed{background:var(--coral); border-color:transparent; color:#fff}
+  .colform{display:flex; flex-direction:column; gap:4px}
+  .colform label.fld{display:block; margin-top:4px}
+  .colform label.fld > span{display:block; margin:0 2px 6px; font-size:11px; font-weight:800; color:var(--ink-3)}
+  .colform input[type="text"], .colform input[type="date"]{
+    width:100%; border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+    border-radius:13px; padding:12px 13px; font-family:var(--sans); font-size:14px; font-weight:700; outline:none; min-height:46px;
+  }
+  .colform input:focus{border-color:var(--blue); background:var(--surface)}
+  .colpat{display:flex; flex-direction:column; gap:6px}
+  .colpat button{
+    appearance:none; cursor:pointer; width:100%; text-align:left; display:flex; align-items:center; gap:10px;
+    border:1.5px solid var(--line); background:var(--surface-2); border-radius:13px; padding:10px 12px;
+    font-family:var(--sans); color:var(--ink); min-height:46px;
+  }
+  .colpat button.on{border-color:var(--blue); background:var(--blue-bg)}
+  .colpat button .pn{flex:1; min-width:0; font-size:13px; font-weight:800; letter-spacing:-.02em}
+  .colpat button .pc-seq{display:flex; gap:3px; flex:none}
+  .colpat button .pc-seq i{display:grid; place-items:center; width:18px; height:18px; border-radius:999px; font-style:normal; font-size:9.5px; font-weight:800}
+  .colpat button .pc-seq i.c-주{background:var(--scD); color:var(--scD-tx)}
+  .colpat button .pc-seq i.c-야{background:var(--scN); color:var(--scN-tx)}
+  .colpat button .pc-seq i.c-비{background:transparent; color:var(--scO-ink, #E5484D); width:auto}
+  .colpat button .pc-seq i.c-휴{background:color-mix(in srgb, var(--scH) 16%, var(--surface)); color:var(--scH-ink, var(--scH))}
+
+  /* 테마 rocker */
+  .themerock{display:flex; gap:4px; background:var(--fill); border-radius:14px; padding:4px}
+  .themerock button{
+    flex:1; appearance:none; cursor:pointer; border:0; background:transparent; color:var(--ink-2);
+    font-family:var(--sans); font-size:12.5px; font-weight:800; border-radius:11px; padding:10px 4px; min-height:40px;
+  }
+  .themerock button.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(13,17,23,.12)}
+  :root[data-theme="dark"] .themerock button.on{background:#242B34; box-shadow:0 1px 3px rgba(0,0,0,.55)}
+
+  /* 메모 탭 */
+  .memotab{
+    width:100%; border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+    border-radius:14px; padding:12px 13px; font-family:var(--sans); font-size:13.5px; line-height:1.6;
+    letter-spacing:-.01em; outline:none; resize:vertical; min-height:84px;
+  }
+  .memotab:focus{border-color:var(--blue); background:var(--surface)}
+  .memolist{display:flex; flex-direction:column}
+  .memolist button{
+    appearance:none; cursor:pointer; width:100%; display:flex; align-items:flex-start; gap:10px;
+    border:0; border-bottom:1px solid var(--line); background:transparent; padding:11px 2px;
+    font-family:var(--sans); text-align:left; color:var(--ink);
+  }
+  .memolist button:last-child{border-bottom:0}
+  .memolist .md{flex:none; min-width:58px; font-size:11.5px; font-weight:800; color:var(--ink-3); letter-spacing:-.01em; padding-top:1px; font-variant-numeric:tabular-nums}
+  .memolist .mt{flex:1; min-width:0; font-size:13px; font-weight:500; line-height:1.5; word-break:break-word}
+  .memolist .me{padding:12px 2px; font-size:12.5px; color:var(--ink-3)}
+
+  /* 작은 화면(≤359px) 보정 */
+  @media (max-width:359px){
+    .ym-t{font-size:21px}
+    .hdr{padding-left:4px; padding-right:4px}
+    .day .dnum{font-size:13px}
+    .day .lunar{font-size:9px}
+    .day .badge{width:30px; height:30px; font-size:14px}
+    .day .badge.c-비{font-size:15px}
+    .day.hol .dtop{left:2px; right:2px; padding:0 3px; gap:2px}
+    .day.hol .dtop .dnum{font-size:10.5px}
+    .day.hol .holname{font-size:8.5px}
+    .day.hol .holname.long{font-size:7px}
+    .day.sel .lunar{display:none}
+    .pane{padding-left:12px; padding-right:12px}
+  }
+  @media (min-width:400px){
+    .day .badge{width:36px; height:36px; font-size:16px}
+  }
+
+  /* 토스트는 탭바 위에 */
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .back{z-index:40}
+  .sheet{z-index:41}
+  .drawer{z-index:45}
+
+  /* reinstall card 안내 색 */
+  .install{box-shadow:var(--shadow)}
+
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="app" data-tab="cal">
 
-  <div class="top">
-    <div class="top-l">
-      <p class="eyebrow" id="yearLabel">2026</p>
-      <div class="title">
-        <h1 id="monthLabel">12월</h1>
-        <small>주 · 야 · 비 근무표</small>
+  <!-- ───── 헤더 : ≡ · 2026. 12 · 메모 · 공유 · 요약 ───── -->
+  <header class="hdr" id="hdr">
+    <button type="button" class="hbtn" id="menuBtn" aria-label="메뉴 열기">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+    </button>
+    <button type="button" class="ym" id="ymBtn" aria-label="보고 있는 달 바꾸기">
+      <span class="ym-t" id="ymText">2026. 12</span>
+      <svg class="ym-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      <span class="sr" id="yearLabel">2026년</span>
+      <span class="sr" id="monthLabel">12월</span>
+    </button>
+    <div class="hdr-r">
+      <button type="button" class="hbtn" id="memoBtn" aria-label="월별 메모">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.2h8.2l3.3 3.4v14.2h-11.5z"/><path d="M14.5 3.4v3.5h3.4"/></svg>
+      </button>
+      <button type="button" class="hbtn" id="shareBtn" aria-label="공유하기">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg>
+      </button>
+      <button type="button" class="hbtn" id="statsBtn" aria-label="이 달 요약">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4"/><path d="M8 16.5v-4M12 16.5V7.5M16 16.5v-6.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ───── 화면들 ───── -->
+  <main class="screens">
+
+    <!-- 1. 달력 (첫 화면) -->
+    <section class="screen on" id="scrCal" aria-label="달력">
+      <div class="cal" id="cal">
+        <div class="wdays">
+          <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+        </div>
+        <div class="grid" id="grid"></div>
       </div>
-    </div>
-    <div class="nav">
-      <button id="toBeHere" class="today" aria-label="이번 달로">오늘</button>
-      <button id="prevM" aria-label="이전 달">‹</button>
-      <button id="nextM" aria-label="다음 달">›</button>
-    </div>
-  </div>
+      <button type="button" class="mmemo" id="mmemoBar" aria-label="월별 메모 열기">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4l4 4L9 19.5z"/></svg>
+        <span class="mmph" id="mmemoPh">월별 메모</span>
+        <span class="mmtxt" id="mmemoTxt" hidden></span>
+      </button>
+    </section>
 
-  <section class="banner" id="banner" aria-live="polite">
-    <div class="bn-l">
-      <div class="bn-top">
-        <span class="bn-label">다음 비번</span>
-        <span class="chip" id="todayChip"><i></i><span>오늘</span></span>
+    <!-- 2. 공유 · 동료 -->
+    <section class="screen" id="scrTeam" aria-label="공유 · 동료">
+      <div class="pane">
+        <h2 class="pane-t">공유 · 동료</h2>
+        <p class="pane-s">내 근무 달력을 캡쳐해 카카오톡·문자로 보내거나, 동료의 근무 패턴을 저장해 두고 그 달 근무표를 만들어 보낼 수 있어요. 모두 이 폰에서만 만들어져요.</p>
+        <div class="card">
+          <div class="card-h"><b>이번 달 근무 보내기</b><span id="teamYm">2026. 12</span></div>
+          <div class="btnrow">
+            <button type="button" class="pillbtn blue" id="teamCapture">캡쳐로 보내기</button>
+            <button type="button" class="pillbtn" id="teamLink">링크로 보내기</button>
+          </div>
+          <p class="hint">링크로 보내기는 앱을 열 수 있는 주소와 이 달 근무 요약 글을 보내요.</p>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>동료 근무표</b><span id="teamCount">0명</span></div>
+          <div class="colist" id="teamList"></div>
+          <button type="button" class="pillbtn wide" id="colAddBtn">＋ 동료 근무표 추가</button>
+          <p class="hint">동료의 패턴을 넣어 두면 「캡쳐로 보내기 → 동료 근무」에서 그 사람 이름으로 달력을 만들어 보낼 수 있어요. 서버 없이 이 폰에만 저장됩니다.</p>
+        </div>
       </div>
-      <p class="bn-big" id="nextOffD">—</p>
-      <p class="bn-date" id="nextOffDate">패턴을 설정하면 여기에 표시됩니다</p>
-    </div>
-    <div class="bn-r">
-      <div class="bn-n"><span id="nextOffCount">0</span><em>일</em></div>
-      <div class="bn-cap">이 달 비번</div>
-    </div>
-  </section>
+    </section>
 
-  <section class="stats" id="stats" aria-label="이번 달 집계"></section>
-
-  <section class="cal">
-    <div class="cal-top">
-      <div class="cal-title">
-        <h2>이 달 근무</h2>
-        <span class="cal-ym" id="calYm" aria-live="polite">2026.12</span>
+    <!-- 3. 패턴 · 도구 -->
+    <section class="screen" id="scrTools" aria-label="패턴 · 도구">
+      <div class="pane">
+        <h2 class="pane-t">패턴 · 도구</h2>
+        <div class="card">
+          <div class="card-h"><b>내 근무 패턴</b><span id="patCardYm"></span></div>
+          <p id="patCardDesc">아직 패턴이 없어요. 패턴을 고르면 달력이 자동으로 채워집니다.</p>
+          <div class="btnrow">
+            <button type="button" class="pillbtn blue" id="toolPattern">패턴 바꾸기</button>
+            <button type="button" class="pillbtn" id="toolColors">근무 색상</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>사진으로 근무표 채우기</b><span>앱 전용</span></div>
+          <p>근무표 사진을 찍으면 앱 안의 글자 인식(오프라인)으로 내 줄을 찾아 한 달을 채워요.</p>
+          <div class="btnrow">
+            <button type="button" class="pillbtn blue" id="toolOcr">사진으로 채우기</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>화면 테마</b><span id="themeNow">라이트</span></div>
+          <div class="themerock" id="themeRock" role="group" aria-label="화면 테마">
+            <button type="button" data-theme-set="light">라이트</button>
+            <button type="button" data-theme-set="dark">다크</button>
+            <button type="button" data-theme-set="system">시스템</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>홈 화면 위젯</b><span>12종</span></div>
+          <p>홈 화면을 길게 눌러 <b>위젯 → 교대근무표</b>에서 크기별로 골라 놓을 수 있어요. 위젯의 ‹ › 로 달을 넘기고, 여기서 고른 근무 색이 위젯에도 그대로 적용됩니다.</p>
+          <div class="btnrow">
+            <button type="button" class="pillbtn" id="toolWidget">위젯 안내 보기</button>
+          </div>
+        </div>
+        <section class="install" id="installCard">
+          <div class="in-ico" aria-hidden="true">↓</div>
+          <div class="in-txt">
+            <b>폰에 앱으로 설치하기</b>
+            <span id="installDesc">홈 화면에 아이콘으로 두고 인터넷 없이 여세요</span>
+          </div>
+          <button type="button" id="installBtn">설치</button>
+        </section>
+        <p class="note">날짜를 누르면 근무를 바꾸고 메모를 남길 수 있어요. 날짜 시트를 <b>왼쪽으로 넘기면 다음 날, 오른쪽으로 넘기면 이전 날</b>, 달력을 <b>왼쪽으로 넘기면 다음 달, 오른쪽으로 넘기면 이전 달</b>로 이동합니다. <b>기록은 이 폰 안에만 저장</b>되며 서버로 보내지 않습니다.</p>
+        <p class="version">교대근무표 v1.5.0 · 무광고 · 오프라인 · 데이터는 이 기기에만</p>
       </div>
-      <div class="cal-top-r">
-        <button class="ghostbtn" id="ocrOpen">📷 사진</button>
-        <button class="ghostbtn" id="patOpen">패턴 설정</button>
+    </section>
+
+    <!-- 4. 알람 · 할 일 -->
+    <section class="screen" id="scrTodo" aria-label="알람 · 할 일">
+      <div class="pane">
+        <h2 class="pane-t">알람 · 할 일</h2>
+        <p class="pane-s">근무 전에 챙길 일을 적어 두고 하나씩 지워 보세요. 이 폰에만 저장돼요.</p>
+        <section class="todo">
+          <div class="todo-h">
+            <h2>할 일</h2>
+            <span id="todoCount">0/0</span>
+          </div>
+          <ul id="todoList"></ul>
+          <form class="addrow" id="todoForm">
+            <input id="todoInput" placeholder="할 일 추가 (예: 야간 전 배전반 점검)" autocomplete="off" maxlength="60">
+            <button type="submit">추가</button>
+          </form>
+        </section>
       </div>
-    </div>
-    <div class="wdays">
-      <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
-    </div>
-    <div class="grid" id="grid"></div>
-    <div class="legend">
-      <span><i style="background:var(--scD)"></i>주간</span>
-      <span><i style="background:var(--scN)"></i>야간</span>
-      <span><i style="background:var(--scO)"></i>비번</span>
-      <span><i style="background:var(--scH)"></i>휴무</span>
-    </div>
-  </section>
+    </section>
 
-  <section class="install" id="installCard">
-    <div class="in-ico" aria-hidden="true">↓</div>
-    <div class="in-txt">
-      <b>폰에 앱으로 설치하기</b>
-      <span id="installDesc">홈 화면에 아이콘으로 두고 인터넷 없이 여세요</span>
+    <!-- 5. 메모 -->
+    <section class="screen" id="scrMemo" aria-label="메모">
+      <div class="pane">
+        <h2 class="pane-t">메모</h2>
+        <div class="card">
+          <div class="card-h"><b>월별 메모</b><span id="memoTabYm">2026. 12</span></div>
+          <textarea id="memoTabBox" class="memotab" rows="3" maxlength="300" placeholder="이 달 전체에 남기는 메모 (예: 25일 성탄절 주간 근무)"></textarea>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>일별 메모</b><span id="memoTabCnt">0개</span></div>
+          <div class="memolist" id="memoList"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 플로팅 버튼 : 사진으로 근무표 채우기 -->
+  <button type="button" class="fab" id="fab" aria-label="사진으로 근무표 채우기" title="사진으로 근무표 채우기">
+    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 18.2h9.6a4.2 4.2 0 0 0 .7-8.35A5.6 5.6 0 0 0 6.6 8.9a4.7 4.7 0 0 0 .6 9.3z" fill="#fff" stroke="none"/><path d="M12 15.6V10.4M9.6 12.4L12 10l2.4 2.4" stroke="#1E8BFF" stroke-width="2.1"/></svg>
+  </button>
+
+  <!-- 하단 탭바 -->
+  <nav class="tabbar" id="tabbar" aria-label="주요 화면">
+    <button type="button" data-tab="cal" class="on" aria-label="달력" aria-current="page">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5" width="17.2" height="15.6" rx="4"/><path d="M8 3.2v3.6M16 3.2v3.6M3.6 9.6h16.8"/><path d="M8 13.6h.02M12 13.6h.02M16 13.6h.02M8 17h.02M12 17h.02" stroke-width="2.6"/></svg>
+    </button>
+    <button type="button" data-tab="team" aria-label="공유 · 동료">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.3"/><path d="M2.8 19.2c.5-3.1 3-5 6.2-5s5.7 1.9 6.2 5"/><path d="M16 5.4a3 3 0 0 1 0 5.8M17.6 14.5c2 .5 3.4 2.1 3.8 4.7"/></svg>
+    </button>
+    <button type="button" data-tab="tools" aria-label="패턴 · 도구">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7" height="7" rx="1.8"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.8"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.8"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.8"/></svg>
+    </button>
+    <button type="button" data-tab="todo" aria-label="알람 · 할 일">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.8"/><path d="M12 9v4.2l2.8 1.8M5 4.6L7.6 2.8M19 4.6l-2.6-1.8"/></svg>
+    </button>
+    <button type="button" data-tab="memo" aria-label="메모">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 5.4A2.4 2.4 0 0 1 6.6 3h10.8a2.4 2.4 0 0 1 2.4 2.4v8.6a2.4 2.4 0 0 1-2.4 2.4h-5.6L7.6 20v-3.6h-1A2.4 2.4 0 0 1 4.2 14z"/><path d="M8.4 8h.02M12 8h.02M15.6 8h.02" stroke-width="2.6"/></svg>
+    </button>
+  </nav>
+
+  <!-- 왼쪽 메뉴 서랍 -->
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="메뉴">
+    <div class="dr-head">
+      <div class="dr-t"><b>교대근무표</b><span>v1.5.0 · 이 폰에만 저장</span></div>
+      <button type="button" id="drawerClose" aria-label="메뉴 닫기">✕</button>
     </div>
-    <button id="installBtn">설치</button>
-  </section>
-
-  <section class="todo">
-    <div class="todo-h">
-      <h2>알람 · 메모</h2>
-      <span id="todoCount">0/0</span>
+    <div class="dr-list">
+      <button type="button" class="dr-item" id="patOpen">
+        <span class="di"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+        <span class="dm">내 근무 패턴<small>패턴 · 시작일 · 근무 색</small></span>
+      </button>
+      <button type="button" class="dr-item" id="menuColors">
+        <span class="di"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="dm">근무 색상<small>주 · 야 · 비 · 휴 색 바꾸기</small></span>
+      </button>
+      <button type="button" class="dr-item" id="menuOcr">
+        <span class="di"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="9" cy="12.5" r="2"/><path d="M15 11h3M15 14h3"/></svg></span>
+        <span class="dm">사진으로 근무표 채우기<small>근무표 사진 → 한 달 자동 입력</small></span>
+      </button>
+      <button type="button" class="dr-item" id="menuTeam">
+        <span class="di"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 18.5c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7M16.5 6a2.6 2.6 0 0 1 0 5"/></svg></span>
+        <span class="dm">공유 · 동료 근무표<small>캡쳐 · 링크로 보내기</small></span>
+      </button>
+      <button type="button" class="dr-item" id="menuTodo">
+        <span class="di"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7.4"/><path d="M12 9.4v4l2.5 1.6"/></svg></span>
+        <span class="dm">알람 · 할 일<small>근무 전에 챙길 일</small></span>
+      </button>
+      <button type="button" class="dr-item" id="menuMemo">
+        <span class="di"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></svg></span>
+        <span class="dm">월별 메모<small>이 달 전체 메모</small></span>
+      </button>
+      <button type="button" class="dr-item" id="menuWidget">
+        <span class="di"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg></span>
+        <span class="dm">홈 화면 위젯 안내<small>위젯 12종 · ‹ › 달 이동</small></span>
+      </button>
+      <button type="button" class="dr-item" id="menuOnboard">
+        <span class="di"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="dm">처음 안내 다시 보기<small>패턴 시작 화면</small></span>
+      </button>
     </div>
-    <ul id="todoList"></ul>
-    <form class="addrow" id="todoForm">
-      <input id="todoInput" placeholder="할 일 추가 (예: 야간 전 배전반 점검)" autocomplete="off" maxlength="60">
-      <button type="submit">추가</button>
-    </form>
-  </section>
+  </aside>
 
-  <p class="note">날짜를 누르면 근무를 바꾸고 메모를 남길 수 있어요. 시트를 <b>왼쪽으로 넘기면 다음 날, 오른쪽으로 넘기면 이전 날</b>로 이동합니다. 달력도 <b>왼쪽으로 넘기면 다음 달, 오른쪽으로 넘기면 이전 달</b>로 이동합니다. <b>기록은 이 폰 안에만 저장</b>되며 서버로 보내지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 사라지니, 폰을 바꾸기 전에는 화면을 캡처해 두세요.</p>
-
-  <p class="note" id="widgetNote" style="display:none">홈 화면 위젯 12종: 홈 화면을 길게 눌러 <b>위젯</b> → <b>교대근무표</b>를 고르면 <b>1. 한달(4×4)</b>·<b>4. 4일(2×2)</b>·<b>7. 하루(1×1)</b>·<b>8. 동료 7일(4×2)</b> 처럼 크기별로 골라 놓을 수 있습니다. 위젯을 누르면 앱이 열립니다. 여기서 고른 <b>근무 색</b>은 위젯 12종에도 그대로 적용됩니다.</p>
 </div>
 
+<!-- ░░ 여기부터는 v1.4.2 에서 그대로 가져온 시트들 (날짜 편집 · 패턴 설정 · 온보딩 · 사진 OCR) ░░ -->
 <!-- 날짜 편집 시트 -->
 <div class="back" id="back"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="근무 수정">
@@ -969,13 +1652,210 @@
   </div>
 </div>
 
+<!-- 요약 시트 -->
+<div class="sheet" id="statsSheet" role="dialog" aria-modal="true" aria-label="이 달 요약">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-h">
+    <div>
+      <p>이 달 요약</p>
+      <small id="statsSub">2026년 12월</small>
+    </div>
+    <button type="button" id="statsClose">닫기</button>
+  </div>
+  <section class="nxt" aria-live="polite">
+    <div class="nx-l">
+      <div class="nx-cap"><span>다음 비번</span><span class="chip" id="todayChip"><i></i><span>오늘</span></span></div>
+      <p class="nx-big" id="nextOffD">—</p>
+      <p class="nx-date" id="nextOffDate">패턴을 설정하면 여기에 표시됩니다</p>
+    </div>
+    <div class="nx-r">
+      <div class="nx-n"><span id="nextOffCount">0</span><em>일</em></div>
+      <div class="nx-c">이 달 남은 비번</div>
+    </div>
+  </section>
+  <section class="stats" id="stats" aria-label="이번 달 집계"></section>
+</div>
+
+<!-- 월별 메모 시트 -->
+<div class="sheet" id="mmemoSheet" role="dialog" aria-modal="true" aria-label="월별 메모">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-h">
+    <div>
+      <p id="mmemoTitle">2026년 12월 메모</p>
+      <small>이 달 전체에 남기는 메모예요 · 캡쳐에 포함할 수 있어요</small>
+    </div>
+    <button type="button" id="mmemoClose">닫기</button>
+  </div>
+  <label class="memo-f">
+    <span>월별 메모</span>
+    <textarea id="mmemoBox" rows="4" maxlength="300" placeholder="예: 25일 성탄절 주간 근무 · 연말 정산"></textarea>
+  </label>
+  <div class="sheet-foot">
+    <button type="button" class="danger" id="mmemoClear">지우기</button>
+    <button type="button" class="primary" id="mmemoSave">저장</button>
+  </div>
+</div>
+
+<!-- 달 선택 시트 -->
+<div class="sheet" id="monthSheet" role="dialog" aria-modal="true" aria-label="달 선택">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-h">
+    <div>
+      <p>달 선택</p>
+      <small>달력은 좌우로 쓸어 넘겨도 달이 바뀝니다</small>
+    </div>
+    <button type="button" id="monthClose">닫기</button>
+  </div>
+  <div class="mpick">
+    <button type="button" id="mpPrev" aria-label="이전 달">‹</button>
+    <b id="mpTitle">2026. 12</b>
+    <button type="button" id="mpNext" aria-label="다음 달">›</button>
+  </div>
+  <div class="mpick-quick">
+    <button type="button" id="mpToday">오늘 · 이번 달로 돌아가기</button>
+  </div>
+  <p class="mpick-note">날짜를 누르면 근무와 메모를 바꿀 수 있어요. 화면 왼쪽 위 <b>2026. 12</b> 를 눌러 언제든 이 달 선택을 열 수 있습니다.</p>
+</div>
+
+<!-- 위젯 안내 시트 -->
+<div class="sheet" id="widgetSheet" role="dialog" aria-modal="true" aria-label="홈 화면 위젯 안내">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-h">
+    <div>
+      <p>홈 화면 위젯 12종</p>
+      <small>홈 화면을 길게 눌러 「위젯」 → 「교대근무표」</small>
+    </div>
+    <button type="button" id="widgetClose">닫기</button>
+  </div>
+  <p class="hint" style="margin-top:0; font-size:12.5px; color:var(--ink-2)">크기별로 골라 놓을 수 있어요 — <b>1. 한달(4×4)</b> · <b>2. 한달 작게(3×2)</b> · <b>7. 하루(1×1)</b> · <b>8. 동료 7일(4×2)</b> · <b>동료 한달(4×4)</b> 등. 위젯을 누르면 앱이 열리고, 한달 위젯의 <b>‹ ›</b> 로 달을 넘길 수 있어요. 여기서 고른 <b>근무 색</b>은 위젯 12종에도 그대로 적용됩니다.</p>
+</div>
+
+<!-- 공유 시트 (레퍼런스 #1) -->
+<div class="sheet" id="shareSheet" role="dialog" aria-modal="true" aria-label="공유하기">
+  <div class="grab" aria-hidden="true"></div>
+  <button type="button" class="share-row" id="shareLinkRow">
+    <span class="si" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.24 4.24 0 0 0-6-6l-1.2 1.2"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.24 4.24 0 0 0 6 6l1.2-1.2"/></svg>
+    </span>
+    <span class="sm">
+      <span class="st">링크로 보내기</span>
+      <span class="ss">이번 달 근무 요약과 앱 주소를 글이나 문자로 보내요</span>
+    </span>
+  </button>
+  <button type="button" class="share-row" id="shareCaptureRow">
+    <span class="si" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16"/><rect x="8" y="8.4" width="8" height="7.4" rx="1.6"/><path d="M8 11h8M10.4 8.4v7.4M13.6 8.4v7.4" stroke-width="1.2"/></svg>
+    </span>
+    <span class="sm">
+      <span class="st">캡쳐로 보내기</span>
+      <span class="ss">고화질 달력 이미지(PNG)로 만들어 카카오톡 등으로 보내요</span>
+    </span>
+  </button>
+  <button type="button" class="share-row" id="shareTeamRow">
+    <span class="si" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.6" r="3.2"/><path d="M3 19c.6-3.1 3-5 6-5s5.4 1.9 6 5"/><path d="M17.4 8.2v5M14.9 10.7h5"/></svg>
+    </span>
+    <span class="sm">
+      <span class="st">동료 근무표<span class="tag">오프라인</span></span>
+      <span class="ss">동료의 근무 패턴을 저장해 두고 그 달 근무표를 캡쳐해 보내요</span>
+    </span>
+  </button>
+</div>
+
+<!-- 캡쳐 옵션 시트 (레퍼런스 #2) -->
+<div class="sheet" id="capSheet" role="dialog" aria-modal="true" aria-label="캡쳐로 보내기">
+  <div class="grab" aria-hidden="true"></div>
+  <p class="cap-title">캡쳐로 보내기</p>
+  <button type="button" class="bigblue" id="capMeBtn">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16"/><rect x="8" y="8.4" width="8" height="7.4" rx="1.6"/><path d="M8 11h8M10.4 8.4v7.4M13.6 8.4v7.4" stroke-width="1.2"/></svg>
+    내 근무
+  </button>
+  <div class="caprow">
+    <div class="ct"><b>스티커 포함</b><small>공휴일 · 음력 · 오늘 표시 · 메모 점</small></div>
+    <button type="button" class="sw2 on" id="capSticker" role="switch" aria-checked="true" aria-label="스티커 포함"></button>
+  </div>
+  <div class="caprow">
+    <div class="ct"><b>메모 포함</b><small>일별 메모 · 월별 메모</small></div>
+    <button type="button" class="sw2" id="capMemo" role="switch" aria-checked="false" aria-label="메모 포함"></button>
+  </div>
+  <button type="button" class="caprow tap" id="capLabelRow">
+    <span class="tagicon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 12.2V4.5h7.7l9.2 9.2-7.7 7.7z"/><circle cx="8" cy="8.6" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+    <div class="ct"><b>라벨</b><small>오른쪽 위에 표시할 글자</small></div>
+    <span class="caplabel" id="capLabelVal">기본</span>
+  </button>
+  <div class="cap-div"></div>
+  <button type="button" class="bigblue" id="capTeamBtn">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.6" r="3.2"/><path d="M3 19c.6-3.1 3-5 6-5s5.4 1.9 6 5"/><path d="M17.4 8.2v5M14.9 10.7h5"/></svg>
+    동료 근무
+  </button>
+</div>
+
+<!-- 캡쳐 미리보기 시트 (브라우저 / PWA 용) -->
+<div class="sheet" id="capPrevSheet" role="dialog" aria-modal="true" aria-label="캡쳐 미리보기">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-h">
+    <div>
+      <p>캡쳐 미리보기</p>
+      <small id="capPrevInfo">1080 × 1900 PNG</small>
+    </div>
+    <button type="button" id="capPrevClose">닫기</button>
+  </div>
+  <div class="capprev"><img id="capImg" alt="근무 달력 캡쳐 미리보기"></div>
+  <div class="sheet-foot">
+    <button type="button" class="danger" id="capSave">PNG 저장</button>
+    <button type="button" class="primary blue" id="capShare">공유하기</button>
+  </div>
+</div>
+
+<!-- 동료 근무표 추가 시트 -->
+<div class="sheet" id="colleagueSheet" role="dialog" aria-modal="true" aria-label="동료 근무표 추가">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-h">
+    <div>
+      <p>동료 근무표 추가</p>
+      <small>이 폰에만 저장돼요 · 이름과 패턴을 넣어 주세요</small>
+    </div>
+    <button type="button" id="colClose">닫기</button>
+  </div>
+  <div class="colform">
+    <label class="fld"><span>동료 이름</span>
+      <input type="text" id="colName" maxlength="12" placeholder="예: 김동료" autocomplete="off">
+    </label>
+    <div class="sec-t">근무 패턴</div>
+    <div class="colpat" id="colPatterns"></div>
+    <div class="sec-t">패턴 시작일</div>
+    <div class="ob-row"><input type="date" id="colStart" class="datein"></div>
+    <div class="sec-t">시작일의 근무</div>
+    <div class="chips" id="colCodes"></div>
+    <div class="set-actions">
+      <button type="button" class="apply" id="colSave">동료 근무표 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 동료 선택 시트 (동료 근무 캡쳐) -->
+<div class="sheet" id="colPickSheet" role="dialog" aria-modal="true" aria-label="동료 근무 선택">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-h">
+    <div>
+      <p>동료 근무 캡쳐</p>
+      <small>누르면 그 동료의 이 달 근무표를 만들어 보내요</small>
+    </div>
+    <button type="button" id="colPickClose">닫기</button>
+  </div>
+  <div class="colist" id="colPickList"></div>
+  <button type="button" class="pillbtn wide" id="colPickAdd">＋ 동료 근무표 추가</button>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-
+<script src="lunar-holidays.js"></script>
 <script>
 /* =========================================================
-   주·야·비 교대근무표 · 독립 PWA
+   주·야·비 교대근무표 v1.5.0 · 독립 PWA
    모든 데이터는 이 기기의 localStorage 에만 저장됩니다.
+   v1.4.2 의 저장 키(sc.cfg · sc.d.* · sc.m.* · sc.t.* · sc.colors · sc.team · sc.ocr.name · sc.seen)를
+   그대로 읽고 씁니다 — 덮어 설치해도 기록이 남습니다.
    ========================================================= */
 (function () {
   'use strict';
@@ -983,6 +1863,8 @@
   var CODES = ['주', '야', '비', '휴'];
   var CODE_NAME = { '주': '주간', '야': '야간', '비': '비번', '휴': '휴무' };
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  var APP_URL = 'https://sysous.github.io/shift-electric-apps/shift-calendar/';
+  var APP_VER = '1.5.0';
 
   /* 3교대 · 4조 2교대 등 흔한 패턴 프리셋 */
   var PATTERNS = [
@@ -1027,12 +1909,23 @@
   function shiftKey(key, n) {
     var p = parseKey(key);
     var dt = new Date(p.y, p.m - 1, p.d + n);
-    return { key: keyOf(dt.getFullYear(), dt.getMonth() + 1, dt.getDate()), d: dt.getDate(), m: dt.getMonth() + 1 };
+    return { key: keyOf(dt.getFullYear(), dt.getMonth() + 1, dt.getDate()), d: dt.getDate(), m: dt.getMonth() + 1, y: dt.getFullYear() };
   }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
+  }
+  function monthKeyOf(y, m) { return y + '-' + pad2(m); }
+
+  /* ---------- 음력 · 공휴일 (lunar-holidays.js 의 미리 계산한 표) ---------- */
+  function lunarLabel(key) {
+    var t = window.SHIFT_LUNAR && window.SHIFT_LUNAR[+key.slice(0, 4)];
+    return t ? (t[key.slice(5, 7) + key.slice(8, 10)] || '') : '';
+  }
+  function holidayOf(key) {
+    var h = window.SHIFT_HOLIDAYS;
+    return h && h[key] ? h[key] : '';
   }
 
   /* ---------- 근무 색 (주·야·비·휴) ----------
@@ -1040,11 +1933,11 @@
      앱 화면에는 CSS 변수(--scD/--scN/--scO/--scH)로, 홈 화면 위젯에는
      payload.colors 로 넘겨 12종 위젯에 한 번에 반영한다. */
   var COLOR_KEY = { '주': 'D', '야': 'N', '비': 'O', '휴': 'H' };
-  var COLOR_DEFAULT = { '주': '#FFD600', '야': '#33353A', '비': '#EA580C', '휴': '#64748B' };
+  var COLOR_DEFAULT = { '주': '#FFD600', '야': '#33353A', '비': '#E5484D', '휴': '#64748B' };
   var COLOR_SWATCH = {
     '주': ['#FFD600', '#FBBF24', '#FB923C', '#F97316', '#22C55E', '#0EA5E9', '#A855F7', '#EC4899'],
     '야': ['#33353A', '#1F2937', '#1E3A8A', '#312E81', '#4C1D95', '#0F766E', '#7C2D12', '#0B0B0C'],
-    '비': ['#EA580C', '#F97316', '#EF4444', '#E11D48', '#DB2777', '#A855F7', '#0F766E', '#64748B'],
+    '비': ['#E5484D', '#E53935', '#EF4444', '#EA580C', '#E11D48', '#DB2777', '#A855F7', '#64748B'],
     '휴': ['#64748B', '#94A3B8', '#475569', '#0EA5E9', '#14B8A6', '#22C55E', '#8B5CF6', '#F43F5E']
   };
   var colors = loadColors();
@@ -1106,6 +1999,16 @@
     }
     return rgbHex(out);
   }
+  /* 흰 바탕 글씨용 — 기본 비(#E5484D)처럼 또렷한 색은 그대로, 아주 밝은 색만 살짝 어둡게 */
+  function inkForBg(hex) {
+    var base = normHex(hex) || '#000000';
+    if (ratio(base, '#FFFFFF') >= 2.8) return base;
+    return inkOnLight(base);
+  }
+  function hexMixWhite(hex, t) {
+    var c = hexRgb(hex);
+    return rgbHex([c[0] + (255 - c[0]) * t, c[1] + (255 - c[1]) * t, c[2] + (255 - c[2]) * t]);
+  }
 
   function applyColors() {
     var root = document.documentElement;
@@ -1113,6 +2016,8 @@
       root.style.setProperty('--sc' + COLOR_KEY[c], colors[c]);
       root.style.setProperty('--sc' + COLOR_KEY[c] + '-tx', contrastText(colors[c]));
     });
+    root.style.setProperty('--scO-ink', inkForBg(colors['비']));
+    root.style.setProperty('--scH-ink', inkForBg(colors['휴']));
   }
 
   function colorRowsHTML() {
@@ -1149,9 +2054,7 @@
     renderAll();
   }
 
-  /* ---------- 시트 안에서 색 바로 고르기 (날짜 시트 · 패턴 설정 시트) ----------
-     주·야·비·휴 카드(칩) 옆 동그라미를 누르면 이 패널이 열리고,
-     견본·직접 고르기·기본색을 고르는 즉시 저장되어 달력과 위젯에 반영된다. */
+  /* ---------- 시트 안에서 색 바로 고르기 (날짜 시트 · 패턴 설정 시트) ---------- */
   var pick = { day: '', set: '' };
 
   function paletteHTML(code, slot) {
@@ -1193,7 +2096,6 @@
       if (box) box.innerHTML = paletteHTML(code, slot);
     });
   }
-  /* 카드 오른쪽·패턴 칩 모서리의 색 동그라미를 지금 색으로 칠한다 */
   function paintColorBits() {
     $$('[data-cdot]').forEach(function (el) {
       var c = el.getAttribute('data-cdot');
@@ -1246,6 +2148,8 @@
     return patternCode(key);
   }
   function getMemo(key) { var v = read('sc.m.' + key); return v === null ? '' : v; }
+  function getMonthMemo(ym) { var v = read('sc.mm.' + ym); return v === null ? '' : v; }
+  function setMonthMemo(ym, v) { if (v) store('sc.mm.' + ym, v); else drop('sc.mm.' + ym); }
 
   /* 패턴 시작일을 뒤로 옮길 때, 그 이전 날짜의 근무를 지우지 않고 남겨 둔다 */
   function keepOlderDays(newStart) {
@@ -1262,16 +2166,43 @@
     }
   }
 
-  /* ---------- 계산 ---------- */
-  function monthGrid(y, m) {
-    var out = [], first = firstDow(y, m), total = daysInMonth(y, m);
-    for (var i = 0; i < first; i++) out.push(null);
-    for (var d = 1; d <= total; d++) {
-      var key = keyOf(y, m, d);
-      out.push({ d: d, key: key, dow: dowOf(y, m, d), code: getShift(key) });
-    }
-    return out;
+  /* ---------- 동료 근무표 (오프라인 · 이 폰에만 저장) ---------- */
+  var colleagues = loadColleagues();
+  function loadColleagues() {
+    try {
+      var a = JSON.parse(read('sc.colleagues') || '[]');
+      if (!Array.isArray(a)) return [];
+      return a.filter(function (c) { return c && c.name && c.cycle && c.start; }).map(function (c) {
+        return {
+          id: String(c.id || ('c' + Math.floor(Math.random() * 1e9))),
+          name: String(c.name).slice(0, 12),
+          cycle: String(c.cycle),
+          start: String(c.start),
+          offset: c.offset | 0
+        };
+      });
+    } catch (e) { return []; }
   }
+  function saveColleagues() {
+    if (colleagues.length) store('sc.colleagues', JSON.stringify(colleagues));
+    else drop('sc.colleagues');
+  }
+  function findColleague(id) {
+    for (var i = 0; i < colleagues.length; i++) if (colleagues[i].id === id) return colleagues[i];
+    return null;
+  }
+  function colleagueCode(col, key) {
+    if (!col || !col.cycle || !col.start) return '';
+    var n = dayDiff(key, col.start);
+    if (n < 0) return '';
+    return col.cycle.charAt((col.offset + n) % col.cycle.length) || '';
+  }
+  function cycleNameOf(cycle) {
+    for (var i = 0; i < PATTERNS.length; i++) if (PATTERNS[i].cycle === cycle) return PATTERNS[i].name;
+    return cycle;
+  }
+
+  /* ---------- 계산 ---------- */
   function countShifts(y, m) {
     var c = { '주': 0, '야': 0, '비': 0, '휴': 0 };
     var total = daysInMonth(y, m);
@@ -1298,17 +2229,20 @@
     return c;
   }
 
-  /* ---------- 화면 ---------- */
+  /* ---------- 화면 상태 ---------- */
   var today = todayKey();
   var view = { y: new Date().getFullYear(), m: new Date().getMonth() + 1 };
+  var selectedKey = today;
   var editing = { key: '' };
+  var currentTab = 'cal';
 
   function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
 
   function renderHead() {
+    setText('ymText', view.y + '. ' + pad2(view.m));
     setText('yearLabel', view.y + '년');
     setText('monthLabel', view.m + '월');
-    setText('calYm', view.y + '.' + pad2(view.m));
+    setText('mpTitle', view.y + '. ' + pad2(view.m));
   }
 
   function renderTodayChip() {
@@ -1339,29 +2273,142 @@
   function renderStats() {
     var c = countShifts(view.y, view.m);
     var colors4 = { '주': 'var(--scD)', '야': 'var(--scN)', '비': 'var(--scO)', '휴': 'var(--scH)' };
-    $('#stats').innerHTML = CODES.map(function (code) {
+    var box = $('#stats');
+    if (box) box.innerHTML = CODES.map(function (code) {
       return '<div class="stat"><div class="row"><i style="background:' + colors4[code] + '"></i>' + CODE_NAME[code] +
         '</div><div class="n">' + c[code] + '<small>일</small></div></div>';
     }).join('');
+    setText('statsSub', view.y + '년 ' + view.m + '월');
+  }
+
+  /* 이 달 달력 칸 — 앞뒤 달 날짜까지 채워 5~6주 */
+  function gridCells(y, m) {
+    var first = firstDow(y, m), total = daysInMonth(y, m);
+    var rows = Math.ceil((first + total) / 7);
+    var start = shiftKey(keyOf(y, m, 1), -first).key;
+    var cells = [];
+    for (var i = 0; i < rows * 7; i++) {
+      var s = shiftKey(start, i);
+      var p = parseKey(s.key);
+      cells.push({
+        key: s.key, y: p.y, m: p.m, d: p.d, dow: dowOf(p.y, p.m, p.d),
+        out: (p.m !== m || p.y !== y), code: getShift(s.key)
+      });
+    }
+    return { rows: rows, cells: cells };
   }
 
   function renderGrid() {
-    var cells = monthGrid(view.y, view.m);
-    $('#grid').innerHTML = cells.map(function (cell) {
-      if (!cell) return '<button class="day blank" aria-hidden="true" tabindex="-1"></button>';
-      var cls = 'day' + (cell.key === today ? ' today' : '');
-      var dowCls = cell.dow === 0 ? ' sun' : (cell.dow === 6 ? ' sat' : '');
-      var badge = cell.code
-        ? '<span class="badge c-' + cell.code + '">' + cell.code + '</span>'
+    var g = gridCells(view.y, view.m);
+    var gridEl = $('#grid');
+    if (!gridEl) return;
+    gridEl.style.setProperty('--rows', String(g.rows));
+    gridEl.innerHTML = g.cells.map(function (c) {
+      var code = c.code, dow = c.dow;
+      var hol = holidayOf(c.key), lun = lunarLabel(c.key);
+      var memo = getMemo(c.key);
+      var cls = 'day' + (c.out ? ' out' : '') + (c.key === today ? ' today' : '') +
+        (c.key === selectedKey ? ' sel' : '') + (hol ? ' hol' : '');
+      var dowCls = dow === 0 ? ' sun' : (dow === 6 ? ' sat' : '');
+      var top;
+      if (hol) {
+        top = '<span class="dtop holbar"><span class="dnum' + dowCls + '">' + c.d + '</span>' +
+          '<span class="holname' + (hol.length >= 4 ? ' long' : '') + '">' + esc(hol) + '</span></span>';
+      } else {
+        top = '<span class="dtop"><span class="dnum' + dowCls + '">' + c.d + '</span>' +
+          (lun ? '<span class="lunar">' + esc(lun) + '</span>' : '') + '</span>';
+      }
+      var badge = code
+        ? '<span class="badge c-' + code + '">' + code + '</span>'
         : '<span class="badge c-none"></span>';
-      var memo = getMemo(cell.key) ? '<i class="memo" aria-hidden="true"></i>' : '';
-      var label = view.m + '월 ' + cell.d + '일 ' + DOW[cell.dow] + '요일' + (cell.code ? ' ' + CODE_NAME[cell.code] : ' 미지정');
-      return '<button class="' + cls + '" data-key="' + cell.key + '" data-code="' + (cell.code || '') + '" aria-label="' + esc(label) + '">' +
-        '<span class="dnum' + dowCls + '">' + cell.d + '</span>' + badge + memo + '</button>';
+      var mdot = memo ? '<i class="mdot" aria-hidden="true"></i>' : '';
+      var label = (c.out ? '다른 달 ' : '') + c.m + '월 ' + c.d + '일 ' + DOW[dow] + '요일' +
+        (code ? ' ' + CODE_NAME[code] : ' 미지정') + (hol ? ' ' + hol : '') +
+        (lun ? ' 음력 ' + lun : '') + (memo ? ' 메모 있음' : '');
+      return '<button type="button" class="' + cls + '" data-key="' + c.key + '" data-code="' + (code || '') +
+        '" data-out="' + (c.out ? '1' : '0') + '" aria-label="' + esc(label) + '"' +
+        (c.key === selectedKey ? ' aria-current="date"' : '') + '>' +
+        top + '<span class="bwrap">' + badge + '</span>' + mdot + '</button>';
     }).join('');
   }
 
-  function renderAll() { renderHead(); renderNext(); renderStats(); renderGrid(); queueWidgetSync(); }
+  function renderMonthMemoBar() {
+    var v = getMonthMemo(monthKeyOf(view.y, view.m));
+    var ph = $('#mmemoPh'), tx = $('#mmemoTxt');
+    if (!ph || !tx) return;
+    if (v && v.trim()) {
+      ph.hidden = true; tx.hidden = false;
+      tx.textContent = v.replace(/\s+/g, ' ');
+    } else {
+      ph.hidden = false; ph.textContent = '월별 메모';
+      tx.hidden = true; tx.textContent = '';
+    }
+  }
+
+  function renderMemoTab() {
+    var ym = monthKeyOf(view.y, view.m);
+    setText('memoTabYm', view.y + '. ' + pad2(view.m));
+    var box = $('#memoTabBox');
+    if (box && document.activeElement !== box) box.value = getMonthMemo(ym);
+    var list = [], total = daysInMonth(view.y, view.m);
+    for (var d = 1; d <= total; d++) {
+      var key = keyOf(view.y, view.m, d), v = getMemo(key);
+      if (v) list.push({ key: key, d: d, dow: dowOf(view.y, view.m, d), text: v });
+    }
+    setText('memoTabCnt', list.length + '개');
+    var el = $('#memoList');
+    if (!el) return;
+    if (!list.length) {
+      el.innerHTML = '<div class="me">이 달에 남긴 일별 메모가 없어요. 날짜를 눌러 메모를 남겨 보세요.</div>';
+      return;
+    }
+    el.innerHTML = list.map(function (it) {
+      return '<button type="button" data-mkey="' + it.key + '"><span class="md">' + pad2(view.m) + '/' + pad2(it.d) +
+        ' ' + DOW[it.dow] + '</span><span class="mt">' + esc(it.text) + '</span></button>';
+    }).join('');
+  }
+
+  function renderTeamTab() {
+    setText('teamYm', view.y + '. ' + pad2(view.m));
+    setText('teamCount', colleagues.length + '명');
+    var box = $('#teamList');
+    if (!box) return;
+    if (!colleagues.length) {
+      box.innerHTML = '<div class="coempty">아직 저장한 동료 근무표가 없어요. 아래 「＋ 동료 근무표 추가」로 이름과 패턴을 넣어 보세요.</div>';
+      return;
+    }
+    box.innerHTML = colleagues.map(function (c) {
+      var seq = c.cycle.split('').map(function (ch) { return '<i class="c-' + ch + '">' + ch + '</i>'; }).join('');
+      return '<div class="coitem" data-id="' + esc(c.id) + '">' +
+        '<div class="ci"><b>' + esc(c.name) + '</b><span>' + esc(cycleNameOf(c.cycle)) + ' · ' + esc(c.start) + '부터</span></div>' +
+        '<span class="co-seq" aria-hidden="true">' + seq + '</span>' +
+        '<button type="button" class="cobtn blue" data-co-cap="' + esc(c.id) + '">캡쳐</button>' +
+        '<button type="button" class="cobtn del" data-co-del="' + esc(c.id) + '">삭제</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderToolsTab() {
+    setText('patCardYm', view.y + '.' + pad2(view.m));
+    var desc = $('#patCardDesc');
+    if (desc) {
+      desc.textContent = cfg
+        ? (cycleNameOf(cfg.cycle) + ' · ' + cfg.start + '부터' + (team ? ' · ' + team + '조' : ''))
+        : '아직 패턴이 없어요. 패턴을 고르면 달력이 자동으로 채워집니다.';
+    }
+  }
+
+  function renderAll() {
+    renderHead();
+    renderNext();
+    renderStats();
+    renderGrid();
+    renderMonthMemoBar();
+    if (currentTab === 'memo') renderMemoTab();
+    if (currentTab === 'team') renderTeamTab();
+    if (currentTab === 'tools') renderToolsTab();
+    queueWidgetSync();
+  }
 
   /* ---------- 홈 화면 위젯(안드로이드 앱) 동기화 ----------
      웹뷰의 localStorage 는 네이티브가 읽을 수 없어서, 근무표 요약을
@@ -1434,20 +2481,30 @@
     queueWidgetSync();
   });
 
-  /* ---------- 달 이동 ---------- */
-  function moveMonth(n) {
-    view.m += n;
-    if (view.m < 1) { view.m = 12; view.y--; }
-    if (view.m > 12) { view.m = 1; view.y++; }
+  /* ---------- 달 이동 · 선택 ---------- */
+  function setView(y, m) {
+    view.y = y; view.m = m;
+    var tp = parseKey(today);
+    if (tp.y === y && tp.m === m) selectedKey = today;
+    else {
+      if (selectedKey) {
+        var sp = parseKey(selectedKey);
+        if (sp.y !== y || sp.m !== m) selectedKey = '';
+      }
+    }
     renderAll();
   }
-  $('#prevM').addEventListener('click', function () { moveMonth(-1); });
-  $('#nextM').addEventListener('click', function () { moveMonth(1); });
-  $('#toBeHere').addEventListener('click', function () {
-    view.y = new Date().getFullYear(); view.m = new Date().getMonth() + 1; renderAll();
-  });
+  function moveMonth(n) {
+    var d = new Date(view.y, view.m - 1 + n, 1);
+    setView(d.getFullYear(), d.getMonth() + 1);
+  }
+  function goToday() {
+    var n = new Date();
+    selectedKey = today;
+    setView(n.getFullYear(), n.getMonth() + 1);
+  }
 
-  /* 이 달 근무 달력(카드)을 좌우로 쓸어 넘겨 달 이동 (v1.4.2)
+  /* 이 달 근무 달력을 좌우로 쓸어 넘겨 달 이동 (v1.4.2 그대로)
      — 손가락을 왼쪽으로 밀면(dx<0) 다음 달, 오른쪽으로 밀면(dx>0) 이전 달.
      세로 스크롤을 방해하지 않도록 수평 이동이 세로보다 1.4배 넘게 클 때만 움직인다. */
   var monthSwipedAt = 0;
@@ -1455,7 +2512,7 @@
     var el = document.querySelector('.cal');
     if (!el || !el.addEventListener) return;
     var sx = 0, sy = 0, st = 0, skip = false;
-    var NO_SWIPE = ['textarea', 'input', '.ghostbtn', '.cal-top-r'];
+    var NO_SWIPE = ['textarea', 'input', '#mmemoBar'];
     el.addEventListener('touchstart', function (ev) {
       var t = ev.touches && ev.touches[0];
       if (!t || ev.touches.length > 1) { skip = true; return; }
@@ -1481,31 +2538,54 @@
   })();
 
   /* ---------- 시트 공통 ---------- */
-  function openSheet(el) { el.classList.add('on'); $('#back').classList.add('on'); }
+  function openSheet(el) {
+    if (!el) return;
+    el.classList.add('on');
+    var back = $('#back');
+    if (back) back.classList.add('on');
+  }
   function closeSheet(el) {
+    if (!el) return;
     el.classList.remove('on');
     el.classList.remove('anim-l', 'anim-r');
     if (el.id === 'sheet') closePick('day');
     else if (el.id === 'setSheet') closePick('set');
-    if (!$$('.sheet.on').length) $('#back').classList.remove('on');
+    if (!$$('.sheet.on').length && !$('#drawer').classList.contains('on')) $('#back').classList.remove('on');
+  }
+  function closeDrawer() {
+    var d = $('#drawer');
+    if (d) d.classList.remove('on');
+    if (!$$('.sheet.on').length && d && !d.classList.contains('on')) $('#back').classList.remove('on');
+  }
+  var uiToastTimer = null;
+  function toastMsg(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    if (uiToastTimer) clearTimeout(uiToastTimer);
+    uiToastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
   }
   $('#back').addEventListener('click', function () {
     flushMemo();
-    closeSheet($('#sheet'));
-    closeSheet($('#setSheet'));
+    $$('.sheet.on').forEach(function (s) { closeSheet(s); });
+    closeDrawer();
     resetArmed();
   });
 
   /* ---------- 날짜 편집 ---------- */
   function flushMemo() {
     if (!editing.key) return;
-    var v = $('#memoBox').value;
+    var box = $('#memoBox');
+    if (!box) return;
+    var v = box.value;
     if (v === getMemo(editing.key)) return;
     if (v) store('sc.m.' + editing.key, v); else drop('sc.m.' + editing.key);
     renderAll();
   }
   function openDay(key, dir) {
     editing.key = key;
+    selectedKey = key;
     if (!dir) closePick('day');
     var p = parseKey(key);
     /* 날짜가 달을 넘어가면 달력도 그 달로 따라간다 */
@@ -1516,6 +2596,7 @@
     setText('dayNavDate', dayNavLabel(key));
     $$('#opts .opt').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-code') === code); });
     $('#memoBox').value = getMemo(key);
+    renderAll();
     if (dir) slideSheet(dir);
     openSheet($('#sheet'));
   }
@@ -1535,7 +2616,6 @@
     flushMemo();  /* 지금 날짜의 메모를 먼저 저장 */
     var s = shiftKey(editing.key, n);
     openDay(s.key, n);
-    renderAll();
   }
   $('#dayPrev').addEventListener('click', function () { stepDay(-1); });
   $('#dayNext').addEventListener('click', function () { stepDay(1); });
@@ -1572,7 +2652,7 @@
   $('#grid').addEventListener('click', function (ev) {
     if (Date.now() - monthSwipedAt < 400) return;  /* 달 넘김 스와이프 직후의 클릭은 무시 */
     var btn = ev.target.closest('.day');
-    if (!btn || btn.classList.contains('blank')) return;
+    if (!btn) return;
     var key = btn.getAttribute('data-key');
     if (key) openDay(key);
   });
@@ -1752,8 +2832,8 @@
     renderAll();
   });
 
-  /* ---------- 설정 시트 ---------- */
-  $('#patOpen').addEventListener('click', function () {
+  /* ---------- 패턴 설정 시트 ---------- */
+  function openPatternSheet(focusColor) {
     if (cfg) {
       sel.set.cycle = cfg.cycle;
       sel.set.code = cfg.cycle.charAt(cfg.offset) || '주';
@@ -1770,7 +2850,14 @@
     paintColorBits();
     resetArmed();
     openSheet($('#setSheet'));
-  });
+    if (focusColor) {
+      setTimeout(function () {
+        var el = $('#colorRows');
+        if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: 'start' }); } catch (e) {} }
+      }, 280);
+    }
+  }
+  $('#patOpen').addEventListener('click', function () { closeDrawer(); openPatternSheet(false); });
   $('#setClose').addEventListener('click', function () { closeSheet($('#setSheet')); resetArmed(); });
   $('#setStart').addEventListener('change', function () { renderPanels('set'); });
   $('#setApply').addEventListener('click', function () {
@@ -1789,6 +2876,7 @@
   var resetTimer = null;
   function resetArmed() {
     var b = $('#setReset');
+    if (!b) return;
     b.classList.remove('on');
     b.textContent = '모든 기록 지우기';
     if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
@@ -1803,25 +2891,20 @@
     }
     keysWith('sc.').forEach(drop);
     cfg = null;
-    /* 근무 색도 저장이 지워졌으니 화면도 기본색으로 돌린다 */
+    colleagues = [];
+    /* 근무 색·테마도 저장이 지워졌으니 화면도 기본으로 돌린다 */
     CODES.forEach(function (c) { colors[c] = COLOR_DEFAULT[c]; });
     applyColors();
+    applyTheme('light');
     renderColorRows();
+    renderTeamTab();
     resetArmed();
     closeSheet($('#setSheet'));
     $('#onboard').classList.remove('on');
     showOnboard();
   });
 
-  /* ---------- 배너 ---------- */
-  $('#banner').addEventListener('click', function () {
-    if (!cfg && !read('sc.seen')) { showOnboard(); return; }
-    if (!cfg) { $('#patOpen').click(); return; }
-    openDay(today);
-  });
-  $('#banner').style.cursor = 'pointer';
-
-  /* ---------- 체크리스트 ---------- */
+  /* ---------- 체크리스트 (알람 · 할 일) ---------- */
   var T_PREFIX = 'sc.t.';
   var TODO_DEFAULT = [
     { id: 'd1', text: '야간 근무 전 인수인계·점검 항목 확인' },
@@ -1894,6 +2977,7 @@
   function showInstallHint(force) {
     if (isStandalone()) return;
     var card = $('#installCard');
+    if (!card) return;
     var ua = navigator.userAgent;
     var ios = /iPhone|iPad|iPod/.test(ua);
     if (deferredPrompt) {
@@ -1972,6 +3056,676 @@
     if (ev.key === 'ArrowRight') { ev.preventDefault(); stepDay(1); }
     else if (ev.key === 'ArrowLeft') { ev.preventDefault(); stepDay(-1); }
   });
+
+  /* =========================================================
+     v1.5.0 — 테마 · 탭 · 메뉴 · 달 선택 · 월별 메모 · 요약
+     ========================================================= */
+  var currentTheme = 'light';
+  function applyTheme(t) {
+    if (t !== 'dark' && t !== 'system') t = 'light';
+    currentTheme = t;
+    document.documentElement.setAttribute('data-theme', t);
+    $$('#themeRock button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-theme-set') === t);
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === t ? 'true' : 'false');
+    });
+    setText('themeNow', t === 'dark' ? '다크' : (t === 'system' ? '시스템' : '라이트'));
+  }
+  function setTheme(t) {
+    if (t !== 'dark' && t !== 'system') t = 'light';
+    store('sc.theme', t);
+    applyTheme(t);
+  }
+  $$('#themeRock button').forEach(function (b) {
+    b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-set')); });
+  });
+
+  function switchTab(name) {
+    var tabs = ['cal', 'team', 'tools', 'todo', 'memo'];
+    if (tabs.indexOf(name) < 0) name = 'cal';
+    currentTab = name;
+    $$('#tabbar button').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('on', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    var ids = { cal: 'scrCal', team: 'scrTeam', tools: 'scrTools', todo: 'scrTodo', memo: 'scrMemo' };
+    $$('.screen').forEach(function (s) { s.classList.toggle('on', s.id === ids[name]); });
+    $('#app').setAttribute('data-tab', name);
+    if (name === 'team') renderTeamTab();
+    else if (name === 'tools') renderToolsTab();
+    else if (name === 'memo') renderMemoTab();
+    else if (name === 'todo') renderTodos();
+  }
+  $$('#tabbar button').forEach(function (b) {
+    b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+  });
+
+  $('#menuBtn').addEventListener('click', function () {
+    $('#drawer').classList.add('on');
+    $('#back').classList.add('on');
+  });
+  $('#drawerClose').addEventListener('click', closeDrawer);
+  function fromMenu(fn) {
+    return function () { closeDrawer(); setTimeout(fn, 0); };
+  }
+  $('#menuColors').addEventListener('click', fromMenu(function () { switchTab('tools'); openPatternSheet(true); }));
+  $('#menuTeam').addEventListener('click', fromMenu(function () { switchTab('team'); }));
+  $('#menuTodo').addEventListener('click', fromMenu(function () { switchTab('todo'); }));
+  $('#menuMemo').addEventListener('click', fromMenu(function () { switchTab('memo'); }));
+  $('#menuWidget').addEventListener('click', fromMenu(function () { openSheet($('#widgetSheet')); }));
+  $('#menuOnboard').addEventListener('click', fromMenu(function () { showOnboard(); }));
+
+  /* 헤더 버튼 */
+  $('#ymBtn').addEventListener('click', function () { openSheet($('#monthSheet')); });
+  $('#memoBtn').addEventListener('click', function () { openMmemoSheet(); });
+  $('#shareBtn').addEventListener('click', function () { openSheet($('#shareSheet')); });
+  $('#statsBtn').addEventListener('click', function () { renderNext(); renderStats(); openSheet($('#statsSheet')); });
+  $('#statsClose').addEventListener('click', function () { closeSheet($('#statsSheet')); });
+  $('#monthClose').addEventListener('click', function () { closeSheet($('#monthSheet')); });
+  $('#widgetClose').addEventListener('click', function () { closeSheet($('#widgetSheet')); });
+  $('#mpPrev').addEventListener('click', function () { moveMonth(-1); });
+  $('#mpNext').addEventListener('click', function () { moveMonth(1); });
+  $('#mpToday').addEventListener('click', function () { goToday(); closeSheet($('#monthSheet')); });
+
+  /* 도구 탭 버튼 */
+  $('#toolPattern').addEventListener('click', function () { openPatternSheet(false); });
+  $('#toolColors').addEventListener('click', function () { openPatternSheet(true); });
+  $('#toolWidget').addEventListener('click', function () { openSheet($('#widgetSheet')); });
+  $('#toolOcr').addEventListener('click', function () { ocrOpenScreen(); });
+
+  /* 월별 메모 */
+  function openMmemoSheet() {
+    var ym = monthKeyOf(view.y, view.m);
+    setText('mmemoTitle', view.y + '년 ' + view.m + '월 메모');
+    $('#mmemoBox').value = getMonthMemo(ym);
+    openSheet($('#mmemoSheet'));
+    setTimeout(function () { try { $('#mmemoBox').focus(); } catch (e) {} }, 280);
+  }
+  $('#mmemoBar').addEventListener('click', openMmemoSheet);
+  $('#mmemoClose').addEventListener('click', function () { closeSheet($('#mmemoSheet')); });
+  $('#mmemoSave').addEventListener('click', function () {
+    var ym = monthKeyOf(view.y, view.m);
+    var v = String($('#mmemoBox').value || '').trim();
+    setMonthMemo(ym, v);
+    closeSheet($('#mmemoSheet'));
+    renderAll();
+    toastMsg(v ? '월별 메모를 저장했어요' : '월별 메모를 비웠어요');
+  });
+  $('#mmemoClear').addEventListener('click', function () {
+    setMonthMemo(monthKeyOf(view.y, view.m), '');
+    $('#mmemoBox').value = '';
+    closeSheet($('#mmemoSheet'));
+    renderAll();
+  });
+  $('#memoTabBox').addEventListener('change', function () {
+    setMonthMemo(monthKeyOf(view.y, view.m), String($('#memoTabBox').value || '').trim());
+    renderAll();
+  });
+  $('#memoList').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-mkey]') : null;
+    if (!b) return;
+    openDay(b.getAttribute('data-mkey'));
+  });
+
+  /* =========================================================
+     공유 — 카카오톡 등으로 달력 캡쳐(PNG) · 요약 글 보내기
+     ========================================================= */
+  var capOpts = { sticker: true, memo: false, label: '기본' };
+  var CAP_LABELS = ['기본', '이름', '없음'];
+  var capPrev = null;
+
+  /* 네이티브 다리 (ShiftShare 플러그인) — 없으면 웹 기능(Web Share / 저장)으로 */
+  function shareNative() {
+    var C = window.Capacitor;
+    if (!C || typeof C.isNativePlatform !== 'function' || !C.isNativePlatform()) return null;
+    if (!C.Plugins) return null;
+    var P = C.Plugins.ShiftShare;
+    if (!P || typeof P.shareImage !== 'function' || typeof P.shareText !== 'function') return null;
+    return P;
+  }
+  function shareNativeCall(method, args) {
+    var C = window.Capacitor, P = shareNative();
+    if (!P) return Promise.reject(new Error('no_native'));
+    try {
+      var r = P[method](args);
+      if (r && typeof r.then === 'function') return r;
+      return Promise.resolve(r);
+    } catch (e) {
+      if (C && typeof C.nativePromise === 'function') {
+        try { return C.nativePromise('ShiftShare', method, args); } catch (e2) { return Promise.reject(e2); }
+      }
+      return Promise.reject(e);
+    }
+  }
+
+  function syncCapSheet() {
+    var st = $('#capSticker'), mm = $('#capMemo');
+    if (st) { st.classList.toggle('on', !!capOpts.sticker); st.setAttribute('aria-checked', capOpts.sticker ? 'true' : 'false'); }
+    if (mm) { mm.classList.toggle('on', !!capOpts.memo); mm.setAttribute('aria-checked', capOpts.memo ? 'true' : 'false'); }
+    setText('capLabelVal', capOpts.label);
+  }
+  function openCapSheet() {
+    syncCapSheet();
+    openSheet($('#capSheet'));
+  }
+  $('#shareCaptureRow').addEventListener('click', function () { closeSheet($('#shareSheet')); openCapSheet(); });
+  $('#shareLinkRow').addEventListener('click', function () { closeSheet($('#shareSheet')); shareSummary(); });
+  $('#shareTeamRow').addEventListener('click', function () { closeSheet($('#shareSheet')); switchTab('team'); });
+  $('#teamCapture').addEventListener('click', openCapSheet);
+  $('#teamLink').addEventListener('click', shareSummary);
+  $('#capSticker').addEventListener('click', function () { capOpts.sticker = !capOpts.sticker; syncCapSheet(); });
+  $('#capMemo').addEventListener('click', function () { capOpts.memo = !capOpts.memo; syncCapSheet(); });
+  $('#capLabelRow').addEventListener('click', function () {
+    var i = CAP_LABELS.indexOf(capOpts.label);
+    capOpts.label = CAP_LABELS[(i + 1) % CAP_LABELS.length];
+    syncCapSheet();
+    toastMsg(capOpts.label === '기본' ? '라벨: 기본(교대근무표)' : (capOpts.label === '이름' ? '라벨: 이름' : '라벨: 없음'));
+  });
+
+  /* ---------- 달력 캡쳐(PNG) 그리기 ---------- */
+  var CAP_FONT = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Roboto",system-ui,sans-serif';
+
+  function capRound(ctx, x, y, w, h, r, fill) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+  function capFont(ctx, weight, px) { ctx.font = weight + ' ' + px + 'px ' + CAP_FONT; }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var s = String(text || '').replace(/\s+/g, ' ').trim();
+    var lines = [], i = 0;
+    if (!s) return lines;
+    while (i < s.length && lines.length < maxLines) {
+      var j = i, lastGood = i, w = 0;
+      while (j < s.length) {
+        var ch = s.charAt(j);
+        var cw = ctx.measureText(ch).width;
+        if (w + cw > maxW) break;
+        w += cw; j++;
+        if (ch !== ' ') lastGood = j;
+      }
+      if (j >= s.length) { lines.push(s.slice(i).trim()); break; }
+      if (lastGood === i) lastGood = j;
+      lines.push(s.slice(i, lastGood).trim());
+      i = lastGood;
+      while (s.charAt(i) === ' ') i++;
+      if (lines.length === maxLines && i < s.length) {
+        var last = lines[maxLines - 1];
+        while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+        lines[maxLines - 1] = last + '…';
+      }
+    }
+    return lines;
+  }
+  function collectMonthMemos(y, m) {
+    var out = {}, total = daysInMonth(y, m);
+    for (var d = 1; d <= total; d++) {
+      var key = keyOf(y, m, d), v = getMemo(key);
+      if (v) out[key] = v;
+    }
+    return out;
+  }
+  function safeFileName(s) { return String(s || '').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40); }
+
+  /* 1080px 급 캡쳐 PNG — 순백 배경, 왼쪽 위 2026. 12, 오른쪽 위 교대근무표
+     선택일 파란 테두리 없음 · 하단 탭/광고/버튼 없음 */
+  function buildCapture(o) {
+    var y = o.y, m = o.m;
+    var W = 1080, PAD = 44;
+    var HEAD = 132, WEEK = 64, TOP = HEAD + WEEK;
+    var first = firstDow(y, m), total = daysInMonth(y, m);
+    var rows = Math.ceil((first + total) / 7);
+    var colW = W / 7;
+    var cellH = rows <= 5 ? 316 : 268;
+    var gridH = rows * cellH;
+    var monthMemo = o.memo ? getMonthMemo(monthKeyOf(y, m)) : '';
+
+    var tmp = document.createElement('canvas').getContext('2d');
+    capFont(tmp, 600, 27);
+    var mmLines = (o.memo && monthMemo) ? wrapLines(tmp, monthMemo, W - PAD * 2, 4) : [];
+    var footH = mmLines.length ? (44 + 30 + mmLines.length * 40 + 20) : 0;
+    var H = TOP + gridH + footH + 28;
+
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = 'alphabetic';
+
+    /* 왼쪽 위 : 2026. 12 */
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#14181D';
+    capFont(ctx, 800, 58);
+    var title = y + '. ' + pad2(m);
+    ctx.fillText(title, PAD, 92);
+    var tw = ctx.measureText(title).width;
+    if (o.subtitle) {
+      capFont(ctx, 600, 28);
+      ctx.fillStyle = '#8B94A0';
+      ctx.fillText('· ' + o.subtitle, PAD + tw + 16, 90);
+    }
+
+    /* 오른쪽 위 : 앱 이름 (기본 = 교대근무표) */
+    var labelText = o.label === '없음' ? '' : (o.label === '이름' ? ((o.name || '').trim() || '내 근무표') : '교대근무표');
+    if (labelText) {
+      capFont(ctx, 800, 42);
+      var lw = ctx.measureText(labelText).width;
+      var ms = 48, mx = W - PAD - lw - 14 - ms, my = 46;
+      capRound(ctx, mx, my, ms, ms, 13, '#1E8BFF');
+      ctx.fillStyle = '#FFFFFF';
+      capFont(ctx, 800, 28);
+      ctx.textAlign = 'center';
+      ctx.fillText('교', mx + ms / 2, my + 34);
+      ctx.fillStyle = '#14181D';
+      capFont(ctx, 800, 42);
+      ctx.textAlign = 'right';
+      ctx.fillText(labelText, W - PAD, 88);
+      ctx.textAlign = 'left';
+    }
+
+    /* 요일 줄 */
+    var names = ['일', '월', '화', '수', '목', '금', '토'];
+    ctx.textAlign = 'center';
+    capFont(ctx, 700, 26);
+    for (var i = 0; i < 7; i++) {
+      ctx.fillStyle = i === 0 ? '#E5484D' : (i === 6 ? '#2F6FE4' : '#4A5260');
+      ctx.fillText(names[i], colW * (i + 0.5), TOP - 22);
+    }
+    ctx.textAlign = 'left';
+
+    /* 격자선 */
+    ctx.strokeStyle = '#EDF0F4';
+    ctx.lineWidth = 1.5;
+    function hline(yy) { ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke(); }
+    hline(TOP - 0.75);
+    for (var r = 1; r <= rows; r++) hline(TOP + r * cellH - 0.75);
+    for (var cc = 1; cc < 7; cc++) {
+      ctx.beginPath(); ctx.moveTo(cc * colW - 0.75, TOP); ctx.lineTo(cc * colW - 0.75, TOP + gridH); ctx.stroke();
+    }
+
+    var startKey = shiftKey(keyOf(y, m, 1), -first).key;
+    var badgeR = rows <= 5 ? 52 : 44;
+    var badgeFont = rows <= 5 ? 46 : 39;
+    var todayStr = todayKey();
+
+    for (var idx = 0; idx < rows * 7; idx++) {
+      var sk = shiftKey(startKey, idx);
+      var p = parseKey(sk.key);
+      var out = (p.m !== m || p.y !== y);
+      var cx = (idx % 7) * colW, cy = TOP + Math.floor(idx / 7) * cellH;
+      var key = sk.key;
+      var code = o.codeAt(key) || '';
+      var hol = o.sticker ? holidayOf(key) : '';
+      var lun = o.sticker ? lunarLabel(key) : '';
+      var memo = o.memo ? ((o.memos && o.memos[key]) || '') : '';
+      var dow = dowOf(p.y, p.m, p.d);
+
+      if (out) { ctx.fillStyle = '#FAFBFC'; ctx.fillRect(cx, cy, colW, cellH); }
+      ctx.save();
+      if (out) ctx.globalAlpha = 0.34;
+
+      if (hol) {
+        capRound(ctx, cx + 5, cy + 5, colW - 10, 44, 7, '#FDE7EA');
+        capFont(ctx, 700, 27);
+        ctx.fillStyle = '#E5484D';
+        ctx.fillText(String(p.d), cx + 16, cy + 36);
+        var dw = ctx.measureText(String(p.d)).width;
+        capFont(ctx, 700, 23);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(cx + 16 + dw + 8, cy + 4, colW - (16 + dw + 8) - 12, 44);
+        ctx.clip();
+        ctx.fillText(hol, cx + 16 + dw + 10, cy + 35);
+        ctx.restore();
+      } else {
+        capFont(ctx, 700, 29);
+        ctx.fillStyle = dow === 0 ? '#E5484D' : (dow === 6 ? '#2F6FE4' : '#232830');
+        ctx.fillText(String(p.d), cx + 15, cy + 37);
+        if (lun) {
+          capFont(ctx, 600, 22);
+          ctx.fillStyle = '#9AA3AE';
+          ctx.textAlign = 'right';
+          ctx.fillText(lun, cx + colW - 14, cy + 36);
+          ctx.textAlign = 'left';
+        }
+      }
+
+      var bx = cx + colW / 2, by = cy + cellH * 0.5 + 8;
+      if (code === '주' || code === '야' || code === '휴') {
+        var fill = code === '휴' ? hexMixWhite(colors['휴'], 0.84) : colors[code];
+        var tx = code === '휴' ? colors['휴'] : contrastText(fill);
+        if (out) { fill = hexMixWhite(fill, 0.55); tx = '#FFFFFF'; }
+        ctx.beginPath(); ctx.arc(bx, by, badgeR, 0, Math.PI * 2);
+        ctx.fillStyle = fill; ctx.fill();
+        capFont(ctx, 800, badgeFont);
+        ctx.fillStyle = out ? hexMixWhite(tx === '#FFFFFF' ? '#C5CBD3' : '#9AA3AE', 0) : tx;
+        if (out) ctx.fillStyle = code === '주' ? '#B9A25F' : (code === '야' ? '#8A909A' : '#B7BDC6');
+        ctx.textAlign = 'center';
+        ctx.fillText(code, bx, by + badgeFont * 0.36);
+        ctx.textAlign = 'left';
+      } else if (code === '비') {
+        capFont(ctx, 800, badgeFont + 2);
+        ctx.fillStyle = out ? '#E7A5AA' : inkForBg(colors['비']);
+        ctx.textAlign = 'center';
+        ctx.fillText('비', bx, by + (badgeFont + 2) * 0.36);
+        ctx.textAlign = 'left';
+      } else {
+        ctx.save();
+        ctx.setLineDash([8, 8]);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#DCE1E8';
+        ctx.beginPath(); ctx.arc(bx, by, badgeR - 8, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      /* 오늘 표시(스티커) — 배지 바깥 파란 링 */
+      if (o.sticker && key === todayStr) {
+        ctx.beginPath(); ctx.arc(bx, by, badgeR + 9, 0, Math.PI * 2);
+        ctx.lineWidth = 5; ctx.strokeStyle = '#1E8BFF'; ctx.stroke();
+      }
+      /* 메모 점(스티커) — 메모를 글자로 넣지 않을 때만 */
+      if (o.sticker && !o.memo && o.memos && o.memos[key]) {
+        ctx.beginPath(); ctx.arc(cx + colW - 18, cy + cellH - 18, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#F59E0B'; ctx.fill();
+      }
+      /* 일별 메모 글자 */
+      if (o.memo && memo) {
+        capFont(ctx, 600, 19);
+        ctx.fillStyle = out ? '#C3C9D1' : '#6E7884';
+        ctx.textAlign = 'center';
+        var ml = wrapLines(ctx, memo, colW - 18, 2);
+        var baseY = cy + cellH - (ml.length === 2 ? 58 : 34);
+        for (var k = 0; k < ml.length; k++) ctx.fillText(ml[k], bx, baseY + k * 26);
+        ctx.textAlign = 'left';
+      }
+      ctx.restore();
+    }
+
+    /* 월별 메모 (메모 포함 ON) */
+    if (mmLines.length) {
+      var fy = TOP + gridH;
+      ctx.strokeStyle = '#EDF0F4'; ctx.lineWidth = 1.5; hline(fy);
+      ctx.fillStyle = '#98A1AD';
+      capFont(ctx, 700, 24);
+      ctx.fillText('월별 메모', PAD, fy + 52);
+      ctx.fillStyle = '#39424E';
+      capFont(ctx, 600, 27);
+      for (var q = 0; q < mmLines.length; q++) ctx.fillText(mmLines[q], PAD, fy + 94 + q * 40);
+    }
+
+    var dataUrl = cv.toDataURL('image/png');
+    return {
+      dataUrl: dataUrl,
+      width: W, height: H,
+      filename: o.filename || ('교대근무표_' + y + '-' + pad2(m) + '.png'),
+      title: '교대근무표', y: y, m: m
+    };
+  }
+
+  function myCaptureOpts() {
+    return {
+      y: view.y, m: view.m,
+      codeAt: getShift,
+      memos: collectMonthMemos(view.y, view.m),
+      sticker: capOpts.sticker,
+      memo: capOpts.memo,
+      label: capOpts.label,
+      name: (read('sc.ocr.name') || '').trim(),
+      subtitle: '',
+      filename: '교대근무표_' + view.y + '-' + pad2(view.m) + '.png'
+    };
+  }
+  function colleagueCaptureOpts(col) {
+    return {
+      y: view.y, m: view.m,
+      codeAt: function (key) { return colleagueCode(col, key); },
+      memos: {},
+      sticker: capOpts.sticker,
+      memo: capOpts.memo,
+      label: capOpts.label,
+      name: (read('sc.ocr.name') || '').trim(),
+      subtitle: col.name,
+      filename: '교대근무표_' + safeFileName(col.name) + '_' + view.y + '-' + pad2(view.m) + '.png'
+    };
+  }
+
+  function showCapPreview(cap) {
+    capPrev = cap;
+    var img = $('#capImg');
+    if (img) img.src = cap.dataUrl;
+    setText('capPrevInfo', cap.width + ' × ' + cap.height + ' PNG · ' + cap.filename);
+    openSheet($('#capPrevSheet'));
+  }
+
+  function dispatchCapture(cap) {
+    window.__lastCapture = cap;
+    var native = shareNative();
+    if (native) {
+      closeSheet($('#capSheet'));
+      closeSheet($('#colPickSheet'));
+      var b64 = cap.dataUrl.replace(/^data:image\/png;base64,/, '');
+      shareNativeCall('shareImage', { base64: b64, filename: cap.filename, title: '교대근무표' })
+        .then(function () { toastMsg('공유 창을 열었어요. 카카오톡을 골라 보내세요.'); })
+        .catch(function () { showCapPreview(cap); });
+      return;
+    }
+    closeSheet($('#capSheet'));
+    closeSheet($('#colPickSheet'));
+    showCapPreview(cap);
+  }
+
+  function doCaptureMe() {
+    dispatchCapture(buildCapture(myCaptureOpts()));
+  }
+  function doCaptureColleague(col) {
+    if (!col) return;
+    dispatchCapture(buildCapture(colleagueCaptureOpts(col)));
+  }
+  $('#capMeBtn').addEventListener('click', doCaptureMe);
+  $('#capPrevClose').addEventListener('click', function () { closeSheet($('#capPrevSheet')); });
+  $('#capShare').addEventListener('click', function () {
+    if (!capPrev) return;
+    try {
+      var m = /^data:image\/png;base64,(.*)$/.exec(capPrev.dataUrl);
+      var bin = atob(m[1]);
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      var file = new File([new Blob([arr], { type: 'image/png' })], capPrev.filename, { type: 'image/png' });
+      if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: '교대근무표', text: '교대근무표 ' + capPrev.y + '. ' + pad2(capPrev.m) })
+          .then(function () { toastMsg('공유 창을 열었어요'); })
+          .catch(function () {});
+      } else {
+        toastMsg('이 브라우저는 이미지 공유를 지원하지 않아요. 「PNG 저장」을 눌러 주세요.');
+      }
+    } catch (e) {
+      toastMsg('공유를 열지 못했어요. 「PNG 저장」을 눌러 주세요.');
+    }
+  });
+  $('#capSave').addEventListener('click', function () {
+    if (!capPrev) return;
+    try {
+      var a = document.createElement('a');
+      a.href = capPrev.dataUrl;
+      a.download = capPrev.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      toastMsg('PNG 파일로 저장했어요');
+    } catch (e) { toastMsg('저장하지 못했어요'); }
+  });
+
+  /* ---------- 요약 글(링크로 보내기) ---------- */
+  function summaryText() {
+    var c = countShifts(view.y, view.m);
+    var name = (read('sc.ocr.name') || '').trim();
+    var head = '[' + view.y + '년 ' + view.m + '월 교대근무표' + (name ? ' · ' + name : '') + ']';
+    var line = '주 ' + c['주'] + ' · 야 ' + c['야'] + ' · 비 ' + c['비'] + (c['휴'] ? ' · 휴 ' + c['휴'] : '');
+    return head + '\n' + line + '\n\n앱에서 달력 보기: ' + APP_URL;
+  }
+  function copyText(text) {
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toastMsg('공유할 글을 복사했어요');
+      } catch (e) { toastMsg('복사하지 못했어요'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(function () { toastMsg('공유할 글을 복사했어요'); })
+        .catch(fallback);
+    } else fallback();
+  }
+  function shareSummary() {
+    var text = summaryText();
+    window.__lastShareText = text;
+    var native = shareNative();
+    if (native) {
+      shareNativeCall('shareText', { title: '교대근무표', text: text })
+        .then(function () { toastMsg('공유 창을 열었어요'); })
+        .catch(function () { copyText(text); });
+      return;
+    }
+    if (navigator.share) {
+      try {
+        navigator.share({ title: '교대근무표', text: text }).catch(function () {});
+        return;
+      } catch (e) {}
+    }
+    copyText(text);
+  }
+
+  /* ---------- 동료 근무표 UI ---------- */
+  var colSel = { cycle: '주주야비', code: '주' };
+  function renderColForm() {
+    var box = $('#colPatterns');
+    if (box) {
+      box.innerHTML = PATTERNS.filter(function (p) { return p.cycle; }).map(function (p) {
+        var seq = p.cycle.split('').map(function (ch) { return '<i class="c-' + ch + '">' + ch + '</i>'; }).join('');
+        return '<button type="button" class="' + (p.cycle === colSel.cycle ? 'on' : '') + '" data-colcycle="' + p.cycle + '">' +
+          '<span class="pn">' + esc(p.name) + '</span><span class="pc-seq">' + seq + '</span></button>';
+      }).join('');
+    }
+    var cb = $('#colCodes');
+    if (cb) {
+      cb.innerHTML = CODES.map(function (c) {
+        return '<button type="button" class="chipbtn' + (colSel.code === c ? ' on' : '') + '" data-colcode="' + c + '">' +
+          c + '<small>' + CODE_NAME[c] + '</small></button>';
+      }).join('');
+    }
+  }
+  function openColleagueSheet() {
+    colSel.cycle = '주주야비'; colSel.code = '주';
+    $('#colName').value = '';
+    $('#colStart').value = today;
+    renderColForm();
+    openSheet($('#colleagueSheet'));
+    setTimeout(function () { try { $('#colName').focus(); } catch (e) {} }, 280);
+  }
+  $('#colAddBtn').addEventListener('click', openColleagueSheet);
+  $('#colClose').addEventListener('click', function () { closeSheet($('#colleagueSheet')); });
+  $('#colPickAdd').addEventListener('click', function () { closeSheet($('#colPickSheet')); openColleagueSheet(); });
+  $('#colPickClose').addEventListener('click', function () { closeSheet($('#colPickSheet')); });
+  $('#colleagueSheet').addEventListener('click', function (ev) {
+    var pat = ev.target.closest ? ev.target.closest('[data-colcycle]') : null;
+    if (pat) { colSel.cycle = pat.getAttribute('data-colcycle'); renderColForm(); return; }
+    var chip = ev.target.closest ? ev.target.closest('[data-colcode]') : null;
+    if (chip) { colSel.code = chip.getAttribute('data-colcode'); renderColForm(); return; }
+  });
+  $('#colSave').addEventListener('click', function () {
+    var name = String($('#colName').value || '').trim();
+    if (!name) { toastMsg('동료 이름을 넣어 주세요'); try { $('#colName').focus(); } catch (e) {} return; }
+    var start = $('#colStart').value || today;
+    colleagues.push({
+      id: 'c' + Date.now(), name: name.slice(0, 12), cycle: colSel.cycle, start: start,
+      offset: Math.max(0, colSel.cycle.indexOf(colSel.code))
+    });
+    saveColleagues();
+    renderTeamTab();
+    closeSheet($('#colleagueSheet'));
+    toastMsg('「' + name + '」 근무표를 추가했어요');
+  });
+  function renderColPick() {
+    var box = $('#colPickList');
+    if (!box) return;
+    if (!colleagues.length) {
+      box.innerHTML = '<div class="coempty">저장한 동료 근무표가 없어요. 아래 「＋ 동료 근무표 추가」로 먼저 이름과 패턴을 넣어 주세요.</div>';
+      return;
+    }
+    box.innerHTML = colleagues.map(function (c) {
+      var seq = c.cycle.split('').map(function (ch) { return '<i class="c-' + ch + '">' + ch + '</i>'; }).join('');
+      return '<div class="coitem"><div class="ci"><b>' + esc(c.name) + '</b><span>' + esc(cycleNameOf(c.cycle)) + '</span></div>' +
+        '<span class="co-seq" aria-hidden="true">' + seq + '</span>' +
+        '<button type="button" class="cobtn blue" data-colpick="' + esc(c.id) + '">캡쳐</button></div>';
+    }).join('');
+  }
+  $('#capTeamBtn').addEventListener('click', function () {
+    if (!colleagues.length) {
+      closeSheet($('#capSheet'));
+      openColleagueSheet();
+      toastMsg('먼저 동료 근무표를 추가해 주세요');
+      return;
+    }
+    closeSheet($('#capSheet'));
+    renderColPick();
+    openSheet($('#colPickSheet'));
+  });
+  $('#colPickSheet').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-colpick]') : null;
+    if (!b) return;
+    var col = findColleague(b.getAttribute('data-colpick'));
+    if (col) doCaptureColleague(col);
+  });
+  var delArmTimer = null;
+  $('#teamList').addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || typeof t.closest !== 'function') return;
+    var capBtn = t.closest('[data-co-cap]');
+    if (capBtn) {
+      var col = findColleague(capBtn.getAttribute('data-co-cap'));
+      if (col) doCaptureColleague(col);
+      return;
+    }
+    var delBtn = t.closest('[data-co-del]');
+    if (delBtn) {
+      if (!delBtn.classList.contains('armed')) {
+        $$('#teamList [data-co-del].armed').forEach(function (x) { x.classList.remove('armed'); x.textContent = '삭제'; });
+        delBtn.classList.add('armed');
+        delBtn.textContent = '정말?';
+        if (delArmTimer) clearTimeout(delArmTimer);
+        delArmTimer = setTimeout(function () {
+          $$('#teamList [data-co-del].armed').forEach(function (x) { x.classList.remove('armed'); x.textContent = '삭제'; });
+        }, 3500);
+        return;
+      }
+      var id = delBtn.getAttribute('data-co-del');
+      colleagues = colleagues.filter(function (c) { return c.id !== id; });
+      saveColleagues();
+      renderTeamTab();
+      toastMsg('동료 근무표를 지웠어요');
+    }
+  });
+
 
   /* =========================================================
      📷 사진으로 근무표 채우기 (v1.4.1)
@@ -2964,20 +4718,24 @@
     }
   };
 
+  /* ---------- 사진 OCR 화면을 여는 버튼 (플로팅 · 메뉴) ----------
+     bindOcr 안의 #ocrOpen 은 이제 없으므로, 여기서 연다. (ocrOpenScreen 은 위 OCR 블록의 함수) */
+  $('#fab').addEventListener('click', function () { ocrOpenScreen(); });
+  $('#menuOcr').addEventListener('click', fromMenu(function () { ocrOpenScreen(); }));
+
   /* ---------- 시작 ---------- */
   loadCfg();
+  applyTheme(read('sc.theme') || 'light');
   applyColors();
   renderColorRows();
   paintColorBits();
   renderAll();
   renderTodos();
+  renderTeamTab();
+  renderToolsTab();
+  renderMemoTab();
   if (read('sc.seen') !== '1') showOnboard();
   else setTimeout(function () { showInstallHint(); }, 1200);
-
-  if (widgetNative()) {
-    var wn = $('#widgetNote');
-    if (wn) wn.style.display = 'block';
-  }
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
