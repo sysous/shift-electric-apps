@@ -1,23 +1,50 @@
 {
   "name": "교회 다이어리",
   "short_name": "교회 다이어리",
-  "description": "주일 설교 노트, 말씀 QT·감사·기도제목, 할 일 To-Do 체크리스트, 성경 66권 1,189장 통독표, 2027 절기·공휴일 달력. 홈 화면 위젯과 카카오톡 공유까지. 100% 오프라인, 광고 없음, 기록은 기기 안에만 저장됩니다.",
+  "description": "주일 설교 노트, 말씀 QT·감사·기도제목, 할 일 To-Do 체크리스트, 성경 66권 1,189장 통독표, 2027 절기·공휴일 달력. 홈 화면 위젯과 공유하기까지. 100% 오프라인, 광고 없음, 기록은 기기 안에만 저장됩니다.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
-  "background_color": "#f5efe0",
-  "theme_color": "#12233d",
+  "background_color": "#FAF9F6",
+  "theme_color": "#1F4D3F",
   "lang": "ko",
   "dir": "ltr",
-  "categories": ["books", "lifestyle", "productivity"],
+  "categories": [
+    "books",
+    "lifestyle",
+    "productivity"
+  ],
   "prefer_related_applications": false,
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -7,7 +7,10 @@
   이 스크립트는 화면(HTML)과 무관하게 localStorage 만 읽어서 같은 값을 네이티브로 보내므로,
   어떤 화면이 떠 있든 위젯이 채워진다. (index.html 의 widgetPayload() 와 같은 내용)
 
-  계산은 index.html 의 widgetPayload() 와 같게 맞춘다 — 위젯과 앱 숫자가 어긋나면 안 된다.
+  v1.2.0 — 저장 구조가 바뀌었다.
+   · v1.1.0: 할 일 cd.todos 배열, 기도 cd.prayers 배열, 통독 cd.read 객체 하나
+   · v1.2.0: 할 일 cd.todo.<id>, 기도 cd.prayer.<id>, 통독 cd.read.<책번호>
+  두 구조를 모두 읽도록 아래에서 처리한다. 계산은 index.html 의 widgetPayload() 와 같게 맞춘다.
 */
 (function () {
   'use strict';
@@ -42,29 +45,55 @@
     if (!dday) {
       if (today < '2027-01-01') {
         var d0 = new Date(today + 'T12:00:00'), d1 = new Date('2027-01-01T12:00:00');
-        dday = '2027 D-' + Math.round((d1 - d0) / 86400000);
+        dday = '2027년 새해까지 D-' + Math.round((d1 - d0) / 86400000);
       } else if (today <= '2027-12-31') {
         var s = new Date('2027-01-01T12:00:00'), t = new Date(today + 'T12:00:00');
-        dday = '2027 · ' + (Math.round((t - s) / 86400000) + 1) + '일째';
+        dday = '2027년 · ' + (Math.round((t - s) / 86400000) + 1) + '일째 / 365일';
       } else dday = '2027 교회 다이어리';
     }
 
-    var todosRaw = getJSON('todos', []);
+    function todoItem(x) {
+      if (!x || typeof x !== 'object' || x.done) return null;
+      var txt = String(x.text || '').trim();
+      if (!txt) return null;
+      return {
+        text: txt,
+        cat: String(x.cat || '일상'),
+        imp: !!x.imp,
+        date: /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') ? x.date : '',
+        created: String(x.createdAt || '')
+      };
+    }
     var open = [];
-    if (Array.isArray(todosRaw)) {
-      for (var i = 0; i < todosRaw.length && open.length < 60; i++) {
-        var x = todosRaw[i];
-        if (!x || typeof x !== 'object' || x.done) continue;
-        var txt = String(x.text || '').trim();
-        if (!txt) continue;
-        open.push({
-          text: txt,
-          cat: String(x.cat || '일상'),
-          imp: !!x.imp,
-          date: /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') ? x.date : ''
-        });
+    /* v1.2.0 — 항목별 키 cd.todo.<id> */
+    try {
+      var tpre = K + 'todo.';
+      for (var li = 0; li < localStorage.length && open.length < 60; li++) {
+        var lk = localStorage.key(li);
+        if (!lk || lk.indexOf(tpre) !== 0) continue;
+        var tx = null;
+        try { tx = JSON.parse(localStorage.getItem(lk)); } catch (e2) { tx = null; }
+        var it = todoItem(tx);
+        if (it) open.push(it);
+      }
+    } catch (e) {}
+    /* v1.1.0 이하 — cd.todos 배열 */
+    if (!open.length) {
+      var todosRaw = getJSON('todos', []);
+      if (Array.isArray(todosRaw)) {
+        for (var i = 0; i < todosRaw.length && open.length < 60; i++) {
+          var it2 = todoItem(todosRaw[i]);
+          if (it2) open.push(it2);
+        }
       }
     }
+    /* index.html 의 sortTodos 와 같은 순서: 중요 → 날짜 빠른 순 → 최근 작성 */
+    open.sort(function (a, b) {
+      if (!!a.imp !== !!b.imp) return a.imp ? -1 : 1;
+      if (a.date !== b.date) { if (!a.date) return 1; if (!b.date) return -1; return a.date < b.date ? -1 : 1; }
+      return String(b.created || '').localeCompare(String(a.created || ''));
+    });
+    open = open.slice(0, 60).map(function (x) { return { text: x.text, cat: x.cat, imp: x.imp, date: x.date }; });
 
     var qt = getJSON('qt.' + today, {}) || {};
     var read = getJSON('read', {}) || {};
@@ -73,6 +102,19 @@
       Object.keys(read).forEach(function (k) {
         if (Array.isArray(read[k])) readN += read[k].length;
       });
+    }
+    /* v1.2.0 — 책별 키 cd.read.<책번호> */
+    if (!readN) {
+      try {
+        var rpre = K + 'read.';
+        for (var ri = 0; ri < localStorage.length; ri++) {
+          var rk = localStorage.key(ri);
+          if (!rk || rk.indexOf(rpre) !== 0) continue;
+          var rv = null;
+          try { rv = JSON.parse(localStorage.getItem(rk)); } catch (e3) { rv = null; }
+          if (Array.isArray(rv)) readN += rv.length;
+        }
+      } catch (e) {}
     }
 
     var payload = JSON.stringify({
