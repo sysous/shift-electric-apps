@@ -819,13 +819,13 @@ def team_week_layout():
 def team_month_layout(blocks=4):
     out = [HEAD,
            '<!-- 9. 동료 한달 위젯 (4×4) — A·B·C·D조 × 주 단위 달력 · v1.3.2 글자 확대 -->\n',
-           root(None, '\n    android:paddingStart="7dp"'
-                      '\n    android:paddingLeft="7dp"'
-                      '\n    android:paddingEnd="7dp"'
-                      '\n    android:paddingRight="7dp"'
+           root(None, '\n    android:paddingStart="5dp"'
+                      '\n    android:paddingLeft="5dp"'
+                      '\n    android:paddingEnd="5dp"'
+                      '\n    android:paddingRight="5dp"'
                       '\n    android:paddingTop="4dp"'
                       '\n    android:paddingBottom="6dp"')]
-    out.append('\n' + header_hero('tm', '22sp', '28dp', '5dp', '28sp', '44dp', '44dp'))
+    out.append('\n' + header_hero('tm', '22sp', '26dp', '5dp', '28sp', '44dp', '44dp'))
     for b in range(blocks):
         mt = "2dp" if b == 0 else "5dp"
         out.append('\n    <LinearLayout\n'
@@ -1213,7 +1213,7 @@ def ids_java():
 
 FILES = {
     os.path.join(LAYOUT, "widget_month.xml"):
-        month_layout("wm", "13sp", "22dp", "12sp", "주", "6dp", "26sp", "28dp", "4dp",
+        month_layout("wm", "13sp", "22dp", "12sp", "주", "4dp", "26sp", "26dp", "4dp",
                      "11.5sp", "30sp", "7.5sp", dot_size="9sp", head_h="44dp", pad_top="0dp",
                      cell_margin="0.5dp", chev_w="44dp"),
     os.path.join(LAYOUT, "widget_month_small.xml"):

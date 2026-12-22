@@ -7,10 +7,10 @@
     android:layout_height="match_parent"
     android:background="@drawable/w_card"
     android:orientation="vertical"
-    android:paddingStart="7dp"
-    android:paddingLeft="7dp"
-    android:paddingEnd="7dp"
-    android:paddingRight="7dp"
+    android:paddingStart="5dp"
+    android:paddingLeft="5dp"
+    android:paddingEnd="5dp"
+    android:paddingRight="5dp"
     android:paddingTop="4dp"
     android:paddingBottom="6dp">
 
@@ -21,8 +21,8 @@
             android:orientation="horizontal">
         <ImageView
             android:id="@+id/tm_cfg"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
             android:background="@drawable/w_tap"
             android:padding="5dp"
             android:scaleType="fitCenter"
@@ -73,8 +73,8 @@
         </LinearLayout>
         <ImageView
             android:id="@+id/tm_refresh"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
             android:background="@drawable/w_tap"
             android:padding="5dp"
             android:scaleType="fitCenter"
