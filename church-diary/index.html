@@ -140,6 +140,7 @@
   .btn.danger-ghost{background:transparent; border:1px solid var(--line); color:var(--danger-text)}
   .btn.block{display:flex; width:100%}
   .btn.icon-only{width:46px; padding:0; flex:0 0 auto}
+  a.btn{text-decoration:none}
   .btn.sm{min-height:44px; padding:0 14px; font-size:13px}
   .iconbtn{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; border-radius:14px; background:var(--fill); color:var(--ink-2)}
   .iconbtn.ghost{background:transparent}
@@ -1579,7 +1580,8 @@ function settingsHtml(){
       '<button type="button" class="btn block" data-act="widget-help">' + ic('today') + '위젯 놓는 방법 보기 (안드로이드)</button>' +
       '<button type="button" class="btn block" data-act="widget-sync">' + ic('refresh') + '위젯 지금 새로고침</button>' +
     '</div><p class="hint">홈 화면 위젯 2종 — 「오늘·할 일」(4×2)과 「말씀·일독 요약」(4×1). 안드로이드 앱에서 홈 화면을 길게 누르고 「위젯 → 교회 다이어리」를 고르세요. 기록을 저장하면 위젯이 자동으로 새로 그려지고, 공유하기는 카카오톡 등 원하는 앱으로 바로 보낼 수 있어요.</p></div>' +
-    '<div class="set-block"><h3>안내</h3><p class="hint" style="margin-top:0">교회 다이어리 v' + VERSION + ' · 100% 오프라인 · 광고 없음 · 회원가입 없음<br>성경 본문은 수록하지 않아요. 본문은 사용자가 직접 적습니다.</p></div>' +
+    '<div class="set-block"><h3>안내</h3><p class="hint" style="margin-top:0">교회 다이어리 v' + VERSION + ' · 100% 오프라인 · 광고 없음 · 회원가입 없음<br>성경 본문은 수록하지 않아요. 본문은 사용자가 직접 적습니다.</p>' +
+      '<div class="btn-col" style="margin-top:8px"><a class="btn block" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></div></div>' +
     '<div class="set-block"><button type="button" class="btn danger-ghost block" data-act="reset-all">모든 기록 지우기</button></div>';
 }
 
