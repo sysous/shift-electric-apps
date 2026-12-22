@@ -12,10 +12,10 @@ import org.json.JSONObject;
  * 앱(설정 → 근무 색)이 ShiftWidget.sync 로 보내는 payload 안에 colors 가 들어 있다.
  *
  *   "colors": {
- *     "D": {"bg": "#FFD600", "fg": "#111827"},   주 — 원 배경 + 원 안 글자색
- *     "N": {"bg": "#33353A", "fg": "#FFFFFF"},   야
- *     "O": {"fg": "#EA580C"},                    비 — 글자색만(원 없음)
- *     "H": {"fg": "#64748B"}                     휴
+ *     "D": {"bg": "#E9A23B", "fg": "#111827"},   주 — 원 배경 + 원 안 글자색 (v1.5.1 앰버)
+ *     "N": {"bg": "#263547", "fg": "#FFFFFF"},   야 — 네이비-슬레이트
+ *     "O": {"fg": "#0F766E"},                    비 — 딥 틸 글자색
+ *     "H": {"fg": "#64748B"}                     휴 — 슬레이트
  *   }
  *
  * 예전 앱(1.2.0 이하)이나 자산 스크립트(widget-sync.js)는 {"D":"#FFD600", …} 처럼
@@ -29,13 +29,14 @@ final class ShiftColors {
 
     static final String KEY = "colors";
 
-    /* 앱의 기본값과 같은 색 (설정에서 아무것도 고르지 않았을 때) */
-    static final int DEFAULT_DAY_DISC = 0xFFFFD600;   // 주 #FFD600
+    /* 앱 v1.5.1 새 브랜드 톤과 같은 기본값 (딥 틸 / 앰버 / 네이비-슬레이트)
+       — 설정에서 아무것도 고르지 않았을 때 위젯이 쓰는 색. 모양·치수는 그대로. */
+    static final int DEFAULT_DAY_DISC = 0xFFE9A23B;   // 주 앰버 (#E9A23B)
     static final int DEFAULT_DAY_INK = 0xFF111827;
-    static final int DEFAULT_NIGHT_DISC = 0xFF33353A; // 야 #33353A
+    static final int DEFAULT_NIGHT_DISC = 0xFF263547; // 야 네이비-슬레이트 (#263547)
     static final int DEFAULT_NIGHT_INK = 0xFFFFFFFF;
-    static final int DEFAULT_OFF_INK = 0xFFEA580C;    // 비 #EA580C
-    static final int DEFAULT_REST_INK = 0xFF64748B;   // 휴 #64748B
+    static final int DEFAULT_OFF_INK = 0xFF0F766E;    // 비 딥 틸 (#0F766E)
+    static final int DEFAULT_REST_INK = 0xFF64748B;   // 휴 슬레이트 (#64748B)
 
     private static final int WHITE = 0xFFFFFFFF;
 

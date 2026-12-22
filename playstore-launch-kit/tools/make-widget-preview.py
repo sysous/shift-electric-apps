@@ -153,9 +153,9 @@ def _ink_on_light(rgb):
 
 SHIFT = {
     # code: (원 배경 or None, 글자색)
-    "주": (_rgb("#FFD600"), _contrast_text(_rgb("#FFD600"))),
-    "야": (_rgb("#33353A"), _contrast_text(_rgb("#33353A"))),
-    "비": (None, _ink_on_light(_rgb("#EA580C"))),
+    "주": (_rgb("#E9A23B"), _contrast_text(_rgb("#E9A23B"))),
+    "야": (_rgb("#263547"), _contrast_text(_rgb("#263547"))),
+    "비": (None, _ink_on_light(_rgb("#0F766E"))),
     "휴": (None, _ink_on_light(_rgb("#64748B"))),
 }
 

@@ -50,7 +50,7 @@ def main():
         print('== 첫 실행')
         ok(page.is_visible('#onboard'), '첫 실행에 온보딩이 뜬다')
         ok(page.inner_text('#nextOffDate').find('패턴을 설정') >= 0, '패턴 없을 때 안내 문구')
-        ok(page.inner_text('#ymText') == page.inner_text('#ymText') and '. ' in page.inner_text('#ymText'), 'v1.5.0 헤더 연월 표시 (%s)' % page.inner_text('#ymText'))
+        ok('년 ' in page.inner_text('#ymText') and page.inner_text('#ymText').endswith('월'), 'v1.5.1 헤더 연월 표시 (%s)' % page.inner_text('#ymText'))
 
         print('== 패턴 적용 (주·주·야·비, 2026-12-01, 주)')
         page.fill('#obStart', '2026-12-01')
@@ -86,20 +86,20 @@ def main():
         dec_stats = stats
         page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': -90, 'dy': 4})
         page.wait_for_timeout(200)
-        ok(page.inner_text('#ymText') == '2027. 01' and page.inner_text('#monthLabel') == '1월',
+        ok(page.inner_text('#ymText') == '2027년 1월' and page.inner_text('#monthLabel') == '1월',
            '달력 왼쪽 스와이프 → 다음 달 2027년 1월 (%s)' % page.inner_text('#ymText'))
-        ok(page.inner_text('#mpTitle') == '2027. 01', '달 선택 표시 2027. 01 (%s)' % page.inner_text('#mpTitle'))
+        ok(page.inner_text('#mpTitle') == '2027년 1월', '달 선택 표시 2027년 1월 (%s)' % page.inner_text('#mpTitle'))
         ok(page.locator('#grid .day[data-key="2027-01-01"]').count() == 1, '그리드가 2027년 1월로 바뀜')
         ok(page.inner_text('#stats').replace('\n', ' ') != dec_stats, '일수 요약도 1월 값으로 바뀜')
         page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2027-01-15"]', 'dx': 90, 'dy': 0})
         page.wait_for_timeout(200)
-        ok(page.inner_text('#ymText') == '2026. 12' and
+        ok(page.inner_text('#ymText') == '2026년 12월' and
            page.inner_text('#stats').replace('\n', ' ') == dec_stats, '달력 오른쪽 스와이프 → 12월로 복귀(요약 포함)')
         page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': 0, 'dy': -160})
         page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': -90, 'dy': 80})
         page.evaluate(swipe_js, {'sel': '#grid .day[data-key="2026-12-15"]', 'dx': -20, 'dy': 0})
         page.wait_for_timeout(200)
-        ok(page.inner_text('#ymText') == '2026. 12', '세로·대각선·짧은 이동은 달을 바꾸지 않음')
+        ok(page.inner_text('#ymText') == '2026년 12월', '세로·대각선·짧은 이동은 달을 바꾸지 않음')
 
         print('== 새로고침 후 유지')
         page.reload(wait_until='load')

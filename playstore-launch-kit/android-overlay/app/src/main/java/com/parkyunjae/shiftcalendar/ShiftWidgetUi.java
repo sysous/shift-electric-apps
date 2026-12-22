@@ -647,10 +647,10 @@ final class ShiftWidgetUi {
             p.text = 0xFFF3F5F7;
             p.dim = 0xFF9BA4AF;
             p.none = 0xFF6B7280;
-            p.sun = 0xFFFF7A6B;
-            p.sat = 0xFF7FA9F5;
-            p.holiday = 0xFFFF8A75;
-            p.dot = 0xFFFBBF24;
+            p.sun = 0xFFFF8A9A;
+            p.sat = 0xFF5ECFC0;
+            p.holiday = 0xFFFF8FA3;
+            p.dot = 0xFF2DD4BF;
             p.icon = 0xFFC9D0D8;
             p.outText = ShiftColors.withAlpha(0xFFF3F5F7, 90);
             p.outOff = ShiftColors.withAlpha(0xFFF3F5F7, 80);

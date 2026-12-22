@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>주·야·비 교대근무표</title>
 <meta name="description" content="3교대·4조 2교대 패턴을 5초에 넣고 다음 비번까지 남은 날을 한눈에 보는 교대근무 달력. 폰에 설치하면 인터넷 없이도 열립니다.">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0C0F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1114" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
@@ -1237,18 +1237,438 @@
   /* reinstall card 안내 색 */
   .install{box-shadow:var(--shadow)}
 
+  /* =========================================================
+     v1.5.1 — 독자 디자인 시스템 「슬레이트 틸 & 라운드 에디토리얼 칩」
+     레퍼런스 앱(오늘근무)과 겹치는 요소를 모두 걷어낸다.
+       · 노란 원 + 차콜 원 + 붉은 맨글자 배지 → 통일된 둥근 사각 칩(주/야/비/휴)
+       · 로열 블루 FAB·인디케이터 바·캡슐 버튼 → 딥 틸(#0F766E) 라운드 사각 버튼
+       · 순백 무테두리 그리드 + '2026. 12' + 핑크 가로 리본 → 쿨 오프화이트(#F4F6F8) +
+         둥근 흰색 달력 카드(20px) + '2026년 12월' + 코랄 점 공휴일
+     ========================================================= */
+  :root, :root[data-theme="light"]{
+    --bg:#F4F6F8;
+    --surface:#FFFFFF;
+    --surface-2:#F7F9FB;
+    --fill:#EDF1F5;
+    --line:#E3E8EF;
+    --line-2:#D3DBE4;
+    --ink:#0F172A;
+    --ink-2:#51606F;
+    --ink-3:#8B98A7;
+    --grid:#E9EEF3;
+    --out-bg:#F8FAFC;
+    --out-tx:#BCC6D1;
+    --teal:#0F766E;
+    --teal-2:#115E59;
+    --teal-ink:#FFFFFF;
+    --teal-soft:#D5F0EB;
+    --teal-mist:#F0FDFA;
+    --teal-line:#9AD3C9;
+    --hbtn-bg:#EDF2F7;
+    --hbtn-tx:#334155;
+    --blue:#0F766E; --blue-2:#115E59; --blue-bg:#E6F4F1;
+    --sky:#0F766E; --sky-bg:#E6F4F1; --sky-tx:#115E59;
+    --indigo:#0F766E; --indigo-bg:#E6F4F1; --indigo-tx:#115E59;
+    --sun:#B83A52;
+    --sat:#0F766E;
+    --hol-tx:#BE123C;
+    --hol-dot:#FB7185;
+    --coral:#E11D48; --coral-bg:#FDE8EC; --coral-tx:#BE123C;
+    --tab-bg:#FFFFFF;
+    --tab-off:#7C8998;
+    --tab-in:#0F766E;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -22px rgba(15,23,42,.20);
+    --shadow-lg:0 2px 4px rgba(15,23,42,.05), 0 24px 48px -28px rgba(15,23,42,.28);
+    /* 기본 근무 칩 토큰 — 사용자가 고른 색이 있으면 JS 가 이 변수를 덮어쓴다 */
+    --scD:#E9A23B; --scD-tx:#9A4E00; --scD-bg:#FFF1DC; --scD-bd:#F5D3A1;
+    --scN:#263547; --scN-tx:#FFFFFF; --scN-bg:#263547; --scN-bd:#263547;
+    --scO:#0F766E; --scO-tx:#0F766E; --scO-bg:#E6F4F1; --scO-bd:#C8E6DF; --scO-ink:#0F766E;
+    --scH:#64748B; --scH-tx:#475569; --scH-bg:#F1F5F9; --scH-bd:#E1E8F0; --scH-ink:#475569;
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A1114;
+    --surface:#11191D;
+    --surface-2:#0E1519;
+    --fill:#18232A;
+    --line:#20303A;
+    --line-2:#2C3F4B;
+    --ink:#EAF2F2;
+    --ink-2:#9FB0B7;
+    --ink-3:#6F828C;
+    --grid:#1C2A33;
+    --out-bg:#0D1418;
+    --out-tx:#3C4B56;
+    --teal:#2DD4BF;
+    --teal-2:#5EEAD4;
+    --teal-ink:#06211E;
+    --teal-soft:#123833;
+    --teal-mist:#0E2B28;
+    --teal-line:#1E5A52;
+    --hbtn-bg:#1A262E;
+    --hbtn-tx:#C7D5DB;
+    --blue:#0F766E; --blue-2:#5EEAD4; --blue-bg:#0E2E2A;
+    --sky:#2DD4BF; --sky-bg:#0F2E2A; --sky-tx:#5EEAD4;
+    --indigo:#2DD4BF; --indigo-bg:#0F2E2A; --indigo-tx:#5EEAD4;
+    --sun:#FF8A9A;
+    --sat:#5ECFC0;
+    --hol-tx:#FF8FA3;
+    --hol-dot:#FB7185;
+    --coral:#FF8A9A; --coral-bg:#3A1C24; --coral-tx:#FFA3B0;
+    --tab-bg:#11191D;
+    --tab-off:#708390;
+    --tab-in:#5EEAD4;
+    --shadow:0 1px 0 rgba(255,255,255,.03), 0 18px 36px -28px rgba(0,0,0,.9);
+    --shadow-lg:0 1px 0 rgba(255,255,255,.04), 0 30px 60px -34px rgba(0,0,0,1);
+    --scD:#E9A23B; --scD-tx:#FFDFA8; --scD-bg:#3A2B13; --scD-bd:#5C451F;
+    --scN:#8FA8C4; --scN-tx:#DCE7F5; --scN-bg:#1B2A3C; --scN-bd:#2E445C;
+    --scO:#2DD4BF; --scO-tx:#6EE7D8; --scO-bg:#0E2E2A; --scO-bd:#1D4B45; --scO-ink:#6EE7D8;
+    --scH:#94A3B8; --scH-tx:#A8B6C6; --scH-bg:#1C2531; --scH-bd:#2B3846; --scH-ink:#A8B6C6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root[data-theme="system"]{
+      --bg:#0A1114; --surface:#11191D; --surface-2:#0E1519; --fill:#18232A;
+      --line:#20303A; --line-2:#2C3F4B; --ink:#EAF2F2; --ink-2:#9FB0B7; --ink-3:#6F828C;
+      --grid:#1C2A33; --out-bg:#0D1418; --out-tx:#3C4B56;
+      --teal:#2DD4BF; --teal-2:#5EEAD4; --teal-ink:#06211E; --teal-soft:#123833; --teal-mist:#0E2B28; --teal-line:#1E5A52;
+      --hbtn-bg:#1A262E; --hbtn-tx:#C7D5DB;
+      --blue:#0F766E; --blue-2:#5EEAD4; --blue-bg:#0E2E2A;
+      --sky:#2DD4BF; --sky-bg:#0F2E2A; --sky-tx:#5EEAD4;
+      --indigo:#2DD4BF; --indigo-bg:#0F2E2A; --indigo-tx:#5EEAD4;
+      --sun:#FF8A9A; --sat:#5ECFC0; --hol-tx:#FF8FA3; --hol-dot:#FB7185;
+      --coral:#FF8A9A; --coral-bg:#3A1C24; --coral-tx:#FFA3B0;
+      --tab-bg:#11191D; --tab-off:#708390; --tab-in:#5EEAD4;
+      --scD:#E9A23B; --scD-tx:#FFDFA8; --scD-bg:#3A2B13; --scD-bd:#5C451F;
+      --scN:#8FA8C4; --scN-tx:#DCE7F5; --scN-bg:#1B2A3C; --scN-bd:#2E445C;
+      --scO:#2DD4BF; --scO-tx:#6EE7D8; --scO-bg:#0E2E2A; --scO-bd:#1D4B45; --scO-ink:#6EE7D8;
+      --scH:#94A3B8; --scH-tx:#A8B6C6; --scH-bg:#1C2531; --scH-bd:#2B3846; --scH-ink:#A8B6C6;
+    }
+  }
+
+  html, body{background:var(--bg)}
+  .app{background:var(--bg)}
+  .screen{background:var(--bg)}
+
+  /* ---------- 헤더 : ≡ · 2026년 12월 · 메모/공유/요약 ---------- */
+  .hdr{padding:max(8px, env(safe-area-inset-top)) 14px 8px 14px; gap:2px; background:var(--bg)}
+  .hbtn{width:40px; height:40px; border-radius:12px; background:var(--hbtn-bg); color:var(--hbtn-tx)}
+  .hbtn:active{background:var(--teal-soft); color:var(--teal-2)}
+  .hdr-r{gap:6px}
+  .ym{padding:4px 8px; gap:5px}
+  .ym-t{font-size:22px; font-weight:800; letter-spacing:-.045em; color:var(--ink)}
+  .ym-caret{width:14px; height:14px; color:var(--teal)}
+
+  /* ---------- 달력 : 쿨 오프화이트 위 둥근 흰색 카드(20px) ---------- */
+  #scrCal{padding:2px 12px 10px; background:var(--bg)}
+  .cal{
+    background:var(--surface);
+    border:1px solid var(--line); border-radius:20px;
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .wdays{padding:12px 6px 8px; background:var(--surface)}
+  .wdays span{font-size:11px; font-weight:800; letter-spacing:.02em; color:var(--ink-3)}
+  .wdays span.sun{color:var(--sun)}
+  .wdays span.sat{color:var(--sat)}
+  .grid{border-top:1px solid var(--grid); background:var(--surface)}
+  .day, .day[data-code]{
+    background:var(--surface); border-right:1px solid var(--grid); border-bottom:1px solid var(--grid);
+  }
+  .day:nth-child(7n){border-right:0}
+  .day.out, .day.out[data-code]{background:var(--out-bg)}
+  .day:active{background:var(--fill)}
+  .day .bwrap{top:30px; bottom:4px; padding-bottom:4%}
+  .day .dtop{height:30px; padding:6px 7px 0 7px; align-items:flex-start}
+  .day .dnum{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:auto; height:auto; min-width:0; padding:2px 0; border-radius:0; background:transparent;
+    font-size:14px; font-weight:700; letter-spacing:-.02em; line-height:1; color:var(--ink);
+  }
+  .day .dnum.sun{color:var(--sun)}
+  .day .dnum.sat{color:var(--sat)}
+  /* 음력 — 칸 왼쪽 아래 모서리의 은은한 슬레이트 글씨 */
+  .day .lunar{
+    position:absolute; left:7px; bottom:5px; z-index:2; padding:0;
+    font-size:8.5px; font-weight:600; line-height:1; letter-spacing:-.01em; color:var(--ink-3);
+  }
+  .day.out .dnum, .day.out .lunar{color:var(--out-tx)}
+  .day.sel .lunar, .day.today .lunar{color:var(--teal-2); padding:0; right:auto}
+
+  /* 공휴일 — 핑크 리본 대신 작은 코랄 점(날짜 옆) + 간결한 라벨(아래 줄) */
+  .day.hol .dtop{
+    left:0; right:0; top:0; height:36px; padding:6px 5px 0 7px;
+    background:transparent; border-radius:0; gap:3px; justify-content:flex-start;
+    align-items:center; flex-wrap:wrap; align-content:flex-start; row-gap:1px;
+  }
+  .day.hol .dnum, .day.hol .dnum.sun, .day.hol .dnum.sat{color:var(--hol-tx); font-size:13px; padding:0}
+  .day .hdot{display:inline-block; width:5px; height:5px; border-radius:999px; background:var(--hol-dot); flex:none}
+  .day.hol .holname{
+    flex:1 1 100%; min-width:0; font-size:9px; font-weight:800; color:var(--hol-tx);
+    letter-spacing:-.05em; line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .day.hol .holname.long{font-size:8px; letter-spacing:-.08em}
+  .day.hol .bwrap{top:36px}
+  .day.hol.out .dtop{background:transparent}
+  .day.hol.out .holname, .day.hol.out .dnum{color:color-mix(in srgb, var(--hol-tx) 45%, var(--out-bg))}
+  .day.hol.out .hdot{opacity:.4}
+
+  /* 오늘 · 선택한 날 — 민트 틴트(#F0FDFA) + 딥 틸 1.5px 둥근 테두리 + 둥근 틸 날짜 배지 */
+  .day.today, .day.sel, .day.today[data-code], .day.sel[data-code]{
+    background:var(--teal-mist);
+    border-radius:14px;
+    box-shadow:inset 0 0 0 1.5px var(--teal);
+    z-index:3;
+  }
+  .day.today .dnum, .day.today .dnum.sun, .day.today .dnum.sat,
+  .day.sel .dnum, .day.sel .dnum.sun, .day.sel .dnum.sat{
+    background:var(--teal); color:var(--teal-ink); font-weight:800;
+    padding:3px 6px 2px 6px; border-radius:7px; font-size:12.5px;
+  }
+  .day.hol.today .dnum, .day.hol.sel .dnum{
+    color:var(--teal-ink); background:var(--teal); padding:3px 6px 2px 6px; border-radius:7px; font-size:12.5px;
+  }
+  .day.today.sel .dnum, .day.today.sel .dnum.sun, .day.today.sel .dnum.sat{color:var(--teal-ink)}
+  .day.sel .dtop{padding:4px 4px 0 5px}
+  .day.sel .lunar{padding-right:0; color:var(--teal-2)}
+  .day.sel.hol .dtop{left:0; right:0; top:0; height:36px; padding:5px 5px 0 7px; background:transparent; border-radius:0}
+  .day.sel.hol .holname{color:var(--hol-tx); padding-right:0}
+
+  /* 근무 배지 — 원형/맨글자 대신 통일된 둥근 사각 칩 (border-radius 10px) */
+  .day .badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:36px; height:26px; min-width:0; padding:0;
+    border-radius:10px; border:1px solid transparent;
+    font-size:14px; font-weight:800; line-height:1; letter-spacing:-.02em;
+    background:var(--fill); color:var(--ink);
+  }
+  .day .badge.c-주{width:36px; height:26px; border-radius:10px; padding:0; font-size:14px;
+    background:var(--scD-bg); color:var(--scD-tx); border-color:var(--scD-bd)}
+  .day .badge.c-야{width:36px; height:26px; border-radius:10px; padding:0; font-size:14px;
+    background:var(--scN-bg); color:var(--scN-tx); border-color:var(--scN-bd)}
+  .day .badge.c-비{width:36px; height:26px; border-radius:10px; padding:0; font-size:14px;
+    background:var(--scO-bg); color:var(--scO-tx); border-color:var(--scO-bd)}
+  .day .badge.c-휴{width:36px; height:26px; border-radius:10px; padding:0; font-size:14px;
+    background:var(--scH-bg); color:var(--scH-tx); border-color:var(--scH-bd)}
+  .day .badge.c-none{width:28px; height:24px; border-radius:9px; border:1.5px dashed var(--line-2); background:transparent}
+  .day.out .badge{opacity:.36}
+  .day .mdot{background:var(--teal); opacity:.9; right:6px; bottom:6px; width:5px; height:5px}
+
+  /* ---------- 월별 메모 바 : 둥근 카드형 입력 바 ---------- */
+  .mmemo{
+    margin-top:8px; flex:none; min-height:46px; padding:0 12px; gap:10px;
+    border:1px solid var(--line); border-radius:14px;
+    background:var(--surface); box-shadow:0 1px 2px rgba(15,23,42,.04);
+  }
+  .mmemo:active{background:var(--surface-2)}
+  .mmemo svg{box-sizing:border-box; width:28px; height:28px; padding:6px; border-radius:9px; background:var(--teal-mist); color:var(--teal)}
+  .mmemo .mmtxt{color:var(--ink-2)}
+
+  /* ---------- 플로팅 버튼 : 딥 틸 라운드 사각(16px) + 카메라 + '사진' ---------- */
+  .fab{
+    width:auto; height:44px; padding:0 14px 0 11px; border-radius:16px;
+    right:22px; bottom:calc(128px + env(safe-area-inset-bottom));
+    display:inline-flex; align-items:center; gap:6px;
+    background:#0F766E; color:#FFFFFF;
+    box-shadow:0 10px 22px -10px rgba(15,118,110,.62), 0 3px 8px rgba(15,23,42,.12);
+    font-family:var(--sans);
+  }
+  .fab svg{display:block; flex:none}
+  .fab .fl{font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1; white-space:nowrap}
+
+  /* ---------- 하단 탭바 : 아이콘 뒤 연한 틸 캡슐 + 짧은 라벨 ---------- */
+  .tabbar{
+    height:calc(62px + env(safe-area-inset-bottom)); border-top:0;
+    box-shadow:0 -1px 0 var(--line); background:var(--tab-bg);
+  }
+  .tabbar button{
+    min-height:60px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    color:var(--tab-off);
+  }
+  .tabbar button .ico{
+    display:grid; place-items:center; width:46px; height:27px; border-radius:999px;
+    transition:background .14s ease, color .14s ease;
+  }
+  .tabbar button .ico svg{width:22px; height:22px}
+  .tabbar button .tl{font-size:10.5px; font-weight:700; letter-spacing:-.01em; line-height:1.1}
+  .tabbar button.on{color:var(--teal)}
+  .tabbar button.on .ico{background:var(--teal-soft); color:var(--teal-2)}
+  .tabbar button.on::before{display:none}
+  .tabbar button:active .ico{background:var(--teal-soft)}
+
+  /* ---------- 공유 시트 — 딥 틸 히어로 카드 + 2단 카드 ---------- */
+  .share-hero{margin-bottom:10px}
+  .shero{
+    appearance:none; -webkit-appearance:none; cursor:pointer; width:100%;
+    display:flex; align-items:center; gap:13px; padding:16px 14px; border:0; border-radius:18px;
+    background:#0F766E; color:#FFFFFF; text-align:left; font-family:var(--sans);
+    box-shadow:0 14px 26px -18px rgba(15,118,110,.75);
+    transition:transform .1s ease, filter .12s ease;
+  }
+  .shero:active{transform:scale(.988); filter:brightness(.96)}
+  .shero-ico{
+    flex:none; width:44px; height:44px; border-radius:13px; display:grid; place-items:center;
+    background:rgba(255,255,255,.16); color:#FFFFFF;
+  }
+  .shero-t{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+  .shero-kicker{font-size:10px; font-weight:800; letter-spacing:.08em; color:#A7E3DA}
+  .shero-ti{font-size:17px; font-weight:800; letter-spacing:-.025em; line-height:1.2}
+  .shero-sub{font-size:11px; font-weight:500; color:#CDEFEA; line-height:1.4; letter-spacing:-.01em}
+  .shero-arrow{flex:none; font-size:22px; font-weight:700; color:#A7E3DA; line-height:1}
+  .share-2col{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .scard{
+    appearance:none; -webkit-appearance:none; cursor:pointer; text-align:left;
+    display:flex; flex-direction:column; align-items:flex-start; gap:6px;
+    padding:14px 13px 13px; min-height:112px;
+    border:1px solid var(--line); border-radius:16px; background:var(--surface-2);
+    color:var(--ink); font-family:var(--sans);
+    transition:transform .1s ease, border-color .14s ease, background .14s ease;
+  }
+  .scard:active{transform:scale(.985); background:var(--fill)}
+  .scard-ico{
+    width:34px; height:34px; border-radius:11px; display:grid; place-items:center;
+    background:var(--teal-mist); color:var(--teal); border:1px solid var(--teal-line);
+  }
+  .scard b{font-size:14.5px; font-weight:800; letter-spacing:-.02em; line-height:1.25; display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+  .scard small{font-size:10.5px; font-weight:500; color:var(--ink-3); line-height:1.45; letter-spacing:-.01em}
+  .offtag{
+    font-style:normal; font-size:9.5px; font-weight:800; color:var(--teal-2);
+    background:var(--teal-soft); border-radius:999px; padding:2px 6px; letter-spacing:0;
+  }
+
+  /* ---------- 캡쳐 옵션 시트 — 2단 카드(내 근무 / 동료 근무) + 옵션 카드 + 라벨 세그먼트 ---------- */
+  .cap-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:12px}
+  .capcard{
+    appearance:none; -webkit-appearance:none; cursor:pointer; text-align:left;
+    display:flex; flex-direction:column; align-items:flex-start; gap:5px;
+    padding:14px 13px; min-height:112px; border-radius:18px;
+    border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+    font-family:var(--sans); transition:transform .1s ease, filter .12s ease;
+  }
+  .capcard:active{transform:scale(.985)}
+  .capcard .cci{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; flex:none; margin-bottom:2px}
+  .capcard b{font-size:16px; font-weight:800; letter-spacing:-.025em; line-height:1.2}
+  .capcard small{font-size:10.5px; font-weight:600; line-height:1.4; letter-spacing:-.01em}
+  .capcard.me{background:#0F766E; border-color:transparent; color:#FFFFFF;
+    box-shadow:0 12px 24px -16px rgba(15,118,110,.75)}
+  .capcard.me .cci{background:rgba(255,255,255,.16); color:#FFFFFF}
+  .capcard.me b{color:#FFFFFF}
+  .capcard.me small{color:#C9EEE8}
+  .capcard.co{background:var(--teal-mist); border-color:var(--teal-line); color:var(--teal-2)}
+  .capcard.co .cci{background:var(--surface); color:var(--teal); border:1px solid var(--teal-line)}
+  .capcard.co b{color:var(--teal-2)}
+  .capcard.co small{color:var(--teal-2); opacity:.78}
+  .cap-opts{
+    border:1px solid var(--line); border-radius:16px; background:var(--surface-2);
+    padding:2px 14px; margin-bottom:10px;
+  }
+  .cap-opts .caprow{border-bottom:1px solid var(--line)}
+  .cap-opts .caprow:last-child{border-bottom:0}
+  .caprow{padding:10px 0}
+  .caplabel-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    border:1px solid var(--line); border-radius:16px; background:var(--surface-2);
+    padding:12px 14px;
+  }
+  .caplabel-row .cl-t b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .caplabel-row .cl-t small{display:block; margin-top:2px; font-size:10.5px; font-weight:500; color:var(--ink-3)}
+  .cl-seg{display:flex; gap:3px; background:var(--fill); border-radius:12px; padding:3px; flex:none}
+  .cl-seg button{
+    appearance:none; cursor:pointer; border:0; background:transparent; color:var(--ink-2);
+    font-family:var(--sans); font-size:12px; font-weight:800; letter-spacing:-.01em;
+    padding:10px 11px; min-height:44px; border-radius:9px;
+  }
+  .cl-seg button.on{background:var(--teal); color:var(--teal-ink); box-shadow:0 1px 2px rgba(15,23,42,.14)}
+  .ws-note{margin:10px 2px 0; font-size:10.5px; line-height:1.6; color:var(--ink-3); letter-spacing:-.01em}
+
+  /* ---------- 앱 안의 근무 칩 문법 통일 (둥근 사각 + 칩 토큰) ---------- */
+  .optc, .chipdot{border-radius:8px}
+  .opt .dot{width:12px; height:12px; border-radius:4px; background:var(--line-2)}
+  .opt.on[data-code="주"]{color:var(--scD); background:var(--scD-bg); border-color:var(--scD-bd)}
+  .opt.on[data-code="야"]{color:var(--scN); background:var(--scN-bg); border-color:var(--scN-bd)}
+  .opt.on[data-code="비"]{color:var(--scO); background:var(--scO-bg); border-color:var(--scO-bd)}
+  .opt.on[data-code="휴"]{color:var(--scH); background:var(--scH-bg); border-color:var(--scH-bd)}
+  .opt.on[data-code="야"] .nm{color:#FFFFFF}
+  .opt.on[data-code="야"] .sub{color:rgba(255,255,255,.72)}
+  .opt.on[data-code="주"] .nm, .opt.on[data-code="비"] .nm, .opt.on[data-code="휴"] .nm{color:var(--ink)}
+  .opt.on[data-code="주"] .sub, .opt.on[data-code="비"] .sub, .opt.on[data-code="휴"] .sub{color:var(--ink-3)}
+  .opt.on[data-code="야"] .dot{background:#FFFFFF}
+
+  .pc-seq i, .ob-prev .pv i, .coitem .co-seq i, .colpat button .pc-seq i{
+    border-radius:6px; border:1px solid transparent; width:19px; height:19px;
+  }
+  .pc-seq i.c-주, .ob-prev .pv i.c-주, .oc i.b.c-주, .coitem .co-seq i.c-주, .colpat button .pc-seq i.c-주{
+    background:var(--scD-bg); color:var(--scD-tx); border-color:var(--scD-bd);
+  }
+  .pc-seq i.c-야, .ob-prev .pv i.c-야, .oc i.b.c-야, .coitem .co-seq i.c-야, .colpat button .pc-seq i.c-야{
+    background:var(--scN-bg); color:var(--scN-tx); border-color:var(--scN-bd);
+  }
+  .pc-seq i.c-비, .ob-prev .pv i.c-비, .oc i.b.c-비, .coitem .co-seq i.c-비, .colpat button .pc-seq i.c-비{
+    background:var(--scO-bg); color:var(--scO-tx); border-color:var(--scO-bd);
+  }
+  .pc-seq i.c-휴, .ob-prev .pv i.c-휴, .oc i.b.c-휴, .coitem .co-seq i.c-휴, .colpat button .pc-seq i.c-휴{
+    background:var(--scH-bg); color:var(--scH-tx); border-color:var(--scH-bd);
+  }
+  .oc i.b{min-width:26px; height:20px; border-radius:6px; padding:0 5px; border:1px solid transparent}
+  .oc i.b.c-none{border:1px dashed var(--line-2); background:transparent; color:var(--ink-3)}
+
+  .chipbtn.on[data-code="주"]{color:var(--ink); background:var(--scD-bg); border-color:var(--scD-bd)}
+  .chipbtn.on[data-code="야"]{color:#FFFFFF; background:var(--scN-bg); border-color:var(--scN-bd)}
+  .chipbtn.on[data-code="야"] small{color:rgba(255,255,255,.72)}
+  .chipbtn.on[data-code="비"]{color:var(--scO-tx); background:var(--scO-bg); border-color:var(--scO-bd)}
+  .chipbtn.on[data-code="휴"]{color:var(--scH-tx); background:var(--scH-bg); border-color:var(--scH-bd)}
+  .chipbtn.on small{color:var(--ink-2)}
+  .chipbtn.on[data-code="야"] small{color:rgba(255,255,255,.72)}
+
+  .colrow-h .prev{border-radius:8px; min-width:32px; height:24px; padding:0 9px; font-size:11px; font-weight:800}
+  .colrow-h .prev.c-주{background:var(--scD-bg); color:var(--scD-tx); box-shadow:inset 0 0 0 1px var(--scD-bd)}
+  .colrow-h .prev.c-야{background:var(--scN-bg); color:var(--scN-tx); box-shadow:inset 0 0 0 1px var(--scN-bd)}
+  .colrow-h .prev.c-비{background:var(--scO-bg); color:var(--scO-tx); box-shadow:inset 0 0 0 1px var(--scO-bd)}
+  .colrow-h .prev.c-휴{background:var(--scH-bg); color:var(--scH-tx); box-shadow:inset 0 0 0 1px var(--scH-bd)}
+  .sw.custom{background:conic-gradient(from 210deg,#0F766E,#5EEAD4,#E9A23B,#FB7185,#8B5CF6,#0F766E)}
+  .ob-mark{background:linear-gradient(150deg,#0F766E,#115E59)}
+
+  @media (max-width:359px){
+    .hdr{padding-left:10px; padding-right:10px}
+    .hbtn{width:36px; height:36px; border-radius:10px}
+    .hbtn svg{width:20px; height:20px}
+    .hdr-r{gap:4px}
+    .ym{padding:4px 4px}
+    .ym-t{font-size:19px}
+    .ym-caret{width:12px; height:12px}
+    #scrCal{padding:2px 4px 8px}
+    .day .badge, .day .badge.c-주, .day .badge.c-야, .day .badge.c-비, .day .badge.c-휴{
+      width:29px; height:23px; border-radius:8px; font-size:12px;
+    }
+    .day .badge.c-none{width:24px; height:20px; border-radius:7px}
+    .day .dnum{font-size:13px}
+    .day .lunar{font-size:8.5px}
+    .day.hol .holname{font-size:8px}
+    .day.hol .holname.long{font-size:7px; letter-spacing:-.09em}
+    .day.hol .dtop{padding:5px 4px 0 5px; gap:2px; height:34px}
+    .day.hol .bwrap{top:34px}
+    .day .lunar{left:5px; bottom:4px; font-size:7.5px}
+    .day .hdot{width:4px; height:4px}
+    .day.today .dnum, .day.sel .dnum{font-size:11.5px; padding:3px 5px 2px}
+    .day.hol.today .dnum, .day.hol.sel .dnum{font-size:11.5px; padding:3px 5px 2px}
+    .tabbar button .tl{font-size:9.5px}
+    .cl-seg button{padding:10px 8px; font-size:11.5px}
+  }
+  @media (min-width:400px){
+    .day .badge, .day .badge.c-주, .day .badge.c-야, .day .badge.c-비, .day .badge.c-휴{
+      width:40px; height:29px; font-size:15.5px; border-radius:11px;
+    }
+  }
+
 </style>
 </head>
 <body>
 <div class="app" id="app" data-tab="cal">
 
-  <!-- ───── 헤더 : ≡ · 2026. 12 · 메모 · 공유 · 요약 ───── -->
+  <!-- ───── 헤더 : ≡ · 2026년 12월 · 메모 · 공유 · 요약 ───── -->
   <header class="hdr" id="hdr">
     <button type="button" class="hbtn" id="menuBtn" aria-label="메뉴 열기">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
     </button>
     <button type="button" class="ym" id="ymBtn" aria-label="보고 있는 달 바꾸기">
-      <span class="ym-t" id="ymText">2026. 12</span>
+      <span class="ym-t" id="ymText">2026년 12월</span>
       <svg class="ym-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       <span class="sr" id="yearLabel">2026년</span>
       <span class="sr" id="monthLabel">12월</span>
@@ -1290,7 +1710,7 @@
         <h2 class="pane-t">공유 · 동료</h2>
         <p class="pane-s">내 근무 달력을 캡쳐해 카카오톡·문자로 보내거나, 동료의 근무 패턴을 저장해 두고 그 달 근무표를 만들어 보낼 수 있어요. 모두 이 폰에서만 만들어져요.</p>
         <div class="card">
-          <div class="card-h"><b>이번 달 근무 보내기</b><span id="teamYm">2026. 12</span></div>
+          <div class="card-h"><b>이번 달 근무 보내기</b><span id="teamYm">2026년 12월</span></div>
           <div class="btnrow">
             <button type="button" class="pillbtn blue" id="teamCapture">캡쳐로 보내기</button>
             <button type="button" class="pillbtn" id="teamLink">링크로 보내기</button>
@@ -1349,7 +1769,7 @@
           <button type="button" id="installBtn">설치</button>
         </section>
         <p class="note">날짜를 누르면 근무를 바꾸고 메모를 남길 수 있어요. 날짜 시트를 <b>왼쪽으로 넘기면 다음 날, 오른쪽으로 넘기면 이전 날</b>, 달력을 <b>왼쪽으로 넘기면 다음 달, 오른쪽으로 넘기면 이전 달</b>로 이동합니다. <b>기록은 이 폰 안에만 저장</b>되며 서버로 보내지 않습니다.</p>
-        <p class="version">교대근무표 v1.5.0 · 무광고 · 오프라인 · 데이터는 이 기기에만</p>
+        <p class="version">교대근무표 v1.5.1 · 무광고 · 오프라인 · 데이터는 이 기기에만</p>
       </div>
     </section>
 
@@ -1377,7 +1797,7 @@
       <div class="pane">
         <h2 class="pane-t">메모</h2>
         <div class="card">
-          <div class="card-h"><b>월별 메모</b><span id="memoTabYm">2026. 12</span></div>
+          <div class="card-h"><b>월별 메모</b><span id="memoTabYm">2026년 12월</span></div>
           <textarea id="memoTabBox" class="memotab" rows="3" maxlength="300" placeholder="이 달 전체에 남기는 메모 (예: 25일 성탄절 주간 근무)"></textarea>
         </div>
         <div class="card">
@@ -1389,34 +1809,40 @@
 
   </main>
 
-  <!-- 플로팅 버튼 : 사진으로 근무표 채우기 -->
+  <!-- 플로팅 버튼 : 딥 틸 라운드 사각 + 카메라 + '사진' -->
   <button type="button" class="fab" id="fab" aria-label="사진으로 근무표 채우기" title="사진으로 근무표 채우기">
-    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 18.2h9.6a4.2 4.2 0 0 0 .7-8.35A5.6 5.6 0 0 0 6.6 8.9a4.7 4.7 0 0 0 .6 9.3z" fill="#fff" stroke="none"/><path d="M12 15.6V10.4M9.6 12.4L12 10l2.4 2.4" stroke="#1E8BFF" stroke-width="2.1"/></svg>
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h1.5l1.2-1.8h5.4L15.9 6h1.5A2.6 2.6 0 0 1 20 8.6v7.8A2.6 2.6 0 0 1 17.4 19H6.6A2.6 2.6 0 0 1 4 16.4z"/><circle cx="12" cy="12.4" r="3.1"/></svg>
+    <span class="fl">사진</span>
   </button>
 
-  <!-- 하단 탭바 -->
+  <!-- 하단 탭바 : 아이콘 캡슐 + 짧은 라벨 -->
   <nav class="tabbar" id="tabbar" aria-label="주요 화면">
     <button type="button" data-tab="cal" class="on" aria-label="달력" aria-current="page">
-      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5" width="17.2" height="15.6" rx="4"/><path d="M8 3.2v3.6M16 3.2v3.6M3.6 9.6h16.8"/><path d="M8 13.6h.02M12 13.6h.02M16 13.6h.02M8 17h.02M12 17h.02" stroke-width="2.6"/></svg>
+      <span class="ico" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5" width="17.2" height="15.6" rx="4"/><path d="M8 3.2v3.6M16 3.2v3.6M3.6 9.6h16.8"/><path d="M8 13.6h.02M12 13.6h.02M16 13.6h.02M8 17h.02M12 17h.02" stroke-width="2.6"/></svg></span>
+      <span class="tl">달력</span>
     </button>
     <button type="button" data-tab="team" aria-label="공유 · 동료">
-      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.3"/><path d="M2.8 19.2c.5-3.1 3-5 6.2-5s5.7 1.9 6.2 5"/><path d="M16 5.4a3 3 0 0 1 0 5.8M17.6 14.5c2 .5 3.4 2.1 3.8 4.7"/></svg>
+      <span class="ico" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.3"/><path d="M2.8 19.2c.5-3.1 3-5 6.2-5s5.7 1.9 6.2 5"/><path d="M16 5.4a3 3 0 0 1 0 5.8M17.6 14.5c2 .5 3.4 2.1 3.8 4.7"/></svg></span>
+      <span class="tl">공유</span>
     </button>
     <button type="button" data-tab="tools" aria-label="패턴 · 도구">
-      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7" height="7" rx="1.8"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.8"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.8"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.8"/></svg>
+      <span class="ico" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7" height="7" rx="1.8"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.8"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.8"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.8"/></svg></span>
+      <span class="tl">도구</span>
     </button>
     <button type="button" data-tab="todo" aria-label="알람 · 할 일">
-      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.8"/><path d="M12 9v4.2l2.8 1.8M5 4.6L7.6 2.8M19 4.6l-2.6-1.8"/></svg>
+      <span class="ico" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.8"/><path d="M12 9v4.2l2.8 1.8M5 4.6L7.6 2.8M19 4.6l-2.6-1.8"/></svg></span>
+      <span class="tl">할일</span>
     </button>
     <button type="button" data-tab="memo" aria-label="메모">
-      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 5.4A2.4 2.4 0 0 1 6.6 3h10.8a2.4 2.4 0 0 1 2.4 2.4v8.6a2.4 2.4 0 0 1-2.4 2.4h-5.6L7.6 20v-3.6h-1A2.4 2.4 0 0 1 4.2 14z"/><path d="M8.4 8h.02M12 8h.02M15.6 8h.02" stroke-width="2.6"/></svg>
+      <span class="ico" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 5.4A2.4 2.4 0 0 1 6.6 3h10.8a2.4 2.4 0 0 1 2.4 2.4v8.6a2.4 2.4 0 0 1-2.4 2.4h-5.6L7.6 20v-3.6h-1A2.4 2.4 0 0 1 4.2 14z"/><path d="M8.4 8h.02M12 8h.02M15.6 8h.02" stroke-width="2.6"/></svg></span>
+      <span class="tl">메모</span>
     </button>
   </nav>
 
   <!-- 왼쪽 메뉴 서랍 -->
   <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="메뉴">
     <div class="dr-head">
-      <div class="dr-t"><b>교대근무표</b><span>v1.5.0 · 이 폰에만 저장</span></div>
+      <div class="dr-t"><b>교대근무표</b><span>v1.5.1 · 이 폰에만 저장</span></div>
       <button type="button" id="drawerClose" aria-label="메뉴 닫기">✕</button>
     </div>
     <div class="dr-list">
@@ -1708,13 +2134,13 @@
   </div>
   <div class="mpick">
     <button type="button" id="mpPrev" aria-label="이전 달">‹</button>
-    <b id="mpTitle">2026. 12</b>
+    <b id="mpTitle">2026년 12월</b>
     <button type="button" id="mpNext" aria-label="다음 달">›</button>
   </div>
   <div class="mpick-quick">
     <button type="button" id="mpToday">오늘 · 이번 달로 돌아가기</button>
   </div>
-  <p class="mpick-note">날짜를 누르면 근무와 메모를 바꿀 수 있어요. 화면 왼쪽 위 <b>2026. 12</b> 를 눌러 언제든 이 달 선택을 열 수 있습니다.</p>
+  <p class="mpick-note">날짜를 누르면 근무와 메모를 바꿀 수 있어요. 화면 왼쪽 위 <b>연월(2026년 12월)</b>을 눌러 언제든 이 달 선택을 열 수 있습니다.</p>
 </div>
 
 <!-- 위젯 안내 시트 -->
@@ -1730,64 +2156,92 @@
   <p class="hint" style="margin-top:0; font-size:12.5px; color:var(--ink-2)">크기별로 골라 놓을 수 있어요 — <b>1. 한달(4×4)</b> · <b>2. 한달 작게(3×2)</b> · <b>7. 하루(1×1)</b> · <b>8. 동료 7일(4×2)</b> · <b>동료 한달(4×4)</b> 등. 위젯을 누르면 앱이 열리고, 한달 위젯의 <b>‹ ›</b> 로 달을 넘길 수 있어요. 여기서 고른 <b>근무 색</b>은 위젯 12종에도 그대로 적용됩니다.</p>
 </div>
 
-<!-- 공유 시트 (레퍼런스 #1) -->
+<!-- 공유 시트 (v1.5.1 — 딥 틸 히어로 카드 + 2단 카드) -->
 <div class="sheet" id="shareSheet" role="dialog" aria-modal="true" aria-label="공유하기">
   <div class="grab" aria-hidden="true"></div>
-  <button type="button" class="share-row" id="shareLinkRow">
-    <span class="si" aria-hidden="true">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.24 4.24 0 0 0-6-6l-1.2 1.2"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.24 4.24 0 0 0 6 6l1.2-1.2"/></svg>
-    </span>
-    <span class="sm">
-      <span class="st">링크로 보내기</span>
-      <span class="ss">이번 달 근무 요약과 앱 주소를 글이나 문자로 보내요</span>
-    </span>
-  </button>
-  <button type="button" class="share-row" id="shareCaptureRow">
-    <span class="si" aria-hidden="true">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16"/><rect x="8" y="8.4" width="8" height="7.4" rx="1.6"/><path d="M8 11h8M10.4 8.4v7.4M13.6 8.4v7.4" stroke-width="1.2"/></svg>
-    </span>
-    <span class="sm">
-      <span class="st">캡쳐로 보내기</span>
-      <span class="ss">고화질 달력 이미지(PNG)로 만들어 카카오톡 등으로 보내요</span>
-    </span>
-  </button>
-  <button type="button" class="share-row" id="shareTeamRow">
-    <span class="si" aria-hidden="true">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.6" r="3.2"/><path d="M3 19c.6-3.1 3-5 6-5s5.4 1.9 6 5"/><path d="M17.4 8.2v5M14.9 10.7h5"/></svg>
-    </span>
-    <span class="sm">
-      <span class="st">동료 근무표<span class="tag">오프라인</span></span>
-      <span class="ss">동료의 근무 패턴을 저장해 두고 그 달 근무표를 캡쳐해 보내요</span>
-    </span>
-  </button>
+  <div class="sheet-h">
+    <div>
+      <p>공유하기</p>
+      <small id="shareSub">2026년 12월 · 교대근무표</small>
+    </div>
+    <button type="button" id="shareClose">닫기</button>
+  </div>
+  <div class="share-hero">
+    <button type="button" class="shero" id="shareCaptureRow">
+      <span class="shero-ico" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16"/><rect x="8.4" y="8.6" width="7.2" height="6.8" rx="1.5"/><path d="M8.4 11h7.2M10.8 8.6v6.8M13.2 8.6v6.8" stroke-width="1.2"/></svg>
+      </span>
+      <span class="shero-t">
+        <span class="shero-kicker">고화질 PNG · 1080px</span>
+        <span class="shero-ti">캡쳐로 보내기</span>
+        <span class="shero-sub">달력 이미지를 만들어 카카오톡·문자로 보내요</span>
+      </span>
+      <span class="shero-arrow" aria-hidden="true">›</span>
+    </button>
+  </div>
+  <div class="share-2col">
+    <button type="button" class="scard" id="shareLinkRow">
+      <span class="scard-ico" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.24 4.24 0 0 0-6-6l-1.2 1.2"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.24 4.24 0 0 0 6 6l1.2-1.2"/></svg>
+      </span>
+      <b>링크로 보내기</b>
+      <small>이 달 요약 글과 앱 주소를 글이나 문자로 보내요</small>
+    </button>
+    <button type="button" class="scard" id="shareTeamRow">
+      <span class="scard-ico" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.6" r="3.2"/><path d="M3 19c.6-3.1 3-5 6-5s5.4 1.9 6 5"/><path d="M17.4 8.2v5M14.9 10.7h5"/></svg>
+      </span>
+      <b>동료 근무표 <em class="offtag">오프라인</em></b>
+      <small>저장한 동료의 근무표를 캡쳐해 보내요</small>
+    </button>
+  </div>
 </div>
 
-<!-- 캡쳐 옵션 시트 (레퍼런스 #2) -->
+<!-- 캡쳐 옵션 시트 (v1.5.1 — 2단 카드 + 옵션 카드 + 라벨 세그먼트) -->
 <div class="sheet" id="capSheet" role="dialog" aria-modal="true" aria-label="캡쳐로 보내기">
   <div class="grab" aria-hidden="true"></div>
-  <p class="cap-title">캡쳐로 보내기</p>
-  <button type="button" class="bigblue" id="capMeBtn">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16"/><rect x="8" y="8.4" width="8" height="7.4" rx="1.6"/><path d="M8 11h8M10.4 8.4v7.4M13.6 8.4v7.4" stroke-width="1.2"/></svg>
-    내 근무
-  </button>
-  <div class="caprow">
-    <div class="ct"><b>스티커 포함</b><small>공휴일 · 음력 · 오늘 표시 · 메모 점</small></div>
-    <button type="button" class="sw2 on" id="capSticker" role="switch" aria-checked="true" aria-label="스티커 포함"></button>
+  <div class="sheet-h">
+    <div>
+      <p>캡쳐 보내기</p>
+      <small id="capSub">내 달력 이미지 · 1080px PNG</small>
+    </div>
+    <button type="button" id="capClose">닫기</button>
   </div>
-  <div class="caprow">
-    <div class="ct"><b>메모 포함</b><small>일별 메모 · 월별 메모</small></div>
-    <button type="button" class="sw2" id="capMemo" role="switch" aria-checked="false" aria-label="메모 포함"></button>
+  <div class="cap-grid">
+    <button type="button" class="capcard me" id="capMeBtn">
+      <span class="cci" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16"/><rect x="8.4" y="8.6" width="7.2" height="6.8" rx="1.5"/><path d="M8.4 11h7.2M10.8 8.6v6.8M13.2 8.6v6.8" stroke-width="1.2"/></svg>
+      </span>
+      <b>내 근무</b>
+      <small>이 달 내 근무표를 이미지로</small>
+    </button>
+    <button type="button" class="capcard co" id="capTeamBtn">
+      <span class="cci" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.6" r="3.2"/><path d="M3 19c.6-3.1 3-5 6-5s5.4 1.9 6 5"/><path d="M17.4 8.2v5M14.9 10.7h5"/></svg>
+      </span>
+      <b>동료 근무</b>
+      <small>저장한 동료의 근무표를 이미지로</small>
+    </button>
   </div>
-  <button type="button" class="caprow tap" id="capLabelRow">
-    <span class="tagicon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 12.2V4.5h7.7l9.2 9.2-7.7 7.7z"/><circle cx="8" cy="8.6" r="1.4" fill="currentColor" stroke="none"/></svg></span>
-    <div class="ct"><b>라벨</b><small>오른쪽 위에 표시할 글자</small></div>
-    <span class="caplabel" id="capLabelVal">기본</span>
-  </button>
-  <div class="cap-div"></div>
-  <button type="button" class="bigblue" id="capTeamBtn">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.6" r="3.2"/><path d="M3 19c.6-3.1 3-5 6-5s5.4 1.9 6 5"/><path d="M17.4 8.2v5M14.9 10.7h5"/></svg>
-    동료 근무
-  </button>
+  <div class="cap-opts">
+    <div class="caprow">
+      <div class="ct"><b>스티커 포함</b><small>공휴일 · 음력 · 오늘 표시 · 메모 점</small></div>
+      <button type="button" class="sw2 on" id="capSticker" role="switch" aria-checked="true" aria-label="스티커 포함"></button>
+    </div>
+    <div class="caprow">
+      <div class="ct"><b>메모 포함</b><small>일별 메모 · 월별 메모</small></div>
+      <button type="button" class="sw2" id="capMemo" role="switch" aria-checked="false" aria-label="메모 포함"></button>
+    </div>
+  </div>
+  <div class="caplabel-row">
+    <div class="cl-t"><b>라벨</b><small>오른쪽 위에 표시할 글자</small></div>
+    <div class="cl-seg" id="capLabelRow" role="group" aria-label="라벨">
+      <button type="button" data-lbl="기본" class="on">기본</button>
+      <button type="button" data-lbl="이름">이름</button>
+      <button type="button" data-lbl="없음">없음</button>
+    </div>
+  </div>
+  <p class="ws-note">캡쳐에는 이 달의 근무 칩과 하단 월간 집계(주·야·비)가 함께 들어갑니다.</p>
 </div>
 
 <!-- 캡쳐 미리보기 시트 (브라우저 / PWA 용) -->
@@ -1852,7 +2306,7 @@
 <script src="lunar-holidays.js"></script>
 <script>
 /* =========================================================
-   주·야·비 교대근무표 v1.5.0 · 독립 PWA
+   주·야·비 교대근무표 v1.5.1 · 독립 PWA (슬레이트 틸 & 라운드 에디토리얼 칩)
    모든 데이터는 이 기기의 localStorage 에만 저장됩니다.
    v1.4.2 의 저장 키(sc.cfg · sc.d.* · sc.m.* · sc.t.* · sc.colors · sc.team · sc.ocr.name · sc.seen)를
    그대로 읽고 씁니다 — 덮어 설치해도 기록이 남습니다.
@@ -1864,7 +2318,7 @@
   var CODE_NAME = { '주': '주간', '야': '야간', '비': '비번', '휴': '휴무' };
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
   var APP_URL = 'https://sysous.github.io/shift-electric-apps/shift-calendar/';
-  var APP_VER = '1.5.0';
+  var APP_VER = '1.5.1';
 
   /* 3교대 · 4조 2교대 등 흔한 패턴 프리셋 */
   var PATTERNS = [
@@ -1933,13 +2387,20 @@
      앱 화면에는 CSS 변수(--scD/--scN/--scO/--scH)로, 홈 화면 위젯에는
      payload.colors 로 넘겨 12종 위젯에 한 번에 반영한다. */
   var COLOR_KEY = { '주': 'D', '야': 'N', '비': 'O', '휴': 'H' };
-  var COLOR_DEFAULT = { '주': '#FFD600', '야': '#33353A', '비': '#E5484D', '휴': '#64748B' };
+  /* v1.5.1 「슬레이트 틸 & 라운드 에디토리얼 칩」 기본값 —
+     주: 앰버, 야: 네이비-슬레이트, 비: 딥 틸, 휴: 슬레이트.
+     앱 달력의 둥근 사각 칩 색은 CSS 토큰(--sc?-bg/-tx/-bd)이 정하고,
+     이 값은 위젯 색 · 통계 점 · 색 고르기의 기준색이다. */
+  var COLOR_DEFAULT = { '주': '#E9A23B', '야': '#263547', '비': '#0F766E', '휴': '#64748B' };
+  /* v1.5.0 이전 기본색 — 저장된 값이 이 색이면 '기본값'으로 보고 새 기본 칩으로 옮긴다. */
+  var COLOR_LEGACY_DEFAULT = { '주': '#FFD600', '야': '#33353A', '비': '#E5484D', '휴': '#64748B' };
   var COLOR_SWATCH = {
-    '주': ['#FFD600', '#FBBF24', '#FB923C', '#F97316', '#22C55E', '#0EA5E9', '#A855F7', '#EC4899'],
-    '야': ['#33353A', '#1F2937', '#1E3A8A', '#312E81', '#4C1D95', '#0F766E', '#7C2D12', '#0B0B0C'],
-    '비': ['#E5484D', '#E53935', '#EF4444', '#EA580C', '#E11D48', '#DB2777', '#A855F7', '#64748B'],
+    '주': ['#E9A23B', '#F59E0B', '#FB923C', '#F97316', '#22C55E', '#0EA5E9', '#A855F7', '#EC4899'],
+    '야': ['#263547', '#1E293B', '#334155', '#1E3A8A', '#312E81', '#4C1D95', '#115E59', '#0B0B0C'],
+    '비': ['#0F766E', '#14B8A6', '#0D9488', '#0EA5E9', '#22C55E', '#64748B', '#A855F7', '#E11D48'],
     '휴': ['#64748B', '#94A3B8', '#475569', '#0EA5E9', '#14B8A6', '#22C55E', '#8B5CF6', '#F43F5E']
   };
+  var customColor = { '주': false, '야': false, '비': false, '휴': false };
   var colors = loadColors();
 
   function normHex(v) {
@@ -1954,7 +2415,10 @@
     try { raw = JSON.parse(read('sc.colors') || 'null'); } catch (e) { raw = null; }
     CODES.forEach(function (c) {
       var v = raw && raw[COLOR_KEY[c]] ? normHex(raw[COLOR_KEY[c]]) : null;
-      out[c] = v || COLOR_DEFAULT[c];
+      /* 저장값이 없거나 v1.5.0 기본색이면 새 기본 프리셋을 쓴다. 직접 고른 색만 유지. */
+      var isDef = !v || v === COLOR_LEGACY_DEFAULT[c] || v === COLOR_DEFAULT[c];
+      customColor[c] = !isDef;
+      out[c] = isDef ? COLOR_DEFAULT[c] : v;
     });
     return out;
   }
@@ -2010,14 +2474,35 @@
     return rgbHex([c[0] + (255 - c[0]) * t, c[1] + (255 - c[1]) * t, c[2] + (255 - c[2]) * t]);
   }
 
+  function mixBlack(hex, t) {
+    var c = hexRgb(hex);
+    return rgbHex([c[0] * (1 - t), c[1] * (1 - t), c[2] * (1 - t)]);
+  }
+
   function applyColors() {
     var root = document.documentElement;
     CODES.forEach(function (c) {
-      root.style.setProperty('--sc' + COLOR_KEY[c], colors[c]);
-      root.style.setProperty('--sc' + COLOR_KEY[c] + '-tx', contrastText(colors[c]));
+      var k = '--sc' + COLOR_KEY[c];
+      if (customColor[c]) {
+        /* 사용자가 고른 색은 그 색을 그대로 채운 둥근 사각 칩으로 (기존 색 유지) */
+        root.style.setProperty(k, colors[c]);
+        root.style.setProperty(k + '-tx', contrastText(colors[c]));
+        root.style.setProperty(k + '-bg', colors[c]);
+        root.style.setProperty(k + '-bd', mixBlack(colors[c], 0.12));
+      } else {
+        /* 기본값은 CSS 테마(라이트/다크)의 칩 토큰을 그대로 쓴다 */
+        root.style.removeProperty(k);
+        root.style.removeProperty(k + '-tx');
+        root.style.removeProperty(k + '-bg');
+        root.style.removeProperty(k + '-bd');
+      }
     });
-    root.style.setProperty('--scO-ink', inkForBg(colors['비']));
-    root.style.setProperty('--scH-ink', inkForBg(colors['휴']));
+    /* 비·휴의 흰 바탕 글씨용 색 — 직접 고른 색일 때만 덮어쓴다 */
+    [['O', '비'], ['H', '휴']].forEach(function (pair) {
+      var prop = '--sc' + pair[0] + '-ink';
+      if (customColor[pair[1]]) root.style.setProperty(prop, inkForBg(colors[pair[1]]));
+      else root.style.removeProperty(prop);
+    });
   }
 
   function colorRowsHTML() {
@@ -2031,7 +2516,7 @@
       return '<div class="colrow" data-code="' + c + '">' +
         '<div class="colrow-h"><span class="cn">' + CODE_NAME[c] + '</span>' +
         '<span class="cd">' + c + '</span>' +
-        '<span class="prev" style="background:' + cur + ';color:' + contrastText(cur) + '">' + c + '</span></div>' +
+        '<span class="prev c-' + c + '">' + c + '</span></div>' +
         '<div class="swrow">' + sw +
         '<label class="sw custom' + (custom ? ' on' : '') + '" title="직접 고르기">' +
         '<input type="color" data-code="' + c + '" value="' + cur + '" aria-label="' + CODE_NAME[c] + ' 직접 고르기"></label>' +
@@ -2046,6 +2531,7 @@
     var v = normHex(hex);
     if (!v || CODES.indexOf(code) < 0) return;
     colors[code] = v;
+    customColor[code] = !(v === COLOR_DEFAULT[code] || v === COLOR_LEGACY_DEFAULT[code]);
     saveColors();
     applyColors();
     renderColorRows();
@@ -2239,10 +2725,12 @@
   function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
 
   function renderHead() {
-    setText('ymText', view.y + '. ' + pad2(view.m));
+    setText('ymText', view.y + '년 ' + view.m + '월');
     setText('yearLabel', view.y + '년');
     setText('monthLabel', view.m + '월');
-    setText('mpTitle', view.y + '. ' + pad2(view.m));
+    setText('mpTitle', view.y + '년 ' + view.m + '월');
+    setText('shareSub', view.y + '년 ' + view.m + '월 · 교대근무표');
+    setText('capSub', view.y + '년 ' + view.m + '월 · 1080px PNG');
   }
 
   function renderTodayChip() {
@@ -2313,14 +2801,16 @@
       var top;
       if (hol) {
         top = '<span class="dtop holbar"><span class="dnum' + dowCls + '">' + c.d + '</span>' +
+          '<i class="hdot" aria-hidden="true"></i>' +
           '<span class="holname' + (hol.length >= 4 ? ' long' : '') + '">' + esc(hol) + '</span></span>';
       } else {
-        top = '<span class="dtop"><span class="dnum' + dowCls + '">' + c.d + '</span>' +
-          (lun ? '<span class="lunar">' + esc(lun) + '</span>' : '') + '</span>';
+        top = '<span class="dtop"><span class="dnum' + dowCls + '">' + c.d + '</span></span>';
       }
       var badge = code
         ? '<span class="badge c-' + code + '">' + code + '</span>'
         : '<span class="badge c-none"></span>';
+      /* 음력은 칸 왼쪽 아래 모서리에 은은한 슬레이트 글씨로 (v1.5.1) */
+      var moon = (!hol && lun) ? '<span class="lunar">' + esc(lun) + '</span>' : '';
       var mdot = memo ? '<i class="mdot" aria-hidden="true"></i>' : '';
       var label = (c.out ? '다른 달 ' : '') + c.m + '월 ' + c.d + '일 ' + DOW[dow] + '요일' +
         (code ? ' ' + CODE_NAME[code] : ' 미지정') + (hol ? ' ' + hol : '') +
@@ -2328,7 +2818,7 @@
       return '<button type="button" class="' + cls + '" data-key="' + c.key + '" data-code="' + (code || '') +
         '" data-out="' + (c.out ? '1' : '0') + '" aria-label="' + esc(label) + '"' +
         (c.key === selectedKey ? ' aria-current="date"' : '') + '>' +
-        top + '<span class="bwrap">' + badge + '</span>' + mdot + '</button>';
+        top + '<span class="bwrap">' + badge + '</span>' + moon + mdot + '</button>';
     }).join('');
   }
 
@@ -2347,7 +2837,7 @@
 
   function renderMemoTab() {
     var ym = monthKeyOf(view.y, view.m);
-    setText('memoTabYm', view.y + '. ' + pad2(view.m));
+    setText('memoTabYm', view.y + '년 ' + view.m + '월');
     var box = $('#memoTabBox');
     if (box && document.activeElement !== box) box.value = getMonthMemo(ym);
     var list = [], total = daysInMonth(view.y, view.m);
@@ -2369,7 +2859,7 @@
   }
 
   function renderTeamTab() {
-    setText('teamYm', view.y + '. ' + pad2(view.m));
+    setText('teamYm', view.y + '년 ' + view.m + '월');
     setText('teamCount', colleagues.length + '명');
     var box = $('#teamList');
     if (!box) return;
@@ -2389,7 +2879,7 @@
   }
 
   function renderToolsTab() {
-    setText('patCardYm', view.y + '.' + pad2(view.m));
+    setText('patCardYm', view.y + '년 ' + view.m + '월');
     var desc = $('#patCardDesc');
     if (desc) {
       desc.textContent = cfg
@@ -2893,7 +3383,7 @@
     cfg = null;
     colleagues = [];
     /* 근무 색·테마도 저장이 지워졌으니 화면도 기본으로 돌린다 */
-    CODES.forEach(function (c) { colors[c] = COLOR_DEFAULT[c]; });
+    CODES.forEach(function (c) { colors[c] = COLOR_DEFAULT[c]; customColor[c] = false; });
     applyColors();
     applyTheme('light');
     renderColorRows();
@@ -3021,7 +3511,7 @@
     setColor(el.getAttribute('data-code'), el.value);
   });
   $('#colorReset').addEventListener('click', function () {
-    CODES.forEach(function (c) { colors[c] = COLOR_DEFAULT[c]; });
+    CODES.forEach(function (c) { colors[c] = COLOR_DEFAULT[c]; customColor[c] = false; });
     saveColors();
     applyColors();
     renderColorRows();
@@ -3058,7 +3548,7 @@
   });
 
   /* =========================================================
-     v1.5.0 — 테마 · 탭 · 메뉴 · 달 선택 · 월별 메모 · 요약
+     v1.5.0 — 테마 · 탭 · 메뉴 · 달 선택 · 월별 메모 · 요약 (v1.5.1 독자 디자인 리브랜딩)
      ========================================================= */
   var currentTheme = 'light';
   function applyTheme(t) {
@@ -3203,12 +3693,18 @@
     var st = $('#capSticker'), mm = $('#capMemo');
     if (st) { st.classList.toggle('on', !!capOpts.sticker); st.setAttribute('aria-checked', capOpts.sticker ? 'true' : 'false'); }
     if (mm) { mm.classList.toggle('on', !!capOpts.memo); mm.setAttribute('aria-checked', capOpts.memo ? 'true' : 'false'); }
-    setText('capLabelVal', capOpts.label);
+    $$('#capLabelRow [data-lbl]').forEach(function (b) {
+      var on = b.getAttribute('data-lbl') === capOpts.label;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
   function openCapSheet() {
     syncCapSheet();
     openSheet($('#capSheet'));
   }
+  $('#shareClose').addEventListener('click', function () { closeSheet($('#shareSheet')); });
+  $('#capClose').addEventListener('click', function () { closeSheet($('#capSheet')); });
   $('#shareCaptureRow').addEventListener('click', function () { closeSheet($('#shareSheet')); openCapSheet(); });
   $('#shareLinkRow').addEventListener('click', function () { closeSheet($('#shareSheet')); shareSummary(); });
   $('#shareTeamRow').addEventListener('click', function () { closeSheet($('#shareSheet')); switchTab('team'); });
@@ -3216,9 +3712,10 @@
   $('#teamLink').addEventListener('click', shareSummary);
   $('#capSticker').addEventListener('click', function () { capOpts.sticker = !capOpts.sticker; syncCapSheet(); });
   $('#capMemo').addEventListener('click', function () { capOpts.memo = !capOpts.memo; syncCapSheet(); });
-  $('#capLabelRow').addEventListener('click', function () {
-    var i = CAP_LABELS.indexOf(capOpts.label);
-    capOpts.label = CAP_LABELS[(i + 1) % CAP_LABELS.length];
+  $('#capLabelRow').addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-lbl]') : null;
+    if (!b) return;
+    capOpts.label = b.getAttribute('data-lbl');
     syncCapSheet();
     toastMsg(capOpts.label === '기본' ? '라벨: 기본(교대근무표)' : (capOpts.label === '이름' ? '라벨: 이름' : '라벨: 없음'));
   });
@@ -3226,7 +3723,7 @@
   /* ---------- 달력 캡쳐(PNG) 그리기 ---------- */
   var CAP_FONT = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Roboto",system-ui,sans-serif';
 
-  function capRound(ctx, x, y, w, h, r, fill) {
+  function roundRectPath(ctx, x, y, w, h, r) {
     var rr = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
     ctx.moveTo(x + rr, y);
@@ -3239,8 +3736,23 @@
     ctx.lineTo(x, y + rr);
     ctx.quadraticCurveTo(x, y, x + rr, y);
     ctx.closePath();
+  }
+  function capRound(ctx, x, y, w, h, r, fill) {
+    roundRectPath(ctx, x, y, w, h, r);
     ctx.fillStyle = fill;
     ctx.fill();
+  }
+  /* 캡쳐 PNG 칩 색 — 캡쳐는 항상 라이트 팔레트. 기본값은 둥근 사각 칩 토큰, 직접 고른 색은 그 색으로 채운다 */
+  function capChipStyle(code) {
+    var base = {
+      '주': { bg: '#FFF1DC', tx: '#9A4E00', bd: '#F5D3A1' },
+      '야': { bg: '#263547', tx: '#FFFFFF', bd: '#263547' },
+      '비': { bg: '#E6F4F1', tx: '#0F766E', bd: '#C8E6DF' },
+      '휴': { bg: '#F1F5F9', tx: '#475569', bd: '#E1E8F0' }
+    };
+    if (!customColor[code]) return base[code] || base['휴'];
+    var h = colors[code];
+    return { bg: h, tx: contrastText(h), bd: mixBlack(h, 0.12) };
   }
   function capFont(ctx, weight, px) { ctx.font = weight + ' ' + px + 'px ' + CAP_FONT; }
   function wrapLines(ctx, text, maxW, maxLines) {
@@ -3279,93 +3791,119 @@
   }
   function safeFileName(s) { return String(s || '').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40); }
 
-  /* 1080px 급 캡쳐 PNG — 순백 배경, 왼쪽 위 2026. 12, 오른쪽 위 교대근무표
-     선택일 파란 테두리 없음 · 하단 탭/광고/버튼 없음 */
+  /* 1080px 급 캡쳐 PNG — v1.5.1 「슬레이트 틸 & 라운드 에디토리얼 칩」
+     쿨 오프화이트(#F4F6F8) 프레임 안 둥근 흰색 달력 카드(radius 40)
+     · 상단: 딥 틸 포인트 바 + '2026년 12월' + '교대근무표' 틸 배지
+     · 근무 칩: 둥근 사각(주 = 애프리콧 틴트 / 야 = 네이비-슬레이트 / 비 = 민트-세이지)
+     · 하단: 월간 집계 푸터 바 (주 N · 야 N · 비 N)
+     · 선택일 테두리 없음 · 하단 탭/광고/버튼 없음 */
   function buildCapture(o) {
     var y = o.y, m = o.m;
-    var W = 1080, PAD = 44;
-    var HEAD = 132, WEEK = 64, TOP = HEAD + WEEK;
+    var W = 1080, FRAME = 40;
+    var CARD_X = FRAME, CARD_Y = FRAME, CARD_W = W - FRAME * 2;
+    var CPAD = 44, IN_X = CARD_X + CPAD, IN_W = CARD_W - CPAD * 2;
     var first = firstDow(y, m), total = daysInMonth(y, m);
     var rows = Math.ceil((first + total) / 7);
-    var colW = W / 7;
-    var cellH = rows <= 5 ? 316 : 268;
+    var colW = IN_W / 7;
+    var cellH = rows <= 5 ? 264 : 226;
     var gridH = rows * cellH;
-    var monthMemo = o.memo ? getMonthMemo(monthKeyOf(y, m)) : '';
 
+    var HEAD_H = 118, WEEK_H = 54;
+    var TOP = CARD_Y + CPAD + HEAD_H + WEEK_H;
+
+    var monthMemo = o.memo ? getMonthMemo(monthKeyOf(y, m)) : '';
     var tmp = document.createElement('canvas').getContext('2d');
     capFont(tmp, 600, 27);
-    var mmLines = (o.memo && monthMemo) ? wrapLines(tmp, monthMemo, W - PAD * 2, 4) : [];
-    var footH = mmLines.length ? (44 + 30 + mmLines.length * 40 + 20) : 0;
-    var H = TOP + gridH + footH + 28;
+    var mmLines = (o.memo && monthMemo) ? wrapLines(tmp, monthMemo, IN_W - 56, 4) : [];
+    var mmH = mmLines.length ? (36 + 34 + mmLines.length * 40 + 22) : 0;
+
+    var cnt = { '주': 0, '야': 0, '비': 0, '휴': 0 };
+    for (var dd = 1; dd <= total; dd++) {
+      var cc = o.codeAt(keyOf(y, m, dd)) || '';
+      if (cnt[cc] !== undefined) cnt[cc]++;
+    }
+    var FOOT_H = 108;
+    var CARD_H = CPAD + HEAD_H + WEEK_H + gridH + (mmH ? mmH + 22 : 0) + FOOT_H + 24 + CPAD;
+    var H = CARD_Y + CARD_H + FRAME;
 
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, W, H);
     ctx.textBaseline = 'alphabetic';
 
-    /* 왼쪽 위 : 2026. 12 */
+    /* 쿨 오프화이트 프레임 + 둥근 흰색 달력 카드 */
+    ctx.fillStyle = '#F4F6F8';
+    ctx.fillRect(0, 0, W, H);
+    capRound(ctx, CARD_X, CARD_Y, CARD_W, CARD_H, 40, '#FFFFFF');
+    roundRectPath(ctx, CARD_X + 1, CARD_Y + 1, CARD_W - 2, CARD_H - 2, 39);
+    ctx.lineWidth = 2; ctx.strokeStyle = '#E2E8F0'; ctx.stroke();
+
+    /* 상단 : 딥 틸 포인트 바 + 2026년 12월 */
+    var baseY = CARD_Y + CPAD + 46;
+    capRound(ctx, IN_X, baseY - 42, 11, 54, 5, '#0F766E');
+    var title = y + '년 ' + m + '월';
+    capFont(ctx, 800, 50);
+    ctx.fillStyle = '#0F172A';
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#14181D';
-    capFont(ctx, 800, 58);
-    var title = y + '. ' + pad2(m);
-    ctx.fillText(title, PAD, 92);
+    ctx.fillText(title, IN_X + 28, baseY);
     var tw = ctx.measureText(title).width;
     if (o.subtitle) {
-      capFont(ctx, 600, 28);
-      ctx.fillStyle = '#8B94A0';
-      ctx.fillText('· ' + o.subtitle, PAD + tw + 16, 90);
+      capFont(ctx, 700, 25);
+      ctx.fillStyle = '#0F766E';
+      ctx.fillText('· ' + o.subtitle, IN_X + 28 + tw + 14, baseY - 3);
     }
 
-    /* 오른쪽 위 : 앱 이름 (기본 = 교대근무표) */
+    /* 오른쪽 위 : 교대근무표 배지 (틸 틴트 둥근 배지 + 2×2 점 마크) */
     var labelText = o.label === '없음' ? '' : (o.label === '이름' ? ((o.name || '').trim() || '내 근무표') : '교대근무표');
     if (labelText) {
-      capFont(ctx, 800, 42);
-      var lw = ctx.measureText(labelText).width;
-      var ms = 48, mx = W - PAD - lw - 14 - ms, my = 46;
-      capRound(ctx, mx, my, ms, ms, 13, '#1E8BFF');
-      ctx.fillStyle = '#FFFFFF';
       capFont(ctx, 800, 28);
-      ctx.textAlign = 'center';
-      ctx.fillText('교', mx + ms / 2, my + 34);
-      ctx.fillStyle = '#14181D';
-      capFont(ctx, 800, 42);
-      ctx.textAlign = 'right';
-      ctx.fillText(labelText, W - PAD, 88);
-      ctx.textAlign = 'left';
+      var lw = ctx.measureText(labelText).width;
+      var bh = 52, bw = 42 + lw + 20;
+      var bx0 = CARD_X + CARD_W - CPAD - bw, by0 = baseY - 42;
+      capRound(ctx, bx0, by0, bw, bh, 16, '#E6F4F1');
+      roundRectPath(ctx, bx0 + 1, by0 + 1, bw - 2, bh - 2, 15);
+      ctx.lineWidth = 1.5; ctx.strokeStyle = '#BFE3DC'; ctx.stroke();
+      capRound(ctx, bx0 + 11, by0 + 11, 30, 30, 10, '#0F766E');
+      ctx.fillStyle = '#FFFFFF';
+      [[bx0 + 20, by0 + 20], [bx0 + 32, by0 + 20], [bx0 + 20, by0 + 32], [bx0 + 32, by0 + 32]].forEach(function (pt) {
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], 2.7, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = '#115E59';
+      capFont(ctx, 800, 28);
+      ctx.fillText(labelText, bx0 + 50, by0 + 35);
     }
 
     /* 요일 줄 */
     var names = ['일', '월', '화', '수', '목', '금', '토'];
     ctx.textAlign = 'center';
-    capFont(ctx, 700, 26);
+    capFont(ctx, 800, 25);
     for (var i = 0; i < 7; i++) {
-      ctx.fillStyle = i === 0 ? '#E5484D' : (i === 6 ? '#2F6FE4' : '#4A5260');
-      ctx.fillText(names[i], colW * (i + 0.5), TOP - 22);
+      ctx.fillStyle = i === 0 ? '#B83A52' : (i === 6 ? '#0F766E' : '#64748B');
+      ctx.fillText(names[i], IN_X + colW * (i + 0.5), TOP - 18);
     }
     ctx.textAlign = 'left';
 
     /* 격자선 */
-    ctx.strokeStyle = '#EDF0F4';
+    ctx.strokeStyle = '#E9EEF3';
     ctx.lineWidth = 1.5;
-    function hline(yy) { ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke(); }
+    function hline(yy) { ctx.beginPath(); ctx.moveTo(IN_X, yy); ctx.lineTo(IN_X + IN_W, yy); ctx.stroke(); }
     hline(TOP - 0.75);
     for (var r = 1; r <= rows; r++) hline(TOP + r * cellH - 0.75);
-    for (var cc = 1; cc < 7; cc++) {
-      ctx.beginPath(); ctx.moveTo(cc * colW - 0.75, TOP); ctx.lineTo(cc * colW - 0.75, TOP + gridH); ctx.stroke();
+    for (var vx = 1; vx < 7; vx++) {
+      ctx.beginPath(); ctx.moveTo(IN_X + vx * colW - 0.75, TOP); ctx.lineTo(IN_X + vx * colW - 0.75, TOP + gridH); ctx.stroke();
     }
 
     var startKey = shiftKey(keyOf(y, m, 1), -first).key;
-    var badgeR = rows <= 5 ? 52 : 44;
-    var badgeFont = rows <= 5 ? 46 : 39;
+    var chipW = rows <= 5 ? 84 : 74;
+    var chipH = rows <= 5 ? 60 : 52;
+    var chipFont = rows <= 5 ? 38 : 33;
     var todayStr = todayKey();
 
     for (var idx = 0; idx < rows * 7; idx++) {
       var sk = shiftKey(startKey, idx);
       var p = parseKey(sk.key);
       var out = (p.m !== m || p.y !== y);
-      var cx = (idx % 7) * colW, cy = TOP + Math.floor(idx / 7) * cellH;
+      var cx = IN_X + (idx % 7) * colW, cy = TOP + Math.floor(idx / 7) * cellH;
       var key = sk.key;
       var code = o.codeAt(key) || '';
       var hol = o.sticker ? holidayOf(key) : '';
@@ -3373,98 +3911,136 @@
       var memo = o.memo ? ((o.memos && o.memos[key]) || '') : '';
       var dow = dowOf(p.y, p.m, p.d);
 
-      if (out) { ctx.fillStyle = '#FAFBFC'; ctx.fillRect(cx, cy, colW, cellH); }
+      if (out) { ctx.fillStyle = '#F8FAFC'; ctx.fillRect(cx, cy, colW, cellH); }
       ctx.save();
-      if (out) ctx.globalAlpha = 0.34;
+      if (out) ctx.globalAlpha = 0.36;
 
+      /* 날짜 · 음력 · 공휴일(코랄 점 + 간결한 라벨) */
       if (hol) {
-        capRound(ctx, cx + 5, cy + 5, colW - 10, 44, 7, '#FDE7EA');
-        capFont(ctx, 700, 27);
-        ctx.fillStyle = '#E5484D';
-        ctx.fillText(String(p.d), cx + 16, cy + 36);
-        var dw = ctx.measureText(String(p.d)).width;
-        capFont(ctx, 700, 23);
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(cx + 16 + dw + 8, cy + 4, colW - (16 + dw + 8) - 12, 44);
-        ctx.clip();
-        ctx.fillText(hol, cx + 16 + dw + 10, cy + 35);
-        ctx.restore();
+        capFont(ctx, 800, 26);
+        ctx.fillStyle = '#BE123C';
+        ctx.fillText(String(p.d), cx + 13, cy + 35);
+        var dwid = ctx.measureText(String(p.d)).width;
+        ctx.beginPath(); ctx.arc(cx + 13 + dwid + 10, cy + 26, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#FB7185'; ctx.fill();
+        capFont(ctx, 700, 19);
+        ctx.fillStyle = '#BE123C';
+        ctx.fillText(hol, cx + 13, cy + 60);
       } else {
-        capFont(ctx, 700, 29);
-        ctx.fillStyle = dow === 0 ? '#E5484D' : (dow === 6 ? '#2F6FE4' : '#232830');
-        ctx.fillText(String(p.d), cx + 15, cy + 37);
+        capFont(ctx, 700, 27);
+        ctx.fillStyle = dow === 0 ? '#B83A52' : (dow === 6 ? '#0F766E' : '#1E293B');
+        ctx.fillText(String(p.d), cx + 13, cy + 35);
         if (lun) {
-          capFont(ctx, 600, 22);
-          ctx.fillStyle = '#9AA3AE';
+          capFont(ctx, 600, 20);
+          ctx.fillStyle = '#94A3B8';
           ctx.textAlign = 'right';
-          ctx.fillText(lun, cx + colW - 14, cy + 36);
+          ctx.fillText(lun, cx + colW - 11, cy + 34);
           ctx.textAlign = 'left';
         }
       }
 
-      var bx = cx + colW / 2, by = cy + cellH * 0.5 + 8;
-      if (code === '주' || code === '야' || code === '휴') {
-        var fill = code === '휴' ? hexMixWhite(colors['휴'], 0.84) : colors[code];
-        var tx = code === '휴' ? colors['휴'] : contrastText(fill);
-        if (out) { fill = hexMixWhite(fill, 0.55); tx = '#FFFFFF'; }
-        ctx.beginPath(); ctx.arc(bx, by, badgeR, 0, Math.PI * 2);
-        ctx.fillStyle = fill; ctx.fill();
-        capFont(ctx, 800, badgeFont);
-        ctx.fillStyle = out ? hexMixWhite(tx === '#FFFFFF' ? '#C5CBD3' : '#9AA3AE', 0) : tx;
-        if (out) ctx.fillStyle = code === '주' ? '#B9A25F' : (code === '야' ? '#8A909A' : '#B7BDC6');
+      /* 근무 칩 — 둥근 사각 */
+      var bx = cx + colW / 2, by = cy + cellH * 0.56 + (o.memo ? -4 : 4);
+      if (code) {
+        var cs = capChipStyle(code);
+        capRound(ctx, bx - chipW / 2, by - chipH / 2, chipW, chipH, 19, cs.bg);
+        roundRectPath(ctx, bx - chipW / 2 + 1, by - chipH / 2 + 1, chipW - 2, chipH - 2, 18);
+        ctx.lineWidth = 2; ctx.strokeStyle = cs.bd; ctx.stroke();
+        capFont(ctx, 800, chipFont);
+        ctx.fillStyle = cs.tx;
         ctx.textAlign = 'center';
-        ctx.fillText(code, bx, by + badgeFont * 0.36);
+        ctx.fillText(code, bx, by + chipFont * 0.36);
         ctx.textAlign = 'left';
-      } else if (code === '비') {
-        capFont(ctx, 800, badgeFont + 2);
-        ctx.fillStyle = out ? '#E7A5AA' : inkForBg(colors['비']);
-        ctx.textAlign = 'center';
-        ctx.fillText('비', bx, by + (badgeFont + 2) * 0.36);
-        ctx.textAlign = 'left';
+        if (o.sticker && key === todayStr) {
+          roundRectPath(ctx, bx - chipW / 2 - 5, by - chipH / 2 - 5, chipW + 10, chipH + 10, 23);
+          ctx.lineWidth = 4; ctx.strokeStyle = '#0F766E'; ctx.stroke();
+        }
       } else {
         ctx.save();
         ctx.setLineDash([8, 8]);
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#DCE1E8';
-        ctx.beginPath(); ctx.arc(bx, by, badgeR - 8, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 2; ctx.strokeStyle = '#D5DDE6';
+        roundRectPath(ctx, bx - chipW / 2 + 12, by - chipH / 2 + 2, chipW - 24, chipH - 4, 14);
+        ctx.stroke();
         ctx.restore();
+        if (o.sticker && key === todayStr) {
+          roundRectPath(ctx, bx - chipW / 2 + 6, by - chipH / 2 - 3, chipW - 12, chipH + 2, 18);
+          ctx.lineWidth = 4; ctx.strokeStyle = '#0F766E'; ctx.stroke();
+        }
       }
 
-      /* 오늘 표시(스티커) — 배지 바깥 파란 링 */
-      if (o.sticker && key === todayStr) {
-        ctx.beginPath(); ctx.arc(bx, by, badgeR + 9, 0, Math.PI * 2);
-        ctx.lineWidth = 5; ctx.strokeStyle = '#1E8BFF'; ctx.stroke();
-      }
-      /* 메모 점(스티커) — 메모를 글자로 넣지 않을 때만 */
+      /* 메모 점(스티커) — 딥 틸 */
       if (o.sticker && !o.memo && o.memos && o.memos[key]) {
-        ctx.beginPath(); ctx.arc(cx + colW - 18, cy + cellH - 18, 7, 0, Math.PI * 2);
-        ctx.fillStyle = '#F59E0B'; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + colW - 16, cy + cellH - 16, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#0F766E'; ctx.fill();
       }
       /* 일별 메모 글자 */
       if (o.memo && memo) {
-        capFont(ctx, 600, 19);
-        ctx.fillStyle = out ? '#C3C9D1' : '#6E7884';
+        capFont(ctx, 600, 18);
+        ctx.fillStyle = out ? '#C3CCD6' : '#51606F';
         ctx.textAlign = 'center';
-        var ml = wrapLines(ctx, memo, colW - 18, 2);
-        var baseY = cy + cellH - (ml.length === 2 ? 58 : 34);
-        for (var k = 0; k < ml.length; k++) ctx.fillText(ml[k], bx, baseY + k * 26);
+        var ml = wrapLines(ctx, memo, colW - 14, 2);
+        var mBaseY = cy + cellH - (ml.length === 2 ? 50 : 26);
+        for (var k2 = 0; k2 < ml.length; k2++) ctx.fillText(ml[k2], bx, mBaseY + k2 * 24);
         ctx.textAlign = 'left';
       }
       ctx.restore();
     }
 
-    /* 월별 메모 (메모 포함 ON) */
+    /* 월별 메모 (메모 포함 ON) — 둥근 메모 카드 */
+    var after = TOP + gridH;
     if (mmLines.length) {
-      var fy = TOP + gridH;
-      ctx.strokeStyle = '#EDF0F4'; ctx.lineWidth = 1.5; hline(fy);
-      ctx.fillStyle = '#98A1AD';
-      capFont(ctx, 700, 24);
-      ctx.fillText('월별 메모', PAD, fy + 52);
-      ctx.fillStyle = '#39424E';
-      capFont(ctx, 600, 27);
-      for (var q = 0; q < mmLines.length; q++) ctx.fillText(mmLines[q], PAD, fy + 94 + q * 40);
+      var my0 = after + 22;
+      capRound(ctx, IN_X, my0, IN_W, mmH, 22, '#F8FAFC');
+      roundRectPath(ctx, IN_X + 1, my0 + 1, IN_W - 2, mmH - 2, 21);
+      ctx.lineWidth = 1.5; ctx.strokeStyle = '#E9EEF3'; ctx.stroke();
+      ctx.fillStyle = '#0F766E';
+      capFont(ctx, 800, 22);
+      ctx.fillText('월별 메모', IN_X + 26, my0 + 46);
+      ctx.fillStyle = '#334155';
+      capFont(ctx, 600, 26);
+      for (var q = 0; q < mmLines.length; q++) ctx.fillText(mmLines[q], IN_X + 26, my0 + 90 + q * 40);
     }
+
+    /* 하단 월간 집계 푸터 바 — 주 N · 야 N · 비 N (· 휴 N) */
+    var fy0 = CARD_Y + CARD_H - CPAD - FOOT_H - 24;
+    capRound(ctx, IN_X, fy0, IN_W, FOOT_H, 26, '#F0FDFA');
+    roundRectPath(ctx, IN_X + 1, fy0 + 1, IN_W - 2, FOOT_H - 2, 25);
+    ctx.lineWidth = 1.5; ctx.strokeStyle = '#C9E8E2'; ctx.stroke();
+    ctx.fillStyle = '#0F766E';
+    capFont(ctx, 800, 21);
+    ctx.fillText('이 달 근무', IN_X + 30, fy0 + 38);
+
+    var tokens = [];
+    ['주', '야', '비', '휴'].forEach(function (c) { if (c === '휴' && !cnt['휴']) return; tokens.push([c, cnt[c]]); });
+    capFont(ctx, 800, 31);
+    var units = tokens.map(function (t) { return 54 + 10 + ctx.measureText(String(t[1])).width; });
+    var sepW = 28;
+    var totalW = units.reduce(function (a, b) { return a + b; }, 0) + (tokens.length - 1) * sepW;
+    var tx0 = IN_X + (IN_W - totalW) / 2;
+    var ty0 = fy0 + 82;
+    tokens.forEach(function (t, ti) {
+      var cs2 = capChipStyle(t[0]);
+      capRound(ctx, tx0, ty0 - 27, 54, 36, 11, cs2.bg);
+      roundRectPath(ctx, tx0 + 1, ty0 - 26, 52, 34, 10);
+      ctx.lineWidth = 2; ctx.strokeStyle = cs2.bd; ctx.stroke();
+      capFont(ctx, 800, 23);
+      ctx.fillStyle = cs2.tx;
+      ctx.textAlign = 'center';
+      ctx.fillText(t[0], tx0 + 27, ty0 - 1);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0F172A';
+      capFont(ctx, 800, 31);
+      ctx.fillText(String(t[1]), tx0 + 64, ty0);
+      tx0 += units[ti];
+      if (ti < tokens.length - 1) {
+        ctx.fillStyle = '#94A3B8';
+        capFont(ctx, 700, 26);
+        ctx.textAlign = 'center';
+        ctx.fillText('·', tx0 + 9, ty0 - 3);
+        ctx.textAlign = 'left';
+        tx0 += sepW;
+      }
+    });
 
     var dataUrl = cv.toDataURL('image/png');
     return {
