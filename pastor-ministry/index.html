@@ -768,7 +768,8 @@ function normMeeting(m){
   var present = Array.isArray(m.present) ? m.present.map(String) : [];
   var notes = {};
   if (m.absentNote && typeof m.absentNote === 'object') Object.keys(m.absentNote).forEach(function(k){ if (String(m.absentNote[k] || '').trim()) notes[k] = String(m.absentNote[k]).trim(); });
-  return { id: m.id || uid('me'), groupId: String(m.groupId || ''), date: validDate(m.date) ? m.date : todayKey(), present: present, absentNote: notes,
+  var roster = Array.isArray(m.roster) ? m.roster.map(String).filter(function(x){ return x; }) : [];
+  return { id: m.id || uid('me'), groupId: String(m.groupId || ''), date: validDate(m.date) ? m.date : todayKey(), present: present, roster: roster, absentNote: notes,
     share: String(m.share || ''), prayer: String(m.prayer || ''), createdAt: m.createdAt || Date.now(), updatedAt: m.updatedAt || Date.now() };
 }
 function loadMeetings(){
@@ -779,13 +780,18 @@ function loadMeetings(){
 function saveMeetings(a){ saveJSON('meetings', a); scheduleWidgetSync(); }
 function getMeeting(id){ return loadMeetings().filter(function(m){ return m.id === id; })[0] || null; }
 function meetingsOf(groupId){ return loadMeetings().filter(function(m){ return m.groupId === groupId; }).sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : (b.createdAt || 0) - (a.createdAt || 0); }); }
+function meetingRoster(m, group){
+  var ids = (m.roster && m.roster.length) ? m.roster : group.members.map(function(x){ return x.id; });
+  return ids.filter(function(id){ return group.members.some(function(x){ return x.id === id; }); });
+}
 function memberStats(group, ms){
-  var recent = ms.slice(0, 4);
   return group.members.map(function(mem){
+    var elig = ms.filter(function(m){ return meetingRoster(m, group).indexOf(mem.id) >= 0; });
+    var recent = elig.slice(0, 4);
     var rc = 0;
     recent.forEach(function(m){ if (m.present.indexOf(mem.id) >= 0) rc++; });
     var consec = 0;
-    for (var i = 0; i < ms.length; i++){ if (ms[i].present.indexOf(mem.id) >= 0) break; consec++; }
+    for (var i = 0; i < elig.length; i++){ if (elig[i].present.indexOf(mem.id) >= 0) break; consec++; }
     return { id: mem.id, name: mem.name, recent: rc, recentTotal: recent.length, consec: consec };
   });
 }
@@ -831,7 +837,7 @@ function sortTodos(list){
     return (b.createdAt || 0) - (a.createdAt || 0);
   });
 }
-function todayTodos(){ var tk = todayKey(); return sortTodos(loadTodos().filter(function(t){ return !t.done && (t.due === tk || !t.due); })); }
+function todayTodos(){ var tk = todayKey(); return sortTodos(loadTodos().filter(function(t){ return !t.done && (!t.due || t.due <= tk); })); }
 function todosDueOn(dk){ return sortTodos(loadTodos().filter(function(t){ return t.due === dk; })); }
 function addTodo(text, due, cat, imp){
   var txt = String(text || '').trim(); if (!txt) return false;
@@ -1138,14 +1144,20 @@ function renderGroupForm(){
       '<div class="mem-add"><input type="text" id="groupMemberInput" data-bind="group.newMember" value="' + esc(f.newMember) + '" placeholder="구성원 이름을 한 명씩 추가" aria-label="구성원 이름"><button type="button" class="btn btn-ghost sm" data-act="group-member-add">추가</button></div></div>' +
     '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="group-save">저장</button><button type="button" class="btn btn-ghost" data-act="group-cancel">취소</button></div></section>';
 }
+function meetingFormMembers(group){
+  var prev = state.meetingOrig ? getMeeting(state.meetingOrig) : null;
+  if (prev && prev.roster && prev.roster.length) return group.members.filter(function(mem){ return prev.roster.indexOf(mem.id) >= 0; });
+  return group.members;
+}
 function renderMeetingForm(group){
   var f = state.meetingForm; var editing = !!state.meetingOrig;
+  var fms = meetingFormMembers(group);
   var presentSet = {}; f.present.forEach(function(x){ presentSet[x] = 1; });
   var rows = '';
-  if (!group.members.length){
+  if (!fms.length){
     rows = '<p class="empty" style="margin:6px 0">먼저 그룹에 구성원을 추가해 주세요.</p>';
   } else {
-    group.members.forEach(function(mem){
+    fms.forEach(function(mem){
       var on = !!presentSet[mem.id];
       rows += '<div class="att-row" data-att-row="' + esc(mem.id) + '"><span class="att-name">' + esc(mem.name) + '</span><div class="att-seg">' +
         '<button type="button" class="' + (on ? 'on p' : '') + '" data-act="mf-attend" data-mid="' + esc(mem.id) + '" data-v="1" aria-pressed="' + (on ? 'true' : 'false') + '">출석</button>' +
@@ -1154,11 +1166,11 @@ function renderMeetingForm(group){
       if (!on) rows += '<div class="att-note-wrap"><input type="text" class="att-note" data-bind="mf.note" data-mid="' + esc(mem.id) + '" value="' + esc(f.absentNote[mem.id] || '') + '" placeholder="결석 메모 (예: 여행 · 시험 · 병환)" aria-label="' + esc(mem.name) + ' 결석 메모"></div>';
     });
   }
-  var pCount = group.members.filter(function(mem){ return !!presentSet[mem.id]; }).length;
+  var pCount = fms.filter(function(mem){ return !!presentSet[mem.id]; }).length;
   return '<section class="card form-card" id="meetingForm">' +
     '<div class="sh"><h2>' + (editing ? '모임 기록 수정' : '모임 기록') + ' · ' + esc(group.name) + '</h2></div>' +
     '<label class="field"><span>모임 날짜</span><input type="date" data-change="mf.date" value="' + esc(f.date) + '"></label>' +
-    '<div class="field"><span>출석 체크 (한 줄에 한 사람)</span><div class="att-list" style="margin-top:4px">' + rows + '</div><div class="att-count" data-att-count>출석 ' + pCount + ' / ' + group.members.length + '</div></div>' +
+    '<div class="field"><span>출석 체크 (한 줄에 한 사람)</span><div class="att-list" style="margin-top:4px">' + rows + '</div><div class="att-count" data-att-count>출석 ' + pCount + ' / ' + fms.length + '</div></div>' +
     '<label class="field"><span>나눔 요약</span><textarea rows="3" data-bind="mf.share" placeholder="오늘 나눈 말씀과 이야기를 정리해 두세요">' + esc(f.share) + '</textarea></label>' +
     '<div class="sh" style="margin:12px 0 4px"><span class="form-sub" style="margin:0">기도제목</span><button type="button" class="link" data-act="mf-load-last-prayer">지난 모임 기도제목 불러오기</button></div>' +
     '<textarea rows="3" data-bind="mf.prayer" aria-label="모임 기도제목" placeholder="함께 나눈 기도제목">' + esc(f.prayer) + '</textarea>' +
@@ -1169,12 +1181,14 @@ function renderMeetingList(group){
   if (!ms.length) return '<p class="empty">아직 기록한 모임이 없어요. 위의 <b>+ 이번 모임 기록</b>으로 첫 모임을 남겨 보세요.</p>';
   return ms.map(function(m){
     var d = parseDk(m.date);
-    var presentNames = group.members.filter(function(mem){ return m.present.indexOf(mem.id) >= 0; }).map(function(mem){ return mem.name; });
-    var absent = group.members.filter(function(mem){ return m.present.indexOf(mem.id) < 0; });
-    var pct = group.members.length ? Math.round(presentNames.length / group.members.length * 100) : 0;
+    var roster = meetingRoster(m, group);
+    var rosterMems = roster.map(function(id){ return group.members.filter(function(x){ return x.id === id; })[0]; }).filter(function(x){ return !!x; });
+    var presentNames = rosterMems.filter(function(mem){ return m.present.indexOf(mem.id) >= 0; }).map(function(mem){ return mem.name; });
+    var absent = rosterMems.filter(function(mem){ return m.present.indexOf(mem.id) < 0; });
+    var pct = rosterMems.length ? Math.round(presentNames.length / rosterMems.length * 100) : 0;
     var absentTxt = absent.map(function(a){ var n = (m.absentNote || {})[a.id]; return a.name + (n ? ' (' + n + ')' : ''); }).join(' · ');
     return '<article class="card mcard" data-meeting-card="' + esc(m.id) + '">' +
-      '<div class="m-top"><span class="date-chip"><b>' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일</b><i>' + WD[d.getDay()] + ' · ' + d.getFullYear() + '</i></span><span class="tag emerald">' + presentNames.length + '/' + group.members.length + ' 출석 · ' + pct + '%</span></div>' +
+      '<div class="m-top"><span class="date-chip"><b>' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일</b><i>' + WD[d.getDay()] + ' · ' + d.getFullYear() + '</i></span><span class="tag emerald">' + presentNames.length + '/' + rosterMems.length + ' 출석 · ' + pct + '%</span></div>' +
       (absent.length ? '<div class="ev-line"><span class="tag red">결석 ' + absent.length + '</span><span>' + esc(absentTxt) + '</span></div>' : '<div class="ev-line"><span class="tag emerald">전원 출석</span><span>모두 함께했어요</span></div>') +
       (presentNames.length ? '<div class="ev-line"><span class="tag blue">출석</span><span>' + esc(presentNames.join(' · ')) + '</span></div>' : '') +
       (m.share.trim() ? '<div class="d-block"><h4>나눔 요약</h4><p>' + esc(m.share.trim()) + '</p></div>' : '') +
@@ -1199,7 +1213,8 @@ function renderCell(){
     var stats = memberStats(g, ms);
     var statRows = stats.map(function(s){
       var warn = s.consec >= 2 ? ' <span class="warn">연속 결석 ' + s.consec + '회</span>' : (s.consec === 1 ? ' <span class="muted">1회 결석</span>' : '');
-      return '<div class="m-stat" data-member-stat="' + esc(s.id) + '"><span><b>' + esc(s.name) + '</b>' + (s.consec >= 2 ? ' <span class="tag red">관심 필요</span>' : '') + '</span><span>최근 ' + s.recentTotal + '모임 <b>' + s.recent + '/' + s.recentTotal + '</b>' + warn + '</span></div>';
+      var tail = s.recentTotal ? ('최근 ' + s.recentTotal + '모임 <b>' + s.recent + '/' + s.recentTotal + '</b>' + warn) : '<span class="muted">합류 후 기록 없음</span>';
+      return '<div class="m-stat" data-member-stat="' + esc(s.id) + '"><span><b>' + esc(s.name) + '</b>' + (s.consec >= 2 ? ' <span class="tag red">관심 필요</span>' : '') + '</span><span>' + tail + '</span></div>';
     }).join('');
     var memChips = g.members.map(function(m){ return '<span class="memchip">' + esc(m.name) + '</span>'; }).join('');
     out += '<section class="card" id="groupCard" data-group-id="' + esc(g.id) + '">' +
@@ -1423,10 +1438,12 @@ function buildVisitShareText(id){
 function buildMeetingShareText(id){
   var m = getMeeting(id); if (!m) return '';
   var g = getGroup(m.groupId); if (!g) return '';
-  var presentNames = g.members.filter(function(mem){ return m.present.indexOf(mem.id) >= 0; }).map(function(mem){ return mem.name; });
-  var absent = g.members.filter(function(mem){ return m.present.indexOf(mem.id) < 0; });
+  var roster = meetingRoster(m, g);
+  var rosterMems = roster.map(function(id){ return g.members.filter(function(x){ return x.id === id; })[0]; }).filter(function(x){ return !!x; });
+  var presentNames = rosterMems.filter(function(mem){ return m.present.indexOf(mem.id) >= 0; }).map(function(mem){ return mem.name; });
+  var absent = rosterMems.filter(function(mem){ return m.present.indexOf(mem.id) < 0; });
   var L = ['🌿 ' + g.name + ' 모임 나눔', '━━━━━━━━━━━━', '🗓 ' + prettyDate(m.date) + (g.leader ? ' · 인도 ' + g.leader : ''),
-    '👥 출석 ' + presentNames.length + '/' + g.members.length + (absent.length ? ' · 결석 ' + absent.map(function(a){ var n = (m.absentNote || {})[a.id]; return a.name + (n ? '(' + n + ')' : ''); }).join(', ') : ' · 전원 출석')];
+    '👥 출석 ' + presentNames.length + '/' + rosterMems.length + (absent.length ? ' · 결석 ' + absent.map(function(a){ var n = (m.absentNote || {})[a.id]; return a.name + (n ? '(' + n + ')' : ''); }).join(', ') : ' · 전원 출석')];
   if (m.share.trim()) L.push('', '💬 나눔', m.share.trim());
   if (m.prayer.trim()) L.push('', '🙏 기도제목', m.prayer.trim());
   return L.join('\n');
@@ -1717,11 +1734,11 @@ function saveMeetingForm(){
   var g = getGroup(state.groupSel); if (!g) return;
   var f = state.meetingForm; if (!f) return;
   if (!validDate(f.date)) f.date = todayKey();
-  var memberIds = g.members.map(function(m){ return m.id; });
+  var prev = state.meetingOrig ? getMeeting(state.meetingOrig) : null;
+  var memberIds = (prev && prev.roster && prev.roster.length) ? prev.roster.filter(function(id){ return g.members.some(function(x){ return x.id === id; }); }) : g.members.map(function(m){ return m.id; });
   var present = f.present.filter(function(id){ return memberIds.indexOf(id) >= 0; });
   var notes = {}; Object.keys(f.absentNote || {}).forEach(function(k){ if (present.indexOf(k) < 0 && memberIds.indexOf(k) >= 0 && String(f.absentNote[k] || '').trim()) notes[k] = String(f.absentNote[k]).trim(); });
-  var prev = state.meetingOrig ? getMeeting(state.meetingOrig) : null;
-  var rec = normMeeting({ id: state.meetingOrig || uid('me'), groupId: g.id, date: f.date, present: present, absentNote: notes, share: f.share, prayer: f.prayer, createdAt: prev ? prev.createdAt : Date.now(), updatedAt: Date.now() });
+  var rec = normMeeting({ id: state.meetingOrig || uid('me'), groupId: g.id, date: f.date, present: present, roster: memberIds, absentNote: notes, share: f.share, prayer: f.prayer, createdAt: prev ? prev.createdAt : Date.now(), updatedAt: Date.now() });
   var ms = loadMeetings();
   if (state.meetingOrig){ var found = false; for (var i = 0; i < ms.length; i++) if (ms[i].id === state.meetingOrig){ ms[i] = rec; found = true; } if (!found) ms.push(rec); }
   else ms.push(rec);
@@ -1745,9 +1762,28 @@ function buildBackup(){
   return { app: 'pastor-ministry', appVersion: VERSION, version: 1, exportedAt: new Date().toISOString(), data: data };
 }
 function exportBackup(){
-  var blob = new Blob([JSON.stringify(buildBackup(), null, 2)], { type: 'application/json' });
+  var fname = 'pastor-ministry-backup-' + todayKey().replace(/-/g, '') + '.json';
+  var text = JSON.stringify(buildBackup(), null, 2);
+  var C = window.Capacitor;
+  var native = !!(C && typeof C.isNativePlatform === 'function' && C.isNativePlatform() && C.Plugins && C.Plugins.MinistryBridge && typeof C.Plugins.MinistryBridge.saveBackup === 'function');
+  if (native){
+    try {
+      var pr = C.Plugins.MinistryBridge.saveBackup({ filename: fname, content: text });
+      if (pr && typeof pr.then === 'function'){
+        pr.then(function(res){
+          if (res && res.saved){ toast('JSON 백업 파일을 저장했어요 — ' + (res.path || fname)); }
+          else { blobBackupDownload(fname, text); }
+        }).catch(function(){ blobBackupDownload(fname, text); });
+        return;
+      }
+    } catch(e){}
+  }
+  blobBackupDownload(fname, text);
+}
+function blobBackupDownload(fname, text){
+  var blob = new Blob([text], { type: 'application/json' });
   var url = URL.createObjectURL(blob), a = document.createElement('a');
-  a.href = url; a.download = 'pastor-ministry-backup-' + todayKey().replace(/-/g, '') + '.json';
+  a.href = url; a.download = fname;
   document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 600);
   toast('JSON 백업 파일을 내보냈어요');
 }
@@ -1757,7 +1793,7 @@ function handleImportFile(input){
   reader.onload = function(){
     var obj = null; try { obj = JSON.parse(String(reader.result)); } catch(e){}
     input.value = '';
-    if (!obj || typeof obj !== 'object' || !obj.data || typeof obj.data !== 'object'){ toast('사역 다이어리 백업 파일이 아니에요'); return; }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj) || obj.app !== 'pastor-ministry' || !obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data) || (obj.version != null && Number(obj.version) > 1)){ toast('사역 다이어리 백업 파일이 아니에요'); return; }
     var d = obj.data;
     var nv = Array.isArray(d.visits) ? d.visits.length : 0, nd = Array.isArray(d.disciples) ? d.disciples.length : 0;
     var ng = Array.isArray(d.groups) ? d.groups.length : 0, nm = Array.isArray(d.meetings) ? d.meetings.length : 0;
@@ -1769,16 +1805,21 @@ function handleImportFile(input){
 }
 function applyBackup(obj){
   var d = obj.data || {};
-  allStorageKeys().forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
-  if (d.settings && (d.settings.theme === 'light' || d.settings.theme === 'dark' || d.settings.theme === 'auto')) settings.theme = d.settings.theme; else settings.theme = 'auto';
-  saveSettings();
-  if (Array.isArray(d.visits)) saveJSON('visits', d.visits.filter(function(v){ return v && typeof v === 'object' && String(v.name || '').trim(); }));
-  if (Array.isArray(d.disciples)) saveJSON('disciples', d.disciples.filter(function(x){ return x && typeof x === 'object' && String(x.name || '').trim(); }));
-  if (Array.isArray(d.groups)) saveJSON('groups', d.groups.filter(function(x){ return x && typeof x === 'object' && String(x.name || '').trim(); }));
-  if (Array.isArray(d.meetings)) saveJSON('meetings', d.meetings.filter(function(x){ return x && typeof x === 'object' && String(x.groupId || ''); }));
-  if (Array.isArray(d.events)) saveJSON('events', d.events.filter(function(x){ return x && typeof x === 'object' && String(x.title || '').trim(); }));
-  if (Array.isArray(d.prayers)) saveJSON('prayers', d.prayers.filter(function(x){ return x && typeof x === 'object' && String(x.text || '').trim(); }));
-  if (Array.isArray(d.todos)) saveJSON('todos', d.todos.filter(function(x){ return x && typeof x === 'object' && String(x.text || '').trim(); }));
+  var snap = {}; allStorageKeys().forEach(function(k){ try { snap[k] = localStorage.getItem(k); } catch(e){} });
+  var okWrite = true;
+  try {
+    allStorageKeys().forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+    if (d.settings && (d.settings.theme === 'light' || d.settings.theme === 'dark' || d.settings.theme === 'auto')) settings.theme = d.settings.theme; else settings.theme = 'auto';
+    if (!saveJSON('settings', { theme: settings.theme })) okWrite = false;
+    var arrs = { visits: d.visits, disciples: d.disciples, groups: d.groups, meetings: d.meetings, events: d.events, prayers: d.prayers, todos: d.todos };
+    Object.keys(arrs).forEach(function(k){ if (Array.isArray(arrs[k])){ if (!saveJSON(k, arrs[k].filter(function(x){ return x && typeof x === 'object'; }))) okWrite = false; } });
+  } catch(e){ okWrite = false; }
+  if (!okWrite){
+    allStorageKeys().forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+    Object.keys(snap).forEach(function(k){ try { if (snap[k] !== null) localStorage.setItem(k, snap[k]); } catch(e){} });
+    settings = loadSettings(); applyTheme(); closeSheet(); renderAll();
+    toast('백업을 불러오지 못했어요 (저장 공간 부족 등) — 기존 기록은 그대로예요'); return;
+  }
   settings = loadSettings(); state.visitForm = null; state.visitOrig = null; state.growForm = null; state.growOrig = null; state.groupForm = null; state.groupOrig = null;
   state.meetingForm = null; state.meetingOrig = null; state.groupSel = null; state.selDay = null; state.visitQuery = ''; state.visitFilter = 'all'; state.careSeg = 'visit';
   state.growFilter = 'all'; state.pFilter = 'open'; state.todoFilter = 'open'; state.yearKind = 'all'; state.todoDraft = { text:'', cat:'행정', due:'', imp:false };
@@ -1788,7 +1829,7 @@ function applyBackup(obj){
 function resetRecords(){
   confirmSheet('모든 기록 지우기 (1/2)', '심방 기록, 양육 진도, 셀·모임 기록, 사역 일정, 중보기도, 할 일을 모두 지웁니다. 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 내보내 주세요.', '다음 단계', function(){
     confirmSheet('모든 기록 지우기 (2/2)', '정말로 모든 사역 기록을 지울까요? 이 작업은 되돌릴 수 없습니다.', '모두 지우기', function(){
-      ['visits', 'disciples', 'groups', 'meetings', 'events', 'prayers', 'todos'].forEach(function(k){ delRaw(k); });
+      ['visits', 'disciples', 'groups', 'meetings', 'events', 'prayers', 'todos', 'widgetPayload'].forEach(function(k){ delRaw(k); });
       state.visitForm = null; state.visitOrig = null; state.growForm = null; state.growOrig = null; state.groupForm = null; state.groupOrig = null;
       state.meetingForm = null; state.meetingOrig = null; state.groupSel = null; state.selDay = null; state.visitQuery = ''; state.visitFilter = 'all'; state.careSeg = 'visit';
       state.growFilter = 'all'; state.pFilter = 'open'; state.todoFilter = 'open'; state.yearKind = 'all'; state.todoDraft = { text:'', cat:'행정', due:'', imp:false };
@@ -1825,7 +1866,7 @@ var widgetTimer = null;
 function widgetPayload(){
   var tk = todayKey(); var td = parseDk(tk); var evs = dayEvents(tk);
   var open = sortTodos(loadTodos().filter(function(t){ return !t.done; }));
-  var todayOpen = open.filter(function(t){ return !t.due || t.due === tk; });
+  var todayOpen = open.filter(function(t){ return !t.due || t.due <= tk; });
   var ups = upcomingFollowUps(); var nextV = ups.filter(function(v){ return v.followUp >= tk; })[0] || ups[0] || null;
   var P = loadPrayers(); var openP = P.filter(function(p){ return !p.answered; }).length;
   var actD = loadDisciples().filter(function(d){ return !discipleIsDone(d); }).length;
@@ -1914,7 +1955,8 @@ function init(){
   if (td.getFullYear() === 2027){ state.calY = 2027; state.calM = td.getMonth(); state.selDay = tk; }
   else { state.calY = 2027; state.calM = 0; state.selDay = null; }
   bindGlobal(); renderAll();
-  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch(e){} }
+  var nativeShell = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+  if (!nativeShell && 'serviceWorker' in navigator && /^https?:/.test(location.protocol)){ try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch(e){} }
   setTimeout(function(){ syncWidgetNow(true); }, 400);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

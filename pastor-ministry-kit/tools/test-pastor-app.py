@@ -114,7 +114,8 @@ NATIVE_MOCK_JS = r"""
     Plugins: {
       MinistryBridge: {
         syncWidget: function(o){ try { window.__nativeCalls.push({ m: 'syncWidget', payload: JSON.parse(o.payload) }); } catch(e) { window.__nativeCalls.push({ m: 'syncWidget', raw: o && o.payload }); } return Promise.resolve({ saved: true }); },
-        shareText: function(o){ window.__nativeCalls.push({ m: 'shareText', title: o.title, text: o.text }); return Promise.resolve({ shared: true }); }
+        shareText: function(o){ window.__nativeCalls.push({ m: 'shareText', title: o.title, text: o.text }); return Promise.resolve({ shared: true }); },
+        saveBackup: function(o){ window.__nativeCalls.push({ m: 'saveBackup', filename: o.filename, bytes: (o.content || '').length }); return Promise.resolve({ saved: true, path: 'Download/' + o.filename }); }
       }
     }
   };

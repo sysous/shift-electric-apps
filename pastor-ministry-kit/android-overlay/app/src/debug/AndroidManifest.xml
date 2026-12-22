@@ -5,8 +5,14 @@
   빌드 타입별 매니페스트로 합쳐지게(manifest merge) 여기에만 위젯 리시버를 둔다.
   ※ src/release/AndroidManifest.xml 과 내용이 같다. 한쪽만 고치지 말 것.
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- allowBackup=false: 기록이 안드로이드 자동 백업(구글 계정)으로 외부에 올라가지 않게 한다 -->
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        tools:replace="android:allowBackup,android:fullBackupContent">
+
 
         <receiver
             android:name="com.parkyunjae.pastorministry.MinistryTodayWidgetProvider"

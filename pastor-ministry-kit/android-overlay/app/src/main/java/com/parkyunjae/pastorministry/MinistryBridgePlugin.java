@@ -1,14 +1,24 @@
 package com.parkyunjae.pastorministry;
 
 import android.app.Activity;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
 
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 /**
  * 웹앱 → 네이티브 다리 (위젯 동기화 + 공유하기).
@@ -20,6 +30,11 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  *  2) shareText — 작성한 기록을 안드로이드 시스템 공유 시트(Intent.ACTION_SEND, text/plain)로 넘긴다.
  *     카카오톡 SDK 키 없이도 설치된 카카오톡·문자·메일 등 원하는 앱을 골라 보낼 수 있다.
  *       (JS) window.Capacitor.Plugins.MinistryBridge.shareText({ title: '...', text: '...' })
+ *
+ *  3) saveBackup — JSON 백업을 기기 다운로드 폴더에 저장한다(안드로이드 WebView 는 blob 다운로드를
+ *     직접 저장하지 못하므로 네이티브 쪽에서 파일을 만든다). Android 10(Q)+ 는 MediaStore 의
+ *     Download 컬렉션에(권한 불필요), 그 이전은 앱 전용 외부 저장소에 쓴다.
+ *       (JS) window.Capacitor.Plugins.MinistryBridge.saveBackup({ filename: '...', content: '...' })
  */
 @CapacitorPlugin(name = "MinistryBridge")
 public class MinistryBridgePlugin extends Plugin {
@@ -70,6 +85,73 @@ public class MinistryBridgePlugin extends Plugin {
         } catch (Throwable t) {
             call.reject("share failed: " + t.getMessage());
         }
+    }
+
+    @PluginMethod
+    public void saveBackup(PluginCall call) {
+        final String filename = sanitizeFileName(call.getString("filename", "pastor-ministry-backup.json"));
+        final String content = call.getString("content", "");
+        final Context context = getContext();
+        if (context == null) {
+            call.reject("no context");
+            return;
+        }
+        if (content == null || content.length() == 0) {
+            call.reject("empty backup");
+            return;
+        }
+        try {
+            byte[] bytes = content.getBytes(StandardCharsets.UTF_8);
+            String savedPath;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ContentValues values = new ContentValues();
+                values.put(MediaStore.MediaColumns.DISPLAY_NAME, filename);
+                values.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                values.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                Uri uri = context.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                if (uri == null) {
+                    call.reject("downloads insert failed");
+                    return;
+                }
+                OutputStream os = null;
+                try {
+                    os = context.getContentResolver().openOutputStream(uri);
+                    if (os == null) {
+                        call.reject("downloads stream failed");
+                        return;
+                    }
+                    os.write(bytes);
+                    os.flush();
+                } finally {
+                    if (os != null) {
+                        try { os.close(); } catch (Throwable ignored) { }
+                    }
+                }
+                savedPath = "Download/" + filename;
+            } else {
+                File dir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                if (dir == null) dir = context.getFilesDir();
+                if (!dir.exists()) dir.mkdirs();
+                File out = new File(dir, filename);
+                FileOutputStream fos = new FileOutputStream(out);
+                try {
+                    fos.write(bytes);
+                    fos.flush();
+                } finally {
+                    try { fos.close(); } catch (Throwable ignored) { }
+                }
+                savedPath = out.getAbsolutePath();
+            }
+            call.resolve(new JSObject().put("saved", true).put("path", savedPath));
+        } catch (Throwable t) {
+            call.reject("save failed: " + t.getMessage());
+        }
+    }
+
+    private static String sanitizeFileName(String name) {
+        String n = (name == null ? "" : name).replaceAll("[^A-Za-z0-9._-]", "_");
+        if (n.length() == 0) n = "pastor-ministry-backup.json";
+        return n;
     }
 
     @PluginMethod

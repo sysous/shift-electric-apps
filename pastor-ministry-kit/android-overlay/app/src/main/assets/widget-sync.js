@@ -135,7 +135,7 @@
       dday: dday,
       todos: open,
       todoOpen: open.length,
-      todayTodoOpen: open.filter(function (t) { return !t.due || t.due === today; }).length,
+      todayTodoOpen: open.filter(function (t) { return !t.due || t.due <= today; }).length,
       visitName: nextName, visitType: nextType, visitDate: nextDate, visitDday: nextDday, visitCount: visitCount,
       prayerOpen: openP, prayerAnswered: ansP, growthActive: growthActive,
       cellName: cellName, cellMeet: cellMeet, cellMembers: cellMembers
