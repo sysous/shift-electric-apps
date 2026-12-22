@@ -14,6 +14,7 @@ KIT="$ROOT/playstore-launch-kit"
 #   electric-calc           → 현장 전기·안전 계산기
 #   bible-qt                → 말씀 암송·QT 노트
 #   church-diary            → 교회 다이어리
+#   pastor-ministry         → 사역 다이어리 (교역자·리더 사역 앱)
 TARGET="$(tr -d '[:space:]' < "$ROOT/.artifact-target" 2>/dev/null || true)"
 TARGET="${TARGET:-shift-calendar}"
 echo "== 빌드 대상: $TARGET"
@@ -28,6 +29,9 @@ if [ "$TARGET" = "bible-qt" ]; then
 fi
 if [ "$TARGET" = "church-diary" ]; then
   exec bash "$ROOT/scripts/build-church-apk.sh"
+fi
+if [ "$TARGET" = "pastor-ministry" ]; then
+  exec bash "$ROOT/scripts/build-pastor-apk.sh"
 fi
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"

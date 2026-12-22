@@ -95,6 +95,23 @@
 - 검수: `python3 church-diary-kit/tools/test-church-app.py` (기능 흐름 · 할 일 · 공유 · 위젯 브릿지 · 백업/복원 · 반응형 360/390 가로 오버플로 0 · 오프라인 서비스워커 · 실제 앱 스크린샷 720×1280 13장) · `python3 church-diary-kit/tools/check-widgets.py`
 - 그래픽: `python3 church-diary-kit/tools/render-assets.py`, `render-promo.py`, `render-widget-previews.py`, `make-manual-pdf.py`
 
+## 2026-12-22 추가 — 사역 다이어리 v1.0.0 (교역자·리더 사역 앱, 교회 다이어리 패밀리 2호)
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/pastor-ministry/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/pastor-ministry-v1.0.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/pastor-ministry/privacy.html |
+| 웹앱 소스 | `pastor-ministry/` |
+| 빌드 키트 | `pastor-ministry-kit/` (Capacitor · 아이콘 · splash · 위젯 리소스 · 검수/홍보 도구) |
+
+- 패키지 `com.parkyunjae.pastorministry`, **v1.0.0(versionCode 1)**, 고정 개인 서명키(교대근무표·졸업까지·교회 다이어리와 동일 인증서).
+- 6개 탭: **오늘**(날짜·절기·다가오는 심방 D-day·오늘의 사역 할 일·사역 현황·중보기도 요약·빠른 공유) · **심방·양육**(심방 기록 — 대상·유형[병원/가정/새가족/전화/상담]·날짜·본문/권면·기도제목·후속 방문일·검색·필터·수정·삭제 + 양육/제자훈련 진도 체크) · **셀·순모임**(그룹·구성원·모임 출석 한 줄에 한 사람·결석 메모·나눔·기도제목·지난 기도제목 불러오기·최근 4모임 출석률/연속 결석·공유하기) · **연간 사역**(2027 교회력·공휴일 24일·절기 24개·주일 교회력 52주 + 교회/부서 일정 등록·필터·D-day) · **기도·할 일**(중보기도 응답 체크·응답일 자동 + 사역 To-Do 설교준비/심방/행정/양육/부서·★중요·마감일·완료 정리) · **설정·백업**(테마·JSON 백업/복원·전체 요약 복사·2단계 초기화·개인정보처리방침).
+- **안드로이드 홈 화면 위젯 2종**(오늘의 사역·심방·할 일 4×2 / 사역 요약 4×1, `MinistryTodayWidgetProvider`·`MinistrySummaryWidgetProvider`), **공유하기 4종**(심방 기록·셀 모임 나눔·오늘의 사역 요약·중보기도 — Android `Intent.ACTION_SEND` 브릿지 `MinistryBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백).
+- 100% 오프라인, `localStorage` 자동 저장, 미색 페이퍼 라이트/딥 네이비 다크 테마, 성경 본문 미수록(장·절 참조만). 원스토어 미제출(사용자 확인 대기).
+- 검수: `python3 pastor-ministry-kit/tools/test-pastor-app.py` (기능 흐름 · 4종 공유 · 위젯 브릿지 · 백업/복원 · 반응형 360/390 가로 오버플로 0 · 오프라인 서비스워커 · 실제 앱 스크린샷 720×1280 16장) · `python3 pastor-ministry-kit/tools/check-widgets.py`
+- 그래픽: `python3 pastor-ministry-kit/tools/render-assets.py`, `render-promo.py`, `render-widget-previews.py`, `make-manual-pdf.py`
+
 ## 폴더
 
 ```
@@ -109,9 +126,11 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ bible-qt-kit/            말씀 암송·QT 노트 안드로이드 빌드 키트·검수/홍보 도구
 ├─ church-diary/            교회 다이어리 (index.html, manifest.json, sw.js, privacy.html, icons/)
 ├─ church-diary-kit/        교회 다이어리 안드로이드 빌드 키트·검수/홍보 도구
+├─ pastor-ministry/         사역 다이어리 · 교역자·리더 사역 앱 (index.html, manifest.json, sw.js, privacy.html, icons/)
+├─ pastor-ministry-kit/     사역 다이어리 안드로이드 빌드 키트·검수/홍보 도구
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
-├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh (Actions 가 실행하는 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh (Actions 가 실행하는 빌드)
 ├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서
