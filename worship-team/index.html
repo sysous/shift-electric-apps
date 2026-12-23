@@ -396,6 +396,90 @@
   .sheet-card .sheet-frame img{display:block; width:100%; height:auto; max-height:340px; object-fit:contain}
   .sheet-meta-line{font-size:11px; font-weight:600; color:var(--ink-3); margin:7px 0 0; line-height:1.55}
   .zoom-img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line); margin-top:8px; background:#fff}
+
+  /* ---------- 악보 보기 CTA · 전체화면 악보 뷰어 (v1.2.1) ---------- */
+  .score-cta{position:relative; border-radius:26px; overflow:hidden; color:#fff; background:radial-gradient(120% 130% at 100% 0%, rgba(190,180,255,.55), transparent 55%), linear-gradient(140deg,#6d5eea 0%,#5b4bd6 50%,#4535b8 100%); border:1px solid rgba(167,155,255,.45); box-shadow:0 26px 46px -28px rgba(60,44,180,.80), inset 0 1px 0 rgba(255,255,255,.16)}
+  .score-cta::after{content:""; position:absolute; right:-34px; top:-40px; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.16), transparent 66%); pointer-events:none}
+  .score-cta-main{position:relative; z-index:1; display:flex; flex-direction:column; gap:13px; width:100%; padding:18px 18px 15px; border:0; background:none; color:#fff; text-align:left; cursor:pointer}
+  .score-cta-main:active{transform:scale(.992)}
+  .score-cta-top{display:flex; align-items:center; gap:13px; min-width:0}
+  .score-cta-ico{flex:0 0 58px; width:58px; height:58px; border-radius:18px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.26); color:#fff}
+  .score-cta-ico svg{width:32px; height:32px}
+  .score-cta-txt{flex:1; min-width:0; display:flex; flex-direction:column}
+  .score-cta-eyebrow{font-size:10.5px; font-weight:800; letter-spacing:.12em; color:#ddd6ff; line-height:1.3}
+  .score-cta-title{font-size:29px; font-weight:800; letter-spacing:-.045em; line-height:1.12; margin-top:3px; color:#fff}
+  .score-cta-sub{font-size:12px; font-weight:600; color:#e6e0ff; margin-top:4px; line-height:1.5}
+  .score-cta-bottom{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .score-cta-chips{display:flex; gap:6px; flex-wrap:wrap; min-width:0}
+  .sc-chip{display:inline-flex; align-items:center; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.18); color:#f0edff; white-space:nowrap}
+  .sc-chip.on{background:#f6f5ff; color:#2a2170; border-color:#fff; font-weight:800}
+  .score-cta-go{margin-left:auto; display:inline-flex; align-items:center; gap:1px; font-size:13px; font-weight:800; color:#1c1a3a; background:#f6f5ff; border-radius:999px; padding:8px 10px 8px 14px; white-space:nowrap; letter-spacing:-.02em}
+  .score-cta-go svg{width:16px; height:16px}
+  .score-cta-foot{position:relative; z-index:1; display:flex; justify-content:flex-end; border-top:1px solid rgba(255,255,255,.15); background:rgba(12,10,40,.20); padding:2px 10px 2px 14px}
+  .score-cta-share{display:inline-flex; align-items:center; gap:5px; min-height:36px; padding:0 4px; border:0; background:none; color:#e9e4ff; font-size:11.5px; font-weight:700; cursor:pointer}
+  .score-cta-share svg{width:15px; height:15px}
+
+  body.sv-open{overflow:hidden}
+  .sv{position:fixed; inset:0; z-index:70; display:flex; flex-direction:column; background:radial-gradient(120% 60% at 50% 0%, #1b1a2d 0%, #0c0c13 58%, #070709 100%); color:#f3f3f8; isolation:isolate}
+  .sv-top{position:relative; z-index:3; display:flex; align-items:center; gap:8px; padding:calc(10px + env(safe-area-inset-top)) 12px 8px; background:linear-gradient(180deg, rgba(8,8,14,.94), rgba(8,8,14,.62) 80%, transparent); flex:0 0 auto}
+  .sv-close{display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 13px; border-radius:14px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.10); color:#fff; font-size:13px; font-weight:800; cursor:pointer; flex:0 0 auto; white-space:nowrap}
+  .sv-close:active{background:rgba(255,255,255,.2)}
+  .sv-head{flex:1; min-width:0; text-align:center}
+  .sv-eyebrow{display:block; font-size:10px; font-weight:700; color:#b9b1ff; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sv-title{font-size:17px; font-weight:800; letter-spacing:-.03em; line-height:1.3; margin:0; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sv-count{flex:0 0 auto; display:inline-flex; align-items:center; gap:2px; min-height:40px; padding:0 11px; border-radius:999px; font-size:12.5px; font-weight:800; color:#c9c2ff; font-variant-numeric:tabular-nums; background:rgba(167,155,255,.16); border:1px solid rgba(167,155,255,.34); white-space:nowrap}
+  .sv-count b{color:#fff; font-size:16px}
+  .sv-notice{margin:0; padding:7px 14px; font-size:11.5px; font-weight:700; color:#ffe2a8; background:rgba(230,180,94,.11); border-top:1px solid rgba(230,180,94,.25); border-bottom:1px solid rgba(230,180,94,.25); text-align:center; line-height:1.5; flex:0 0 auto}
+  .sv-stage{position:relative; flex:1 1 auto; min-height:0; overflow:hidden}
+  .sv-canvas{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:8px 6px; touch-action:none; cursor:zoom-in; -webkit-user-select:none; user-select:none}
+  .sv-img{display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:3px; background:#fff; box-shadow:0 20px 44px -20px rgba(0,0,0,.85); transform-origin:center center; will-change:transform; pointer-events:none; -webkit-user-drag:none}
+  .sv-arrow{position:absolute; top:50%; transform:translateY(-50%); width:46px; height:74px; padding:0; border-radius:16px; border:1px solid rgba(255,255,255,.16); background:rgba(14,14,22,.60); color:#fff; font-size:30px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+  .sv-arrow:active{background:rgba(120,105,240,.55)}
+  .sv-arrow[disabled]{opacity:.26; pointer-events:none}
+  .sv-prev{left:6px} .sv-next{right:6px}
+  .sv-bottom{position:relative; z-index:3; flex:0 0 auto; padding:8px 0 calc(8px + env(safe-area-inset-bottom)); background:linear-gradient(0deg, rgba(8,8,14,.97), rgba(8,8,14,.84) 72%, transparent)}
+  .sv-meta{display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:0 12px 7px}
+  .sv-chip{display:inline-flex; align-items:center; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.15); color:#eceaff; white-space:nowrap}
+  .sv-chip.key{background:#f6f5ff; color:#241d6b; border-color:#fff}
+  .sv-chip.team{background:rgba(111,210,200,.14); border-color:rgba(111,210,200,.36); color:#8fe6dc}
+  .sv-chip.none{background:rgba(240,144,136,.12); border-color:rgba(240,144,136,.32); color:#ffb3ad}
+  .sv-zoombox{display:inline-flex; align-items:center; gap:3px; margin-left:auto}
+  .sv-zoombox .sv-btn{min-width:38px; min-height:38px; padding:0 10px; font-size:15px; border-radius:11px}
+  .sv-zoombox .sv-fitbtn{font-size:11.5px; padding:0 10px}
+  .sv-zoomval{min-width:40px; text-align:center; font-size:11.5px; font-weight:800; color:#c9c2ff; font-variant-numeric:tabular-nums}
+  .sv-strip{display:flex; gap:6px; overflow-x:auto; padding:0 12px 8px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  .sv-strip::-webkit-scrollbar{display:none}
+  .sv-jchip{flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; min-height:40px; max-width:190px; padding:0 12px; border-radius:12px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); color:#d9d9e6; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .sv-jchip b{font-size:10.5px; color:#a79bff; font-weight:800; font-variant-numeric:tabular-nums}
+  .sv-jchip span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .sv-jchip.on{background:rgba(167,155,255,.24); border-color:#a79bff; color:#fff}
+  .sv-jchip.no{border-style:dashed; color:#a5a5b8}
+  .sv-jchip.no b{color:#ffb3ad}
+  .sv-tools{display:flex; align-items:center; gap:6px; padding:0 12px; flex-wrap:wrap}
+  .sv-btn{display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:42px; min-width:42px; padding:0 12px; border-radius:12px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.08); color:#f2f2f8; font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap; letter-spacing:-.01em}
+  .sv-btn:active{background:rgba(167,155,255,.3)}
+  .sv-btn[disabled]{opacity:.34; pointer-events:none}
+  .sv-btn.primary{background:linear-gradient(180deg,#8b7df5,#5b4bd6); border-color:rgba(167,155,255,.5); color:#fff}
+  .sv-btn.sv-nav{flex:1 1 0; min-height:46px}
+  .sv-noui .sv-top, .sv-noui .sv-notice, .sv-noui .sv-bottom, .sv-noui .sv-arrow{display:none}
+  .sv-empty-wrap{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:22px 16px; overflow:auto}
+  .sv-empty{width:min(100%,420px); background:#161622; border:1px solid rgba(255,255,255,.12); border-radius:24px; padding:24px 20px 20px; text-align:center; box-shadow:0 24px 60px -24px rgba(0,0,0,.85)}
+  .sv-empty-ico{width:64px; height:64px; margin:0 auto 12px; border-radius:20px; display:flex; align-items:center; justify-content:center; background:rgba(167,155,255,.16); border:1px solid rgba(167,155,255,.36); color:#c9c2ff}
+  .sv-empty-ico svg{width:34px; height:34px}
+  .sv-empty h2{font-size:20px; font-weight:800; letter-spacing:-.03em; margin:0 0 6px; color:#fff; line-height:1.35; word-break:keep-all}
+  .sv-e-title{font-size:23px; font-weight:800; letter-spacing:-.035em; color:#fff; margin:4px 0 4px; line-height:1.3; word-break:keep-all}
+  .sv-empty p{font-size:13px; color:#b9bacb; line-height:1.7; margin:0 0 12px; word-break:keep-all}
+  .sv-e-chips{display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin:2px 0 10px}
+  .sv-empty .sv-e-note{font-size:12px; font-weight:700; color:#ffd99a; background:rgba(230,180,94,.12); border:1px solid rgba(230,180,94,.28); border-radius:12px; padding:8px 10px; text-align:left}
+  .sv-empty-actions{display:flex; flex-direction:column; gap:8px; margin-top:4px}
+  .sv-empty-actions .sv-btn{width:100%; min-height:48px; font-size:14px}
+  .sv-empty .sv-e-meta{font-size:11px; color:#8b8da0; margin:10px 0 0}
+  .sv-empty .sv-e-artist{font-size:12px; color:#9fa1b5; margin:-2px 0 10px}
+  @media (max-width:359px){
+    .score-cta-title{font-size:26px}
+    .sv-title{font-size:15.5px}
+    .sv-close{padding:0 10px}
+  }
   @media (max-width:359px){
     .fchip{padding:6px 10px; font-size:11px}
     .check-grid{gap:5px}
@@ -453,12 +537,14 @@
 <div id="sheetBack" class="sheet-back" hidden>
   <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="확인"></section>
 </div>
+<div id="sheetViewer" class="sv" hidden role="dialog" aria-modal="true" aria-label="악보 보기 전체화면"></div>
+<input type="file" id="svFileInput" accept="image/jpeg,image/png,image/webp" hidden>
 <div id="toast" class="toast" hidden role="status"></div>
 
 <script>
 (function(){
 'use strict';
-var K = 'wt.', VERSION = '1.2.0';
+var K = 'wt.', VERSION = '1.2.1';
 var SERVICE_KINDS = ['주일 1부', '주일 2부', '수요 예배', '금요 기도회', '특별 집회'];
 var ITEM_TYPES = ['찬양', '기도', '봉독', '봉헌', '말씀', '축도', '광고', '기타'];
 var ITEM_CLS = {'찬양':'violet', '기도':'teal', '봉독':'blue', '봉헌':'amber', '말씀':'amber', '축도':'blue', '광고':'', '기타':''};
@@ -587,7 +673,9 @@ var ICON = {
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.2A8.3 8.3 0 1 1 9.8 3.8a6.6 6.6 0 0 0 10.4 10.4z"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
-  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  score: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M12.6 9.4l4-1v7"/><circle cx="11" cy="16" r="1.6"/><circle cx="15" cy="15.2" r="1.6"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
 };
 
 /* ────────────────────────── 설정 · 상태 ────────────────────────── */
@@ -596,6 +684,7 @@ var state = {
   tab:'today',
   songQuery:'', songKeyFilter:'all', songDetail:null, songForm:null, songOrig:null,
   sheetDraft:null, sheetDelete:false,
+  sheetViewer:null,
   contiSel:null, svcForm:null, svcOrig:null,
   addItem:{ type:'찬양', songId:'', title:'', minutes:5, note:'' },
   rehSel:null, rehDraft:null,
@@ -743,7 +832,8 @@ function initSheetStore(){
     Object.keys(meta).forEach(function(id){ if (!sheetImgCache[id]) delete meta[id]; });
     saveSheetMeta(meta);
     sheetStoreReady = true;
-    if (state.tab === 'songs') renderTabKeepScroll();
+    if (state.tab === 'songs' || state.tab === 'today') renderTabKeepScroll();
+    if (state.sheetViewer) renderViewer();
     return list.length;
   });
   return sheetStoreLoading;
@@ -1403,6 +1493,7 @@ function onRemoteSheets(changes){
     var ae = document.activeElement;
     if (!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) renderTabKeepScroll();
   }
+  if (state.sheetViewer) renderViewer();
 }
 function onRemoteNotifs(changes, isInitial){
   if (!changes || !changes.length) return;
@@ -1538,6 +1629,366 @@ function roleChipsHtml(act, cur){
 }
 function noNextHeroText(){ return '아직 다가오는 예배 콘티가 없어요. 「콘티」에서 새 예배를 만들면 오늘 화면이 채워집니다.'; }
 
+/* ────────────────────────── 악보 보기 — 오늘 콘티 전체화면 뷰어 (v1.2.1) ──────────────────────────
+   · 오늘 탭의 큰 「악보 보기」 카드 → 오늘 콘티(없으면 가장 가까운 콘티)의 찬양 곡 악보를 세트리스트 순서로
+     전체화면(position:fixed; inset:0) 뷰어에 띄운다.
+   · 악보 저장은 v1.2.0 구조 그대로: 팀 공유 scoreSheets → IndexedDB 캐시(sheetImgCache) · 이 기기 악보.
+   · 좌우 큰 버튼 · 가로 스와이프 · 곡 칩 · 키보드(←/→/PageUp/PageDown/Esc) · 블루투스 악보 넘김 페달 지원,
+     화면 탭으로 조작 막대 숨김/표시, 더블탭·핀치·+/− 확대, 맞춤.
+   ─────────────────────────────────────────────────────────────────────────────────────────── */
+var svPtrs = {}, svDrag = null, svPinch = null, svLastTap = 0, svTapTimer = null, svTapPoint = { x: 0, y: 0 };
+
+function normTitleKey(t){ return String(t || '').replace(/\s+/g, '').replace(/[()\[\]{}·.,'"!?~\-–—]/g, '').toLowerCase(); }
+function findSongByTitle(title){
+  var k = normTitleKey(title); if (!k) return null;
+  var all = loadSongs();
+  for (var i = 0; i < all.length; i++) if (normTitleKey(all[i].title) === k) return all[i];
+  return null;
+}
+/* 오늘 콘티: 오늘 날짜의 예배 중 지금과 가장 가까운 시간 → 없으면 가장 가까운 다가오는 예배 */
+function viewerServiceFor(){
+  var tk = todayKey();
+  var todays = loadServices().filter(function(s){ return s.date === tk; }).sort(serviceSortAsc);
+  if (todays.length){
+    var n = new Date(); var nowMin = n.getHours() * 60 + n.getMinutes();
+    var best = todays[0], bestD = 1e9;
+    todays.forEach(function(s){
+      var p = String(s.time || '11:00').split(':');
+      var m = toInt(p[0], 11) * 60 + toInt(p[1], 0);
+      var d = Math.abs(m - nowMin);
+      if (d < bestD){ bestD = d; best = s; }
+    });
+    return { svc: best, isToday: true };
+  }
+  var ns = nextService();
+  return ns ? { svc: ns, isToday: false } : { svc: null, isToday: false };
+}
+function viewerServiceLine(sv){ return serviceLabel(sv) + ' · ' + shortDate(sv.date) + ' (' + WD_M[parseDk(sv.date).getDay()] + ') ' + sv.time; }
+/* 세트리스트 순서대로 찬양 곡만 — 곡 라이브러리(songId 우선, 없으면 제목 일치)와 악보(팀 공유/이 기기)를 연결 */
+function viewerEntries(svc){
+  var out = [];
+  if (!svc || !svc.items) return out;
+  svc.items.forEach(function(it){
+    if (it.type !== '찬양') return;
+    var sg = it.songId ? getSong(it.songId) : null;
+    if (!sg) sg = findSongByTitle(it.title);
+    var sid = sg ? sg.id : '';
+    var img = sid ? (sheetImgCache[sid] || '') : '';
+    var rec = sid ? sheetRecOf(sid) : null;
+    out.push({
+      itemId: it.id, songId: sid, title: (sg && sg.title) || it.title || '(제목 없음)',
+      artist: sg ? sg.artist : '',
+      key: (sg && songKeyOf(sg)) || it.key || '',
+      bpm: (sg && sg.bpm) || it.bpm || 0,
+      meter: sg ? sg.meter : '',
+      note: it.note || '', minutes: it.minutes || 0,
+      hasSong: !!sg, hasSheet: !!(img && rec), img: img, rec: rec
+    });
+  });
+  return out;
+}
+function viewerSvc(){
+  var svg = state.sheetViewer; if (!svg || !svg.svcId) return null;
+  return getService(svg.svcId);
+}
+function hydrateViewerSheets(){
+  var svg = state.sheetViewer; if (!svg || !svg.svcId) return;
+  var svc = viewerSvc(); if (!svc) return;
+  viewerEntries(svc).forEach(function(e){
+    if (!e.songId || e.img) return;
+    if (!sheetMetaOf(e.songId) && !sheetRecCache[e.songId]) return;
+    sheetIdbGet(e.songId).then(function(rec){
+      if (!rec || !rec.songId || !rec.dataUrl) return;
+      sheetImgCache[rec.songId] = rec.dataUrl; sheetRecCache[rec.songId] = rec;
+      if (state.sheetViewer) renderViewer();
+    });
+  });
+}
+function closeScoreViewer(){
+  state.sheetViewer = null;
+  var r = $('#sheetViewer'); if (r){ r.hidden = true; r.className = 'sv'; r.innerHTML = ''; }
+  document.body.classList.remove('sv-open');
+  svPtrs = {}; svDrag = null; svPinch = null; svLastTap = 0;
+  if (svTapTimer){ clearTimeout(svTapTimer); svTapTimer = null; }
+  var fi = $('#svFileInput'); if (fi){ try { fi.value = ''; } catch(e){} }
+}
+function openScoreViewer(svcId){
+  var tgt;
+  if (svcId){
+    var s0 = getService(svcId);
+    tgt = s0 ? { svc: s0, isToday: s0.date === todayKey() } : viewerServiceFor();
+  } else tgt = viewerServiceFor();
+  svPtrs = {}; svDrag = null; svPinch = null; svLastTap = 0;
+  state.sheetViewer = tgt.svc
+    ? { svcId: tgt.svc.id, isToday: !!tgt.isToday, idx: 0, zoom: 1, ox: 0, oy: 0, chrome: true, uploading: false }
+    : { svcId: '', isToday: false, idx: 0, zoom: 1, ox: 0, oy: 0, chrome: true, uploading: false };
+  document.body.classList.add('sv-open');
+  renderViewer();
+  hydrateViewerSheets();
+}
+function renderViewer(){
+  var svg = state.sheetViewer; var root = $('#sheetViewer'); if (!root) return;
+  if (!svg){ root.hidden = true; root.innerHTML = ''; return; }
+  root.hidden = false;
+  root.className = 'sv' + (svg.chrome === false ? ' sv-noui' : '');
+  var svc = viewerSvc();
+  if (!svc){
+    root.innerHTML = '<header class="sv-top"><button type="button" class="sv-close" data-act="sv-close" aria-label="악보 보기 닫기">✕ 닫기</button>' +
+      '<div class="sv-head"><span class="sv-eyebrow">찬양팀 다이어리 · 오늘 콘티</span><h2 class="sv-title">악보 보기</h2></div>' +
+      '<span class="sv-count" id="svCount">0 / 0</span></header>' +
+      '<div class="sv-stage" id="svStage"><div class="sv-empty-wrap"><div class="sv-empty" id="svEmptyNoService">' +
+        '<span class="sv-empty-ico">' + ICON.score + '</span>' +
+        '<h2>오늘 콘티가 아직 없어요</h2>' +
+        '<p>콘티에서 예배를 만들고 찬양 순서를 채우면, 오늘 탭의 「악보 보기」에서 악보를 전체화면으로 바로 열 수 있어요.</p>' +
+        '<div class="sv-empty-actions"><button type="button" class="sv-btn primary" data-act="sv-goto-new">콘티에서 새 예배 만들기</button>' +
+        '<button type="button" class="sv-btn" data-act="sv-close">닫기</button></div>' +
+      '</div></div></div>';
+    return;
+  }
+  var entries = viewerEntries(svc);
+  var svcLine = viewerServiceLine(svc);
+  if (!entries.length){
+    root.innerHTML = '<header class="sv-top"><button type="button" class="sv-close" data-act="sv-close" aria-label="악보 보기 닫기">✕ 닫기</button>' +
+      '<div class="sv-head"><span class="sv-eyebrow">' + esc(svcLine) + '</span><h2 class="sv-title">악보 보기</h2></div>' +
+      '<span class="sv-count" id="svCount">0 / 0</span></header>' +
+      '<div class="sv-stage" id="svStage"><div class="sv-empty-wrap"><div class="sv-empty" id="svEmptyNoSongs">' +
+        '<span class="sv-empty-ico">' + ICON.score + '</span>' +
+        '<h2>이 콘티에는 아직 찬양 곡이 없어요</h2>' +
+        '<p>' + esc(svcLine) + '<br>콘티에서 찬양 순서를 채우면 여기에서 악보를 바로 열 수 있어요.</p>' +
+        '<div class="sv-empty-actions"><button type="button" class="sv-btn primary" data-act="sv-goto-conti" data-id="' + esc(svc.id) + '">콘티에서 순서 채우기</button>' +
+        '<button type="button" class="sv-btn" data-act="sv-close">닫기</button></div>' +
+      '</div></div></div>';
+    return;
+  }
+  if (svg.idx < 0) svg.idx = 0;
+  if (svg.idx > entries.length - 1) svg.idx = entries.length - 1;
+  var idx = svg.idx, total = entries.length, e = entries[idx];
+  var z = svg.zoom || 1, ox = svg.ox || 0, oy = svg.oy || 0;
+  var rec = e.rec || null;
+  var notice = svg.isToday ? '' : '<p class="sv-notice" id="svFallbackNotice">오늘 콘티가 없어 가장 가까운 콘티를 열어요 · ' + esc(svcLine) + '</p>';
+  var top = '<header class="sv-top">' +
+    '<button type="button" class="sv-close" data-act="sv-close" aria-label="악보 보기 닫기">✕ 닫기</button>' +
+    '<div class="sv-head"><span class="sv-eyebrow">' + esc(svcLine) + '</span><h2 class="sv-title" id="svSongTitle">' + esc(e.title) + '</h2></div>' +
+    '<span class="sv-count" id="svCount" aria-label="' + (idx + 1) + ' / ' + total + '"><b>' + (idx + 1) + '</b> / ' + total + '</span>' +
+  '</header>';
+  var arrows = '<button type="button" class="sv-arrow sv-prev" data-act="sv-prev" aria-label="이전 곡"' + (idx <= 0 ? ' disabled' : '') + '>‹</button>' +
+    '<button type="button" class="sv-arrow sv-next" data-act="sv-next" aria-label="다음 곡"' + (idx >= total - 1 ? ' disabled' : '') + '>›</button>';
+  var stage;
+  if (e.hasSheet){
+    stage = '<div class="sv-stage" id="svStage"><div class="sv-canvas" id="svCanvas" aria-label="' + esc(e.title) + ' 악보">' +
+      '<img class="sv-img" id="svImg" src="' + esc(e.img) + '" alt="' + esc(e.title) + ' 악보" draggable="false" style="transform:translate(' + ox + 'px,' + oy + 'px) scale(' + z + ')">' +
+    '</div>' + arrows + '</div>';
+  } else {
+    stage = '<div class="sv-stage" id="svStage"><div class="sv-empty-wrap"><div class="sv-empty" id="svEmptySheet">' +
+      '<span class="sv-empty-ico">' + ICON.score + '</span>' +
+      (!e.hasSong ? '<div class="sv-e-chips"><span class="sv-chip none">곡 라이브러리 미등록</span></div>' : '') +
+      '<div class="sv-e-chips">' +
+        (e.key ? '<span class="sv-chip key">' + esc(e.key) + '</span>' : '') +
+        (e.bpm ? '<span class="sv-chip">' + e.bpm + ' BPM</span>' : '') +
+        (e.meter ? '<span class="sv-chip">' + esc(e.meter) + '</span>' : '') +
+        (e.minutes ? '<span class="sv-chip">' + e.minutes + '분</span>' : '') +
+      '</div>' +
+      '<h2 class="sv-e-title">' + esc(e.title) + '</h2>' +
+      (e.artist ? '<p class="sv-e-artist">' + esc(e.artist) + '</p>' : '') +
+      (e.note ? '<p class="sv-e-note">' + esc(e.note) + '</p>' : '') +
+      '<p>아직 이 곡의 악보가 없어요.<br>' + (teamReady() ? '사진을 올리면 팀원 모두에게 공유돼요.' : '사진을 올리면 이 기기에 저장돼요.') + '</p>' +
+      '<div class="sv-empty-actions">' +
+        '<button type="button" class="sv-btn primary" data-act="sv-upload" data-idx="' + idx + '"' + (svg.uploading ? ' disabled' : '') + '>' + (svg.uploading ? '악보 올리는 중…' : '악보 사진 올리기') + '</button>' +
+        (idx < total - 1 ? '<button type="button" class="sv-btn" data-act="sv-next">다음 곡 →</button>' : '') +
+      '</div>' +
+      '<p class="sv-e-meta">' + (idx + 1) + ' / ' + total + ' · ' + (teamReady() ? '팀 공유 모드' : '이 기기 전용') + '</p>' +
+    '</div></div></div>';
+  }
+  var sheetTag = e.hasSheet
+    ? (rec && rec.scope === 'team' ? '<span class="sv-chip team">팀 공유 악보 · v' + toInt(rec.version, 1) + '</span>' : '<span class="sv-chip team">이 기기 악보 · v' + toInt(rec.version, 1) + '</span>')
+    : '<span class="sv-chip none">악보 없음</span>';
+  var meta = '<div class="sv-meta" id="svMeta">' +
+    (e.key ? '<span class="sv-chip key">' + esc(e.key) + '</span>' : '') +
+    (e.bpm ? '<span class="sv-chip">' + e.bpm + ' BPM</span>' : '') +
+    (e.meter ? '<span class="sv-chip">' + esc(e.meter) + '</span>' : '') +
+    sheetTag +
+    '<span class="sv-zoombox">' +
+      '<button type="button" class="sv-btn" data-act="sv-zoom-out" aria-label="축소"' + (z <= 1 ? ' disabled' : '') + '>−</button>' +
+      '<span class="sv-zoomval" id="svZoomVal">' + Math.round(z * 100) + '%</span>' +
+      '<button type="button" class="sv-btn" data-act="sv-zoom-in" aria-label="확대"' + (z >= 4 ? ' disabled' : '') + '>+</button>' +
+      '<button type="button" class="sv-btn sv-fitbtn" data-act="sv-fit">맞춤</button>' +
+    '</span>' +
+  '</div>';
+  var strip = '<div class="sv-strip" id="svStrip" role="tablist" aria-label="콘티 곡 바로 가기">' + entries.map(function(en, i){
+    return '<button type="button" class="sv-jchip' + (i === idx ? ' on' : '') + (en.hasSheet ? '' : ' no') + '" role="tab" aria-selected="' + (i === idx ? 'true' : 'false') + '" data-act="sv-jump" data-idx="' + i + '"><b>' + (i + 1) + '</b><span>' + esc(en.title) + '</span></button>';
+  }).join('') + '</div>';
+  var tools = '<div class="sv-tools">' +
+    '<button type="button" class="sv-btn sv-nav" data-act="sv-prev"' + (idx <= 0 ? ' disabled' : '') + '>‹ 이전</button>' +
+    '<button type="button" class="sv-btn sv-nav" data-act="sv-next"' + (idx >= total - 1 ? ' disabled' : '') + '>다음 ›</button>' +
+    '<button type="button" class="sv-btn" data-act="sv-toggle-ui">조작 숨기기</button>' +
+    '<button type="button" class="sv-btn" data-act="sv-upload" data-idx="' + idx + '"' + (svg.uploading ? ' disabled' : '') + '>' + (e.hasSheet ? '악보 교체' : '악보 올리기') + '</button>' +
+  '</div>';
+  var bottom = '<footer class="sv-bottom" id="svBottom">' + meta + strip + tools + '</footer>';
+  root.innerHTML = top + notice + stage + bottom;
+  attachViewerGestures();
+}
+function viewerSetZoom(z){
+  var svg = state.sheetViewer; if (!svg) return;
+  z = Math.max(1, Math.min(4, Math.round(z * 100) / 100));
+  svg.zoom = z;
+  if (z <= 1){ svg.ox = 0; svg.oy = 0; }
+  viewerClampPan(); viewerApplyZoom();
+}
+function viewerZoomStep(d){ var svg = state.sheetViewer; if (!svg) return; viewerSetZoom((svg.zoom || 1) + d); }
+function viewerClampPan(){
+  var svg = state.sheetViewer; if (!svg) return;
+  var z = svg.zoom || 1; if (z <= 1){ svg.ox = 0; svg.oy = 0; return; }
+  var st = $('#svCanvas'); if (!st) return;
+  var mx = st.clientWidth * (z - 1) / 2, my = st.clientHeight * (z - 1) / 2;
+  svg.ox = Math.max(-mx, Math.min(mx, svg.ox || 0));
+  svg.oy = Math.max(-my, Math.min(my, svg.oy || 0));
+}
+function viewerApplyZoom(){
+  var svg = state.sheetViewer; if (!svg) return;
+  var img = $('#svImg'); if (!img) return;
+  var z = svg.zoom || 1;
+  img.style.transform = 'translate(' + (svg.ox || 0) + 'px,' + (svg.oy || 0) + 'px) scale(' + z + ')';
+  var zv = $('#svZoomVal'); if (zv) zv.textContent = Math.round(z * 100) + '%';
+  var zo = $('.sv [data-act="sv-zoom-out"]'); if (zo) zo.disabled = z <= 1;
+  var zi = $('.sv [data-act="sv-zoom-in"]'); if (zi) zi.disabled = z >= 4;
+}
+function viewerToggleChrome(force){
+  var svg = state.sheetViewer; if (!svg) return;
+  var svc = viewerSvc(); if (!svc) return;
+  var entries = viewerEntries(svc); if (!entries.length) return;
+  var visible = svg.chrome !== false;
+  svg.chrome = (force == null) ? !visible : !!force;
+  var root = $('#sheetViewer'); if (root) root.classList.toggle('sv-noui', svg.chrome === false);
+  if (svg.chrome === false) toast('화면을 누르면 조작 막대가 다시 나타나요');
+}
+function viewerGo(idx, dir){
+  var svg = state.sheetViewer; if (!svg) return;
+  var svc = viewerSvc(); if (!svc) return;
+  var entries = viewerEntries(svc); if (!entries.length) return;
+  var ni = (idx != null) ? idx : svg.idx + (dir || 0);
+  if (ni < 0 || ni > entries.length - 1) return;
+  svg.idx = ni; svg.zoom = 1; svg.ox = 0; svg.oy = 0;
+  renderViewer();
+  var strip = $('#svStrip'); var on = strip ? strip.querySelector('.sv-jchip.on') : null;
+  if (strip && on){ try { strip.scrollLeft = Math.max(0, on.offsetLeft - strip.clientWidth / 2 + on.clientWidth / 2); } catch(e){} }
+  hydrateViewerSheets();
+}
+function attachViewerGestures(){
+  var c = $('#svCanvas'); if (!c) return;
+  svPtrs = {}; svDrag = null; svPinch = null;
+  c.addEventListener('pointerdown', onSvPointerDown);
+  c.addEventListener('pointermove', onSvPointerMove);
+  c.addEventListener('pointerup', onSvPointerUp);
+  c.addEventListener('pointercancel', onSvPointerCancel);
+  c.addEventListener('wheel', function(ev){ ev.preventDefault(); var svg = state.sheetViewer; if (!svg) return; viewerZoomStep(ev.deltaY < 0 ? 0.25 : -0.25); }, { passive: false });
+}
+function onSvPointerDown(ev){
+  var svg = state.sheetViewer; if (!svg) return;
+  if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+  var c = ev.currentTarget;
+  try { c.setPointerCapture(ev.pointerId); } catch(e){}
+  svPtrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+  var ids = Object.keys(svPtrs);
+  if (ids.length === 1){
+    svDrag = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, ox0: svg.ox || 0, oy0: svg.oy || 0, moved: false, t0: Date.now() };
+    svPinch = null;
+  } else if (ids.length === 2){
+    var a = svPtrs[ids[0]], b = svPtrs[ids[1]];
+    svPinch = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: svg.zoom || 1 };
+    svDrag = null;
+  }
+}
+function onSvPointerMove(ev){
+  var svg = state.sheetViewer; if (!svg || !svPtrs[ev.pointerId]) return;
+  svPtrs[ev.pointerId].x = ev.clientX; svPtrs[ev.pointerId].y = ev.clientY;
+  var ids = Object.keys(svPtrs);
+  if (ids.length >= 2 && svPinch){
+    var a = svPtrs[ids[0]], b = svPtrs[ids[1]];
+    var d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    viewerSetZoom(svPinch.z0 * d / svPinch.d0);
+    return;
+  }
+  if (svDrag && svDrag.id === ev.pointerId){
+    var dx = ev.clientX - svDrag.x0, dy = ev.clientY - svDrag.y0;
+    if (!svDrag.moved && Math.hypot(dx, dy) > 10) svDrag.moved = true;
+    if ((svg.zoom || 1) > 1 && svDrag.moved){
+      svg.ox = svDrag.ox0 + dx; svg.oy = svDrag.oy0 + dy;
+      viewerClampPan(); viewerApplyZoom();
+    }
+  }
+}
+function onSvPointerUp(ev){
+  var svg = state.sheetViewer; if (!svg) return;
+  var had = svPtrs[ev.pointerId]; delete svPtrs[ev.pointerId];
+  if (svPinch){
+    if (Object.keys(svPtrs).length < 2){ svPinch = null; if ((svg.zoom || 1) <= 1.02) viewerSetZoom(1); }
+    svDrag = null; return;
+  }
+  var dg = svDrag; svDrag = null;
+  if (!had || !dg || dg.id !== ev.pointerId) return;
+  var dx = ev.clientX - dg.x0, dy = ev.clientY - dg.y0;
+  var dt = Date.now() - dg.t0;
+  if (!dg.moved && dt < 320){
+    var now = Date.now();
+    if (svLastTap && now - svLastTap < 300){
+      svLastTap = 0;
+      if (svTapTimer){ clearTimeout(svTapTimer); svTapTimer = null; }
+      viewerSetZoom((svg.zoom || 1) > 1 ? 1 : 2.25);
+      return;
+    }
+    svLastTap = now;
+    svTapTimer = setTimeout(function(){
+      svTapTimer = null;
+      if (svLastTap !== now) return;
+      svLastTap = 0;
+      if (state.sheetViewer) viewerToggleChrome();
+    }, 290);
+    return;
+  }
+  if ((svg.zoom || 1) <= 1 && Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25){
+    viewerGo(null, dx < 0 ? 1 : -1);
+  }
+}
+function onSvPointerCancel(ev){ delete svPtrs[ev.pointerId]; svDrag = null; svPinch = null; }
+
+function handleViewerFileInput(input){
+  var file = input && input.files && input.files[0];
+  try { input.value = ''; } catch(e){}
+  var svg = state.sheetViewer; if (!file || !svg) return;
+  if (!/^image\/(jpeg|png|webp)$/i.test(file.type || '')){ toast('JPG · PNG · WEBP 이미지만 올릴 수 있어요'); return; }
+  if (file.size > 25 * 1024 * 1024){ toast('이미지가 너무 커요 (25MB 이하)'); return; }
+  var svc = viewerSvc(); if (!svc) return;
+  var entries = viewerEntries(svc); var e = entries[svg.idx]; if (!e) return;
+  var svcId = svc.id, idx = svg.idx;
+  svg.uploading = true; renderViewer();
+  toast('악보 이미지를 준비하는 중…');
+  compressSheetFile(file).then(function(out){
+    var sg = e.hasSong ? getSong(e.songId) : null;
+    if (!sg){
+      var songs = loadSongs();
+      sg = normSong({ id: uid('sg'), title: (e.title && e.title !== '(제목 없음)') ? e.title : '새 곡', origKey: validKey(e.key) ? e.key : '', bpm: e.bpm || 0, meter: '4/4' });
+      songs.push(sg); saveSongs(songs);
+      var svcs = loadServices();
+      svcs.forEach(function(s){ if (s.id === svcId) s.items.forEach(function(it){ if (it.id === e.itemId) it.songId = sg.id; }); });
+      saveServices(svcs);
+      toast('곡 라이브러리에 추가하고 콘티와 연결했어요');
+    }
+    return commitSheetUpload(sg.id, sg.title, { dataUrl: out.dataUrl, mime: out.mime, width: out.width, height: out.height }).then(function(rec){
+      if (state.sheetViewer && state.sheetViewer.svcId === svcId){
+        state.sheetViewer.uploading = false;
+        state.sheetViewer.zoom = 1; state.sheetViewer.ox = 0; state.sheetViewer.oy = 0;
+        state.sheetViewer.idx = idx;
+        renderViewer();
+      }
+      if (state.tab === 'today') renderTabKeepScroll();
+      return rec;
+    });
+  }).catch(function(){
+    if (state.sheetViewer){ state.sheetViewer.uploading = false; renderViewer(); }
+    toast('악보를 올리지 못했어요 — 다른 사진으로 다시 시도해 주세요');
+  });
+}
+
 /* ────────────────────────── 1) 오늘 화면 ────────────────────────── */
 function heroOrnament(){
   return '<svg class="orn" viewBox="0 0 200 200" fill="none" stroke="#cfc8ff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">' +
@@ -1575,27 +2026,39 @@ function renderToday(){
     '<div class="hero-chips">' + heroChips + '</div>' +
     '<div class="hero-actions">' + heroActions + '</div></section>';
 
-  /* 다음 예배 콘티 미리보기 */
-  var contiCard;
-  if (ns){
-    var itemsHtml = ns.items.length ? ns.items.map(function(it, idx){
-      var meta = '';
-      if (it.type === '찬양'){
-        meta = (it.key ? '<span class="keypill">' + esc(it.key) + '</span>' : '') +
-          (it.bpm ? '<span class="bpm-txt">' + it.bpm + ' BPM</span>' : '') +
-          (it.minutes ? '<span class="bpm-txt">' + it.minutes + '분</span>' : '');
-      } else if (it.minutes){ meta = '<span class="bpm-txt">' + it.minutes + '분</span>'; }
-      return '<div class="sl-item"><div class="sl-top"><span class="sl-num">' + (idx + 1) + '</span><div class="sl-main"><p class="sl-title">' + esc(it.title || '(제목 없음)') + '</p>' +
-        '<div class="sl-sub"><span class="tag ' + (ITEM_CLS[it.type] || '') + '">' + esc(it.type) + '</span>' + meta + '</div></div></div></div>';
-    }).join('') : '<p class="empty" style="margin:4px 0 2px">아직 순서가 비어 있어요. 콘티에서 찬양과 순서를 더해 보세요.</p>';
-    contiCard = '<section class="card"><div class="sh"><h2>다음 예배 콘티</h2><button type="button" class="link" data-act="conti-open" data-id="' + esc(ns.id) + '">전체 보기</button></div>' +
-      '<div class="setlist">' + itemsHtml + '</div>' +
-      '<div class="total-row"><b>' + esc(ns.kind) + ' · ' + shortDate(ns.date) + ' (' + WD_M[parseDk(ns.date).getDay()] + ') ' + esc(ns.time) + '</b><span>' + totalMin + '분</span></div>' +
-      '<div class="d-actions"><button type="button" class="btn btn-ghost sm share-btn" data-act="share-conti" data-id="' + esc(ns.id) + '">' + ICON.share + '콘티 공유</button>' +
-      '<button type="button" class="btn btn-ghost sm share-btn" data-act="share-today">' + ICON.share + '오늘의 예배 요약 공유</button></div></section>';
+  /* 악보 보기 — 「다음 예배 콘티」 미리보기 자리를 대신하는 큰 바로가기 (v1.2.1) */
+  var svT = viewerServiceFor();
+  var scoreCta;
+  if (svT.svc){
+    var vVsv = svT.svc;
+    var vEnt = viewerEntries(vVsv);
+    var vHave = vEnt.filter(function(e){ return e.hasSheet; }).length;
+    var vLine = viewerServiceLine(vVsv);
+    var vMin = serviceTotalMinutes(vVsv);
+    scoreCta = '<section class="score-cta" id="scoreCta">' +
+      '<button type="button" class="score-cta-main" data-act="sv-open" aria-label="악보 보기 — ' + esc(serviceLabel(vVsv)) + ' 콘티 악보를 전체화면으로 열기">' +
+        '<span class="score-cta-top"><span class="score-cta-ico">' + ICON.score + '</span>' +
+        '<span class="score-cta-txt"><span class="score-cta-eyebrow">' + (svT.isToday ? '오늘 콘티 악보' : '다음 예배 콘티 악보') + '</span>' +
+        '<span class="score-cta-title">악보 보기</span>' +
+        '<span class="score-cta-sub">' + esc(vLine) + '</span></span></span>' +
+        '<span class="score-cta-bottom"><span class="score-cta-chips"><span class="sc-chip">찬양 ' + vEnt.length + '곡</span>' +
+        '<span class="sc-chip' + (vHave ? ' on' : '') + '">악보 ' + vHave + '/' + vEnt.length + '</span>' +
+        (vMin ? '<span class="sc-chip">예상 ' + vMin + '분</span>' : '') + '</span>' +
+        '<span class="score-cta-go">바로 열기' + ICON.chev + '</span></span>' +
+      '</button>' +
+      '<div class="score-cta-foot"><button type="button" class="score-cta-share share-btn" data-act="share-today">' + ICON.share + '오늘의 예배 요약 공유</button></div>' +
+    '</section>';
   } else {
-    contiCard = '<section class="card"><div class="sh"><h2>다음 예배 콘티</h2></div><p class="empty">아직 예배 콘티가 없어요. 「콘티」 탭에서 새 예배를 만들고 찬양 순서를 채워 보세요.</p>' +
-      '<div class="d-actions"><button type="button" class="btn btn-primary sm" data-act="svc-new">+ 새 예배 만들기</button></div></section>';
+    scoreCta = '<section class="score-cta" id="scoreCta">' +
+      '<button type="button" class="score-cta-main" data-act="sv-open" aria-label="악보 보기 — 오늘 콘티 악보">' +
+        '<span class="score-cta-top"><span class="score-cta-ico">' + ICON.score + '</span>' +
+        '<span class="score-cta-txt"><span class="score-cta-eyebrow">오늘 콘티 악보</span>' +
+        '<span class="score-cta-title">악보 보기</span>' +
+        '<span class="score-cta-sub">아직 예배 콘티가 없어요 · 새 예배를 만들면 여기에서 악보를 바로 열 수 있어요</span></span></span>' +
+        '<span class="score-cta-bottom"><span class="score-cta-chips"><span class="sc-chip">콘티 0개</span></span>' +
+        '<span class="score-cta-go">콘티 만들기' + ICON.chev + '</span></span>' +
+      '</button>' +
+    '</section>';
   }
 
   /* 다가오는 예배 */
@@ -1645,7 +2108,7 @@ function renderToday(){
       '<div class="nb-actions"><button type="button" class="btn btn-primary sm" data-act="notif-open" data-id="' + esc(n.svcId) + '">콘티 보기</button>' +
       '<button type="button" class="btn btn-ghost sm" data-act="notif-dismiss">모두 읽음</button></div></section>';
   }).join('');
-  return notifHtml + hero + contiCard + upCard + rehCard + songCard;
+  return notifHtml + hero + scoreCta + upCard + rehCard + songCard;
 }
 
 /* ────────────────────────── 2) 콘티(예배) 화면 ────────────────────────── */
@@ -3447,6 +3910,7 @@ function resetRecords(){
       ['songs', 'services', 'roster', 'widgetPayload'].forEach(function(k){ delRaw(k); });
       state.songForm = null; state.songOrig = null; state.songDetail = null; state.svcForm = null; state.svcOrig = null;
       state.sheetDraft = null; state.sheetDelete = false;
+      if (state.sheetViewer) closeScoreViewer();
       state.contiSel = null; state.rehSel = null; state.rehDraft = null;
       state.addItem = { type: '찬양', songId: '', title: '', minutes: 5, note: '' };
       state.songQuery = ''; state.songKeyFilter = 'all'; state.showAllPast = false;
@@ -3472,6 +3936,30 @@ function handleAct(act, el){
       state.tab = t; renderAll(); window.scrollTo(0, 0); break;
     }
     case 'theme': cycleTheme(); break;
+    case 'sv-open': openScoreViewer(el.dataset.id || ''); break;
+    case 'sv-close': closeScoreViewer(); break;
+    case 'sv-prev': viewerGo(null, -1); break;
+    case 'sv-next': viewerGo(null, 1); break;
+    case 'sv-jump': viewerGo(toInt(el.dataset.idx, 0)); break;
+    case 'sv-zoom-in': viewerZoomStep(0.25); break;
+    case 'sv-zoom-out': viewerZoomStep(-0.25); break;
+    case 'sv-fit': viewerSetZoom(1); break;
+    case 'sv-toggle-ui': viewerToggleChrome(); break;
+    case 'sv-upload': { var svfi = $('#svFileInput'); if (svfi) svfi.click(); break; }
+    case 'sv-goto-new': {
+      closeScoreViewer();
+      if (metro.on) metroStop();
+      state.tab = 'conti'; state.contiSel = null; state.svcOrig = null;
+      state.svcForm = { date: nextSundayKey(), time: '11:00', kind: '주일 2부', title: '', leader: '', notes: '' };
+      renderAll(); window.scrollTo(0, 0); break;
+    }
+    case 'sv-goto-conti': {
+      var svgcid = el.dataset.id || '';
+      closeScoreViewer();
+      if (metro.on) metroStop();
+      state.tab = 'conti'; state.contiSel = svgcid || null; state.svcForm = null; state.svcOrig = null;
+      renderAll(); window.scrollTo(0, 0); break;
+    }
     case 'sheet-close': closeSheet(); break;
     case 'sheet-pick': { var sfi = $('#sheetFileInput'); if (sfi) sfi.click(); break; }
     case 'sheet-replace': { var sdi = $('#sheetDetailInput'); if (sdi) sdi.click(); break; }
@@ -3716,7 +4204,7 @@ function openWidgetHelp(){
     '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="sheet-close">확인</button></div>');
 }
 window.__worshipWidgetPayload = function(){ return widgetPayload(); };
-window.__worshipOpenTab = function(t){ if (t && ({ today:1, conti:1, songs:1, rehearsal:1, roster:1, settings:1 })[t]){ closeSheet(); if (state.tab === 'songs' && t !== 'songs'){ if (metro.on) metroStop(); state.songForm = null; state.songOrig = null; state.songDetail = null; state.sheetDraft = null; state.sheetDelete = false; } state.tab = t; renderAll(); window.scrollTo(0, 0); return true; } return false; };
+window.__worshipOpenTab = function(t){ if (t && ({ today:1, conti:1, songs:1, rehearsal:1, roster:1, settings:1 })[t]){ closeSheet(); if (state.sheetViewer) closeScoreViewer(); if (state.tab === 'songs' && t !== 'songs'){ if (metro.on) metroStop(); state.songForm = null; state.songOrig = null; state.songDetail = null; state.sheetDraft = null; state.sheetDelete = false; } state.tab = t; renderAll(); window.scrollTo(0, 0); return true; } return false; };
 window.__worshipShareText = function(title, text){ return shareText(title, text); };
 window.__worshipApplyBackup = function(obj){ var r = applyBackup(obj); if (r.ok){ settings = loadSettings(); applyTheme(); renderAll(); scheduleWidgetSync(); } return r; };
 window.__worshipMetroOn = function(){ return metro.on; };
@@ -3725,6 +4213,7 @@ window.__worshipSheetGet = function(id){ return sheetIdbGet(id); };
 window.__worshipSheetImg = function(id){ return sheetImgCache[id] || ''; };
 window.__worshipSheetParse = function(ocr, fileName){ return parseSheetFields(ocr, fileName); };
 window.__worshipSheetCache = function(){ return { imgs: Object.keys(sheetImgCache), recs: sheetRecCache }; };
+window.__worshipViewerState = function(){ var v = state.sheetViewer; return v ? { svcId: v.svcId, idx: v.idx, zoom: v.zoom, chrome: v.chrome, isToday: v.isToday, uploading: v.uploading } : null; };
 window.__worshipDetectBands = function(dataUrl){ return loadImgFromDataUrl(dataUrl).then(function(img){ var c=document.createElement('canvas'); c.width=img.naturalWidth||img.width; c.height=img.naturalHeight||img.height; c.getContext('2d').drawImage(img,0,0); return { W:c.width, H:c.height, bands: detectBlueSectionBands(c) }; }); };
 window.__worshipReadSections = function(dataUrl){ return readSectionLetters(dataUrl); };
 
@@ -3760,9 +4249,23 @@ function bindGlobal(){
     if (el.id === 'importFile'){ handleImportFile(el); return; }
     if (el.id === 'sheetFileInput'){ handleSheetFileInput(el); return; }
     if (el.id === 'sheetDetailInput'){ handleSheetDetailInput(el); return; }
+    if (el.id === 'svFileInput'){ handleViewerFileInput(el); return; }
     if (el.dataset && el.dataset.change) onChangeEl(el);
   });
   document.addEventListener('keydown', function(e){
+    if (state.sheetViewer){
+      var vk = e.key;
+      var onCtl = !!(e.target && e.target.closest && e.target.closest('button, a, input, textarea, select'));
+      if (vk === 'Escape'){ e.preventDefault(); closeScoreViewer(); return; }
+      if (vk === 'ArrowLeft' || vk === 'PageUp'){ e.preventDefault(); viewerGo(null, -1); return; }
+      if (vk === 'ArrowRight' || vk === 'PageDown'){ e.preventDefault(); viewerGo(null, 1); return; }
+      if (vk === ' ' || vk === 'Spacebar' || vk === 'Enter'){ if (onCtl) return; e.preventDefault(); viewerGo(null, 1); return; }
+      if (vk === 'ArrowUp' || vk === '+' || vk === '='){ e.preventDefault(); viewerZoomStep(0.25); return; }
+      if (vk === 'ArrowDown' || vk === '-' || vk === '_'){ e.preventDefault(); viewerZoomStep(-0.25); return; }
+      if (vk === '0'){ e.preventDefault(); viewerSetZoom(1); return; }
+      if (vk === 'f' || vk === 'F' || vk === 'h' || vk === 'H'){ e.preventDefault(); viewerToggleChrome(); return; }
+      return;
+    }
     if (e.key === 'Escape'){ if (!$('#sheetBack').hidden) closeSheet(); }
     if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT'){
       if (e.target.dataset.bind === 'roster.name'){ e.preventDefault(); rosterAddFromForm(); }

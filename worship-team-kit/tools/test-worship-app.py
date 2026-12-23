@@ -17,6 +17,7 @@
   · 봉사 로스터: 배정 추가·월 이동·월간 봉사 횟수 요약·삭제·대타 메모
   · 공유하기: 콘티 / 오늘의 예배 요약 / 리허설 기록 / 곡 메모 / 이 달 순번표 / 다음 예배 봉사 / 날별 순번표
     — navigator.share · 클립보드 폴백 · 복사 실패 시 선택 시트 · 네이티브 브릿지
+  · v1.2.1: 오늘 탭은 「다음 예배 콘티」 미리보기 대신 큰 「악보 보기」 카드 (전체화면 악보 뷰어는 test-worship-team-v121.py)
   · 홈 화면 위젯 브릿지: 위젯 페이로드 필드·저장 즉시 동기화·위젯 탭 화면 이동 (Capacitor 목)
   · JSON 백업 내보내기·불러오기·다른 앱 백업 거부·2단계 초기화
   · 테마 3종·새로고침 유지
@@ -514,7 +515,9 @@ def main():
         hero_tc = page.eval_on_selector(".hero", "e => e.textContent.replace(/\\s+/g, ' ')")
         check("곡 2곡" in hero_tc and "예상 37분" in hero_tc and "봉사 3명" in hero_tc and "리허설 3/8" in hero_tc, "오늘 히어로 칩 (곡·시간·봉사·리허설)")
         today_txt = page.inner_text("#view")
-        check("빛으로 비추시네" in today_txt and "말씀 선포" in today_txt and "37분" in today_txt, "다음 예배 콘티 미리보기")
+        cta_tc = page.eval_on_selector("#scoreCta", "e => e.textContent.replace(/\\s+/g, ' ')")
+        check("악보 보기" in today_txt and "다음 예배 콘티 악보" in today_txt and "찬양 2곡" in cta_tc and "예상 37분" in cta_tc, "v1.2.1 오늘 탭 · 큰 「악보 보기」 카드(찬양 2곡·예상 37분)")
+        check(page.locator("#view .setlist").count() == 0 and page.locator('#view h2:has-text("다음 예배 콘티")').count() == 0, "v1.2.1 「다음 예배 콘티」 미리보기 카드 제거")
         check("수요 예배" in today_txt and "연말 감사 수요 예배" in today_txt, "다가오는 예배 목록 (2개)")
         shot(page, "phone-1-today-light.png")
 
@@ -642,7 +645,7 @@ def main():
         dl.save_as(path)
         with open(path, encoding="utf-8") as f:
             bk = json.load(f)
-        check(bk.get("app") == "worship-team" and bk.get("version") == "1.2.0", "JSON 백업 · app·version 표기")
+        check(bk.get("app") == "worship-team" and bk.get("version") == "1.2.1", "JSON 백업 · app·version 표기 (1.2.1)")
         check(len(bk["data"]["songs"]) == 4 and len(bk["data"]["services"]) == 2 and len(bk["data"]["roster"]) == 4, "JSON 백업 · 곡 4·콘티 2·로스터 4")
         check(dl.suggested_filename == "worship-team-backup-20261223.json", "JSON 백업 파일 이름")
 
@@ -686,7 +689,7 @@ def main():
         check(len(ls(page, "songs")) == 4 and len(ls(page, "services")) == 2 and len(ls(page, "roster")) == 4, "JSON 백업 복원 (곡 4·콘티 2·로스터 4)")
         check(ls(page, "services")[0]["rehearsal"]["checks"]["건반"] is True, "복원 후 리허설 체크 유지")
         tab(page, "today")
-        check("다음 예배" in page.inner_text(".hero") and "빛으로 비추시네" in page.inner_text("#view"), "복원 후 오늘 화면 정상")
+        check("다음 예배" in page.inner_text(".hero") and "악보 보기" in page.inner_text("#view"), "복원 후 오늘 화면 정상")
 
         # ── 9) 테마 ──────────────────────────────────────────────────
         tab(page, "settings")
