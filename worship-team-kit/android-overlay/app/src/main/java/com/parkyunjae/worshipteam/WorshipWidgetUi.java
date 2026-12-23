@@ -37,7 +37,9 @@ final class WorshipWidgetUi {
     private static final int REQ_TODAY_SONG = 8402;
     private static final int REQ_TODAY_REH = 8403;
     private static final int REQ_TODAY_ROSTER = 8404;
+    private static final int REQ_TODAY_DATE = 8405;
     private static final int REQ_SUM_ROOT = 8411;
+    private static final int REQ_SUM_DDAY = 8414;
     private static final int REQ_SUM_TITLE = 8412;
     private static final int REQ_SUM_ROSTER = 8413;
 
@@ -126,6 +128,7 @@ final class WorshipWidgetUi {
         String day = todayOf(s);
 
         tap(context, v, R.id.w_today_root, "conti", REQ_TODAY_ROOT);
+        tap(context, v, R.id.w_today_date, "today", REQ_TODAY_DATE);
         tap(context, v, R.id.w_today_song_block, "conti", REQ_TODAY_SONG);
         tap(context, v, R.id.w_today_foot, "rehearsal", REQ_TODAY_REH);
         tap(context, v, R.id.w_today_roster, "roster", REQ_TODAY_ROSTER);
@@ -182,6 +185,7 @@ final class WorshipWidgetUi {
         String day = todayOf(s);
 
         tap(context, v, R.id.w_summary_root, "conti", REQ_SUM_ROOT);
+        tap(context, v, R.id.w_summary_dday, "today", REQ_SUM_DDAY);
         tap(context, v, R.id.w_summary_title, "conti", REQ_SUM_TITLE);
         tap(context, v, R.id.w_summary_roster, "roster", REQ_SUM_ROSTER);
 
