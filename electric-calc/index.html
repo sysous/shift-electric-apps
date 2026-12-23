@@ -497,6 +497,9 @@
   button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
   .note a, a:not(.yt-link):not(.plain){color:var(--accent-2)}
 
+  .met .mv{white-space:normal; overflow:visible; text-overflow:clip}
+  .met .mv b{white-space:nowrap}
+
   /* ---------- v1.2 허용전류·배관 표 ---------- */
   table.wtable.w5 th:nth-child(n+2), table.wtable.w5 td:nth-child(n+2),
   table.wtable.w6 th:nth-child(n+2), table.wtable.w6 td:nth-child(n+2){text-align:right}
@@ -1124,9 +1127,9 @@
         <summary>계산식·기준·출처 보기</summary>
         <div class="bd">
           <b>허용전류</b> Iz = 표 허용전류 It × 주위온도 보정계수 kt × 집합 감소계수 kg. KS C IEC 60364-5-52 표 B.52.2~B.52.5 (XLPE·EPR 90℃ / PVC 70℃, 동, 30℃, 1회로). HFIX·CV·TFR-CV는 XLPE 90℃ 기준표(B.52.3 2도체 / B.52.5 3도체), IV는 PVC 70℃ 기준표(B.52.2 / B.52.4). E(트레이)는 표 B.52.10(IV)·B.52.12(XLPE) 기준.<br>
-          <b>보정계수</b> 주위온도 표 B.52.14 (XLPE · PVC 각각), 집합 감소 표 B.52.17 (밀집 배선 1층, 회로 수 기준).<br>
-          <b>참고 기준</b> KEC 232.3 / 232.5 (허용전류의 결정) · KS C IEC 60364-5-52. 전선 매칭: HFIX 450/750V KS C 3341, IV 450/750V 60227 KS IEC 01, CV·TFR-CV 0.6/1kV KS C IEC 60502-1.<br>
-          <b>주의</b> 제조사 허용전류표·심수·포설 조건(지중·다조·고조파)에 따라 달라질 수 있습니다. <b>현장 설계 최종 확인 필요.</b>
+          <b>보정계수</b> 주위온도 표 B.52.14 (XLPE · PVC 각각). 집합 감소계수는 설치방법별로 적용 — B1·B2(전선관 밀집 배선)·E(트레이)는 B.52.17 계열(2회로 0.80, 3회로 0.70 …), <b>C(벽면 직접)는 단층 배치 계열</b>(2회로 0.85, 3회로 0.79, 4회로 0.75 …)을 씁니다. (기존 v1.1.0 차단기 탭은 모든 방법에 밀집 계수를 공통 적용해 C 방법에서 더 보수적입니다.)<br>
+          <b>참고 기준</b> KEC 232.3 / 232.5 (허용전류의 결정) · KS C IEC 60364-5-52 · KEC 212.4.1 (Ib ≤ In ≤ Iz, I2 ≤ 1.45 Iz). 전선 매칭: HFIX 450/750V KS C 3341(내열 XLPE 90℃), IV 450/750V 60227 KS IEC 01, CV·TFR-CV 0.6/1kV KS C IEC 60502-1. HFIX·CV·TFR-CV는 XLPE 90℃ 표를 적용합니다.<br>
+          <b>주의</b> 표는 KS C IEC 60364-5-52 기준표이며, 실제 선정 시 제조사 카탈로그 허용전류(심수·포설 조건·지중·고조파)를 우선 확인하세요. 차단기 정격은 Ib ≤ In ≤ Iz(및 I2 ≤ 1.45Iz)를 함께 확인합니다. <b>현장 설계 최종 확인 필요.</b>
         </div>
       </details>
 
@@ -1142,19 +1145,19 @@
               <tbody id="w2-tbody"></tbody>
             </table>
           </div>
-          <div class="wt-note">보정계수 적용 후 허용전류 [A]. HFIX·CV·TFR-CV는 XLPE/EPR 90℃ 기준표, IV는 PVC 70℃ 기준표(KS C IEC 60364-5-52). 제조사·심수별 차이 있음 — 현장 설계 최종 확인 필요.</div>
+          <div class="wt-note">보정계수 적용 후 허용전류 [A]. HFIX·CV·TFR-CV는 XLPE/EPR 90℃ 기준표, IV는 PVC 70℃ 기준표(KS C IEC 60364-5-52). 표는 기준표이며 실제 선정 시 제조사 카탈로그 허용전류를 우선 확인 — 현장 설계 최종 확인 필요.</div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-top">
           <h2>배선관(CD/HI) 최소 규격 추천</h2>
-          <span class="meta" id="w2-cond-meta">점유율 48% (동일 굵기)</span>
+          <span class="meta" id="w2-cond-meta">점유율 KEC 1/3 (33.3%)</span>
         </div>
         <div class="vseg three" data-set="w2Fill" role="group" aria-label="점유율 기준">
-          <button class="on" data-val="48">동일 굵기 48%</button>
+          <button data-val="48">동일 굵기 48%</button>
           <button data-val="32">상이 굵기 32%</button>
-          <button data-val="33.3">KEC 1/3 (33.3%)</button>
+          <button class="on" data-val="33.3">KEC 1/3 (33.3%)</button>
         </div>
         <div class="fields">
           <label class="field" style="grid-column:1/-1"><span class="fl">전선 · 케이블 종류 (피복 외경 기준)</span><span class="fv"><select id="w2-ctype">
@@ -1181,7 +1184,7 @@
       <details class="basis">
         <summary>배선관 기준·출처 보기</summary>
         <div class="bd">
-          <b>점유율</b> 관 내부 단면적에 대한 전선 피복 포함 단면적 합계의 비율. 종전 내선규정·현장 시방서: 굵기가 같은 전선 48% 이하(굴곡이 적어 전선을 쉽게 끌어낼 수 있는 경우), 굵기가 다른 전선 32% 이하. <b>현행 KEC 232.11(합성수지관공사)</b>: 전선의 절연체·피복을 포함한 단면적이 관 내부 단면적의 1/3 이하가 되도록 한다(권장).<br>
+          <b>점유율</b> 관 내부 단면적에 대한 전선 피복 포함 단면적 합계의 비율. <b>현행 KEC 232.11(합성수지관공사)</b>: 전선의 절연체·피복을 포함한 단면적이 관 내부 단면적의 1/3(33.3%) 이하가 되도록 한다(기본값). 종전 내선규정·현장 시방서: 굵기가 같은 전선 48% 이하(굴곡이 적어 전선을 쉽게 끌어낼 수 있는 경우), 굵기가 다른 전선 32% 이하 — 참고용 옵션입니다.<br>
           <b>관 내경</b> CD/CD-P/PF/PF-P 호칭=내경(14·16·18·22·28·36·42 mm), HI(HI-VE) 호칭별 내경(14·18·22·28·35·40·51·67·77·101 mm) — KEC 232.11 실무표·제조사 규격 기준.<br>
           <b>전선 외경</b> HFIX: KS C 3341 부표 2 완성품 바깥지름 상한, IV: 60227 KS IEC 01 표 1(1.5·120mm² 이상은 참고값), CV/TFR-CV: 제조사 카탈로그(dcord 0.6/1kV TFR-CV) 대표 외경.<br>
           <b>참고 기준</b> KEC 232.11 / 232.5 / KS C IEC 60364-5-52. <b>주의</b> 관 호칭·내경은 제조사·KS 개정에 따라 다를 수 있습니다. <b>현장 설계 최종 확인 필요.</b>
@@ -1211,7 +1214,7 @@
       <div class="card">
         <div class="card-top">
           <h2>절연저항 판정 (저압 전로)</h2>
-          <span class="meta">KEC 132.1 · 241.10</span>
+          <span class="meta">KEC 132.1 · 211.2.4</span>
         </div>
         <div class="vseg three" data-set="insKind" role="group" aria-label="전로 사용전압 구분">
           <button data-val="selv">SELV·PELV</button>
@@ -1253,7 +1256,7 @@
         <div class="bd">
           <b>KEC 132.1 / 전기설비기술기준 제52조</b> 저압 전로 절연저항: SELV·PELV 0.5MΩ 이상(DC 250V 시험), FELV·500V 이하 1.0MΩ 이상(DC 500V 시험), 500V 초과 1.0MΩ 이상(DC 1000V 시험). 정전이 어려워 측정이 곤란한 경우 저항성분 누설전류 1mA 이하이면 적합으로 본다.<br>
           <b>판정</b> 측정값 ≥ 기준 × 2 → 합격 / 기준 이상 ~ 기준 × 2 미만 → 주의(기준은 충족하나 여유가 적어 재측정·점검 권장) / 기준 미만 → 불합격(기준 미달). 공식 적부는 '기준 이상 / 미만'이며 주의는 재측정 권고 구간이다.<br>
-          <b>주의</b> SPD·전자기기·인버터가 연결된 회로는 손상 우려가 있어 분리하거나 시험전압을 DC 250V로 낮춰 측정(이때도 1MΩ 이상). 측정 전 정전·방전·검전 확인, 측정 후 잔류전하 방전. KEC 241.10 누전차단기(ELB)는 적용 대상 전로 조건에 따른 정격감도전류·동작시간을 적용(인체감전보호용 30mA·0.03초 이하, 욕실 등 15mA·0.03초 이하 등).
+          <b>주의</b> SPD·전자기기·인버터가 연결된 회로는 측정 전에 분리합니다. 부득이하게 분리가 어려우면 기술기준 제52조에 따라 시험전압을 DC 250V로 낮춰 측정할 수 있으나 <b>절연저항 기준은 그대로 1MΩ 이상</b>입니다. 측정 전 정전·방전·검전 확인, 측정 후 잔류전하 방전. 누전차단기(ELB)는 KEC 211.2.4(시설) · 234.5(욕실 등 콘센트 회로 인체감전보호용 15mA·0.03초 이하) · 211.2.6의 3(차단시간)에 따라 대상 전로 조건에 따른 정격감도전류·동작시간을 적용합니다(인체감전보호용 30mA·0.03초 이하 등). <b>'주의' 구간(기준의 2배 미만)은 법정 구분이 아닌 앱 자체의 재측정 권고 기준</b>이며, 법정 적부는 '기준 이상 적합 / 미만 부적합'입니다.
         </div>
       </details>
 
@@ -1363,7 +1366,7 @@
           <b>정격전류</b> I = P_out × 1000 ÷ (k · V · η · pf) &nbsp;(삼상 k=√3, 단상 k=1). 1 HP = 0.746 kW.<br>
           <b>기동전류 참고 배수(일반 유도전동기)</b> 직입(DOL) 6~8배 · Y-Δ 1/3(약 2~2.7배) · 인버터(VFD) 1.0~1.5배 · 소프트스타터 약 3~4배. 제조사·기종·설계 등급(NEMA Design)에 따라 다릅니다.<br>
           <b>열동계전기(THR·EOCR)</b> 정정값은 전동기 정격전류의 100~110% 범위에서 실측 부하전류에 맞춰 조정. 과부하 보호장치는 정격전류의 1.25배 이하에서 동작하도록 선정(정격전류의 1.25배 초과 보호 불가).<br>
-          <b>차단기</b> 연속 운전 MCCB 정격 1.25~1.5 × 정격전류(표준 AT), 직입 기동은 기동전류(6~8배)에서 순시트립되지 않도록 모터보호용(조정형)·기동방식에 맞춰 선정. 전동기 분기회로 전선 허용전류 ≥ 정격전류의 1.25배(50A 초과 시 1.1배) — KEC 212.6.3 / 저압 옥내배선 실무.<br>
+          <b>차단기</b> 연속 운전 MCCB 정격 1.25~1.5 × 정격전류(표준 AT), 직입 기동은 기동전류(6~8배)·투입 첫 반주기 피크에서 순시트립되지 않도록 모터보호용(조정형)·기동방식에 맞춰 선정 — KEC 212.6.3(전동기 보호용 과전류보호장치: 기동방식에 따른 기동전류·돌입전류 고려, 전자접촉기 사용 시 과부하계전기 부착). 전동기 분기회로 전선 허용전류 ≥ 정격전류의 1.25배(50A 초과 시 1.1배)는 국내 실무·구 내선규정 관례이므로 설계기준·제조사 자료를 우선 확인하세요.<br>
           <b>주의</b> 실제 정격전류는 전동기 명판값을 우선하고, 기동전류는 제조사 자료·실측으로 확인하세요. 현장 설계 최종 확인 필요.
         </div>
       </details>
@@ -2504,6 +2507,12 @@ var ECV12 = (function () {
   var CD = [[14, 14], [16, 16], [18, 18], [22, 22], [28, 28], [36, 36], [42, 42]];
   var HI = [[14, 14], [16, 18], [22, 22], [28, 28], [36, 35], [42, 40], [54, 51], [70, 67], [82, 77], [100, 101]];
 
+  /* 벽면 직접(C) 단층 배치 집합 감소계수 — IEC 60364-5-52 단층 배치 계열(2회로 0.85, 3회로 0.79 …) */
+  var GROUP_C_WALL = { 1: 1.00, 2: 0.85, 3: 0.79, 4: 0.75, 5: 0.73, 6: 0.72, 7: 0.72, 8: 0.71, 9: 0.70, 12: 0.70, 16: 0.70, 20: 0.70 };
+  function groupFactorFor(method, g) {
+    if (method === 'C') return GROUP_C_WALL[String(g)] !== undefined ? GROUP_C_WALL[String(g)] : 1;
+    return EC.groupFactor(g);
+  }
   var TYPE_NAME = { hfix: 'HFIX', cv: 'CV', tfrcv: 'TFR-CV', iv: 'IV' };
   var METHOD_NAME = { B1: 'B1 전선관(단심)', B2: 'B2 전선관(다심)', C: 'C 벽면 직접', E: 'E 트레이' };
 
@@ -2526,7 +2535,7 @@ var ECV12 = (function () {
   function calcWire2(o) {
     var type = o.type || 'hfix', method = o.method || 'B2', ph = +o.phases === 2 ? 2 : 3;
     var temp = +o.temp, grp = +o.group, need = +o.need;
-    var kt = tempF(type, temp), kg = EC.groupFactor(grp), corr = kt * kg;
+    var kt = tempF(type, temp), kg = groupFactorFor(method, grp), corr = kt * kg;
     var out = { ok: false, type: type, method: method, phases: ph, temp: temp, group: grp,
                 kt: kt, kg: kg, corr: corr, need: need, idx: -1, minSq: null, it: null, iz: null,
                 nextSq: null, nextIz: null, maxIn: null, over: false };
@@ -2598,13 +2607,13 @@ var ECV12 = (function () {
     out.ok = true;
     if (m < k.crit - 1e-12) {
       out.cls = 'bad';
-      out.text = '불합격 · 기준 ' + k.crit + 'MΩ 미달 (' + (k.crit - m).toFixed(2) + 'MΩ 부족)';
+      out.text = '불합격(기준 미달) · 기준 ' + k.crit + 'MΩ 미달 (' + (k.crit - m).toFixed(2) + 'MΩ 부족)';
     } else if (m < k.crit * 2 - 1e-12) {
       out.cls = 'warn';
-      out.text = '주의 · 기준 ' + k.crit + 'MΩ 이상 합격이나 여유가 적음 (2×기준 ' + (k.crit * 2) + 'MΩ 미만) — 재측정 권장';
+      out.text = '주의 · 기준 충족(합격)이나 여유 적음 (2×기준 ' + (k.crit * 2) + 'MΩ 미만) — 재측정 권장';
     } else {
       out.cls = 'ok';
-      out.text = '합격 · 기준 ' + k.crit + 'MΩ 이상 (여유 ' + (k.crit * 2 >= 0 ? (m - k.crit).toFixed(2) : '') + 'MΩ)';
+      out.text = '합격(기준 충족) · 기준 ' + k.crit + 'MΩ 이상 (여유 ' + (m - k.crit).toFixed(2) + 'MΩ)';
     }
     return out;
   }
@@ -2671,8 +2680,8 @@ var ECV12 = (function () {
 
   return {
     SQ: SQ, PVC: PVC, TEMP_PVC: TEMP_PVC, OD_HFIX: OD_HFIX, OD_IV: OD_IV, OD_CV: OD_CV, CD: CD, HI: HI,
-    TYPE_NAME: TYPE_NAME, METHOD_NAME: METHOD_NAME, INS: INS,
-    tempFactor: tempF, ampAt: itAt, odFor: odFor,
+    TYPE_NAME: TYPE_NAME, METHOD_NAME: METHOD_NAME, INS: INS, GROUP_C_WALL: GROUP_C_WALL,
+    tempFactor: tempF, groupFactorFor: groupFactorFor, ampAt: itAt, odFor: odFor,
     calcWire2: calcWire2, calcConduit: calcConduit, calcIns: calcIns, calcCapLoads: calcCapLoads, calcMotor: calcMotor
   };
 })();
@@ -2767,11 +2776,11 @@ var CK_DATA = {
     refs: [
       ['유입변압기 유온계', '통상 85℃ 이하(제조사 정격·경보값 우선). 권선 절연계급: B 130℃ · F 155℃ · H 180℃ 이하.'],
       ['몰드변압기 권선온도', '절연계급(F 155℃·H 180℃) 이하, 경보·팬 기동 설정값 확인(제조사 기준). 냉각팬 정상 여부와 상별 온도 편차를 함께 봅니다.'],
-      ['절연유(유입)', '산가 0.2 mgKOH/g 이하 양호(0.4 이상 부적합), 절연내력 30 kV/2.5mm 이상(5회 평균), 수분 30 ppm 이하 — KS·제조사 기준 확인.'],
+      ['절연유(유입)', '산가 0.2 mgKOH/g 이하 양호 · 0.2~0.4 요주의(재시험·교체 검토) · 0.4 이상 부적합. 절연내력 30 kV/2.5mm 이상(5회 평균), 수분 30 ppm 이하 — KS·제조사 기준 확인.'],
       ['실리카겔(호흡기)', '청색 → 분홍색으로 변색되면 교체.'],
       ['저압 절연저항', 'KEC 132.1: SELV·PELV 0.5MΩ, FELV·500V 이하 1.0MΩ, 500V 초과 1.0MΩ 이상(시험전압 DC 250/500/1000V).'],
-      ['열화상', '부하 40% 이상 시간대 촬영. 동일 조건 유사 부품 간 온도차 15℃ 초과 또는 부품-주위 공기 40℃ 초과 시 즉시 조치 권고(제조사·NETA 안내).'],
-      ['누전차단기(ELB)', '인체감전보호용 30mA·0.03초 이하(욕실 등 15mA·0.03초 이하), 지락보호용은 대상 전로 조건에 따름. 권장 수명 약 15년.'],
+      ['열화상', '부하 40% 이상 시간대 촬영. 동일 조건의 유사 부품(같은 차단기 3상 등) 간 온도차가 15℃를 넘거나 부품과 주위 공기의 온도차가 40℃를 넘으면 즉시 조치 권고(제조사·NETA 안내).'],
+      ['누전차단기(ELB)', 'KEC 211.2.4(시설) · 234.5(욕실 등 콘센트 회로 15mA·0.03초 이하) · 211.2.6의 3(차단시간). 인체감전보호용 30mA·0.03초 이하, 지락보호용은 대상 전로 조건에 따름. 권장 수명 약 15년.'],
       ['보호계전기 정정', 'UVR 통상 정격의 70~80%, OVR 110~120% 예시 — 설계도서·계전기 정정표 우선.'],
       ['CT 2차', '통전 중 CT 2차 개방 금지(고전압 유기). 시험 시 2차 단자 단락 후 작업.'],
       ['큐비클 환경', '권장 온도 40℃ 이하·상대습도 70% 이하(제조사·현장 기준 우선). 환기팬·에어컨 정상 동작 확인.'],
@@ -2966,7 +2975,7 @@ var CK_DATA = {
   }
   function conduitState() {
     var ctype = ($('#w2-ctype') && $('#w2-ctype').value) || 'hfix';
-    return { ctype: ctype, sq: numOf('w2-csq'), n: numOf('w2-cn'), fill: parseFloat(V.w2Fill || '48'), od: numOf('w2-cod') };
+    return { ctype: ctype, sq: numOf('w2-csq'), n: numOf('w2-cn'), fill: parseFloat(V.w2Fill || '33.3'), od: numOf('w2-cod') };
   }
   function renderWire() {
     var st = wireState();
@@ -2992,7 +3001,7 @@ var CK_DATA = {
 
     if (!r.ok) setText('w2-hint', '필요 전류(설계전류 Ib)를 입력하면 보정계수를 적용해 최소 굵기를 찾습니다.');
     else if (r.over) setText('w2-hint', '표 범위(240mm²)로는 필요 전류를 감당하지 못합니다 — 도체 병렬 포설 또는 별도 설계 검토가 필요합니다. 현장 설계 최종 확인 필요.');
-    else setText('w2-hint', '계산: ' + tn + ' · ' + st.method + ' · ' + phTxt + ' 기준표 It ' + trimNum(r.it, 1) + ' A × kt ' + trimNum(r.kt, 3) + ' × kg ' + trimNum(r.kg, 3) + ' = Iz ' + trimNum(r.iz, 1) + ' A. 차단기 정격은 Ib ≤ In ≤ Iz 범위(상한 ' + (r.maxIn || '—') + ' A)에서 선정합니다. 현장 설계 최종 확인 필요.');
+    else setText('w2-hint', '계산: ' + tn + ' · ' + st.method + ' · ' + phTxt + ' 기준표 It ' + trimNum(r.it, 1) + ' A × kt ' + trimNum(r.kt, 3) + ' × kg ' + trimNum(r.kg, 3) + (st.method === 'C' ? '(벽면 단층 배치 계수)' : '(밀집 배선 계수)') + ' = Iz ' + trimNum(r.iz, 1) + ' A. 차단기 정격은 Ib ≤ In ≤ Iz(및 I2 ≤ 1.45Iz) 범위 — 상한 ' + (r.maxIn || '—') + ' A. 현장 설계 최종 확인 필요.');
 
     /* 허용전류표 */
     var tb = document.getElementById('w2-tbody');
@@ -3096,7 +3105,7 @@ var CK_DATA = {
       verdict('ins-verdict', r.cls, r.text);
       setText('ins-hint', '측정 ' + trimNum(m, 2) + ' MΩ / 기준 ' + r.crit.toFixed(1) + ' MΩ (DC ' + r.dc + ' V) — ' +
         (r.cls === 'ok' ? '합격' : r.cls === 'warn' ? '주의(기준 충족·여유 적음)' : '불합격') +
-        '. 측정 전 정전·방전·검전 확인, SPD·전자기기 회로는 분리 또는 DC 250V로 낮춰 측정. 현장 확인 필요.');
+        '. 법정 적부는 기준 이상=적합·미만=부적합이며, 주의는 앱의 재측정 권고 구간입니다. 측정 전 정전·방전·검전 후 측정, SPD·전자기기 회로는 분리(분리 곤란 시에만 DC 250V, 기준은 1MΩ). 현장 확인 필요.');
     }
     $$('#pane-ins table.w3 tbody tr').forEach(function (tr) { tr.classList.toggle('hit', tr.getAttribute('data-kind') === kind); });
     updateInsResult();
@@ -3158,7 +3167,7 @@ var CK_DATA = {
     setText('pf2-cut', r.ok ? trimNum(r.cut, 1) : '—');
     setText('pf2-mode', '부하 ' + (r.count || 0) + '개 · ' + (isFinite(Vbus) ? trimNum(Vbus, 0) : '—') + 'V');
     setText('pf2-std', r.ok ? (r.std ? (r.std + ' kVA') : '표준 용량 초과 — 분할 설치') : '—');
-    setText('pf2-c', r.ok ? (r.std ? (trimNum(r.cStd, 0) + ' µF/상 (델타)') : (trimNum(r.cNeed, 0) + ' µF/상 필요')) : '—');
+    setText('pf2-c', r.ok ? (r.std ? (trimNum(r.cStd, 0) + ' µF/상 (델타 ' + trimNum(Vbus, 0) + 'V)') : (trimNum(r.cNeed, 0) + ' µF/상 필요 (' + trimNum(Vbus, 0) + 'V)')) : '—');
     if (!r.ok) {
       if (r.badRows && r.badRows.length) verdict('pf2-verdict', 'bad', '입력 확인: 부하 kW > 0, 0 < 현재 역률 < 목표 역률 ≤ 100 (%)');
       else verdict('pf2-verdict', '', '부하 용량(kW)과 역률(%)을 입력하세요');
@@ -3170,7 +3179,7 @@ var CK_DATA = {
     } else {
       verdict('pf2-verdict', 'ok', '필요 콘덴서 ' + trimNum(r.q, 2) + ' kVA → ' + (r.std ? ('표준 ' + r.std + ' kVA 선정') : '표준 용량 초과(분할 설치)') + ' · 전류 ' + trimNum(r.cut, 1) + '% 감소');
       var parts = r.rows.filter(function (x) { return x.ok; }).map(function (x) { return x.name + ' ' + trimNum(x.qc, 2) + 'kVA'; }).join(' + ');
-      setText('pf2-hint', 'Qc = Σ P(tanθ₁ − tanθ₂): ' + parts + ' = ' + trimNum(r.q, 2) + ' kVA. 콘덴서는 부하의 지상 무효전력 이하로 선정(과보상 금지), 고조파가 많은 곳은 직렬리액터(6%)를 검토하세요.');
+      setText('pf2-hint', 'Qc = Σ P(tanθ₁ − tanθ₂): ' + parts + ' = ' + trimNum(r.q, 2) + ' kVA(= kvar, 국내 실무 kVA 표기). 콘덴서는 부하의 지상 무효전력 이하로 선정(과보상 금지), 고조파가 많은 곳은 직렬리액터(6%)를 검토하세요. 상당 정전용량은 ' + trimNum(Vbus, 0) + 'V·60Hz·델타 기준입니다.');
     }
     updateInsResult();
   }
@@ -3192,7 +3201,7 @@ var CK_DATA = {
       lines.push('피상전력 ' + trimNum(cr.kva1, 1) + '→' + trimNum(cr.kva2, 1) + ' kVA · 전류 ' + trimNum(cr.i1, 1) + '→' + trimNum(cr.i2, 1) + ' A (-' + trimNum(cr.cut, 1) + '%)');
       if (cr.std) lines.push('상당 정전용량(델타·60Hz): ' + trimNum(cr.cStd, 0) + ' µF/상');
     }
-    lines.push('참고: KEC 132.1 / 241.10 · 과보상 금지 · 현장 확인 필요');
+    lines.push('참고: KEC 132.1 / 211.2.4 · 과보상 금지 · 현장 확인 필요');
     var ok = ir.ok || cr.ok;
     var title, detail;
     if (ir.ok) { title = '절연저항 ' + trimNum(m, 2) + 'MΩ · ' + ir.label + ' · ' + (ir.cls === 'ok' ? '합격' : ir.cls === 'warn' ? '주의' : '불합격'); detail = '기준 ' + ir.crit.toFixed(1) + 'MΩ · DC ' + ir.dc + 'V'; }
