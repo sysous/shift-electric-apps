@@ -1,0 +1,16 @@
+{
+  "appId": "com.parkyunjae.emergencygen",
+  "appName": "비상발전기 실무 점검",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "loggingBehavior": "none",
+  "backgroundColor": "#0B1017",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
