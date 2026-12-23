@@ -1,0 +1,16 @@
+{
+  "appId": "com.parkyunjae.worshipteam",
+  "appName": "찬양팀 다이어리",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "loggingBehavior": "none",
+  "backgroundColor": "#f4f3ee",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

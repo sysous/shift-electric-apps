@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#16152c">
+<meta name="description" content="찬양팀 다이어리 — 예배 콘티·세트리스트, 곡 코드·BPM·키 메모와 이조 도우미, 메트로놈, 리허설 체크리스트와 예배 피드백, 봉사 로스터를 한곳에. 홈 화면 위젯과 카카오톡 공유까지. 100% 오프라인, 광고 없음, 기록은 기기 안에만 저장됩니다.">
+<title>찬양팀 다이어리</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root{
+    --paper:#f4f3ee; --paper-2:#e9e7e0;
+    --card:#ffffff; --card-2:#f6f5f0;
+    --ink:#181a22; --ink-2:#4d5360; --ink-3:#8a909f;
+    --line:rgba(24,26,34,.11); --line-2:rgba(24,26,34,.06);
+    --violet:#5b4bd6; --violet-2:#7b6cf0; --violet-soft:rgba(91,75,214,.10); --violet-line:rgba(91,75,214,.30);
+    --amber:#a87722; --amber-2:#c99a44; --amber-soft:rgba(168,119,34,.12); --amber-line:rgba(168,119,34,.34);
+    --blue:#3567b8; --blue-soft:rgba(53,103,184,.11); --blue-line:rgba(53,103,184,.26);
+    --red:#b03e3a; --red-soft:rgba(176,62,58,.10); --red-line:rgba(176,62,58,.26);
+    --teal:#1e7a72; --teal-soft:rgba(30,122,114,.11); --teal-line:rgba(30,122,114,.30);
+    --primary-bg:#5b4bd6; --primary-fg:#ffffff;
+    --shadow:0 18px 40px -32px rgba(22,20,52,.45), 0 1px 0 rgba(255,255,255,.8) inset;
+    --nav-bg:rgba(255,255,255,.90);
+    --radius:22px;
+    --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,sans-serif;
+  }
+  :root[data-theme="dark"]{
+    --paper:#0c0c15; --paper-2:#14141f;
+    --card:#15151f; --card-2:#1c1c2b;
+    --ink:#f0f0f5; --ink-2:#bfc1d0; --ink-3:#878b9e;
+    --line:rgba(240,240,245,.13); --line-2:rgba(240,240,245,.07);
+    --violet:#a79bff; --violet-2:#c0b8ff; --violet-soft:rgba(167,155,255,.13); --violet-line:rgba(167,155,255,.36);
+    --amber:#e6b45e; --amber-2:#f0c778; --amber-soft:rgba(230,180,94,.13); --amber-line:rgba(230,180,94,.36);
+    --blue:#8ab3ef; --blue-soft:rgba(138,179,239,.13); --blue-line:rgba(138,179,239,.32);
+    --red:#f09088; --red-soft:rgba(240,144,136,.12); --red-line:rgba(240,144,136,.32);
+    --teal:#6fd2c8; --teal-soft:rgba(111,210,200,.12); --teal-line:rgba(111,210,200,.32);
+    --primary-bg:#6a5be8; --primary-fg:#ffffff;
+    --shadow:0 22px 44px -30px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.04) inset;
+    --nav-bg:rgba(15,15,24,.90);
+  }
+  @media (prefers-color-scheme:dark){
+    :root[data-theme="auto"]{
+      --paper:#0c0c15; --paper-2:#14141f;
+      --card:#15151f; --card-2:#1c1c2b;
+      --ink:#f0f0f5; --ink-2:#bfc1d0; --ink-3:#878b9e;
+      --line:rgba(240,240,245,.13); --line-2:rgba(240,240,245,.07);
+      --violet:#a79bff; --violet-2:#c0b8ff; --violet-soft:rgba(167,155,255,.13); --violet-line:rgba(167,155,255,.36);
+      --amber:#e6b45e; --amber-2:#f0c778; --amber-soft:rgba(230,180,94,.13); --amber-line:rgba(230,180,94,.36);
+      --blue:#8ab3ef; --blue-soft:rgba(138,179,239,.13); --blue-line:rgba(138,179,239,.32);
+      --red:#f09088; --red-soft:rgba(240,144,136,.12); --red-line:rgba(240,144,136,.32);
+      --teal:#6fd2c8; --teal-soft:rgba(111,210,200,.12); --teal-line:rgba(111,210,200,.32);
+      --primary-bg:#6a5be8; --primary-fg:#ffffff;
+      --shadow:0 22px 44px -30px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.04) inset;
+      --nav-bg:rgba(15,15,24,.90);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:radial-gradient(120% 52% at 50% -8%, var(--violet-soft), transparent 58%), var(--paper);
+    color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.6;
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  button{font-family:inherit; color:inherit}
+  input,textarea,select{font-family:inherit; min-width:0}
+  ::selection{background:var(--violet-soft)}
+  [hidden]{display:none !important}
+  a{color:var(--violet)}
+
+  .page{max-width:700px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 14px calc(112px + env(safe-area-inset-bottom))}
+
+  /* ---------- header ---------- */
+  header.top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:2px 0 14px}
+  .brand{min-width:0}
+  .brand .eyebrow{font-size:9.5px; letter-spacing:.24em; color:var(--violet); font-weight:800}
+  .brand h1{font-size:clamp(21px,5.8vw,26px); line-height:1.2; margin:2px 0 0; font-weight:800; letter-spacing:-.04em; white-space:nowrap}
+  .brand h1 i{font-style:normal; color:var(--amber-2); margin:0 5px; font-size:.62em; vertical-align:.18em}
+  .brand .sub{font-size:11.5px; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600}
+  .top-right{display:flex; align-items:center; gap:6px; flex:0 0 auto}
+  .icon-btn{display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); cursor:pointer; box-shadow:var(--shadow); flex:0 0 auto; padding:0; font-size:20px; line-height:1}
+  .icon-btn.sm{width:38px; height:38px; border-radius:12px; font-size:19px}
+  .icon-btn svg{width:19px; height:19px}
+  .icon-btn:active{transform:scale(.96)}
+
+  /* ---------- layout ---------- */
+  .stack{display:flex; flex-direction:column; gap:14px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px}
+  .card.tight{padding:12px 14px}
+  .card.flat{box-shadow:none}
+  .sh{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .sh h2{font-size:16.5px; font-weight:800; letter-spacing:-.03em; margin:0; line-height:1.3}
+  .sh .link{flex:0 0 auto}
+  .link{border:0; background:none; padding:4px 0; font-size:12px; font-weight:700; color:var(--violet); cursor:pointer; white-space:nowrap; min-height:28px}
+  .link.danger{color:var(--red)}
+  .muted{color:var(--ink-3)}
+  .empty{color:var(--ink-3); font-size:13px; margin:6px 0 10px; line-height:1.7}
+  .hint{font-size:11.5px; color:var(--ink-3); line-height:1.65; margin:8px 0 0}
+  .mini-count{font-size:11.5px; font-weight:700; color:var(--ink-3); white-space:nowrap; font-variant-numeric:tabular-nums}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 16px; border-radius:14px; font-weight:700; font-size:13.5px; border:1px solid transparent; cursor:pointer; text-decoration:none; letter-spacing:-.01em; line-height:1.2}
+  .btn:active{transform:scale(.985)}
+  .btn.sm{min-height:38px; padding:0 13px; font-size:12.5px; border-radius:12px}
+  .btn-block{width:100%}
+  .btn-primary{background:linear-gradient(180deg,var(--violet-2),var(--violet)); color:#ffffff; box-shadow:0 12px 22px -14px rgba(91,75,214,.85)}
+  .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink-2)}
+  .btn-soft{background:var(--violet-soft); border-color:var(--violet-line); color:var(--violet)}
+  .btn-danger{background:var(--red); color:#ffffff}
+  .btn-danger-ghost{background:var(--red-soft); border-color:transparent; color:var(--red)}
+  .btn-col{display:flex; flex-direction:column; gap:8px}
+  .chip-btn{display:inline-flex; align-items:center; gap:5px; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .chip-btn.on{background:var(--violet-soft); border-color:var(--violet-line); color:var(--violet)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; overflow:hidden; border-radius:26px; padding:22px 20px 20px; color:#f4f3ff;
+    background:radial-gradient(120% 95% at 92% 4%, rgba(167,155,255,.34), transparent 55%), linear-gradient(155deg,#2a2760 0%, #16152c 54%, #0b0b18 100%);
+    box-shadow:0 28px 50px -30px rgba(10,8,32,.85), inset 0 1px 0 rgba(255,255,255,.09);
+    border:1px solid rgba(167,155,255,.26);}
+  .hero .orn{position:absolute; right:-26px; top:-30px; width:190px; height:190px; opacity:.22; pointer-events:none}
+  .hero-top{display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative}
+  .hero-eyebrow{font-size:10px; letter-spacing:.2em; font-weight:800; color:#b9b1ff}
+  .hero-dday{font-size:10.5px; font-weight:700; color:#dcd6ff; background:rgba(167,155,255,.16); border:1px solid rgba(167,155,255,.36); padding:4px 10px; border-radius:999px; white-space:nowrap}
+  .hero-day{position:relative; margin-top:14px; font-size:clamp(29px,8.6vw,38px); font-weight:800; line-height:1.15; letter-spacing:-.045em; color:#fbfaff}
+  .hero-day small{font-size:.4em; font-weight:700; color:#c0b8ff; margin-left:8px; letter-spacing:0; vertical-align:.24em}
+  .hero-sub{position:relative; margin-top:6px; font-size:12.5px; color:#c8c6e6; line-height:1.65}
+  .hero-chips{position:relative; display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+  .hchip{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.09); color:#eeecff; border:1px solid rgba(255,255,255,.10)}
+  .hchip b{color:#d5ccff; font-weight:800}
+  .hero-actions{position:relative; display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .hero-actions .btn{flex:1 1 132px; min-height:44px; font-size:13px; white-space:nowrap; padding:0 10px; gap:5px}
+  .hero-actions .btn.hero-ghost{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.16); color:#f0eeff}
+  .hero-actions .btn.hero-solid{background:#f4f3ff; color:#1c1a3a}
+
+  /* ---------- stats / bento ---------- */
+  .quad{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+  .quad .mini{padding:11px 4px}
+  .quad .mini b{font-size:18px}
+  .quad .mini span{font-size:10px}
+  .mini{border-radius:16px; background:var(--card-2); border:1px solid var(--line-2); padding:11px 9px; text-align:center; min-width:0}
+  .mini b{display:block; font-size:19px; font-weight:800; letter-spacing:-.04em; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums}
+  .mini span{display:block; font-size:10.5px; font-weight:600; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mini.violet b{color:var(--violet)} .mini.amber b{color:var(--amber)} .mini.blue b{color:var(--blue)} .mini.teal b{color:var(--teal)}
+
+  /* ---------- fields ---------- */
+  .field{display:block; margin-top:10px}
+  .field:first-child{margin-top:0}
+  .field>span{display:block; font-size:11.5px; font-weight:700; color:var(--ink-3); letter-spacing:.01em; margin-bottom:5px}
+  input[type="text"], input[type="date"], input[type="time"], input[type="number"], textarea, select{
+    width:100%; max-width:100%; font-size:14.5px; color:var(--ink); background:var(--card-2);
+    border:1px solid var(--line); border-radius:13px; padding:11px 12px; outline:none; line-height:1.55;
+    transition:border-color .15s, box-shadow .15s; -webkit-appearance:none; appearance:none; display:block;
+  }
+  select{min-height:44px; background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%); background-position:calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size:5px 5px, 5px 5px; background-repeat:no-repeat; padding-right:32px}
+  input[type="date"], input[type="time"]{min-height:44px}
+  textarea{resize:vertical; min-height:66px}
+  input:focus, textarea:focus, select:focus{border-color:var(--violet); box-shadow:0 0 0 3px var(--violet-soft)}
+  ::placeholder{color:var(--ink-3); opacity:.72}
+  .two{display:grid; grid-template-columns:1fr; gap:0; margin-top:10px}
+  @media (min-width:480px){ .two{grid-template-columns:1fr 1fr; gap:0 10px} .two .field{margin-top:0} }
+  .field .chips-row{margin-top:2px}
+  .check{display:flex; align-items:center; gap:9px; margin-top:12px; font-size:13px; font-weight:600; color:var(--ink-2); cursor:pointer}
+  .check input{width:19px; height:19px; accent-color:var(--violet); margin:0}
+
+  /* ---------- tags & chips ---------- */
+  .tag{display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--card-2); border:1px solid var(--line-2); color:var(--ink-3); white-space:nowrap}
+  .tag.violet{color:var(--violet); background:var(--violet-soft); border-color:var(--violet-line)}
+  .tag.amber{color:var(--amber); background:var(--amber-soft); border-color:var(--amber-line)}
+  .tag.blue{color:var(--blue); background:var(--blue-soft); border-color:var(--blue-line)}
+  .tag.red{color:var(--red); background:var(--red-soft); border-color:var(--red-line)}
+  .tag.teal{color:var(--teal); background:var(--teal-soft); border-color:var(--teal-line)}
+  .chips-row{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; align-items:center}
+  .fchip{border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); border-radius:999px; padding:7px 13px; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap; min-height:34px}
+  .fchip.on{background:var(--violet-soft); border-color:var(--violet-line); color:var(--violet)}
+
+  /* ---------- view head / seg ---------- */
+  .vhead{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+  .vhead .btn{flex:0 0 auto; white-space:nowrap}
+  .vtitle{font-size:24px; font-weight:800; letter-spacing:-.045em; margin:0; line-height:1.2}
+  .vsub{font-size:12px; color:var(--ink-3); margin:5px 0 0; line-height:1.6}
+  .seg{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; background:var(--card-2); border:1px solid var(--line-2); border-radius:14px; padding:4px}
+  .seg button{border:0; background:none; border-radius:11px; padding:9px 6px; font-size:12.5px; font-weight:700; color:var(--ink-3); cursor:pointer; white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis; min-height:38px}
+  .seg button.on{background:var(--card); color:var(--violet); box-shadow:0 4px 12px -8px rgba(0,0,0,.3)}
+  .search-wrap input{background:var(--card); border-radius:999px; padding:11px 16px; font-size:13.5px}
+  .form-card{border-color:var(--violet-line)}
+  .form-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .form-actions .btn{flex:1 1 90px}
+  .d-actions{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+  .d-block{margin-top:12px; padding-top:11px; border-top:1px solid var(--line-2)}
+  .d-block h4{margin:0 0 6px; font-size:11px; font-weight:800; letter-spacing:.06em; color:var(--ink-3)}
+  .share-btn svg{width:15px; height:15px; flex:0 0 auto}
+
+  /* ---------- service list row (오늘/콘티) ---------- */
+  .sv-list{display:flex; flex-direction:column}
+  .sv-row{display:flex; align-items:center; gap:10px; width:100%; border:0; border-bottom:1px solid var(--line-2); background:none; padding:11px 2px; text-align:left; cursor:pointer; font-size:13px; color:var(--ink); min-height:52px}
+  .sv-row:last-child{border-bottom:0}
+  .sv-date{flex:0 0 58px; font-size:11.5px; font-weight:800; color:var(--violet); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .sv-date i{font-style:normal; color:var(--ink-3); font-weight:600; margin-left:3px}
+  .sv-name{flex:1; min-width:0; font-weight:700; color:var(--ink); line-height:1.45}
+  .sv-name small{display:block; font-weight:600; color:var(--ink-3); font-size:11px; margin-top:1px}
+  .sv-side{flex:0 0 auto; display:flex; align-items:center; gap:6px}
+
+  /* ---------- service detail / setlist ---------- */
+  .sv-meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px}
+  .setlist{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+  .sl-item{border:1px solid var(--line); background:var(--card-2); border-radius:16px; padding:11px 12px}
+  .sl-top{display:flex; align-items:flex-start; gap:9px}
+  .sl-num{flex:0 0 24px; height:24px; border-radius:8px; background:var(--violet-soft); color:var(--violet); font-size:11.5px; font-weight:800; display:grid; place-items:center; font-variant-numeric:tabular-nums}
+  .sl-main{flex:1; min-width:0}
+  .sl-title{font-size:14px; font-weight:800; letter-spacing:-.02em; line-height:1.4; margin:0; color:var(--ink)}
+  .sl-sub{display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:5px}
+  .sl-note{margin:6px 0 0; font-size:12px; color:var(--ink-3); line-height:1.55; white-space:pre-wrap}
+  .sl-ctl{display:flex; flex-direction:column; gap:4px; flex:0 0 auto}
+  .sl-ctl button{border:1px solid var(--line); background:var(--card); color:var(--ink-2); width:34px; height:32px; border-radius:10px; cursor:pointer; font-size:13px; line-height:1; padding:0; display:grid; place-items:center}
+  .sl-ctl button:disabled{opacity:.35}
+  .sl-del{border:0; background:none; color:var(--ink-3); font-size:17px; cursor:pointer; padding:0 2px; line-height:1}
+  .sl-actions{display:flex; align-items:center; gap:10px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line-2)}
+  .keypill{display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:24px; padding:0 8px; border-radius:8px; background:var(--ink); color:var(--card); font-size:11.5px; font-weight:800; letter-spacing:-.01em}
+  .bpm-txt{font-size:11.5px; font-weight:700; color:var(--ink-2); font-variant-numeric:tabular-nums}
+  .total-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding:11px 13px; border-radius:14px; background:var(--violet-soft); border:1px solid var(--violet-line)}
+  .total-row b{font-size:12px; color:var(--violet); font-weight:800}
+  .total-row span{font-size:15px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+
+  /* ---------- song cards ---------- */
+  .song-grid{display:flex; flex-direction:column; gap:10px}
+  .song-card{display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--card); border-radius:18px; padding:14px 15px; cursor:pointer; box-shadow:var(--shadow)}
+  .song-card .sc-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+  .song-card h3{margin:0; font-size:15px; font-weight:800; letter-spacing:-.025em; line-height:1.35}
+  .song-card .sc-artist{display:block; font-size:11.5px; color:var(--ink-3); font-weight:600; margin-top:1px}
+  .song-card .sc-meta{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; align-items:center}
+  .song-card .sc-chords{margin:8px 0 0; font-size:11.5px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600}
+  .chordbox{border:1px solid var(--line); background:var(--card-2); border-radius:14px; padding:12px 13px; margin-top:4px}
+  .chordbox pre{margin:0; white-space:pre-wrap; font-family:"Noto Sans Mono CJK KR",ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:1.75; color:var(--ink); font-weight:600}
+  .transpose-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px}
+  .tp-keys{display:flex; align-items:center; gap:8px; min-width:0}
+  .tp-keys .bigkey{font-size:24px; font-weight:800; letter-spacing:-.04em; line-height:1}
+  .tp-keys .sub{font-size:11px; color:var(--ink-3); font-weight:700; line-height:1.4}
+  .tp-btns{display:flex; gap:5px; flex:0 0 auto}
+  .tp-btns button{width:42px; height:42px; border-radius:13px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font-size:16px; font-weight:800; cursor:pointer; display:grid; place-items:center; padding:0}
+  .tp-btns button:active{transform:scale(.95)}
+  .tp-shift{font-size:11px; font-weight:800; color:var(--violet); background:var(--violet-soft); border:1px solid var(--violet-line); border-radius:999px; padding:3px 9px; white-space:nowrap}
+  .tp-shift.zero{color:var(--ink-3); background:var(--card-2); border-color:var(--line-2)}
+
+  /* ---------- metronome ---------- */
+  .metro{border:1px solid var(--line); background:var(--card-2); border-radius:16px; padding:13px 14px; margin-top:10px}
+  .metro-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .metro-bpm{display:flex; align-items:center; gap:8px}
+  .metro-bpm b{font-size:26px; font-weight:800; letter-spacing:-.04em; font-variant-numeric:tabular-nums; line-height:1}
+  .metro-bpm span{font-size:10.5px; font-weight:800; color:var(--ink-3); letter-spacing:.06em}
+  .metro-step{display:flex; gap:5px}
+  .metro-step button{width:38px; height:38px; border-radius:11px; border:1px solid var(--line); background:var(--card); font-size:16px; font-weight:800; cursor:pointer; color:var(--ink-2); padding:0}
+  .metro-dots{display:flex; gap:6px; align-items:center; justify-content:center; margin-top:10px; min-height:18px}
+  .metro-dot{width:9px; height:9px; border-radius:999px; background:var(--line); transition:transform .08s, background .08s}
+  .metro-dot.on{background:var(--violet); transform:scale(1.35)}
+  .metro-dot.acc.on{background:var(--amber)}
+  .metro-ctl{display:flex; gap:8px; margin-top:11px}
+  .metro-ctl .btn{flex:1}
+  .metro-ctl .meter-sel{flex:0 0 92px; min-height:44px; padding:0 10px; font-size:13px; border-radius:14px}
+  @media (prefers-reduced-motion:no-preference){ .metro-dot{transition:transform .08s, background .08s} }
+
+  /* ---------- rehearsal checklist ---------- */
+  .check-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:8px}
+  @media (min-width:420px){ .check-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .part-btn{display:flex; align-items:center; gap:6px; min-height:46px; padding:6px 9px; border-radius:13px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); font-size:12px; font-weight:700; cursor:pointer; text-align:left; min-width:0}
+  .part-btn .pbox{flex:0 0 18px; width:18px; height:18px; border-radius:6px; border:1.6px solid var(--line); display:grid; place-items:center; color:#fff; background:var(--card)}
+  .part-btn .pbox svg{width:11px; height:11px}
+  .part-btn span.pt{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .part-btn.on{border-color:var(--teal-line); background:var(--teal-soft); color:var(--teal)}
+  .part-btn.on .pbox{background:var(--teal); border-color:var(--teal)}
+  .reh-pick{display:flex; gap:6px; overflow-x:auto; padding:2px 0 4px; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .reh-pick::-webkit-scrollbar{display:none}
+  .reh-chip{flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink-2); border-radius:999px; padding:9px 14px; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; max-width:68vw; overflow:hidden; text-overflow:ellipsis}
+  .reh-chip.on{background:var(--violet-soft); border-color:var(--violet-line); color:var(--violet)}
+  .fb-block{border-left:3px solid var(--teal); background:var(--teal-soft); border-radius:0 14px 14px 0; padding:10px 12px; margin-top:8px}
+  .fb-block.improve{border-left-color:var(--amber); background:var(--amber-soft)}
+  .fb-block b{display:block; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--teal); margin-bottom:2px}
+  .fb-block.improve b{color:var(--amber)}
+  .fb-block p{margin:0; font-size:12.5px; color:var(--ink-2); line-height:1.65; white-space:pre-wrap}
+  .progbar{height:8px; border-radius:999px; background:var(--paper-2); overflow:hidden; margin-top:8px}
+  .progbar>i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--teal),var(--violet-2))}
+
+  /* ---------- roster ---------- */
+  .month-nav{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .month-nav b{font-size:19px; font-weight:800; letter-spacing:-.03em}
+  .rs-card{padding:14px 15px}
+  .rs-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+  .rs-date{font-size:13px; font-weight:800; color:var(--violet); letter-spacing:-.01em}
+  .rs-date i{font-style:normal; color:var(--ink-3); font-weight:600; margin-left:4px}
+  .rs-roles{display:flex; flex-direction:column; gap:5px; margin-top:8px}
+  .rs-role{display:flex; align-items:center; gap:8px; font-size:12.5px; padding:3px 0}
+  .rs-role .rn{flex:0 0 58px; font-size:10.5px; font-weight:800; color:var(--ink-3); letter-spacing:.02em}
+  .rs-role .rname{flex:1; min-width:0; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .rs-role .rmemo{font-size:10.5px; font-weight:700; color:var(--amber); background:var(--amber-soft); border:1px solid var(--amber-line); border-radius:999px; padding:1px 7px}
+  .rs-role button{border:0; background:none; color:var(--ink-3); font-size:16px; cursor:pointer; padding:0 2px; line-height:1}
+  .sum-list{display:flex; flex-direction:column; margin-top:6px}
+  .sum-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--line-2); font-size:13px}
+  .sum-row:last-child{border-bottom:0}
+  .sum-row b{font-weight:700; color:var(--ink)}
+  .sum-row .cnt{font-weight:800; color:var(--violet); font-variant-numeric:tabular-nums}
+  .sum-bar{flex:1; height:6px; border-radius:999px; background:var(--paper-2); margin:0 10px; overflow:hidden; max-width:180px}
+  .sum-bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--violet),var(--violet-2))}
+
+  /* ---------- tabbar ---------- */
+  .tabbar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom)); width:min(calc(100% - 20px), 600px); display:grid; grid-template-columns:repeat(6,1fr); gap:2px; background:var(--nav-bg); border:1px solid var(--line); border-radius:22px; padding:6px; box-shadow:0 18px 40px -20px rgba(0,0,0,.5); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:40}
+  .tab{display:flex; flex-direction:column; align-items:center; gap:2px; border:0; background:none; border-radius:16px; padding:7px 2px 6px; font-size:10px; font-weight:700; color:var(--ink-3); cursor:pointer; letter-spacing:-.01em; min-width:0; min-height:44px}
+  .tab svg{width:20px; height:20px}
+  .tab.on{color:var(--violet); background:var(--violet-soft)}
+  .tab span{white-space:nowrap}
+
+  /* ---------- sheet ---------- */
+  .sheet-back{position:fixed; inset:0; background:rgba(10,8,26,.58); z-index:60; display:flex; align-items:flex-end; justify-content:center}
+  .sheet{width:min(100%,600px); max-height:88vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:24px 24px 0 0; padding:16px 16px calc(22px + env(safe-area-inset-bottom)); box-shadow:0 -20px 50px -20px rgba(0,0,0,.5)}
+  @media (min-width:640px){ .sheet-back{align-items:center} .sheet{border-radius:24px; padding-bottom:20px} }
+  .sheet-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px}
+  .sheet-head h2{font-size:19px; margin:0; font-weight:800; letter-spacing:-.03em}
+  .set-block{padding:13px 0; border-top:1px solid var(--line-2)}
+  .set-block:first-of-type{border-top:0; padding-top:4px}
+  .set-block h3{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--ink-3); margin:0 0 9px}
+  .confirm-text{font-size:13.5px; color:var(--ink-2); line-height:1.7; margin:8px 0 2px; white-space:pre-wrap}
+  .copy-area{width:100%; min-height:180px; font-size:12.5px; line-height:1.6; margin-top:8px}
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + env(safe-area-inset-bottom)); background:#16152c; color:#f4f3ff; border:1px solid rgba(167,155,255,.36); font-size:12.5px; font-weight:700; padding:10px 16px; border-radius:999px; box-shadow:0 16px 30px -14px rgba(0,0,0,.6); z-index:80; max-width:calc(100% - 32px); text-align:center}
+  @media (max-width:374px){
+    .tab{font-size:9px; padding:7px 1px 6px}
+    .tab svg{width:19px; height:19px}
+    .quad{gap:4px}
+    .quad .mini b{font-size:15.5px}
+    .quad .mini span{font-size:9.5px}
+    .hero-actions .btn{font-size:12px}
+    .rs-role .rn{flex-basis:52px}
+  }
+  @media (max-width:359px){
+    .fchip{padding:6px 10px; font-size:11px}
+    .check-grid{gap:5px}
+    .part-btn{font-size:11px; padding:6px 7px}
+    .tp-btns button{width:40px; height:40px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="brand">
+      <div class="eyebrow">WORSHIP TEAM DIARY</div>
+      <h1>찬양팀 다이어리<i>◆</i></h1>
+      <div class="sub" id="hdrSub">찬양팀·예배봉사자의 오늘</div>
+    </div>
+    <div class="top-right">
+      <button type="button" class="icon-btn" id="themeBtn" data-act="theme" aria-label="테마 바꾸기"></button>
+      <button type="button" class="icon-btn" id="settingsBtn" data-act="tab" data-tab="settings" aria-label="설정과 백업">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="view" class="stack" aria-live="polite"></main>
+
+  <nav class="tabbar" role="tablist" aria-label="주요 화면">
+    <button type="button" class="tab on" role="tab" aria-selected="true" data-act="tab" data-tab="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h10M4 17.5h7"/><circle cx="18.5" cy="16.5" r="2.6"/></svg>
+      <span>오늘</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="conti">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+      <span>콘티</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="songs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11M4 10h16M4 15h9M4 20h6"/><path d="M18 13.5v5.2"/><circle cx="16" cy="19" r="1.6"/></svg>
+      <span>곡</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="rehearsal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg>
+      <span>리허설</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="roster">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.5c.5-3.4 3-5.3 6.2-5.3s5.7 1.9 6.2 5.3"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.4c2.9.1 5 1.8 5.5 4.6"/></svg>
+      <span>로스터</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>설정</span>
+    </button>
+  </nav>
+</div>
+
+<div id="sheetBack" class="sheet-back" hidden>
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="확인"></section>
+</div>
+<div id="toast" class="toast" hidden role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var K = 'wt.', VERSION = '1.0.0';
+var SERVICE_KINDS = ['주일 1부', '주일 2부', '수요 예배', '금요 기도회', '특별 집회'];
+var ITEM_TYPES = ['찬양', '기도', '봉독', '봉헌', '말씀', '축도', '광고', '기타'];
+var ITEM_CLS = {'찬양':'violet', '기도':'teal', '봉독':'blue', '봉헌':'amber', '말씀':'amber', '축도':'blue', '광고':'', '기타':''};
+var METERS = ['4/4', '3/4', '6/8', '2/4'];
+var PARTS = ['인도', '보컬', '일렉', '어쿠스틱', '건반', '베이스', '드럼', '음향·자막'];
+var ROLES = ['인도', '보컬', '일렉', '어쿠스틱', '건반', '베이스', '드럼', '음향', '자막'];
+var DEFAULT_MIN = {'찬양': 5, '기도': 2, '봉독': 3, '봉헌': 3, '말씀': 25, '축도': 2, '광고': 3, '기타': 3};
+var SEMI = {C:0, 'B#':0, 'C#':1, Db:1, D:2, 'D#':3, Eb:3, E:4, Fb:4, 'E#':5, F:5, 'F#':6, Gb:6, G:7, 'G#':8, Ab:8, A:9, 'A#':10, Bb:10, B:11, 'Cb':11};
+var SHARP_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var FLAT_NAMES = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+var QUAL_TOKENS = ['maj7','maj9','maj11','maj13','maj','min7','min9','min','m7b5','m7','m9','m11','m13','dim7','dim','aug','sus4','sus2','sus','add9','add11','add13','7sus4','7sus2','6','7','9','11','13','5','2','m'].sort(function(a, b){ return b.length - a.length; });
+
+/* ────────────────────────── 공통 유틸 ────────────────────────── */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+function dkey(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function todayDate(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12); }
+function todayKey(){ return dkey(todayDate()); }
+function parseDk(dk){ var p = String(dk).split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+function validDate(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !isNaN(parseDk(s).getTime()); }
+function addDaysKey(dk, n){ var d = parseDk(dk); d.setDate(d.getDate() + n); return dkey(d); }
+function daysBetween(a, b){ return Math.round((parseDk(b) - parseDk(a)) / 86400000); }
+var WD = ['주일','월요일','화요일','수요일','목요일','금요일','토요일'];
+var WD_S = ['일','월','화','수','목','금','토'];
+var WD_M = ['주일','월','화','수','목','금','토'];
+function prettyDate(dk, noWd){ var d = parseDk(dk); var s = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; return noWd ? s : s + ' (' + WD[d.getDay()] + ')'; }
+function shortDate(dk){ if (!dk) return ''; var d = parseDk(dk); return (d.getMonth() + 1) + '.' + d.getDate(); }
+function dotDate(dk){ return String(dk || '').replace(/-/g, '.'); }
+function getRaw(k){ try { return localStorage.getItem(K + k); } catch(e){ return null; } }
+function setRaw(k, v){ try { localStorage.setItem(K + k, String(v)); return true; } catch(e){ return false; } }
+function delRaw(k){ try { localStorage.removeItem(K + k); } catch(e){} }
+function loadJSON(k, def){ var r = getRaw(k); if (r == null) return def; try { var v = JSON.parse(r); return v == null ? def : v; } catch(e){ return def; } }
+function saveJSON(k, v){ return setRaw(k, JSON.stringify(v)); }
+function allStorageKeys(){ var out = []; try { for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf(K) === 0) out.push(k); } } catch(e){} return out; }
+function uid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function copyArr(a){ return JSON.parse(JSON.stringify(a)); }
+function clampInt(v, lo, hi){ var n = parseInt(v, 10); if (isNaN(n)) n = lo; return Math.max(lo, Math.min(hi, n)); }
+function toInt(v, def){ var n = parseInt(v, 10); return isNaN(n) ? def : n; }
+function ddayOf(dk){
+  var n = daysBetween(todayKey(), dk);
+  if (n === 0) return { t: '오늘', c: 'today' };
+  if (n > 0) return { t: 'D-' + n, c: n <= 3 ? 'soon' : 'far' };
+  return { t: 'D+' + (-n), c: 'over' };
+}
+
+/* ────────────────────────── 키 · 코드 이조(Transpose) ────────────────────────── */
+function keyIdx(k){
+  var s = String(k == null ? '' : k).trim().replace('♯', '#').replace('♭', 'b');
+  return SEMI.hasOwnProperty(s) ? SEMI[s] : -1;
+}
+function validKey(k){ return keyIdx(k) >= 0; }
+function flatModeFor(keyNameStr){
+  var s = String(keyNameStr || '').replace('♭', 'b').replace('♯', '#').trim();
+  return ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb'].indexOf(s) >= 0;
+}
+function transposedKeyName(baseKey, semis){
+  var base = String(baseKey == null ? '' : baseKey).replace('♭', 'b').replace('♯', '#').trim();
+  var i = keyIdx(base);
+  if (i < 0) return base;
+  var idx = (((i + semis) % 12) + 12) % 12;
+  var baseFlat = /b$/.test(base);
+  var useFlat = [1, 3, 5, 8, 10].indexOf(idx) >= 0 || (idx === 6 && baseFlat);
+  return useFlat ? FLAT_NAMES[idx] : SHARP_NAMES[idx];
+}
+function splitChord(token){
+  var m = /^([A-G][#b]?)(.*?)(?:\/([A-G][#b]?))?$/.exec(token);
+  if (!m) return null;
+  var root = m[1], qual = m[2] || '', bass = m[3] || '';
+  if (!SEMI.hasOwnProperty(root)) return null;
+  if (bass && !SEMI.hasOwnProperty(bass)) return null;
+  // quality 검사: 알려진 접미사만 허용
+  var q = qual, i = 0;
+  while (i < q.length){
+    var hit = false;
+    for (var k = 0; k < QUAL_TOKENS.length; k++){
+      var t = QUAL_TOKENS[k];
+      if (q.substr(i, t.length).toLowerCase() === t) { i += t.length; hit = true; break; }
+    }
+    if (!hit) return null;
+  }
+  return { root: root, qual: qual, bass: bass };
+}
+function transposeChordToken(token, semis, flat){
+  var p = splitChord(token);
+  if (!p) return token;
+  var names = flat ? FLAT_NAMES : SHARP_NAMES;
+  var out = names[(((SEMI[p.root] + semis) % 12) + 12) % 12] + p.qual;
+  if (p.bass) out += '/' + names[(((SEMI[p.bass] + semis) % 12) + 12) % 12];
+  return out;
+}
+function transposeText(text, semis, flat){
+  var src = String(text == null ? '' : text);
+  if (!semis) return src;
+  var LEAD = '([{', TAIL = ')]},.;:';
+  return src.split('\n').map(function(line){
+    return line.replace(/[^\s|]+/g, function(word){
+      var lead = '', trail = '';
+      while (lead.length < word.length && LEAD.indexOf(word.charAt(lead.length)) >= 0) lead += word.charAt(lead.length);
+      var body = word.substring(lead.length);
+      while (body.length && TAIL.indexOf(body.charAt(body.length - 1)) >= 0){ trail = body.charAt(body.length - 1) + trail; body = body.slice(0, -1); }
+      if (!body) return word;
+      if (!splitChord(body)) return word;
+      return lead + transposeChordToken(body, semis, flat) + trail;
+    });
+  }).join('\n');
+}
+
+/* ────────────────────────── 아이콘 ────────────────────────── */
+var ICON = {
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6L6 18M18 6l1.6-1.6"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.2A8.3 8.3 0 1 1 9.8 3.8a6.6 6.6 0 0 0 10.4 10.4z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+};
+
+/* ────────────────────────── 설정 · 상태 ────────────────────────── */
+var settings = {theme:'auto'};
+var state = {
+  tab:'today',
+  songQuery:'', songKeyFilter:'all', songDetail:null, songForm:null, songOrig:null,
+  contiSel:null, svcForm:null, svcOrig:null,
+  addItem:{ type:'찬양', songId:'', title:'', minutes:5, note:'' },
+  rehSel:null, rehDraft:null,
+  rosterMonth: todayKey().slice(0, 7),
+  rosterForm:{ date:'', kind:'주일 2부', role:'인도', name:'', note:'' },
+  showAllPast:false
+};
+var pendingConfirm = null, toastTimer = null;
+
+function loadSettings(){ var s = loadJSON('settings', {}); return { theme: (s && (s.theme === 'light' || s.theme === 'dark' || s.theme === 'auto')) ? s.theme : 'auto' }; }
+function saveSettings(){ saveJSON('settings', {theme: settings.theme}); }
+function prefersDark(){ return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
+function effectiveDark(){ return settings.theme === 'dark' || (settings.theme === 'auto' && prefersDark()); }
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', settings.theme);
+  var btn = $('#themeBtn');
+  if (btn) btn.innerHTML = effectiveDark() ? ICON.sun : ICON.moon;
+}
+function cycleTheme(){
+  var order = ['auto', 'light', 'dark']; var i = order.indexOf(settings.theme);
+  settings.theme = order[(i + 1) % order.length]; saveSettings(); applyTheme();
+  toast(settings.theme === 'auto' ? '테마: 기기 설정 따름' : settings.theme === 'light' ? '테마: 라이트' : '테마: 다크');
+}
+
+/* ────────────────────────── 저장 데이터: 곡 ────────────────────────── */
+function normSong(s){
+  s = s || {};
+  var bpm = toInt(s.bpm, 0); if (bpm < 0) bpm = 0; if (bpm > 300) bpm = 300;
+  return {
+    id: s.id || uid('sg'),
+    title: String(s.title || '').trim(),
+    artist: String(s.artist || '').trim(),
+    origKey: validKey(s.origKey) ? String(s.origKey).trim().replace('♭','b').replace('♯','#') : '',
+    perfKey: validKey(s.perfKey) ? String(s.perfKey).trim().replace('♭','b').replace('♯','#') : '',
+    bpm: bpm,
+    meter: METERS.indexOf(s.meter) >= 0 ? s.meter : '4/4',
+    chords: String(s.chords || ''),
+    memo: String(s.memo || ''),
+    link: String(s.link || ''),
+    createdAt: s.createdAt || Date.now(),
+    updatedAt: s.updatedAt || Date.now()
+  };
+}
+function loadSongs(){
+  var a = loadJSON('songs', []);
+  if (!Array.isArray(a)) return [];
+  return a.filter(function(s){ return s && typeof s === 'object' && String(s.title || '').trim(); }).map(normSong);
+}
+function saveSongs(a){ saveJSON('songs', a); scheduleWidgetSync(); }
+function sortSongs(a){ return a.slice().sort(function(x, y){ return x.title.localeCompare(y.title, 'ko'); }); }
+function getSong(id){ var a = loadSongs(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+function songKeyOf(s){ return s.perfKey || s.origKey || ''; }
+function songDisplayKey(s, shift){ var k = songKeyOf(s); if (!k) return ''; return shift ? transposedKeyName(k, shift) : k; }
+
+/* ────────────────────────── 저장 데이터: 예배 콘티 ────────────────────────── */
+function normItem(it){
+  it = it || {};
+  var type = ITEM_TYPES.indexOf(it.type) >= 0 ? it.type : '찬양';
+  var m = toInt(it.minutes, 0); if (m < 0) m = 0; if (m > 600) m = 600;
+  var bpm = toInt(it.bpm, 0); if (bpm < 0) bpm = 0; if (bpm > 300) bpm = 300;
+  return {
+    id: it.id || uid('it'),
+    type: type,
+    songId: String(it.songId || ''),
+    title: String(it.title || '').trim(),
+    key: validKey(it.key) ? String(it.key).trim().replace('♭','b').replace('♯','#') : '',
+    bpm: bpm,
+    minutes: m,
+    note: String(it.note || '')
+  };
+}
+function normRehearsal(r){
+  r = r || {};
+  var checks = {};
+  PARTS.forEach(function(p){ checks[p] = !!(r.checks && r.checks[p]); });
+  return { at: String(r.at || ''), memo: String(r.memo || ''), checks: checks, good: String(r.good || ''), improve: String(r.improve || '') };
+}
+function normService(sv){
+  sv = sv || {};
+  var items = Array.isArray(sv.items) ? sv.items.filter(function(x){ return x && typeof x === 'object'; }).map(normItem) : [];
+  return {
+    id: sv.id || uid('sv'),
+    date: validDate(sv.date) ? sv.date : todayKey(),
+    time: /^\d{1,2}:\d{2}$/.test(String(sv.time || '')) ? String(sv.time) : '11:00',
+    kind: SERVICE_KINDS.indexOf(sv.kind) >= 0 ? sv.kind : '주일 2부',
+    title: String(sv.title || '').trim(),
+    leader: String(sv.leader || '').trim(),
+    notes: String(sv.notes || ''),
+    items: items,
+    rehearsal: normRehearsal(sv.rehearsal),
+    createdAt: sv.createdAt || Date.now(),
+    updatedAt: sv.updatedAt || Date.now()
+  };
+}
+function loadServices(){
+  var a = loadJSON('services', []);
+  if (!Array.isArray(a)) return [];
+  return a.filter(function(s){ return s && typeof s === 'object'; }).map(normService);
+}
+function saveServices(a){ saveJSON('services', a); scheduleWidgetSync(); }
+function getService(id){ var a = loadServices(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+function serviceTotalMinutes(sv){ return sv.items.reduce(function(sum, it){ return sum + (it.minutes || 0); }, 0); }
+function serviceSongCount(sv){ return sv.items.filter(function(it){ return it.type === '찬양'; }).length; }
+function serviceLabel(sv){ return sv.kind + (sv.title ? ' · ' + sv.title : ''); }
+function serviceSortAsc(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time < b.time ? -1 : a.time > b.time ? 1 : (a.createdAt - b.createdAt)); }
+function serviceSortDesc(a, b){ return serviceSortAsc(b, a); }
+function upcomingServices(){
+  var tk = todayKey();
+  return loadServices().sort(serviceSortAsc).filter(function(s){ return s.date >= tk; });
+}
+function nextService(){
+  return upcomingServices()[0] || null;
+}
+function checkCount(sv){ return PARTS.filter(function(p){ return sv.rehearsal.checks[p]; }).length; }
+
+/* ────────────────────────── 저장 데이터: 봉사 로스터 ────────────────────────── */
+function normRosterEntry(r){
+  r = r || {};
+  return {
+    id: r.id || uid('rs'),
+    date: validDate(r.date) ? r.date : todayKey(),
+    kind: SERVICE_KINDS.indexOf(r.kind) >= 0 ? r.kind : '주일 2부',
+    role: ROLES.indexOf(r.role) >= 0 ? r.role : '인도',
+    name: String(r.name || '').trim(),
+    note: String(r.note || '').trim(),
+    createdAt: r.createdAt || Date.now()
+  };
+}
+function loadRoster(){
+  var a = loadJSON('roster', []);
+  if (!Array.isArray(a)) return [];
+  return a.filter(function(r){ return r && typeof r === 'object' && String(r.name || '').trim(); }).map(normRosterEntry);
+}
+function saveRoster(a){ saveJSON('roster', a); scheduleWidgetSync(); }
+function rosterOfMonth(ym){ return loadRoster().filter(function(r){ return r.date.slice(0, 7) === ym; }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : (ROLES.indexOf(a.role) - ROLES.indexOf(b.role)); }); }
+function nextSundayKey(){ var d = todayDate(); var add = (7 - d.getDay()) % 7; return addDaysKey(todayKey(), add); }
+
+/* ────────────────────────── 공통 렌더 조각 ────────────────────────── */
+var KEY_OPTIONS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+function keyOptionsHtml(sel){
+  return '<option value="">선택 안 함</option>' + KEY_OPTIONS.map(function(k){
+    return '<option value="' + esc(k) + '"' + (sel === k ? ' selected' : '') + '>' + esc(k) + '</option>';
+  }).join('');
+}
+function meterOptionsHtml(sel){
+  return METERS.map(function(m){ return '<option value="' + esc(m) + '"' + (sel === m ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('');
+}
+function kindChipsHtml(act, cur){
+  return SERVICE_KINDS.map(function(k){ return '<button type="button" class="fchip' + (cur === k ? ' on' : '') + '" data-act="' + act + '" data-kind="' + esc(k) + '">' + esc(k) + '</button>'; }).join('');
+}
+function roleChipsHtml(act, cur){
+  return ROLES.map(function(r){ return '<button type="button" class="fchip' + (cur === r ? ' on' : '') + '" data-act="' + act + '" data-role="' + esc(r) + '">' + esc(r) + '</button>'; }).join('');
+}
+function noNextHeroText(){ return '아직 다가오는 예배 콘티가 없어요. 「콘티」에서 새 예배를 만들면 오늘 화면이 채워집니다.'; }
+
+/* ────────────────────────── 1) 오늘 화면 ────────────────────────── */
+function heroOrnament(){
+  return '<svg class="orn" viewBox="0 0 200 200" fill="none" stroke="#cfc8ff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">' +
+    '<circle cx="100" cy="100" r="74" stroke-opacity=".45"/><circle cx="100" cy="100" r="52" stroke-opacity=".3"/>' +
+    '<path d="M40 128c14-26 26-26 40 0s26 26 40 0 26-26 40 0" stroke-opacity=".8"/>' +
+    '<path d="M40 104c14-26 26-26 40 0s26 26 40 0 26-26 40 0" stroke-opacity=".5"/>' +
+    '<circle cx="100" cy="72" r="9" fill="#cfc8ff" fill-opacity=".35" stroke="none"/>' +
+    '<path d="M100 52v20M100 72v18" stroke-opacity=".85"/></svg>';
+}
+function renderToday(){
+  var tk = todayKey(); var td = parseDk(tk);
+  var ns = nextService();
+  var dayBig = (td.getMonth() + 1) + '월 ' + td.getDate() + '일';
+  var dd = ns ? ddayOf(ns.date) : null;
+  var totalMin = ns ? serviceTotalMinutes(ns) : 0;
+  var songsN = ns ? serviceSongCount(ns) : 0;
+  var rosterNext = [];
+  if (ns) rosterNext = loadRoster().filter(function(r){ return r.date === ns.date && r.kind === ns.kind; });
+  var chk = ns ? checkCount(ns) : 0;
+
+  var heroSub = ns
+    ? '다음 예배 · ' + esc(ns.kind) + (ns.title ? ' · ' + esc(ns.title) : '') + ' · ' + shortDate(ns.date) + ' (' + WD_M[parseDk(ns.date).getDay()] + ') ' + esc(ns.time)
+    : noNextHeroText();
+  var heroChips = ns
+    ? '<span class="hchip">곡 <b>' + songsN + '</b>곡</span><span class="hchip">예상 <b>' + totalMin + '</b>분</span><span class="hchip">봉사 <b>' + rosterNext.length + '</b>명</span><span class="hchip">리허설 <b>' + chk + '/' + PARTS.length + '</b></span>'
+    : '<span class="hchip">콘티 <b>0</b>개</span><span class="hchip">곡 <b>' + loadSongs().length + '</b>곡</span>';
+  var heroActions = ns
+    ? '<button type="button" class="btn hero-ghost share-btn" data-act="share-conti" data-id="' + esc(ns.id) + '">' + ICON.share + '콘티 공유</button>' +
+      '<button type="button" class="btn hero-solid" data-act="conti-open" data-id="' + esc(ns.id) + '">콘티 열기 →</button>'
+    : '<button type="button" class="btn hero-solid" data-act="svc-new">새 예배 만들기</button>';
+  var hero = '<section class="hero">' + heroOrnament() +
+    '<div class="hero-top"><span class="hero-eyebrow">TODAY · WORSHIP</span><span class="hero-dday">' + (ns ? (dd.c === 'today' ? '오늘 예배' : dd.t) + ' · ' + esc(ns.kind) : '예배 준비') + '</span></div>' +
+    '<div class="hero-day">' + dayBig + '<small>' + WD[td.getDay()] + '</small></div>' +
+    '<div class="hero-sub">' + heroSub + '</div>' +
+    '<div class="hero-chips">' + heroChips + '</div>' +
+    '<div class="hero-actions">' + heroActions + '</div></section>';
+
+  /* 다음 예배 콘티 미리보기 */
+  var contiCard;
+  if (ns){
+    var itemsHtml = ns.items.length ? ns.items.map(function(it, idx){
+      var meta = '';
+      if (it.type === '찬양'){
+        meta = (it.key ? '<span class="keypill">' + esc(it.key) + '</span>' : '') +
+          (it.bpm ? '<span class="bpm-txt">' + it.bpm + ' BPM</span>' : '') +
+          (it.minutes ? '<span class="bpm-txt">' + it.minutes + '분</span>' : '');
+      } else if (it.minutes){ meta = '<span class="bpm-txt">' + it.minutes + '분</span>'; }
+      return '<div class="sl-item"><div class="sl-top"><span class="sl-num">' + (idx + 1) + '</span><div class="sl-main"><p class="sl-title">' + esc(it.title || '(제목 없음)') + '</p>' +
+        '<div class="sl-sub"><span class="tag ' + (ITEM_CLS[it.type] || '') + '">' + esc(it.type) + '</span>' + meta + '</div></div></div></div>';
+    }).join('') : '<p class="empty" style="margin:4px 0 2px">아직 순서가 비어 있어요. 콘티에서 찬양과 순서를 더해 보세요.</p>';
+    contiCard = '<section class="card"><div class="sh"><h2>다음 예배 콘티</h2><button type="button" class="link" data-act="conti-open" data-id="' + esc(ns.id) + '">전체 보기</button></div>' +
+      '<div class="setlist">' + itemsHtml + '</div>' +
+      '<div class="total-row"><b>' + esc(ns.kind) + ' · ' + shortDate(ns.date) + ' (' + WD_M[parseDk(ns.date).getDay()] + ') ' + esc(ns.time) + '</b><span>' + totalMin + '분</span></div>' +
+      '<div class="d-actions"><button type="button" class="btn btn-ghost sm share-btn" data-act="share-conti" data-id="' + esc(ns.id) + '">' + ICON.share + '콘티 공유</button>' +
+      '<button type="button" class="btn btn-ghost sm share-btn" data-act="share-today">' + ICON.share + '오늘의 예배 요약 공유</button></div></section>';
+  } else {
+    contiCard = '<section class="card"><div class="sh"><h2>다음 예배 콘티</h2></div><p class="empty">아직 예배 콘티가 없어요. 「콘티」 탭에서 새 예배를 만들고 찬양 순서를 채워 보세요.</p>' +
+      '<div class="d-actions"><button type="button" class="btn btn-primary sm" data-act="svc-new">+ 새 예배 만들기</button></div></section>';
+  }
+
+  /* 다가오는 예배 */
+  var ups = upcomingServices().slice(0, 5);
+  var upRows = ups.map(function(s){
+    var d = parseDk(s.date); var ddd = ddayOf(s.date);
+    return '<button type="button" class="sv-row" data-act="conti-open" data-id="' + esc(s.id) + '"><span class="sv-date">' + (d.getMonth() + 1) + '.' + d.getDate() + '<i>' + WD_S[d.getDay()] + '</i></span>' +
+      '<span class="sv-name">' + esc(serviceLabel(s)) + '<small>' + esc(s.time) + ' · 곡 ' + serviceSongCount(s) + ' · ' + serviceTotalMinutes(s) + '분</small></span>' +
+      '<span class="sv-side"><span class="tag ' + (ddd.c === 'today' ? 'violet' : 'amber') + '">' + ddd.t + '</span></span></button>';
+  }).join('');
+  var upCard = '<section class="card"><div class="sh"><h2>다가오는 예배</h2><span class="mini-count">' + ups.length + '개</span></div>' +
+    (upRows ? '<div class="sv-list">' + upRows + '</div>' : '<p class="empty" style="margin:4px 0 2px">다가오는 예배가 없어요.</p>') + '</section>';
+
+  /* 리허설 준비 */
+  var rehCard;
+  if (ns){
+    var pct = Math.round(chk / PARTS.length * 100);
+    rehCard = '<section class="card"><div class="sh"><h2>리허설 준비</h2><span class="mini-count">' + chk + ' / ' + PARTS.length + ' 파트</span></div>' +
+      '<p class="hint" style="margin-top:0">' + esc(ns.kind) + ' · ' + shortDate(ns.date) + ' (' + WD_M[parseDk(ns.date).getDay()] + ') ' + esc(ns.time) + (ns.rehearsal.at ? ' · 리허설 ' + esc(ns.rehearsal.at) : ' · 리허설 시간 미정') + '</p>' +
+      '<div class="progbar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="d-actions"><button type="button" class="btn btn-ghost sm" data-act="reh-open" data-id="' + esc(ns.id) + '">리허설 체크리스트 열기</button></div></section>';
+  } else {
+    rehCard = '<section class="card"><div class="sh"><h2>리허설 준비</h2></div><p class="empty" style="margin:2px 0">예배를 만들면 파트별 리허설 체크리스트가 여기에 표시돼요.</p></section>';
+  }
+
+  /* 최근 곡 */
+  var songs = loadSongs().sort(function(a, b){ return (b.updatedAt || 0) - (a.updatedAt || 0); }).slice(0, 4);
+  var songRows = songs.map(function(s){
+    var k = songKeyOf(s);
+    return '<button type="button" class="sv-row" data-act="song-open" data-id="' + esc(s.id) + '"><span class="sv-name">' + esc(s.title) + (s.artist ? '<small>' + esc(s.artist) + '</small>' : '') + '</span>' +
+      '<span class="sv-side">' + (k ? '<span class="keypill">' + esc(k) + '</span>' : '') + (s.bpm ? '<span class="bpm-txt">' + s.bpm + '</span>' : '') + '</span></button>';
+  }).join('');
+  var songCard = '<section class="card"><div class="sh"><h2>곡 라이브러리</h2><button type="button" class="link" data-act="tab" data-tab="songs">전체 보기</button></div>' +
+    (songRows ? '<div class="sv-list">' + songRows + '</div>' : '<p class="empty" style="margin:4px 0 2px">아직 등록한 곡이 없어요. 곡 제목·키·BPM·코드 진행을 저장해 두면 콘티에서 바로 불러옵니다.</p>') +
+    '<div class="d-actions"><button type="button" class="btn btn-primary sm" data-act="song-new">+ 새 곡 추가</button></div></section>';
+
+  return hero + contiCard + upCard + rehCard + songCard;
+}
+
+/* ────────────────────────── 2) 콘티(예배) 화면 ────────────────────────── */
+function svcFormHtml(){
+  var f = state.svcForm;
+  return '<section class="card form-card"><div class="sh"><h2>' + (state.svcOrig ? '예배 정보 수정' : '새 예배 만들기') + '</h2><button type="button" class="link" data-act="svc-cancel">닫기</button></div>' +
+    '<div class="two"><label class="field"><span>날짜</span><input type="date" data-change="svc.date" value="' + esc(f.date) + '"></label>' +
+    '<label class="field"><span>시간</span><input type="time" data-change="svc.time" value="' + esc(f.time) + '"></label></div>' +
+    '<label class="field"><span>예배 구분</span><div class="chips-row" style="margin-top:2px">' + kindChipsHtml('svc-kind', f.kind) + '</div></label>' +
+    '<label class="field"><span>제목 (선택)</span><input type="text" data-bind="svc.title" value="' + esc(f.title) + '" placeholder="예: 송년 주일 · 성탄 감사예배"></label>' +
+    '<div class="two"><label class="field"><span>인도자 (선택)</span><input type="text" data-bind="svc.leader" value="' + esc(f.leader) + '" placeholder="예: 김하늘 집사"></label>' +
+    '<label class="field"><span>메모 (선택)</span><input type="text" data-bind="svc.notes" value="' + esc(f.notes) + '" placeholder="예: 성찬식 · 청년부 찬양"></label></div>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="svc-save">' + (state.svcOrig ? '수정 저장' : '예배 만들기') + '</button>' +
+    '<button type="button" class="btn btn-ghost" data-act="svc-cancel">취소</button></div></section>';
+}
+function svcRowHtml(s, showDd){
+  var d = parseDk(s.date); var dd = ddayOf(s.date);
+  return '<button type="button" class="sv-row" data-act="conti-open" data-id="' + esc(s.id) + '"><span class="sv-date">' + (d.getMonth() + 1) + '.' + d.getDate() + '<i>' + WD_S[d.getDay()] + '</i></span>' +
+    '<span class="sv-name">' + esc(serviceLabel(s)) + '<small>' + esc(s.time) + ' · 곡 ' + serviceSongCount(s) + ' · ' + serviceTotalMinutes(s) + '분' + (checkCount(s) ? ' · 리허설 ' + checkCount(s) + '/' + PARTS.length : '') + '</small></span>' +
+    '<span class="sv-side">' + (showDd ? '<span class="tag ' + (dd.c === 'today' ? 'violet' : 'amber') + '">' + dd.t + '</span>' : '<span class="tag">' + (d.getFullYear() + '.') + '</span>') + '</span></button>';
+}
+function renderContiList(){
+  var all = loadServices().sort(serviceSortAsc);
+  var tk = todayKey();
+  var ups = all.filter(function(s){ return s.date >= tk; });
+  var past = all.filter(function(s){ return s.date < tk; }).sort(serviceSortDesc);
+  var head = '<div class="vhead"><div><h2 class="vtitle">예배 콘티</h2><p class="vsub">예배 날짜별 순서(찬양·기도·봉독·봉헌·말씀·축도)를 짜고, 곡의 키·BPM·예상 소요시간을 한눈에 확인하세요.</p></div>' +
+    '<button type="button" class="btn btn-primary sm" data-act="svc-new">+ 새 예배</button></div>';
+  var form = state.svcForm ? svcFormHtml() : '';
+  var upCard = '<section class="card"><div class="sh"><h2>다가오는 예배</h2><span class="mini-count">' + ups.length + '개</span></div>' +
+    (ups.length ? '<div class="sv-list">' + ups.map(function(s){ return svcRowHtml(s, true); }).join('') + '</div>' : '<p class="empty" style="margin:4px 0 2px">다가오는 예배가 없어요. 「+ 새 예배」로 첫 콘티를 만들어 보세요.</p>') + '</section>';
+  var pastShown = state.showAllPast ? past : past.slice(0, 5);
+  var pastCard = '<section class="card"><div class="sh"><h2>지난 예배</h2><span class="mini-count">' + past.length + '개</span></div>' +
+    (past.length ? '<div class="sv-list">' + pastShown.map(function(s){ return svcRowHtml(s, false); }).join('') + '</div>' : '<p class="empty" style="margin:4px 0 2px">지난 예배 콘티가 아직 없어요.</p>') +
+    (past.length > 5 ? '<button type="button" class="btn btn-ghost btn-block sm" data-act="conti-toggle-past" style="margin-top:10px">' + (state.showAllPast ? '접기 ▴' : '지난 예배 모두 보기 (' + past.length + '개) ▾') + '</button>' : '') + '</section>';
+  return head + form + upCard + pastCard;
+}
+function itemRowHtml(it, idx, total){
+  var titleHtml = esc(it.title || '(제목 없음)');
+  var songLink = '';
+  if (it.type === '찬양' && it.songId && getSong(it.songId)){ titleHtml = '<button type="button" class="link" style="font-size:14px;font-weight:800;padding:0;text-align:left" data-act="song-open" data-id="' + esc(it.songId) + '">' + titleHtml + '</button>'; songLink = '<span class="tag">곡 메모 →</span>'; }
+  var meta = '';
+  if (it.key) meta += '<span class="keypill">' + esc(it.key) + '</span>';
+  if (it.bpm) meta += '<span class="bpm-txt">' + it.bpm + ' BPM</span>';
+  meta += '<span class="bpm-txt">' + it.minutes + '분</span>';
+  return '<div class="sl-item" data-item-id="' + esc(it.id) + '"><div class="sl-top"><span class="sl-num">' + (idx + 1) + '</span>' +
+    '<div class="sl-main"><p class="sl-title">' + titleHtml + '</p><div class="sl-sub"><span class="tag ' + (ITEM_CLS[it.type] || '') + '">' + esc(it.type) + '</span>' + meta + songLink + '</div>' +
+    (it.note ? '<p class="sl-note">' + esc(it.note) + '</p>' : '') + '</div>' +
+    '<div class="sl-ctl"><button type="button" data-act="item-up" data-id="' + esc(it.id) + '" aria-label="위로"' + (idx === 0 ? ' disabled' : '') + '>▲</button>' +
+    '<button type="button" data-act="item-down" data-id="' + esc(it.id) + '" aria-label="아래로"' + (idx === total - 1 ? ' disabled' : '') + '>▼</button></div>' +
+    '<button type="button" class="sl-del" data-act="item-del" data-id="' + esc(it.id) + '" aria-label="순서 삭제">×</button></div></div>';
+}
+function addItemPanelHtml(){
+  var a = state.addItem;
+  var songs = sortSongs(loadSongs());
+  var typeChips = ITEM_TYPES.map(function(t){ return '<button type="button" class="fchip' + (a.type === t ? ' on' : '') + '" data-act="add-type" data-type="' + esc(t) + '">' + esc(t) + '</button>'; }).join('');
+  var songSel = '';
+  if (a.type === '찬양'){
+    var opts = '<option value="">직접 입력</option>' + songs.map(function(s){
+      var k = songKeyOf(s); return '<option value="' + esc(s.id) + '"' + (a.songId === s.id ? ' selected' : '') + '>' + esc(s.title) + (k ? ' · ' + esc(k) : '') + (s.bpm ? ' · ' + s.bpm + ' BPM' : '') + '</option>';
+    }).join('');
+    songSel = '<label class="field"><span>곡 라이브러리에서 고르기</span><select data-change="add.song">' + opts + '</select></label>';
+  }
+  return '<div class="d-block"><h4>순서 추가</h4>' +
+    '<div class="chips-row" style="margin-top:0">' + typeChips + '</div>' + songSel +
+    '<div class="two"><label class="field"><span>' + (a.type === '찬양' ? '곡 제목 (직접 입력 · 고르면 자동)' : '제목') + '</span><input type="text" data-bind="add.title" value="' + esc(a.title) + '" placeholder="' + (a.type === '찬양' ? '예: 빛으로 비추시네' : '예: 대표 기도 · 사도신경') + '"></label>' +
+    '<label class="field"><span>소요 시간 (분)</span><input type="number" inputmode="numeric" min="0" max="120" data-change="add.minutes" value="' + esc(a.minutes) + '"></label></div>' +
+    '<label class="field"><span>메모 (선택)</span><input type="text" data-bind="add.note" value="' + esc(a.note) + '" placeholder="예: 1절·후렴 반복 · 인도 후 기도"></label>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary sm" data-act="item-add">순서에 추가</button></div></div>';
+}
+function renderContiDetail(sv){
+  var d = parseDk(sv.date); var dd = ddayOf(sv.date);
+  var total = serviceTotalMinutes(sv);
+  var chk = checkCount(sv);
+  var head = '<div class="vhead"><div><button type="button" class="link" data-act="conti-back" style="padding:0">← 콘티 목록</button>' +
+    '<h2 class="vtitle" style="margin-top:2px">' + esc(sv.kind) + '</h2>' +
+    '<p class="vsub">' + esc(prettyDate(sv.date)) + ' · ' + esc(sv.time) + (sv.title ? ' · ' + esc(sv.title) : '') + '</p></div>' +
+    '<button type="button" class="btn btn-ghost sm" data-act="svc-edit" data-id="' + esc(sv.id) + '">수정</button></div>';
+  var form = state.svcForm ? svcFormHtml() : '';
+  var info = '<section class="card"><div class="sh"><h2>예배 정보</h2><span class="tag ' + (dd.c === 'today' ? 'violet' : dd.c === 'over' ? '' : 'amber') + '">' + dd.t + '</span></div>' +
+    '<div class="sv-meta"><span class="tag violet">' + esc(sv.kind) + '</span><span class="tag">' + esc(shortDate(sv.date)) + ' (' + WD_M[d.getDay()] + ') ' + esc(sv.time) + '</span>' +
+    (sv.leader ? '<span class="tag teal">인도 ' + esc(sv.leader) + '</span>' : '') + '</div>' +
+    (sv.notes ? '<p class="hint" style="margin-top:8px;white-space:pre-wrap">' + esc(sv.notes) + '</p>' : '') +
+    '<div class="total-row"><b>총 ' + serviceSongCount(sv) + '곡 · ' + sv.items.length + '개 항목</b><span>' + total + '분</span></div></section>';
+  var listCard = '<section class="card"><div class="sh"><h2>예배 순서</h2><span class="mini-count">' + sv.items.length + '개</span></div>' +
+    (sv.items.length ? '<div class="setlist">' + sv.items.map(function(it, i){ return itemRowHtml(it, i, sv.items.length); }).join('') + '</div>' : '<p class="empty" style="margin:4px 0 2px">아직 순서가 없어요. 아래에서 찬양과 순서를 추가해 보세요.</p>') +
+    addItemPanelHtml() + '</section>';
+  var actCard = '<section class="card"><div class="sh"><h2>공유 · 리허설</h2><span class="mini-count">리허설 ' + chk + '/' + PARTS.length + '</span></div>' +
+    '<div class="btn-col"><button type="button" class="btn btn-primary btn-block share-btn" data-act="share-conti" data-id="' + esc(sv.id) + '">' + ICON.share + '콘티 공유하기 (카톡·단톡방)</button>' +
+    '<button type="button" class="btn btn-ghost btn-block" data-act="reh-open" data-id="' + esc(sv.id) + '">리허설 체크리스트 · 피드백 열기</button>' +
+    '<button type="button" class="btn btn-danger-ghost btn-block" data-act="svc-del" data-id="' + esc(sv.id) + '">이 예배와 콘티 지우기</button></div></section>';
+  return head + form + info + listCard + actCard;
+}
+function renderConti(){
+  if (state.contiSel){
+    var sv = getService(state.contiSel);
+    if (sv) return renderContiDetail(sv);
+    state.contiSel = null;
+  }
+  return renderContiList();
+}
+
+/* ────────────────────────── 3) 곡 라이브러리 화면 ────────────────────────── */
+function songFormHtml(){
+  var f = state.songForm;
+  return '<section class="card form-card"><div class="sh"><h2>' + (state.songOrig ? '곡 정보 수정' : '새 곡 추가') + '</h2><button type="button" class="link" data-act="song-cancel">닫기</button></div>' +
+    '<label class="field"><span>곡 제목 *</span><input type="text" data-bind="song.title" value="' + esc(f.title) + '" placeholder="예: 빛으로 비추시네"></label>' +
+    '<label class="field"><span>아티스트 (선택)</span><input type="text" data-bind="song.artist" value="' + esc(f.artist) + '" placeholder="예: 어노인팅 · 직접 작사"></label>' +
+    '<div class="two"><label class="field"><span>원키</span><select data-change="song.origKey">' + keyOptionsHtml(f.origKey) + '</select></label>' +
+    '<label class="field"><span>인도키 (우리 팀 키)</span><select data-change="song.perfKey">' + keyOptionsHtml(f.perfKey) + '</select></label></div>' +
+    '<div class="two"><label class="field"><span>BPM</span><input type="number" inputmode="numeric" min="0" max="300" data-change="song.bpm" value="' + esc(f.bpm) + '"></label>' +
+    '<label class="field"><span>박자</span><select data-change="song.meter">' + meterOptionsHtml(f.meter) + '</select></label></div>' +
+    '<label class="field"><span>코드 진행 메모 (인도키 기준)</span><textarea data-bind="song.chords" rows="5" placeholder="예:&#10;V1  G  D/F#  Em  C&#10;Coro  C  G  Am  F">' + esc(f.chords) + '</textarea></label>' +
+    '<label class="field"><span>악보 · 참고 메모</span><textarea data-bind="song.memo" rows="2" placeholder="예: 2절 후 브릿지 한 번 더 · 드럼 8비트">' + esc(f.memo) + '</textarea></label>' +
+    '<label class="field"><span>악보 · 링크 메모 (선택)</span><input type="text" data-bind="song.link" value="' + esc(f.link) + '" placeholder="예: https://... 또는 악보 파일 위치 메모"></label>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="song-save">' + (state.songOrig ? '수정 저장' : '곡 저장') + '</button>' +
+    '<button type="button" class="btn btn-ghost" data-act="song-cancel">취소</button></div></section>';
+}
+function songCardHtml(s){
+  var k = songKeyOf(s);
+  var keyMeta = '';
+  if (s.origKey && s.perfKey && s.origKey !== s.perfKey) keyMeta = '<span class="tag amber">원키 ' + esc(s.origKey) + ' → 인도 ' + esc(s.perfKey) + '</span>';
+  else if (k) keyMeta = '<span class="tag amber">키 ' + esc(k) + '</span>';
+  var firstChord = String(s.chords || '').split('\n').filter(function(x){ return x.trim(); })[0] || '';
+  return '<button type="button" class="song-card" data-act="song-open" data-id="' + esc(s.id) + '"><div class="sc-top"><div style="min-width:0"><h3>' + esc(s.title) + '</h3>' + (s.artist ? '<span class="sc-artist">' + esc(s.artist) + '</span>' : '') + '</div>' +
+    (k ? '<span class="keypill">' + esc(k) + '</span>' : '') + '</div>' +
+    '<div class="sc-meta">' + keyMeta + (s.bpm ? '<span class="tag">' + s.bpm + ' BPM</span>' : '') + '<span class="tag">' + esc(s.meter) + '</span>' + (s.chords ? '<span class="tag violet">코드</span>' : '') + '</div>' +
+    (firstChord ? '<p class="sc-chords">' + esc(firstChord) + '</p>' : '') + '</button>';
+}
+function renderSongsList(){
+  var all = sortSongs(loadSongs());
+  var keysPresent = [];
+  all.forEach(function(s){ var k = songKeyOf(s); if (k && keysPresent.indexOf(k) < 0) keysPresent.push(k); });
+  var q = String(state.songQuery || '').trim().toLowerCase();
+  var list = all.filter(function(s){
+    if (state.songKeyFilter !== 'all' && songKeyOf(s) !== state.songKeyFilter) return false;
+    if (!q) return true;
+    return (s.title + ' ' + s.artist + ' ' + s.chords + ' ' + s.memo + ' ' + songKeyOf(s)).toLowerCase().indexOf(q) >= 0;
+  });
+  var head = '<div class="vhead"><div><h2 class="vtitle">곡 라이브러리</h2><p class="vsub">곡마다 원키·인도키·BPM·박자·코드 진행을 저장하고, 반음 단위로 키를 바꿔 코드 진행을 바로 옮겨 보세요.</p></div>' +
+    '<button type="button" class="btn btn-primary sm" data-act="song-new">+ 새 곡</button></div>';
+  var form = state.songForm ? songFormHtml() : '';
+  var filterCard = '<section class="card tight"><div class="search-wrap"><input type="text" id="songQueryInput" data-bind="song.query" value="' + esc(state.songQuery) + '" placeholder="곡 제목 · 아티스트 · 코드 검색" aria-label="곡 검색"></div>' +
+    '<div class="chips-row">' + [['all', '전체 키 ' + all.length]].concat(keysPresent.map(function(k){ return [k, k + ' ' + all.filter(function(s){ return songKeyOf(s) === k; }).length]; })).map(function(x){
+      return '<button type="button" class="fchip' + (state.songKeyFilter === x[0] ? ' on' : '') + '" data-act="song-keyfilter" data-key="' + esc(x[0]) + '">' + esc(x[1]) + '</button>';
+    }).join('') + '</div></section>';
+  var listHtml = list.length
+    ? '<div class="song-grid">' + list.map(songCardHtml).join('') + '</div>'
+    : '<section class="card"><p class="empty" style="margin:2px 0">' + (all.length ? '조건과 맞는 곡이 없어요.' : '아직 등록한 곡이 없어요. 「+ 새 곡」으로 제목·키·BPM·코드 진행을 저장해 두세요.') + '</p></section>';
+  return head + form + filterCard + listHtml;
+}
+function metroDotsHtml(){
+  var m = state.metro || { meter: '4/4' };
+  var beats = toInt(String(m.meter || '4/4').split('/')[0], 4);
+  var out = '';
+  for (var i = 0; i < beats; i++) out += '<i class="metro-dot' + (i === 0 ? ' acc' : '') + '" data-beat="' + i + '"></i>';
+  return out;
+}
+function renderSongDetail(){
+  var sd = state.songDetail; if (!sd) return '';
+  var s = getSong(sd.id); if (!s) { state.songDetail = null; return renderSongsList(); }
+  var shift = sd.shift || 0;
+  var baseKey = songKeyOf(s);
+  var shownKey = baseKey ? transposedKeyName(baseKey, shift) : '';
+  var flat = flatModeFor(shownKey);
+  var chordsOut = transposeText(s.chords, shift, flat);
+  var sign = shift > 0 ? '+' + shift : String(shift);
+  var m = state.metro || { bpm: s.bpm || 72, meter: s.meter || '4/4' };
+  var head = '<div class="vhead"><div><button type="button" class="link" data-act="song-back" style="padding:0">← 곡 목록</button>' +
+    '<h2 class="vtitle" style="margin-top:2px">' + esc(s.title) + '</h2>' +
+    '<p class="vsub">' + (s.artist ? esc(s.artist) + ' · ' : '') + (s.origKey ? '원키 ' + esc(s.origKey) : '원키 미입력') + ' · ' + esc(s.meter) + '</p></div>' +
+    '<button type="button" class="btn btn-ghost sm" data-act="song-edit" data-id="' + esc(s.id) + '">수정</button></div>';
+  var form = state.songForm ? songFormHtml() : '';
+  var chordBody = s.chords.trim()
+    ? '<div class="chordbox"><pre>' + esc(chordsOut) + '</pre></div>'
+    : '<p class="empty" style="margin:6px 0 0">아직 코드 진행 메모가 없어요. 「수정」에서 인도키 기준 코드 진행을 적어 두면 이조 도우미가 반음 단위로 옮겨 줍니다.</p>';
+  var tpCard = '<section class="card"><div class="sh"><h2>키 이조 도우미</h2>' + (shift !== 0 ? '<span class="tp-shift">' + sign + ' 반음</span>' : '<span class="tp-shift zero">원래 키</span>') + '</div>' +
+    '<div class="transpose-bar"><div class="tp-keys"><span class="bigkey">' + (shownKey ? esc(shownKey) : '–') + '</span><div class="sub">' + (shift ? '인도키 ' + esc(baseKey) + '에서 ' + sign + ' 반음' : '지금 키 (인도키 기준)') + (s.bpm ? ' · ' + s.bpm + ' BPM' : '') + '</div></div>' +
+    '<div class="tp-btns"><button type="button" data-act="tp-down" aria-label="반음 내리기">−</button><button type="button" data-act="tp-up" aria-label="반음 올리기">+</button></div></div>' +
+    chordBody +
+    (shift !== 0 && shownKey ? '<div class="d-actions"><button type="button" class="btn btn-soft sm" data-act="tp-apply">이 키(' + esc(shownKey) + ')를 인도키로 저장</button><button type="button" class="btn btn-ghost sm" data-act="tp-reset">원키로 되돌리기</button></div>' : '') +
+    '<p class="hint">코드 진행은 「인도키」 기준으로 적혀 있고, ± 버튼을 누르면 키 이름과 코드가 함께 반음 단위로 옮겨집니다. 슬래시 코드(G/B)와 괄호 안 코드도 함께 변환합니다.</p></section>';
+  var metroCard = '<section class="card"><div class="sh"><h2>메트로놈</h2><span class="mini-count">' + (state.metroOn ? '재생 중' : '정지') + '</span></div>' +
+    '<div class="metro"><div class="metro-top"><div class="metro-bpm"><b id="metroBpm">' + (m.bpm || 72) + '</b><span>BPM</span></div>' +
+    '<div class="metro-step"><button type="button" data-act="metro-minus" aria-label="BPM 5 내리기">−</button><button type="button" data-act="metro-plus" aria-label="BPM 5 올리기">+</button></div></div>' +
+    '<div class="metro-dots" id="metroDots" aria-hidden="true">' + metroDotsHtml() + '</div>' +
+    '<div class="metro-ctl"><select class="meter-sel" data-change="metro.meter" aria-label="박자">' + meterOptionsHtml(m.meter || '4/4') + '</select>' +
+    '<button type="button" class="btn btn-primary" data-act="metro-toggle">' + (state.metroOn ? '■ 정지' : '▶ 시작') + '</button></div></div>' +
+    '<p class="hint">스피커로 클릭 소리가 납니다. 첫 박은 높은 소리(앰버 점), 나머지 박은 낮은 소리로 들려요. 이어폰을 끼고 개인 연습에 써 보세요.</p></section>';
+  var infoCard = (s.memo.trim() || s.link.trim()) ? '<section class="card"><div class="sh"><h2>악보 · 참고 메모</h2></div>' +
+    (s.memo.trim() ? '<div class="d-block" style="margin-top:0;padding-top:0;border-top:0"><h4>메모</h4><p>' + esc(s.memo) + '</p></div>' : '') +
+    (s.link.trim() ? '<div class="d-block"><h4>링크 · 위치</h4><p>' + (/^https?:\/\//i.test(s.link.trim()) ? '<a href="' + esc(s.link.trim()) + '" target="_blank" rel="noopener">' + esc(s.link.trim()) + '</a>' : esc(s.link)) + '</p></div>' : '') + '</section>' : '';
+  var actCard = '<section class="card"><div class="btn-col"><button type="button" class="btn btn-ghost btn-block share-btn" data-act="share-song" data-id="' + esc(s.id) + '">' + ICON.share + '이 곡 메모 공유하기</button>' +
+    '<button type="button" class="btn btn-danger-ghost btn-block" data-act="song-del" data-id="' + esc(s.id) + '">이 곡 삭제</button></div></section>';
+  return head + form + tpCard + metroCard + infoCard + actCard;
+}
+function renderSongs(){
+  if (state.songDetail) return renderSongDetail();
+  return renderSongsList();
+}
+
+/* ────────────────────────── 4) 리허설 · 피드백 화면 ────────────────────────── */
+function ensureRehSel(){
+  var all = loadServices().sort(serviceSortAsc);
+  if (!all.length){ state.rehSel = null; state.rehDraft = null; return; }
+  var exists = state.rehSel && all.some(function(s){ return s.id === state.rehSel; });
+  if (!exists){
+    var ns = nextService();
+    state.rehSel = ns ? ns.id : all[all.length - 1].id;
+    state.rehDraft = null;
+  }
+  if (!state.rehDraft){
+    var sv = all.filter(function(s){ return s.id === state.rehSel; })[0];
+    if (sv) state.rehDraft = { at: sv.rehearsal.at, memo: sv.rehearsal.memo, good: sv.rehearsal.good, improve: sv.rehearsal.improve };
+  }
+}
+function renderRehearsal(){
+  ensureRehSel();
+  var head = '<div class="vhead"><div><h2 class="vtitle">리허설 · 피드백</h2><p class="vsub">파트별 리허설 체크리스트와 리허설 메모, 예배 후 잘된 점·개선할 점을 예배마다 남겨 두세요.</p></div></div>';
+  var all = loadServices().sort(serviceSortAsc);
+  if (!all.length) return head + '<section class="card"><p class="empty" style="margin:2px 0 8px">아직 예배가 없어요. 콘티에서 예배를 먼저 만들면 리허설 체크리스트가 생깁니다.</p><div class="d-actions"><button type="button" class="btn btn-primary sm" data-act="svc-new">+ 새 예배 만들기</button></div></section>';
+  var tk = todayKey();
+  var ordered = all.filter(function(s){ return s.date >= tk; }).concat(all.filter(function(s){ return s.date < tk; }).sort(serviceSortDesc));
+  var chips = ordered.map(function(s){
+    var d = parseDk(s.date);
+    return '<button type="button" class="reh-chip' + (s.id === state.rehSel ? ' on' : '') + '" data-act="reh-pick" data-id="' + esc(s.id) + '">' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + WD_S[d.getDay()] + ' · ' + esc(s.kind) + (s.title ? ' · ' + esc(s.title) : '') + '</button>';
+  }).join('');
+  var sv = getService(state.rehSel);
+  if (!sv) return head + '<section class="card"><p class="empty">예배를 찾을 수 없어요.</p></section>';
+  var dr = state.rehDraft || { at: sv.rehearsal.at, memo: sv.rehearsal.memo, good: sv.rehearsal.good, improve: sv.rehearsal.improve };
+  var chk = checkCount(sv);
+  var pct = Math.round(chk / PARTS.length * 100);
+  var parts = PARTS.map(function(p){
+    var on = !!sv.rehearsal.checks[p];
+    return '<button type="button" class="part-btn' + (on ? ' on' : '') + '" data-act="reh-part" data-part="' + esc(p) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="pbox">' + (on ? ICON.check : '') + '</span><span class="pt">' + esc(p) + '</span></button>';
+  }).join('');
+  var card1 = '<section class="card"><div class="sh"><h2>' + esc(sv.kind) + ' · ' + esc(shortDate(sv.date)) + ' (' + WD_M[parseDk(sv.date).getDay()] + ') ' + esc(sv.time) + '</h2><span class="mini-count">' + chk + ' / ' + PARTS.length + ' 파트</span></div>' +
+    '<label class="field"><span>리허설 시간</span><input type="text" data-bind="reh.at" value="' + esc(dr.at) + '" placeholder="예: 12/26 (토) 19:30"></label>' +
+    '<div class="sh" style="margin-top:14px;margin-bottom:0"><h2 style="font-size:13px;letter-spacing:-.02em">파트별 체크리스트</h2></div>' +
+    '<div class="check-grid">' + parts + '</div>' +
+    '<div class="progbar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+    '<p class="hint">파트를 누르면 바로 체크됩니다. 체크 상태는 예배 콘티·홈 위젯에 바로 반영돼요.</p></section>';
+  var card2 = '<section class="card"><div class="sh"><h2>리허설 메모</h2></div>' +
+    '<textarea data-bind="reh.memo" rows="3" placeholder="예: 2절 앞 브릿지에서 인도 신호 · 드럼 필인 줄이기 · 건반 패드 톤">' + esc(dr.memo) + '</textarea>' +
+    '<div class="d-actions"><button type="button" class="btn btn-primary sm" data-act="reh-save">메모 · 피드백 저장</button>' +
+    '<button type="button" class="btn btn-ghost sm share-btn" data-act="share-reh" data-id="' + esc(sv.id) + '">' + ICON.share + '리허설 기록 공유</button></div></section>';
+  var card3 = '<section class="card"><div class="sh"><h2>예배 후 피드백</h2><span class="mini-count">' + (sv.rehearsal.good || sv.rehearsal.improve ? '저장됨' : '아직 없음') + '</span></div>' +
+    '<label class="field"><span>잘된 점</span><textarea data-bind="reh.good" rows="2" placeholder="예: 1곡 인도와 밴드 호흡이 좋았어요">' + esc(dr.good) + '</textarea></label>' +
+    '<label class="field"><span>개선할 점</span><textarea data-bind="reh.improve" rows="2" placeholder="예: 3곡 전주 시 반주 볼륨 조금 낮추기">' + esc(dr.improve) + '</textarea></label>' +
+    (sv.rehearsal.good.trim() ? '<div class="fb-block"><b>잘된 점</b><p>' + esc(sv.rehearsal.good) + '</p></div>' : '') +
+    (sv.rehearsal.improve.trim() ? '<div class="fb-block improve"><b>개선할 점</b><p>' + esc(sv.rehearsal.improve) + '</p></div>' : '') +
+    '<div class="d-actions"><button type="button" class="btn btn-primary sm" data-act="reh-save">피드백 저장</button></div></section>';
+  var pastFb = all.filter(function(s){ return s.id !== sv.id && (s.rehearsal.good.trim() || s.rehearsal.improve.trim()); }).sort(serviceSortDesc).slice(0, 3);
+  var fbCard = '';
+  if (pastFb.length){
+    fbCard = '<section class="card"><div class="sh"><h2>지난 피드백</h2><span class="mini-count">' + pastFb.length + '개</span></div>' +
+      pastFb.map(function(s){
+        return '<div class="d-block" style="margin-top:' + (s === pastFb[0] ? '0' : '10px') + ';padding-top:' + (s === pastFb[0] ? '0' : '10px') + ';border-top:' + (s === pastFb[0] ? '0' : '1px solid var(--line-2)') + '"><h4>' + esc(s.kind) + ' · ' + esc(shortDate(s.date)) + '</h4>' +
+          (s.rehearsal.good.trim() ? '<div class="fb-block"><b>잘된 점</b><p>' + esc(s.rehearsal.good) + '</p></div>' : '') +
+          (s.rehearsal.improve.trim() ? '<div class="fb-block improve"><b>개선할 점</b><p>' + esc(s.rehearsal.improve) + '</p></div>' : '') + '</div>';
+      }).join('') + '</section>';
+  }
+  return head + '<div class="reh-pick" role="tablist" aria-label="예배 선택">' + chips + '</div>' + card1 + card2 + card3 + fbCard;
+}
+
+/* ────────────────────────── 5) 봉사 로스터 화면 ────────────────────────── */
+function monthLabel(ym){ var p = ym.split('-'); return p[0] + '년 ' + (+p[1]) + '월'; }
+function shiftMonth(ym, n){ var p = ym.split('-'); var d = new Date(+p[0], +p[1] - 1 + n, 1, 12); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
+function rosterGroups(entries){
+  var groups = [];
+  entries.forEach(function(r){
+    var key = r.date + '|' + r.kind;
+    var g = null;
+    for (var i = 0; i < groups.length; i++) if (groups[i].key === key) { g = groups[i]; break; }
+    if (!g){ g = { key: key, date: r.date, kind: r.kind, list: [] }; groups.push(g); }
+    g.list.push(r);
+  });
+  return groups;
+}
+function rosterMonthSummary(entries){
+  var map = {};
+  entries.forEach(function(r){ map[r.name] = (map[r.name] || 0) + 1; });
+  return Object.keys(map).map(function(n){ return { name: n, count: map[n] }; }).sort(function(a, b){ return b.count - a.count || a.name.localeCompare(b.name, 'ko'); });
+}
+function renderRoster(){
+  var ym = state.rosterMonth; var entries = rosterOfMonth(ym);
+  var f = state.rosterForm;
+  var head = '<div class="vhead"><div><h2 class="vtitle">봉사 로스터</h2><p class="vsub">주일·수요·금요 예배별로 인도·보컬·악기·음향 담당자를 배치하고, 대타·변경 메모와 한 달 봉사 횟수를 정리하세요.</p></div></div>';
+  var navCard = '<section class="card"><div class="month-nav"><button type="button" class="icon-btn sm" data-act="roster-prev" aria-label="이전 달">‹</button>' +
+    '<b>' + monthLabel(ym) + '</b><button type="button" class="icon-btn sm" data-act="roster-next" aria-label="다음 달">›</button></div>' +
+    '<div class="d-actions"><button type="button" class="btn btn-ghost sm share-btn" data-act="share-roster-month">' + ICON.share + '이 달 순번표 공유</button>' +
+    '<button type="button" class="btn btn-ghost sm share-btn" data-act="share-roster-next">' + ICON.share + '다음 예배 봉사 공유</button></div></section>';
+  var formCard = '<section class="card form-card"><div class="sh"><h2>담당자 배치</h2><span class="mini-count">' + esc(shortDate(f.date) || '날짜') + ' · ' + esc(f.kind) + '</span></div>' +
+    '<div class="two"><label class="field"><span>날짜</span><input type="date" data-change="roster.date" value="' + esc(f.date) + '"></label>' +
+    '<label class="field"><span>이름</span><input type="text" data-bind="roster.name" value="' + esc(f.name) + '" placeholder="예: 김하늘"></label></div>' +
+    '<label class="field"><span>예배 구분</span><div class="chips-row" style="margin-top:2px">' + kindChipsHtml('roster-kind', f.kind) + '</div></label>' +
+    '<label class="field"><span>파트</span><div class="chips-row" style="margin-top:2px">' + roleChipsHtml('roster-role', f.role) + '</div></label>' +
+    '<label class="field"><span>대타 · 변경 메모 (선택)</span><input type="text" data-bind="roster.note" value="' + esc(f.note) + '" placeholder="예: 대타 · 은주 자매 대신 · 12/24 변경"></label>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary sm" data-act="roster-add">배정 추가</button></div></section>';
+  var groups = rosterGroups(entries);
+  var listHtml = '';
+  if (groups.length){
+    listHtml = groups.map(function(g){
+      var d = parseDk(g.date);
+      var roles = g.list.map(function(r){
+        return '<div class="rs-role"><span class="rn">' + esc(r.role) + '</span><span class="rname">' + esc(r.name) + (r.note ? '<span class="rmemo">' + esc(r.note) + '</span>' : '') + '</span>' +
+          '<button type="button" data-act="roster-del" data-id="' + esc(r.id) + '" aria-label="배정 삭제">×</button></div>';
+      }).join('');
+      return '<section class="card rs-card"><div class="rs-top"><span class="rs-date">' + (d.getMonth() + 1) + '.' + d.getDate() + ' <i>' + WD_S[d.getDay()] + ' · ' + esc(g.kind) + '</i></span>' +
+        '<span class="mini-count">' + g.list.length + '명' +
+        ' <button type="button" class="link" data-act="share-roster-day" data-date="' + esc(g.date) + '" data-kind="' + esc(g.kind) + '">공유</button></span></div>' +
+        '<div class="rs-roles">' + roles + '</div></section>';
+    }).join('');
+  } else {
+    listHtml = '<section class="card"><p class="empty" style="margin:2px 0">' + monthLabel(ym) + '에는 배정된 봉사가 없어요. 위에서 날짜·예배·파트·이름을 골라 첫 담당자를 배치해 보세요.</p></section>';
+  }
+  var summary = rosterMonthSummary(entries);
+  var maxCnt = summary.length ? summary[0].count : 1;
+  var sumHtml = summary.length
+    ? '<div class="sum-list">' + summary.map(function(x){
+        return '<div class="sum-row"><b>' + esc(x.name) + '</b><span class="sum-bar" aria-hidden="true"><i style="width:' + Math.round(x.count / maxCnt * 100) + '%"></i></span><span class="cnt">' + x.count + '회</span></div>';
+      }).join('') + '</div>'
+    : '<p class="empty" style="margin:2px 0">이 달의 봉사 집계가 아직 없어요.</p>';
+  var sumCard = '<section class="card"><div class="sh"><h2>이 달의 봉사 횟수</h2><span class="mini-count">' + summary.length + '명 · ' + entries.length + '회</span></div>' + sumHtml + '</section>';
+  return head + navCard + formCard + listHtml + sumCard;
+}
+
+/* ────────────────────────── 6) 설정 · 백업 화면 ────────────────────────── */
+function recordStats(){
+  var songs = loadSongs(); var sv = loadServices(); var rs = loadRoster();
+  var rehDone = 0, rehFull = 0;
+  sv.forEach(function(s){ var c = checkCount(s); rehDone += c; if (c > 0) rehFull++; });
+  var fb = sv.filter(function(s){ return s.rehearsal.good.trim() || s.rehearsal.improve.trim(); }).length;
+  var monthPrefix = todayKey().slice(0, 7);
+  return { songs: songs.length, services: sv.length, roster: rs.length, rosterMonth: rs.filter(function(r){ return r.date.slice(0, 7) === monthPrefix; }).length,
+    rehDone: rehDone, rehCheckedServices: rehFull, feedback: fb };
+}
+function renderSettings(){
+  var st = recordStats();
+  var head = '<div class="vhead"><div><h2 class="vtitle">설정 · 백업</h2><p class="vsub">테마, 기록 현황, 홈 화면 위젯, JSON 백업과 복원, 개인정보 안내.</p></div></div>';
+  var themeCard = '<section class="card"><div class="sh"><h2>테마</h2><span class="mini-count">' + (settings.theme === 'auto' ? '기기 설정 따름' : settings.theme === 'light' ? '라이트' : '다크') + '</span></div>' +
+    '<div class="seg"><button type="button" class="' + (settings.theme === 'auto' ? 'on' : '') + '" data-act="set-theme" data-theme="auto">자동</button><button type="button" class="' + (settings.theme === 'light' ? 'on' : '') + '" data-act="set-theme" data-theme="light">라이트</button><button type="button" class="' + (settings.theme === 'dark' ? 'on' : '') + '" data-act="set-theme" data-theme="dark">다크</button></div>' +
+    '<p class="hint">「교회 다이어리」 패밀리 톤에 찬양팀 전용 바이올렛 악센트를 더한 라이트·다크 테마입니다.</p></section>';
+  var statCard = '<section class="card"><div class="sh"><h2>기록 현황</h2><span class="mini-count">모두 이 기기 안에</span></div>' +
+    '<div class="quad"><div class="mini violet"><b>' + st.songs + '</b><span>등록한 곡</span></div><div class="mini amber"><b>' + st.services + '</b><span>예배 콘티</span></div><div class="mini teal"><b>' + st.rehDone + '</b><span>리허설 체크</span></div><div class="mini blue"><b>' + st.rosterMonth + '</b><span>이 달 봉사</span></div></div>' +
+    '<p class="hint">리허설 체크가 하나라도 있는 예배 ' + st.rehCheckedServices + '개 · 예배 후 피드백 ' + st.feedback + '개 · 전체 봉사 배정 ' + st.roster + '건 · 모든 기록은 이 기기의 저장소에만 보관됩니다.</p></section>';
+  var widgetCard = '<section class="card"><div class="sh"><h2>홈 화면 위젯 · 공유</h2></div><div class="btn-col">' +
+    '<button type="button" class="btn btn-ghost btn-block" data-act="widget-help">위젯 놓는 방법 보기 (안드로이드)</button>' +
+    '<button type="button" class="btn btn-ghost btn-block" data-act="widget-sync">위젯 지금 새로고침</button></div>' +
+    '<p class="hint">홈 화면 위젯 2종 — 「오늘의 예배」(4×2: 오늘 날짜, 다음 예배 D-day, 콘티 곡과 키·BPM, 리허설·봉사 현황)과 「예배 요약」(4×1: 다음 예배 이름·곡 수·예상 시간). 안드로이드 앱에서 홈 화면을 길게 누르고 「위젯 → 찬양팀 다이어리」를 고르세요. 콘티·로스터·리허설은 공유 버튼으로 카카오톡 등 메신저에 바로 보낼 수 있어요.</p></section>';
+  var backupCard = '<section class="card"><div class="sh"><h2>백업 · 복원</h2></div><div class="btn-col">' +
+    '<button type="button" class="btn btn-primary btn-block" data-act="export-json">JSON 파일로 내보내기</button>' +
+    '<button type="button" class="btn btn-ghost btn-block" data-act="import-json">JSON 백업 불러오기</button><input type="file" id="importFile" accept="application/json,.json" hidden>' +
+    '<button type="button" class="btn btn-ghost btn-block" data-act="copy-summary">전체 기록 요약 텍스트 복사</button></div>' +
+    '<p class="hint">폰을 바꾸거나 앱을 지우기 전에 꼭 내보내 두세요. 불러오기는 지금 기록을 백업 내용으로 바꾸며, 다른 앱의 백업 파일은 거부합니다. 백업에는 곡·콘티·리허설·봉사 로스터가 모두 들어 있습니다.</p></section>';
+  var infoCard = '<section class="card"><div class="sh"><h2>안내</h2></div><div class="btn-col">' +
+    '<a class="btn btn-ghost btn-block" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></div>' +
+    '<p class="hint">찬양팀 다이어리 v' + VERSION + ' · 100% 오프라인 · 광고 없음 · 회원가입 없음 · 서버 전송 없음 · 성경 본문·저작권 곡 가사 미수록(곡 메타데이터와 사용자가 적은 메모만) · 교회 다이어리 패밀리 라인업 3호</p></section>';
+  var resetCard = '<section class="card"><button type="button" class="btn btn-danger-ghost btn-block" data-act="reset-all">모든 기록 지우기</button><p class="hint">곡·예배 콘티·리허설 체크·피드백·봉사 로스터를 모두 지웁니다. 2단계 확인을 거치며 되돌릴 수 없어요.</p></section>';
+  return head + themeCard + statCard + widgetCard + backupCard + infoCard + resetCard;
+}
+
+/* ────────────────────────── 토스트 · 시트 ────────────────────────── */
+function toast(msg){
+  var t = $('#toast'); if (!t) return;
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.hidden = true; }, 2300);
+}
+function openSheet(html){ var s = $('#sheet'); if (!s) return; s.innerHTML = html; $('#sheetBack').hidden = false; }
+function closeSheet(){ $('#sheetBack').hidden = true; pendingConfirm = null; }
+function confirmSheet(title, text, okLabel, cb, danger){
+  pendingConfirm = cb;
+  openSheet('<div class="sheet-head"><h2>' + esc(title) + '</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+    '<p class="confirm-text">' + esc(text) + '</p>' +
+    '<div class="form-actions"><button type="button" class="btn ' + (danger ? 'btn-danger' : 'btn-primary') + '" data-act="confirm-ok">' + esc(okLabel) + '</button>' +
+    '<button type="button" class="btn btn-ghost" data-act="sheet-close">취소</button></div>');
+}
+
+/* ────────────────────────── 공유하기 (카카오톡 · 텍스트) ────────────────────────── */
+function legacyCopy(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch(e){}
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e){ return false; }
+}
+function copyText(text){
+  return new Promise(function(resolve){
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(legacyCopy(text)); });
+      } else resolve(legacyCopy(text));
+    } catch(e){ resolve(legacyCopy(text)); }
+  });
+}
+function openCopySheet(title, text){
+  openSheet('<div class="sheet-head"><h2>' + esc(title || '공유 내용') + '</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+    '<p class="hint" style="margin-top:0">이 브라우저에서는 자동 복사가 막혀 있어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 카카오톡에 붙여 넣어 주세요.</p>' +
+    '<textarea class="copy-area" id="copyArea" readonly>' + esc(text) + '</textarea>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="copy-select">전체 선택</button>' +
+    '<button type="button" class="btn btn-ghost" data-act="sheet-close">닫기</button></div>');
+}
+function shareText(title, text){
+  function fallback(){
+    return copyText(text).then(function(ok){
+      if (ok){ toast('공유 내용을 복사했어요. 카카오톡에 붙여 넣어 보내세요.'); return 'copy'; }
+      openCopySheet(title, text); return 'manual';
+    });
+  }
+  try {
+    var C = window.Capacitor;
+    if (C && typeof C.isNativePlatform === 'function' && C.isNativePlatform() && C.Plugins && C.Plugins.WorshipBridge && typeof C.Plugins.WorshipBridge.shareText === 'function'){
+      return Promise.resolve(C.Plugins.WorshipBridge.shareText({ title: title, text: text })).then(function(){ toast('공유 시트를 열었어요'); return 'native'; }, function(){ return fallback(); });
+    }
+  } catch(e){}
+  try {
+    if (navigator.share){
+      return navigator.share({ title: title, text: text }).then(function(){ return 'share'; }, function(err){ if (err && err.name === 'AbortError') return 'cancel'; return fallback(); });
+    }
+  } catch(e){}
+  return fallback();
+}
+function timeLabelOf(sv){ return shortDate(sv.date) + ' (' + WD_M[parseDk(sv.date).getDay()] + ') ' + sv.time; }
+function buildContiShareText(id){
+  var sv = getService(id); if (!sv) return '';
+  var L = ['🎵 ' + sv.kind + ' 예배 콘티', '━━━━━━━━━━━━━━', '🗓 ' + timeLabelOf(sv) + (sv.title ? ' · ' + sv.title : '')];
+  if (sv.leader) L.push('🙋 인도 · ' + sv.leader);
+  if (sv.rehearsal.at) L.push('🎧 리허설 · ' + sv.rehearsal.at);
+  L.push('');
+  sv.items.forEach(function(it, i){
+    var line = (i + 1) + '. [' + it.type + '] ' + (it.title || '(제목 없음)');
+    if (it.key) line += ' · Key ' + it.key;
+    if (it.bpm) line += ' · ' + it.bpm + ' BPM';
+    if (it.minutes) line += ' · ' + it.minutes + '분';
+    L.push(line);
+    if (it.note) L.push('   ↳ ' + it.note);
+  });
+  if (!sv.items.length) L.push('(아직 순서가 비어 있어요)');
+  if (sv.notes) L.push('', '📝 ' + sv.notes);
+  L.push('', '⏱ 총 ' + serviceSongCount(sv) + '곡 · 예상 ' + serviceTotalMinutes(sv) + '분');
+  return L.join('\n');
+}
+function buildTodayShareText(){
+  var ns = nextService(); var tk = todayKey(); var td = parseDk(tk);
+  var L = ['📅 오늘의 예배 요약 · ' + (td.getMonth() + 1) + '월 ' + td.getDate() + '일 ' + WD[td.getDay()]];
+  if (!ns){ L.push('', '다가오는 예배 콘티가 아직 없어요.'); return L.join('\n'); }
+  L.push('', '다음 예배 · ' + serviceLabel(ns) + ' · ' + timeLabelOf(ns) + ' · ' + ddayOf(ns.date).t);
+  if (ns.leader) L.push('인도 · ' + ns.leader);
+  if (ns.rehearsal.at) L.push('리허설 · ' + ns.rehearsal.at);
+  if (ns.items.length){
+    L.push('', '예배 순서');
+    ns.items.forEach(function(it, i){
+      var line = (i + 1) + '. [' + it.type + '] ' + (it.title || '(제목 없음)');
+      if (it.key) line += ' · Key ' + it.key;
+      if (it.bpm) line += ' · ' + it.bpm + ' BPM';
+      if (it.minutes) line += ' · ' + it.minutes + '분';
+      L.push(line);
+    });
+  }
+  var rs = loadRoster().filter(function(r){ return r.date === ns.date && r.kind === ns.kind; });
+  if (rs.length){
+    L.push('', '봉사 배정 ' + rs.length + '명');
+    rs.forEach(function(r){ L.push('· ' + r.role + ' ' + r.name + (r.note ? ' (' + r.note + ')' : '')); });
+  }
+  L.push('', '⏱ 총 ' + serviceSongCount(ns) + '곡 · 예상 ' + serviceTotalMinutes(ns) + '분 · 리허설 체크 ' + checkCount(ns) + '/' + PARTS.length);
+  return L.join('\n');
+}
+function buildRehearsalShareText(id){
+  var sv = getService(id); if (!sv) return '';
+  var r = sv.rehearsal;
+  var done = PARTS.filter(function(p){ return r.checks[p]; });
+  var todo = PARTS.filter(function(p){ return !r.checks[p]; });
+  var L = ['🎧 리허설 기록 · ' + sv.kind + ' (' + timeLabelOf(sv) + ')', '━━━━━━━━━━━━━━'];
+  L.push('리허설 시간 · ' + (r.at.trim() || '미정'));
+  L.push('파트 체크 ' + done.length + '/' + PARTS.length + (done.length ? ' — ' + done.join(', ') + ' 완료' : ''));
+  if (todo.length) L.push('남은 파트 · ' + todo.join(', '));
+  if (r.memo.trim()) L.push('', '✍ 리허설 메모', r.memo.trim());
+  if (r.good.trim()) L.push('', '👍 잘된 점', r.good.trim());
+  if (r.improve.trim()) L.push('', '🛠 개선할 점', r.improve.trim());
+  return L.join('\n');
+}
+function buildSongShareText(id, shift){
+  var s = getSong(id); if (!s) return '';
+  shift = shift || 0;
+  var shownKey = songDisplayKey(s, shift);
+  var flat = flatModeFor(shownKey);
+  var L = ['🎼 곡 메모 · ' + s.title + (s.artist ? ' (' + s.artist + ')' : ''), '━━━━━━━━━━━━━━'];
+  L.push('Key ' + (shownKey || '–') + (s.origKey && s.origKey !== shownKey ? ' (원키 ' + s.origKey + ')' : '') + ' · ' + (s.bpm ? s.bpm + ' BPM · ' : '') + s.meter);
+  if (shift) L.push('※ 인도키 ' + songKeyOf(s) + '에서 ' + (shift > 0 ? '+' : '') + shift + ' 반음 이조');
+  var chords = transposeText(s.chords, shift, flat);
+  if (chords.trim()) L.push('', chords.trim());
+  if (s.memo.trim()) L.push('', '메모 · ' + s.memo.trim());
+  if (s.link.trim()) L.push('링크 · ' + s.link.trim());
+  return L.join('\n');
+}
+function rosterByRole(list){
+  var out = [];
+  ROLES.forEach(function(role){
+    var names = list.filter(function(r){ return r.role === role; }).map(function(r){ return r.name + (r.note ? ' (' + r.note + ')' : ''); });
+    if (names.length) out.push([role, names.join(', ')]);
+  });
+  return out;
+}
+function buildRosterDayShareText(date, kind){
+  var list = loadRoster().filter(function(r){ return r.date === date && r.kind === kind; });
+  var d = parseDk(date);
+  var L = ['👥 봉사 순번표 · ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD_M[d.getDay()] + ') · ' + kind, '━━━━━━━━━━━━━━'];
+  if (!list.length) L.push('아직 배정된 담당자가 없어요.');
+  rosterByRole(list).forEach(function(x){ L.push('· ' + x[0] + ' — ' + x[1]); });
+  var svc = loadServices().filter(function(s){ return s.date === date && s.kind === kind; })[0];
+  if (svc && svc.time) L.push('', '🕚 예배 시간 · ' + svc.time);
+  return L.join('\n');
+}
+function buildRosterMonthShareText(ym){
+  var entries = rosterOfMonth(ym);
+  var L = ['👥 ' + monthLabel(ym) + ' 봉사 순번표', '━━━━━━━━━━━━━━'];
+  if (!entries.length) L.push('이 달에는 배정된 봉사가 없어요.');
+  rosterGroups(entries).forEach(function(g){
+    var d = parseDk(g.date);
+    L.push('', '📅 ' + (d.getMonth() + 1) + '.' + d.getDate() + ' (' + WD_S[d.getDay()] + ') ' + g.kind);
+    rosterByRole(g.list).forEach(function(x){ L.push('· ' + x[0] + ' — ' + x[1]); });
+  });
+  var sum = rosterMonthSummary(entries);
+  if (sum.length){ L.push('', '📊 이 달 봉사 횟수'); L.push(sum.map(function(x){ return x.name + ' ' + x.count + '회'; }).join(' · ')); }
+  return L.join('\n');
+}
+function buildSummaryText(){
+  var st = recordStats(); var tk = todayKey();
+  var L = ['[찬양팀 다이어리 기록 요약] ' + dotDate(tk),
+    '· 등록한 곡 ' + st.songs + '곡',
+    '· 예배 콘티 ' + st.services + '개 (다가오는 예배 ' + upcomingServices().length + '개)',
+    '· 리허설 체크 ' + st.rehDone + '개 · 피드백 ' + st.feedback + '개',
+    '· 봉사 배정 ' + st.roster + '건 (이 달 ' + st.rosterMonth + '건)'];
+  var songs = sortSongs(loadSongs());
+  if (songs.length){ L.push('', '곡 라이브러리'); songs.forEach(function(s){ var k = songKeyOf(s); L.push('- ' + s.title + (k ? ' (' + k : '') + (k && s.bpm ? ', ' + s.bpm + ' BPM)' : (k ? ')' : '')) + (s.artist ? ' · ' + s.artist : '')); }); }
+  var svs = loadServices().sort(serviceSortDesc).slice(0, 8);
+  if (svs.length){ L.push('', '예배 콘티'); svs.forEach(function(s){ L.push('- ' + dotDate(s.date) + ' ' + serviceLabel(s) + ' · 곡 ' + serviceSongCount(s) + ' · ' + serviceTotalMinutes(s) + '분 · 리허설 ' + checkCount(s) + '/' + PARTS.length); }); }
+  var rs = rosterOfMonth(tk.slice(0, 7));
+  if (rs.length){ L.push('', '이 달 봉사 로스터'); rosterGroups(rs).forEach(function(g){ L.push('- ' + dotDate(g.date) + ' ' + g.kind + ' · ' + rosterByRole(g.list).map(function(x){ return x[0] + ' ' + x[1]; }).join(' / ')); }); }
+  return L.join('\n');
+}
+
+/* ────────────────────────── 입력 · 변경 처리 ────────────────────────── */
+function onBindInput(el){
+  var bind = el.dataset.bind; if (!bind) return;
+  if (bind === 'song.query'){ state.songQuery = el.value; renderTabKeepFocus(); }
+  else if (bind.indexOf('song.') === 0){ if (state.songForm) state.songForm[bind.slice(5)] = el.value; }
+  else if (bind.indexOf('svc.') === 0){ if (state.svcForm) state.svcForm[bind.slice(4)] = el.value; }
+  else if (bind === 'add.title'){ state.addItem.title = el.value; }
+  else if (bind === 'add.note'){ state.addItem.note = el.value; }
+  else if (bind.indexOf('reh.') === 0){ if (state.rehDraft) state.rehDraft[bind.slice(4)] = el.value; }
+  else if (bind === 'roster.name'){ state.rosterForm.name = el.value; }
+  else if (bind === 'roster.note'){ state.rosterForm.note = el.value; }
+}
+function onChangeEl(el){
+  var ch = el.dataset.change; if (!ch) return;
+  if (ch === 'svc.date'){ if (state.svcForm && validDate(el.value)) state.svcForm.date = el.value; }
+  else if (ch === 'svc.time'){ if (state.svcForm && /^\d{1,2}:\d{2}$/.test(el.value || '')) state.svcForm.time = el.value; }
+  else if (ch === 'song.origKey'){ if (state.songForm) state.songForm.origKey = validKey(el.value) ? el.value : ''; }
+  else if (ch === 'song.perfKey'){ if (state.songForm) state.songForm.perfKey = validKey(el.value) ? el.value : ''; }
+  else if (ch === 'song.bpm'){ if (state.songForm) state.songForm.bpm = clampInt(el.value, 0, 300); }
+  else if (ch === 'song.meter'){ if (state.songForm) state.songForm.meter = METERS.indexOf(el.value) >= 0 ? el.value : '4/4'; }
+  else if (ch === 'add.song'){
+    state.addItem.songId = el.value || '';
+    if (state.addItem.songId){
+      var sg = getSong(state.addItem.songId);
+      if (sg){ state.addItem.title = sg.title; if (!toInt(state.addItem.minutes, 0)) state.addItem.minutes = DEFAULT_MIN['찬양']; }
+      renderTabKeepScroll();
+    }
+  }
+  else if (ch === 'add.minutes'){ state.addItem.minutes = clampInt(el.value, 0, 600); el.value = state.addItem.minutes; }
+  else if (ch === 'roster.date'){ if (validDate(el.value)) state.rosterForm.date = el.value; }
+  else if (ch === 'metro.meter'){
+    if (state.metro){ state.metro.meter = METERS.indexOf(el.value) >= 0 ? el.value : '4/4'; }
+    if (metro.on){ metroRestart(); }
+    renderTabKeepScroll();
+  }
+}
+
+/* ────────────────────────── 메트로놈 (Web Audio) ────────────────────────── */
+var metro = { ctx: null, timer: null, on: false, beat: 0 };
+function metroBeats(){ return toInt(String((state.metro && state.metro.meter) || '4/4').split('/')[0], 4); }
+function metroClick(accent){
+  var ctx = metro.ctx; if (!ctx) return;
+  var o = ctx.createOscillator(); var g = ctx.createGain();
+  o.type = 'square'; o.frequency.value = accent ? 1320 : 880;
+  var t = ctx.currentTime;
+  try {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(accent ? 0.45 : 0.28, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+  } catch(e){ g.gain.value = 0.25; }
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + 0.07);
+}
+function metroVisual(beat){
+  $$('#metroDots .metro-dot').forEach(function(d){ d.classList.toggle('on', +d.dataset.beat === beat); });
+}
+function metroTick(){
+  var beats = metroBeats();
+  var b = metro.beat % beats;
+  try { metroClick(b === 0); } catch(e){}
+  metroVisual(b);
+  metro.beat++;
+}
+function metroStart(){
+  var m = state.metro || (state.metro = { bpm: 72, meter: '4/4' });
+  m.bpm = clampInt(m.bpm, 30, 240);
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!metro.ctx && AC) metro.ctx = new AC();
+    if (metro.ctx && metro.ctx.state === 'suspended' && metro.ctx.resume) metro.ctx.resume();
+  } catch(e){}
+  metro.on = true; state.metroOn = true; metro.beat = 0;
+  clearInterval(metro.timer);
+  metroTick();
+  metro.timer = setInterval(metroTick, Math.round(60000 / m.bpm));
+  renderTabKeepScroll();
+  toast('메트로놈 ' + m.bpm + ' BPM 시작');
+}
+function metroStop(){
+  metro.on = false; state.metroOn = false;
+  clearInterval(metro.timer); metro.timer = null;
+  $$('#metroDots .metro-dot').forEach(function(d){ d.classList.remove('on'); });
+}
+function metroRestart(){
+  var m = state.metro; if (!m) return;
+  if (metro.on){
+    clearInterval(metro.timer); metro.beat = 0; metroTick();
+    metro.timer = setInterval(metroTick, Math.round(60000 / clampInt(m.bpm, 30, 240)));
+  }
+}
+function bumpMetroBpm(delta){
+  if (!state.metro) state.metro = { bpm: 72, meter: '4/4' };
+  state.metro.bpm = clampInt(toInt(state.metro.bpm, 72) + delta, 30, 240);
+  if (metro.on) metroRestart();
+  renderTabKeepScroll();
+}
+
+/* ────────────────────────── 백업 · 복원 ────────────────────────── */
+function snapshotRaw(){ var o = {}; allStorageKeys().forEach(function(k){ o[k.slice(K.length)] = getRaw(k.slice(K.length)); }); return o; }
+function restoreRaw(o){
+  var keep = ['settings'];
+  allStorageKeys().forEach(function(k){ var name = k.slice(K.length); if (!(name in o) && keep.indexOf(name) < 0) delRaw(name); });
+  Object.keys(o).forEach(function(name){ if (o[name] == null) delRaw(name); else setRaw(name, o[name]); });
+}
+function buildBackupObj(){
+  return { app: 'worship-team', name: '찬양팀 다이어리', version: VERSION, exportedAt: new Date().toISOString(),
+    data: { songs: loadSongs(), services: loadServices(), roster: loadRoster(), settings: loadSettings() } };
+}
+function blobDownload(fn, content){
+  try {
+    var blob = new Blob([content], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = fn;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 1500);
+    toast('백업 파일을 저장했어요');
+  } catch(e){ toast('백업 저장에 실패했어요'); }
+}
+function exportBackup(){
+  var content = JSON.stringify(buildBackupObj(), null, 2);
+  var fn = 'worship-team-backup-' + todayKey().replace(/-/g, '') + '.json';
+  try {
+    var C = window.Capacitor;
+    if (C && typeof C.isNativePlatform === 'function' && C.isNativePlatform() && C.Plugins && C.Plugins.WorshipBridge && typeof C.Plugins.WorshipBridge.saveBackup === 'function'){
+      Promise.resolve(C.Plugins.WorshipBridge.saveBackup({ filename: fn, content: content })).then(function(res){ toast('백업 저장: ' + ((res && res.path) || fn)); }, function(){ blobDownload(fn, content); });
+      return;
+    }
+  } catch(e){}
+  blobDownload(fn, content);
+}
+function applyBackup(obj){
+  if (!obj || typeof obj !== 'object' || obj.app !== 'worship-team') return { ok: false, msg: '찬양팀 다이어리 백업 파일이 아니에요 — 다른 앱의 백업은 불러오지 않습니다' };
+  var d = obj.data;
+  if (!d || typeof d !== 'object') return { ok: false, msg: '백업 파일에 데이터가 없어요' };
+  if (!Array.isArray(d.songs) || !Array.isArray(d.services) || !Array.isArray(d.roster)) return { ok: false, msg: '백업 파일 형식이 올바르지 않아요' };
+  var prev = snapshotRaw();
+  try {
+    var songs = d.songs.filter(function(x){ return x && typeof x === 'object' && String(x.title || '').trim(); }).map(normSong);
+    var services = d.services.filter(function(x){ return x && typeof x === 'object'; }).map(normService);
+    var roster = d.roster.filter(function(x){ return x && typeof x === 'object' && String(x.name || '').trim(); }).map(normRosterEntry);
+    if (!setRaw('songs', JSON.stringify(songs)) || !setRaw('services', JSON.stringify(services)) || !setRaw('roster', JSON.stringify(roster))) throw new Error('storage');
+    if (d.settings && (d.settings.theme === 'light' || d.settings.theme === 'dark' || d.settings.theme === 'auto')) saveJSON('settings', { theme: d.settings.theme });
+    else saveJSON('settings', { theme: 'auto' });
+    delRaw('widgetPayload');
+    return { ok: true, songs: songs.length, services: services.length, roster: roster.length };
+  } catch(e){
+    try { restoreRaw(prev); } catch(e2){}
+    return { ok: false, msg: '백업을 불러오지 못했어요 — 기존 기록은 그대로예요' };
+  }
+}
+function handleImportFile(input){
+  var f = input.files && input.files[0]; if (!f) return;
+  if (f.size > 5 * 1024 * 1024){ toast('백업 파일이 너무 커요 (5MB 이하)'); input.value = ''; return; }
+  var reader = new FileReader();
+  reader.onload = function(){
+    var obj;
+    try { obj = JSON.parse(String(reader.result || '')); } catch(e){ toast('JSON 파일을 읽지 못했어요'); input.value = ''; return; }
+    var res = applyBackup(obj);
+    input.value = '';
+    if (!res.ok){ toast(res.msg); return; }
+    settings = loadSettings();
+    state.songForm = null; state.songOrig = null; state.songDetail = null; state.svcForm = null; state.svcOrig = null;
+    state.contiSel = null; state.rehSel = null; state.rehDraft = null; state.addItem = { type: '찬양', songId: '', title: '', minutes: 5, note: '' };
+    metroStop();
+    applyTheme(); closeSheet(); renderAll(); scheduleWidgetSync();
+    toast('백업을 불러왔어요 (곡 ' + res.songs + ' · 콘티 ' + res.services + ' · 봉사 ' + res.roster + ')');
+  };
+  reader.onerror = function(){ toast('백업 파일을 읽지 못했어요'); input.value = ''; };
+  reader.readAsText(f);
+}
+
+/* ────────────────────────── 동작: 곡 · 콘티 · 리허설 · 로스터 ────────────────────────── */
+function saveSvcForm(){
+  var f = state.svcForm; if (!f) return;
+  if (!validDate(f.date)){ toast('날짜를 골라 주세요'); return; }
+  var list = loadServices();
+  if (state.svcOrig){
+    var ok = false;
+    for (var i = 0; i < list.length; i++){
+      if (list[i].id === state.svcOrig){
+        list[i].date = f.date; list[i].time = f.time || '11:00'; list[i].kind = f.kind;
+        list[i].title = String(f.title || '').trim(); list[i].leader = String(f.leader || '').trim(); list[i].notes = String(f.notes || '');
+        list[i].updatedAt = Date.now(); ok = true;
+      }
+    }
+    if (!ok){ toast('예배를 찾을 수 없어요'); state.svcForm = null; state.svcOrig = null; return; }
+    saveServices(list); state.svcForm = null; state.svcOrig = null;
+    toast('예배 정보를 수정했어요'); renderTabKeepScroll();
+  } else {
+    var sv = normService({ id: uid('sv'), date: f.date, time: f.time, kind: f.kind, title: f.title, leader: f.leader, notes: f.notes });
+    list.push(sv); saveServices(list);
+    state.svcForm = null; state.svcOrig = null; state.contiSel = sv.id;
+    state.addItem = { type: '찬양', songId: '', title: '', minutes: 5, note: '' };
+    toast('예배를 만들었어요 — 순서를 추가해 보세요');
+    renderAll(); window.scrollTo(0, 0);
+  }
+}
+function editSvc(id){
+  var sv = getService(id); if (!sv) return;
+  state.svcOrig = sv.id;
+  state.svcForm = { date: sv.date, time: sv.time, kind: sv.kind, title: sv.title, leader: sv.leader, notes: sv.notes };
+  renderTabKeepScroll(); window.scrollTo(0, 0);
+}
+function deleteSvcConfirm(id){
+  var sv = getService(id); if (!sv) return;
+  confirmSheet('예배 지우기', sv.kind + ' · ' + prettyDate(sv.date) + ' (' + sv.time + ') 콘티와 순서·리허설 기록을 지웁니다. 이 예배의 봉사 로스터 배정은 따로 남아 있어요. 되돌릴 수 없어요.', '지우기', function(){
+    var list = loadServices().filter(function(s){ return s.id !== id; });
+    saveServices(list);
+    if (state.contiSel === id) state.contiSel = null;
+    if (state.rehSel === id){ state.rehSel = null; state.rehDraft = null; }
+    closeSheet(); renderAll(); toast('예배를 지웠어요');
+  }, true);
+}
+function addItemFromForm(){
+  if (!state.contiSel){ toast('예배를 먼저 골라 주세요'); return; }
+  var list = loadServices(); var sv = null;
+  for (var i = 0; i < list.length; i++) if (list[i].id === state.contiSel) sv = list[i];
+  if (!sv){ toast('예배를 찾을 수 없어요'); return; }
+  var a = state.addItem;
+  var it = { id: uid('it'), type: a.type, songId: '', title: String(a.title || '').trim(), key: '', bpm: 0,
+    minutes: clampInt(a.minutes, 0, 600), note: String(a.note || '').trim() };
+  if (a.type === '찬양' && a.songId){
+    var sg = getSong(a.songId);
+    if (sg){ it.songId = sg.id; it.title = sg.title; it.key = songKeyOf(sg); it.bpm = sg.bpm || 0; }
+  }
+  if (!it.title){ toast(a.type === '찬양' ? '곡을 고르거나 제목을 적어 주세요' : '순서 제목을 적어 주세요'); return; }
+  if (!it.minutes) it.minutes = DEFAULT_MIN[it.type] || 2;
+  sv.items.push(normItem(it)); sv.updatedAt = Date.now();
+  saveServices(list);
+  state.addItem = { type: a.type, songId: '', title: '', minutes: DEFAULT_MIN[a.type] || 5, note: '' };
+  toast('순서에 추가했어요'); renderTabKeepScroll();
+}
+function moveItem(id, dir){
+  var list = loadServices(); var sv = null;
+  for (var i = 0; i < list.length; i++) if (list[i].id === state.contiSel) sv = list[i];
+  if (!sv) return;
+  var idx = -1;
+  for (var j = 0; j < sv.items.length; j++) if (sv.items[j].id === id) idx = j;
+  var swap = idx + dir;
+  if (idx < 0 || swap < 0 || swap >= sv.items.length) return;
+  var tmp = sv.items[idx]; sv.items[idx] = sv.items[swap]; sv.items[swap] = tmp;
+  sv.updatedAt = Date.now();
+  saveServices(list); renderTabKeepScroll();
+}
+function deleteItemConfirm(id){
+  var list = loadServices(); var sv = null;
+  for (var i = 0; i < list.length; i++) if (list[i].id === state.contiSel) sv = list[i];
+  if (!sv) return;
+  var before = sv.items.length;
+  sv.items = sv.items.filter(function(it){ return it.id !== id; });
+  if (sv.items.length === before) return;
+  sv.updatedAt = Date.now();
+  saveServices(list); toast('순서에서 지웠어요'); renderTabKeepScroll();
+}
+function saveSongForm(){
+  var f = state.songForm; if (!f) return;
+  var title = String(f.title || '').trim();
+  if (!title){ toast('곡 제목을 적어 주세요'); return; }
+  var list = loadSongs();
+  if (state.songOrig){
+    var ok = false;
+    for (var i = 0; i < list.length; i++){
+      if (list[i].id === state.songOrig){
+        var cur = list[i];
+        cur.title = title; cur.artist = String(f.artist || '').trim();
+        cur.origKey = validKey(f.origKey) ? f.origKey : ''; cur.perfKey = validKey(f.perfKey) ? f.perfKey : '';
+        cur.bpm = clampInt(f.bpm, 0, 300); cur.meter = METERS.indexOf(f.meter) >= 0 ? f.meter : '4/4';
+        cur.chords = String(f.chords || ''); cur.memo = String(f.memo || ''); cur.link = String(f.link || '').trim();
+        cur.updatedAt = Date.now(); ok = true;
+      }
+    }
+    if (!ok){ toast('곡을 찾을 수 없어요'); state.songForm = null; state.songOrig = null; return; }
+    saveSongs(list);
+    var id = state.songOrig;
+    state.songForm = null; state.songOrig = null; state.songDetail = { id: id, shift: 0 };
+    var edited = null; for (var k = 0; k < list.length; k++) if (list[k].id === id) edited = list[k];
+    if (edited) state.metro = { bpm: edited.bpm || 72, meter: edited.meter || '4/4' };
+    toast('곡 정보를 수정했어요'); renderTabKeepScroll();
+  } else {
+    var sg = normSong({ id: uid('sg'), title: title, artist: f.artist, origKey: f.origKey, perfKey: f.perfKey, bpm: f.bpm, meter: f.meter, chords: f.chords, memo: f.memo, link: f.link });
+    list.push(sg); saveSongs(list);
+    state.songForm = null; state.songOrig = null; state.songDetail = { id: sg.id, shift: 0 };
+    state.metro = { bpm: sg.bpm || 72, meter: sg.meter || '4/4' };
+    toast('곡을 저장했어요'); renderTabKeepScroll();
+  }
+}
+function deleteSongConfirm(id){
+  var s = getSong(id); if (!s) return;
+  confirmSheet('곡 삭제', '「' + s.title + '」을(를) 곡 라이브러리에서 지웁니다. 이미 예배 콘티에 넣은 순서는 그대로 남아 있어요. 되돌릴 수 없어요.', '지우기', function(){
+    saveSongs(loadSongs().filter(function(x){ return x.id !== id; }));
+    if (state.songDetail && state.songDetail.id === id){ state.songDetail = null; if (metro.on) metroStop(); }
+    closeSheet(); renderAll(); toast('곡을 지웠어요');
+  }, true);
+}
+function applyTranspose(){
+  var sd = state.songDetail; if (!sd || !sd.shift) return;
+  var s = getSong(sd.id); if (!s) return;
+  var baseKey = songKeyOf(s);
+  if (!baseKey){ toast('인도키가 없어 저장할 수 없어요 — 먼저 곡 수정에서 인도키를 골라 주세요'); return; }
+  var newKey = transposedKeyName(baseKey, sd.shift);
+  var flat = flatModeFor(newKey);
+  var list = loadSongs();
+  for (var i = 0; i < list.length; i++){
+    if (list[i].id === sd.id){
+      list[i].perfKey = newKey;
+      list[i].chords = transposeText(list[i].chords, sd.shift, flat);
+      list[i].updatedAt = Date.now();
+    }
+  }
+  saveSongs(list); sd.shift = 0;
+  toast('인도키를 ' + newKey + '(으)로 저장했어요 — 코드 진행도 새 키로 옮겼어요');
+  renderTabKeepScroll();
+}
+function toggleRehPart(part){
+  if (PARTS.indexOf(part) < 0 || !state.rehSel) return;
+  var list = loadServices();
+  for (var i = 0; i < list.length; i++){
+    if (list[i].id === state.rehSel){
+      list[i].rehearsal.checks[part] = !list[i].rehearsal.checks[part];
+      list[i].updatedAt = Date.now(); break;
+    }
+  }
+  saveServices(list); renderTabKeepScroll();
+}
+function saveRehDraft(){
+  if (!state.rehSel || !state.rehDraft) return;
+  var list = loadServices(); var ok = false;
+  for (var i = 0; i < list.length; i++){
+    if (list[i].id === state.rehSel){
+      var r = list[i].rehearsal;
+      r.at = String(state.rehDraft.at || '').trim();
+      r.memo = String(state.rehDraft.memo || '');
+      r.good = String(state.rehDraft.good || '');
+      r.improve = String(state.rehDraft.improve || '');
+      list[i].updatedAt = Date.now(); ok = true;
+    }
+  }
+  if (!ok) return;
+  saveServices(list);
+  toast('리허설 메모와 피드백을 저장했어요'); renderTabKeepScroll();
+}
+function rosterAddFromForm(){
+  var f = state.rosterForm;
+  var name = String(f.name || '').trim();
+  if (!validDate(f.date)){ toast('날짜를 골라 주세요'); return; }
+  if (!name){ toast('이름을 적어 주세요'); return; }
+  var list = loadRoster();
+  list.push(normRosterEntry({ id: uid('rs'), date: f.date, kind: f.kind, role: f.role, name: name, note: f.note }));
+  saveRoster(list);
+  state.rosterMonth = f.date.slice(0, 7);
+  state.rosterForm.name = ''; state.rosterForm.note = '';
+  toast(name + ' 님을 ' + f.kind + ' ' + f.role + '(으)로 배치했어요');
+  renderTabKeepScroll();
+}
+function deleteRosterConfirm(id){
+  var r = loadRoster().filter(function(x){ return x.id === id; })[0]; if (!r) return;
+  confirmSheet('배정 삭제', r.date.replace(/-/g, '.') + ' ' + r.kind + ' · ' + r.role + ' ' + r.name + ' 배정을 지울까요?', '지우기', function(){
+    saveRoster(loadRoster().filter(function(x){ return x.id !== id; }));
+    closeSheet(); renderTabKeepScroll(); toast('배정을 지웠어요');
+  }, true);
+}
+function resetRecords(){
+  confirmSheet('모든 기록 지우기 (1/2)', '곡 라이브러리, 예배 콘티와 순서, 리허설 체크·메모·피드백, 봉사 로스터를 모두 지웁니다. 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 내보내 주세요.', '다음 단계', function(){
+    confirmSheet('모든 기록 지우기 (2/2)', '정말로 모든 찬양팀 기록을 지울까요? 이 작업은 되돌릴 수 없습니다.', '모두 지우기', function(){
+      ['songs', 'services', 'roster', 'widgetPayload'].forEach(function(k){ delRaw(k); });
+      state.songForm = null; state.songOrig = null; state.songDetail = null; state.svcForm = null; state.svcOrig = null;
+      state.contiSel = null; state.rehSel = null; state.rehDraft = null;
+      state.addItem = { type: '찬양', songId: '', title: '', minutes: 5, note: '' };
+      state.songQuery = ''; state.songKeyFilter = 'all'; state.showAllPast = false;
+      state.rosterForm = { date: nextSundayKey(), kind: '주일 2부', role: '인도', name: '', note: '' };
+      if (metro.on) metroStop();
+      state.rosterMonth = todayKey().slice(0, 7);
+      closeSheet(); renderAll(); scheduleWidgetSync(); toast('모든 기록을 지웠어요');
+    }, true);
+  }, true);
+}
+
+/* ────────────────────────── 동작 분기 ────────────────────────── */
+function handleAct(act, el){
+  switch (act){
+    case 'tab': {
+      var t = el.dataset.tab;
+      if (state.tab === 'songs' && t !== 'songs'){ if (metro.on) metroStop(); state.songDetail = null; state.songForm = null; state.songOrig = null; }
+      state.tab = t; renderAll(); window.scrollTo(0, 0); break;
+    }
+    case 'theme': cycleTheme(); break;
+    case 'sheet-close': closeSheet(); break;
+    case 'confirm-ok': { var cb = pendingConfirm; pendingConfirm = null; $('#sheetBack').hidden = true; if (cb) cb(); break; }
+
+    case 'conti-open': {
+      if (metro.on) metroStop();
+      state.tab = 'conti'; state.contiSel = el.dataset.id; state.svcForm = null; state.svcOrig = null;
+      state.addItem = { type: '찬양', songId: '', title: '', minutes: 5, note: '' };
+      renderAll(); window.scrollTo(0, 0); break;
+    }
+    case 'conti-back': state.contiSel = null; state.svcForm = null; state.svcOrig = null; renderAll(); window.scrollTo(0, 0); break;
+    case 'conti-toggle-past': state.showAllPast = !state.showAllPast; renderTabKeepScroll(); break;
+    case 'svc-new': state.tab = 'conti'; state.contiSel = null; state.svcOrig = null;
+      state.svcForm = { date: nextSundayKey(), time: '11:00', kind: '주일 2부', title: '', leader: '', notes: '' };
+      renderAll(); window.scrollTo(0, 0); break;
+    case 'svc-cancel': state.svcForm = null; state.svcOrig = null; renderTabKeepScroll(); break;
+    case 'svc-kind': if (state.svcForm){ state.svcForm.kind = el.dataset.kind; renderTabKeepScroll(); } break;
+    case 'svc-save': saveSvcForm(); break;
+    case 'svc-edit': editSvc(el.dataset.id); break;
+    case 'svc-del': deleteSvcConfirm(el.dataset.id); break;
+    case 'add-type': {
+      var nt = el.dataset.type;
+      if (ITEM_TYPES.indexOf(nt) < 0) break;
+      state.addItem.type = nt;
+      state.addItem.minutes = DEFAULT_MIN[nt] || 5;
+      if (nt !== '찬양') state.addItem.songId = '';
+      renderTabKeepScroll(); break;
+    }
+    case 'item-add': addItemFromForm(); break;
+    case 'item-up': moveItem(el.dataset.id, -1); break;
+    case 'item-down': moveItem(el.dataset.id, 1); break;
+    case 'item-del': deleteItemConfirm(el.dataset.id); break;
+
+    case 'song-new': {
+      if (metro.on) metroStop();
+      state.tab = 'songs'; state.songDetail = null; state.songOrig = null;
+      state.songForm = { title: '', artist: '', origKey: '', perfKey: '', bpm: 72, meter: '4/4', chords: '', memo: '', link: '' };
+      renderAll(); window.scrollTo(0, 0); break;
+    }
+    case 'song-cancel': state.songForm = null; state.songOrig = null; renderTabKeepScroll(); break;
+    case 'song-save': saveSongForm(); break;
+    case 'song-open': {
+      var sg = getSong(el.dataset.id);
+      if (!sg){ toast('곡을 찾을 수 없어요'); break; }
+      if (metro.on) metroStop();
+      state.tab = 'songs'; state.songDetail = { id: sg.id, shift: 0 }; state.songForm = null; state.songOrig = null;
+      state.metro = { bpm: sg.bpm || 72, meter: sg.meter || '4/4' }; state.metroOn = false;
+      renderAll(); window.scrollTo(0, 0); break;
+    }
+    case 'song-back': if (metro.on) metroStop(); state.songDetail = null; state.songForm = null; state.songOrig = null; renderAll(); window.scrollTo(0, 0); break;
+    case 'song-edit': {
+      var se = getSong(el.dataset.id); if (!se) break;
+      state.songOrig = se.id;
+      state.songForm = { title: se.title, artist: se.artist, origKey: se.origKey, perfKey: se.perfKey, bpm: se.bpm, meter: se.meter, chords: se.chords, memo: se.memo, link: se.link };
+      renderTabKeepScroll(); window.scrollTo(0, 0); break;
+    }
+    case 'song-del': deleteSongConfirm(el.dataset.id); break;
+    case 'song-keyfilter': state.songKeyFilter = el.dataset.key; renderTabKeepScroll(); break;
+    case 'tp-up': if (state.songDetail){ var n1 = state.songDetail.shift + 1; state.songDetail.shift = n1 > 11 ? -11 : n1; renderTabKeepScroll(); } break;
+    case 'tp-down': if (state.songDetail){ var n2 = state.songDetail.shift - 1; state.songDetail.shift = n2 < -11 ? 11 : n2; renderTabKeepScroll(); } break;
+    case 'tp-apply': applyTranspose(); break;
+    case 'tp-reset': if (state.songDetail){ state.songDetail.shift = 0; renderTabKeepScroll(); } break;
+
+    case 'metro-toggle': if (metro.on){ metroStop(); renderTabKeepScroll(); toast('메트로놈을 정지했어요'); } else metroStart(); break;
+    case 'metro-plus': bumpMetroBpm(5); break;
+    case 'metro-minus': bumpMetroBpm(-5); break;
+
+    case 'reh-open': {
+      if (metro.on) metroStop();
+      state.tab = 'rehearsal'; state.rehSel = el.dataset.id; state.rehDraft = null;
+      renderAll(); window.scrollTo(0, 0); break;
+    }
+    case 'reh-pick': state.rehSel = el.dataset.id; state.rehDraft = null; renderTabKeepScroll(); break;
+    case 'reh-part': toggleRehPart(el.dataset.part); break;
+    case 'reh-save': saveRehDraft(); break;
+
+    case 'roster-prev': state.rosterMonth = shiftMonth(state.rosterMonth, -1); renderTabKeepScroll(); break;
+    case 'roster-next': state.rosterMonth = shiftMonth(state.rosterMonth, 1); renderTabKeepScroll(); break;
+    case 'roster-kind': state.rosterForm.kind = el.dataset.kind; renderTabKeepScroll(); break;
+    case 'roster-role': state.rosterForm.role = el.dataset.role; renderTabKeepScroll(); break;
+    case 'roster-add': rosterAddFromForm(); break;
+    case 'roster-del': deleteRosterConfirm(el.dataset.id); break;
+
+    case 'share-conti': { var ct = buildContiShareText(el.dataset.id); if (!ct){ toast('공유할 콘티가 없어요'); break; } shareText('예배 콘티', ct); break; }
+    case 'share-today': shareText('오늘의 예배 요약', buildTodayShareText()); break;
+    case 'share-reh': { var rt = buildRehearsalShareText(el.dataset.id); if (!rt){ toast('공유할 리허설 기록이 없어요'); break; } shareText('리허설 기록', rt); break; }
+    case 'share-song': { var stx = buildSongShareText(el.dataset.id, state.songDetail ? (state.songDetail.shift || 0) : 0); if (!stx){ toast('공유할 곡이 없어요'); break; } shareText('곡 메모', stx); break; }
+    case 'share-roster-month': shareText('이 달 봉사 순번표', buildRosterMonthShareText(state.rosterMonth)); break;
+    case 'share-roster-next': { var nsv = nextService(); if (nsv) shareText('다음 예배 봉사', buildRosterDayShareText(nsv.date, nsv.kind)); else shareText('다음 예배 봉사', buildRosterDayShareText(nextSundayKey(), '주일 2부')); break; }
+    case 'share-roster-day': shareText('봉사 순번표', buildRosterDayShareText(el.dataset.date, el.dataset.kind)); break;
+    case 'copy-select': {
+      var ta = $('#copyArea'); var okc = false;
+      if (ta){ ta.focus(); ta.select(); try { ta.setSelectionRange(0, ta.value.length); } catch(e){} try { okc = document.execCommand('copy'); } catch(e){} }
+      toast(okc ? '복사했어요 — 카카오톡에 붙여 넣어 보세요' : '길게 눌러 전체 선택해 주세요'); break;
+    }
+
+    case 'set-theme': settings.theme = el.dataset.theme; saveSettings(); applyTheme(); renderTabKeepScroll(); break;
+    case 'widget-help': openWidgetHelp(); break;
+    case 'widget-sync': { if (!syncWidgetNow(false)) toast('안드로이드 앱에서만 위젯을 새로 고칠 수 있어요. 앱을 열 때마다 자동으로 맞춰집니다.'); break; }
+    case 'export-json': exportBackup(); break;
+    case 'import-json': { var fi = $('#importFile'); if (fi) fi.click(); break; }
+    case 'copy-summary': copyText(buildSummaryText()).then(function(ok){ toast(ok ? '전체 기록 요약을 복사했어요' : '복사하지 못했어요'); }); break;
+    case 'reset-all': resetRecords(); break;
+  }
+}
+
+/* ────────────────────────── 홈 화면 위젯 · 공유 브릿지 ────────────────────────── */
+var widgetTimer = null;
+function widgetPayload(){
+  var tk = todayKey(); var td = parseDk(tk);
+  var ns = nextService();
+  var rosterNext = ns ? loadRoster().filter(function(r){ return r.date === ns.date && r.kind === ns.kind; }) : [];
+  var songItems = ns ? ns.items.filter(function(it){ return it.type === '찬양'; }).slice(0, 4) : [];
+  return {
+    v: 1, ts: new Date().toISOString(), today: tk,
+    dateLabel: (td.getMonth() + 1) + '월 ' + td.getDate() + '일 ' + WD[td.getDay()],
+    hasService: !!ns,
+    svcKind: ns ? ns.kind : '', svcTitle: ns ? ns.title : '', svcDate: ns ? ns.date : '', svcTime: ns ? ns.time : '',
+    svcDday: ns ? ddayOf(ns.date).t : '',
+    songs: songItems.map(function(it){ return { t: it.title, k: it.key, b: it.bpm }; }),
+    songCount: ns ? serviceSongCount(ns) : 0,
+    totalMinutes: ns ? serviceTotalMinutes(ns) : 0,
+    rehAt: ns ? ns.rehearsal.at : '',
+    rehChecked: ns ? checkCount(ns) : 0, rehTotal: PARTS.length,
+    rosterCount: rosterNext.length,
+    rosterLine: rosterNext.slice(0, 4).map(function(r){ return r.role + ' ' + r.name; }).join(' · ')
+  };
+}
+function syncWidgetNow(silent){
+  var payload;
+  try { payload = widgetPayload(); } catch(e){ return false; }
+  try { setRaw('widgetPayload', JSON.stringify(payload)); } catch(e){}
+  try {
+    var C = window.Capacitor;
+    if (!C || typeof C.isNativePlatform !== 'function' || !C.isNativePlatform()) return false;
+    var json = JSON.stringify(payload);
+    if (C.Plugins && C.Plugins.WorshipBridge && typeof C.Plugins.WorshipBridge.syncWidget === 'function'){
+      var r = C.Plugins.WorshipBridge.syncWidget({ payload: json });
+      if (r && typeof r.catch === 'function') r.catch(function(){});
+    } else if (typeof C.nativePromise === 'function'){
+      C.nativePromise('WorshipBridge', 'syncWidget', { payload: json }).catch(function(){});
+    } else return false;
+    if (!silent) toast('홈 화면 위젯을 새로 고쳤어요');
+    return true;
+  } catch(e){ return false; }
+}
+function scheduleWidgetSync(){ clearTimeout(widgetTimer); widgetTimer = setTimeout(function(){ syncWidgetNow(true); }, 80); }
+function openWidgetHelp(){
+  openSheet('<div class="sheet-head"><h2>홈 화면 위젯 놓는 방법</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+    '<p class="confirm-text">안드로이드 앱(설치 파일)에서 홈 화면 위젯을 놓을 수 있습니다.</p>' +
+    '<ol style="margin:0 0 12px; padding-left:20px; font-size:13px; line-height:1.9; color:var(--ink-2)"><li>홈 화면의 빈곳을 길게 누릅니다.</li><li><b>위젯</b>을 고르고 목록에서 <b>찬양팀 다이어리</b>를 찾습니다.</li><li><b>찬양팀 다이어리 · 오늘의 예배</b>(4×2) 또는 <b>찬양팀 다이어리 · 예배 요약</b>(4×1)을 골라 원하는 자리에 놓습니다.</li><li>위젯을 누르면 앱이 열리고, 콘티·리허설·로스터를 저장할 때마다 위젯이 자동으로 새로 그려집니다.</li></ol>' +
+    '<p class="hint">위젯에는 오늘 날짜, 다음 예배 이름과 D-day, 콘티 찬양 곡과 키·BPM, 리허설 체크·봉사 배정이 보입니다. iOS와 웹앱(PWA)에서는 위젯을 지원하지 않습니다.</p>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="sheet-close">확인</button></div>');
+}
+window.__worshipWidgetPayload = function(){ return widgetPayload(); };
+window.__worshipOpenTab = function(t){ if (t && ({ today:1, conti:1, songs:1, rehearsal:1, roster:1, settings:1 })[t]){ closeSheet(); if (state.tab === 'songs' && t !== 'songs' && metro.on) metroStop(); state.tab = t; renderAll(); window.scrollTo(0, 0); return true; } return false; };
+window.__worshipShareText = function(title, text){ return shareText(title, text); };
+window.__worshipApplyBackup = function(obj){ var r = applyBackup(obj); if (r.ok){ settings = loadSettings(); applyTheme(); renderAll(); scheduleWidgetSync(); } return r; };
+window.__worshipMetroOn = function(){ return metro.on; };
+
+/* ────────────────────────── 렌더 · 초기화 ────────────────────────── */
+var TAB_SUB = { today: '찬양팀·예배봉사자의 오늘', conti: '예배 콘티 · 세트리스트', songs: '곡 라이브러리 · 키 이조 · 메트로놈', rehearsal: '파트 체크리스트 · 예배 피드백', roster: '봉사 순번표 · 월간 집계', settings: '테마 · 백업 · 개인정보' };
+function renderAll(){
+  applyTheme();
+  $$('.tab').forEach(function(b){ var on = b.dataset.tab === state.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  var sub = $('#hdrSub'); if (sub) sub.textContent = TAB_SUB[state.tab] || '';
+  var view = $('#view'), html = '';
+  if (state.tab === 'today') html = renderToday();
+  else if (state.tab === 'conti') html = renderConti();
+  else if (state.tab === 'songs') html = renderSongs();
+  else if (state.tab === 'rehearsal') html = renderRehearsal();
+  else if (state.tab === 'roster') html = renderRoster();
+  else if (state.tab === 'settings') html = renderSettings();
+  view.innerHTML = html; view.setAttribute('data-tab', state.tab);
+}
+function renderTabKeepScroll(){ var y = window.scrollY; renderAll(); window.scrollTo(0, y); }
+function renderTabKeepFocus(){
+  var ae = document.activeElement; var id = ae && ae.id ? ae.id : null;
+  var s0 = null, s1 = null;
+  try { s0 = ae.selectionStart; s1 = ae.selectionEnd; } catch(e){}
+  renderTabKeepScroll();
+  if (id){ var el = document.getElementById(id); if (el && el.focus){ el.focus(); try { if (s0 != null && el.setSelectionRange) el.setSelectionRange(s0, s1); } catch(e){} } }
+}
+function bindGlobal(){
+  document.addEventListener('click', function(e){ var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null; if (!el) return; handleAct(el.dataset.act, el); });
+  document.addEventListener('input', function(e){ var el = e.target; if (el && el.dataset && el.dataset.bind) onBindInput(el); });
+  document.addEventListener('change', function(e){
+    var el = e.target; if (!el) return;
+    if (el.id === 'importFile'){ handleImportFile(el); return; }
+    if (el.dataset && el.dataset.change) onChangeEl(el);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ if (!$('#sheetBack').hidden) closeSheet(); }
+    if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT'){
+      if (e.target.dataset.bind === 'roster.name'){ e.preventDefault(); rosterAddFromForm(); }
+      else if (e.target.dataset.bind === 'add.title'){ e.preventDefault(); addItemFromForm(); }
+    }
+  });
+  var sb = $('#sheetBack'); sb.addEventListener('click', function(e){ if (e.target === sb) closeSheet(); });
+  if (window.matchMedia){ var mq = window.matchMedia('(prefers-color-scheme: dark)'); var fn = function(){ if (settings.theme === 'auto') applyTheme(); }; if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
+}
+function init(){
+  settings = loadSettings(); applyTheme();
+  state.metro = null; state.metroOn = false;
+  state.rosterMonth = todayKey().slice(0, 7);
+  state.rosterForm.date = nextSundayKey();
+  bindGlobal(); renderAll();
+  var nativeShell = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+  if (!nativeShell && 'serviceWorker' in navigator && /^https?:/.test(location.protocol)){ try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch(e){} }
+  setTimeout(function(){ syncWidgetNow(true); }, 400);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
