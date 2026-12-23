@@ -889,7 +889,7 @@ function songFormHtml(){
     '<label class="field"><span>박자</span><select data-change="song.meter">' + meterOptionsHtml(f.meter) + '</select></label></div>' +
     '<label class="field"><span>코드 진행 메모 (인도키 기준)</span><textarea data-bind="song.chords" rows="5" placeholder="예:&#10;V1  G  D/F#  Em  C&#10;Coro  C  G  Am  F">' + esc(f.chords) + '</textarea></label>' +
     '<label class="field"><span>악보 · 참고 메모</span><textarea data-bind="song.memo" rows="2" placeholder="예: 2절 후 브릿지 한 번 더 · 드럼 8비트">' + esc(f.memo) + '</textarea></label>' +
-    '<label class="field"><span>악보 · 링크 메모 (선택)</span><input type="text" data-bind="song.link" value="' + esc(f.link) + '" placeholder="예: https://... 또는 악보 파일 위치 메모"></label>' +
+    '<label class="field"><span>악보 · 링크 메모 (선택)</span><input type="text" data-bind="song.link" value="' + esc(f.link) + '" placeholder="예: 악보 링크 주소 또는 파일 위치 메모"></label>' +
     '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="song-save">' + (state.songOrig ? '수정 저장' : '곡 저장') + '</button>' +
     '<button type="button" class="btn btn-ghost" data-act="song-cancel">취소</button></div></section>';
 }
