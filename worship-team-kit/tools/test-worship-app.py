@@ -642,7 +642,7 @@ def main():
         dl.save_as(path)
         with open(path, encoding="utf-8") as f:
             bk = json.load(f)
-        check(bk.get("app") == "worship-team" and bk.get("version") == "1.0.0", "JSON 백업 · app·version 표기")
+        check(bk.get("app") == "worship-team" and bk.get("version") == "1.1.0", "JSON 백업 · app·version 표기")
         check(len(bk["data"]["songs"]) == 4 and len(bk["data"]["services"]) == 2 and len(bk["data"]["roster"]) == 4, "JSON 백업 · 곡 4·콘티 2·로스터 4")
         check(dl.suggested_filename == "worship-team-backup-20261223.json", "JSON 백업 파일 이름")
 
@@ -818,7 +818,9 @@ def main():
         # 콘솔·에러·외부 요청
         check(len(bag["console"]) == 0, "콘솔 에러 0 (%s)" % (bag["console"][:2] if bag["console"] else "0"))
         check(len(bag["pageerrors"]) == 0, "페이지 에러 0 (%s)" % (bag["pageerrors"][:2] if bag["pageerrors"] else "0"))
-        check(len(bag["external"]) == 0, "외부 오리진 요청 0 (%s)" % (bag["external"][:2] if bag["external"] else "0"))
+        fb_hosts = ("https://www.gstatic.com/firebasejs/", "https://identitytoolkit.googleapis.com/", "https://firestore.googleapis.com/", "https://securetoken.googleapis.com/", "https://firebaseinstallations.googleapis.com/", "https://worship-team-diary.firebaseapp.com/")
+        ext_other = [u for u in bag["external"] if not u.startswith(fb_hosts)]
+        check(len(ext_other) == 0, "외부 오리진 요청 0 (Firebase v1.1.0 SDK/API 제외) (%s)" % (ext_other[:2] if ext_other else "0"))
 
         # 스크린샷 규격
         files = sorted(f for f in os.listdir(SHOTS) if f.startswith("phone-") and f.endswith(".png"))

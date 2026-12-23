@@ -12,8 +12,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/worship-team-kit"
 SIGN_KIT="$ROOT/playstore-launch-kit"
 APP_NAME="찬양팀 다이어리"
-VERSION_NAME="1.0.0"
-VERSION_CODE="1"
+VERSION_NAME="1.1.0"
+VERSION_CODE="2"
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
 if [ -d /usr/lib/jvm ]; then
@@ -86,6 +86,17 @@ ls "$KIT/android/app/src/main/res/mipmap-xxxhdpi/"
 ls "$KIT/android/app/src/main/res/layout/" | grep widget_worship || true
 ls "$KIT/android/app/src/main/res/xml/" | grep widget_worship || true
 ls "$KIT/android/app/src/main/assets/" | grep widget-sync || true
+
+echo "== Firebase 설정 파일(google-services.json) 배치 (있을 때만 · v1.1.0)"
+if [ -f "$KIT/firebase/google-services.json" ]; then
+  cp "$KIT/firebase/google-services.json" "$KIT/android/app/google-services.json"
+  ls -la "$KIT/android/app/google-services.json"
+fi
+if [ -f "$KIT/www/firebase-config.js" ]; then
+  echo "== 웹 앱 Firebase 설정 포함 확인"; ls -la "$KIT/www/firebase-config.js"
+else
+  echo "== 경고: www/firebase-config.js 없음 — 팀 공유가 꺼진 로컬 모드로 빌드됩니다"
+fi
 
 echo "== 앱 표시 이름 확인"
 if [ -f "$KIT/android/app/src/main/res/values/strings.xml" ]; then

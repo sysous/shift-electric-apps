@@ -1,23 +1,50 @@
 {
   "name": "찬양팀 다이어리",
   "short_name": "찬양팀 다이어리",
-  "description": "찬양팀·예배봉사자 앱 — 예배 콘티·세트리스트, 곡 코드·BPM·키 메모와 이조 도우미·메트로놈, 파트별 리허설 체크리스트와 예배 피드백, 봉사 로스터. 홈 화면 위젯과 카카오톡 공유까지. 100% 오프라인, 광고 없음, 기록은 기기 안에만 저장됩니다.",
+  "description": "찬양팀·예배봉사자 앱 — 예배 콘티·세트리스트, 곡 코드·BPM·키 메모와 이조 도우미·메트로놈, 파트별 리허설 체크리스트와 예배 피드백, 봉사 로스터. 초대코드 6자리로 팀을 만들어 콘티·곡·리허설·로스터를 실시간 공유할 수 있고, 홈 화면 위젯과 카카오톡 공유까지. 기본은 100% 오프라인(기록은 기기 안), 광고 없음.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#f4f3ee",
   "theme_color": "#16152c",
   "lang": "ko",
   "dir": "ltr",
-  "categories": ["productivity", "lifestyle", "books"],
+  "categories": [
+    "productivity",
+    "lifestyle",
+    "books"
+  ],
   "prefer_related_applications": false,
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

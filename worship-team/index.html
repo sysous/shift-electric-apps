@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#16152c">
-<meta name="description" content="찬양팀 다이어리 — 예배 콘티·세트리스트, 곡 코드·BPM·키 메모와 이조 도우미, 메트로놈, 리허설 체크리스트와 예배 피드백, 봉사 로스터를 한곳에. 홈 화면 위젯과 카카오톡 공유까지. 100% 오프라인, 광고 없음, 기록은 기기 안에만 저장됩니다.">
+<meta name="description" content="찬양팀 다이어리 — 예배 콘티·세트리스트, 곡 코드·BPM·키 메모와 이조 도우미, 메트로놈, 리허설 체크리스트와 예배 피드백, 봉사 로스터를 한곳에. 홈 화면 위젯과 카카오톡 공유까지. 기본은 100% 오프라인(기록은 기기 안), 원하면 초대코드로 팀을 만들어 콘티·곡·리허설·로스터를 실시간 공유할 수 있습니다. 광고 없음.">
 <title>찬양팀 다이어리</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -334,6 +334,39 @@
     .hero-actions .btn{font-size:12px}
     .rs-role .rn{flex-basis:52px}
   }
+  /* ---------- team share (v1.1.0) ---------- */
+  .byline{display:block; font-weight:600; color:var(--ink-3); font-size:10.5px; margin-top:2px}
+  .tab{position:relative}
+  .tdot{position:absolute; top:6px; left:calc(50% + 7px); width:8px; height:8px; border-radius:999px; background:var(--red); box-shadow:0 0 0 2px var(--card); pointer-events:none}
+  .team-box{border:1px solid var(--violet-line); background:var(--violet-soft); border-radius:16px; padding:12px 13px; margin-top:10px}
+  .team-title{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35}
+  .team-me{font-size:11.5px; color:var(--ink-3); font-weight:600; margin-top:3px; line-height:1.5}
+  .team-me .link{font-size:11.5px; padding:0 0 0 4px; min-height:0; display:inline}
+  .team-code-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:10px}
+  .team-code{display:inline-flex; align-items:baseline; gap:6px; font-size:11.5px; font-weight:700; color:var(--ink-2); margin-right:auto}
+  .team-code b{font-size:19px; font-weight:800; letter-spacing:.12em; color:var(--violet); font-family:ui-monospace,Menlo,Consolas,monospace; line-height:1.2}
+  .team-code-row .btn{min-height:36px; padding:0 11px; font-size:12px; border-radius:11px}
+  .team-code-actions{display:flex; gap:12px; margin-top:6px; flex-wrap:wrap}
+  .member-list{display:flex; flex-direction:column; margin-top:10px}
+  .member-row{display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--line-2); font-size:12.5px; font-weight:700; color:var(--ink)}
+  .member-row:last-child{border-bottom:0}
+  .member-row .mname{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .member-row .tag{font-size:10px}
+  .member-row button{border:0; background:none; color:var(--ink-3); font-size:17px; cursor:pointer; padding:0 2px; line-height:1; min-width:30px; min-height:30px}
+  .team-sync{display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--teal); margin-top:10px}
+  .team-sync i{width:7px; height:7px; border-radius:999px; background:var(--teal); display:inline-block; flex:0 0 auto}
+  .team-sync.warn{color:var(--amber)} .team-sync.warn i{background:var(--amber)}
+  .team-sync.off{color:var(--ink-3)} .team-sync.off i{background:var(--ink-3)}
+  .code-big{display:flex; justify-content:center; margin:12px 0 4px}
+  .code-big b{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:34px; font-weight:800; letter-spacing:.16em; color:var(--violet); background:var(--violet-soft); border:1px solid var(--violet-line); border-radius:16px; padding:10px 14px 10px 20px; line-height:1.2}
+  .sheet-code-actions{display:flex; gap:8px; margin-top:12px}
+  .sheet-code-actions .btn{flex:1; padding:0 8px}
+  .field input.code-input{font-family:ui-monospace,Menlo,Consolas,monospace; letter-spacing:.18em; font-weight:800; text-transform:uppercase; font-size:17px}
+  .notif-banner{border-color:var(--violet-line); background:linear-gradient(180deg,var(--violet-soft),var(--card))}
+  .notif-banner .nb-title{font-size:13.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin:0; line-height:1.45}
+  .notif-banner .nb-meta{font-size:11.5px; color:var(--ink-3); margin:3px 0 0; font-weight:600}
+  .notif-banner .nb-actions{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+  .notif-banner .nb-actions .btn{flex:1 1 110px}
   @media (max-width:359px){
     .fchip{padding:6px 10px; font-size:11px}
     .check-grid{gap:5px}
@@ -367,7 +400,7 @@
     </button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="conti">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
-      <span>콘티</span>
+      <span>콘티</span><span class="tdot" id="tabDotConti" hidden></span>
     </button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="songs">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11M4 10h16M4 15h9M4 20h6"/><path d="M18 13.5v5.2"/><circle cx="16" cy="19" r="1.6"/></svg>
@@ -396,7 +429,7 @@
 <script>
 (function(){
 'use strict';
-var K = 'wt.', VERSION = '1.0.0';
+var K = 'wt.', VERSION = '1.1.0';
 var SERVICE_KINDS = ['주일 1부', '주일 2부', '수요 예배', '금요 기도회', '특별 집회'];
 var ITEM_TYPES = ['찬양', '기도', '봉독', '봉헌', '말씀', '축도', '광고', '기타'];
 var ITEM_CLS = {'찬양':'violet', '기도':'teal', '봉독':'blue', '봉헌':'amber', '말씀':'amber', '축도':'blue', '광고':'', '기타':''};
@@ -533,6 +566,7 @@ var state = {
   showAllPast:false
 };
 var pendingConfirm = null, toastTimer = null;
+state.teamBusy = false;
 
 function loadSettings(){ var s = loadJSON('settings', {}); return { theme: (s && (s.theme === 'light' || s.theme === 'dark' || s.theme === 'auto')) ? s.theme : 'auto' }; }
 function saveSettings(){ saveJSON('settings', {theme: settings.theme}); }
@@ -565,7 +599,9 @@ function normSong(s){
     memo: String(s.memo || ''),
     link: String(s.link || ''),
     createdAt: s.createdAt || Date.now(),
-    updatedAt: s.updatedAt || Date.now()
+    updatedAt: s.updatedAt || Date.now(),
+    createdBy: String(s.createdBy || ''), createdByName: String(s.createdByName || ''),
+    updatedBy: String(s.updatedBy || ''), updatedByName: String(s.updatedByName || '')
   };
 }
 function loadSongs(){
@@ -573,7 +609,7 @@ function loadSongs(){
   if (!Array.isArray(a)) return [];
   return a.filter(function(s){ return s && typeof s === 'object' && String(s.title || '').trim(); }).map(normSong);
 }
-function saveSongs(a){ saveJSON('songs', a); scheduleWidgetSync(); }
+function saveSongs(a){ if (teamReady()) stampLocalChanges('songs', a); saveJSON('songs', a); scheduleWidgetSync(); if (teamReady()) scheduleTeamPush('songs'); }
 function sortSongs(a){ return a.slice().sort(function(x, y){ return x.title.localeCompare(y.title, 'ko'); }); }
 function getSong(id){ var a = loadSongs(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
 function songKeyOf(s){ return s.perfKey || s.origKey || ''; }
@@ -616,7 +652,9 @@ function normService(sv){
     items: items,
     rehearsal: normRehearsal(sv.rehearsal),
     createdAt: sv.createdAt || Date.now(),
-    updatedAt: sv.updatedAt || Date.now()
+    updatedAt: sv.updatedAt || Date.now(),
+    createdBy: String(sv.createdBy || ''), createdByName: String(sv.createdByName || ''),
+    updatedBy: String(sv.updatedBy || ''), updatedByName: String(sv.updatedByName || '')
   };
 }
 function loadServices(){
@@ -624,7 +662,7 @@ function loadServices(){
   if (!Array.isArray(a)) return [];
   return a.filter(function(s){ return s && typeof s === 'object'; }).map(normService);
 }
-function saveServices(a){ saveJSON('services', a); scheduleWidgetSync(); }
+function saveServices(a){ if (teamReady()) stampLocalChanges('services', a); saveJSON('services', a); scheduleWidgetSync(); if (teamReady()) scheduleTeamPush('services'); }
 function getService(id){ var a = loadServices(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
 function serviceTotalMinutes(sv){ return sv.items.reduce(function(sum, it){ return sum + (it.minutes || 0); }, 0); }
 function serviceSongCount(sv){ return sv.items.filter(function(it){ return it.type === '찬양'; }).length; }
@@ -650,7 +688,10 @@ function normRosterEntry(r){
     role: ROLES.indexOf(r.role) >= 0 ? r.role : '인도',
     name: String(r.name || '').trim(),
     note: String(r.note || '').trim(),
-    createdAt: r.createdAt || Date.now()
+    createdAt: r.createdAt || Date.now(),
+    updatedAt: r.updatedAt || r.createdAt || Date.now(),
+    createdBy: String(r.createdBy || ''), createdByName: String(r.createdByName || ''),
+    updatedBy: String(r.updatedBy || ''), updatedByName: String(r.updatedByName || '')
   };
 }
 function loadRoster(){
@@ -658,7 +699,7 @@ function loadRoster(){
   if (!Array.isArray(a)) return [];
   return a.filter(function(r){ return r && typeof r === 'object' && String(r.name || '').trim(); }).map(normRosterEntry);
 }
-function saveRoster(a){ saveJSON('roster', a); scheduleWidgetSync(); }
+function saveRoster(a){ if (teamReady()) stampLocalChanges('roster', a); saveJSON('roster', a); scheduleWidgetSync(); if (teamReady()) scheduleTeamPush('roster'); }
 function rosterOfMonth(ym){ return loadRoster().filter(function(r){ return r.date.slice(0, 7) === ym; }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : (ROLES.indexOf(a.role) - ROLES.indexOf(b.role)); }); }
 function nextSundayKey(){ var d = todayDate(); var add = (7 - d.getDay()) % 7; return addDaysKey(todayKey(), add); }
 
@@ -745,7 +786,7 @@ function renderToday(){
   var upRows = ups.map(function(s){
     var d = parseDk(s.date); var ddd = ddayOf(s.date);
     return '<button type="button" class="sv-row" data-act="conti-open" data-id="' + esc(s.id) + '"><span class="sv-date">' + (d.getMonth() + 1) + '.' + d.getDate() + '<i>' + WD_S[d.getDay()] + '</i></span>' +
-      '<span class="sv-name">' + esc(serviceLabel(s)) + '<small>' + esc(s.time) + ' · 곡 ' + serviceSongCount(s) + ' · ' + serviceTotalMinutes(s) + '분</small></span>' +
+      '<span class="sv-name">' + esc(serviceLabel(s)) + '<small>' + esc(s.time) + ' · 곡 ' + serviceSongCount(s) + ' · ' + serviceTotalMinutes(s) + '분</small>' + (authorByline(s) ? '<small class="byline">' + esc(authorByline(s)) + '</small>' : '') + '</span>' +
       '<span class="sv-side"><span class="tag ' + (ddd.c === 'today' ? 'violet' : 'amber') + '">' + ddd.t + '</span></span></button>';
   }).join('');
   var upCard = '<section class="card"><div class="sh"><h2>다가오는 예배</h2><span class="mini-count">' + ups.length + '개</span></div>' +
@@ -774,7 +815,14 @@ function renderToday(){
     (songRows ? '<div class="sv-list">' + songRows + '</div>' : '<p class="empty" style="margin:4px 0 2px">아직 등록한 곡이 없어요. 곡 제목·키·BPM·코드 진행을 저장해 두면 콘티에서 바로 불러옵니다.</p>') +
     '<div class="d-actions"><button type="button" class="btn btn-primary sm" data-act="song-new">+ 새 곡 추가</button></div></section>';
 
-  return hero + contiCard + upCard + rehCard + songCard;
+  var un = (team && team.notify.inapp) ? unreadNotifs().slice(0, 2) : [];
+  var notifHtml = un.map(function(n){
+    return '<section class="card notif-banner"><p class="nb-title">🔔 [' + esc(n.author) + '님] ' + (n.kind === 'new' ? '새 예배 콘티가 올라왔어요' : '예배 콘티가 수정됐어요') + '</p>' +
+      '<p class="nb-meta">' + esc(fmtStamp(n.at)) + ' · ' + esc(n.meta || '') + '</p>' +
+      '<div class="nb-actions"><button type="button" class="btn btn-primary sm" data-act="notif-open" data-id="' + esc(n.svcId) + '">콘티 보기</button>' +
+      '<button type="button" class="btn btn-ghost sm" data-act="notif-dismiss">모두 읽음</button></div></section>';
+  }).join('');
+  return notifHtml + hero + contiCard + upCard + rehCard + songCard;
 }
 
 /* ────────────────────────── 2) 콘티(예배) 화면 ────────────────────────── */
@@ -793,7 +841,7 @@ function svcFormHtml(){
 function svcRowHtml(s, showDd){
   var d = parseDk(s.date); var dd = ddayOf(s.date);
   return '<button type="button" class="sv-row" data-act="conti-open" data-id="' + esc(s.id) + '"><span class="sv-date">' + (d.getMonth() + 1) + '.' + d.getDate() + '<i>' + WD_S[d.getDay()] + '</i></span>' +
-    '<span class="sv-name">' + esc(serviceLabel(s)) + '<small>' + esc(s.time) + ' · 곡 ' + serviceSongCount(s) + ' · ' + serviceTotalMinutes(s) + '분' + (checkCount(s) ? ' · 리허설 ' + checkCount(s) + '/' + PARTS.length : '') + '</small></span>' +
+    '<span class="sv-name">' + esc(serviceLabel(s)) + '<small>' + esc(s.time) + ' · 곡 ' + serviceSongCount(s) + ' · ' + serviceTotalMinutes(s) + '분' + (checkCount(s) ? ' · 리허설 ' + checkCount(s) + '/' + PARTS.length : '') + '</small>' + (authorByline(s) ? '<small class="byline">' + esc(authorByline(s)) + '</small>' : '') + '</span>' +
     '<span class="sv-side">' + (showDd ? '<span class="tag ' + (dd.c === 'today' ? 'violet' : 'amber') + '">' + dd.t + '</span>' : '<span class="tag">' + (d.getFullYear() + '.') + '</span>') + '</span></button>';
 }
 function renderContiList(){
@@ -851,7 +899,7 @@ function renderContiDetail(sv){
   var chk = checkCount(sv);
   var head = '<div class="vhead"><div><button type="button" class="link" data-act="conti-back" style="padding:0">← 콘티 목록</button>' +
     '<h2 class="vtitle" style="margin-top:2px">' + esc(sv.kind) + '</h2>' +
-    '<p class="vsub">' + esc(prettyDate(sv.date)) + ' · ' + esc(sv.time) + (sv.title ? ' · ' + esc(sv.title) : '') + '</p></div>' +
+    '<p class="vsub">' + esc(prettyDate(sv.date)) + ' · ' + esc(sv.time) + (sv.title ? ' · ' + esc(sv.title) : '') + (authorByline(sv) ? '<span class="byline">' + esc(authorByline(sv)) + '</span>' : '') + '</p></div>' +
     '<button type="button" class="btn btn-ghost sm" data-act="svc-edit" data-id="' + esc(sv.id) + '">수정</button></div>';
   var form = state.svcForm ? svcFormHtml() : '';
   var info = '<section class="card"><div class="sh"><h2>예배 정보</h2><span class="tag ' + (dd.c === 'today' ? 'violet' : dd.c === 'over' ? '' : 'amber') + '">' + dd.t + '</span></div>' +
@@ -864,6 +912,7 @@ function renderContiDetail(sv){
     addItemPanelHtml() + '</section>';
   var actCard = '<section class="card"><div class="sh"><h2>공유 · 리허설</h2><span class="mini-count">리허설 ' + chk + '/' + PARTS.length + '</span></div>' +
     '<div class="btn-col"><button type="button" class="btn btn-primary btn-block share-btn" data-act="share-conti" data-id="' + esc(sv.id) + '">' + ICON.share + '콘티 공유하기 (카톡·단톡방)</button>' +
+    (team ? '<button type="button" class="btn btn-soft btn-block share-btn" data-act="team-notify-conti" data-id="' + esc(sv.id) + '">📣 팀에 카톡으로 알리기 (' + esc(myTeamName()) + ')</button>' : '') +
     '<button type="button" class="btn btn-ghost btn-block" data-act="reh-open" data-id="' + esc(sv.id) + '">리허설 체크리스트 · 피드백 열기</button>' +
     '<button type="button" class="btn btn-danger-ghost btn-block" data-act="svc-del" data-id="' + esc(sv.id) + '">이 예배와 콘티 지우기</button></div></section>';
   return head + form + info + listCard + actCard;
@@ -1114,7 +1163,8 @@ function recordStats(){
 }
 function renderSettings(){
   var st = recordStats();
-  var head = '<div class="vhead"><div><h2 class="vtitle">설정 · 백업</h2><p class="vsub">테마, 기록 현황, 홈 화면 위젯, JSON 백업과 복원, 개인정보 안내.</p></div></div>';
+  var head = '<div class="vhead"><div><h2 class="vtitle">설정 · 백업</h2><p class="vsub">팀 공유, 테마, 기록 현황, 홈 화면 위젯, JSON 백업과 복원, 개인정보 안내.</p></div></div>';
+  var teamCard = teamCardHtml();
   var themeCard = '<section class="card"><div class="sh"><h2>테마</h2><span class="mini-count">' + (settings.theme === 'auto' ? '기기 설정 따름' : settings.theme === 'light' ? '라이트' : '다크') + '</span></div>' +
     '<div class="seg"><button type="button" class="' + (settings.theme === 'auto' ? 'on' : '') + '" data-act="set-theme" data-theme="auto">자동</button><button type="button" class="' + (settings.theme === 'light' ? 'on' : '') + '" data-act="set-theme" data-theme="light">라이트</button><button type="button" class="' + (settings.theme === 'dark' ? 'on' : '') + '" data-act="set-theme" data-theme="dark">다크</button></div>' +
     '<p class="hint">「교회 다이어리」 패밀리 톤에 찬양팀 전용 바이올렛 악센트를 더한 라이트·다크 테마입니다.</p></section>';
@@ -1132,9 +1182,9 @@ function renderSettings(){
     '<p class="hint">폰을 바꾸거나 앱을 지우기 전에 꼭 내보내 두세요. 불러오기는 지금 기록을 백업 내용으로 바꾸며, 다른 앱의 백업 파일은 거부합니다. 백업에는 곡·콘티·리허설·봉사 로스터가 모두 들어 있습니다.</p></section>';
   var infoCard = '<section class="card"><div class="sh"><h2>안내</h2></div><div class="btn-col">' +
     '<a class="btn btn-ghost btn-block" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></div>' +
-    '<p class="hint">찬양팀 다이어리 v' + VERSION + ' · 100% 오프라인 · 광고 없음 · 회원가입 없음 · 서버 전송 없음 · 성경 본문·저작권 곡 가사 미수록(곡 메타데이터와 사용자가 적은 메모만) · 교회 다이어리 패밀리 라인업 3호</p></section>';
+    '<p class="hint">찬양팀 다이어리 v' + VERSION + ' · 기본 100% 오프라인(기록은 이 기기 안) · 팀 공유를 켜면 Firebase에 팀 기록 동기화 · 광고 없음 · 회원가입 없음 · 성경 본문·저작권 곡 가사 미수록(곡 메타데이터와 사용자가 적은 메모만) · 교회 다이어리 패밀리 라인업 3호</p></section>';
   var resetCard = '<section class="card"><button type="button" class="btn btn-danger-ghost btn-block" data-act="reset-all">모든 기록 지우기</button><p class="hint">곡·예배 콘티·리허설 체크·피드백·봉사 로스터를 모두 지웁니다. 2단계 확인을 거치며 되돌릴 수 없어요.</p></section>';
-  return head + themeCard + statCard + widgetCard + backupCard + infoCard + resetCard;
+  return head + teamCard + themeCard + statCard + widgetCard + backupCard + infoCard + resetCard;
 }
 
 /* ────────────────────────── 토스트 · 시트 ────────────────────────── */
@@ -1323,6 +1373,762 @@ function buildSummaryText(){
   return L.join('\n');
 }
 
+/* ────────────────────────── 팀 공유 (v1.1.0) ──────────────────────────
+   · Firebase Anonymous Auth + Cloud Firestore 실시간 동기화 — 무료 Spark 요금제 전용
+   · 기본은 v1.0.0과 똑같은 100% 오프라인 "혼자 쓰기". 팀에 들어간 경우에만 Firestore와 동기화한다.
+   · Firebase 설정은 ./firebase-config.js 에서 읽는다. 파일이 없으면 팀 공유만 꺼지고
+     나머지 기능은 그대로 동작한다.
+   · window.__WT_TEST_CLOUD__ 는 자동 검수 하네스에서만 주입하는 테스트 어댑터다(배포 파일에는 없음).
+   ──────────────────────────────────────────────────────────────────── */
+var CLOUD = { adapter: null, config: null, status: 'idle', lastError: '', started: false, uid: '' };
+var team = null;
+var teamForm = null;
+var teamRuntime = {
+  unsubs: [], members: [],
+  synced: { services: {}, songs: {}, roster: {} },
+  initialDone: { services: false, songs: false, roster: false },
+  lastSyncAt: 0, pendingPush: {}, pushTimers: {}, closing: false
+};
+var INVITE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+
+function loadTeam(){
+  var t = loadJSON('team', null);
+  if (!t || typeof t !== 'object' || !t.teamId || !t.uid) return null;
+  return {
+    teamId: String(t.teamId), code: String(t.code || '').toUpperCase(), name: String(t.name || ''),
+    role: t.role === 'owner' ? 'owner' : 'member', uid: String(t.uid),
+    displayName: String(t.displayName || '').slice(0, 20), joinedAt: t.joinedAt || Date.now(),
+    notify: { inapp: !(t.notify && t.notify.inapp === false) }
+  };
+}
+function saveTeam(t){ team = t; if (t) saveJSON('team', t); else delRaw('team'); updateTabDot(); }
+function myTeamName(){ return (team && team.displayName) || ''; }
+function isTeamLeader(){ return !!(team && team.role === 'owner'); }
+function teamReady(){ return !!(team && CLOUD.adapter && CLOUD.status === 'ready'); }
+function genInviteCode(){
+  var out = '';
+  try {
+    var buf = new Uint32Array(6);
+    (window.crypto || window.msCrypto).getRandomValues(buf);
+    for (var i = 0; i < 6; i++) out += INVITE_ALPHABET.charAt(buf[i] % INVITE_ALPHABET.length);
+  } catch(e){
+    for (var j = 0; j < 6; j++) out += INVITE_ALPHABET.charAt(Math.floor(Math.random() * INVITE_ALPHABET.length));
+  }
+  return out;
+}
+function normInviteCode(s){ return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
+function fmtStamp(ts, timeOnly){
+  ts = toInt(ts, 0); if (!ts) return '';
+  var d = new Date(ts);
+  var hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+  if (timeOnly) return hm;
+  var dk = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  if (dk === todayKey()) return '오늘 ' + hm;
+  return (d.getMonth() + 1) + '.' + d.getDate() + ' ' + hm;
+}
+function recAuthorName(rec){ return rec ? String(rec.updatedByName || rec.createdByName || '') : ''; }
+function authorByline(rec, withTime){
+  if (!rec) return '';
+  var who = recAuthorName(rec);
+  if (!who) return '';
+  if (withTime === false) return '작성자 ' + who;
+  return '작성자 ' + who + ' · ' + fmtStamp(rec.updatedAt || rec.createdAt) + ' 수정';
+}
+function notifyList(){ var a = loadJSON('notifs', []); return Array.isArray(a) ? a.filter(function(n){ return n && n.svcId; }).slice(0, 30) : []; }
+function saveNotifList(a){ saveJSON('notifs', a.slice(0, 30)); }
+function unreadNotifs(){ return notifyList().filter(function(n){ return !n.read; }); }
+function updateTabDot(){
+  var d = $('#tabDotConti'); if (!d) return;
+  var n = (team && team.notify.inapp) ? unreadNotifs().length : 0;
+  d.hidden = !(n > 0);
+}
+function markNoticeRead(svcId){ var l = notifyList(); l.forEach(function(n){ if (n.svcId === svcId) n.read = true; }); saveNotifList(l); updateTabDot(); }
+function markAllNoticesRead(){ var l = notifyList(); l.forEach(function(n){ n.read = true; }); saveNotifList(l); updateTabDot(); }
+
+function coreRecordJson(col, rec){
+  var c = {};
+  Object.keys(rec || {}).forEach(function(k){ if (k !== 'createdBy' && k !== 'createdByName' && k !== 'updatedBy' && k !== 'updatedByName' && k !== 'updatedAt') c[k] = rec[k]; });
+  try { return JSON.stringify(c); } catch(e){ return ''; }
+}
+function recordHash(rec){ try { return JSON.stringify(rec); } catch(e){ return ''; } }
+function normByCol(col, data){
+  if (!data) return null;
+  if (col === 'services') return normService(data);
+  if (col === 'songs') return normSong(data);
+  if (col === 'roster') return normRosterEntry(data);
+  return null;
+}
+function colList(col){ return col === 'services' ? loadServices() : col === 'songs' ? loadSongs() : loadRoster(); }
+function svcCoreChanged(a, b){
+  if (!a || !b) return true;
+  return a.date !== b.date || a.time !== b.time || a.kind !== b.kind || a.title !== b.title || a.leader !== b.leader || a.notes !== b.notes || JSON.stringify(a.items) !== JSON.stringify(b.items);
+}
+
+/* 로컬에서 바뀐 레코드에 작성자·수정 시각을 도장 찍는다(팀 공유 중일 때만). */
+function stampLocalChanges(col, arr){
+  if (!teamReady()) return false;
+  var prev = loadJSON(col, []); if (!Array.isArray(prev)) prev = [];
+  var prevById = {}; prev.forEach(function(x){ if (x && x.id) prevById[x.id] = x; });
+  var changed = false;
+  arr.forEach(function(rec){
+    if (!rec || !rec.id) return;
+    var p = prevById[rec.id];
+    if (!p || coreRecordJson(col, p) !== coreRecordJson(col, rec)){
+      if (!rec.createdBy){ rec.createdBy = team.uid; rec.createdByName = myTeamName(); }
+      rec.updatedBy = team.uid; rec.updatedByName = myTeamName();
+      if (!rec.updatedAt || (p && rec.updatedAt <= (p.updatedAt || 0))) rec.updatedAt = Date.now();
+      changed = true;
+    }
+  });
+  return changed;
+}
+
+/* ── Firebase 연결 (firebase-config.js 가 있을 때만) ─────────────────── */
+function buildRealAdapter(cfg){
+  var SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  var fb = null, fbLoading = null;
+  function now(){ return Date.now(); }
+
+  function ensure(){
+    if (fb) return Promise.resolve(fb);
+    if (fbLoading) return fbLoading;
+    if (!cfg || !cfg.firebaseConfig || !cfg.firebaseConfig.apiKey || !cfg.firebaseConfig.projectId) return Promise.reject(new Error('no-config'));
+    fbLoading = Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]).then(function(m){
+      var A = m[0], AU = m[1], FS = m[2];
+      var app = A.initializeApp(cfg.firebaseConfig);
+      var auth = AU.getAuth(app);
+      var db;
+      try {
+        db = FS.initializeFirestore(app, { localCache: FS.persistentLocalCache({ tabManager: FS.persistentMultipleTabManager() }) });
+      } catch(e){ db = FS.getFirestore(app); }
+      fb = { app: app, auth: auth, db: db, AU: AU, FS: FS };
+      return fb;
+    });
+    return fbLoading;
+  }
+  function ensureAuth(){
+    return ensure().then(function(f){
+      if (f.auth.currentUser) return { uid: f.auth.currentUser.uid };
+      return f.AU.signInAnonymously(f.auth).then(function(cred){ return { uid: cred.user.uid }; });
+    });
+  }
+  function subWhenReady(startFn){
+    var un = null, cancelled = false;
+    ensure().then(function(){ if (!cancelled) un = startFn(); }, function(){});
+    return function(){ cancelled = true; try { if (typeof un === 'function') un(); } catch(e){} };
+  }
+  function teamDoc(teamId){ return fb.FS.doc(fb.db, 'teams', teamId); }
+  function colRef(teamId, col){ return fb.FS.collection(fb.db, 'teams', teamId, col); }
+
+  function deleteCol(teamId, col){
+    return fb.FS.getDocs(colRef(teamId, col)).then(function(snap){
+      var docs = snap.docs;
+      if (!docs.length) return null;
+      var chain = Promise.resolve();
+      for (var i = 0; i < docs.length; i += 400){
+        (function(batchDocs){
+          chain = chain.then(function(){
+            var b = fb.FS.writeBatch(fb.db);
+            batchDocs.forEach(function(d){ b.delete(d.ref); });
+            return b.commit();
+          });
+        })(docs.slice(i, i + 400));
+      }
+      return chain;
+    });
+  }
+
+  return {
+    kind: 'firebase',
+    init: function(){ return ensureAuth(); },
+    checkCodeFree: function(code){
+      return ensure().then(function(){ return fb.FS.getDoc(fb.FS.doc(fb.db, 'inviteCodes', code)); }).then(function(snap){ return !snap.exists(); });
+    },
+    createTeam: function(p){
+      return ensureAuth().then(function(u){
+        var teamId = fb.FS.doc(fb.FS.collection(fb.db, 'teams')).id;
+        var ts = now();
+        return fb.FS.setDoc(teamDoc(teamId), { app: 'worship-team', v: 1, name: p.name, ownerUid: u.uid, code: p.code, createdAt: ts, updatedAt: ts })
+          .then(function(){ return fb.FS.setDoc(fb.FS.doc(fb.db, 'teams', teamId, 'members', u.uid), { uid: u.uid, name: p.ownerName, role: 'owner', joinedAt: ts, viaCode: p.code }); })
+          .then(function(){ return fb.FS.setDoc(fb.FS.doc(fb.db, 'inviteCodes', p.code), { teamId: teamId, name: p.name, ownerUid: u.uid, createdAt: ts }); })
+          .then(function(){ return { teamId: teamId }; });
+      });
+    },
+    lookupCode: function(code){
+      return ensureAuth().then(function(){ return fb.FS.getDoc(fb.FS.doc(fb.db, 'inviteCodes', code)); }).then(function(snap){
+        if (!snap.exists()) return null;
+        var d = snap.data() || {}; return { teamId: d.teamId, name: d.name || '' };
+      });
+    },
+    joinTeam: function(p){
+      return ensureAuth().then(function(u){
+        return fb.FS.setDoc(fb.FS.doc(fb.db, 'teams', p.teamId, 'members', u.uid), { uid: u.uid, name: p.name, role: 'member', joinedAt: now(), viaCode: p.code });
+      });
+    },
+    getTeam: function(teamId){
+      return ensureAuth().then(function(){ return fb.FS.getDoc(teamDoc(teamId)); }).then(function(snap){
+        if (!snap.exists()) return null; var d = snap.data() || {};
+        return { teamId: teamId, name: d.name || '', code: d.code || '', ownerUid: d.ownerUid || '' };
+      });
+    },
+    subscribeTeam: function(teamId, cb){
+      return subWhenReady(function(){
+        return fb.FS.onSnapshot(teamDoc(teamId), function(snap){ cb(snap.exists() ? (snap.data() || null) : null); }, function(){});
+      });
+    },
+    subscribeMembers: function(teamId, cb){
+      return subWhenReady(function(){
+        return fb.FS.onSnapshot(colRef(teamId, 'members'), function(snap){
+          cb(snap.docs.map(function(d){ var x = d.data() || {}; x.uid = d.id; return x; }));
+        }, function(){});
+      });
+    },
+    subscribeCollection: function(teamId, col, cb){
+      var first = true;
+      return subWhenReady(function(){
+        return fb.FS.onSnapshot(colRef(teamId, col), function(snap){
+          var changes = snap.docChanges().map(function(ch){ return { type: ch.type, id: ch.doc.id, data: ch.doc.data() }; });
+          cb(changes, first); first = false;
+        }, function(){});
+      });
+    },
+    listCollection: function(teamId, col){
+      return ensureAuth().then(function(){ return fb.FS.getDocs(colRef(teamId, col)); }).then(function(snap){
+        return snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
+      });
+    },
+    putDoc: function(teamId, col, id, data){
+      return ensureAuth().then(function(){ return fb.FS.setDoc(fb.FS.doc(fb.db, 'teams', teamId, col, id), data); });
+    },
+    deleteDoc: function(teamId, col, id){
+      return ensureAuth().then(function(){ return fb.FS.deleteDoc(fb.FS.doc(fb.db, 'teams', teamId, col, id)); });
+    },
+    updateMemberName: function(teamId, uid, name){
+      return ensureAuth().then(function(){ return fb.FS.updateDoc(fb.FS.doc(fb.db, 'teams', teamId, 'members', uid), { name: name }); });
+    },
+    reissueCode: function(teamId, oldCode, newCode, name){
+      return ensureAuth().then(function(u){
+        // 규칙상 초대코드 문서는 팀의 현재 code 와 같아야 만들 수 있어 팀 코드를 먼저 바꾼다.
+        return fb.FS.updateDoc(teamDoc(teamId), { code: newCode, updatedAt: now() })
+          .then(function(){ return fb.FS.setDoc(fb.FS.doc(fb.db, 'inviteCodes', newCode), { teamId: teamId, name: name || '', ownerUid: u.uid, createdAt: now() }); })
+          .then(function(){ if (oldCode && oldCode !== newCode) return fb.FS.deleteDoc(fb.FS.doc(fb.db, 'inviteCodes', oldCode)); });
+      });
+    },
+    leaveTeam: function(teamId, uid){
+      return ensureAuth().then(function(){ return fb.FS.deleteDoc(fb.FS.doc(fb.db, 'teams', teamId, 'members', uid)); });
+    },
+    removeMember: function(teamId, uid){
+      return ensureAuth().then(function(){ return fb.FS.deleteDoc(fb.FS.doc(fb.db, 'teams', teamId, 'members', uid)); });
+    },
+    disbandTeam: function(teamId, code){
+      return ensureAuth().then(function(u){
+        return deleteCol(teamId, 'services')
+          .then(function(){ return deleteCol(teamId, 'songs'); })
+          .then(function(){ return deleteCol(teamId, 'roster'); })
+          .then(function(){ return deleteCol(teamId, 'tokens'); })
+          .then(function(){ return deleteCol(teamId, 'members'); })
+          .then(function(){ return fb.FS.deleteDoc(fb.FS.doc(fb.db, 'teams', teamId, 'members', u.uid)); })
+          .then(function(){ if (code) return fb.FS.deleteDoc(fb.FS.doc(fb.db, 'inviteCodes', code)); })
+          .then(function(){ return fb.FS.deleteDoc(teamDoc(teamId)); });
+      });
+    },
+    saveToken: function(teamId, uid, token, platform, name){
+      return ensureAuth().then(function(){ return fb.FS.setDoc(fb.FS.doc(fb.db, 'teams', teamId, 'tokens', uid), { token: token, platform: platform || 'web', name: name || '', updatedAt: now() }); });
+    }
+  };
+}
+
+function finishCloudInit(){
+  CLOUD.status = 'loading'; refreshTeamUI();
+  Promise.resolve().then(function(){ return CLOUD.adapter.init(); }).then(function(res){
+    CLOUD.uid = (res && res.uid) || '';
+    CLOUD.status = 'ready'; CLOUD.lastError = '';
+    refreshTeamUI();
+    if (team) startTeamSync();
+    updateTabDot();
+    if (team && CLOUD.uid && team.uid !== CLOUD.uid){
+      // 익명 로그인 정보가 바뀐 경우(저장소 초기화 등) — 저장된 팀 연결은 새로 합류해야 한다.
+      CLOUD.lastError = 'uid-change';
+    }
+  }, function(err){
+    CLOUD.status = 'error'; CLOUD.lastError = (err && err.message) || 'init';
+    refreshTeamUI();
+  });
+}
+
+function resolveCloud(){
+  if (CLOUD.started) return;
+  CLOUD.started = true;
+  CLOUD.status = 'loading';
+  if (window.__WT_TEST_CLOUD__ && typeof window.__WT_TEST_CLOUD__ === 'object'){
+    CLOUD.adapter = window.__WT_TEST_CLOUD__;
+    finishCloudInit();
+    return;
+  }
+  // 실제 배포에서는 ./firebase-config.js (실제 프로젝트 값) 를 읽는다. 파일이 없으면 404 는 콘솔 오류 없이 조용히 무시.
+  fetch('./firebase-config.js', { cache: 'no-store' }).then(function(res){ return res.ok ? res.text() : ''; }).catch(function(){ return ''; }).then(function(txt){
+    if (txt){
+      try { (new Function(txt))(); } catch(e){}
+    }
+    var cfg = window.WT_FIREBASE_CONFIG;
+    if (!cfg || !cfg.firebaseConfig || !cfg.firebaseConfig.apiKey || !cfg.firebaseConfig.projectId){
+      CLOUD.status = 'unavailable'; CLOUD.config = null; refreshTeamUI(); return;
+    }
+    CLOUD.config = cfg;
+    CLOUD.adapter = buildRealAdapter(cfg);
+    finishCloudInit();
+  });
+}
+
+/* ── 실시간 동기화 ─────────────────────────────────────────────────── */
+function stopTeamSync(){
+  teamRuntime.unsubs.forEach(function(u){ try { if (typeof u === 'function') u(); } catch(e){} });
+  teamRuntime.unsubs = [];
+  teamRuntime.members = [];
+  teamRuntime.synced = { services: {}, songs: {}, roster: {} };
+  teamRuntime.initialDone = { services: false, songs: false, roster: false };
+  teamRuntime.lastSyncAt = 0;
+  teamRuntime.pendingPush = {};
+  teamRuntime.closing = false;
+  ['services', 'songs', 'roster'].forEach(function(c){ clearTimeout(teamRuntime.pushTimers[c]); });
+}
+
+function startTeamSync(){
+  stopTeamSync();
+  if (!team || !CLOUD.adapter || CLOUD.status !== 'ready') return;
+  var tId = team.teamId;
+  try {
+    teamRuntime.unsubs.push(CLOUD.adapter.subscribeMembers(tId, function(list){
+      teamRuntime.members = Array.isArray(list) ? list : [];
+      refreshTeamUI();
+    }));
+    teamRuntime.unsubs.push(CLOUD.adapter.subscribeTeam(tId, function(tdoc){
+      if (!tdoc) return;
+      teamRuntime.lastSyncAt = Date.now();
+      if (tdoc.code && tdoc.code !== team.code){ team.code = tdoc.code; saveTeam(team); refreshTeamUI(); }
+      if (tdoc.name && tdoc.name !== team.name){ team.name = tdoc.name; saveTeam(team); refreshTeamUI(); }
+    }));
+    ['services', 'songs', 'roster'].forEach(function(col){
+      teamRuntime.unsubs.push(CLOUD.adapter.subscribeCollection(tId, col, function(changes, isInitial){
+        onRemoteChanges(col, changes, isInitial);
+      }));
+    });
+  } catch(e){ CLOUD.lastError = 'subscribe'; refreshTeamUI(); }
+}
+
+function addNotice(kind, svc, author){
+  var title = '[' + author + '님] ' + (kind === 'new' ? '새 예배 콘티가 올라왔어요' : '예배 콘티가 수정됐어요');
+  var meta = svc.kind + ' · ' + shortDate(svc.date) + ' ' + svc.time;
+  var l = notifyList();
+  l.unshift({ id: uid('nt'), kind: kind, svcId: svc.id, author: author, meta: meta, at: Date.now(), read: false });
+  saveNotifList(l);
+  toast(title);
+  try {
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted'){
+      new Notification(title, { body: meta, tag: 'wt-' + svc.id });
+    }
+  } catch(e){}
+  updateTabDot();
+  if (state.tab === 'today') refreshUIFromRemote();
+}
+
+function onRemoteChanges(col, changes, isInitial){
+  if (!changes || !changes.length){
+    if (isInitial) teamRuntime.initialDone[col] = true;
+    return;
+  }
+  var list = colList(col);
+  var changedLocal = false;
+  var notices = [];
+  for (var i = 0; i < changes.length; i++){
+    var ch = changes[i]; var id = ch.id; var data = ch.data;
+    teamRuntime.lastSyncAt = Date.now();
+    if (ch.type === 'removed'){
+      delete teamRuntime.synced[col][id];
+      if (teamRuntime.closing) continue; // 팀 해산 중 — 이 기기의 기록은 남긴다
+      var before = list.length;
+      list = list.filter(function(x){ return x.id !== id; });
+      if (list.length !== before) changedLocal = true;
+      continue;
+    }
+    if (!data){ continue; }
+    var norm = normByCol(col, data);
+    if (!norm) continue;
+    norm.id = id;
+    var cur = null;
+    for (var j = 0; j < list.length; j++) if (list[j].id === id) cur = list[j];
+    var rStamp = toInt(norm.updatedAt, 0);
+    var cStamp = cur ? toInt(cur.updatedAt, 0) : -1;
+    if (!cur || rStamp > cStamp){
+      var isOther = !!norm.updatedBy && norm.updatedBy !== team.uid;
+      if (!isInitial && col === 'services' && isOther && team.notify.inapp){
+        var author = recAuthorName(norm) || '팀원';
+        if (!cur) notices.push({ kind: 'new', svc: norm, author: author });
+        else if (svcCoreChanged(cur, norm)) notices.push({ kind: 'edit', svc: norm, author: author });
+      }
+      if (cur){ for (var k = 0; k < list.length; k++) if (list[k].id === id) list[k] = norm; }
+      else list.push(norm);
+      changedLocal = true;
+    } else if (cur && rStamp === cStamp && recordHash(cur) !== recordHash(norm)){
+      // 같은 시각인데 내용이 다르면 원격 기준으로 맞춘다.
+      for (var m = 0; m < list.length; m++) if (list[m].id === id) list[m] = norm;
+      changedLocal = true;
+    }
+    teamRuntime.synced[col][id] = recordHash(norm);
+  }
+  if (changedLocal){
+    saveJSON(col, list);
+    if (col === 'services'){ scheduleWidgetSync(); refreshUIFromRemote(); }
+  }
+  if (isInitial) teamRuntime.initialDone[col] = true;
+  for (var n = 0; n < notices.length; n++) addNotice(notices[n].kind, notices[n].svc, notices[n].author);
+  // 원격에서 온 내용이 로컬보다 오래된 경우(오프라인 중 수정)에는 로컬 변경을 밀어 올린다.
+  if (!isInitial) pushTeamDiff(col);
+}
+
+function scheduleTeamPush(col){
+  if (!teamReady()) return;
+  clearTimeout(teamRuntime.pushTimers[col]);
+  teamRuntime.pushTimers[col] = setTimeout(function(){ pushTeamDiff(col); }, 60);
+}
+
+function pushTeamDiff(col){
+  if (!teamReady()) return;
+  var list = colList(col);
+  var synced = teamRuntime.synced[col];
+  var localById = {};
+  list.forEach(function(x){ localById[x.id] = x; });
+  list.forEach(function(rec){
+    var h = recordHash(rec);
+    if (synced[rec.id] === h) return;
+    if (synced[rec.id] == null && rec.updatedBy !== team.uid) return; // 팀에 올리지 않은 개인 기록은 건드리지 않음
+    var key = col + '/' + rec.id;
+    if (teamRuntime.pendingPush[key]) return;
+    teamRuntime.pendingPush[key] = true;
+    CLOUD.adapter.putDoc(team.teamId, col, rec.id, rec).then(function(){
+      synced[rec.id] = h; delete teamRuntime.pendingPush[key];
+      teamRuntime.lastSyncAt = Date.now(); refreshTeamUI();
+    }, function(){
+      delete teamRuntime.pendingPush[key]; CLOUD.lastError = 'push'; refreshTeamUI();
+    });
+  });
+  Object.keys(synced).forEach(function(id){
+    if (localById[id]) return;
+    delete synced[id];
+    CLOUD.adapter.deleteDoc(team.teamId, col, id).then(function(){ teamRuntime.lastSyncAt = Date.now(); refreshTeamUI(); }, function(){});
+  });
+}
+
+function waitTeamInitial(ms){
+  return new Promise(function(resolve){
+    var start = Date.now();
+    (function poll(){
+      if (teamRuntime.initialDone.services && teamRuntime.initialDone.songs && teamRuntime.initialDone.roster) return resolve(true);
+      if (Date.now() - start > ms) return resolve(false);
+      setTimeout(poll, 120);
+    })();
+  });
+}
+
+function uploadLocalToTeam(){
+  if (!teamReady()) return Promise.resolve(0);
+  var jobs = []; var n = 0;
+  [['services', loadServices()], ['songs', loadSongs()], ['roster', loadRoster()]].forEach(function(pair){
+    var col = pair[0], list = pair[1];
+    list.forEach(function(rec){
+      rec.createdBy = team.uid; rec.createdByName = myTeamName();
+      rec.updatedBy = team.uid; rec.updatedByName = myTeamName();
+      rec.updatedAt = Date.now();
+      n++;
+      jobs.push(CLOUD.adapter.putDoc(team.teamId, col, rec.id, rec).then(function(){
+        teamRuntime.synced[col][rec.id] = recordHash(rec);
+      }));
+    });
+    saveJSON(col, list);
+  });
+  return Promise.all(jobs).then(function(){ scheduleWidgetSync(); return n; });
+}
+
+function refreshUIFromRemote(){
+  updateTabDot();
+  var ae = document.activeElement;
+  var typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && !ae.closest('.sheet');
+  var sheetOpen = $('#sheetBack') && !$('#sheetBack').hidden;
+  if (sheetOpen || typing) return;
+  renderTabKeepScroll();
+  scheduleWidgetSync();
+}
+
+function refreshTeamUI(){
+  updateTabDot();
+  if (state.tab !== 'settings') return;
+  if ($('#sheetBack') && !$('#sheetBack').hidden) return;
+  var ae = document.activeElement;
+  if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+  renderTabKeepScroll();
+}
+
+/* ── 팀 공유 설정 카드 ─────────────────────────────────────────────── */
+function teamCardHtml(){
+  var st = CLOUD.status;
+  var h = '<section class="card" id="teamCard">';
+  if (!team){
+    if (st === 'ready'){
+      return h + '<div class="sh"><h2>팀 공유</h2><span class="tag violet">무료 모드</span></div>' +
+        '<p class="hint" style="margin-top:0">초대코드 6자리로 팀원과 콘티·곡·리허설·로스터를 <b>실시간으로 함께</b> 써요. 팀원 누구나 콘티를 만들고 고치고 지울 수 있고, 회원가입 없이 익명으로 연결돼요.</p>' +
+        '<div class="btn-col" style="margin-top:12px">' +
+        '<button type="button" class="btn btn-primary btn-block" data-act="team-create-open">새 팀 만들기 (리더)</button>' +
+        '<button type="button" class="btn btn-ghost btn-block" data-act="team-join-open">초대코드로 합류 (팀원)</button></div>' +
+        '<p class="hint">무료(Spark) 모드 — 앱을 열고 있으면 새 콘티가 실시간으로 반영되고 인앱 알림이 떠요. 앱을 닫으면 알림이 오지 않으니 콘티 화면의 「팀에 카톡으로 알리기」로 단톡방에 알려 주세요.</p></section>';
+    }
+    if (st === 'loading' || st === 'idle'){
+      return h + '<div class="sh"><h2>팀 공유</h2><span class="tag">연결 확인 중…</span></div><p class="hint" style="margin-top:0">팀 공유 설정을 확인하고 있어요. 잠시만 기다려 주세요.</p></section>';
+    }
+    if (st === 'error'){
+      return h + '<div class="sh"><h2>팀 공유</h2><span class="tag red">연결 오류</span></div>' +
+        '<p class="hint" style="margin-top:0">Firebase에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 혼자 쓰기 모드는 그대로 동작해요.</p>' +
+        '<div class="btn-col" style="margin-top:12px"><button type="button" class="btn btn-ghost btn-block" data-act="team-retry">다시 연결</button></div></section>';
+    }
+    return h + '<div class="sh"><h2>팀 공유</h2><span class="tag">Firebase 설정 대기</span></div>' +
+      '<p class="hint" style="margin-top:0">팀 공유(6자리 초대코드 합류 · 실시간 동기화 · 인앱 알림)는 Firebase 프로젝트 설정 파일(<code>firebase-config.js</code>)이 연결되면 켜져요. 지금은 혼자 쓰기 모드로 모든 기능이 그대로 동작하고, 기록은 이 기기에만 저장돼요.</p></section>';
+  }
+
+  // 팀에 들어가 있는 상태
+  if (st !== 'ready'){
+    return h + '<div class="sh"><h2>팀 공유</h2><span class="tag amber">' + (st === 'loading' || st === 'idle' ? '연결 중…' : '연결 끊김') + '</span></div>' +
+      '<div class="team-box"><div class="team-title">' + esc(team.name || '우리 팀') + '</div><div class="team-me">내 표시 이름 · ' + esc(myTeamName()) + '</div></div>' +
+      '<p class="hint">지금은 Firebase에 연결되지 않아 이 기기의 기록만 보여요. 연결되면 자동으로 팀과 맞춰지고, 팀원 모두에게는 내 변경이 반영돼요.</p>' +
+      '<div class="btn-col" style="margin-top:12px">' +
+      '<button type="button" class="btn btn-ghost btn-block" data-act="team-retry">다시 연결</button>' +
+      '<button type="button" class="btn btn-danger-ghost btn-block" data-act="team-leave">팀에서 나가기</button></div></section>';
+  }
+
+  var members = (teamRuntime.members || []).slice().sort(function(a, b){
+    return (a.role === 'owner' ? 0 : 1) - (b.role === 'owner' ? 0 : 1) || (a.joinedAt || 0) - (b.joinedAt || 0);
+  });
+  var memberRows = members.map(function(m){
+    return '<div class="member-row"><span class="mname">' + esc(m.name || '팀원') + (m.uid === team.uid ? ' (나)' : '') + '</span>' +
+      (m.role === 'owner' ? '<span class="tag violet">리더</span>' : '<span class="tag">팀원</span>') +
+      (isTeamLeader() && m.uid !== team.uid ? '<button type="button" data-act="team-remove-member" data-uid="' + esc(m.uid) + '" data-name="' + esc(m.name || '팀원') + '" aria-label="' + esc(m.name || '팀원') + ' 내보내기">×</button>' : '') +
+      '</div>';
+  }).join('');
+  var pendingN = Object.keys(teamRuntime.pendingPush).length;
+  var syncCls = 'team-sync', syncTxt = '실시간 동기화 중';
+  if (pendingN){ syncTxt = '동기화 중… (' + pendingN + ')'; }
+  else if (navigator.onLine === false){ syncCls += ' warn'; syncTxt = '오프라인 — 연결되면 자동으로 맞춰져요'; }
+  else if (teamRuntime.lastSyncAt){ syncTxt += ' · 마지막 반영 ' + fmtStamp(teamRuntime.lastSyncAt, true); }
+  return h + '<div class="sh"><h2>팀 공유</h2><span class="tag violet">' + (isTeamLeader() ? '리더' : '팀원') + '</span></div>' +
+    '<div class="team-box">' +
+      '<div class="team-title">' + esc(team.name || '우리 팀') + '<span class="tag ' + (isTeamLeader() ? 'violet' : '') + '">' + (isTeamLeader() ? '리더' : '팀원') + '</span></div>' +
+      '<div class="team-me">내 표시 이름 · ' + esc(myTeamName()) + '<button type="button" class="link" data-act="team-nickname">바꾸기</button> · 팀원 ' + members.length + '명</div>' +
+      '<div class="team-code-row"><span class="team-code">초대코드 <b>' + esc(team.code) + '</b></span>' +
+      '<button type="button" class="btn btn-soft sm" data-act="team-copy-code">복사</button>' +
+      '<button type="button" class="btn btn-ghost sm share-btn" data-act="team-share-code">' + ICON.share + '카톡 공유</button></div>' +
+      (isTeamLeader() ? '<div class="team-code-actions"><button type="button" class="link" data-act="team-reissue">초대코드 재발급</button></div>' : '') +
+    '</div>' +
+    '<div class="member-list">' + (memberRows || '<p class="empty" style="margin:4px 0 2px">팀원 정보를 불러오는 중…</p>') + '</div>' +
+    '<label class="check"><input type="checkbox" data-change="team.notify"' + (team.notify.inapp ? ' checked' : '') + '> 새 콘티·일정 인앱 알림 받기</label>' +
+    '<p class="hint">앱을 열고 있으면 새 콘티가 올라오거나 바뀔 때 알림 배지와 토스트로 알려 줘요. 앱을 닫으면 알림이 오지 않아요 — 무료(Spark) 모드라서요. 대신 콘티 화면의 「팀에 카톡으로 알리기」로 단톡방에 바로 알릴 수 있어요.</p>' +
+    '<div class="' + syncCls + '"><i></i>' + esc(syncTxt) + '</div>' +
+    '<div class="btn-col" style="margin-top:12px">' +
+    (isTeamLeader() ? '<button type="button" class="btn btn-danger-ghost btn-block" data-act="team-disband">팀 해산하기</button>' : '<button type="button" class="btn btn-danger-ghost btn-block" data-act="team-leave">팀에서 나가기</button>') +
+    '</div></section>';
+}
+
+/* ── 팀 만들기 · 합류 · 설정 시트 ───────────────────────────────────── */
+function teamBusyBtn(act, busy, label){
+  var b = $('[data-act="' + act + '"]'); if (!b) return;
+  b.disabled = !!busy; if (label) b.textContent = label;
+}
+function openTeamCreateSheet(){
+  var lastNick = getRaw('lastNick') || '';
+  var counts = recordStats();
+  teamForm = { name: '', nick: lastNick, upload: true };
+  openSheet('<div class="sheet-head"><h2>새 팀 만들기</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+    '<p class="confirm-text">팀 이름을 정하면 <b>6자리 초대코드</b>가 만들어져요. 팀원은 회원가입 없이 그 코드로 합류해 콘티·곡·리허설·로스터를 함께 보고 고칠 수 있어요.</p>' +
+    '<label class="field"><span>팀 이름 *</span><input type="text" id="teamNameInput" data-bind="team.name" maxlength="30" placeholder="예: 베들레헴 찬양팀" autocomplete="off"></label>' +
+    '<label class="field"><span>내 표시 이름 (닉네임) *</span><input type="text" id="teamNickInput" data-bind="team.nick" maxlength="12" value="' + esc(lastNick) + '" placeholder="예: 윤재" autocomplete="off"></label>' +
+    '<label class="check"><input type="checkbox" id="teamUploadChk" data-change="team.upload" checked> 내 기록 올리기 — 곡 ' + counts.songs + ' · 콘티 ' + counts.services + ' · 봉사 ' + counts.roster + '</label>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="team-create-submit">팀 만들기</button><button type="button" class="btn btn-ghost" data-act="sheet-close">취소</button></div>');
+  var inp = $('#teamNameInput'); if (inp && !inp.value && !lastNick) { try { inp.focus(); } catch(e){} }
+}
+function submitTeamCreate(){
+  if (state.teamBusy) return;
+  var f = teamForm; if (!f) return;
+  var name = String(f.name || '').trim();
+  var nick = String(f.nick || '').trim();
+  if (!name){ toast('팀 이름을 적어 주세요'); return; }
+  if (name.length > 30){ toast('팀 이름은 30자까지 적을 수 있어요'); return; }
+  if (!nick){ toast('내 표시 이름(닉네임)을 적어 주세요'); return; }
+  if (nick.length > 12) nick = nick.slice(0, 12);
+  if (!CLOUD.adapter || CLOUD.status !== 'ready'){ toast('Firebase 연결이 준비되지 않았어요'); return; }
+  state.teamBusy = true;
+  teamBusyBtn('team-create-submit', true, '만드는 중…');
+  var code = genInviteCode(), tries = 0;
+  function makeCode(){
+    return CLOUD.adapter.checkCodeFree(code).then(function(free){
+      if (free) return code;
+      if (++tries > 5) throw new Error('code');
+      code = genInviteCode(); return makeCode();
+    });
+  }
+  makeCode().then(function(c){
+    return CLOUD.adapter.createTeam({ name: name, code: c, ownerName: nick }).then(function(res){ return { teamId: res.teamId, code: c }; });
+  }).then(function(r){
+    var t = { teamId: r.teamId, code: r.code, name: name, role: 'owner', uid: CLOUD.uid, displayName: nick, joinedAt: Date.now(), notify: { inapp: true } };
+    saveTeam(t); setRaw('lastNick', nick);
+    startTeamSync();
+    var uploadP = f.upload ? uploadLocalToTeam() : Promise.resolve(0);
+    return uploadP.then(function(n){
+      state.teamBusy = false;
+      openTeamCodeSheet(true, n);
+      renderTabKeepScroll();
+    });
+  }).catch(function(){
+    state.teamBusy = false;
+    teamBusyBtn('team-create-submit', false, '팀 만들기');
+    toast('팀을 만들지 못했어요 — 인터넷 연결을 확인해 주세요');
+  });
+}
+function openTeamCodeSheet(isNew, uploaded){
+  if (!team) return;
+  openSheet('<div class="sheet-head"><h2>' + (isNew ? '팀이 만들어졌어요' : '팀 초대코드') + '</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+    '<p class="confirm-text"><b>' + esc(team.name) + '</b> 팀원에게 아래 6자리 초대코드를 알려 주세요.' + (uploaded ? ' 내 기록 ' + uploaded + '건을 팀에 올렸어요.' : '') + '</p>' +
+    '<div class="code-big"><b id="teamCodeBig">' + esc(team.code) + '</b></div>' +
+    '<div class="sheet-code-actions"><button type="button" class="btn btn-soft" data-act="team-copy-code">코드 복사</button><button type="button" class="btn btn-primary share-btn" data-act="team-share-code">' + ICON.share + '카톡·문자로 보내기</button></div>' +
+    '<p class="hint">보낸 초대 글에는 팀 이름과 초대코드가 들어 있어요. 팀원은 앱 → 설정 → 팀 공유 → 「초대코드로 합류」에서 코드를 입력하면 돼요.</p>' +
+    '<div class="form-actions"><button type="button" class="btn btn-ghost btn-block" data-act="sheet-close">확인</button></div>');
+}
+function openTeamJoinSheet(){
+  var lastNick = getRaw('lastNick') || '';
+  var counts = recordStats();
+  teamForm = { code: '', nick: lastNick, upload: false };
+  openSheet('<div class="sheet-head"><h2>초대코드로 합류</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+    '<p class="confirm-text">리더가 알려 준 <b>6자리 초대코드</b>와 내 표시 이름(닉네임)을 적어 주세요. 회원가입 없이 바로 합류해요.</p>' +
+    '<label class="field"><span>초대코드 (영문·숫자 6자리) *</span><input type="text" id="teamCodeInput" class="code-input" data-bind="team.code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="6" placeholder="ABC234" autocomplete="off"></label>' +
+    '<label class="field"><span>내 표시 이름 (닉네임) *</span><input type="text" id="teamNickInput" data-bind="team.nick" maxlength="12" value="' + esc(lastNick) + '" placeholder="예: 수빈" autocomplete="off"></label>' +
+    '<label class="check"><input type="checkbox" id="teamUploadChk" data-change="team.upload"> 내 곡·콘티·로스터도 팀에 올리기 (곡 ' + counts.songs + ' · 콘티 ' + counts.services + ' · 봉사 ' + counts.roster + ')</label>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="team-join-submit">합류하기</button><button type="button" class="btn btn-ghost" data-act="sheet-close">취소</button></div>');
+}
+function submitTeamJoin(){
+  if (state.teamBusy) return;
+  var f = teamForm; if (!f) return;
+  var code = normInviteCode(f.code || '');
+  var nick = String(f.nick || '').trim();
+  if (code.length !== 6){ toast('초대코드 6자리를 입력해 주세요'); return; }
+  if (!nick){ toast('내 표시 이름(닉네임)을 적어 주세요'); return; }
+  if (nick.length > 12) nick = nick.slice(0, 12);
+  if (!CLOUD.adapter || CLOUD.status !== 'ready'){ toast('Firebase 연결이 준비되지 않았어요'); return; }
+  state.teamBusy = true;
+  teamBusyBtn('team-join-submit', true, '합류 중…');
+  CLOUD.adapter.lookupCode(code).then(function(inv){
+    if (!inv || !inv.teamId) throw new Error('notfound');
+    return CLOUD.adapter.joinTeam({ teamId: inv.teamId, code: code, name: nick }).then(function(){ return inv; });
+  }).then(function(inv){
+    return CLOUD.adapter.getTeam(inv.teamId).then(function(td){
+      var t = { teamId: inv.teamId, code: code, name: (td && td.name) || inv.name || '우리 팀', role: (td && td.ownerUid === CLOUD.uid) ? 'owner' : 'member', uid: CLOUD.uid, displayName: nick, joinedAt: Date.now(), notify: { inapp: true } };
+      saveTeam(t); setRaw('lastNick', nick); startTeamSync();
+      return waitTeamInitial(5000).then(function(){
+        if (!f.upload) return 0;
+        return uploadLocalToTeam();
+      });
+    });
+  }).then(function(n){
+    state.teamBusy = false;
+    closeSheet(); renderTabKeepScroll();
+    toast(team.name + ' 팀에 합류했어요' + (n ? ' — 내 기록 ' + n + '건도 올렸어요' : ''));
+  }).catch(function(err){
+    state.teamBusy = false;
+    teamBusyBtn('team-join-submit', false, '합류하기');
+    if (err && err.message === 'notfound') toast('초대코드를 찾을 수 없어요 — 코드를 다시 확인해 주세요');
+    else toast('합류하지 못했어요 — 인터넷 연결을 확인해 주세요');
+  });
+}
+function openNicknameSheet(){
+  if (!team) return;
+  teamForm = { nick: myTeamName() };
+  openSheet('<div class="sheet-head"><h2>내 표시 이름 바꾸기</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+    '<p class="confirm-text">콘티 카드의 작성자와 팀원 목록에 보이는 이름이에요.</p>' +
+    '<label class="field"><span>내 표시 이름 (닉네임) *</span><input type="text" id="teamNickInput" data-bind="team.nick" maxlength="12" value="' + esc(myTeamName()) + '" autocomplete="off"></label>' +
+    '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="team-nick-save">저장</button><button type="button" class="btn btn-ghost" data-act="sheet-close">취소</button></div>');
+}
+function submitNickname(){
+  var f = teamForm; if (!f || !team) return;
+  var nick = String(f.nick || '').trim();
+  if (!nick){ toast('내 표시 이름(닉네임)을 적어 주세요'); return; }
+  if (nick.length > 12) nick = nick.slice(0, 12);
+  var done = function(){ team.displayName = nick; saveTeam(team); setRaw('lastNick', nick); closeSheet(); renderTabKeepScroll(); toast('내 표시 이름을 ' + nick + '(으)로 바꿨어요'); };
+  if (!teamReady()){ done(); return; }
+  CLOUD.adapter.updateMemberName(team.teamId, team.uid, nick).then(done, function(){ toast('이름을 바꾸지 못했어요 — 인터넷 연결을 확인해 주세요'); });
+}
+function reissueTeamCodeConfirm(){
+  if (!isTeamLeader() || !team) return;
+  confirmSheet('초대코드 재발급', '새 6자리 코드를 만들면 이전 코드로는 더 이상 합류할 수 없어요. 팀원에게 새 코드를 알려 주세요.', '재발급', function(){
+    closeSheet();
+    var newCode = genInviteCode();
+    var go = function(c){ CLOUD.adapter.reissueCode(team.teamId, team.code, c, team.name).then(function(){
+      team.code = c; saveTeam(team); renderTabKeepScroll(); openTeamCodeSheet(false, 0);
+    }, function(){ toast('코드를 재발급하지 못했어요 — 인터넷 연결을 확인해 주세요'); }); };
+    CLOUD.adapter.checkCodeFree(newCode).then(function(free){ if (free) go(newCode); else { newCode = genInviteCode(); go(newCode); } }, function(){ go(newCode); });
+  });
+}
+function removeMemberConfirm(uid, name){
+  if (!isTeamLeader() || !team || uid === team.uid) return;
+  confirmSheet('팀원 내보내기', '작성자 ' + name + ' 님을 팀에서 내보낼까요? 이분은 더 이상 팀 콘티를 보고 고칠 수 없어요(내보낸 분의 기기에 저장된 기록은 남아요).', '내보내기', function(){
+    closeSheet();
+    CLOUD.adapter.removeMember(team.teamId, uid).then(function(){ toast(name + ' 님을 팀에서 내보냈어요'); }, function(){ toast('내보내지 못했어요 — 인터넷 연결을 확인해 주세요'); });
+  }, true);
+}
+function leaveTeamConfirm(){
+  if (!team) return;
+  confirmSheet('팀에서 나가기', (team.name || '팀') + ' 팀 공유에서 나갈까요? 이 기기에 저장된 콘티·곡·로스터는 그대로 남아 혼자 쓰기 모드로 계속 쓸 수 있어요. 다시 합류하려면 초대코드가 필요해요.', '나가기', function(){
+    closeSheet();
+    var tId = team.teamId, u = team.uid;
+    var fin = function(){ stopTeamSync(); saveTeam(null); state.contiSel = null; state.rehSel = null; renderAll(); toast('팀에서 나갔어요 — 기록은 이 기기에 남아 있어요'); };
+    if (teamReady()) CLOUD.adapter.leaveTeam(tId, u).then(fin, fin); else fin();
+  }, true);
+}
+function disbandTeamConfirm(){
+  if (!isTeamLeader() || !team) return;
+  confirmSheet('팀 해산하기 (1/2)', '팀을 해산하면 팀원 모두가 팀 공유에서 나가게 되고, Firebase에 올려 둔 팀의 콘티·곡·로스터·팀원 정보가 삭제돼요. 이 기기의 기록은 남아요.', '다음 단계', function(){
+    confirmSheet('팀 해산하기 (2/2)', '정말로 「' + team.name + '」 팀을 해산할까요? 이 작업은 되돌릴 수 없어요.', '팀 해산', function(){
+      closeSheet();
+      var tId = team.teamId, code = team.code;
+      teamRuntime.closing = true;
+      CLOUD.adapter.disbandTeam(tId, code).then(function(){
+        stopTeamSync(); saveTeam(null); state.contiSel = null; state.rehSel = null; renderAll();
+        toast('팀을 해산했어요 — 기록은 이 기기에 남아 있어요');
+      }, function(){ teamRuntime.closing = false; toast('팀을 해산하지 못했어요 — 인터넷 연결을 확인해 주세요'); });
+    }, true);
+  }, true);
+}
+function buildTeamInviteText(){
+  if (!team) return '';
+  return '🎵 찬양팀 다이어리 팀 초대\n팀 이름 · ' + team.name + '\n초대코드 · ' + team.code + '\n\n' +
+    '앱 설정 → 팀 공유 → 「초대코드로 합류」에서 위 6자리 코드를 입력하면 가입 없이 바로 합류돼요.\n' +
+    '콘티·곡·리허설·봉사 로스터를 팀원끼리 실시간으로 함께 볼 수 있어요.';
+}
+function shareTeamCode(){ if (!team) return; shareText('팀 초대 코드', buildTeamInviteText()); }
+function shareTeamNotify(id){
+  var sv = getService(id); if (!sv){ toast('콘티를 찾을 수 없어요'); return; }
+  var text = '📣 [' + myTeamName() + '님] 새 예배 콘티가 올라왔어요 — ' + team.name + '\n\n' + buildContiShareText(id);
+  shareText('팀에 카톡으로 알리기', text);
+}
+function requestNotifPermission(){
+  try {
+    if (typeof Notification === 'undefined') return;
+    if (Notification.permission === 'default' && typeof Notification.requestPermission === 'function'){
+      Notification.requestPermission().then(function(p){ if (p === 'granted') toast('앱을 열고 있을 때 새 콘티를 알림으로도 보여 드려요'); });
+    }
+  } catch(e){}
+}
+function retryCloudConnect(){
+  CLOUD.started = false; CLOUD.status = 'idle'; CLOUD.lastError = '';
+  stopTeamSync();
+  resolveCloud();
+  renderTabKeepScroll();
+}
+
 /* ────────────────────────── 입력 · 변경 처리 ────────────────────────── */
 function onBindInput(el){
   var bind = el.dataset.bind; if (!bind) return;
@@ -1334,6 +2140,9 @@ function onBindInput(el){
   else if (bind.indexOf('reh.') === 0){ if (state.rehDraft) state.rehDraft[bind.slice(4)] = el.value; }
   else if (bind === 'roster.name'){ state.rosterForm.name = el.value; }
   else if (bind === 'roster.note'){ state.rosterForm.note = el.value; }
+  else if (bind === 'team.name'){ if (teamForm) teamForm.name = el.value; }
+  else if (bind === 'team.nick'){ if (teamForm) teamForm.nick = el.value; }
+  else if (bind === 'team.code'){ var cv = normInviteCode(el.value); if (el.value !== cv) el.value = cv; if (teamForm) teamForm.code = cv; }
 }
 function onChangeEl(el){
   var ch = el.dataset.change; if (!ch) return;
@@ -1358,6 +2167,10 @@ function onChangeEl(el){
     if (metro.on){ metroRestart(); }
     renderTabKeepScroll();
   }
+  else if (ch === 'team.notify'){
+    if (team){ team.notify.inapp = !!el.checked; saveTeam(team); if (team.notify.inapp) requestNotifPermission(); updateTabDot(); toast(team.notify.inapp ? '앱을 열고 있을 때 새 콘티 알림을 받아요' : '인앱 알림을 껐어요'); renderTabKeepScroll(); }
+  }
+  else if (ch === 'team.upload'){ if (teamForm) teamForm.upload = !!el.checked; }
 }
 
 /* ────────────────────────── 메트로놈 (Web Audio) ────────────────────────── */
@@ -1423,7 +2236,7 @@ function bumpMetroBpm(delta){
 /* ────────────────────────── 백업 · 복원 ────────────────────────── */
 function snapshotRaw(){ var o = {}; allStorageKeys().forEach(function(k){ o[k.slice(K.length)] = getRaw(k.slice(K.length)); }); return o; }
 function restoreRaw(o){
-  var keep = ['settings'];
+  var keep = ['settings', 'team', 'notifs', 'lastNick'];
   allStorageKeys().forEach(function(k){ var name = k.slice(K.length); if (!(name in o) && keep.indexOf(name) < 0) delRaw(name); });
   Object.keys(o).forEach(function(name){ if (o[name] == null) delRaw(name); else setRaw(name, o[name]); });
 }
@@ -1488,6 +2301,7 @@ function handleImportFile(input){
     state.contiSel = null; state.rehSel = null; state.rehDraft = null; state.addItem = { type: '찬양', songId: '', title: '', minutes: 5, note: '' };
     metroStop();
     applyTheme(); closeSheet(); renderAll(); scheduleWidgetSync();
+    if (teamReady()){ stopTeamSync(); startTeamSync(); }
     toast('백업을 불러왔어요 (곡 ' + res.songs + ' · 콘티 ' + res.services + ' · 봉사 ' + res.roster + ')');
   };
   reader.onerror = function(){ toast('백업 파일을 읽지 못했어요'); input.value = ''; };
@@ -1528,7 +2342,8 @@ function editSvc(id){
 }
 function deleteSvcConfirm(id){
   var sv = getService(id); if (!sv) return;
-  confirmSheet('예배 지우기', sv.kind + ' · ' + prettyDate(sv.date) + ' (' + sv.time + ') 콘티와 순서·리허설 기록을 지웁니다. 이 예배의 봉사 로스터 배정은 따로 남아 있어요. 되돌릴 수 없어요.', '지우기', function(){
+  var by = recAuthorName(sv) ? ('작성자 ' + recAuthorName(sv) + ' · ') : '';
+  confirmSheet('예배 지우기', by + serviceLabel(sv) + ' · ' + prettyDate(sv.date) + ' (' + sv.time + ') 콘티와 순서·리허설 기록을 지웁니다.' + (team ? ' 팀 공유 중이라 팀원 모두에게서 지워져요.' : '') + ' 이 예배의 봉사 로스터 배정은 따로 남아 있어요. 되돌릴 수 없어요.', '지우기', function(){
     var list = loadServices().filter(function(s){ return s.id !== id; });
     saveServices(list);
     if (state.contiSel === id) state.contiSel = null;
@@ -1571,11 +2386,20 @@ function deleteItemConfirm(id){
   var list = loadServices(); var sv = null;
   for (var i = 0; i < list.length; i++) if (list[i].id === state.contiSel) sv = list[i];
   if (!sv) return;
-  var before = sv.items.length;
-  sv.items = sv.items.filter(function(it){ return it.id !== id; });
-  if (sv.items.length === before) return;
-  sv.updatedAt = Date.now();
-  saveServices(list); toast('순서에서 지웠어요'); renderTabKeepScroll();
+  var theItem = sv.items.filter(function(it){ return it.id === id; })[0];
+  if (!theItem) return;
+  var doDel = function(){
+    var l2 = loadServices(); var s2 = null;
+    for (var j = 0; j < l2.length; j++) if (l2[j].id === state.contiSel) s2 = l2[j];
+    if (!s2) return;
+    var before = s2.items.length;
+    s2.items = s2.items.filter(function(it){ return it.id !== id; });
+    if (s2.items.length === before) return;
+    s2.updatedAt = Date.now();
+    saveServices(l2); toast('순서에서 지웠어요'); renderTabKeepScroll();
+  };
+  if (!team){ doDel(); return; }
+  confirmSheet('순서 항목 지우기', '작성자 ' + (recAuthorName(sv) || '팀원') + ' · 「' + (theItem.title || '제목 없음') + '」\n' + sv.kind + ' ' + shortDate(sv.date) + ' 콘티에서 이 순서를 지워요 — 팀원 모두에게서 지워져요.', '지우기', function(){ closeSheet(); doDel(); });
 }
 function saveSongForm(){
   var f = state.songForm; if (!f) return;
@@ -1611,7 +2435,7 @@ function saveSongForm(){
 }
 function deleteSongConfirm(id){
   var s = getSong(id); if (!s) return;
-  confirmSheet('곡 삭제', '「' + s.title + '」을(를) 곡 라이브러리에서 지웁니다. 이미 예배 콘티에 넣은 순서는 그대로 남아 있어요. 되돌릴 수 없어요.', '지우기', function(){
+  confirmSheet('곡 삭제', (recAuthorName(s) ? '작성자 ' + recAuthorName(s) + ' · ' : '') + '「' + s.title + '」을(를) 곡 라이브러리에서 지웁니다.' + (team ? ' 팀 공유 중이라 팀원 모두에게서 지워져요.' : '') + ' 이미 예배 콘티에 넣은 순서는 그대로 남아 있어요. 되돌릴 수 없어요.', '지우기', function(){
     saveSongs(loadSongs().filter(function(x){ return x.id !== id; }));
     if (state.songDetail && state.songDetail.id === id){ state.songDetail = null; if (metro.on) metroStop(); }
     closeSheet(); renderAll(); toast('곡을 지웠어요');
@@ -1679,13 +2503,13 @@ function rosterAddFromForm(){
 }
 function deleteRosterConfirm(id){
   var r = loadRoster().filter(function(x){ return x.id === id; })[0]; if (!r) return;
-  confirmSheet('배정 삭제', r.date.replace(/-/g, '.') + ' ' + r.kind + ' · ' + r.role + ' ' + r.name + ' 배정을 지울까요?', '지우기', function(){
+  confirmSheet('배정 삭제', (recAuthorName(r) ? '작성자 ' + recAuthorName(r) + ' · ' : '') + r.date.replace(/-/g, '.') + ' ' + r.kind + ' · ' + r.role + ' ' + r.name + ' 배정을 지울까요?' + (team ? ' (팀원 모두에게서 지워져요)' : ''), '지우기', function(){
     saveRoster(loadRoster().filter(function(x){ return x.id !== id; }));
     closeSheet(); renderTabKeepScroll(); toast('배정을 지웠어요');
   }, true);
 }
 function resetRecords(){
-  confirmSheet('모든 기록 지우기 (1/2)', '곡 라이브러리, 예배 콘티와 순서, 리허설 체크·메모·피드백, 봉사 로스터를 모두 지웁니다. 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 내보내 주세요.', '다음 단계', function(){
+  confirmSheet('모든 기록 지우기 (1/2)', '곡 라이브러리, 예배 콘티와 순서, 리허설 체크·메모·피드백, 봉사 로스터를 모두 지웁니다.' + (team ? ' 팀 공유 중이에요 — 팀의 콘티·곡·로스터도 함께 지워져 팀원 모두에게서 사라져요.' : '') + ' 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 내보내 주세요.', '다음 단계', function(){
     confirmSheet('모든 기록 지우기 (2/2)', '정말로 모든 찬양팀 기록을 지울까요? 이 작업은 되돌릴 수 없습니다.', '모두 지우기', function(){
       ['songs', 'services', 'roster', 'widgetPayload'].forEach(function(k){ delRaw(k); });
       state.songForm = null; state.songOrig = null; state.songDetail = null; state.svcForm = null; state.svcOrig = null;
@@ -1695,6 +2519,7 @@ function resetRecords(){
       state.rosterForm = { date: nextSundayKey(), kind: '주일 2부', role: '인도', name: '', note: '' };
       if (metro.on) metroStop();
       state.rosterMonth = todayKey().slice(0, 7);
+      if (teamReady()){ ['services', 'songs', 'roster'].forEach(function(c){ pushTeamDiff(c); }); }
       closeSheet(); renderAll(); scheduleWidgetSync(); toast('모든 기록을 지웠어요');
     }, true);
   }, true);
@@ -1804,6 +2629,27 @@ function handleAct(act, el){
       toast(okc ? '복사했어요 — 카카오톡에 붙여 넣어 보세요' : '길게 눌러 전체 선택해 주세요'); break;
     }
 
+    case 'team-create-open': openTeamCreateSheet(); break;
+    case 'team-join-open': openTeamJoinSheet(); break;
+    case 'team-create-submit': submitTeamCreate(); break;
+    case 'team-join-submit': submitTeamJoin(); break;
+    case 'team-copy-code': copyText(team ? team.code : '').then(function(okc2){ toast(okc2 ? '초대코드를 복사했어요' : '복사하지 못했어요 — 길게 눌러 선택해 주세요'); }); break;
+    case 'team-share-code': shareTeamCode(); break;
+    case 'team-reissue': reissueTeamCodeConfirm(); break;
+    case 'team-remove-member': removeMemberConfirm(el.dataset.uid, el.dataset.name || '팀원'); break;
+    case 'team-leave': leaveTeamConfirm(); break;
+    case 'team-disband': disbandTeamConfirm(); break;
+    case 'team-nickname': openNicknameSheet(); break;
+    case 'team-nick-save': submitNickname(); break;
+    case 'team-retry': retryCloudConnect(); break;
+    case 'team-notify-conti': shareTeamNotify(el.dataset.id); break;
+    case 'notif-open': {
+      var nid = el.dataset.id; markNoticeRead(nid);
+      if (getService(nid)){ state.tab = 'conti'; state.contiSel = nid; state.svcForm = null; state.svcOrig = null; renderAll(); window.scrollTo(0, 0); }
+      else { renderAll(); toast('콘티를 찾을 수 없어요'); }
+      break;
+    }
+    case 'notif-dismiss': markAllNoticesRead(); renderTabKeepScroll(); toast('알림을 모두 읽음으로 표시했어요'); break;
     case 'set-theme': settings.theme = el.dataset.theme; saveSettings(); applyTheme(); renderTabKeepScroll(); break;
     case 'widget-help': openWidgetHelp(); break;
     case 'widget-sync': { if (!syncWidgetNow(false)) toast('안드로이드 앱에서만 위젯을 새로 고칠 수 있어요. 앱을 열 때마다 자동으로 맞춰집니다.'); break; }
@@ -1869,7 +2715,7 @@ window.__worshipApplyBackup = function(obj){ var r = applyBackup(obj); if (r.ok)
 window.__worshipMetroOn = function(){ return metro.on; };
 
 /* ────────────────────────── 렌더 · 초기화 ────────────────────────── */
-var TAB_SUB = { today: '찬양팀·예배봉사자의 오늘', conti: '예배 콘티 · 세트리스트', songs: '곡 라이브러리 · 키 이조 · 메트로놈', rehearsal: '파트 체크리스트 · 예배 피드백', roster: '봉사 순번표 · 월간 집계', settings: '테마 · 백업 · 개인정보' };
+var TAB_SUB = { today: '찬양팀·예배봉사자의 오늘', conti: '예배 콘티 · 세트리스트', songs: '곡 라이브러리 · 키 이조 · 메트로놈', rehearsal: '파트 체크리스트 · 예배 피드백', roster: '봉사 순번표 · 월간 집계', settings: '팀 공유 · 테마 · 백업 · 개인정보' };
 function renderAll(){
   applyTheme();
   $$('.tab').forEach(function(b){ var on = b.dataset.tab === state.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
@@ -1882,6 +2728,7 @@ function renderAll(){
   else if (state.tab === 'roster') html = renderRoster();
   else if (state.tab === 'settings') html = renderSettings();
   view.innerHTML = html; view.setAttribute('data-tab', state.tab);
+  updateTabDot();
 }
 function renderTabKeepScroll(){ var y = window.scrollY; renderAll(); window.scrollTo(0, y); }
 function renderTabKeepFocus(){
@@ -1914,7 +2761,10 @@ function init(){
   state.metro = null; state.metroOn = false;
   state.rosterMonth = todayKey().slice(0, 7);
   state.rosterForm.date = nextSundayKey();
+  team = loadTeam();
   bindGlobal(); renderAll();
+  resolveCloud();
+  window.addEventListener('online', function(){ if (teamReady()){ ['services', 'songs', 'roster'].forEach(function(c){ pushTeamDiff(c); }); } });
   var nativeShell = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
   if (!nativeShell && 'serviceWorker' in navigator && /^https?:/.test(location.protocol)){ try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch(e){} }
   setTimeout(function(){ syncWidgetNow(true); }, 400);

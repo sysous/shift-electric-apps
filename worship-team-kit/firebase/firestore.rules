@@ -1,0 +1,215 @@
+rules_version = '2';
+
+// ─────────────────────────────────────────────────────────────
+// 찬양팀 다이어리 v1.1.0 · Firestore 보안 규칙 (Spark 무료 요금제)
+//
+// 원칙
+//  1. 로그인한(익명 포함) 사용자만 접근한다.  `allow read, write: if true` 같은 전체 공개 규칙 없음.
+//  2. 초대코드(inviteCodes/{code})로 합류해 members/{uid} 문서가 있는 사람만 팀 데이터를 읽고 쓴다.
+//  3. 팀원 누구나 콘티(services)·곡(songs)·봉사 로스터(roster)를 만들고·고치고·지울 수 있다.
+//     (콘티를 돌아가면서 만들고, 삭제도 팀원 누구나 가능 — 단, 앱에서 확인 다이얼로그를 거친다)
+//  4. 팀 설정(팀 이름·초대코드 재발급·팀 해산·팀원 내보내기)은 리더(ownerUid)만 할 수 있다.
+//  5. 모든 쓰기는 보낸 사람 uid(updatedBy)와 작성자(createdBy)를 검증하고, 문자열·개수 상한으로 악용을 막는다.
+// ─────────────────────────────────────────────────────────────
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function teamRef(teamId) {
+      return /databases/$(database)/documents/teams/$(teamId);
+    }
+    function memberRef(teamId, uid) {
+      return /databases/$(database)/documents/teams/$(teamId)/members/$(uid);
+    }
+    function teamExists(teamId) {
+      return exists(teamRef(teamId));
+    }
+    function teamData(teamId) {
+      return get(teamRef(teamId)).data;
+    }
+    function isMember(teamId) {
+      return signedIn() && teamExists(teamId) && exists(memberRef(teamId, request.auth.uid));
+    }
+    function isOwner(teamId) {
+      return signedIn() && teamExists(teamId) && teamData(teamId).ownerUid == request.auth.uid;
+    }
+    function validCode(code) {
+      return code is string && code.matches('^[A-Z0-9]{6}$');
+    }
+    function validName(s) {
+      return s is string && s.size() >= 1 && s.size() <= 20;
+    }
+    function validTeamName(s) {
+      return s is string && s.size() >= 1 && s.size() <= 30;
+    }
+    function maxLen(v, n) {
+      return v is string && v.size() <= n;
+    }
+    function teamFields() {
+      return ['app', 'v', 'name', 'ownerUid', 'code', 'createdAt', 'updatedAt'];
+    }
+    function memberFields() {
+      return ['uid', 'name', 'role', 'joinedAt', 'viaCode'];
+    }
+
+    // ── 초대코드 → 팀 ID 안내표 ────────────────────────────────
+    // 로그인한 사용자는 6자리 코드 한 건만 조회할 수 있다(합류용). 목록 조회는 막는다.
+    match /inviteCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && validCode(code)
+        && request.resource.data.keys().hasOnly(['teamId', 'name', 'ownerUid', 'createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.teamId is string
+        && maxLen(request.resource.data.name, 30)
+        && teamExists(request.resource.data.teamId)
+        && teamData(request.resource.data.teamId).ownerUid == request.auth.uid
+        && teamData(request.resource.data.teamId).code == code;
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // ── 팀 문서 ────────────────────────────────────────────────
+    match /teams/{teamId} {
+      allow get: if isMember(teamId);
+      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(teamFields())
+        && request.resource.data.ownerUid == request.auth.uid
+        && validTeamName(request.resource.data.name)
+        && validCode(request.resource.data.code);
+      allow update: if isOwner(teamId)
+        && request.resource.data.keys().hasOnly(teamFields())
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && validTeamName(request.resource.data.name)
+        && validCode(request.resource.data.code);
+      allow delete: if isOwner(teamId);
+    }
+
+    // ── 팀원 ───────────────────────────────────────────────────
+    // 본인만 만들 수 있고, 리더(owner)는 팀의 ownerUid, 팀원(member)은 현재 초대코드가 맞아야 한다.
+    // 닉네임 변경은 본인만, 내보내기는 리더만, 나가기는 본인만 할 수 있다.
+    match /teams/{teamId}/members/{memberUid} {
+      allow read: if isMember(teamId);
+      allow create: if signedIn() && request.auth.uid == memberUid
+        && request.resource.data.keys().hasOnly(memberFields())
+        && request.resource.data.uid == memberUid
+        && validName(request.resource.data.name)
+        && (
+             (request.resource.data.role == 'owner' && teamData(teamId).ownerUid == request.auth.uid)
+          || (request.resource.data.role == 'member' && teamData(teamId).code == request.resource.data.viaCode)
+        );
+      allow update: if signedIn() && request.auth.uid == memberUid
+        && request.resource.data.keys().hasOnly(memberFields())
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.joinedAt == resource.data.joinedAt
+        && validName(request.resource.data.name);
+      allow delete: if isOwner(teamId) || (signedIn() && request.auth.uid == memberUid);
+    }
+
+    // ── 콘티(예배 일정) — 팀원 누구나 생성·수정·삭제 ─────────────
+    match /teams/{teamId}/services/{docId} {
+      allow read: if isMember(teamId);
+      allow create: if isMember(teamId)
+        && request.resource.data.id == docId
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.updatedBy == request.auth.uid
+        && maxLen(request.resource.data.createdByName, 20)
+        && maxLen(request.resource.data.updatedByName, 20)
+        && request.resource.data.updatedAt is number
+        && maxLen(request.resource.data.title, 200)
+        && maxLen(request.resource.data.leader, 60)
+        && maxLen(request.resource.data.notes, 2000)
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 100;
+      allow update: if isMember(teamId)
+        && request.resource.data.id == docId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.updatedBy == request.auth.uid
+        && maxLen(request.resource.data.createdByName, 20)
+        && maxLen(request.resource.data.updatedByName, 20)
+        && request.resource.data.updatedAt is number
+        && maxLen(request.resource.data.title, 200)
+        && maxLen(request.resource.data.leader, 60)
+        && maxLen(request.resource.data.notes, 2000)
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 100;
+      allow delete: if isMember(teamId);
+    }
+
+    // ── 곡 라이브러리 — 팀원 누구나 생성·수정·삭제 ───────────────
+    match /teams/{teamId}/songs/{docId} {
+      allow read: if isMember(teamId);
+      allow create: if isMember(teamId)
+        && request.resource.data.id == docId
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.updatedBy == request.auth.uid
+        && maxLen(request.resource.data.createdByName, 20)
+        && maxLen(request.resource.data.updatedByName, 20)
+        && request.resource.data.updatedAt is number
+        && maxLen(request.resource.data.title, 200)
+        && maxLen(request.resource.data.artist, 120)
+        && maxLen(request.resource.data.chords, 8000)
+        && maxLen(request.resource.data.memo, 2000)
+        && maxLen(request.resource.data.link, 500);
+      allow update: if isMember(teamId)
+        && request.resource.data.id == docId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.updatedBy == request.auth.uid
+        && maxLen(request.resource.data.createdByName, 20)
+        && maxLen(request.resource.data.updatedByName, 20)
+        && request.resource.data.updatedAt is number
+        && maxLen(request.resource.data.title, 200)
+        && maxLen(request.resource.data.artist, 120)
+        && maxLen(request.resource.data.chords, 8000)
+        && maxLen(request.resource.data.memo, 2000)
+        && maxLen(request.resource.data.link, 500);
+      allow delete: if isMember(teamId);
+    }
+
+    // ── 봉사 로스터 — 팀원 누구나 생성·수정·삭제 ─────────────────
+    match /teams/{teamId}/roster/{docId} {
+      allow read: if isMember(teamId);
+      allow create: if isMember(teamId)
+        && request.resource.data.id == docId
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.updatedBy == request.auth.uid
+        && maxLen(request.resource.data.createdByName, 20)
+        && maxLen(request.resource.data.updatedByName, 20)
+        && request.resource.data.updatedAt is number
+        && maxLen(request.resource.data.name, 40)
+        && maxLen(request.resource.data.note, 200);
+      allow update: if isMember(teamId)
+        && request.resource.data.id == docId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.updatedBy == request.auth.uid
+        && maxLen(request.resource.data.createdByName, 20)
+        && maxLen(request.resource.data.updatedByName, 20)
+        && request.resource.data.updatedAt is number
+        && maxLen(request.resource.data.name, 40)
+        && maxLen(request.resource.data.note, 200);
+      allow delete: if isMember(teamId);
+    }
+
+    // ── (향후 Blaze + FCM 푸시 확장용) 기기 푸시 토큰 ─────────────
+    // Spark 무료 모드에서는 쓰지 않는다. 앱은 본인 토큰만 쓰고, 팀원은 읽을 수 있다.
+    match /teams/{teamId}/tokens/{memberUid} {
+      allow read: if isMember(teamId);
+      allow create, update: if signedIn() && request.auth.uid == memberUid
+        && exists(memberRef(teamId, memberUid))
+        && request.resource.data.token is string
+        && request.resource.data.token.size() >= 16
+        && request.resource.data.token.size() <= 4096;
+      allow delete: if (signedIn() && request.auth.uid == memberUid) || isOwner(teamId);
+    }
+
+    // 그 밖의 모든 경로는 차단
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

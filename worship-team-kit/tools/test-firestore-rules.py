@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""찬양팀 다이어리 v1.1.0 — Firestore 보안 규칙 실제 검증 (배포된 규칙 대상).
+
+Firebase Auth(익명) + Firestore REST 로 세 명(리더·팀원·외부인)을 만들어
+  · 외부인 차단(읽기/쓰기/목록)
+  · 초대코드 조회 → 합류(올바른 코드만)
+  · 팀원 누구나 콘티 생성·수정·삭제
+  · 작성자·발신자 위조 차단
+  · 팀 설정(이름·초대코드·해산)·팀원 내보내기는 리더만
+을 실제 요청의 HTTP 상태로 확인한다. 끝나면 만든 문서는 모두 지운다.
+
+실행: python3 apps/worship-team-kit/tools/test-firestore-rules.py
+"""
+import json
+import os
+import random
+import string
+import sys
+import urllib.error
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))          # apps/
+WS = os.path.dirname(ROOT)                             # /workspace
+CFG = os.path.join(ROOT, "worship-team", "firebase-config.js")
+DOCS = os.path.join(WS, "documents", "app-upgrades", "worship-team-v1.1.0", "evidence")
+os.makedirs(DOCS, exist_ok=True)
+
+API_KEY = None
+PROJECT = None
+for line in open(CFG, encoding="utf-8"):
+    if "apiKey:" in line:
+        API_KEY = line.split("'")[1]
+    if "projectId:" in line:
+        PROJECT = line.split("'")[1]
+assert API_KEY and PROJECT, "firebase-config.js 에서 apiKey/projectId 를 읽지 못했습니다"
+
+FS = "https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents" % PROJECT
+RESULTS = []
+
+
+def check(cond, msg):
+    ok = bool(cond)
+    RESULTS.append((ok, msg))
+    print(("PASS  " if ok else "FAIL  ") + msg)
+    return ok
+
+
+def post_json(url, payload, token=None):
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, method="POST")
+    req.add_header("Content-Type", "application/json")
+    if token:
+        req.add_header("Authorization", "Bearer " + token)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status, json.loads(r.read().decode("utf-8") or "{}")
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "ignore")
+        try:
+            return e.code, json.loads(body)
+        except Exception:
+            return e.code, {"raw": body[:200]}
+
+
+def anon_signup():
+    st, j = post_json("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=%s" % API_KEY, {"returnSecureToken": True})
+    assert st == 200, (st, j)
+    return j["idToken"], j["localId"]
+
+
+def fs_req(method, path, token=None, payload=None):
+    url = FS + path
+    data = None
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("Content-Type", "application/json")
+    if token:
+        req.add_header("Authorization", "Bearer " + token)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            body = r.read().decode("utf-8")
+            return r.status, (json.loads(body) if body else {})
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "ignore")
+        try:
+            return e.code, json.loads(body)
+        except Exception:
+            return e.code, {"raw": body[:200]}
+
+
+def S(v):
+    return {"stringValue": v}
+
+
+def N(v):
+    return {"integerValue": str(int(v))}
+
+
+def L(a):
+    return {"arrayValue": {"values": a}}
+
+
+def m(fields):
+    return {"mapValue": {"fields": fields}}
+
+
+def doc(fields):
+    return {"fields": fields}
+
+
+def code6():
+    return "".join(random.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789") for _ in range(6))
+
+
+def main():
+    tag = "".join(random.choice(string.ascii_lowercase + string.digits) for _ in range(8))
+    team_id = "rules-" + tag
+    code = code6()
+    code2 = code6()
+    svc_id = "svc-" + tag
+    now = 1797900000000
+
+    tokL, uidL = anon_signup()
+    tokM, uidM = anon_signup()
+    tokO, uidO = anon_signup()
+    print("leader=%s member=%s outsider=%s team=%s code=%s" % (uidL[:6], uidM[:6], uidO[:6], team_id, code))
+
+    try:
+        # ── 리더: 팀 문서 생성 → (아직 멤버 문서 없음)
+        team_doc = doc({"app": S("worship-team"), "v": N(1), "name": S("규칙 검증팀"), "ownerUid": S(uidL), "code": S(code), "createdAt": N(now), "updatedAt": N(now)})
+        st, j = fs_req("POST", "/teams?documentId=" + team_id, tokL, team_doc)
+        check(st == 200, "리더 · 팀 문서 생성 허용 (%s)" % st)
+
+        # 외부인: 팀 문서 읽기/목록 → 거부
+        st, j = fs_req("GET", "/teams/" + team_id, tokO)
+        check(st == 403, "외부인 · 팀 문서 읽기 차단 (%s)" % st)
+        st, j = fs_req("GET", "/teams", tokO)
+        check(st in (403, 400), "외부인 · 팀 목록 조회 차단 (%s)" % st)
+        st, j = fs_req("GET", "/teams/" + team_id + "/members", tokO)
+        check(st == 403, "외부인 · 팀원 목록 차단 (%s)" % st)
+
+        # 리더: 멤버(owner) 문서 + 초대코드
+        st, j = fs_req("POST", "/teams/%s/members?documentId=%s" % (team_id, uidL), tokL, doc({"uid": S(uidL), "name": S("지훈"), "role": S("owner"), "joinedAt": N(now), "viaCode": S(code)}))
+        check(st == 200, "리더 · 본인 owner 멤버 문서 생성 (%s)" % st)
+        st, j = fs_req("POST", "/inviteCodes?documentId=" + code, tokL, doc({"teamId": S(team_id), "name": S("규칙 검증팀"), "ownerUid": S(uidL), "createdAt": N(now)}))
+        check(st == 200, "리더 · 초대코드 문서 생성 (%s)" % st)
+
+        # 외부인: 초대코드 단건 조회는 가능(합류 안내용), 목록은 불가
+        st, j = fs_req("GET", "/inviteCodes/" + code, tokO)
+        check(st == 200, "로그인 사용자 · 초대코드 단건 조회 허용 (%s)" % st)
+        st, j = fs_req("GET", "/inviteCodes", tokO)
+        check(st == 403, "초대코드 목록 조회 차단 (%s)" % st)
+
+        # 외부인: 잘못된 코드로 합류 시도 → 거부 / owner 사칭 → 거부
+        st, j = fs_req("POST", "/teams/%s/members?documentId=%s" % (team_id, uidO), tokO, doc({"uid": S(uidO), "name": S("침입자"), "role": S("member"), "joinedAt": N(now), "viaCode": S("ZZZZZZ")}))
+        check(st == 403, "외부인 · 틀린 초대코드로 합류 차단 (%s)" % st)
+        st, j = fs_req("POST", "/teams/%s/members?documentId=%s" % (team_id, uidO), tokO, doc({"uid": S(uidO), "name": S("침입자"), "role": S("owner"), "joinedAt": N(now), "viaCode": S(code)}))
+        check(st == 403, "외부인 · owner 역할 사칭 차단 (%s)" % st)
+
+        # 팀원: 올바른 초대코드로 합류
+        st, j = fs_req("POST", "/teams/%s/members?documentId=%s" % (team_id, uidM), tokM, doc({"uid": S(uidM), "name": S("수빈"), "role": S("member"), "joinedAt": N(now), "viaCode": S(code)}))
+        check(st == 200, "팀원 · 올바른 초대코드로 합류 허용 (%s)" % st)
+        st, j = fs_req("GET", "/teams/" + team_id, tokM)
+        check(st == 200, "팀원 · 팀 문서 읽기 허용 (%s)" % st)
+
+        # 팀원: 콘티 생성/수정 허용
+        svc_doc = doc({
+            "id": S(svc_id), "date": S("2026-12-27"), "time": S("11:00"), "kind": S("주일 2부"), "title": S("성탄 감사예배"), "leader": S(""), "notes": S(""),
+            "items": L([m({"id": S("it1"), "type": S("찬양"), "songId": S(""), "title": S("빛으로 비추시네"), "key": S("D"), "bpm": N(72), "minutes": N(5), "note": S("")})]),
+            "rehearsal": m({"at": S(""), "memo": S(""), "checks": m({}), "good": S(""), "improve": S("")}),
+            "createdAt": N(now), "updatedAt": N(now),
+            "createdBy": S(uidM), "createdByName": S("수빈"), "updatedBy": S(uidM), "updatedByName": S("수빈")
+        })
+        st, j = fs_req("POST", "/teams/%s/services?documentId=%s" % (team_id, svc_id), tokM, svc_doc)
+        check(st == 200, "팀원 · 콘티 생성 허용 (%s)" % st)
+
+        svc_edit = json.loads(json.dumps(svc_doc))
+        svc_edit["fields"]["title"] = S("성탄 감사예배 (수정)")
+        svc_edit["fields"]["updatedAt"] = N(now + 1000)
+        st, j = fs_req("PATCH", "/teams/%s/services/%s" % (team_id, svc_id), tokM, svc_edit)
+        check(st == 200, "팀원 · 콘티 수정 허용 (%s)" % st)
+
+        # 외부인: 콘티 읽기/수정/삭제 차단
+        st, j = fs_req("GET", "/teams/%s/services/%s" % (team_id, svc_id), tokO)
+        check(st == 403, "외부인 · 콘티 읽기 차단 (%s)" % st)
+        st, j = fs_req("PATCH", "/teams/%s/services/%s" % (team_id, svc_id), tokO, svc_edit)
+        check(st == 403, "외부인 · 콘티 수정 차단 (%s)" % st)
+        st, j = fs_req("DELETE", "/teams/%s/services/%s" % (team_id, svc_id), tokO)
+        check(st == 403, "외부인 · 콘티 삭제 차단 (%s)" % st)
+
+        # 위조 차단: createdBy / updatedBy 를 남의 uid 로
+        forged = json.loads(json.dumps(svc_doc))
+        forged["fields"]["id"] = S("svc-forged1")
+        forged["fields"]["createdBy"] = S(uidO)
+        st, j = fs_req("POST", "/teams/%s/services?documentId=svc-forged1" % team_id, tokM, forged)
+        check(st == 403, "팀원 · 작성자(createdBy) 위조 콘티 생성 차단 (%s)" % st)
+        forged2 = json.loads(json.dumps(svc_edit))
+        forged2["fields"]["updatedBy"] = S(uidO)
+        st, j = fs_req("PATCH", "/teams/%s/services/%s" % (team_id, svc_id), tokM, forged2)
+        check(st == 403, "팀원 · 수정자(updatedBy) 위조 차단 (%s)" % st)
+        changed_creator = json.loads(json.dumps(svc_edit))
+        changed_creator["fields"]["createdBy"] = S(uidL)
+        st, j = fs_req("PATCH", "/teams/%s/services/%s" % (team_id, svc_id), tokM, changed_creator)
+        check(st == 403, "팀원 · 작성자(createdBy) 변경 위조 차단 (%s)" % st)
+
+        # 팀 설정은 리더만
+        st, j = fs_req("PATCH", "/teams/" + team_id, tokM, doc({"app": S("worship-team"), "v": N(1), "name": S("이름 바꿈"), "ownerUid": S(uidL), "code": S(code), "createdAt": N(now), "updatedAt": N(now + 2000)}))
+        check(st == 403, "팀원 · 팀 이름/설정 수정 차단 (%s)" % st)
+        st, j = fs_req("DELETE", "/teams/" + team_id, tokM)
+        check(st == 403, "팀원 · 팀 해산 차단 (%s)" % st)
+        st, j = fs_req("POST", "/inviteCodes?documentId=" + code2, tokM, doc({"teamId": S(team_id), "name": S("규칙 검증팀"), "ownerUid": S(uidM), "createdAt": N(now)}))
+        check(st == 403, "팀원 · 초대코드 만들기/재발급 차단 (%s)" % st)
+
+        # 리더: 초대코드 재발급(팀 코드 먼저 바꾸고 새 코드 문서) + 팀 이름 변경 허용
+        st, j = fs_req("PATCH", "/teams/" + team_id, tokL, doc({"app": S("worship-team"), "v": N(1), "name": S("규칙 검증팀2"), "ownerUid": S(uidL), "code": S(code2), "createdAt": N(now), "updatedAt": N(now + 3000)}))
+        check(st == 200, "리더 · 팀 코드 변경 허용 (%s)" % st)
+        st, j = fs_req("POST", "/inviteCodes?documentId=" + code2, tokL, doc({"teamId": S(team_id), "name": S("규칙 검증팀2"), "ownerUid": S(uidL), "createdAt": N(now + 3000)}))
+        check(st == 200, "리더 · 새 초대코드 생성 허용 (%s)" % st)
+        st, j = fs_req("DELETE", "/inviteCodes/" + code, tokL)
+        check(st == 200, "리더 · 옛 초대코드 삭제 허용 (%s)" % st)
+        # 옛 코드로는 합류 불가
+        tokN, uidN = anon_signup()
+        st, j = fs_req("GET", "/inviteCodes/" + code, tokN)
+        check(st == 404, "재발급 후 옛 초대코드 조회 불가 (%s)" % st)
+
+        # 팀원: 삭제 허용(누구나)
+        st, j = fs_req("DELETE", "/teams/%s/services/%s" % (team_id, svc_id), tokM)
+        check(st == 200, "팀원 · 콘티 삭제 허용 (%s)" % st)
+
+        # 리더: 팀원 내보내기 → 내보낸 뒤 그 팀원은 접근 불가
+        st, j = fs_req("DELETE", "/teams/%s/members/%s" % (team_id, uidM), tokL)
+        check(st == 200, "리더 · 팀원 내보내기 허용 (%s)" % st)
+        st, j = fs_req("GET", "/teams/" + team_id, tokM)
+        check(st == 403, "내보낸 팀원 · 팀 접근 차단 (%s)" % st)
+        # 팀원 본인 나가기(남아있던 N 계정 대신 새로 합류 후 나가기 확인은 생략)
+
+        # 정리(리더): 초대코드 → 팀 문서 → 본인 멤버
+    finally:
+        try:
+            fs_req("DELETE", "/inviteCodes/" + code2, tokL)
+            fs_req("DELETE", "/teams/%s/services/svc-forged1" % team_id, tokL)
+            fs_req("DELETE", "/teams/%s/members/%s" % (team_id, uidM), tokL)
+            fs_req("DELETE", "/teams/%s/members/%s" % (team_id, uidL), tokL)
+            fs_req("DELETE", "/teams/" + team_id, tokL)
+        except Exception as e:
+            print("cleanup err", e)
+
+    passed = sum(1 for ok, _ in RESULTS if ok)
+    failed = len(RESULTS) - passed
+    with open(os.path.join(DOCS, "rules-test-results.txt"), "w", encoding="utf-8") as f:
+        f.write("Firestore 보안 규칙 실제 검증 — PASS %d / FAIL %d (project=%s)\n" % (passed, failed, PROJECT))
+        f.write("\n".join(("PASS  " if ok else "FAIL  ") + msg for ok, msg in RESULTS) + "\n")
+    print("\n==== %d / %d PASS · %d FAIL ====" % (passed, len(RESULTS), failed))
+    return 0 if failed == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,13 @@
+{
+  "name": "worship-team-functions",
+  "description": "찬양팀 다이어리 v1.1.0 — (선택 · 미배포) Blaze + Cloud Functions FCM 푸시 알림 확장 훅",
+  "private": true,
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.1.0"
+  }
+}
