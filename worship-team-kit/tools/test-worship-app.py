@@ -642,7 +642,7 @@ def main():
         dl.save_as(path)
         with open(path, encoding="utf-8") as f:
             bk = json.load(f)
-        check(bk.get("app") == "worship-team" and bk.get("version") == "1.1.0", "JSON 백업 · app·version 표기")
+        check(bk.get("app") == "worship-team" and bk.get("version") == "1.2.0", "JSON 백업 · app·version 표기")
         check(len(bk["data"]["songs"]) == 4 and len(bk["data"]["services"]) == 2 and len(bk["data"]["roster"]) == 4, "JSON 백업 · 곡 4·콘티 2·로스터 4")
         check(dl.suggested_filename == "worship-team-backup-20261223.json", "JSON 백업 파일 이름")
 

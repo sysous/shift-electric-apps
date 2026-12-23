@@ -367,6 +367,35 @@
   .notif-banner .nb-meta{font-size:11.5px; color:var(--ink-3); margin:3px 0 0; font-weight:600}
   .notif-banner .nb-actions{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
   .notif-banner .nb-actions .btn{flex:1 1 110px}
+  /* ---------- sheet OCR · shared score sheets (v1.2.0) ---------- */
+  .sheet-ocr{border:1px dashed var(--violet-line); background:linear-gradient(180deg,var(--violet-soft),var(--card)); border-radius:16px; padding:13px 12px; margin:2px 0 14px}
+  .so-head h3{font-size:13px; font-weight:800; letter-spacing:-.02em; margin:0; color:var(--ink); display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .so-row{display:flex; gap:10px; align-items:center; margin-top:10px}
+  .so-thumb-wrap{flex:0 0 74px; width:74px; height:96px; border-radius:11px; overflow:hidden; border:1px solid var(--line); background:var(--card-2); display:flex; align-items:center; justify-content:center}
+  .so-thumb{width:100%; height:100%; object-fit:cover; display:block}
+  .so-body{flex:1; min-width:0}
+  .so-name{font-size:11.5px; font-weight:700; color:var(--ink-2); margin:0 0 5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .so-actions{display:flex; flex-wrap:wrap; gap:6px}
+  .so-actions .btn{min-height:36px; padding:0 11px; font-size:12px; border-radius:11px}
+  .so-status{font-size:12px; font-weight:800; color:var(--ink); margin:10px 0 0; display:flex; align-items:flex-start; gap:6px; line-height:1.5}
+  .so-status .dot{width:8px; height:8px; border-radius:999px; background:var(--violet); margin-top:4px; flex:0 0 auto}
+  .so-status.analyzing{color:var(--violet)} .so-status.analyzing .dot{animation:so-pulse 1s infinite ease-in-out}
+  .so-status.done{color:var(--teal)} .so-status.done .dot{background:var(--teal)}
+  .so-status.low{color:var(--amber)} .so-status.low .dot{background:var(--amber)}
+  @keyframes so-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  .so-tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
+  .so-badge{display:inline-flex; align-items:center; font-size:10px; font-weight:800; border-radius:999px; padding:2px 7px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-3); white-space:nowrap; vertical-align:1px}
+  .so-badge.ok{color:var(--teal); background:var(--teal-soft); border-color:var(--teal-line)}
+  .so-badge.infer{color:var(--amber); background:var(--amber-soft); border-color:var(--amber-line)}
+  .so-badge.warn{color:var(--red); background:var(--red-soft); border-color:var(--red-line)}
+  .so-quick{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px}
+  .so-quick span{font-size:10.5px; font-weight:700; color:var(--ink-3)}
+  .so-quick .fchip{min-height:30px; padding:4px 11px; font-size:11px}
+  .sheet-privacy{font-size:10.5px; color:var(--ink-3); line-height:1.6; margin:9px 0 0}
+  .sheet-card .sheet-frame{display:block; width:100%; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--card-2); cursor:zoom-in; max-height:340px}
+  .sheet-card .sheet-frame img{display:block; width:100%; height:auto; max-height:340px; object-fit:contain}
+  .sheet-meta-line{font-size:11px; font-weight:600; color:var(--ink-3); margin:7px 0 0; line-height:1.55}
+  .zoom-img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line); margin-top:8px; background:#fff}
   @media (max-width:359px){
     .fchip{padding:6px 10px; font-size:11px}
     .check-grid{gap:5px}
@@ -404,7 +433,7 @@
     </button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="songs">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11M4 10h16M4 15h9M4 20h6"/><path d="M18 13.5v5.2"/><circle cx="16" cy="19" r="1.6"/></svg>
-      <span>곡</span>
+      <span>곡</span><span class="tdot" id="tabDotSongs" hidden></span>
     </button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="rehearsal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg>
@@ -429,11 +458,11 @@
 <script>
 (function(){
 'use strict';
-var K = 'wt.', VERSION = '1.1.0';
+var K = 'wt.', VERSION = '1.2.0';
 var SERVICE_KINDS = ['주일 1부', '주일 2부', '수요 예배', '금요 기도회', '특별 집회'];
 var ITEM_TYPES = ['찬양', '기도', '봉독', '봉헌', '말씀', '축도', '광고', '기타'];
 var ITEM_CLS = {'찬양':'violet', '기도':'teal', '봉독':'blue', '봉헌':'amber', '말씀':'amber', '축도':'blue', '광고':'', '기타':''};
-var METERS = ['4/4', '3/4', '6/8', '2/4'];
+var METERS = ['4/4', '3/4', '6/8', '12/8', '2/4'];
 var PARTS = ['인도', '보컬', '일렉', '어쿠스틱', '건반', '베이스', '드럼', '음향·자막'];
 var ROLES = ['인도', '보컬', '일렉', '어쿠스틱', '건반', '베이스', '드럼', '음향', '자막'];
 var DEFAULT_MIN = {'찬양': 5, '기도': 2, '봉독': 3, '봉헌': 3, '말씀': 25, '축도': 2, '광고': 3, '기타': 3};
@@ -485,21 +514,29 @@ function ddayOf(dk){
 /* ────────────────────────── 키 · 코드 이조(Transpose) ────────────────────────── */
 function keyIdx(k){
   var s = String(k == null ? '' : k).trim().replace('♯', '#').replace('♭', 'b');
+  if (/m$/.test(s)) s = s.slice(0, -1);
   return SEMI.hasOwnProperty(s) ? SEMI[s] : -1;
 }
-function validKey(k){ return keyIdx(k) >= 0; }
+function validKey(k){
+  var s = String(k == null ? '' : k).trim().replace('♯', '#').replace('♭', 'b');
+  if (!/^(?:[A-G][#b]?)(?:m)?$/.test(s)) return false;
+  return keyIdx(s) >= 0;
+}
+function keyHasMinor(k){ return /m$/.test(String(k == null ? '' : k).trim()); }
 function flatModeFor(keyNameStr){
-  var s = String(keyNameStr || '').replace('♭', 'b').replace('♯', '#').trim();
+  var s = String(keyNameStr || '').replace('♭', 'b').replace('♯', '#').trim().replace(/m$/, '');
   return ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb'].indexOf(s) >= 0;
 }
 function transposedKeyName(baseKey, semis){
-  var base = String(baseKey == null ? '' : baseKey).replace('♭', 'b').replace('♯', '#').trim();
+  var raw = String(baseKey == null ? '' : baseKey).replace('♭', 'b').replace('♯', '#').trim();
+  var minor = /m$/.test(raw);
+  var base = minor ? raw.slice(0, -1) : raw;
   var i = keyIdx(base);
-  if (i < 0) return base;
+  if (i < 0) return raw;
   var idx = (((i + semis) % 12) + 12) % 12;
   var baseFlat = /b$/.test(base);
   var useFlat = [1, 3, 5, 8, 10].indexOf(idx) >= 0 || (idx === 6 && baseFlat);
-  return useFlat ? FLAT_NAMES[idx] : SHARP_NAMES[idx];
+  return (useFlat ? FLAT_NAMES[idx] : SHARP_NAMES[idx]) + (minor ? 'm' : '');
 }
 function splitChord(token){
   var m = /^([A-G][#b]?)(.*?)(?:\/([A-G][#b]?))?$/.exec(token);
@@ -558,6 +595,7 @@ var settings = {theme:'auto'};
 var state = {
   tab:'today',
   songQuery:'', songKeyFilter:'all', songDetail:null, songForm:null, songOrig:null,
+  sheetDraft:null, sheetDelete:false,
   contiSel:null, svcForm:null, svcOrig:null,
   addItem:{ type:'찬양', songId:'', title:'', minutes:5, note:'' },
   rehSel:null, rehDraft:null,
@@ -614,6 +652,785 @@ function sortSongs(a){ return a.slice().sort(function(x, y){ return x.title.loca
 function getSong(id){ var a = loadSongs(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
 function songKeyOf(s){ return s.perfKey || s.origKey || ''; }
 function songDisplayKey(s, shift){ var k = songKeyOf(s); if (!k) return ''; return shift ? transposedKeyName(k, shift) : k; }
+
+/* ────────────────────────── 악보 이미지 저장 · OCR 자동 입력 (v1.2.0) ──────────────────────────
+   · 악보 사진은 기기 IndexedDB('worship-team-sheets')에 저장한다.
+   · 팀 공유 모드에서는 압축한 악보(≤700KB base64)를 teams/{teamId}/scoreSheets/{songId} 에도 올려
+     팀원 모두가 같은 악보를 실시간으로 보고, 수정본을 올리면 notifications 로 알린다.
+   · OCR은 업로드할 때만 Tesseract.js(kor+eng)를 CDN에서 동적으로 불러 실행한다.
+     (앱 기본 로딩 속도·오프라인 코어에는 영향 없음. 인터넷이 없으면 파일 이름에서 읽는다.)
+   ─────────────────────────────────────────────────────────────────────────────── */
+var SHEET_IDB_NAME = 'worship-team-sheets';
+var SHEET_IDB_STORE = 'sheets';
+var SHEET_MAX_B64 = 700000;
+var SHEET_COMPRESS_STEPS = [[1280, 0.72], [1180, 0.70], [1080, 0.68], [1024, 0.66], [960, 0.62], [880, 0.60], [800, 0.55], [720, 0.50]];
+var sheetDbPromise = null, sheetStoreLoading = null, sheetStoreReady = false;
+var sheetImgCache = {}, sheetRecCache = {};
+var sheetUploadSeq = 0;
+var TESSERACT_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+var tessLoadPromise = null, ocrWorkerPromise = null, sectionWorkerPromise = null;
+
+/* ── 메타데이터(localStorage) ── */
+function loadSheetMeta(){
+  var m = loadJSON('sheetsMeta', {});
+  return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+}
+function saveSheetMeta(m){ saveJSON('sheetsMeta', m || {}); }
+function sheetMetaOf(id){ var m = loadSheetMeta(); return id && m[id] ? m[id] : null; }
+function sheetRecOf(id){ return sheetRecCache[id] || sheetMetaOf(id) || null; }
+function setSheetMeta(id, rec){
+  var m = loadSheetMeta();
+  if (rec) m[id] = rec; else delete m[id];
+  saveSheetMeta(m);
+  if (rec) sheetRecCache[id] = rec; else delete sheetRecCache[id];
+}
+function cacheSheetRec(rec){
+  if (!rec || !rec.songId) return;
+  if (rec.dataUrl) sheetImgCache[rec.songId] = rec.dataUrl;
+  sheetRecCache[rec.songId] = rec;
+  var m = loadSheetMeta(); m[rec.songId] = rec; saveSheetMeta(m);
+}
+function removeCachedSheet(id){
+  delete sheetImgCache[id]; delete sheetRecCache[id];
+  setSheetMeta(id, null);
+}
+
+/* ── IndexedDB ── */
+function idbOpenSheets(){
+  if (sheetDbPromise) return sheetDbPromise;
+  sheetDbPromise = new Promise(function(resolve){
+    try {
+      if (!window.indexedDB){ resolve(null); return; }
+      var req = indexedDB.open(SHEET_IDB_NAME, 1);
+      req.onupgradeneeded = function(){
+        var db = req.result;
+        if (!db.objectStoreNames.contains(SHEET_IDB_STORE)) db.createObjectStore(SHEET_IDB_STORE, { keyPath: 'songId' });
+      };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ resolve(null); };
+      req.onblocked = function(){ resolve(null); };
+    } catch(e){ resolve(null); }
+  });
+  return sheetDbPromise;
+}
+function idbSheetOp(mode, fn){
+  return idbOpenSheets().then(function(db){
+    if (!db) return null;
+    return new Promise(function(resolve){
+      try {
+        var tx = db.transaction(SHEET_IDB_STORE, mode);
+        var store = tx.objectStore(SHEET_IDB_STORE);
+        var req = fn(store);
+        var out = null;
+        tx.oncomplete = function(){ resolve(req && 'result' in req ? req.result : (req ? req : true)); };
+        tx.onerror = function(){ resolve(null); };
+        tx.onabort = function(){ resolve(null); };
+      } catch(e){ resolve(null); }
+    });
+  });
+}
+function sheetIdbPut(rec){ return idbSheetOp('readwrite', function(st){ st.put(rec); }); }
+function sheetIdbDel(id){ return idbSheetOp('readwrite', function(st){ st.delete(id); }); }
+function sheetIdbGet(id){ return idbSheetOp('readonly', function(st){ return st.get(id); }); }
+function sheetIdbAll(){ return idbSheetOp('readonly', function(st){ return st.getAll(); }); }
+
+function initSheetStore(){
+  if (sheetStoreLoading) return sheetStoreLoading;
+  sheetStoreLoading = sheetIdbAll().then(function(all){
+    var list = Array.isArray(all) ? all : [];
+    list.forEach(function(rec){ if (rec && rec.songId && rec.dataUrl){ sheetImgCache[rec.songId] = rec.dataUrl; sheetRecCache[rec.songId] = rec; } });
+    var meta = loadSheetMeta();
+    Object.keys(meta).forEach(function(id){ if (!sheetImgCache[id]) delete meta[id]; });
+    saveSheetMeta(meta);
+    sheetStoreReady = true;
+    if (state.tab === 'songs') renderTabKeepScroll();
+    return list.length;
+  });
+  return sheetStoreLoading;
+}
+function clearAllSheets(){
+  sheetImgCache = {}; sheetRecCache = {}; saveSheetMeta({});
+  return sheetIdbAll().then(function(all){
+    var list = Array.isArray(all) ? all : [];
+    return Promise.all(list.map(function(r){ return sheetIdbDel(r.songId); }));
+  }).catch(function(){});
+}
+function sheetVersionOf(id){ var sm = sheetRecOf(id); return sm ? toInt(sm.version, 0) : 0; }
+function sheetMetaLine(sm){
+  if (!sm) return '';
+  var who = sm.updatedByName || '';
+  var when = sm.updatedAt ? fmtStamp(sm.updatedAt) : '';
+  return (who ? who + ' · ' : '') + when;
+}
+function hasUnreadSheetNotif(songId){
+  var list = notifyList();
+  for (var i = 0; i < list.length; i++) if (list[i].kind === 'sheet' && list[i].songId === songId && !list[i].read) return true;
+  return false;
+}
+
+/* ── 이미지 압축 (IndexedDB·Firestore 1MiB 한도 안전) ── */
+function loadImgFromDataUrl(src){
+  return new Promise(function(resolve, reject){
+    var im = new Image();
+    im.onload = function(){ resolve(im); };
+    im.onerror = function(){ reject(new Error('image-load')); };
+    im.src = src;
+  });
+}
+function fileToDataUrl(file){
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){ resolve(String(fr.result || '')); };
+    fr.onerror = function(){ reject(new Error('file-read')); };
+    fr.readAsDataURL(file);
+  });
+}
+function compressSheetFromImg(img, maxSide, quality){
+  var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  var scale = Math.min(1, maxSide / Math.max(w, h));
+  var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+  var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  var ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch);
+  ctx.drawImage(img, 0, 0, cw, ch);
+  return { dataUrl: c.toDataURL('image/jpeg', quality), width: cw, height: ch };
+}
+function compressSheetFile(file){
+  return fileToDataUrl(file).then(function(src){
+    return loadImgFromDataUrl(src).then(function(img){
+      var out = null;
+      for (var i = 0; i < SHEET_COMPRESS_STEPS.length; i++){
+        out = compressSheetFromImg(img, SHEET_COMPRESS_STEPS[i][0], SHEET_COMPRESS_STEPS[i][1]);
+        if (out.dataUrl.length <= SHEET_MAX_B64) break;
+      }
+      if (!out || out.dataUrl.length > SHEET_MAX_B64) throw new Error('too-large');
+      out.mime = 'image/jpeg';
+      // OCR은 글자 인식 정확도를 위해 원본에 가까운 해상도(긴 변 1600px 이하)로 한 번 더 읽는다 (저장 안 함).
+      try { out.ocrDataUrl = compressSheetFromImg(img, 1600, 0.92).dataUrl; } catch(e){ out.ocrDataUrl = out.dataUrl; }
+      return out;
+    });
+  });
+}
+
+/* ── Tesseract.js 동적 로드 · OCR ── */
+function loadTesseractLib(){
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (tessLoadPromise) return tessLoadPromise;
+  tessLoadPromise = new Promise(function(resolve, reject){
+    try {
+      var s = document.createElement('script');
+      s.src = TESSERACT_CDN; s.async = true; s.crossOrigin = 'anonymous';
+      s.onload = function(){ if (window.Tesseract) resolve(window.Tesseract); else reject(new Error('tesseract-load')); };
+      s.onerror = function(){ tessLoadPromise = null; reject(new Error('tesseract-network')); };
+      document.head.appendChild(s);
+    } catch(e){ tessLoadPromise = null; reject(e); }
+  });
+  return tessLoadPromise;
+}
+function getOcrWorker(){
+  if (ocrWorkerPromise) return ocrWorkerPromise;
+  ocrWorkerPromise = loadTesseractLib().then(function(T){
+    return T.createWorker('kor+eng', 1, { logger: function(){} });
+  }).catch(function(err){ ocrWorkerPromise = null; throw err; });
+  return ocrWorkerPromise;
+}
+/* 섹션 박스(A·B…) 글자 전용 보조 워커 — 본 OCR 워커의 페이지 분할 설정을 건드리지 않는다. */
+function getSectionWorker(){
+  if (sectionWorkerPromise) return sectionWorkerPromise;
+  sectionWorkerPromise = loadTesseractLib().then(function(T){
+    return T.createWorker('eng', 1, { logger: function(){} }).then(function(w){
+      return w.setParameters({ tessedit_pageseg_mode: '10', tessedit_char_whitelist: 'ABCDEFGH' }).then(function(){ return w; });
+    });
+  }).catch(function(err){ sectionWorkerPromise = null; throw err; });
+  return sectionWorkerPromise;
+}
+function makeRegionCanvas(dataUrl, rx, ry, rw, rh, scale, pad){
+  return loadImgFromDataUrl(dataUrl).then(function(img){
+    var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+    var sw = Math.max(1, Math.round(W * rw * scale)), sh = Math.max(1, Math.round(H * rh * scale));
+    pad = pad || 0;
+    var c = document.createElement('canvas'); c.width = sw + pad * 2; c.height = sh + pad * 2;
+    var ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, rx * W, ry * H, rw * W, rh * H, pad, pad, sw, sh);
+    return c;
+  });
+}
+function detectBlueSectionBands(canvas){
+  var d;
+  try { d = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data; } catch(e){ return []; }
+  var W = canvas.width, H = canvas.height, bands = [], cur = null;
+  var maxX = Math.floor(W * 0.25);
+  for (var y = 0; y < H; y += 4){
+    var lo = 1e9, hi = -1;
+    for (var x = 0; x < maxX; x += 2){
+      var i = (y * W + x) * 4, r = d[i], g = d[i+1], b = d[i+2];
+      if (b > 140 && b > r + 50 && b > g + 25){ if (x < lo) lo = x; if (x > hi) hi = x; }
+    }
+    if (hi >= 0){
+      if (cur && y - cur.y1 <= 8){ cur.y1 = y; cur.x0 = Math.min(cur.x0, lo); cur.x1 = Math.max(cur.x1, hi); }
+      else { if (cur) bands.push(cur); cur = { y0: y, y1: y, x0: lo, x1: hi }; }
+    }
+  }
+  if (cur) bands.push(cur);
+  return bands.filter(function(b){
+    var bh = b.y1 - b.y0, bw = b.x1 - b.x0;
+    if (!(bh >= Math.max(18, H * 0.018) && bh <= H * 0.09 && bw >= 24 && bw <= W * 0.22)) return false;
+    var ratio = bh / Math.max(1, bw);
+    if (ratio < 0.6 || ratio > 1.8) return false;
+    // 꽉 찬 파란 상자인지 확인(파란 글자는 대부분 흰 배경이라 채움 비율이 낮다)
+    var total = 0, blue = 0;
+    for (var yy = Math.max(0, b.y0); yy <= Math.min(H - 1, b.y1); yy += 2){
+      for (var xx = Math.max(0, b.x0); xx <= Math.min(W - 1, b.x1); xx += 2){
+        var j = (yy * W + xx) * 4; total++;
+        if (d[j + 2] > 140 && d[j + 2] > d[j] + 50 && d[j + 2] > d[j + 1] + 25) blue++;
+      }
+    }
+    return total > 0 && (blue / total) >= 0.12;
+  }).slice(0, 6);
+}
+function readSectionLetters(dataUrl){
+  return loadImgFromDataUrl(dataUrl).then(function(img){
+    var c = document.createElement('canvas'); c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
+    var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+    var bands = detectBlueSectionBands(c);
+    if (!bands.length) return [];
+    return getSectionWorker().then(function(sw){
+      var letters = [];
+      var chain = Promise.resolve();
+      bands.forEach(function(b){
+        chain = chain.then(function(){
+          var pad = 6, sc = 3;
+          var bw = b.x1 - b.x0 + pad * 2, bh = b.y1 - b.y0 + pad * 2;
+          var cc = document.createElement('canvas'); cc.width = bw * sc; cc.height = bh * sc;
+          var cx = cc.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cc.width, cc.height);
+          cx.drawImage(c, b.x0 - pad, b.y0 - pad, bw, bh, 0, 0, cc.width, cc.height);
+          return sw.recognize(cc).then(function(r){
+            var t = String((r.data && r.data.text) || '').replace(/[^A-Ha-h]/g, '').toUpperCase();
+            if (t && letters.indexOf(t.charAt(0)) < 0) letters.push(t.charAt(0));
+          });
+        });
+      });
+      return chain.then(function(){ return letters; });
+    });
+  }).then(function(letters){ return letters; }, function(){ return []; });
+}
+function runSheetOcr(dataUrl){
+  var parts = { full: '', top: '', meta: '', sections: [] };
+  return getOcrWorker().then(function(worker){
+    return worker.recognize(dataUrl).then(function(r){
+      parts.full = (r.data && r.data.text) || '';
+      return makeRegionCanvas(dataUrl, 0, 0, 1, 0.24, 2, 0);
+    }).then(function(topC){
+      return worker.recognize(topC);
+    }).then(function(r){
+      parts.top = (r.data && r.data.text) || '';
+      var combined = parts.full + '\n' + parts.top;
+      if (/작사|작곡|사보|아티스트|artist/i.test(combined)) return null;
+      return makeRegionCanvas(dataUrl, 0.62, 0.01, 0.38, 0.075, 3, 0).then(function(mc){
+        return worker.recognize(mc);
+      }).then(function(r2){ parts.meta = (r2.data && r2.data.text) || ''; });
+    }).then(function(){
+      return readSectionLetters(dataUrl).then(function(letters){ parts.sections = letters || []; }, function(){});
+    }).then(function(){ return parts; });
+  });
+}
+
+/* ── OCR 텍스트 해석 ── */
+var CHORD_PC = {C:0, 'C#':1, Db:1, D:2, 'D#':3, Eb:3, E:4, 'E#':5, F:5, 'F#':6, Gb:6, G:7, 'G#':8, Ab:8, A:9, 'A#':10, Bb:10, B:11, 'Cb':11};
+function decodeUriSafe(s){ try { return decodeURIComponent(String(s || '')); } catch(e){ return String(s || ''); } }
+function normalizeOcrText(t){
+  return String(t || '').replace(/\u00a0/g, ' ').replace(/\r/g, '')
+    .replace(/♭/g, 'b').replace(/♯/g, '#');
+}
+function parseKeyFromText(text){
+  var t = normalizeOcrText(text);
+  var m;
+  var re1 = /(?:원키|인도키|key|키)\s*[:：=]?\s*([A-G][#b]?)\s*(m)?(?![A-Za-z])/gi;
+  while ((m = re1.exec(t))){
+    var k1 = m[1] + (m[2] ? 'm' : '');
+    if (validKey(k1)) return k1;
+  }
+  var re2 = /(?:^|[\s(\[,])([A-G][#b]?)(m)?\s*(?:키|key)(?![A-Za-z])/gi;
+  while ((m = re2.exec(t))){
+    var k2 = m[1] + (m[2] ? 'm' : '');
+    if (validKey(k2)) return k2;
+  }
+  return '';
+}
+function parseKeyFromFilename(fn){
+  if (!fn) return '';
+  var base = decodeUriSafe(fn).replace(/\.[a-z0-9]+$/i, '');
+  var m = /(?:^|[_\-\s])(?:key|키)[_\-\s]?([A-G][#b]?)(m)?(?=[_\-\s\)\],.]|$)/i.exec(base);
+  if (m && validKey(m[1] + (m[2] ? 'm' : ''))) return m[1] + (m[2] ? 'm' : '');
+  m = /(?:^|[_\-\s(\[])([A-G][#b]?)(m)?\s*(?:키|key)(?=[_\-\s\)\],.]|$)/i.exec(base);
+  if (m && validKey(m[1] + (m[2] ? 'm' : ''))) return m[1] + (m[2] ? 'm' : '');
+  var tokens = base.split(/[_\-\s()\[\],.]+/).filter(Boolean);
+  for (var i = 0; i < tokens.length; i++){
+    var mm = /^([A-G][#b]?)(m)?$/.exec(tokens[i]);
+    if (mm && validKey(mm[1] + (mm[2] ? 'm' : ''))) return mm[1] + (mm[2] ? 'm' : '');
+  }
+  return '';
+}
+function parseBpmFromText(text){
+  var t = normalizeOcrText(text);
+  var pats = [
+    /(?:bpm|tempo|템포|빠르기)\s*[:：=]?\s*(\d{2,3})/i,
+    /(\d{2,3})\s*bpm(?![a-z])/i,
+    /[♩♪𝅘𝅥𝅮qQJ]\s*[=＝]\s*(\d{2,3})/,
+    /=\s*(\d{2,3})(?:\s|$)/
+  ];
+  for (var i = 0; i < pats.length; i++){
+    var m = pats[i].exec(t);
+    if (m){
+      var n = toInt(m[1], 0);
+      if (n >= 40 && n <= 220) return n;
+    }
+  }
+  return 0;
+}
+function parseBpmFromFilename(fn){
+  if (!fn) return 0;
+  var base = decodeUriSafe(fn).replace(/\.[a-z0-9]+$/i, '');
+  var m = /(\d{2,3})\s*bpm/i.exec(base) || /bpm\s*[_\-\s]?(\d{2,3})/i.exec(base) || /(\d{2,3})\s*(?:템포|tempo)/i.exec(base);
+  if (m){ var n = toInt(m[1], 0); if (n >= 40 && n <= 220) return n; }
+  return 0;
+}
+function parseMeterFromText(text){
+  var t = normalizeOcrText(text);
+  var m = /(?:^|[^\d])(12\/8|6\/8|4\/4|3\/4|2\/4)(?=$|[^\d])/.exec(t);
+  return m ? m[1] : '';
+}
+function parseMeterFromFilename(fn){
+  if (!fn) return '';
+  var base = decodeUriSafe(fn).replace(/\.[a-z0-9]+$/i, '');
+  var m = /(?:^|[^\d])(12\/8|6\/8|4\/4|3\/4|2\/4)(?=$|[^\d])/.exec(base);
+  if (m) return m[1];
+  m = /(?:^|[_\-\s(])(12|6|4|3|2)[-_](8|4)(?=[_\-)\s,]|$)/.exec(base);
+  if (m){ var mm = m[1] + '/' + m[2]; if (METERS.indexOf(mm) >= 0) return mm; }
+  return '';
+}
+function parseHymnFromText(text){
+  var t = normalizeOcrText(text);
+  var m = /\[\s*(새\s*찬송가|찬송가)\s*(\d{1,3})\s*장\s*\]/.exec(t) || /(새\s*찬송가|찬송가)\s*[:#]?\s*(\d{1,3})\s*장/.exec(t);
+  if (m){
+    var kind = m[1].replace(/\s+/g, '');
+    return (kind === '찬송가' ? '찬송가' : '새찬송가') + ' ' + m[2] + '장';
+  }
+  return '';
+}
+function parseTitleFromFilename(fn){
+  if (!fn) return '';
+  var base = decodeUriSafe(fn).replace(/\.[a-z0-9]+$/i, '').replace(/[\[\]\(\)]/g, ' ').replace(/_/g, ' ');
+  var tokens = base.split(/\s+/).filter(Boolean);
+  var out = [];
+  for (var i = 0; i < tokens.length; i++){
+    var tk = tokens[i];
+    if (/^([A-G][#b]?m?)$/.test(tk) && validKey(tk)) break;
+    if (/^(키|key|bpm|tempo|♩=|\d+bpm|\d+\/\d+|\d+-\d+)$/i.test(tk)) break;
+    if (/^[A-G][#b]?(m)?\s*(키|key),?$/i.test(tk)) break;
+    if (/^\d+(\.\d+)?(bpm)?$/i.test(tk) && out.length) break;
+    if (/^\d+\/\d+$/.test(tk)) break;
+    out.push(tk);
+  }
+  var title = cleanTitleLine(out.join(' '));
+  return title;
+}
+function cleanTitleLine(s){
+  var t = String(s || '').trim();
+  t = t.replace(/^[\[\]\(\)\{\}「」『』<>"'\s]+/, '').replace(/[\[\]\(\)\{\}「」『』<>"'\s]+$/, '');
+  t = t.replace(/\s*[\(\[](?:[^\)\]]*(?:찬송가|장|key|bpm|키)[^\)\]]*)[\)\]]\s*$/i, '').trim();
+  t = t.replace(/[\s\-–—|·:]+$/, '').trim();
+  t = t.replace(/^[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]+/g, '');
+  if (/[가-힣]/.test(t)){
+    t = t.replace(/(?:\s+[A-Za-z]{1,4})+$/, '').replace(/^(?:[A-Za-z]{1,4}\s+)+/, '');
+  }
+  t = t.replace(/\s{2,}/g, ' ').trim();
+  return t.slice(0, 60);
+}
+function isTitleNoiseLine(line){
+  var t = String(line || '').trim();
+  if (!t) return true;
+  if (/^[\s\[\]\(\)\{\}\.\-_=+|·•~*]+$/.test(t)) return true;
+  var tc = t.replace(/\s+/g, '');
+  if (/작사|작곡|사보|화음|편곡|artist|arr|tempo|bpm|key|찬송가|page|p\.?\d+$/i.test(tc)) return true;
+  var han = (t.match(/[가-힣]/g) || []).length;
+  var latin = (t.match(/[A-Za-z]/g) || []).length;
+  var digits = (t.match(/\d/g) || []).length;
+  if (han < 2 && latin < 3) return true;
+  if (digits > han && digits > 2) return true;
+  if (han <= 1 && latin >= 4) return true;
+  if (/^[0-9]+[\.\)]\s*/.test(t)) return true;
+  if (han > 40) return true;
+  return false;
+}
+function parseTitleFromOcr(text){
+  var lines = String(text || '').split('\n').filter(function(l){ return l.trim(); });
+  for (var i = 0; i < Math.min(lines.length, 8); i++){
+    var raw = lines[i];
+    var cut = raw.search(/(?:작사|작곡|사보|화음|Key\s*[:：=]|BPM|Tempo|♩)/i);
+    if (cut > 0) raw = raw.slice(0, cut);
+    var segs = raw.split(/\s{2,}|\t/).map(function(x){ return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+    for (var j = 0; j < segs.length; j++){
+      var seg = segs[j];
+      if (isTitleNoiseLine(seg)) continue;
+      var han = (seg.match(/[가-힣]/g) || []).length;
+      if (han < 2) continue;
+      var title = cleanTitleLine(seg);
+      if (title && title.length >= 2) return title;
+    }
+  }
+  return '';
+}
+var KNOWN_TEAMS = ['어노인팅', '마커스', '제이어스', '위러브', '소진영', '히즈윌', '한국장로교찬양단', '땀흘리는선교사', '예람워십', '아이자야씩스티원', 'WELOVE', 'Markers', 'Hillsong', 'Bethel', 'Jesus Culture'];
+function cleanCreditName(v){
+  v = String(v || '').replace(/\s+/g, ' ').trim();
+  var k = v.lastIndexOf(']'); if (k >= 0) v = v.slice(k + 1).trim();
+  v = v.replace(/^[^0-9A-Za-z가-힣]+/, '');
+  return v.replace(/\s*\/\s*/g, ' / ').trim().slice(0, 120);
+}
+function parseArtistFromText(text){
+  var t = normalizeOcrText(text);
+  var lines = t.split('\n').map(function(l){ return l.replace(/\s+/g, ' ').trim(); });
+  for (var i = 0; i < lines.length; i++){
+    var m = /작사\s*[/·,]?\s*작곡\s*[:：]?\s*(.*)$/.exec(lines[i]);
+    if (m){
+      var v = m[1].trim();
+      if (!v || /^[\/·:]+$/.test(v)) v = (lines[i + 1] || '').trim();
+      if (v && v.length >= 2 && !/작사|작곡|사보|화음/.test(v)){ var cv = cleanCreditName(v); if (cv && cv.length >= 2) return cv; }
+    }
+    var m2 = /(?:^|\s)(작사|작곡)\s*[:：]?\s*([^\s].+)$/.exec(lines[i]);
+    if (m2 && m2[2] && m2[2].length >= 2 && !/[/·]/.test(m2[2].slice(0, 1))){
+      var v2 = cleanCreditName(m2[2]);
+      if (v2 && v2.length <= 100) return v2;
+    }
+  }
+  for (var k = 0; k < KNOWN_TEAMS.length; k++) if (t.indexOf(KNOWN_TEAMS[k]) >= 0) return KNOWN_TEAMS[k];
+  return '';
+}
+function parseArrangerFromText(text){
+  var t = normalizeOcrText(text);
+  var m = /(?:사보|화음)\s*[/·,]?\s*(?:화음|사보)?\s*[:：]?\s*([^\n]{2,60})/.exec(t);
+  if (m){
+    var v = m[1].replace(/\s+/g, ' ').trim();
+    if (v && !/^[/·:]/.test(v)) return v.slice(0, 60);
+  }
+  return '';
+}
+function cleanOcrChordToken(tok){
+  var t = String(tok || '').replace(/[|,;:\[\]\(\)\{\}]/g, '').trim();
+  if (!t) return '';
+  t = t.replace(/[’'`´]/g, '7').replace(/[?？]/g, '7');
+  if (!/^[A-Ga-g]/.test(t)) return '';
+  if (/^[a-g]/.test(t)) t = t.charAt(0).toUpperCase() + t.slice(1);
+  t = t.replace(/^([A-G][#b]?)c(?=\d|$)/, '$1');
+  if (!/^[A-G][#b]?(?:m|maj|min|dim|aug|sus)?(?:add)?\d{0,2}(?:\/[A-G][#b]?)?$/.test(t)) return '';
+  var m = /^([A-G][#b]?)/.exec(t);
+  if (!m || !CHORD_PC.hasOwnProperty(m[1])) return '';
+  return t;
+}
+function extractChordsFromText(text){
+  var lines = String(text || '').split('\n');
+  var counts = {}, seq = [];
+  lines.forEach(function(line){
+    var han = (line.match(/[가-힣]/g) || []).length;
+    var toks = line.trim().split(/\s+/).filter(Boolean);
+    if (!toks.length || han > 2) return;
+    var cands = [];
+    toks.forEach(function(tk){ var c = cleanOcrChordToken(tk); if (c) cands.push(c); });
+    if (!cands.length) return;
+    var latinish = toks.filter(function(t){ return /^[A-Za-z0-9#b\/’'?{}\[\]|().,]+$/.test(t); }).length;
+    if (cands.length < Math.max(1, Math.floor(toks.length * 0.3)) && latinish < toks.length - 1) return;
+    cands.forEach(function(c){
+      var root = /^([A-G][#b]?)/.exec(c)[1];
+      counts[root] = (counts[root] || 0) + 1;
+      seq.push({ chord: c, root: root });
+    });
+  });
+  return { counts: counts, seq: seq };
+}
+function inferKeyFromChords(counts, seq){
+  var roots = Object.keys(counts || {});
+  var total = 0; roots.forEach(function(r){ total += counts[r]; });
+  if (total < 3 || !seq || !seq.length) return null;
+  var MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10];
+  var MAJOR_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  var MINOR_NAMES = ['Cm', 'C#m', 'Dm', 'Ebm', 'Em', 'Fm', 'F#m', 'Gm', 'G#m', 'Am', 'Bbm', 'Bm'];
+  function score(tonic, scale, isMinor){
+    var sc = 0;
+    roots.forEach(function(r){
+      var pc = CHORD_PC[r]; if (pc == null) return;
+      var rel = ((pc - tonic) % 12 + 12) % 12, cnt = counts[r];
+      var deg = scale.indexOf(rel);
+      if (deg >= 0){
+        var bonus = deg === 0 ? 2.2 : (deg === 4 ? 1.5 : (deg === 3 ? 1.15 : 1.0));
+        sc += cnt * bonus;
+      } else if (rel === 2 || rel === 9){ sc += cnt * 0.25; }
+      else { sc -= cnt * 0.15; }
+    });
+    var first = CHORD_PC[seq[0].root], last = CHORD_PC[seq[seq.length - 1].root];
+    if (first === tonic) sc += isMinor ? 1.2 : 2.2;
+    if (last === tonic) sc += isMinor ? 2.2 : 2.8;
+    return sc;
+  }
+  var best = null;
+  for (var t = 0; t < 12; t++){
+    var sm = score(t, MAJ, false); if (!best || sm > best.score) best = { key: MAJOR_NAMES[t], score: sm };
+    var sn = score(t, MIN, true); if (sn > best.score) best = { key: MINOR_NAMES[t], score: sn };
+  }
+  return { key: best.key, score: best.score, total: total };
+}
+/* OCR 결과 + 파일 이름 → 곡 정보 (순수 함수 — 검수에서 직접 호출) */
+function parseSheetFields(ocr, fileName){
+  ocr = ocr || {};
+  var full = ocr.full || '', top = ocr.top || '', meta = ocr.meta || '';
+  var all = [top, full, meta].join('\n');
+  var fTitle = parseTitleFromFilename(fileName), fKey = parseKeyFromFilename(fileName), fBpm = parseBpmFromFilename(fileName), fMeter = parseMeterFromFilename(fileName);
+  var title = parseTitleFromOcr(top); var titleSource = title ? 'text' : '';
+  if (!title){ title = parseTitleFromOcr(full); if (title) titleSource = 'text'; }
+  if (!title && fTitle){ title = fTitle; titleSource = 'filename'; }
+  var key = parseKeyFromText(all), keySource = key ? 'text' : '';
+  if (!key && fKey){ key = fKey; keySource = 'filename'; }
+  var bpm = parseBpmFromText(all), bpmSource = bpm ? 'text' : '';
+  if (!bpm && fBpm){ bpm = fBpm; bpmSource = 'filename'; }
+  var meter = parseMeterFromText(all), meterSource = meter ? 'text' : '';
+  if (!meter && fMeter){ meter = fMeter; meterSource = 'filename'; }
+  var hymn = parseHymnFromText(all);
+  var artist = parseArtistFromText(meta) || parseArtistFromText(top) || parseArtistFromText(full);
+  var artistSource = artist ? 'text' : '';
+  var arranger = parseArrangerFromText(meta) || parseArrangerFromText(all);
+  var chords = extractChordsFromText(full);
+  var inferred = null;
+  if (!key){
+    inferred = inferKeyFromChords(chords.counts, chords.seq);
+    if (inferred){ key = inferred.key; keySource = 'chords'; }
+  }
+  return { title: title || '', titleSource: titleSource, key: key || '', keySource: keySource, bpm: bpm || 0, bpmSource: bpmSource,
+    meter: meter || '', meterSource: meterSource, artist: artist || '', artistSource: artistSource, arranger: arranger || '',
+    hymn: hymn || '', sections: (ocr.sections || []), chords: chords, inferredKey: inferred };
+}
+
+/* ── 업로드 · 자동 입력 적용 ── */
+function sheetBadgeHtml(key){
+  var d = state.sheetDraft; if (!d || !d.badges || !d.badges[key]) return '';
+  var txt = d.badges[key];
+  var cls = /직접 확인 필요|직접 선택/.test(txt) ? 'warn' : (/추정/.test(txt) ? 'infer' : 'ok');
+  return ' <span class="so-badge ' + cls + '" data-sheet-badge="' + key + '">' + esc(txt) + '</span>';
+}
+function applySheetParsed(seq, parsed){
+  if (!state.sheetDraft || state.sheetDraft.seq !== seq) return;
+  var f = state.songForm; if (!f) return;
+  var draft = state.sheetDraft, isNew = !state.songOrig;
+  var badges = {}, overwrite = [];
+  function setField(field, val, badge){
+    if (val == null || val === '') return false;
+    var cur = String(f[field] == null ? '' : f[field]).trim();
+    var defaultish = isNew && ((field === 'bpm' && cur === '72') || (field === 'meter' && cur === '4/4'));
+    if (!cur || defaultish){ f[field] = val; badges[field] = badge; return true; }
+    if (cur !== String(val)){ overwrite.push({ field: field, from: cur, to: String(val), badge: badge }); badges[field] = badge; return false; }
+    badges[field] = badge; return false;
+  }
+  if (parsed.title) setField('title', parsed.title, '자동 인식'); else badges.title = '직접 확인 필요';
+  if (parsed.key) setField('origKey', parsed.key, parsed.keySource === 'chords' ? (parsed.key + ' (코드 추정)') : '자동 인식'); else badges.origKey = '직접 확인 필요';
+  if (parsed.bpm) setField('bpm', String(parsed.bpm), parsed.bpmSource === 'filename' ? '파일명에서 인식' : '자동 인식');
+  else { if (isNew && String(f.bpm).trim() === '72') f.bpm = ''; badges.bpm = '직접 확인 필요'; }
+  if (parsed.meter) setField('meter', parsed.meter, parsed.meterSource === 'filename' ? '파일명에서 인식' : '자동 인식');
+  else badges.meter = '직접 확인 필요';
+  if (parsed.artist) setField('artist', parsed.artist, '자동 인식');
+  else if (parsed.hymn) setField('artist', parsed.hymn, '자동 인식');
+  var hints = [];
+  if (parsed.hymn) hints.push('#' + parsed.hymn);
+  if (parsed.arranger) hints.push('사보/화음 ' + parsed.arranger);
+  if (parsed.sections && parsed.sections.length) hints.push('송폼 ' + parsed.sections.join('–'));
+  if (parsed.keySource === 'chords' && parsed.key) hints.push('원키는 악보 코드로 추정 (' + parsed.key + ')');
+  if (hints.length){
+    var line = '악보 자동 인식: ' + hints.join(' · ');
+    var curMemo = String(f.memo || '').trim();
+    if (curMemo.indexOf('악보 자동 인식:') < 0){
+      f.memo = curMemo ? (curMemo + '\n' + line) : line;
+      badges.memo = '자동 인식';
+    } else badges.memo = '자동 인식';
+  }
+  draft.badges = badges; draft.overwrite = overwrite; draft.parsed = parsed;
+  var ocrHits = toInt(parsed.ocrHits, 0);
+  if (ocrHits >= 2){
+    draft.status = 'done'; draft.statusText = '자동 입력 완료! 틀린 곳만 확인해 주세요';
+  } else {
+    draft.status = 'low'; draft.statusText = '인식된 항목이 적어요. 아래에서 직접 입력해 주세요';
+  }
+  state.sheetDraft = draft;
+  renderTabKeepScroll();
+}
+function handleSheetFileInput(input){
+  var file = input && input.files && input.files[0];
+  try { input.value = ''; } catch(e){}
+  if (!file || !state.songForm) return;
+  if (!/^image\/(jpeg|png|webp)$/i.test(file.type || '')){ toast('JPG · PNG · WEBP 이미지만 올릴 수 있어요'); return; }
+  if (file.size > 25 * 1024 * 1024){ toast('이미지가 너무 커요 (25MB 이하)'); return; }
+  var seq = ++sheetUploadSeq;
+  state.sheetDelete = false;
+  state.sheetDraft = { seq: seq, dirty: true, existing: false, fileName: file.name || 'sheet.jpg', status: 'analyzing', statusText: '이미지 분석 중…', badges: {}, overwrite: [], parsed: null, dataUrl: '', mime: 'image/jpeg', width: 0, height: 0 };
+  renderTabKeepScroll();
+  compressSheetFile(file).then(function(out){
+    if (!state.sheetDraft || state.sheetDraft.seq !== seq) return;
+    state.sheetDraft.dataUrl = out.dataUrl; state.sheetDraft.mime = out.mime; state.sheetDraft.width = out.width; state.sheetDraft.height = out.height;
+    renderTabKeepScroll();
+    return runSheetOcr(out.ocrDataUrl || out.dataUrl).then(function(ocr){
+      if (!state.sheetDraft || state.sheetDraft.seq !== seq) return;
+      window.__lastSheetOcr = { full: ocr.full || '', top: ocr.top || '', meta: ocr.meta || '', sections: ocr.sections || [] };
+      var parsed = parseSheetFields(ocr, state.sheetDraft.fileName);
+      var hits = ['title', 'key', 'artist'].filter(function(k){ return parsed[k] && parsed[k + 'Source'] === 'text'; }).length;
+      if (parsed.bpm && parsed.bpmSource === 'text') hits++;
+      if (parsed.meter && parsed.meterSource === 'text') hits++;
+      if (parsed.keySource === 'chords') hits++;
+      if (parsed.hymn) hits++;
+      parsed.ocrHits = hits;
+      applySheetParsed(seq, parsed);
+    });
+  }).catch(function(err){
+    if (!state.sheetDraft || state.sheetDraft.seq !== seq) return;
+    if (!state.sheetDraft.dataUrl){
+      state.sheetDraft = null; renderTabKeepScroll();
+      toast('이미지를 불러오지 못했어요 — 다른 사진으로 다시 시도해 주세요');
+      return;
+    }
+    var parsed = parseSheetFields({ full: '', top: '', meta: '', sections: [] }, state.sheetDraft.fileName);
+    parsed.ocrHits = 0; parsed.ocrFailed = true;
+    applySheetParsed(seq, parsed);
+  });
+}
+function handleSheetDetailInput(input){
+  var file = input && input.files && input.files[0];
+  try { input.value = ''; } catch(e){}
+  if (!file || !state.songDetail) return;
+  var song = getSong(state.songDetail.id); if (!song) return;
+  if (!/^image\/(jpeg|png|webp)$/i.test(file.type || '')){ toast('JPG · PNG · WEBP 이미지만 올릴 수 있어요'); return; }
+  if (file.size > 25 * 1024 * 1024){ toast('이미지가 너무 커요 (25MB 이하)'); return; }
+  var songId = song.id, songTitle = song.title;
+  toast('악보 이미지를 준비하는 중…');
+  compressSheetFile(file).then(function(out){
+    return commitSheetUpload(songId, songTitle, { dataUrl: out.dataUrl, mime: out.mime, width: out.width, height: out.height });
+  }).then(function(){ if (state.tab === 'songs') renderTabKeepScroll(); }).catch(function(){
+    toast('악보를 올리지 못했어요 — 다른 사진으로 다시 시도해 주세요');
+  });
+}
+function saveSheetLocal(songId, draft, scope, title){
+  var prev = sheetRecOf(songId) || null;
+  var now = Date.now();
+  var teamScope = (scope === 'team' && team);
+  var rec = {
+    songId: songId, title: String(title || (prev && prev.title) || '').slice(0, 200),
+    dataUrl: draft.dataUrl, mime: draft.mime || 'image/jpeg', width: draft.width || 0, height: draft.height || 0,
+    version: (prev ? toInt(prev.version, 0) : 0) + 1,
+    updatedBy: teamScope ? team.uid : 'local', updatedByName: teamScope ? myTeamName() : '내 기기', updatedAt: now,
+    createdBy: (prev && prev.createdBy) || (teamScope ? team.uid : 'local'),
+    createdByName: (prev && prev.createdByName) || (teamScope ? myTeamName() : '내 기기'),
+    createdAt: (prev && prev.createdAt) || now,
+    scope: scope === 'team' ? 'team' : 'local'
+  };
+  cacheSheetRec(rec);
+  return sheetIdbPut(rec).then(function(){ return rec; });
+}
+function uploadTeamSheet(songId, draft, title){
+  if (!teamReady()) return Promise.reject(new Error('not-team'));
+  var prev = sheetRecOf(songId) || null;
+  if (prev && prev.scope !== 'team') prev = null; // 이 기기 전용 악보는 팀 공유 v1로 새로 올린다
+  var ver = (prev ? toInt(prev.version, 0) : 0) + 1;
+  var now = Date.now();
+  var rec = {
+    songId: songId, title: String(title || (prev && prev.title) || '').slice(0, 200),
+    dataUrl: draft.dataUrl, mime: draft.mime || 'image/jpeg', width: draft.width || 0, height: draft.height || 0,
+    version: ver, updatedBy: team.uid, updatedByName: myTeamName(), updatedAt: now,
+    createdBy: (prev && prev.createdBy) || team.uid, createdByName: (prev && prev.createdByName) || myTeamName(), createdAt: (prev && prev.createdAt) || now
+  };
+  var docData = { songId: rec.songId, title: rec.title, dataUrl: rec.dataUrl, mime: rec.mime, width: rec.width, height: rec.height, version: rec.version, updatedBy: rec.updatedBy, updatedByName: rec.updatedByName, updatedAt: rec.updatedAt, createdBy: rec.createdBy, createdByName: rec.createdByName, createdAt: rec.createdAt };
+  return CLOUD.adapter.putDoc(team.teamId, 'scoreSheets', songId, docData).then(function(){
+    rec.scope = 'team';
+    cacheSheetRec(rec);
+    return sheetIdbPut(rec).then(function(){ return rec; });
+  }).then(function(saved){
+    var nid = uid('nt');
+    var ntf = { id: nid, kind: 'sheet', songId: songId, songTitle: saved.title, version: saved.version, actorUid: team.uid, actorName: myTeamName(), createdAt: now };
+    return CLOUD.adapter.putDoc(team.teamId, 'notifications', nid, ntf).then(function(){ return saved; }, function(){ return saved; });
+  });
+}
+function commitSheetUpload(songId, songTitle, draft){
+  if (teamReady()){
+    return uploadTeamSheet(songId, draft, songTitle).then(function(rec){
+      toast('악보를 팀에 올렸어요 (v' + rec.version + ')');
+      return rec;
+    }, function(){
+      toast('악보를 올리지 못했어요 — 다른 팀원이 먼저 수정했거나 연결을 확인해 주세요');
+      throw new Error('upload-failed');
+    });
+  }
+  return saveSheetLocal(songId, draft, 'local', songTitle).then(function(rec){
+    toast('악보를 이 기기에 저장했어요 (v' + rec.version + ')');
+    return rec;
+  });
+}
+function deleteSheet(songId){
+  var sm = sheetRecOf(songId);
+  var p = Promise.all([sheetIdbDel(songId)]);
+  removeCachedSheet(songId);
+  if (sm && sm.scope === 'team' && teamReady()){
+    return CLOUD.adapter.deleteDoc(team.teamId, 'scoreSheets', songId).then(function(){ return p; }, function(){ return p; });
+  }
+  return p;
+}
+
+/* ── 팀 동기화: 악보(scoreSheets) · 알림(notifications) ── */
+var seenSheetNotifIds = {};
+function onRemoteSheets(changes){
+  if (!changes || !changes.length) return;
+  var dirty = false;
+  changes.forEach(function(ch){
+    var id = ch.id, data = ch.data;
+    if (ch.type === 'removed'){
+      var cur = sheetRecCache[id] || sheetMetaOf(id);
+      if (cur && cur.scope === 'team'){ removeCachedSheet(id); sheetIdbDel(id); dirty = true; }
+      return;
+    }
+    if (!data || !data.dataUrl) return;
+    var cur2 = sheetRecCache[id] || sheetMetaOf(id);
+    var rv = toInt(data.version, 1), cv = cur2 ? toInt(cur2.version, 0) : 0;
+    var newer = !cur2 || rv > cv || (rv === cv && toInt(data.updatedAt, 0) > toInt(cur2.updatedAt, 0));
+    if (!newer) return;
+    var rec = { songId: id, title: data.title || '', dataUrl: data.dataUrl, mime: data.mime || 'image/jpeg', width: toInt(data.width, 0), height: toInt(data.height, 0),
+      version: rv, updatedBy: data.updatedBy || '', updatedByName: data.updatedByName || '', updatedAt: toInt(data.updatedAt, 0),
+      createdBy: data.createdBy || '', createdByName: data.createdByName || '', createdAt: toInt(data.createdAt, 0), scope: 'team' };
+    cacheSheetRec(rec); sheetIdbPut(rec); dirty = true;
+  });
+  if (dirty && state.tab === 'songs'){
+    var ae = document.activeElement;
+    if (!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) renderTabKeepScroll();
+  }
+}
+function onRemoteNotifs(changes, isInitial){
+  if (!changes || !changes.length) return;
+  var list = notifyList(), toasts = [], changed = false, dirty = false;
+  changes.forEach(function(ch){
+    if (ch.type === 'removed') return;
+    var d = ch.data; if (!d || d.kind !== 'sheet' || !d.id) return;
+    if (seenSheetNotifIds[d.id]) return;
+    seenSheetNotifIds[d.id] = true;
+    if (d.actorUid && team && d.actorUid === team.uid) return;
+    if (list.some(function(n){ return n.id === d.id; })) return;
+    var isNew = !isInitial;
+    var n = { id: d.id, kind: 'sheet', songId: d.songId || '', songTitle: d.songTitle || '', version: toInt(d.version, 1), author: d.actorName || '팀원', at: toInt(d.createdAt, Date.now()), read: !isNew };
+    list.unshift(n); changed = true; dirty = true;
+    if (isNew) toasts.push(n);
+  });
+  if (changed){
+    saveNotifList(list); updateTabDot();
+    if (state.tab === 'today') renderTabKeepScroll();
+    else if (state.tab === 'songs' && !isInitial) renderTabKeepScroll();
+  }
+  toasts.forEach(function(n){
+    var t = '🔔 [' + n.author + '님] 「' + n.songTitle + '」 악보가 수정됐어요 (v' + n.version + ')';
+    toast(t);
+    try { if (typeof Notification !== 'undefined' && Notification.permission === 'granted') new Notification(t, { body: '찬양팀 다이어리 · 곡 라이브러리 악보', tag: 'wt-sheet-' + n.songId + '-' + n.version }); } catch(e){}
+  });
+  if (dirty && state.tab === 'songs' && isInitial) renderTabKeepScroll();
+}
 
 /* ────────────────────────── 저장 데이터: 예배 콘티 ────────────────────────── */
 function normItem(it){
@@ -704,7 +1521,7 @@ function rosterOfMonth(ym){ return loadRoster().filter(function(r){ return r.dat
 function nextSundayKey(){ var d = todayDate(); var add = (7 - d.getDay()) % 7; return addDaysKey(todayKey(), add); }
 
 /* ────────────────────────── 공통 렌더 조각 ────────────────────────── */
-var KEY_OPTIONS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+var KEY_OPTIONS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B', 'Cm', 'C#m', 'Dm', 'Ebm', 'Em', 'Fm', 'F#m', 'Gm', 'G#m', 'Am', 'Bbm', 'Bm'];
 function keyOptionsHtml(sel){
   return '<option value="">선택 안 함</option>' + KEY_OPTIONS.map(function(k){
     return '<option value="' + esc(k) + '"' + (sel === k ? ' selected' : '') + '>' + esc(k) + '</option>';
@@ -817,6 +1634,12 @@ function renderToday(){
 
   var un = (team && team.notify.inapp) ? unreadNotifs().slice(0, 2) : [];
   var notifHtml = un.map(function(n){
+    if (n.kind === 'sheet'){
+      return '<section class="card notif-banner"><p class="nb-title">🔔 [' + esc(n.author) + '님] 「' + esc(n.songTitle) + '」 악보가 수정됐어요 (v' + toInt(n.version, 1) + ')</p>' +
+        '<p class="nb-meta">' + esc(fmtStamp(n.at)) + ' · 곡 라이브러리 악보</p>' +
+        '<div class="nb-actions"><button type="button" class="btn btn-primary sm" data-act="notif-sheet-open" data-id="' + esc(n.songId) + '" data-nid="' + esc(n.id) + '">악보 보기</button>' +
+        '<button type="button" class="btn btn-ghost sm" data-act="notif-dismiss">모두 읽음</button></div></section>';
+    }
     return '<section class="card notif-banner"><p class="nb-title">🔔 [' + esc(n.author) + '님] ' + (n.kind === 'new' ? '새 예배 콘티가 올라왔어요' : '예배 콘티가 수정됐어요') + '</p>' +
       '<p class="nb-meta">' + esc(fmtStamp(n.at)) + ' · ' + esc(n.meta || '') + '</p>' +
       '<div class="nb-actions"><button type="button" class="btn btn-primary sm" data-act="notif-open" data-id="' + esc(n.svcId) + '">콘티 보기</button>' +
@@ -927,17 +1750,63 @@ function renderConti(){
 }
 
 /* ────────────────────────── 3) 곡 라이브러리 화면 ────────────────────────── */
+function sheetOcrAreaHtml(){
+  var d = state.sheetDraft;
+  var teamMode = teamReady();
+  var h = '<section class="sheet-ocr" id="sheetOcrBox">' +
+    '<div class="so-head"><h3>악보 사진 올리기 <span class="tag violet">자동 입력</span></h3>' +
+    '<p class="hint" style="margin-top:2px">악보를 올리면 제목·원키·BPM·박자를 읽어 아래 칸에 채워요. 틀린 곳만 고쳐 주세요.</p></div>' +
+    '<input type="file" id="sheetFileInput" accept="image/jpeg,image/png,image/webp" hidden>';
+  if (!d){
+    h += '<div class="so-actions" style="margin-top:10px"><button type="button" class="btn btn-primary sm" data-act="sheet-pick">악보 사진 올리기</button></div>';
+  } else if (d.existing){
+    h += '<div class="so-row"><div class="so-thumb-wrap"><img class="so-thumb" src="' + esc(d.dataUrl) + '" alt="현재 악보"></div>' +
+      '<div class="so-body"><p class="so-name">현재 악보 · v' + toInt(d.version, 1) + (d.scope === 'team' ? ' · 팀 공유' : ' · 이 기기') + '</p>' +
+      '<div class="so-actions"><button type="button" class="btn btn-soft sm" data-act="sheet-zoom">확대 보기</button>' +
+      '<button type="button" class="btn btn-ghost sm" data-act="sheet-pick">다른 사진으로 교체</button>' +
+      '<button type="button" class="btn btn-danger-ghost sm" data-act="sheet-remove">삭제</button></div></div></div>' +
+      '<p class="hint">' + (d.updatedByName || d.updatedAt ? esc(sheetMetaLine(d)) + ' · ' : '') + '저장하면 바꾼 악보가 곡에 반영돼요.</p>';
+  } else {
+    h += '<div class="so-row">' + (d.dataUrl ? '<div class="so-thumb-wrap"><img class="so-thumb" src="' + esc(d.dataUrl) + '" alt="올린 악보 미리보기"></div>' : '') +
+      '<div class="so-body"><p class="so-name">' + esc(d.fileName || '악보 이미지') + '</p>' +
+      '<div class="so-actions"><button type="button" class="btn btn-soft sm" data-act="sheet-zoom"' + (d.dataUrl ? '' : ' disabled') + '>확대 보기</button>' +
+      '<button type="button" class="btn btn-ghost sm" data-act="sheet-pick">다시 고르기</button>' +
+      '<button type="button" class="btn btn-danger-ghost sm" data-act="sheet-remove">삭제</button></div></div></div>';
+    var st = d.status || 'analyzing';
+    h += '<p class="so-status ' + esc(st) + '" id="sheetOcrStatus" role="status"><span class="dot"></span><span>' + esc(d.statusText || '이미지 분석 중…') + '</span></p>';
+    if (d.badges && Object.keys(d.badges).length){
+      var labels = { title: '곡 제목', origKey: '원키', bpm: 'BPM', meter: '박자', artist: '아티스트', memo: '메모' };
+      var tags = Object.keys(d.badges).filter(function(k){ return d.badges[k]; }).map(function(k){
+        var txt = d.badges[k];
+        var cls = /직접 확인 필요|직접 선택/.test(txt) ? 'warn' : (/추정/.test(txt) ? 'infer' : 'ok');
+        return '<span class="so-badge ' + cls + '" data-sheet-badge="' + k + '">' + esc(labels[k] || k) + ' ' + esc(txt) + '</span>';
+      }).join('');
+      if (tags) h += '<div class="so-tags">' + tags + '</div>';
+    }
+    if (d.badges && d.badges.meter && /직접 확인 필요/.test(d.badges.meter)){
+      h += '<div class="so-quick"><span>박자 빠르게 고르기</span>' + METERS.map(function(mmm){
+        return '<button type="button" class="fchip" data-act="sheet-meter" data-meter="' + mmm + '">' + mmm + '</button>';
+      }).join('') + '</div>';
+    }
+    if (d.overwrite && d.overwrite.length){
+      h += '<div class="so-quick"><button type="button" class="btn btn-soft sm" data-act="sheet-overwrite">자동 인식값으로 덮어쓰기</button><span>기존 값이 있는 칸은 그대로 두었어요</span></div>';
+    }
+  }
+  h += '<p class="sheet-privacy">' + (teamMode ? '팀원끼리만 비공개 공유돼요 · 저작권 악보는 팀 내부 예배 준비용으로만 사용해 주세요' : '악보 이미지는 이 기기에만 저장돼요 · 곡 정보만 팀과 공유') + '</p></section>';
+  return h;
+}
 function songFormHtml(){
   var f = state.songForm;
   return '<section class="card form-card"><div class="sh"><h2>' + (state.songOrig ? '곡 정보 수정' : '새 곡 추가') + '</h2><button type="button" class="link" data-act="song-cancel">닫기</button></div>' +
-    '<label class="field"><span>곡 제목 *</span><input type="text" data-bind="song.title" value="' + esc(f.title) + '" placeholder="예: 빛으로 비추시네"></label>' +
-    '<label class="field"><span>아티스트 (선택)</span><input type="text" data-bind="song.artist" value="' + esc(f.artist) + '" placeholder="예: 어노인팅 · 직접 작사"></label>' +
-    '<div class="two"><label class="field"><span>원키</span><select data-change="song.origKey">' + keyOptionsHtml(f.origKey) + '</select></label>' +
+    sheetOcrAreaHtml() +
+    '<label class="field"><span>곡 제목 *' + sheetBadgeHtml('title') + '</span><input type="text" data-bind="song.title" value="' + esc(f.title) + '" placeholder="예: 빛으로 비추시네"></label>' +
+    '<label class="field"><span>아티스트 (선택)' + sheetBadgeHtml('artist') + '</span><input type="text" data-bind="song.artist" value="' + esc(f.artist) + '" placeholder="예: 어노인팅 · 직접 작사"></label>' +
+    '<div class="two"><label class="field"><span>원키' + sheetBadgeHtml('origKey') + '</span><select data-change="song.origKey">' + keyOptionsHtml(f.origKey) + '</select></label>' +
     '<label class="field"><span>인도키 (우리 팀 키)</span><select data-change="song.perfKey">' + keyOptionsHtml(f.perfKey) + '</select></label></div>' +
-    '<div class="two"><label class="field"><span>BPM</span><input type="number" inputmode="numeric" min="0" max="300" data-change="song.bpm" value="' + esc(f.bpm) + '"></label>' +
-    '<label class="field"><span>박자</span><select data-change="song.meter">' + meterOptionsHtml(f.meter) + '</select></label></div>' +
+    '<div class="two"><label class="field"><span>BPM' + sheetBadgeHtml('bpm') + '</span><input type="number" inputmode="numeric" min="0" max="300" data-change="song.bpm" value="' + esc(f.bpm) + '"></label>' +
+    '<label class="field"><span>박자' + sheetBadgeHtml('meter') + '</span><select data-change="song.meter">' + meterOptionsHtml(f.meter) + '</select></label></div>' +
     '<label class="field"><span>코드 진행 메모 (인도키 기준)</span><textarea data-bind="song.chords" rows="5" placeholder="예:&#10;V1  G  D/F#  Em  C&#10;Coro  C  G  Am  F">' + esc(f.chords) + '</textarea></label>' +
-    '<label class="field"><span>악보 · 참고 메모</span><textarea data-bind="song.memo" rows="2" placeholder="예: 2절 후 브릿지 한 번 더 · 드럼 8비트">' + esc(f.memo) + '</textarea></label>' +
+    '<label class="field"><span>악보 · 참고 메모' + sheetBadgeHtml('memo') + '</span><textarea data-bind="song.memo" rows="2" placeholder="예: 2절 후 브릿지 한 번 더 · 드럼 8비트">' + esc(f.memo) + '</textarea></label>' +
     '<label class="field"><span>악보 · 링크 메모 (선택)</span><input type="text" data-bind="song.link" value="' + esc(f.link) + '" placeholder="예: 악보 링크 주소 또는 파일 위치 메모"></label>' +
     '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="song-save">' + (state.songOrig ? '수정 저장' : '곡 저장') + '</button>' +
     '<button type="button" class="btn btn-ghost" data-act="song-cancel">취소</button></div></section>';
@@ -948,9 +1817,14 @@ function songCardHtml(s){
   if (s.origKey && s.perfKey && s.origKey !== s.perfKey) keyMeta = '<span class="tag amber">원키 ' + esc(s.origKey) + ' → 인도 ' + esc(s.perfKey) + '</span>';
   else if (k) keyMeta = '<span class="tag amber">키 ' + esc(k) + '</span>';
   var firstChord = String(s.chords || '').split('\n').filter(function(x){ return x.trim(); })[0] || '';
+  var smCard = sheetRecOf(s.id);
+  var sheetTags = '';
+  if (smCard && sheetImgCache[s.id]){
+    sheetTags = (hasUnreadSheetNotif(s.id) ? '<span class="tag red">수정됨</span>' : '') + '<span class="tag teal">악보 v' + toInt(smCard.version, 1) + '</span>';
+  }
   return '<button type="button" class="song-card" data-act="song-open" data-id="' + esc(s.id) + '"><div class="sc-top"><div style="min-width:0"><h3>' + esc(s.title) + '</h3>' + (s.artist ? '<span class="sc-artist">' + esc(s.artist) + '</span>' : '') + '</div>' +
     (k ? '<span class="keypill">' + esc(k) + '</span>' : '') + '</div>' +
-    '<div class="sc-meta">' + keyMeta + (s.bpm ? '<span class="tag">' + s.bpm + ' BPM</span>' : '') + '<span class="tag">' + esc(s.meter) + '</span>' + (s.chords ? '<span class="tag violet">코드</span>' : '') + '</div>' +
+    '<div class="sc-meta">' + keyMeta + (s.bpm ? '<span class="tag">' + s.bpm + ' BPM</span>' : '') + '<span class="tag">' + esc(s.meter) + '</span>' + sheetTags + (s.chords ? '<span class="tag violet">코드</span>' : '') + '</div>' +
     (firstChord ? '<p class="sc-chords">' + esc(firstChord) + '</p>' : '') + '</button>';
 }
 function renderSongsList(){
@@ -1018,7 +1892,29 @@ function renderSongDetail(){
     (s.link.trim() ? '<div class="d-block"><h4>링크 · 위치</h4><p>' + (/^https?:\/\//i.test(s.link.trim()) ? '<a href="' + esc(s.link.trim()) + '" target="_blank" rel="noopener">' + esc(s.link.trim()) + '</a>' : esc(s.link)) + '</p></div>' : '') + '</section>' : '';
   var actCard = '<section class="card"><div class="btn-col"><button type="button" class="btn btn-ghost btn-block share-btn" data-act="share-song" data-id="' + esc(s.id) + '">' + ICON.share + '이 곡 메모 공유하기</button>' +
     '<button type="button" class="btn btn-danger-ghost btn-block" data-act="song-del" data-id="' + esc(s.id) + '">이 곡 삭제</button></div></section>';
-  return head + form + tpCard + metroCard + infoCard + actCard;
+  var sheetCard = sheetCardHtml(s);
+  return head + form + sheetCard + tpCard + metroCard + infoCard + actCard;
+}
+function sheetCardHtml(s){
+  var sm = sheetRecOf(s.id);
+  var img = sheetImgCache[s.id];
+  var teamMode = teamReady();
+  var h = '<section class="card sheet-card" id="sheetCard"><div class="sh"><h2>악보</h2>' +
+    (sm && img ? '<span class="tag violet">' + (sm.scope === 'team' ? '팀 공유 악보 · v' + toInt(sm.version, 1) : '이 기기 전용 · v' + toInt(sm.version, 1)) + '</span>' : '<span class="tag">' + (teamMode ? '팀 공유 악보' : '이 기기 전용') + '</span>') + '</div>';
+  if (sm && img){
+    h += '<button type="button" class="sheet-frame" data-act="sheet-zoom" aria-label="악보 확대 보기"><img src="' + esc(img) + '" alt="' + esc(s.title) + ' 악보"></button>' +
+      '<p class="sheet-meta-line">v' + toInt(sm.version, 1) + ' · ' + esc(sheetMetaLine(sm)) + ' 수정' + (sm.scope === 'team' ? ' · 팀원에게 공유됨' : ' · 이 기기에만 저장') + '</p>';
+  } else {
+    h += '<p class="empty" style="margin:4px 0 2px">' + (teamMode ? '아직 올린 악보가 없어요. 악보 사진을 올리면 팀원 모두가 함께 보고, 새 수정본을 올리면 팀원에게 알림이 가요.' : '아직 올린 악보가 없어요. 「수정」에서 악보 사진을 올리면 이 기기에 저장되고 곡 정보를 자동으로 읽어 줍니다.') + '</p>';
+  }
+  h += '<input type="file" id="sheetDetailInput" accept="image/jpeg,image/png,image/webp" hidden>' +
+    '<div class="d-actions">' +
+    (sm && img ? '<button type="button" class="btn btn-soft sm" data-act="sheet-zoom">확대 보기</button>' : '') +
+    '<button type="button" class="btn btn-ghost sm" data-act="sheet-replace">' + (sm && img ? (teamMode ? '수정본 악보 올리기' : '악보 교체') : '악보 올리기') + '</button>' +
+    (sm && img ? '<button type="button" class="btn btn-danger-ghost sm" data-act="sheet-delete">악보 삭제</button>' : '') +
+    '</div>' +
+    '<p class="sheet-privacy">' + (teamMode ? '팀원끼리만 비공개 공유돼요 · 저작권 악보는 팀 내부 예배 준비용으로만 사용해 주세요' : '악보 이미지는 이 기기에만 저장돼요 · 곡 정보만 팀과 공유') + '</p></section>';
+  return h;
 }
 function renderSongs(){
   if (state.songDetail) return renderSongDetail();
@@ -1322,6 +2218,11 @@ function buildSongShareText(id, shift){
   if (shift) L.push('※ 인도키 ' + songKeyOf(s) + '에서 ' + (shift > 0 ? '+' : '') + shift + ' 반음 이조');
   var chords = transposeText(s.chords, shift, flat);
   if (chords.trim()) L.push('', chords.trim());
+  var smShare = sheetRecOf(id);
+  if (smShare && sheetImgCache[id]){
+    var svShare = toInt(smShare.version, 1);
+    L.push('악보 · v' + svShare + (smShare.updatedByName ? ' (' + smShare.updatedByName + ' 수정' + (smShare.updatedAt ? ' · ' + fmtStamp(smShare.updatedAt) : '') + ')' : '') + (svShare >= 2 ? ' — 수정본' : ''));
+  }
   if (s.memo.trim()) L.push('', '메모 · ' + s.memo.trim());
   if (s.link.trim()) L.push('링크 · ' + s.link.trim());
   return L.join('\n');
@@ -1434,15 +2335,24 @@ function authorByline(rec, withTime){
   if (withTime === false) return '작성자 ' + who;
   return '작성자 ' + who + ' · ' + fmtStamp(rec.updatedAt || rec.createdAt) + ' 수정';
 }
-function notifyList(){ var a = loadJSON('notifs', []); return Array.isArray(a) ? a.filter(function(n){ return n && n.svcId; }).slice(0, 30) : []; }
+function notifyList(){ var a = loadJSON('notifs', []); return Array.isArray(a) ? a.filter(function(n){ return n && (n.svcId || n.songId); }).slice(0, 30) : []; }
 function saveNotifList(a){ saveJSON('notifs', a.slice(0, 30)); }
 function unreadNotifs(){ return notifyList().filter(function(n){ return !n.read; }); }
 function updateTabDot(){
-  var d = $('#tabDotConti'); if (!d) return;
-  var n = (team && team.notify.inapp) ? unreadNotifs().length : 0;
-  d.hidden = !(n > 0);
+  var d = $('#tabDotConti'), ds = $('#tabDotSongs');
+  var all = unreadNotifs();
+  var svcN = 0, sheetN = 0;
+  all.forEach(function(n){ if (n.kind === 'sheet') sheetN++; else svcN++; });
+  var on = !!(team && team.notify.inapp);
+  if (d) d.hidden = !(on && svcN > 0);
+  if (ds) ds.hidden = !(on && sheetN > 0);
 }
 function markNoticeRead(svcId){ var l = notifyList(); l.forEach(function(n){ if (n.svcId === svcId) n.read = true; }); saveNotifList(l); updateTabDot(); }
+function markSheetNotifRead(songId, nid){
+  var l = notifyList();
+  l.forEach(function(n){ if (n.kind === 'sheet' && ((nid && n.id === nid) || (!nid && n.songId === songId))) n.read = true; });
+  saveNotifList(l); updateTabDot();
+}
 function markAllNoticesRead(){ var l = notifyList(); l.forEach(function(n){ n.read = true; }); saveNotifList(l); updateTabDot(); }
 
 function coreRecordJson(col, rec){
@@ -1624,6 +2534,8 @@ function buildRealAdapter(cfg){
       return ensureAuth().then(function(u){
         return deleteCol(teamId, 'services')
           .then(function(){ return deleteCol(teamId, 'songs'); })
+          .then(function(){ return deleteCol(teamId, 'scoreSheets'); })
+          .then(function(){ return deleteCol(teamId, 'notifications'); })
           .then(function(){ return deleteCol(teamId, 'roster'); })
           .then(function(){ return deleteCol(teamId, 'tokens'); })
           .then(function(){ return deleteCol(teamId, 'members'); })
@@ -1690,6 +2602,7 @@ function stopTeamSync(){
   teamRuntime.lastSyncAt = 0;
   teamRuntime.pendingPush = {};
   teamRuntime.closing = false;
+  seenSheetNotifIds = {};
   ['services', 'songs', 'roster'].forEach(function(c){ clearTimeout(teamRuntime.pushTimers[c]); });
 }
 
@@ -1713,6 +2626,8 @@ function startTeamSync(){
         onRemoteChanges(col, changes, isInitial);
       }));
     });
+    teamRuntime.unsubs.push(CLOUD.adapter.subscribeCollection(tId, 'scoreSheets', function(changes, isInitial){ onRemoteSheets(changes, isInitial); }));
+    teamRuntime.unsubs.push(CLOUD.adapter.subscribeCollection(tId, 'notifications', function(changes, isInitial){ onRemoteNotifs(changes, isInitial); }));
   } catch(e){ CLOUD.lastError = 'subscribe'; refreshTeamUI(); }
 }
 
@@ -2111,7 +3026,14 @@ function buildTeamInviteText(){
 function shareTeamCode(){ if (!team) return; shareText('팀 초대 코드', buildTeamInviteText()); }
 function shareTeamNotify(id){
   var sv = getService(id); if (!sv){ toast('콘티를 찾을 수 없어요'); return; }
-  var text = '📣 [' + myTeamName() + '님] 새 예배 콘티가 올라왔어요 — ' + team.name + '\n\n' + buildContiShareText(id);
+  var notes = [];
+  sv.items.forEach(function(it){
+    if (it.type === '찬양' && it.songId){
+      var sm = sheetRecOf(it.songId);
+      if (sm && sheetImgCache[it.songId] && toInt(sm.version, 1) >= 2) notes.push('· 「' + it.title + '」 악보 수정본 v' + toInt(sm.version, 1) + (sm.updatedByName ? ' (' + sm.updatedByName + ' 수정)' : ''));
+    }
+  });
+  var text = '📣 [' + myTeamName() + '님] 새 예배 콘티가 올라왔어요 — ' + team.name + '\n\n' + buildContiShareText(id) + (notes.length ? '\n\n📄 악보 수정본 안내\n' + notes.join('\n') : '');
   shareText('팀에 카톡으로 알리기', text);
 }
 function requestNotifPermission(){
@@ -2298,6 +3220,7 @@ function handleImportFile(input){
     if (!res.ok){ toast(res.msg); return; }
     settings = loadSettings();
     state.songForm = null; state.songOrig = null; state.songDetail = null; state.svcForm = null; state.svcOrig = null;
+    state.sheetDraft = null; state.sheetDelete = false;
     state.contiSel = null; state.rehSel = null; state.rehDraft = null; state.addItem = { type: '찬양', songId: '', title: '', minutes: 5, note: '' };
     metroStop();
     applyTheme(); closeSheet(); renderAll(); scheduleWidgetSync();
@@ -2406,6 +3329,8 @@ function saveSongForm(){
   var title = String(f.title || '').trim();
   if (!title){ toast('곡 제목을 적어 주세요'); return; }
   var list = loadSongs();
+  var sheetDraft = state.sheetDraft, sheetDelete = state.sheetDelete;
+  var savedId = '', savedTitle = title;
   if (state.songOrig){
     var ok = false;
     for (var i = 0; i < list.length; i++){
@@ -2415,22 +3340,30 @@ function saveSongForm(){
         cur.origKey = validKey(f.origKey) ? f.origKey : ''; cur.perfKey = validKey(f.perfKey) ? f.perfKey : '';
         cur.bpm = clampInt(f.bpm, 0, 300); cur.meter = METERS.indexOf(f.meter) >= 0 ? f.meter : '4/4';
         cur.chords = String(f.chords || ''); cur.memo = String(f.memo || ''); cur.link = String(f.link || '').trim();
-        cur.updatedAt = Date.now(); ok = true;
+        cur.updatedAt = Date.now(); ok = true; savedId = cur.id; savedTitle = cur.title;
       }
     }
-    if (!ok){ toast('곡을 찾을 수 없어요'); state.songForm = null; state.songOrig = null; return; }
+    if (!ok){ toast('곡을 찾을 수 없어요'); state.songForm = null; state.songOrig = null; state.sheetDraft = null; state.sheetDelete = false; return; }
     saveSongs(list);
     var id = state.songOrig;
-    state.songForm = null; state.songOrig = null; state.songDetail = { id: id, shift: 0 };
+    state.songForm = null; state.songOrig = null; state.sheetDraft = null; state.sheetDelete = false; state.songDetail = { id: id, shift: 0 };
     var edited = null; for (var k = 0; k < list.length; k++) if (list[k].id === id) edited = list[k];
     if (edited) state.metro = { bpm: edited.bpm || 72, meter: edited.meter || '4/4' };
     toast('곡 정보를 수정했어요'); renderTabKeepScroll();
   } else {
     var sg = normSong({ id: uid('sg'), title: title, artist: f.artist, origKey: f.origKey, perfKey: f.perfKey, bpm: f.bpm, meter: f.meter, chords: f.chords, memo: f.memo, link: f.link });
     list.push(sg); saveSongs(list);
-    state.songForm = null; state.songOrig = null; state.songDetail = { id: sg.id, shift: 0 };
+    savedId = sg.id;
+    state.songForm = null; state.songOrig = null; state.sheetDraft = null; state.sheetDelete = false; state.songDetail = { id: sg.id, shift: 0 };
     state.metro = { bpm: sg.bpm || 72, meter: sg.meter || '4/4' };
     toast('곡을 저장했어요'); renderTabKeepScroll();
+  }
+  if (savedId && sheetDraft && sheetDraft.dirty && sheetDraft.dataUrl){
+    commitSheetUpload(savedId, savedTitle, { dataUrl: sheetDraft.dataUrl, mime: sheetDraft.mime, width: sheetDraft.width, height: sheetDraft.height }).then(function(){
+      if (state.tab === 'songs') renderTabKeepScroll();
+    }, function(){});
+  } else if (savedId && sheetDelete){
+    deleteSheet(savedId).then(function(){ if (state.tab === 'songs') renderTabKeepScroll(); });
   }
 }
 function deleteSongConfirm(id){
@@ -2513,13 +3446,18 @@ function resetRecords(){
     confirmSheet('모든 기록 지우기 (2/2)', '정말로 모든 찬양팀 기록을 지울까요? 이 작업은 되돌릴 수 없습니다.', '모두 지우기', function(){
       ['songs', 'services', 'roster', 'widgetPayload'].forEach(function(k){ delRaw(k); });
       state.songForm = null; state.songOrig = null; state.songDetail = null; state.svcForm = null; state.svcOrig = null;
+      state.sheetDraft = null; state.sheetDelete = false;
       state.contiSel = null; state.rehSel = null; state.rehDraft = null;
       state.addItem = { type: '찬양', songId: '', title: '', minutes: 5, note: '' };
       state.songQuery = ''; state.songKeyFilter = 'all'; state.showAllPast = false;
       state.rosterForm = { date: nextSundayKey(), kind: '주일 2부', role: '인도', name: '', note: '' };
       if (metro.on) metroStop();
       state.rosterMonth = todayKey().slice(0, 7);
-      if (teamReady()){ ['services', 'songs', 'roster'].forEach(function(c){ pushTeamDiff(c); }); }
+      if (teamReady()){
+        loadSongs().forEach(function(sg0){ CLOUD.adapter.deleteDoc(team.teamId, 'scoreSheets', sg0.id).catch(function(){}); });
+        ['services', 'songs', 'roster'].forEach(function(c){ pushTeamDiff(c); });
+      }
+      clearAllSheets();
       closeSheet(); renderAll(); scheduleWidgetSync(); toast('모든 기록을 지웠어요');
     }, true);
   }, true);
@@ -2530,11 +3468,66 @@ function handleAct(act, el){
   switch (act){
     case 'tab': {
       var t = el.dataset.tab;
-      if (state.tab === 'songs' && t !== 'songs'){ if (metro.on) metroStop(); state.songDetail = null; state.songForm = null; state.songOrig = null; }
+      if (state.tab === 'songs' && t !== 'songs'){ if (metro.on) metroStop(); state.songDetail = null; state.songForm = null; state.songOrig = null; state.sheetDraft = null; state.sheetDelete = false; }
       state.tab = t; renderAll(); window.scrollTo(0, 0); break;
     }
     case 'theme': cycleTheme(); break;
     case 'sheet-close': closeSheet(); break;
+    case 'sheet-pick': { var sfi = $('#sheetFileInput'); if (sfi) sfi.click(); break; }
+    case 'sheet-replace': { var sdi = $('#sheetDetailInput'); if (sdi) sdi.click(); break; }
+    case 'sheet-zoom': {
+      var zimg = (state.songDetail && sheetImgCache[state.songDetail.id]) || (state.sheetDraft && state.sheetDraft.dataUrl) || '';
+      if (!zimg){ toast('확대해 볼 악보 이미지가 없어요'); break; }
+      openSheet('<div class="sheet-head"><h2>악보 확대 보기</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+        '<img class="zoom-img" src="' + esc(zimg) + '" alt="악보 이미지">' +
+        '<p class="sheet-privacy">' + (teamReady() ? '팀원끼리만 비공개 공유돼요 · 저작권 악보는 팀 내부 예배 준비용으로만 사용해 주세요' : '악보 이미지는 이 기기에만 저장돼요') + '</p>');
+      break;
+    }
+    case 'sheet-remove': {
+      var sd0 = state.sheetDraft; if (!sd0) break;
+      var exId = sd0.songId || state.songOrig;
+      var exSm = exId ? sheetRecOf(exId) : null;
+      if (sd0.existing || exSm){
+        confirmSheet('악보 이미지 삭제', '곡을 저장하면 「' + ((getSong(exId) || {}).title || '이 곡') + '」의 악보 이미지도 ' + (teamReady() && exSm && exSm.scope === 'team' ? '팀원 모두에게서 ' : '') + '사라져요. 되돌릴 수 없어요.', '삭제', function(){
+          closeSheet(); state.sheetDraft = null; state.sheetDelete = true; renderTabKeepScroll(); toast('저장하면 악보 이미지가 삭제돼요');
+        }, true);
+      } else { state.sheetDraft = null; renderTabKeepScroll(); }
+      break;
+    }
+    case 'sheet-delete': {
+      var sd1 = state.songDetail; if (!sd1) break;
+      var song1 = getSong(sd1.id); if (!song1) break;
+      var sm1 = sheetRecOf(sd1.id);
+      confirmSheet('악보 이미지 삭제', '「' + song1.title + '」의 악보 이미지를 지울까요?' + (teamReady() && sm1 && sm1.scope === 'team' ? ' 팀원 모두에게서 지워져요.' : ' 이 기기에서만 지워져요.') + ' 되돌릴 수 없어요.', '삭제', function(){
+        closeSheet();
+        deleteSheet(sd1.id).then(function(){ renderAll(); toast('악보 이미지를 지웠어요'); });
+      }, true);
+      break;
+    }
+    case 'sheet-meter': {
+      if (state.songForm && METERS.indexOf(el.dataset.meter) >= 0){
+        state.songForm.meter = el.dataset.meter;
+        if (state.sheetDraft && state.sheetDraft.badges) state.sheetDraft.badges.meter = '직접 선택';
+        renderTabKeepScroll();
+      }
+      break;
+    }
+    case 'sheet-overwrite': {
+      var ov = state.sheetDraft && state.sheetDraft.overwrite;
+      if (!ov || !ov.length || !state.songForm) break;
+      var labels = { title: '곡 제목', artist: '아티스트', origKey: '원키', bpm: 'BPM', meter: '박자', memo: '메모' };
+      openSheet('<div class="sheet-head"><h2>자동 인식값으로 덮어쓸까요?</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+        '<p class="confirm-text">' + ov.map(function(o){ return '· ' + esc(labels[o.field] || o.field) + ': ' + esc(o.from) + ' → ' + esc(o.to) + ' (' + esc(o.badge) + ')'; }).join('\n') + '</p>' +
+        '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="sheet-overwrite-ok">덮어쓰기</button><button type="button" class="btn btn-ghost" data-act="sheet-close">취소</button></div>');
+      break;
+    }
+    case 'sheet-overwrite-ok': {
+      var d0 = state.sheetDraft; if (!d0 || !d0.overwrite || !state.songForm) break;
+      d0.overwrite.forEach(function(o){ state.songForm[o.field] = o.to; if (d0.badges) d0.badges[o.field] = o.badge; });
+      d0.overwrite = [];
+      closeSheet(); renderTabKeepScroll(); toast('자동 인식값으로 덮어썼어요 — 틀린 곳만 확인해 주세요');
+      break;
+    }
     case 'confirm-ok': { var cb = pendingConfirm; pendingConfirm = null; $('#sheetBack').hidden = true; if (cb) cb(); break; }
 
     case 'conti-open': {
@@ -2569,23 +3562,27 @@ function handleAct(act, el){
     case 'song-new': {
       if (metro.on) metroStop();
       state.tab = 'songs'; state.songDetail = null; state.songOrig = null;
+      state.sheetDraft = null; state.sheetDelete = false;
       state.songForm = { title: '', artist: '', origKey: '', perfKey: '', bpm: 72, meter: '4/4', chords: '', memo: '', link: '' };
       renderAll(); window.scrollTo(0, 0); break;
     }
-    case 'song-cancel': state.songForm = null; state.songOrig = null; renderTabKeepScroll(); break;
+    case 'song-cancel': state.songForm = null; state.songOrig = null; state.sheetDraft = null; state.sheetDelete = false; renderTabKeepScroll(); break;
     case 'song-save': saveSongForm(); break;
     case 'song-open': {
       var sg = getSong(el.dataset.id);
       if (!sg){ toast('곡을 찾을 수 없어요'); break; }
       if (metro.on) metroStop();
       state.tab = 'songs'; state.songDetail = { id: sg.id, shift: 0 }; state.songForm = null; state.songOrig = null;
+      state.sheetDraft = null; state.sheetDelete = false;
       state.metro = { bpm: sg.bpm || 72, meter: sg.meter || '4/4' }; state.metroOn = false;
       renderAll(); window.scrollTo(0, 0); break;
     }
-    case 'song-back': if (metro.on) metroStop(); state.songDetail = null; state.songForm = null; state.songOrig = null; renderAll(); window.scrollTo(0, 0); break;
+    case 'song-back': if (metro.on) metroStop(); state.songDetail = null; state.songForm = null; state.songOrig = null; state.sheetDraft = null; state.sheetDelete = false; renderAll(); window.scrollTo(0, 0); break;
     case 'song-edit': {
       var se = getSong(el.dataset.id); if (!se) break;
-      state.songOrig = se.id;
+      state.songOrig = se.id; state.sheetDelete = false;
+      var exRec = sheetRecOf(se.id), exImg = sheetImgCache[se.id];
+      state.sheetDraft = (exRec && exImg) ? { seq: 0, existing: true, dirty: false, songId: se.id, fileName: '', dataUrl: exImg, mime: exRec.mime || 'image/jpeg', width: exRec.width || 0, height: exRec.height || 0, status: 'existing', statusText: '', badges: {}, overwrite: [], parsed: null, version: exRec.version, updatedByName: exRec.updatedByName, updatedAt: exRec.updatedAt, scope: exRec.scope } : null;
       state.songForm = { title: se.title, artist: se.artist, origKey: se.origKey, perfKey: se.perfKey, bpm: se.bpm, meter: se.meter, chords: se.chords, memo: se.memo, link: se.link };
       renderTabKeepScroll(); window.scrollTo(0, 0); break;
     }
@@ -2649,6 +3646,16 @@ function handleAct(act, el){
       else { renderAll(); toast('콘티를 찾을 수 없어요'); }
       break;
     }
+    case 'notif-sheet-open': {
+      var nsid = el.dataset.id; var nsg = getSong(nsid);
+      markSheetNotifRead(nsid, el.dataset.nid || '');
+      if (nsg){
+        if (metro.on) metroStop();
+        state.tab = 'songs'; state.songDetail = { id: nsg.id, shift: 0 }; state.songForm = null; state.songOrig = null; state.sheetDraft = null; state.sheetDelete = false;
+        renderAll(); window.scrollTo(0, 0);
+      } else { renderTabKeepScroll(); toast('곡을 찾을 수 없어요'); }
+      break;
+    }
     case 'notif-dismiss': markAllNoticesRead(); renderTabKeepScroll(); toast('알림을 모두 읽음으로 표시했어요'); break;
     case 'set-theme': settings.theme = el.dataset.theme; saveSettings(); applyTheme(); renderTabKeepScroll(); break;
     case 'widget-help': openWidgetHelp(); break;
@@ -2709,10 +3716,17 @@ function openWidgetHelp(){
     '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="sheet-close">확인</button></div>');
 }
 window.__worshipWidgetPayload = function(){ return widgetPayload(); };
-window.__worshipOpenTab = function(t){ if (t && ({ today:1, conti:1, songs:1, rehearsal:1, roster:1, settings:1 })[t]){ closeSheet(); if (state.tab === 'songs' && t !== 'songs' && metro.on) metroStop(); state.tab = t; renderAll(); window.scrollTo(0, 0); return true; } return false; };
+window.__worshipOpenTab = function(t){ if (t && ({ today:1, conti:1, songs:1, rehearsal:1, roster:1, settings:1 })[t]){ closeSheet(); if (state.tab === 'songs' && t !== 'songs'){ if (metro.on) metroStop(); state.songForm = null; state.songOrig = null; state.songDetail = null; state.sheetDraft = null; state.sheetDelete = false; } state.tab = t; renderAll(); window.scrollTo(0, 0); return true; } return false; };
 window.__worshipShareText = function(title, text){ return shareText(title, text); };
 window.__worshipApplyBackup = function(obj){ var r = applyBackup(obj); if (r.ok){ settings = loadSettings(); applyTheme(); renderAll(); scheduleWidgetSync(); } return r; };
 window.__worshipMetroOn = function(){ return metro.on; };
+window.__worshipSheetMeta = function(){ return loadSheetMeta(); };
+window.__worshipSheetGet = function(id){ return sheetIdbGet(id); };
+window.__worshipSheetImg = function(id){ return sheetImgCache[id] || ''; };
+window.__worshipSheetParse = function(ocr, fileName){ return parseSheetFields(ocr, fileName); };
+window.__worshipSheetCache = function(){ return { imgs: Object.keys(sheetImgCache), recs: sheetRecCache }; };
+window.__worshipDetectBands = function(dataUrl){ return loadImgFromDataUrl(dataUrl).then(function(img){ var c=document.createElement('canvas'); c.width=img.naturalWidth||img.width; c.height=img.naturalHeight||img.height; c.getContext('2d').drawImage(img,0,0); return { W:c.width, H:c.height, bands: detectBlueSectionBands(c) }; }); };
+window.__worshipReadSections = function(dataUrl){ return readSectionLetters(dataUrl); };
 
 /* ────────────────────────── 렌더 · 초기화 ────────────────────────── */
 var TAB_SUB = { today: '찬양팀·예배봉사자의 오늘', conti: '예배 콘티 · 세트리스트', songs: '곡 라이브러리 · 키 이조 · 메트로놈', rehearsal: '파트 체크리스트 · 예배 피드백', roster: '봉사 순번표 · 월간 집계', settings: '팀 공유 · 테마 · 백업 · 개인정보' };
@@ -2744,6 +3758,8 @@ function bindGlobal(){
   document.addEventListener('change', function(e){
     var el = e.target; if (!el) return;
     if (el.id === 'importFile'){ handleImportFile(el); return; }
+    if (el.id === 'sheetFileInput'){ handleSheetFileInput(el); return; }
+    if (el.id === 'sheetDetailInput'){ handleSheetDetailInput(el); return; }
     if (el.dataset && el.dataset.change) onChangeEl(el);
   });
   document.addEventListener('keydown', function(e){
@@ -2762,7 +3778,7 @@ function init(){
   state.rosterMonth = todayKey().slice(0, 7);
   state.rosterForm.date = nextSundayKey();
   team = loadTeam();
-  bindGlobal(); renderAll();
+  bindGlobal(); initSheetStore(); renderAll();
   resolveCloud();
   window.addEventListener('online', function(){ if (teamReady()){ ['services', 'songs', 'roster'].forEach(function(c){ pushTeamDiff(c); }); } });
   var nativeShell = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());

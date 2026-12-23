@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ─────────────────────────────────────────────────────────────
-// 찬양팀 다이어리 v1.1.0 · Firestore 보안 규칙 (Spark 무료 요금제)
+// 찬양팀 다이어리 v1.2.0 · Firestore 보안 규칙 (Spark 무료 요금제)
 //
 // 원칙
 //  1. 로그인한(익명 포함) 사용자만 접근한다.  `allow read, write: if true` 같은 전체 공개 규칙 없음.
@@ -169,6 +169,61 @@ service cloud.firestore {
         && maxLen(request.resource.data.memo, 2000)
         && maxLen(request.resource.data.link, 500);
       allow delete: if isMember(teamId);
+    }
+
+    // ── 팀 공유 악보(수정본) — 팀원 누구나 읽기·올리기·교체·삭제 (v1.2.0) ──
+    //   1곡당 1장(문서 ID = songId). 압축 JPEG/WebP base64 ≤ 900,000자(≈675KB)로 1MiB 문서 한도 안에 둔다.
+    function scoreSheetFields() {
+      return ['songId', 'title', 'dataUrl', 'mime', 'width', 'height', 'version', 'updatedBy', 'updatedByName', 'updatedAt', 'createdBy', 'createdByName', 'createdAt'];
+    }
+    function validScoreSheet(songId) {
+      return request.resource.data.keys().hasOnly(scoreSheetFields())
+        && request.resource.data.songId == songId
+        && request.resource.data.updatedBy == request.auth.uid
+        && maxLen(request.resource.data.title, 200)
+        && maxLen(request.resource.data.updatedByName, 20)
+        && maxLen(request.resource.data.createdByName, 20)
+        && request.resource.data.dataUrl is string
+        && request.resource.data.dataUrl.size() <= 900000
+        && request.resource.data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,')
+        && request.resource.data.mime in ['image/jpeg', 'image/webp']
+        && request.resource.data.width is int && request.resource.data.width > 0 && request.resource.data.width <= 6000
+        && request.resource.data.height is int && request.resource.data.height > 0 && request.resource.data.height <= 6000
+        && request.resource.data.version is int && request.resource.data.version >= 1
+        && request.resource.data.updatedAt is number
+        && request.resource.data.createdAt is number;
+    }
+    match /teams/{teamId}/scoreSheets/{songId} {
+      allow read: if isMember(teamId);
+      allow create: if isMember(teamId)
+        && validScoreSheet(songId)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.version == 1;
+      allow update: if isMember(teamId)
+        && validScoreSheet(songId)
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.version == resource.data.version + 1;
+      allow delete: if isMember(teamId);
+    }
+
+    // ── 악보 수정 알림 — 팀원이 악보를 올리면 팀원 모두에게 보일 알림 문서 (v1.2.0) ──
+    function notificationFields() {
+      return ['id', 'kind', 'songId', 'songTitle', 'version', 'actorUid', 'actorName', 'createdAt'];
+    }
+    match /teams/{teamId}/notifications/{notifId} {
+      allow read: if isMember(teamId);
+      allow create: if isMember(teamId)
+        && request.resource.data.keys().hasOnly(notificationFields())
+        && request.resource.data.id == notifId
+        && request.resource.data.kind == 'sheet'
+        && request.resource.data.actorUid == request.auth.uid
+        && maxLen(request.resource.data.songId, 120)
+        && maxLen(request.resource.data.songTitle, 200)
+        && request.resource.data.version is int && request.resource.data.version >= 1
+        && maxLen(request.resource.data.actorName, 20)
+        && request.resource.data.createdAt is number;
+      allow update: if false;
+      allow delete: if isMember(teamId) && (resource.data.actorUid == request.auth.uid || isOwner(teamId));
     }
 
     // ── 봉사 로스터 — 팀원 누구나 생성·수정·삭제 ─────────────────

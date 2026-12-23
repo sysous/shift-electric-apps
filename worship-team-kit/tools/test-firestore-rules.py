@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""찬양팀 다이어리 v1.1.0 — Firestore 보안 규칙 실제 검증 (배포된 규칙 대상).
+"""찬양팀 다이어리 v1.2.0 — Firestore 보안 규칙 실제 검증 (배포된 규칙 대상).
 
 Firebase Auth(익명) + Firestore REST 로 세 명(리더·팀원·외부인)을 만들어
   · 외부인 차단(읽기/쓰기/목록)
@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))          # apps/
 WS = os.path.dirname(ROOT)                             # /workspace
 CFG = os.path.join(ROOT, "worship-team", "firebase-config.js")
-DOCS = os.path.join(WS, "documents", "app-upgrades", "worship-team-v1.1.0", "evidence")
+DOCS = os.path.join(WS, "documents", "app-upgrades", "worship-team-v1.2.0", "evidence")
 os.makedirs(DOCS, exist_ok=True)
 
 API_KEY = None
@@ -230,6 +230,66 @@ def main():
         st, j = fs_req("DELETE", "/teams/%s/services/%s" % (team_id, svc_id), tokM)
         check(st == 200, "팀원 · 콘티 삭제 허용 (%s)" % st)
 
+        # ══════════ v1.2.0 · 팀 공유 악보(scoreSheets) · 수정 알림(notifications) ══════════
+        sheet_id = "sg-" + tag
+        big_b64 = "data:image/jpeg;base64," + ("A" * 900050)
+        base_img = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA="
+        sheet_doc = doc({"songId": S(sheet_id), "title": S("빛으로 비추시네"), "dataUrl": S(base_img), "mime": S("image/jpeg"), "width": N(1080), "height": N(1400), "version": N(1), "updatedBy": S(uidM), "updatedByName": S("수빈"), "updatedAt": N(now), "createdBy": S(uidM), "createdByName": S("수빈"), "createdAt": N(now)})
+        # 팀원: 첫 악보 업로드(v1) 허용
+        st, j = fs_req("POST", "/teams/%s/scoreSheets?documentId=%s" % (team_id, sheet_id), tokM, sheet_doc)
+        check(st == 200, "팀원 · 악보 v1 업로드 허용 (%s)" % st)
+        # 외부인: 악보 읽기/쓰기/삭제 차단
+        st, j = fs_req("GET", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokO)
+        check(st == 403, "외부인 · 공유 악보 읽기 차단 (%s)" % st)
+        st, j = fs_req("POST", "/teams/%s/scoreSheets?documentId=%s" % (team_id, "sg-out-" + tag), tokO, sheet_doc)
+        check(st == 403, "외부인 · 공유 악보 쓰기 차단 (%s)" % st)
+        st, j = fs_req("DELETE", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokO)
+        check(st == 403, "외부인 · 공유 악보 삭제 차단 (%s)" % st)
+        # 리더: 읽기 허용
+        st, j = fs_req("GET", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokL)
+        check(st == 200, "리더 · 팀원이 올린 공유 악보 읽기 허용 (%s)" % st)
+        # 리더: 수정본 v2 로 교체 허용 (createdBy 는 원래 작성자 유지)
+        sheet_v2 = json.loads(json.dumps(sheet_doc))
+        sheet_v2["fields"]["version"] = N(2)
+        sheet_v2["fields"]["updatedBy"] = S(uidL)
+        sheet_v2["fields"]["updatedByName"] = S("지훈")
+        sheet_v2["fields"]["updatedAt"] = N(now + 5000)
+        sheet_v2["fields"]["createdBy"] = S(uidM)
+        sheet_v2["fields"]["createdByName"] = S("수빈")
+        st, j = fs_req("PATCH", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokL, sheet_v2)
+        check(st == 200, "리더 · 악보 수정본 v2 교체 허용 (%s)" % st)
+        # 버전 건너뛰기(v2→v4) 차단
+        sheet_badver = json.loads(json.dumps(sheet_v2)); sheet_badver["fields"]["version"] = N(4); sheet_badver["fields"]["updatedBy"] = S(uidM); sheet_badver["fields"]["updatedByName"] = S("수빈")
+        st, j = fs_req("PATCH", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokM, sheet_badver)
+        check(st == 403, "팀원 · 악보 버전 건너뛰기(v2→v4) 차단 (%s)" % st)
+        # 발신자 위조(updatedBy=uidO) 차단
+        sheet_forged = json.loads(json.dumps(sheet_v2)); sheet_forged["fields"]["version"] = N(3); sheet_forged["fields"]["updatedBy"] = S(uidO)
+        st, j = fs_req("PATCH", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokM, sheet_forged)
+        check(st == 403, "팀원 · 악보 updatedBy 위조 차단 (%s)" % st)
+        # 900,000자 초과 이미지 차단
+        sheet_big = json.loads(json.dumps(sheet_v2)); sheet_big["fields"]["version"] = N(3); sheet_big["fields"]["updatedBy"] = S(uidM); sheet_big["fields"]["updatedByName"] = S("수빈"); sheet_big["fields"]["dataUrl"] = S(big_b64)
+        st, j = fs_req("PATCH", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokM, sheet_big)
+        check(st == 403, "팀원 · 악보 900,000자 초과 업로드 차단 (%s)" % st)
+        # 팀원: 자기 수정본 v3 교체 허용
+        sheet_v3 = json.loads(json.dumps(sheet_v2)); sheet_v3["fields"]["version"] = N(3); sheet_v3["fields"]["updatedBy"] = S(uidM); sheet_v3["fields"]["updatedByName"] = S("수빈"); sheet_v3["fields"]["updatedAt"] = N(now + 6000)
+        st, j = fs_req("PATCH", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokM, sheet_v3)
+        check(st == 200, "팀원 · 악보 수정본 v3 교체 허용 (%s)" % st)
+        # 알림 문서: 팀원 생성 허용 · 리더 읽기 허용 · 외부인 차단 · actorUid 위조 차단
+        notif_id = "nt-" + tag
+        notif_doc = doc({"id": S(notif_id), "kind": S("sheet"), "songId": S(sheet_id), "songTitle": S("빛으로 비추시네"), "version": N(3), "actorUid": S(uidM), "actorName": S("수빈"), "createdAt": N(now + 6000)})
+        st, j = fs_req("POST", "/teams/%s/notifications?documentId=%s" % (team_id, notif_id), tokM, notif_doc)
+        check(st == 200, "팀원 · 악보 수정 알림 생성 허용 (%s)" % st)
+        st, j = fs_req("GET", "/teams/%s/notifications/%s" % (team_id, notif_id), tokL)
+        check(st == 200, "리더 · 팀원의 악보 수정 알림 읽기 허용 (%s)" % st)
+        st, j = fs_req("GET", "/teams/%s/notifications" % team_id, tokO)
+        check(st == 403, "외부인 · 알림 목록 차단 (%s)" % st)
+        notif_forged = json.loads(json.dumps(notif_doc)); notif_forged["fields"]["actorUid"] = S(uidO)
+        st, j = fs_req("POST", "/teams/%s/notifications?documentId=nt-forged-%s" % (team_id, tag), tokM, notif_forged)
+        check(st == 403, "팀원 · 알림 actorUid 위조 차단 (%s)" % st)
+        notif_out = json.loads(json.dumps(notif_doc)); notif_out["fields"]["id"] = S("nt-out-" + tag); notif_out["fields"]["actorUid"] = S(uidO)
+        st, j = fs_req("POST", "/teams/%s/notifications?documentId=nt-out-%s" % (team_id, tag), tokO, notif_out)
+        check(st == 403, "외부인 · 알림 생성 차단 (%s)" % st)
+
         # 리더: 팀원 내보내기 → 내보낸 뒤 그 팀원은 접근 불가
         st, j = fs_req("DELETE", "/teams/%s/members/%s" % (team_id, uidM), tokL)
         check(st == 200, "리더 · 팀원 내보내기 허용 (%s)" % st)
@@ -242,6 +302,9 @@ def main():
         try:
             fs_req("DELETE", "/inviteCodes/" + code2, tokL)
             fs_req("DELETE", "/teams/%s/services/svc-forged1" % team_id, tokL)
+            fs_req("DELETE", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokL)
+            fs_req("DELETE", "/teams/%s/notifications/%s" % (team_id, notif_id), tokL)
+            fs_req("DELETE", "/teams/%s/notifications/nt-forged-%s" % (team_id, tag), tokL)
             fs_req("DELETE", "/teams/%s/members/%s" % (team_id, uidM), tokL)
             fs_req("DELETE", "/teams/%s/members/%s" % (team_id, uidL), tokL)
             fs_req("DELETE", "/teams/" + team_id, tokL)

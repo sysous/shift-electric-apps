@@ -2,7 +2,7 @@
 
 | 파일 | 역할 | 상태 |
 |---|---|---|
-| `firestore.rules` | Firestore 보안 규칙 (배포 완료) | **배포됨** — `worship-team-diary` 프로젝트 |
+| `firestore.rules` | Firestore 보안 규칙 (v1.2.0: `scoreSheets`·`notifications` 추가) | **배포 필요** — `worship-team-diary` 프로젝트 콘솔 규칙 탭에 붙여넣고 게시 |
 | `firebase.json` | Firebase CLI 설정(규칙 배포용) | 참고용 |
 | `google-services.json` | Android 앱(`com.parkyunjae.worshipteam`) 구성 파일 | 내려받아 보관 (현재 네이티브 FCM 미사용) |
 | `functions/` | 향후 Blaze + Cloud Functions FCM 푸시용 코드 | **미배포** (사용자 동의 시에만 사용) |
@@ -11,3 +11,12 @@
 - 규칙을 고친 뒤 배포: `firebase deploy --only firestore:rules --project worship-team-diary`
   (또는 콘솔 → Firestore → 규칙 탭에 붙여넣고 게시)
 - 상세 문서: `documents/app-upgrades/worship-team-v1.1.0/FIREBASE_SETUP.md`
+
+## v1.2.0 추가 규칙 (악보 OCR · 팀 공유 악보 · 수정 알림)
+
+- `teams/{teamId}/scoreSheets/{songId}` — 곡당 악보 1장(압축 JPEG/WebP base64 ≤ 900,000자 ≈ 675KB).
+  - 읽기: 팀원(`isMember`), 생성: 팀원 + `createdBy == auth.uid` + `version == 1`,
+    수정: 팀원 + `updatedBy == auth.uid` + `createdBy` 유지 + `version == resource.version + 1`, 삭제: 팀원.
+- `teams/{teamId}/notifications/{notifId}` — 악보 수정 알림(`kind == 'sheet'`).
+  - 읽기/생성: 팀원 + `actorUid == auth.uid` + 필드·길이 검증, 수정 불가, 삭제: 작성자 또는 리더.
+- 게시 후 검증: `python3 apps/worship-team-kit/tools/test-firestore-rules.py` (외부인 403 · 팀원 200 · 위조/크기 초과 차단).

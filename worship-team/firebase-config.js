@@ -1,5 +1,5 @@
 /*
-  찬양팀 다이어리 v1.1.0 — Firebase 프로젝트 연결 설정 (실제 값)
+  찬양팀 다이어리 v1.2.0 — Firebase 프로젝트 연결 설정 (실제 값)
 
   프로젝트: worship-team-diary (Spark 무료 요금제 · asia-northeast3 서울)
   이 파일은 앱(웹앱/안드로이드 웹뷰)이 읽는 공개 클라이언트 설정입니다.
