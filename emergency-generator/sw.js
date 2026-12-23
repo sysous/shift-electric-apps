@@ -1,6 +1,6 @@
-/* 비상발전기 실무 점검 · 오프라인 서비스 워커 (v1.0.0)
+/* 비상발전기 실무 점검 · 오프라인 서비스 워커 (v1.1.0)
    처음 한 번 열어 두면 이후에는 인터넷이 없어도 앱이 켜집니다. */
-var VERSION = 'emergency-generator-v1.0.0';
+var VERSION = 'emergency-generator-v1.1.0';
 var CORE = [
   './',
   './index.html',
@@ -10,7 +10,19 @@ var CORE = [
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './photos/01-gen-overview.jpg',
+  './photos/02-fuel-filter-tank.jpg',
+  './photos/03-coolant-radiator.jpg',
+  './photos/04-oil-dipstick.jpg',
+  './photos/05-vbelt-fan.jpg',
+  './photos/06-jacket-heater.jpg',
+  './photos/07-battery-charger.jpg',
+  './photos/08-control-panel.jpg',
+  './photos/09-ats-panel.jpg',
+  './photos/10-exhaust-muffler.jpg',
+  './photos/11-insulation-megger.jpg',
+  './photos/12-monthly-log-check.jpg'
 ];
 
 self.addEventListener('install', function (event) {
