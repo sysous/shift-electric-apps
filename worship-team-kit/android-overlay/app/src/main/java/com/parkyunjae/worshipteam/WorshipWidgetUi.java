@@ -12,7 +12,7 @@ import android.widget.RemoteViews;
 /**
  * 위젯 2종(오늘의 예배 4×2 / 예배 요약 4×1)을 그린다.
  *
- * 절대 규칙 (교대근무표·졸업까지·교회 다이어리·사역 다이어리 위젯에서 얻은 교훈):
+ * 절대 규칙 (패밀리 앱 홈 위젯에서 얻은 교훈):
  *  - RemoteViews 가 inflate 할 수 있는 것만 쓴다. 레이아웃 XML 에 <View>·<Space> 를 쓰면
  *    런처에서 InflateException → "위젯을 로드할 수 없습니다" 가 된다.
  *    LinearLayout · TextView · ImageView 만 쓰고, 구분선은 1dp TextView 로 만든다.

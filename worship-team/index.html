@@ -14,10 +14,10 @@
   :root{
     --paper:#f4f3ee; --paper-2:#e9e7e0;
     --card:#ffffff; --card-2:#f6f5f0;
-    --ink:#181a22; --ink-2:#4d5360; --ink-3:#8a909f;
+    --ink:#181a22; --ink-2:#4d5360; --ink-3:#666d7c;
     --line:rgba(24,26,34,.11); --line-2:rgba(24,26,34,.06);
     --violet:#5b4bd6; --violet-2:#7b6cf0; --violet-soft:rgba(91,75,214,.10); --violet-line:rgba(91,75,214,.30);
-    --amber:#a87722; --amber-2:#c99a44; --amber-soft:rgba(168,119,34,.12); --amber-line:rgba(168,119,34,.34);
+    --amber:#8f6518; --amber-2:#c99a44; --amber-soft:rgba(143,101,24,.12); --amber-line:rgba(143,101,24,.34);
     --blue:#3567b8; --blue-soft:rgba(53,103,184,.11); --blue-line:rgba(53,103,184,.26);
     --red:#b03e3a; --red-soft:rgba(176,62,58,.10); --red-line:rgba(176,62,58,.26);
     --teal:#1e7a72; --teal-soft:rgba(30,122,114,.11); --teal-line:rgba(30,122,114,.30);
@@ -82,8 +82,8 @@
   .brand h1 i{font-style:normal; color:var(--amber-2); margin:0 5px; font-size:.62em; vertical-align:.18em}
   .brand .sub{font-size:11.5px; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600}
   .top-right{display:flex; align-items:center; gap:6px; flex:0 0 auto}
-  .icon-btn{display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); cursor:pointer; box-shadow:var(--shadow); flex:0 0 auto; padding:0; font-size:20px; line-height:1}
-  .icon-btn.sm{width:38px; height:38px; border-radius:12px; font-size:19px}
+  .icon-btn{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); cursor:pointer; box-shadow:var(--shadow); flex:0 0 auto; padding:0; font-size:20px; line-height:1}
+  .icon-btn.sm{width:40px; height:40px; border-radius:12px; font-size:19px}
   .icon-btn svg{width:19px; height:19px}
   .icon-btn:active{transform:scale(.96)}
 
@@ -418,7 +418,12 @@ function dkey(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + p
 function todayDate(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12); }
 function todayKey(){ return dkey(todayDate()); }
 function parseDk(dk){ var p = String(dk).split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
-function validDate(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !isNaN(parseDk(s).getTime()); }
+function validDate(s){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false;
+  var p = String(s).split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2], 12);
+  return d.getFullYear() === +p[0] && d.getMonth() === +p[1] - 1 && d.getDate() === +p[2];
+}
+function validTime(t){ var m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '')); if (!m) return false; var h = +m[1], mi = +m[2]; return h >= 0 && h <= 23 && mi >= 0 && mi <= 59; }
 function addDaysKey(dk, n){ var d = parseDk(dk); d.setDate(d.getDate() + n); return dkey(d); }
 function daysBetween(a, b){ return Math.round((parseDk(b) - parseDk(a)) / 86400000); }
 var WD = ['주일','월요일','화요일','수요일','목요일','금요일','토요일'];
@@ -603,7 +608,7 @@ function normService(sv){
   return {
     id: sv.id || uid('sv'),
     date: validDate(sv.date) ? sv.date : todayKey(),
-    time: /^\d{1,2}:\d{2}$/.test(String(sv.time || '')) ? String(sv.time) : '11:00',
+    time: validTime(sv.time) ? String(sv.time) : '11:00',
     kind: SERVICE_KINDS.indexOf(sv.kind) >= 0 ? sv.kind : '주일 2부',
     title: String(sv.title || '').trim(),
     leader: String(sv.leader || '').trim(),
@@ -1333,7 +1338,7 @@ function onBindInput(el){
 function onChangeEl(el){
   var ch = el.dataset.change; if (!ch) return;
   if (ch === 'svc.date'){ if (state.svcForm && validDate(el.value)) state.svcForm.date = el.value; }
-  else if (ch === 'svc.time'){ if (state.svcForm && /^\d{1,2}:\d{2}$/.test(el.value || '')) state.svcForm.time = el.value; }
+  else if (ch === 'svc.time'){ if (state.svcForm && validTime(el.value)) state.svcForm.time = el.value; }
   else if (ch === 'song.origKey'){ if (state.songForm) state.songForm.origKey = validKey(el.value) ? el.value : ''; }
   else if (ch === 'song.perfKey'){ if (state.songForm) state.songForm.perfKey = validKey(el.value) ? el.value : ''; }
   else if (ch === 'song.bpm'){ if (state.songForm) state.songForm.bpm = clampInt(el.value, 0, 300); }
