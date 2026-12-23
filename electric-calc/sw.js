@@ -1,6 +1,6 @@
-/* 현장 전기·안전 계산기 · 오프라인 서비스 워커 (v1.1.0)
+/* 현장 전기·안전 계산기 · 오프라인 서비스 워커 (v1.2.0)
    처음 한 번 열어 두면 이후에는 인터넷이 없어도 앱이 켜집니다. */
-var VERSION = 'electric-calc-v1.1.0';
+var VERSION = 'electric-calc-v1.2.0';
 var CORE = [
   './',
   './index.html',

@@ -62,6 +62,22 @@
 - 빌드 대상 전환: `.artifact-target` 이 `electric-calc`이면 `scripts/build-electric-apk.sh` 실행.
 - 검수: `python3 electric-calc-kit/tools/test-electric-app.py` (계산식 독립 검증 · UI 흐름 · 자동 저장/복사 · 반응형 · 오프라인 + 스크린샷 10장)
 
+## 2026-12-23 추가 — 현장 전기·안전 계산기 v1.2.0
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/electric-calc/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/electric-calc-v1.2.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/electric-calc/privacy.html |
+| 웹앱 소스 | `electric-calc/` |
+| 빌드 키트 | `electric-calc-kit/` (Capacitor · 아이콘 · splash) |
+| 업그레이드 문서·검수 | `documents/app-upgrades/electric-calc-v1.2.0/` |
+
+- 패키지 `com.parkyunjae.electriccalc`, **v1.2.0(versionCode 3)** — v1.1.0 기록·키(`ec.hist.v2` 60건, `ec.in.*`, `ec.ui.*`) 100% 호환. 원스토어 미등록(사용자 확인 후 업로드).
+- 신규 5탭: **전선·배관**(HFIX/CV/TFR-CV/IV 허용전류 + 주위온도·집합 보정, CD/HI 최소 규격 추천) · **절연·콘덴서**(KEC 132.1 절연저항 판정, 부하별 역률 콘덴서 kVA) · **전동기**(정격전류·직입/Y-Δ/인버터 기동전류·THR 정정·차단기) · **분전반**(라벨·회로·사진 메모, IndexedDB 기기 내부 저장, JSON 백업/복원) · **설비점검**(수변전 31항목·비상발전기 21항목 체크리스트, 이력·보고 복사, 검증된 한국어 YouTube 링크).
+- UI: 슬레이트·엠버 현장 테마, 라이트/고대비 다크, 44px+ 터치, **한 손 큰 버튼 모드**(하단 고정 탭바).
+- 검수: `documents/app-upgrades/electric-calc-v1.2.0/` (독립 검수 ①~⑤ + Claude 교차검수).
+
 ## 2026-12-20 추가 — 말씀 암송·QT 노트 v1.1.0
 
 | 무엇 | 주소/경로 |

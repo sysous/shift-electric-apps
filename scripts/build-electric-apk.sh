@@ -12,8 +12,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/electric-calc-kit"
 SIGN_KIT="$ROOT/playstore-launch-kit"
 APP_NAME="전기·안전 계산기"
-VERSION_NAME="1.1.0"
-VERSION_CODE="1"
+VERSION_NAME="1.2.0"
+VERSION_CODE="3"
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
 if [ -d /usr/lib/jvm ]; then
