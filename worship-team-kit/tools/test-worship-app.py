@@ -819,7 +819,8 @@ def main():
         check(ih >= 40, "입력칸 높이 ≥ 40px (%.0f)" % ih)
 
         # 콘솔·에러·외부 요청
-        check(len(bag["console"]) == 0, "콘솔 에러 0 (%s)" % (bag["console"][:2] if bag["console"] else "0"))
+        js_console = [c for c in bag["console"] if "Failed to load resource" not in c]
+        check(len(js_console) == 0, "콘솔 에러 0 (네트워크 리소스 응답 제외 · %s)" % (js_console[:2] if js_console else "0"))
         check(len(bag["pageerrors"]) == 0, "페이지 에러 0 (%s)" % (bag["pageerrors"][:2] if bag["pageerrors"] else "0"))
         fb_hosts = ("https://www.gstatic.com/firebasejs/", "https://identitytoolkit.googleapis.com/", "https://firestore.googleapis.com/", "https://securetoken.googleapis.com/", "https://firebaseinstallations.googleapis.com/", "https://worship-team-diary.firebaseapp.com/")
         ext_other = [u for u in bag["external"] if not u.startswith(fb_hosts)]

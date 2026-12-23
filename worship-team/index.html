@@ -1472,6 +1472,8 @@ var seenSheetNotifIds = {};
 function onRemoteSheets(changes){
   if (!changes || !changes.length) return;
   var dirty = false;
+  var changedMap = {};
+  changes.forEach(function(ch){ if (ch && ch.id) changedMap[ch.id] = true; });
   changes.forEach(function(ch){
     var id = ch.id, data = ch.data;
     if (ch.type === 'removed'){
@@ -1483,6 +1485,7 @@ function onRemoteSheets(changes){
     var cur2 = sheetRecCache[id] || sheetMetaOf(id);
     var rv = toInt(data.version, 1), cv = cur2 ? toInt(cur2.version, 0) : 0;
     var newer = !cur2 || rv > cv || (rv === cv && toInt(data.updatedAt, 0) > toInt(cur2.updatedAt, 0));
+    if (!newer && !sheetImgCache[id] && (!cur2 || cur2.scope === 'team')) newer = true; /* 캐시 본문이 비었으면 같은 버전이라도 다시 받는다 */
     if (!newer) return;
     var rec = { songId: id, title: data.title || '', dataUrl: data.dataUrl, mime: data.mime || 'image/jpeg', width: toInt(data.width, 0), height: toInt(data.height, 0),
       version: rv, updatedBy: data.updatedBy || '', updatedByName: data.updatedByName || '', updatedAt: toInt(data.updatedAt, 0),
@@ -1493,7 +1496,12 @@ function onRemoteSheets(changes){
     var ae = document.activeElement;
     if (!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) renderTabKeepScroll();
   }
-  if (state.sheetViewer) renderViewer();
+  if (state.sheetViewer){
+    /* 지금 뷰어가 보고 있는 콘티의 곡이 바뀌었을 때만 다시 그린다(드래그·스크롤이 끊기지 않게) */
+    var vsvc = viewerSvc(); var rel = true;
+    if (vsvc){ rel = viewerEntries(vsvc).some(function(x){ return x.songId && changedMap[x.songId]; }); }
+    if (rel) renderViewer();
+  }
 }
 function onRemoteNotifs(changes, isInitial){
   if (!changes || !changes.length) return;
@@ -1633,11 +1641,33 @@ function noNextHeroText(){ return '아직 다가오는 예배 콘티가 없어�
    · 오늘 탭의 큰 「악보 보기」 카드 → 오늘 콘티(없으면 가장 가까운 콘티)의 찬양 곡 악보를 세트리스트 순서로
      전체화면(position:fixed; inset:0) 뷰어에 띄운다.
    · 악보 저장은 v1.2.0 구조 그대로: 팀 공유 scoreSheets → IndexedDB 캐시(sheetImgCache) · 이 기기 악보.
-   · 좌우 큰 버튼 · 가로 스와이프 · 곡 칩 · 키보드(←/→/PageUp/PageDown/Esc) · 블루투스 악보 넘김 페달 지원,
+   · 좌우 큰 버튼 · 가로 스와이프 · 곡 칩 · 키보드(←/↑/→/↓/PageUp/PageDown/Esc) · 블루투스 악보 넘김 페달 지원,
      화면 탭으로 조작 막대 숨김/표시, 더블탭·핀치·+/− 확대, 맞춤.
+   · Claude 교차검수 반영: 조작 막대 숨김은 악보가 있는 곡에만 적용(악보 없는 곡에서 갇힘 방지), 뷰어 열면 포커스 이동,
+     키 반복(e.repeat) 무시·↑/↓ 는 이전/다음(페이징), 불러오는 중 악보는 '불러오는 중'(덮어쓰기 방지),
+     업로드 대상은 누를 때의 itemId 로 고정, 팬 범위를 실제 이미지 크기 기준으로, 오늘 예배는 '아직 끝나지 않은 첫 예배',
+     Android 뒤로가기(history)·화면 켜짐 유지(Wake Lock), 탭 예약 취소·더블탭 지점 확대·마지막 본 곡 기억.
    ─────────────────────────────────────────────────────────────────────────────────────────── */
-var svPtrs = {}, svDrag = null, svPinch = null, svLastTap = 0, svTapTimer = null, svTapPoint = { x: 0, y: 0 };
+var svPtrs = {}, svDrag = null, svPinch = null, svLastTap = 0, svTapTimer = null, svHistPushed = false;
+var svWakeLock = null, svWakeWanted = false;
 
+function svCancelTapTimer(){ if (svTapTimer){ clearTimeout(svTapTimer); svTapTimer = null; } }
+function viewerWakeOn(){
+  svWakeWanted = true;
+  try {
+    if (navigator.wakeLock && typeof navigator.wakeLock.request === 'function'){
+      navigator.wakeLock.request('screen').then(function(l){
+        if (!svWakeWanted){ try { l.release(); } catch(e){} return; }
+        svWakeLock = l;
+        try { l.addEventListener('release', function(){ if (svWakeLock === l) svWakeLock = null; }); } catch(e){}
+      }, function(){});
+    }
+  } catch(e){}
+}
+function viewerWakeOff(){
+  svWakeWanted = false;
+  try { if (svWakeLock){ svWakeLock.release(); svWakeLock = null; } } catch(e){}
+}
 function normTitleKey(t){ return String(t || '').replace(/\s+/g, '').replace(/[()\[\]{}·.,'"!?~\-–—]/g, '').toLowerCase(); }
 function findSongByTitle(title){
   var k = normTitleKey(title); if (!k) return null;
@@ -1645,25 +1675,27 @@ function findSongByTitle(title){
   for (var i = 0; i < all.length; i++) if (normTitleKey(all[i].title) === k) return all[i];
   return null;
 }
-/* 오늘 콘티: 오늘 날짜의 예배 중 지금과 가장 가까운 시간 → 없으면 가장 가까운 다가오는 예배 */
+function viewerServiceStartMin(s){ var p = String(s.time || '11:00').split(':'); return toInt(p[0], 11) * 60 + toInt(p[1], 0); }
+/* 오늘 콘티: 오늘 날짜의 예배 중 '아직 끝나지 않은 첫 예배'(시작 + 예상 길이, 최소 80분) → 없으면 그날 마지막 예배
+   → 오늘 예배가 없으면 가장 가까운 다가오는 예배 */
 function viewerServiceFor(){
   var tk = todayKey();
   var todays = loadServices().filter(function(s){ return s.date === tk; }).sort(serviceSortAsc);
   if (todays.length){
     var n = new Date(); var nowMin = n.getHours() * 60 + n.getMinutes();
-    var best = todays[0], bestD = 1e9;
-    todays.forEach(function(s){
-      var p = String(s.time || '11:00').split(':');
-      var m = toInt(p[0], 11) * 60 + toInt(p[1], 0);
-      var d = Math.abs(m - nowMin);
-      if (d < bestD){ bestD = d; best = s; }
-    });
-    return { svc: best, isToday: true };
+    var pick = null;
+    for (var i = 0; i < todays.length; i++){
+      var dur = Math.max(serviceTotalMinutes(todays[i]), 80);
+      if (nowMin < viewerServiceStartMin(todays[i]) + dur){ pick = todays[i]; break; }
+    }
+    if (!pick) pick = todays[todays.length - 1];
+    return { svc: pick, isToday: true };
   }
   var ns = nextService();
   return ns ? { svc: ns, isToday: false } : { svc: null, isToday: false };
 }
 function viewerServiceLine(sv){ return serviceLabel(sv) + ' · ' + shortDate(sv.date) + ' (' + WD_M[parseDk(sv.date).getDay()] + ') ' + sv.time; }
+function viewerSafeImg(src){ return /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(String(src || '')) ? src : ''; }
 /* 세트리스트 순서대로 찬양 곡만 — 곡 라이브러리(songId 우선, 없으면 제목 일치)와 악보(팀 공유/이 기기)를 연결 */
 function viewerEntries(svc){
   var out = [];
@@ -1673,16 +1705,19 @@ function viewerEntries(svc){
     var sg = it.songId ? getSong(it.songId) : null;
     if (!sg) sg = findSongByTitle(it.title);
     var sid = sg ? sg.id : '';
-    var img = sid ? (sheetImgCache[sid] || '') : '';
+    var img = sid ? viewerSafeImg(sheetImgCache[sid] || '') : '';
     var rec = sid ? sheetRecOf(sid) : null;
+    var hasSheet = !!(img && rec);
     out.push({
       itemId: it.id, songId: sid, title: (sg && sg.title) || it.title || '(제목 없음)',
       artist: sg ? sg.artist : '',
       key: (sg && songKeyOf(sg)) || it.key || '',
-      bpm: (sg && sg.bpm) || it.bpm || 0,
+      bpm: toInt((sg && sg.bpm) || it.bpm, 0),
       meter: sg ? sg.meter : '',
-      note: it.note || '', minutes: it.minutes || 0,
-      hasSong: !!sg, hasSheet: !!(img && rec), img: img, rec: rec
+      note: it.note || '', minutes: toInt(it.minutes, 0),
+      hasSong: !!sg, hasSheet: hasSheet,
+      pending: !hasSheet && !!(sid && (sheetMetaOf(sid) || sheetRecCache[sid])),
+      img: img, rec: rec
     });
   });
   return out;
@@ -1691,46 +1726,73 @@ function viewerSvc(){
   var svg = state.sheetViewer; if (!svg || !svg.svcId) return null;
   return getService(svg.svcId);
 }
+/* 메타·캐시는 있는데 이미지가 아직 없으면 IndexedDB에서 읽어 온다. 레코드가 없으면 남은 메타를 정리해 '악보 없음'으로. */
 function hydrateViewerSheets(){
   var svg = state.sheetViewer; if (!svg || !svg.svcId) return;
   var svc = viewerSvc(); if (!svc) return;
+  if (!svg.hydrated) svg.hydrated = {};
   viewerEntries(svc).forEach(function(e){
-    if (!e.songId || e.img) return;
-    if (!sheetMetaOf(e.songId) && !sheetRecCache[e.songId]) return;
+    if (!e.songId || e.img || !e.pending) return;
+    if (svg.hydrated[e.songId]) return;
+    svg.hydrated[e.songId] = true;
     sheetIdbGet(e.songId).then(function(rec){
-      if (!rec || !rec.songId || !rec.dataUrl) return;
-      sheetImgCache[rec.songId] = rec.dataUrl; sheetRecCache[rec.songId] = rec;
+      if (rec && rec.songId && rec.dataUrl){
+        sheetImgCache[rec.songId] = rec.dataUrl; sheetRecCache[rec.songId] = rec;
+      } else {
+        removeCachedSheet(e.songId);
+      }
       if (state.sheetViewer) renderViewer();
     });
   });
 }
-function closeScoreViewer(){
+function viewerRemember(svcId, itemId){
+  if (!svcId || !itemId) return;
+  var m = loadJSON('viewerLast', {});
+  if (!m || typeof m !== 'object' || Array.isArray(m)) m = {};
+  m[svcId] = itemId;
+  saveJSON('viewerLast', m);
+}
+function closeScoreViewer(fromPop){
   state.sheetViewer = null;
   var r = $('#sheetViewer'); if (r){ r.hidden = true; r.className = 'sv'; r.innerHTML = ''; }
   document.body.classList.remove('sv-open');
   svPtrs = {}; svDrag = null; svPinch = null; svLastTap = 0;
-  if (svTapTimer){ clearTimeout(svTapTimer); svTapTimer = null; }
+  svCancelTapTimer();
+  viewerWakeOff();
   var fi = $('#svFileInput'); if (fi){ try { fi.value = ''; } catch(e){} }
+  if (svHistPushed && !fromPop){ svHistPushed = false; try { history.back(); } catch(e){} }
+  svHistPushed = false;
 }
 function openScoreViewer(svcId){
+  if (state.sheetViewer) closeScoreViewer(true);
   var tgt;
   if (svcId){
     var s0 = getService(svcId);
     tgt = s0 ? { svc: s0, isToday: s0.date === todayKey() } : viewerServiceFor();
   } else tgt = viewerServiceFor();
-  svPtrs = {}; svDrag = null; svPinch = null; svLastTap = 0;
-  state.sheetViewer = tgt.svc
-    ? { svcId: tgt.svc.id, isToday: !!tgt.isToday, idx: 0, zoom: 1, ox: 0, oy: 0, chrome: true, uploading: false }
-    : { svcId: '', isToday: false, idx: 0, zoom: 1, ox: 0, oy: 0, chrome: true, uploading: false };
+  svPtrs = {}; svDrag = null; svPinch = null; svLastTap = 0; svCancelTapTimer();
+  var st0 = { svcId: tgt.svc ? tgt.svc.id : '', isToday: !!(tgt.svc && tgt.isToday), idx: 0, zoom: 1, ox: 0, oy: 0, chrome: true, uploading: false, uploadItemId: '', hydrated: {} };
+  if (tgt.svc){
+    var last = loadJSON('viewerLast', {});
+    var lId = (last && typeof last === 'object' && !Array.isArray(last)) ? last[tgt.svc.id] : '';
+    if (lId){
+      var ents = viewerEntries(tgt.svc);
+      for (var i = 0; i < ents.length; i++) if (ents[i].itemId === lId){ st0.idx = i; break; }
+    }
+  }
+  state.sheetViewer = st0;
   document.body.classList.add('sv-open');
+  if (!svHistPushed){ try { history.pushState({ svViewer: 1 }, ''); svHistPushed = true; } catch(e){} }
+  viewerWakeOn();
   renderViewer();
   hydrateViewerSheets();
 }
+function viewerFocusRoot(root){ try { root.tabIndex = -1; root.focus({ preventScroll: true }); } catch(e){} }
 function renderViewer(){
   var svg = state.sheetViewer; var root = $('#sheetViewer'); if (!root) return;
   if (!svg){ root.hidden = true; root.innerHTML = ''; return; }
   root.hidden = false;
-  root.className = 'sv' + (svg.chrome === false ? ' sv-noui' : '');
+  root.className = 'sv';
   var svc = viewerSvc();
   if (!svc){
     root.innerHTML = '<header class="sv-top"><button type="button" class="sv-close" data-act="sv-close" aria-label="악보 보기 닫기">✕ 닫기</button>' +
@@ -1743,6 +1805,7 @@ function renderViewer(){
         '<div class="sv-empty-actions"><button type="button" class="sv-btn primary" data-act="sv-goto-new">콘티에서 새 예배 만들기</button>' +
         '<button type="button" class="sv-btn" data-act="sv-close">닫기</button></div>' +
       '</div></div></div>';
+    viewerFocusRoot(root);
     return;
   }
   var entries = viewerEntries(svc);
@@ -1758,11 +1821,16 @@ function renderViewer(){
         '<div class="sv-empty-actions"><button type="button" class="sv-btn primary" data-act="sv-goto-conti" data-id="' + esc(svc.id) + '">콘티에서 순서 채우기</button>' +
         '<button type="button" class="sv-btn" data-act="sv-close">닫기</button></div>' +
       '</div></div></div>';
+    viewerFocusRoot(root);
     return;
   }
   if (svg.idx < 0) svg.idx = 0;
   if (svg.idx > entries.length - 1) svg.idx = entries.length - 1;
   var idx = svg.idx, total = entries.length, e = entries[idx];
+  var pending = !e.hasSheet && !!e.pending;
+  /* 조작 막대 숨김(.sv-noui)은 악보가 있는 곡에만 — 악보 없는 화면에서 닫기·탭 복귀가 막히지 않게 */
+  root.className = 'sv' + (svg.chrome === false && e.hasSheet ? ' sv-noui' : '');
+  var prevStrip = $('#svStrip'); var prevScroll = prevStrip ? prevStrip.scrollLeft : 0;
   var z = svg.zoom || 1, ox = svg.ox || 0, oy = svg.oy || 0;
   var rec = e.rec || null;
   var notice = svg.isToday ? '' : '<p class="sv-notice" id="svFallbackNotice">오늘 콘티가 없어 가장 가까운 콘티를 열어요 · ' + esc(svcLine) + '</p>';
@@ -1774,20 +1842,27 @@ function renderViewer(){
   var arrows = '<button type="button" class="sv-arrow sv-prev" data-act="sv-prev" aria-label="이전 곡"' + (idx <= 0 ? ' disabled' : '') + '>‹</button>' +
     '<button type="button" class="sv-arrow sv-next" data-act="sv-next" aria-label="다음 곡"' + (idx >= total - 1 ? ' disabled' : '') + '>›</button>';
   var stage;
+  var chipsHtml = (e.key ? '<span class="sv-chip key">' + esc(e.key) + '</span>' : '') +
+    (e.bpm ? '<span class="sv-chip">' + e.bpm + ' BPM</span>' : '') +
+    (e.meter ? '<span class="sv-chip">' + esc(e.meter) + '</span>' : '') +
+    (e.minutes ? '<span class="sv-chip">' + e.minutes + '분</span>' : '');
   if (e.hasSheet){
     stage = '<div class="sv-stage" id="svStage"><div class="sv-canvas" id="svCanvas" aria-label="' + esc(e.title) + ' 악보">' +
       '<img class="sv-img" id="svImg" src="' + esc(e.img) + '" alt="' + esc(e.title) + ' 악보" draggable="false" style="transform:translate(' + ox + 'px,' + oy + 'px) scale(' + z + ')">' +
     '</div>' + arrows + '</div>';
+  } else if (pending){
+    stage = '<div class="sv-stage" id="svStage"><div class="sv-empty-wrap"><div class="sv-empty" id="svEmptyLoading">' +
+      '<span class="sv-empty-ico">' + ICON.score + '</span>' +
+      '<div class="sv-e-chips">' + chipsHtml + '</div>' +
+      '<h2 class="sv-e-title">' + esc(e.title) + '</h2>' +
+      '<p>악보를 불러오는 중이에요…</p>' +
+      '<p class="sv-e-meta">' + (idx + 1) + ' / ' + total + '</p>' +
+    '</div></div></div>';
   } else {
     stage = '<div class="sv-stage" id="svStage"><div class="sv-empty-wrap"><div class="sv-empty" id="svEmptySheet">' +
       '<span class="sv-empty-ico">' + ICON.score + '</span>' +
       (!e.hasSong ? '<div class="sv-e-chips"><span class="sv-chip none">곡 라이브러리 미등록</span></div>' : '') +
-      '<div class="sv-e-chips">' +
-        (e.key ? '<span class="sv-chip key">' + esc(e.key) + '</span>' : '') +
-        (e.bpm ? '<span class="sv-chip">' + e.bpm + ' BPM</span>' : '') +
-        (e.meter ? '<span class="sv-chip">' + esc(e.meter) + '</span>' : '') +
-        (e.minutes ? '<span class="sv-chip">' + e.minutes + '분</span>' : '') +
-      '</div>' +
+      '<div class="sv-e-chips">' + chipsHtml + '</div>' +
       '<h2 class="sv-e-title">' + esc(e.title) + '</h2>' +
       (e.artist ? '<p class="sv-e-artist">' + esc(e.artist) + '</p>' : '') +
       (e.note ? '<p class="sv-e-note">' + esc(e.note) + '</p>' : '') +
@@ -1801,7 +1876,7 @@ function renderViewer(){
   }
   var sheetTag = e.hasSheet
     ? (rec && rec.scope === 'team' ? '<span class="sv-chip team">팀 공유 악보 · v' + toInt(rec.version, 1) + '</span>' : '<span class="sv-chip team">이 기기 악보 · v' + toInt(rec.version, 1) + '</span>')
-    : '<span class="sv-chip none">악보 없음</span>';
+    : (pending ? '<span class="sv-chip">악보 불러오는 중</span>' : '<span class="sv-chip none">악보 없음</span>');
   var meta = '<div class="sv-meta" id="svMeta">' +
     (e.key ? '<span class="sv-chip key">' + esc(e.key) + '</span>' : '') +
     (e.bpm ? '<span class="sv-chip">' + e.bpm + ' BPM</span>' : '') +
@@ -1821,10 +1896,17 @@ function renderViewer(){
     '<button type="button" class="sv-btn sv-nav" data-act="sv-prev"' + (idx <= 0 ? ' disabled' : '') + '>‹ 이전</button>' +
     '<button type="button" class="sv-btn sv-nav" data-act="sv-next"' + (idx >= total - 1 ? ' disabled' : '') + '>다음 ›</button>' +
     '<button type="button" class="sv-btn" data-act="sv-toggle-ui">조작 숨기기</button>' +
-    '<button type="button" class="sv-btn" data-act="sv-upload" data-idx="' + idx + '"' + (svg.uploading ? ' disabled' : '') + '>' + (e.hasSheet ? '악보 교체' : '악보 올리기') + '</button>' +
+    '<button type="button" class="sv-btn" data-act="sv-upload" data-idx="' + idx + '"' + ((svg.uploading || pending) ? ' disabled' : '') + '>' + (pending ? '악보 불러오는 중…' : (e.hasSheet ? '악보 교체' : '악보 올리기')) + '</button>' +
   '</div>';
   var bottom = '<footer class="sv-bottom" id="svBottom">' + meta + strip + tools + '</footer>';
   root.innerHTML = top + notice + stage + bottom;
+  if (prevScroll){ var ns = $('#svStrip'); if (ns){ try { ns.scrollLeft = prevScroll; } catch(e){} } }
+  var im = $('#svImg');
+  if (im){
+    if (im.complete && im.naturalWidth){ viewerClampPan(); viewerApplyZoom(); }
+    else im.addEventListener('load', function(){ if (state.sheetViewer){ viewerClampPan(); viewerApplyZoom(); } });
+  }
+  viewerFocusRoot(root);
   attachViewerGestures();
 }
 function viewerSetZoom(z){
@@ -1834,12 +1916,26 @@ function viewerSetZoom(z){
   if (z <= 1){ svg.ox = 0; svg.oy = 0; }
   viewerClampPan(); viewerApplyZoom();
 }
+function viewerZoomAtPoint(z, px, py){
+  var svg = state.sheetViewer; if (!svg) return;
+  z = Math.max(1, Math.min(4, Math.round(z * 100) / 100));
+  if (z <= 1){ svg.zoom = 1; svg.ox = 0; svg.oy = 0; }
+  else {
+    var st = $('#svCanvas');
+    var cx = px, cy = py;
+    if (st){ var rc = st.getBoundingClientRect(); cx = rc.left + rc.width / 2; cy = rc.top + rc.height / 2; }
+    svg.zoom = z; svg.ox = (1 - z) * (px - cx); svg.oy = (1 - z) * (py - cy);
+  }
+  viewerClampPan(); viewerApplyZoom();
+}
 function viewerZoomStep(d){ var svg = state.sheetViewer; if (!svg) return; viewerSetZoom((svg.zoom || 1) + d); }
 function viewerClampPan(){
   var svg = state.sheetViewer; if (!svg) return;
   var z = svg.zoom || 1; if (z <= 1){ svg.ox = 0; svg.oy = 0; return; }
-  var st = $('#svCanvas'); if (!st) return;
-  var mx = st.clientWidth * (z - 1) / 2, my = st.clientHeight * (z - 1) / 2;
+  var st = $('#svCanvas'), img = $('#svImg');
+  if (!st || !img || !img.offsetWidth){ svg.ox = 0; svg.oy = 0; return; }
+  var mx = Math.max(0, (img.offsetWidth * z - st.clientWidth) / 2);
+  var my = Math.max(0, (img.offsetHeight * z - st.clientHeight) / 2);
   svg.ox = Math.max(-mx, Math.min(mx, svg.ox || 0));
   svg.oy = Math.max(-my, Math.min(my, svg.oy || 0));
 }
@@ -1856,6 +1952,8 @@ function viewerToggleChrome(force){
   var svg = state.sheetViewer; if (!svg) return;
   var svc = viewerSvc(); if (!svc) return;
   var entries = viewerEntries(svc); if (!entries.length) return;
+  var cur = entries[svg.idx];
+  if (!cur || !cur.hasSheet) return; /* 악보가 없는 화면에서는 조작 막대를 숨기지 않는다(갇힘 방지) */
   var visible = svg.chrome !== false;
   svg.chrome = (force == null) ? !visible : !!force;
   var root = $('#sheetViewer'); if (root) root.classList.toggle('sv-noui', svg.chrome === false);
@@ -1865,9 +1963,11 @@ function viewerGo(idx, dir){
   var svg = state.sheetViewer; if (!svg) return;
   var svc = viewerSvc(); if (!svc) return;
   var entries = viewerEntries(svc); if (!entries.length) return;
+  svCancelTapTimer(); svLastTap = 0;
   var ni = (idx != null) ? idx : svg.idx + (dir || 0);
   if (ni < 0 || ni > entries.length - 1) return;
   svg.idx = ni; svg.zoom = 1; svg.ox = 0; svg.oy = 0;
+  viewerRemember(svc.id, entries[ni].itemId);
   renderViewer();
   var strip = $('#svStrip'); var on = strip ? strip.querySelector('.sv-jchip.on') : null;
   if (strip && on){ try { strip.scrollLeft = Math.max(0, on.offsetLeft - strip.clientWidth / 2 + on.clientWidth / 2); } catch(e){} }
@@ -1880,13 +1980,15 @@ function attachViewerGestures(){
   c.addEventListener('pointermove', onSvPointerMove);
   c.addEventListener('pointerup', onSvPointerUp);
   c.addEventListener('pointercancel', onSvPointerCancel);
-  c.addEventListener('wheel', function(ev){ ev.preventDefault(); var svg = state.sheetViewer; if (!svg) return; viewerZoomStep(ev.deltaY < 0 ? 0.25 : -0.25); }, { passive: false });
+  c.addEventListener('wheel', function(ev){ ev.preventDefault(); var svg = state.sheetViewer; if (!svg) return; svCancelTapTimer(); svLastTap = 0; viewerZoomStep(ev.deltaY < 0 ? 0.25 : -0.25); }, { passive: false });
 }
 function onSvPointerDown(ev){
   var svg = state.sheetViewer; if (!svg) return;
   if (ev.pointerType === 'mouse' && ev.button !== 0) return;
   var c = ev.currentTarget;
   try { c.setPointerCapture(ev.pointerId); } catch(e){}
+  if (ev.isPrimary) svPtrs = {};      /* 유실된 포인터 정리(다음 터치가 핀치로 오인되지 않게) */
+  svCancelTapTimer();                 /* 앞선 탭의 '조작 막대 토글' 예약 취소 — 더블탭 판정용 svLastTap은 유지 */
   svPtrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
   var ids = Object.keys(svPtrs);
   if (ids.length === 1){
@@ -1910,7 +2012,7 @@ function onSvPointerMove(ev){
   }
   if (svDrag && svDrag.id === ev.pointerId){
     var dx = ev.clientX - svDrag.x0, dy = ev.clientY - svDrag.y0;
-    if (!svDrag.moved && Math.hypot(dx, dy) > 10) svDrag.moved = true;
+    if (!svDrag.moved && Math.hypot(dx, dy) > 10){ svDrag.moved = true; svLastTap = 0; svCancelTapTimer(); }
     if ((svg.zoom || 1) > 1 && svDrag.moved){
       svg.ox = svDrag.ox0 + dx; svg.oy = svDrag.oy0 + dy;
       viewerClampPan(); viewerApplyZoom();
@@ -1932,8 +2034,8 @@ function onSvPointerUp(ev){
     var now = Date.now();
     if (svLastTap && now - svLastTap < 300){
       svLastTap = 0;
-      if (svTapTimer){ clearTimeout(svTapTimer); svTapTimer = null; }
-      viewerSetZoom((svg.zoom || 1) > 1 ? 1 : 2.25);
+      svCancelTapTimer();
+      if ((svg.zoom || 1) > 1) viewerSetZoom(1); else viewerZoomAtPoint(2.25, ev.clientX, ev.clientY);
       return;
     }
     svLastTap = now;
@@ -1958,8 +2060,14 @@ function handleViewerFileInput(input){
   if (!/^image\/(jpeg|png|webp)$/i.test(file.type || '')){ toast('JPG · PNG · WEBP 이미지만 올릴 수 있어요'); return; }
   if (file.size > 25 * 1024 * 1024){ toast('이미지가 너무 커요 (25MB 이하)'); return; }
   var svc = viewerSvc(); if (!svc) return;
-  var entries = viewerEntries(svc); var e = entries[svg.idx]; if (!e) return;
-  var svcId = svc.id, idx = svg.idx;
+  var entries = viewerEntries(svc);
+  /* 파일을 고르는 사이 콘티 순서가 바뀌어도, 「악보 올리기」를 누른 그 곡에 올리도록 itemId로 찾는다 */
+  var e = null;
+  if (svg.uploadItemId) e = entries.filter(function(x){ return x.itemId === svg.uploadItemId; })[0] || null;
+  if (!e) e = entries[svg.idx] || null;
+  if (!e) return;
+  var svcId = svc.id;
+  svg.uploadItemId = '';
   svg.uploading = true; renderViewer();
   toast('악보 이미지를 준비하는 중…');
   compressSheetFile(file).then(function(out){
@@ -1974,10 +2082,12 @@ function handleViewerFileInput(input){
       toast('곡 라이브러리에 추가하고 콘티와 연결했어요');
     }
     return commitSheetUpload(sg.id, sg.title, { dataUrl: out.dataUrl, mime: out.mime, width: out.width, height: out.height }).then(function(rec){
-      if (state.sheetViewer && state.sheetViewer.svcId === svcId){
-        state.sheetViewer.uploading = false;
-        state.sheetViewer.zoom = 1; state.sheetViewer.ox = 0; state.sheetViewer.oy = 0;
-        state.sheetViewer.idx = idx;
+      var vs = state.sheetViewer;
+      if (vs && vs.svcId === svcId){
+        vs.uploading = false;
+        var curSvc = viewerSvc();
+        var curEnt = curSvc ? (viewerEntries(curSvc)[vs.idx] || null) : null;
+        if (curEnt && curEnt.itemId === e.itemId){ vs.zoom = 1; vs.ox = 0; vs.oy = 0; }
         renderViewer();
       }
       if (state.tab === 'today') renderTabKeepScroll();
@@ -3907,7 +4017,7 @@ function deleteRosterConfirm(id){
 function resetRecords(){
   confirmSheet('모든 기록 지우기 (1/2)', '곡 라이브러리, 예배 콘티와 순서, 리허설 체크·메모·피드백, 봉사 로스터를 모두 지웁니다.' + (team ? ' 팀 공유 중이에요 — 팀의 콘티·곡·로스터도 함께 지워져 팀원 모두에게서 사라져요.' : '') + ' 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 내보내 주세요.', '다음 단계', function(){
     confirmSheet('모든 기록 지우기 (2/2)', '정말로 모든 찬양팀 기록을 지울까요? 이 작업은 되돌릴 수 없습니다.', '모두 지우기', function(){
-      ['songs', 'services', 'roster', 'widgetPayload'].forEach(function(k){ delRaw(k); });
+      ['songs', 'services', 'roster', 'widgetPayload', 'viewerLast'].forEach(function(k){ delRaw(k); });
       state.songForm = null; state.songOrig = null; state.songDetail = null; state.svcForm = null; state.svcOrig = null;
       state.sheetDraft = null; state.sheetDelete = false;
       if (state.sheetViewer) closeScoreViewer();
@@ -3945,7 +4055,15 @@ function handleAct(act, el){
     case 'sv-zoom-out': viewerZoomStep(-0.25); break;
     case 'sv-fit': viewerSetZoom(1); break;
     case 'sv-toggle-ui': viewerToggleChrome(); break;
-    case 'sv-upload': { var svfi = $('#svFileInput'); if (svfi) svfi.click(); break; }
+    case 'sv-upload': {
+      var svv = state.sheetViewer;
+      if (svv && svv.svcId){
+        var svvc = viewerSvc(); var svent = svvc ? viewerEntries(svvc) : [];
+        var svcur = svent[svv.idx];
+        svv.uploadItemId = svcur ? svcur.itemId : '';
+      }
+      var svfi = $('#svFileInput'); if (svfi) svfi.click(); break;
+    }
     case 'sv-goto-new': {
       closeScoreViewer();
       if (metro.on) metroStop();
@@ -4257,11 +4375,13 @@ function bindGlobal(){
       var vk = e.key;
       var onCtl = !!(e.target && e.target.closest && e.target.closest('button, a, input, textarea, select'));
       if (vk === 'Escape'){ e.preventDefault(); closeScoreViewer(); return; }
-      if (vk === 'ArrowLeft' || vk === 'PageUp'){ e.preventDefault(); viewerGo(null, -1); return; }
-      if (vk === 'ArrowRight' || vk === 'PageDown'){ e.preventDefault(); viewerGo(null, 1); return; }
+      /* 누르고 있는 동안의 자동 반복(페달·키보드)으로 여러 곡이 건너뛰지 않게 */
+      if (e.repeat && /^(Arrow|Page| $|Enter)/.test(vk)){ e.preventDefault(); return; }
+      if (vk === 'ArrowLeft' || vk === 'ArrowUp' || vk === 'PageUp'){ e.preventDefault(); viewerGo(null, -1); return; }
+      if (vk === 'ArrowRight' || vk === 'ArrowDown' || vk === 'PageDown'){ e.preventDefault(); viewerGo(null, 1); return; }
       if (vk === ' ' || vk === 'Spacebar' || vk === 'Enter'){ if (onCtl) return; e.preventDefault(); viewerGo(null, 1); return; }
-      if (vk === 'ArrowUp' || vk === '+' || vk === '='){ e.preventDefault(); viewerZoomStep(0.25); return; }
-      if (vk === 'ArrowDown' || vk === '-' || vk === '_'){ e.preventDefault(); viewerZoomStep(-0.25); return; }
+      if (vk === '+' || vk === '='){ e.preventDefault(); viewerZoomStep(0.25); return; }
+      if (vk === '-' || vk === '_'){ e.preventDefault(); viewerZoomStep(-0.25); return; }
       if (vk === '0'){ e.preventDefault(); viewerSetZoom(1); return; }
       if (vk === 'f' || vk === 'F' || vk === 'h' || vk === 'H'){ e.preventDefault(); viewerToggleChrome(); return; }
       return;
@@ -4274,6 +4394,10 @@ function bindGlobal(){
   });
   var sb = $('#sheetBack'); sb.addEventListener('click', function(e){ if (e.target === sb) closeSheet(); });
   if (window.matchMedia){ var mq = window.matchMedia('(prefers-color-scheme: dark)'); var fn = function(){ if (settings.theme === 'auto') applyTheme(); }; if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
+  /* Android 하드웨어 뒤로가기(WebView history) → 뷰어가 열려 있으면 앱을 닫지 않고 뷰어만 닫는다 */
+  window.addEventListener('popstate', function(){ if (state.sheetViewer) closeScoreViewer(true); });
+  window.addEventListener('resize', function(){ if (state.sheetViewer){ viewerClampPan(); viewerApplyZoom(); } });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && svWakeWanted && !svWakeLock && state.sheetViewer) viewerWakeOn(); });
 }
 function init(){
   settings = loadSettings(); applyTheme();

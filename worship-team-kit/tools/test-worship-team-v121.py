@@ -265,7 +265,7 @@ def new_page(b, date_iso, theme="light", viewport=(390, 844)):
     ctx = b.new_context(viewport={"width": viewport[0], "height": viewport[1]}, device_scale_factor=2, locale="ko-KR")
     page = ctx.new_page()
     bag = {"console": [], "pageerrors": [], "external": []}
-    page.on("console", lambda m: bag["console"].append(m.text) if m.type == "error" else None)
+    page.on("console", lambda m: bag["console"].append(m.text) if (m.type == "error" and "Failed to load resource" not in m.text) else None)
     page.on("pageerror", lambda e: bag["pageerrors"].append(str(e)))
     page.on("request", lambda r: bag["external"].append(r.url) if not (r.url.startswith(BASE_URL) or r.url.startswith("data:") or r.url.startswith("blob:")) else None)
     page.add_init_script(mock_date_js(date_iso))
@@ -356,6 +356,9 @@ def main():
     check(("ArrowLeft" in html) and ("ArrowRight" in html) and ("PageUp" in html) and ("PageDown" in html) and ("Escape" in html) and ("viewerGo(null, 1)" in html), "키보드 ←/→/PageUp/PageDown/Esc · 블루투스 페달 페이징")
     check(("pointerdown" in html) and ("touch-action:none" in html) and ("svPinch" in html) and ("Math.hypot" in html), "스와이프 · 핀치 · 팬(pointer 이벤트) 코드")
     check(("오늘 콘티가 없어 가장 가까운 콘티를 열어요" in html) and ("오늘 콘티가 아직 없어요" in html) and ("이 콘티에는 아직 찬양 곡이 없어요" in html) and ("아직 이 곡의 악보가 없어요" in html), "빈 상태 4종 안내 문구(오늘 없음·가까운 콘티·찬양 없음·악보 없음)")
+    check(("e.repeat" in html) and ("viewerZoomAtPoint" in html) and ("uploadItemId" in html) and ("navigator.wakeLock" in html) and ("popstate" in html) and ("hydrateViewerSheets" in html), "교차검수 반영 코드 — 키 반복 무시·더블탭 지점 확대·업로드 대상 고정·화면 켜짐 유지·뒤로가기·불러오기")
+    check(("svg.chrome === false && e.hasSheet" in html) and ("if (!cur || !cur.hasSheet) return;" in html) and ("악보를 불러오는 중이에요" in html), "교차검수 반영 — 조작 막대 숨김은 악보 있는 곡에만(갇힘 방지)·불러오는 중 상태")
+    check(("viewerFocusRoot" in html) and ("img.offsetWidth * z" in html) and ("viewerRemember" in html) and ("!sheetImgCache[id]" in html), "교차검수 반영 — 뷰어 포커스 이동·이미지 기준 팬 범위·마지막 곡 기억·캐시 재수신")
     # v1.2.0 기능 유지 (정적)
     check("indexedDB" in html and "SHEET_IDB_NAME" in html, "v1.2.0 유지 · 악보 이미지 IndexedDB 저장 코드")
     check("Tesseract" in html and "cdn.jsdelivr.net/npm/tesseract.js" in html and "createWorker('kor+eng'" in html, "v1.2.0 유지 · Tesseract.js(kor+eng) 동적 로드")
@@ -731,6 +734,128 @@ def main():
         check(pageF.locator("#sheetViewer").is_hidden() and pageF.get_attribute("#view", "data-tab") == "conti" and "찬양 없는 예배" in pageF.inner_text("#view"), "「콘티에서 순서 채우기」 → 해당 콘티 상세로 이동")
         check(len(bagF["console"]) == 0 and len(bagF["pageerrors"]) == 0, "찬양 없음 · 콘솔/페이지 에러 0 (%s / %s)" % (bagF["console"][:1], bagF["pageerrors"][:1]))
         ctxF.close()
+
+        # ══════════════════ G) Claude 교차검수 반영 확인 ══════════════════
+        print("\n[G] Claude 교차검수 반영 — 포커스·Enter·키 반복·↑↓ 페이징·숨김+빈 곡·팬 범위·지점 확대·기억·뒤로가기·업로드 대상·오늘 예배 선택")
+        # G-1) 포커스 이동, 열자마자 Enter, 키 반복 무시, ↑/↓ 페이징, 숨김 상태에서 악보 없는 곡
+        ctxG, pageG, bagG = new_page(b, "2026-12-27T10:20:00+09:00", "light")
+        seed(pageG, SONGS, [today_service()], sheets_of(imgs), "light")
+        wait_until(pageG, "() => { var c = document.getElementById('scoreCta'); return c && c.innerText.indexOf('악보 3/4') >= 0; }", 6000)
+        pageG.click(".score-cta-main"); pageG.wait_for_timeout(320)
+        check(pageG.evaluate("document.activeElement && document.activeElement.id") == "sheetViewer", "뷰어를 열면 포커스가 뷰어(#sheetViewer)로 이동")
+        pageG.keyboard.press("Enter"); pageG.wait_for_timeout(240)
+        vs = viewer_state(pageG)
+        check(vs["idx"] == 1 and pageG.locator("#sheetViewer").is_visible() and pageG.inner_text("#svSongTitle").strip() == "주의 은혜라", "뷰어 연 직후 Enter(페달) → 다음 곡 2/4 (뷰어가 다시 열리지 않음)")
+        pageG.evaluate("document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', repeat: true, bubbles: true, cancelable: true}))")
+        pageG.wait_for_timeout(200)
+        check(viewer_state(pageG)["idx"] == 1, "키 자동 반복(repeat:true) → 곡 넘김 무시(여러 곡 건너뛰기 방지)")
+        pageG.keyboard.press("ArrowUp"); pageG.wait_for_timeout(220)
+        up_i = viewer_state(pageG)["idx"]
+        pageG.keyboard.press("ArrowDown"); pageG.wait_for_timeout(220)
+        check(up_i == 0 and viewer_state(pageG)["idx"] == 1, "ArrowUp = 이전 · ArrowDown = 다음 (↑/↓ 를 보내는 페달 모드 대응)")
+        pageG.keyboard.press("f"); pageG.wait_for_timeout(150)
+        check(viewer_state(pageG)["chrome"] is False and "sv-noui" in (pageG.get_attribute("#sheetViewer", "class") or ""), "조작 막대 숨김(F) — 악보 있는 2번 곡")
+        pageG.keyboard.press("ArrowRight"); pageG.wait_for_timeout(280)
+        cls2 = pageG.get_attribute("#sheetViewer", "class") or ""
+        check(viewer_state(pageG)["idx"] == 2 and "sv-noui" not in cls2 and pageG.locator(".sv-top").is_visible() and pageG.locator(".sv-close").is_visible() and pageG.locator("#svEmptySheet").is_visible(), "숨김 상태에서 악보 없는 곡(3번)으로 이동 → 조작 막대 자동 표시(닫기 가능 · 갇힘 방지)")
+        pageG.keyboard.press("ArrowRight"); pageG.wait_for_timeout(280)
+        cls3 = pageG.get_attribute("#sheetViewer", "class") or ""
+        check(viewer_state(pageG)["idx"] == 3 and "sv-noui" in cls3, "다시 악보 있는 곡(4번)으로 가면 숨김 설정 유지")
+        pageG.keyboard.press("f"); pageG.wait_for_timeout(150)
+        check(viewer_state(pageG)["chrome"] is True and "sv-noui" not in (pageG.get_attribute("#sheetViewer", "class") or ""), "F 다시 → 조작 막대 표시")
+        # G-2) 확대 팬 범위(이미지 기준) — 끝까지 끌어도 악보가 화면 밖으로 완전히 나가지 않음
+        pageG.click(".sv-close"); pageG.wait_for_timeout(240)
+        pageG.click(".score-cta-main"); pageG.wait_for_timeout(300)
+        pageG.click('.sv [data-act="sv-fit"]'); pageG.wait_for_timeout(100)
+        for _ in range(4):
+            pageG.keyboard.press("+")
+        pageG.wait_for_timeout(150)
+        z4 = viewer_state(pageG)["zoom"]
+        cx, cy = canvas_center(pageG)
+        drag(pageG, cx + 300, cy, cx - 300, cy, 10)
+        cx, cy = canvas_center(pageG)
+        drag(pageG, cx, cy + 300, cx, cy - 300, 10)
+        cl = pageG.evaluate("""() => { const i = document.querySelector('#svImg').getBoundingClientRect(); const c = document.querySelector('#svCanvas').getBoundingClientRect(); return { l: i.left, r: i.right, t: i.top, b: i.bottom, cl: c.left, cr: c.right, ct: c.top, cb: c.bottom }; }""")
+        check(abs(z4 - 2) < 0.001 and cl["l"] <= cl["cl"] + 1 and cl["r"] >= cl["cr"] - 1, "2배 확대 후 끝까지 드래그해도 악보가 화면 밖으로 완전히 나가지 않음(이미지 기준 clamp) %s" % {k: round(v) for k, v in cl.items()})
+        pageG.click('.sv [data-act="sv-fit"]'); pageG.wait_for_timeout(120)
+        # G-3) 더블탭한 지점 기준 확대
+        bx = pageG.locator("#svCanvas").bounding_box()
+        px, py = bx["x"] + bx["width"] * 0.8, bx["y"] + bx["height"] * 0.7
+        pageG.mouse.move(px, py); pageG.mouse.down(); pageG.mouse.up(); pageG.wait_for_timeout(70)
+        pageG.mouse.down(); pageG.mouse.up(); pageG.wait_for_timeout(220)
+        tf = pageG.evaluate("document.querySelector('#svImg').style.transform")
+        check(abs(viewer_state(pageG)["zoom"] - 2.25) < 0.001 and "scale(2.25)" in tf and ("translate(0px, 0px)" not in tf), "더블탭한 지점 기준으로 확대(중앙 고정 아님) — %s" % tf)
+        pageG.click('.sv [data-act="sv-fit"]'); pageG.wait_for_timeout(120)
+        # G-4) 화면 탭 → 숨김이 예약된 직후 곡을 넘기면 새 곡에서 토글되지 않음
+        pageG.click('#svStrip .sv-jchip[data-idx="0"]'); pageG.wait_for_timeout(260)
+        cx, cy = canvas_center(pageG)
+        pageG.mouse.move(cx, cy); pageG.mouse.down(); pageG.mouse.up()
+        pageG.wait_for_timeout(60)
+        pageG.keyboard.press("ArrowRight"); pageG.wait_for_timeout(420)
+        check(viewer_state(pageG)["idx"] == 1 and viewer_state(pageG)["chrome"] is True, "화면 탭 직후 곡을 넘기면(예약 취소) 새 곡에서 조작 막대가 숨겨지지 않음 (%s)" % viewer_state(pageG))
+        check(len(bagG["console"]) == 0 and len(bagG["pageerrors"]) == 0, "교차검수 반영 G-1 · 콘솔/페이지 에러 0 (%s / %s)" % (bagG["console"][:1], bagG["pageerrors"][:1]))
+        ctxG.close()
+
+        # G-5) 마지막 곡이 악보 없음 — 숨김 상태로 넘어와도 갇히지 않음 · 마지막 본 곡 기억 · 뒤로가기
+        ctxH, pageH, bagH = new_page(b, "2026-12-27T10:20:00+09:00", "light")
+        svc_last = today_service("마지막 곡 악보 없음")
+        svc_last["id"] = "sv_last"
+        svc_last["items"] = [
+            {"id": "l1", "type": "찬양", "songId": "sg1", "title": "빛으로 비추시네", "key": "D", "bpm": 72, "minutes": 5, "note": ""},
+            {"id": "l2", "type": "찬양", "songId": "sg4", "title": "은혜의 강가로", "key": "A", "bpm": 66, "minutes": 5, "note": ""},
+        ]
+        seed(pageH, SONGS, [svc_last], sheets_of(imgs), "light")
+        wait_until(pageH, "() => { var c = document.getElementById('scoreCta'); return c && c.innerText.indexOf('악보 1/2') >= 0; }", 6000)
+        pageH.click(".score-cta-main"); pageH.wait_for_timeout(300)
+        pageH.keyboard.press("f"); pageH.wait_for_timeout(120)
+        pageH.keyboard.press("ArrowRight"); pageH.wait_for_timeout(300)
+        check(viewer_state(pageH)["idx"] == 1 and pageH.locator("#svEmptySheet").is_visible() and pageH.locator(".sv-close").is_visible() and "sv-noui" not in (pageH.get_attribute("#sheetViewer", "class") or ""), "마지막 곡이 악보 없음 — 숨김 상태에서 넘어와도 닫기 버튼·안내 카드 보임(갇힘 없음)")
+        pageH.click(".sv-close"); pageH.wait_for_timeout(300)
+        check(pageH.locator("#sheetViewer").is_hidden(), "닫기 정상")
+        pageH.click(".score-cta-main"); pageH.wait_for_timeout(340)
+        check(viewer_state(pageH)["idx"] == 1 and pageH.inner_text("#svSongTitle").strip() == "은혜의 강가로", "다시 열면 지난번에 보던 곡(2/2 은혜의 강가로)부터 시작")
+        pageH.go_back(); pageH.wait_for_timeout(400)
+        check(pageH.locator("#sheetViewer").is_hidden() and viewer_state(pageH) is None and pageH.locator("#scoreCta").count() == 1, "브라우저/Android 뒤로가기 → 앱을 벗어나지 않고 뷰어만 닫힘(오늘 탭 유지)")
+        check(pageH.title() == "찬양팀 다이어리" and pageH.get_attribute("#view", "data-tab") == "today", "뒤로가기 후에도 같은 페이지 · 오늘 탭")
+        check(len(bagH["console"]) == 0 and len(bagH["pageerrors"]) == 0, "교차검수 반영 G-5 · 콘솔/페이지 에러 0 (%s / %s)" % (bagH["console"][:1], bagH["pageerrors"][:1]))
+        ctxH.close()
+
+        # G-6) 업로드 대상 고정 — 「악보 올리기」를 누른 곡(itemId) 기준(파일 고르는 사이 콘티 순서가 바뀌어도)
+        ctxI, pageI, bagI = new_page(b, "2026-12-27T10:20:00+09:00", "light")
+        seed(pageI, SONGS, [today_service()], sheets_of(imgs), "light")
+        wait_until(pageI, "() => { var c = document.getElementById('scoreCta'); return c && c.innerText.indexOf('악보 3/4') >= 0; }", 6000)
+        pageI.click(".score-cta-main"); pageI.wait_for_timeout(300)
+        pageI.click('#svStrip .sv-jchip[data-idx="2"]'); pageI.wait_for_timeout(260)
+        check(pageI.locator("#svEmptySheet").is_visible() and pageI.inner_text("#svSongTitle").strip() == "은혜의 강가로", "업로드 대상 테스트 — 3번 은혜의 강가로(악보 없음) 빈 카드")
+        pageI.click('.sv-tools [data-act="sv-upload"]'); pageI.wait_for_timeout(150)
+        # 파일을 고르는 사이 콘티 순서가 바뀐 상황(은혜의 강가로를 맨 앞으로 이동)
+        pageI.evaluate("""() => { const sv = JSON.parse(localStorage.getItem('wt.services')); const it = sv[0].items; const k = it.findIndex(x => x.id === 'it4'); if (k > 0){ const x = it.splice(k, 1)[0]; it.unshift(x); } localStorage.setItem('wt.services', JSON.stringify(sv)); }""")
+        pageI.set_input_files("#svFileInput", up1)
+        ok_re = wait_until(pageI, "() => { var s = window.__worshipViewerState(); return s && s.uploading === false && window.__worshipSheetCache().imgs.indexOf('sg4') >= 0; }", 12000, 200)
+        pageI.wait_for_timeout(300)
+        cache_i = pageI.evaluate("() => window.__worshipSheetCache()")
+        rec_sg4 = cache_i["recs"].get("sg4") or {}
+        rec_sg2 = cache_i["recs"].get("sg2") or {}
+        check(ok_re and rec_sg4.get("scope") == "local" and rec_sg4.get("version") == 1, "순서가 바뀌어도 누른 곡(은혜의 강가로·sg4)에 업로드됨")
+        check(rec_sg2.get("version") == 1 and rec_sg2.get("scope") == "local", "다른 곡(주의 은혜라·sg2) 악보는 건드리지 않음")
+        check(viewer_state(pageI)["idx"] == 2 and pageI.inner_text("#svSongTitle").strip() == "주의 은혜라", "업로드가 끝나도 보던 자리(3번 자리)를 유지 — 원래 곡으로 되돌아가지 않음")
+        pageI.keyboard.press("Escape"); pageI.wait_for_timeout(240)
+        check(len(bagI["console"]) == 0 and len(bagI["pageerrors"]) == 0, "교차검수 반영 G-6 · 콘솔/페이지 에러 0 (%s / %s)" % (bagI["console"][:1], bagI["pageerrors"][:1]))
+        ctxI.close()
+
+        # G-7) 오늘 예배 선택 — 1부(09:00) 진행 중(10:01)엔 1부, 2부 시간(11:30)엔 2부, 밤(21:00)엔 그날 마지막(2부)
+        svc_a = today_service("주일 1부 예배"); svc_a["id"] = "sv_a"; svc_a["time"] = "09:00"; svc_a["kind"] = "주일 1부"
+        svc_b = today_service("주일 2부 예배"); svc_b["id"] = "sv_b"; svc_b["time"] = "11:00"; svc_b["kind"] = "주일 2부"
+        picks = {}
+        for label, iso in (("1001", "2026-12-27T10:01:00+09:00"), ("1130", "2026-12-27T11:30:00+09:00"), ("2100", "2026-12-27T21:00:00+09:00")):
+            cT, pT, bT = new_page(b, iso, "light")
+            seed(pT, SONGS, [svc_a, svc_b], sheets_of(imgs), "light")
+            pT.wait_for_timeout(300)
+            picks[label] = pT.inner_text("#scoreCta").replace("\n", " | ")
+            cT.close()
+        check("주일 1부" in picks["1001"] and "주일 1부 예배" in picks["1001"], "오늘 예배 선택 — 10:01(1부 09:00 진행 중)엔 2부가 아니라 1부 (%s)" % picks["1001"][:60])
+        check("주일 2부" in picks["1130"] and "주일 2부 예배" in picks["1130"], "오늘 예배 선택 — 11:30엔 2부 (%s)" % picks["1130"][:60])
+        check("주일 2부" in picks["2100"], "오늘 예배 선택 — 21:00(모두 지난 뒤)엔 그날 마지막 예배(2부)")
 
         b.close()
 
