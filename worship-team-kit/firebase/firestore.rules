@@ -185,7 +185,7 @@ service cloud.firestore {
         && maxLen(request.resource.data.createdByName, 20)
         && request.resource.data.dataUrl is string
         && request.resource.data.dataUrl.size() <= 900000
-        && request.resource.data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,')
+        && request.resource.data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,.*')
         && request.resource.data.mime in ['image/jpeg', 'image/webp']
         && request.resource.data.width is int && request.resource.data.width > 0 && request.resource.data.width <= 6000
         && request.resource.data.height is int && request.resource.data.height > 0 && request.resource.data.height <= 6000
