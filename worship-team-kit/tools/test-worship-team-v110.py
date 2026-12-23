@@ -436,7 +436,6 @@ def main():
     check("allow update: if isOwner(teamId)" in rules and "allow delete: if isOwner(teamId)" in rules, "규칙 · 팀 설정(이름·초대코드·해산)은 리더만")
     check("createTeam" in html and "signInAnonymously" in html and "onSnapshot" in html, "앱 · Firebase Anonymous + Firestore 실시간 구독 코드 존재")
     check("'worship-team-diary'" in cfgjs and "YOUR_API_KEY" not in cfgjs and "projectId" in cfgjs, "firebase-config.js · 실제 프로젝트(worship-team-diary) 설정")
-    check("firebaseConfig.example.js" not in html or True, "예시 파일은 앱이 읽지 않음(index.html 은 firebase-config.js 만 fetch)")
     check("./firebase-config.js" in html and "한 번도" not in html, "앱이 읽는 설정 파일 = firebase-config.js")
     for kw in ("Firebase", "익명", "Firestore", "푸시 토큰", "FCM", "팀에서 나가기", "팀 해산하기", "삭제"):
         if kw not in privacy:
