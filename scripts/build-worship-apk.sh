@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 찬양팀 다이어리 — 안드로이드 릴리스 APK 빌드 (GitHub Actions / Linux 기준)
+# 콘티 다이어리 (찬양팀 다이어리) — 안드로이드 릴리스 APK 빌드 (v2.0.0) (GitHub Actions / Linux 기준)
 #
 # scripts/build-apk.sh 가 저장소 루트의 `.artifact-target` 값을 보고 이 스크립트로 넘어옵니다.
 # (.artifact-target = worship-team 이면 이 앱을 빌드해 아티팩트 자리에 놓는다)
@@ -11,9 +11,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/worship-team-kit"
 SIGN_KIT="$ROOT/playstore-launch-kit"
-APP_NAME="찬양팀 다이어리"
-VERSION_NAME="1.2.2"
-VERSION_CODE="5"
+APP_NAME="콘티 다이어리"
+VERSION_NAME="2.0.0"
+VERSION_CODE="6"
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
 if [ -d /usr/lib/jvm ]; then
@@ -62,6 +62,13 @@ if [ -f "$KIT/android/app/build.gradle" ]; then
   sed -i -E "s/^([[:space:]]*versionCode)[[:space:]]+[0-9]+/\1 ${VERSION_CODE}/" "$KIT/android/app/build.gradle" || true
   sed -i -E "s/^([[:space:]]*versionName)[[:space:]]+\"[^\"]*\"/\1 \"${VERSION_NAME}\"/" "$KIT/android/app/build.gradle" || true
   grep -E 'versionCode|versionName|applicationId' "$KIT/android/app/build.gradle" || true
+fi
+
+# v2.0.0 — 다중 파일 공유(FileProvider)용 androidx.core 가 컴파일 클래스패스에 있는지 보장
+echo "== androidx.core (FileProvider) 의존성 보장"
+if [ -f "$KIT/android/app/build.gradle" ] && ! grep -q "androidx.core:core" "$KIT/android/app/build.gradle"; then
+  printf '\ndependencies { implementation "androidx.core:core:1.12.0" }\n' >> "$KIT/android/app/build.gradle"
+  tail -3 "$KIT/android/app/build.gradle"
 fi
 
 echo "== 고정 개인 서명키 주입 (교대근무표 키트와 동일한 인증서)"

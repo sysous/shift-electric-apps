@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ─────────────────────────────────────────────────────────────
-// 찬양팀 다이어리 v1.2.0 · Firestore 보안 규칙 (Spark 무료 요금제)
+// 콘티 다이어리 v2.0.0 · Firestore 보안 규칙 (Spark 무료 요금제)
 //
 // 원칙
 //  1. 로그인한(익명 포함) 사용자만 접근한다.  `allow read, write: if true` 같은 전체 공개 규칙 없음.
@@ -224,6 +224,45 @@ service cloud.firestore {
         && request.resource.data.createdAt is number;
       allow update: if false;
       allow delete: if isMember(teamId) && (resource.data.actorUid == request.auth.uid || isOwner(teamId));
+    }
+
+    // ── 공지(notices) — v2.0.0 · 팀원 누구나 올리기·수정·삭제 ─────
+    //    이 규칙을 배포(firebase deploy --only firestore:rules)하면 앱 「공지」 탭이 팀원끼리 실시간 공유된다.
+    //    규칙이 아직 배포되지 않았으면 앱은 403 없이 조용히 기기 저장으로 동작한다.
+    function noticeFields() {
+      return ['id', 'title', 'body', 'author', 'pinned', 'createdAt', 'updatedAt', 'createdBy', 'createdByName', 'updatedBy', 'updatedByName', 'updatedAtMs', 'createdAtMs'];
+    }
+    match /teams/{teamId}/notices/{noticeId} {
+      allow read: if isMember(teamId);
+      allow create: if isMember(teamId)
+        && request.resource.data.keys().hasOnly(noticeFields())
+        && request.resource.data.id == noticeId
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.updatedBy == request.auth.uid
+        && maxLen(request.resource.data.title, 80) && request.resource.data.title.size() >= 1
+        && maxLen(request.resource.data.body, 2000)
+        && maxLen(request.resource.data.author, 20)
+        && maxLen(request.resource.data.createdAt, 40) && maxLen(request.resource.data.updatedAt, 40)
+        && maxLen(request.resource.data.createdByName, 20)
+        && maxLen(request.resource.data.updatedByName, 20)
+        && request.resource.data.pinned is bool
+        && request.resource.data.updatedAtMs is number
+        && request.resource.data.createdAtMs is number;
+      allow update: if isMember(teamId)
+        && request.resource.data.keys().hasOnly(noticeFields())
+        && request.resource.data.id == noticeId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.updatedBy == request.auth.uid
+        && maxLen(request.resource.data.title, 80) && request.resource.data.title.size() >= 1
+        && maxLen(request.resource.data.body, 2000)
+        && maxLen(request.resource.data.author, 20)
+        && maxLen(request.resource.data.createdAt, 40) && maxLen(request.resource.data.updatedAt, 40)
+        && maxLen(request.resource.data.createdByName, 20)
+        && maxLen(request.resource.data.updatedByName, 20)
+        && request.resource.data.pinned is bool
+        && request.resource.data.updatedAtMs is number
+        && request.resource.data.createdAtMs is number;
+      allow delete: if isMember(teamId);
     }
 
     // ── 봉사 로스터 — 팀원 누구나 생성·수정·삭제 ─────────────────

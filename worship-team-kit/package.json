@@ -1,8 +1,8 @@
 {
   "name": "worship-team-app",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "찬양팀 다이어리 — 찬양팀·예배봉사자 앱(콘티·세트리스트, 곡 라이브러리·코드 이조·메트로놈, 리허설 체크리스트·피드백, 봉사 로스터, 홈 화면 위젯·카카오톡 공유, v1.1.0 팀 공유: 6자리 초대코드·실시간 Firestore 동기화·인앱 알림) (Capacitor 안드로이드 래퍼 · PWA 를 APK로 감싼다)",
+  "description": "콘티 다이어리 — 찬양팀·밴드 콘티 다이어리 앱(콘티·악보함·공지·알림, 악보 올리기/자동 입력 OCR, 전체화면 악보 보기·블루투스 페달, 교회/일반 밴드 모드, v2.0.0 팀 공유: 6자리 초대코드·Firebase 실시간 동기화·안드로이드 다중 파일 공유) (Capacitor 안드로이드 래퍼 · PWA 를 APK로 감싼다)",
   "scripts": {
     "www": "rm -rf www && mkdir -p www && cp -R ../worship-team/. www/",
     "android:add": "npx cap add android",
