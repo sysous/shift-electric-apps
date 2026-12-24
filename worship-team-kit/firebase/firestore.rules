@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ─────────────────────────────────────────────────────────────
-// 콘티 다이어리 v2.0.0 · Firestore 보안 규칙 (Spark 무료 요금제)
+// 콘티 다이어리 v2.0.1 · Firestore 보안 규칙 (Spark 무료 요금제)
 //
 // 원칙
 //  1. 로그인한(익명 포함) 사용자만 접근한다.  `allow read, write: if true` 같은 전체 공개 규칙 없음.
@@ -48,7 +48,7 @@ service cloud.firestore {
       return v is string && v.size() <= n;
     }
     function teamFields() {
-      return ['app', 'v', 'name', 'ownerUid', 'code', 'createdAt', 'updatedAt'];
+      return ['app', 'v', 'name', 'ownerUid', 'code', 'createdAt', 'updatedAt', 'closing'];
     }
     function memberFields() {
       return ['uid', 'name', 'role', 'joinedAt', 'viaCode'];
@@ -85,7 +85,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(teamFields())
         && request.resource.data.ownerUid == resource.data.ownerUid
         && validTeamName(request.resource.data.name)
-        && validCode(request.resource.data.code);
+        && validCode(request.resource.data.code)
+        && request.resource.data.get('closing', false) is bool;
       allow delete: if isOwner(teamId);
     }
 
@@ -185,7 +186,7 @@ service cloud.firestore {
         && maxLen(request.resource.data.createdByName, 20)
         && request.resource.data.dataUrl is string
         && request.resource.data.dataUrl.size() <= 900000
-        && request.resource.data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,.*')
+        && request.resource.data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')
         && request.resource.data.mime in ['image/jpeg', 'image/webp']
         && request.resource.data.width is int && request.resource.data.width > 0 && request.resource.data.width <= 6000
         && request.resource.data.height is int && request.resource.data.height > 0 && request.resource.data.height <= 6000

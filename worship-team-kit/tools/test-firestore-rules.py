@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))          # apps/
 WS = os.path.dirname(ROOT)                             # /workspace
 CFG = os.path.join(ROOT, "worship-team", "firebase-config.js")
-DOCS = os.path.join(WS, "documents", "app-upgrades", "conti-diary-v2.0.0", "evidence")
+DOCS = os.path.join(WS, "documents", "app-upgrades", "conti-diary-v2.0.1", "evidence")
 os.makedirs(DOCS, exist_ok=True)
 
 API_KEY = None
@@ -338,6 +338,48 @@ def main():
         st, j = fs_req("DELETE", "/teams/%s/notices/%s" % (team_id, notice_id), tokM)
         check(st == 200, "팀원 · 공지 삭제 허용 (%s)" % st)
 
+        # ══════════ v2.0.1 · 팀 해산 표시(closing) + dataUrl XSS 차단 ══════════
+        # 팀원: 팀 해산 표시(closing) 변경 차단 (리더만)
+        team_closing_m = doc({"app": S("worship-team"), "v": N(1), "name": S("규칙 검증팀2"), "ownerUid": S(uidL), "code": S(code2), "createdAt": N(now), "updatedAt": N(now + 8000), "closing": {"booleanValue": True}})
+        st, j = fs_req("PATCH", "/teams/" + team_id, tokM, team_closing_m)
+        check(st == 403, "팀원 · 팀 해산 표시(closing) 변경 차단 (%s)" % st)
+        # 리더: closing 타입 위반(bool 아님) 차단
+        team_closing_bad = doc({"app": S("worship-team"), "v": N(1), "name": S("규칙 검증팀2"), "ownerUid": S(uidL), "code": S(code2), "createdAt": N(now), "updatedAt": N(now + 8000), "closing": S("yes")})
+        st, j = fs_req("PATCH", "/teams/" + team_id, tokL, team_closing_bad)
+        check(st == 403, "리더 · closing 타입(bool) 위반 차단 (%s)" % st)
+        # 리더: closing: true 기록 허용 · 팀원도 팀 문서에서 closing 읽기 가능
+        team_closing_ok = doc({"app": S("worship-team"), "v": N(1), "name": S("규칙 검증팀2"), "ownerUid": S(uidL), "code": S(code2), "createdAt": N(now), "updatedAt": N(now + 9000), "closing": {"booleanValue": True}})
+        st, j = fs_req("PATCH", "/teams/" + team_id, tokL, team_closing_ok)
+        check(st == 200, "리더 · 팀 해산 표시(closing:true) 기록 허용 (%s)" % st)
+        st, j = fs_req("GET", "/teams/" + team_id, tokM)
+        cl_val = (((j.get("fields") or {}).get("closing") or {}).get("booleanValue"))
+        check(st == 200 and cl_val is True, "팀원 · 팀 문서의 closing:true 읽기 허용 (%s, closing=%s)" % (st, cl_val))
+        # 리더: closing 되돌리기(false) 허용 (해산 실패 시)
+        team_closing_off = doc({"app": S("worship-team"), "v": N(1), "name": S("규칙 검증팀2"), "ownerUid": S(uidL), "code": S(code2), "createdAt": N(now), "updatedAt": N(now + 9500), "closing": {"booleanValue": False}})
+        st, j = fs_req("PATCH", "/teams/" + team_id, tokL, team_closing_off)
+        check(st == 200, "리더 · closing:false 되돌리기 허용 (%s)" % st)
+        # 따옴표가 섞인 dataUrl(XSS) — 새 문서 생성 차단
+        xss_b64 = 'data:image/jpeg;base64,AAAA\" onerror=\"alert(1)'
+        xss_id = "sg-xss-" + tag
+        sheet_xss = json.loads(json.dumps(sheet_doc))
+        sheet_xss["fields"]["songId"] = S(xss_id)
+        sheet_xss["fields"]["dataUrl"] = S(xss_b64)
+        st, j = fs_req("POST", "/teams/%s/scoreSheets?documentId=%s" % (team_id, xss_id), tokM, sheet_xss)
+        check(st == 403, "팀원 · 따옴표 섞인 dataUrl(XSS) 업로드 차단 (%s)" % st)
+        # 기존 악보를 XSS dataUrl 로 교체(v3+1)도 차단
+        sheet_xss_up = json.loads(json.dumps(sheet_v3))
+        sheet_xss_up["fields"]["version"] = N(4)
+        sheet_xss_up["fields"]["dataUrl"] = S(xss_b64)
+        sheet_xss_up["fields"]["updatedBy"] = S(uidM)
+        sheet_xss_up["fields"]["updatedByName"] = S("수빈")
+        st, j = fs_req("PATCH", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokM, sheet_xss_up)
+        check(st == 403, "팀원 · 기존 악보를 따옴표 섞인 dataUrl 로 교체 차단 (%s)" % st)
+        # 공백·개행이 섞인 dataUrl 도 차단
+        ws_b64 = "data:image/jpeg;base64,AAAA\nBBBB"
+        sheet_ws = json.loads(json.dumps(sheet_v3)); sheet_ws["fields"]["version"] = N(4); sheet_ws["fields"]["dataUrl"] = S(ws_b64); sheet_ws["fields"]["updatedBy"] = S(uidM); sheet_ws["fields"]["updatedByName"] = S("수빈")
+        st, j = fs_req("PATCH", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokM, sheet_ws)
+        check(st == 403, "팀원 · 공백/개행 섞인 dataUrl 교체 차단 (%s)" % st)
+
         # 리더: 팀원 내보내기 → 내보낸 뒤 그 팀원은 접근 불가
         st, j = fs_req("DELETE", "/teams/%s/members/%s" % (team_id, uidM), tokL)
         check(st == 200, "리더 · 팀원 내보내기 허용 (%s)" % st)
@@ -351,6 +393,7 @@ def main():
             fs_req("DELETE", "/inviteCodes/" + code2, tokL)
             fs_req("DELETE", "/teams/%s/services/svc-forged1" % team_id, tokL)
             fs_req("DELETE", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokL)
+            fs_req("DELETE", "/teams/%s/scoreSheets/sg-xss-%s" % (team_id, tag), tokL)
             fs_req("DELETE", "/teams/%s/notifications/%s" % (team_id, notif_id), tokL)
             fs_req("DELETE", "/teams/%s/notifications/nt-forged-%s" % (team_id, tag), tokL)
             fs_req("DELETE", "/teams/%s/notices/%s" % (team_id, notice_id), tokL)
