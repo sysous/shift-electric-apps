@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))          # apps/
 WS = os.path.dirname(ROOT)                             # /workspace
 CFG = os.path.join(ROOT, "worship-team", "firebase-config.js")
-DOCS = os.path.join(WS, "documents", "app-upgrades", "worship-team-v1.2.0", "evidence")
+DOCS = os.path.join(WS, "documents", "app-upgrades", "conti-diary-v2.0.0", "evidence")
 os.makedirs(DOCS, exist_ok=True)
 
 API_KEY = None
@@ -290,6 +290,54 @@ def main():
         st, j = fs_req("POST", "/teams/%s/notifications?documentId=nt-out-%s" % (team_id, tag), tokO, notif_out)
         check(st == 403, "외부인 · 알림 생성 차단 (%s)" % st)
 
+        # ══════════ v2.0.0 · 팀 공지(notices) ══════════
+        iso = "2026-12-25T07:00:00.000Z"
+        notice_id = "nc-" + tag
+        notice_doc = doc({"id": S(notice_id), "title": S("성탄 주일 콘티 안내"), "body": S("주일 2부는 11시, 리허설은 10시 20분입니다."), "author": S("수빈"), "pinned": {"booleanValue": True},
+                          "createdAt": S(iso), "updatedAt": S(iso), "createdBy": S(uidM), "createdByName": S("수빈"), "updatedBy": S(uidM), "updatedByName": S("수빈"),
+                          "updatedAtMs": N(now), "createdAtMs": N(now)})
+        st, j = fs_req("POST", "/teams/%s/notices?documentId=%s" % (team_id, notice_id), tokM, notice_doc)
+        check(st == 200, "팀원 · 공지 생성 허용 (%s)" % st)
+        st, j = fs_req("GET", "/teams/%s/notices/%s" % (team_id, notice_id), tokL)
+        check(st == 200, "리더 · 팀원 공지 읽기 허용 (%s)" % st)
+        st, j = fs_req("GET", "/teams/%s/notices/%s" % (team_id, notice_id), tokO)
+        check(st == 403, "외부인 · 공지 읽기 차단 (%s)" % st)
+        st, j = fs_req("GET", "/teams/%s/notices" % team_id, tokO)
+        check(st == 403, "외부인 · 공지 목록 차단 (%s)" % st)
+        notice_out = json.loads(json.dumps(notice_doc)); notice_out["fields"]["id"] = S("nc-out-" + tag)
+        st, j = fs_req("POST", "/teams/%s/notices?documentId=nc-out-%s" % (team_id, tag), tokO, notice_out)
+        check(st == 403, "외부인 · 공지 생성 차단 (%s)" % st)
+        st, j = fs_req("PATCH", "/teams/%s/notices/%s" % (team_id, notice_id), tokO, notice_doc)
+        check(st == 403, "외부인 · 공지 수정 차단 (%s)" % st)
+        st, j = fs_req("DELETE", "/teams/%s/notices/%s" % (team_id, notice_id), tokO)
+        check(st == 403, "외부인 · 공지 삭제 차단 (%s)" % st)
+        notice_forged = json.loads(json.dumps(notice_doc)); notice_forged["fields"]["id"] = S("nc-f-" + tag); notice_forged["fields"]["createdBy"] = S(uidO)
+        st, j = fs_req("POST", "/teams/%s/notices?documentId=nc-f-%s" % (team_id, tag), tokM, notice_forged)
+        check(st == 403, "팀원 · 공지 createdBy 위조 생성 차단 (%s)" % st)
+        notice_extra = json.loads(json.dumps(notice_doc)); notice_extra["fields"]["id"] = S("nc-e-" + tag); notice_extra["fields"]["hack"] = S("x")
+        st, j = fs_req("POST", "/teams/%s/notices?documentId=nc-e-%s" % (team_id, tag), tokM, notice_extra)
+        check(st == 403, "공지 · 허용되지 않은 필드 차단 (%s)" % st)
+        notice_long = json.loads(json.dumps(notice_doc)); notice_long["fields"]["id"] = S("nc-l-" + tag); notice_long["fields"]["title"] = S("가" * 81)
+        st, j = fs_req("POST", "/teams/%s/notices?documentId=nc-l-%s" % (team_id, tag), tokM, notice_long)
+        check(st == 403, "공지 · 제목 80자 초과 차단 (%s)" % st)
+        notice_badpin = json.loads(json.dumps(notice_doc)); notice_badpin["fields"]["id"] = S("nc-p-" + tag); notice_badpin["fields"]["pinned"] = S("yes")
+        st, j = fs_req("POST", "/teams/%s/notices?documentId=nc-p-%s" % (team_id, tag), tokM, notice_badpin)
+        check(st == 403, "공지 · pinned 타입(bool) 위반 차단 (%s)" % st)
+        notice_edit = json.loads(json.dumps(notice_doc))
+        notice_edit["fields"]["title"] = S("성탄 주일 콘티 안내 (수정)")
+        notice_edit["fields"]["updatedBy"] = S(uidL); notice_edit["fields"]["updatedByName"] = S("지훈")
+        notice_edit["fields"]["updatedAtMs"] = N(now + 7000)
+        st, j = fs_req("PATCH", "/teams/%s/notices/%s" % (team_id, notice_id), tokL, notice_edit)
+        check(st == 200, "리더 · 팀원 공지 수정 허용 (%s)" % st)
+        notice_forged2 = json.loads(json.dumps(notice_doc)); notice_forged2["fields"]["updatedBy"] = S(uidO)
+        st, j = fs_req("PATCH", "/teams/%s/notices/%s" % (team_id, notice_id), tokM, notice_forged2)
+        check(st == 403, "팀원 · 공지 updatedBy 위조 차단 (%s)" % st)
+        notice_creator = json.loads(json.dumps(notice_edit)); notice_creator["fields"]["createdBy"] = S(uidL)
+        st, j = fs_req("PATCH", "/teams/%s/notices/%s" % (team_id, notice_id), tokM, notice_creator)
+        check(st == 403, "팀원 · 공지 createdBy 변경 차단 (%s)" % st)
+        st, j = fs_req("DELETE", "/teams/%s/notices/%s" % (team_id, notice_id), tokM)
+        check(st == 200, "팀원 · 공지 삭제 허용 (%s)" % st)
+
         # 리더: 팀원 내보내기 → 내보낸 뒤 그 팀원은 접근 불가
         st, j = fs_req("DELETE", "/teams/%s/members/%s" % (team_id, uidM), tokL)
         check(st == 200, "리더 · 팀원 내보내기 허용 (%s)" % st)
@@ -305,6 +353,12 @@ def main():
             fs_req("DELETE", "/teams/%s/scoreSheets/%s" % (team_id, sheet_id), tokL)
             fs_req("DELETE", "/teams/%s/notifications/%s" % (team_id, notif_id), tokL)
             fs_req("DELETE", "/teams/%s/notifications/nt-forged-%s" % (team_id, tag), tokL)
+            fs_req("DELETE", "/teams/%s/notices/%s" % (team_id, notice_id), tokL)
+            fs_req("DELETE", "/teams/%s/notices/nc-f-%s" % (team_id, tag), tokL)
+            fs_req("DELETE", "/teams/%s/notices/nc-e-%s" % (team_id, tag), tokL)
+            fs_req("DELETE", "/teams/%s/notices/nc-l-%s" % (team_id, tag), tokL)
+            fs_req("DELETE", "/teams/%s/notices/nc-p-%s" % (team_id, tag), tokL)
+            fs_req("DELETE", "/teams/%s/notices/nc-out-%s" % (team_id, tag), tokL)
             fs_req("DELETE", "/teams/%s/members/%s" % (team_id, uidM), tokL)
             fs_req("DELETE", "/teams/%s/members/%s" % (team_id, uidL), tokL)
             fs_req("DELETE", "/teams/" + team_id, tokL)
@@ -313,6 +367,7 @@ def main():
 
     passed = sum(1 for ok, _ in RESULTS if ok)
     failed = len(RESULTS) - passed
+    os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "rules-test-results.txt"), "w", encoding="utf-8") as f:
         f.write("Firestore 보안 규칙 실제 검증 — PASS %d / FAIL %d (project=%s)\n" % (passed, failed, PROJECT))
         f.write("\n".join(("PASS  " if ok else "FAIL  ") + msg for ok, msg in RESULTS) + "\n")
