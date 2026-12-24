@@ -342,6 +342,24 @@
   .sc-actions{display:flex; gap:6px; align-items:center; margin-top:8px}
   .sc-fullbtn{display:inline-flex; align-items:center; gap:4px; border:1px solid var(--violet-line); background:var(--violet-soft); color:var(--violet); font-size:11.5px; font-weight:800; border-radius:10px; padding:7px 10px; min-height:34px; cursor:pointer}
   .sc-fullbtn.none{border-color:var(--line); background:var(--card-2); color:var(--ink-3)}
+  /* v1.2.2 — 홈 콘티별 악보 보기 · 콘티 상세 악보 보기 · 콘티 행 수정/재업로드/삭제 */
+  .cs-list{display:flex; flex-direction:column; gap:0}
+  .cs-row{display:flex; align-items:center; gap:8px; padding:10px 0; border-top:1px solid var(--line-2)}
+  .cs-row:first-child{border-top:0; padding-top:2px}
+  .cs-main{flex:1; min-width:0; border:0; background:none; text-align:left; padding:0; cursor:pointer; display:flex; flex-direction:column; gap:2px; min-height:44px; justify-content:center}
+  .cs-name{font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .cs-meta{font-size:11px; color:var(--ink-3); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .cs-side{flex:0 0 auto; display:flex; align-items:center; gap:6px}
+  .cs-view{white-space:nowrap; min-height:38px; padding:0 12px; font-size:12px; border-radius:11px}
+  .conti-score-card{border:1px solid var(--violet-line); background:linear-gradient(180deg,var(--violet-soft),var(--card))}
+  .conti-score-btn{min-height:56px; font-size:15px; font-weight:800; border-radius:15px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap}
+  .conti-score-btn svg{width:20px; height:20px}
+  .csb-count{font-size:11.5px; font-weight:700; opacity:.9; background:rgba(255,255,255,.22); border-radius:999px; padding:2px 8px}
+  .sl-actions{display:flex; gap:6px; margin:8px 0 0 30px; flex-wrap:wrap}
+  .sl-act{min-height:34px; padding:0 12px; font-size:11.5px; font-weight:800; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); cursor:pointer}
+  .sl-act-edit{border-color:var(--violet-line); color:var(--violet); background:var(--violet-soft)}
+  .sl-act-reup{border-color:var(--teal-line); color:var(--teal); background:var(--teal-soft)}
+  .sl-act-del{border-color:var(--red-line); color:var(--red); background:var(--red-soft)}
   /* 악보함 카드: 카드 전체 버튼 + 악보 크게 버튼을 나란히 두기 위한 래퍼 */
   .song-card-wrap{display:flex; flex-direction:column; gap:0; border:1px solid var(--line); border-radius:16px; background:var(--card); overflow:hidden}
   .song-card-wrap .song-card{border:0; border-radius:0; width:100%}
@@ -599,6 +617,7 @@
 </div>
 <div id="sheetViewer" class="sv" hidden role="dialog" aria-modal="true" aria-label="악보 보기 전체화면"></div>
 <input type="file" id="svFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="contiSheetInput" accept="image/jpeg,image/png,image/webp" hidden>
 <div id="toast" class="toast" hidden role="status"></div>
 
 <script>
@@ -2897,7 +2916,7 @@ function renderToday(){
     : '<span class="hchip">콘티 <b>0</b>개</span><span class="hchip">곡 <b>' + loadSongs().length + '</b>곡</span>';
   var heroActions = ns
     ? '<button type="button" class="btn hero-ghost share-btn" data-act="share-conti" data-id="' + esc(ns.id) + '">' + ICON.share + '콘티 공유</button>' +
-      '<button type="button" class="btn hero-solid" data-act="conti-open" data-id="' + esc(ns.id) + '">콘티 열기 →</button>'
+      '<button type="button" class="btn hero-solid" data-act="conti-open" data-id="' + esc(ns.id) + '">콘티 보기 →</button>'
     : '<button type="button" class="btn hero-solid" data-act="svc-new">새 예배 만들기</button>';
   var hero = '<section class="hero">' + heroOrnament() +
     '<div class="hero-top"><span class="hero-eyebrow">TODAY · WORSHIP</span><span class="hero-dday">' + (ns ? (dd.c === 'today' ? '오늘 예배' : dd.t) + ' · ' + esc(ns.kind) : '예배 준비') + '</span></div>' +
@@ -2952,6 +2971,28 @@ function renderToday(){
   var upCard = '<section class="card"><div class="sh"><h2>다가오는 예배</h2><span class="mini-count">' + ups.length + '개</span></div>' +
     (upRows ? '<div class="sv-list">' + upRows + '</div>' : '<p class="empty" style="margin:4px 0 2px">다가오는 예배가 없어요.</p>') + '</section>';
 
+  /* v1.2.2 — 콘티별 악보 보기: 저장된 악보 전체가 아니라 '이 콘티'에 등록된 곡·악보만 연다 */
+  var todayK = todayKey();
+  var allC = loadServices();
+  var contiSvcs = allC.filter(function(x){ return x.date >= todayK; }).sort(serviceSortAsc)
+    .concat(allC.filter(function(x){ return x.date < todayK; }).sort(serviceSortDesc).slice(0, 3));
+  var contiSheetRows = contiSvcs.map(function(s){
+    var ents = viewerEntries(s);
+    var have = ents.filter(function(e){ return e.hasSheet; }).length;
+    var dd2 = ddayOf(s.date);
+    return '<div class="cs-row" data-conti-id="' + esc(s.id) + '">' +
+      '<button type="button" class="cs-main" data-act="conti-open" data-id="' + esc(s.id) + '">' +
+        '<span class="cs-name">' + esc(serviceLabel(s)) + '</span>' +
+        '<small class="cs-meta">' + esc(shortDate(s.date)) + ' (' + WD_M[parseDk(s.date).getDay()] + ') ' + esc(s.time) + ' · 찬양 ' + ents.length + '곡 · 악보 ' + have + '/' + ents.length + '</small>' +
+      '</button>' +
+      '<span class="cs-side"><span class="tag ' + (dd2.c === 'today' ? 'violet' : dd2.c === 'over' ? '' : 'amber') + '">' + dd2.t + '</span>' +
+      '<button type="button" class="btn btn-primary sm cs-view" data-act="sv-open" data-id="' + esc(s.id) + '" aria-label="' + esc(serviceLabel(s)) + ' 콘티 악보 보기">' + (have ? '악보 보기' : '악보 보기') + '</button></span>' +
+    '</div>';
+  }).join('');
+  var contiSheetCard = '<section class="card" id="contiSheetsCard"><div class="sh"><h2>콘티별 악보 보기</h2><span class="mini-count">콘티 ' + contiSvcs.length + '개</span></div>' +
+    (contiSheetRows ? '<div class="cs-list">' + contiSheetRows + '</div>' : '<p class="empty" style="margin:4px 0 2px">아직 콘티가 없어요. 「+ 새 예배」에서 콘티를 만들면 여기에서 콘티별 악보를 바로 열 수 있어요.</p>') +
+    '<p class="hint">콘티마다 그 콘티에 등록된 곡의 악보만 세트 순서대로 전체화면으로 열려요. 저장된 곡 전체를 찾아볼 때는 아래 「악보함」 탭을 쓰세요.</p></section>';
+
   /* 리허설 준비 */
   var rehCard;
   if (ns){
@@ -2988,7 +3029,7 @@ function renderToday(){
       '<div class="nb-actions"><button type="button" class="btn btn-primary sm" data-act="notif-open" data-id="' + esc(n.svcId) + '">콘티 보기</button>' +
       '<button type="button" class="btn btn-ghost sm" data-act="notif-dismiss">모두 읽음</button></div></section>';
   }).join('');
-  return notifHtml + hero + scoreCta + upCard + rehCard + songCard;
+  return notifHtml + hero + scoreCta + upCard + contiSheetCard + rehCard + songCard;
 }
 
 /* ── v1.2.2 — 저장된 악보 불러오기 (콘티에 저장된 곡·악보를 골라 한 번에 추가) ── */
@@ -3090,17 +3131,31 @@ function renderContiList(){
 function itemRowHtml(it, idx, total){
   var titleHtml = esc(it.title || '(제목 없음)');
   var songLink = '';
+  var sgRow = it.type === '찬양' ? ((it.songId && getSong(it.songId)) || findSongByTitle(it.title)) : null;
+  var smRow = sgRow ? sheetRecOf(sgRow.id) : null;
   if (it.type === '찬양' && it.songId && getSong(it.songId)){ titleHtml = '<button type="button" class="link" style="font-size:14px;font-weight:800;padding:0;text-align:left" data-act="song-open" data-id="' + esc(it.songId) + '">' + titleHtml + '</button>'; songLink = '<span class="tag">곡 메모 →</span>'; }
   var meta = '';
   if (it.key) meta += '<span class="keypill">' + esc(it.key) + '</span>';
   if (it.bpm) meta += '<span class="bpm-txt">' + it.bpm + ' BPM</span>';
   meta += '<span class="bpm-txt">' + it.minutes + '분</span>';
+  var sheetBadge = '';
+  if (it.type === '찬양'){
+    sheetBadge = smRow ? '<span class="tag teal" data-row-sheet="' + esc(sgRow.id) + '">악보 v' + toInt(smRow.version, 1) + (smRow.scope === 'team' ? ' · 팀' : '') + '</span>' : '<span class="tag" data-row-sheet="none">악보 없음</span>';
+  }
+  var rowActions = '';
+  if (it.type === '찬양'){
+    rowActions = '<div class="sl-actions">' +
+      '<button type="button" class="sl-act sl-act-edit" data-act="item-edit" data-id="' + esc(it.id) + '">수정</button>' +
+      '<button type="button" class="sl-act sl-act-reup" data-act="item-reupload" data-id="' + esc(it.id) + '">재업로드</button>' +
+      '<button type="button" class="sl-act sl-act-del" data-act="item-del" data-id="' + esc(it.id) + '">삭제</button>' +
+    '</div>';
+  }
   return '<div class="sl-item" data-item-id="' + esc(it.id) + '"><div class="sl-top"><span class="sl-num">' + (idx + 1) + '</span>' +
-    '<div class="sl-main"><p class="sl-title">' + titleHtml + '</p><div class="sl-sub"><span class="tag ' + (ITEM_CLS[it.type] || '') + '">' + esc(it.type) + '</span>' + meta + songLink + '</div>' +
+    '<div class="sl-main"><p class="sl-title">' + titleHtml + '</p><div class="sl-sub"><span class="tag ' + (ITEM_CLS[it.type] || '') + '">' + esc(it.type) + '</span>' + meta + sheetBadge + songLink + '</div>' +
     (it.note ? '<p class="sl-note">' + esc(it.note) + '</p>' : '') + '</div>' +
     '<div class="sl-ctl"><button type="button" data-act="item-up" data-id="' + esc(it.id) + '" aria-label="위로"' + (idx === 0 ? ' disabled' : '') + '>▲</button>' +
     '<button type="button" data-act="item-down" data-id="' + esc(it.id) + '" aria-label="아래로"' + (idx === total - 1 ? ' disabled' : '') + '>▼</button></div>' +
-    '<button type="button" class="sl-del" data-act="item-del" data-id="' + esc(it.id) + '" aria-label="순서 삭제">×</button></div></div>';
+    (it.type === '찬양' ? '' : '<button type="button" class="sl-del" data-act="item-del" data-id="' + esc(it.id) + '" aria-label="순서 삭제">×</button>') + '</div>' + rowActions + '</div>';
 }
 function addItemPanelHtml(){
   var a = state.addItem;
@@ -3128,6 +3183,10 @@ function renderContiDetail(sv){
     '<h2 class="vtitle" style="margin-top:2px">' + esc(sv.kind) + '</h2>' +
     '<p class="vsub">' + esc(prettyDate(sv.date)) + ' · ' + esc(sv.time) + (sv.title ? ' · ' + esc(sv.title) : '') + (authorByline(sv) ? '<span class="byline">' + esc(authorByline(sv)) + '</span>' : '') + '</p></div>' +
     '<button type="button" class="btn btn-ghost sm" data-act="svc-edit" data-id="' + esc(sv.id) + '">수정</button></div>';
+  var entV = viewerEntries(sv);
+  var haveV = entV.filter(function(e){ return e.hasSheet; }).length;
+  var contiScoreBtn = '<section class="card conti-score-card" id="contiViewerCta"><button type="button" class="btn btn-primary btn-block conti-score-btn" data-act="sv-open" data-id="' + esc(sv.id) + '">' + ICON.score + ' 악보 보기 — 이 콘티 악보 전체화면 <span class="csb-count">악보 ' + haveV + ' / ' + entV.length + '곡</span></button>' +
+    '<p class="hint" style="margin-top:8px">이 콘티에 등록된 찬양 ' + entV.length + '곡의 악보만 세트 순서대로 크게 넘겨 봐요. 다른 콘티·저장된 곡 전체는 「악보함」 탭에서 볼 수 있어요.</p></section>';
   var form = state.svcForm ? svcFormHtml() : '';
   var info = '<section class="card"><div class="sh"><h2>예배 정보</h2><span class="tag ' + (dd.c === 'today' ? 'violet' : dd.c === 'over' ? '' : 'amber') + '">' + dd.t + '</span></div>' +
     '<div class="sv-meta"><span class="tag violet">' + esc(sv.kind) + '</span><span class="tag">' + esc(shortDate(sv.date)) + ' (' + WD_M[d.getDay()] + ') ' + esc(sv.time) + '</span>' +
@@ -3143,7 +3202,7 @@ function renderContiDetail(sv){
     (team ? '<button type="button" class="btn btn-soft btn-block share-btn" data-act="team-notify-conti" data-id="' + esc(sv.id) + '">📣 팀에 카톡으로 알리기 (' + esc(myTeamName()) + ')</button>' : '') +
     '<button type="button" class="btn btn-ghost btn-block" data-act="reh-open" data-id="' + esc(sv.id) + '">리허설 체크리스트 · 피드백 열기</button>' +
     '<button type="button" class="btn btn-danger-ghost btn-block" data-act="svc-del" data-id="' + esc(sv.id) + '">이 예배와 콘티 지우기</button></div></section>';
-  return head + form + info + listCard + actCard;
+  return head + contiScoreBtn + form + info + listCard + actCard;
 }
 function renderConti(){
   if (state.contiSel){
@@ -4740,12 +4799,102 @@ function moveItem(id, dir){
   sv.updatedAt = Date.now();
   saveServices(list); renderTabKeepScroll();
 }
+function openSongEditor(songId){
+  var se = getSong(songId); if (!se){ toast('곡을 찾을 수 없어요'); return; }
+  if (metro.on) metroStop();
+  state.tab = 'songs'; state.contiSel = state.contiSel;
+  state.songOrig = se.id; state.sheetDelete = false; state.sheetQueue = null; state.sheetQIdx = 0;
+  var exRec = sheetRecOf(se.id), exImg = sheetImgCache[se.id];
+  state.sheetDraft = (exRec && exImg) ? { seq: 0, existing: true, dirty: false, songId: se.id, fileName: '', dataUrl: exImg, mime: exRec.mime || 'image/jpeg', width: exRec.width || 0, height: exRec.height || 0, status: 'existing', statusText: '', badges: {}, overwrite: [], parsed: null, version: exRec.version, updatedByName: exRec.updatedByName, updatedAt: exRec.updatedAt, scope: exRec.scope } : null;
+  state.songForm = { title: se.title, artist: se.artist, origKey: se.origKey, perfKey: se.perfKey, bpm: se.bpm, meter: se.meter, chords: se.chords, memo: se.memo, link: se.link };
+  state.songDetail = { id: se.id, shift: 0 };
+  renderAll(); window.scrollTo(0, 0);
+  updateTabHighlight();
+}
+function updateTabHighlight(){
+  var tm = document.querySelector('.tab.tab-more'); if (tm) tm.classList.toggle('on', ['rehearsal','roster','settings'].indexOf(state.tab) >= 0);
+}
+/* v1.2.2 — 콘티 수정에서 등록된 곡 행: 수정(곡 편집으로) · 재업로드(악보 사진 바로 교체) · 삭제(콘티에서만 / 곡·악보까지) */
+function contiItemById(id){
+  var svc = getService(state.contiSel); if (!svc) return { svc: null, item: null };
+  var item = svc.items.filter(function(x){ return x.id === id; })[0] || null;
+  return { svc: svc, item: item };
+}
+function handleContiSheetInput(input){
+  var file = input && input.files && input.files[0];
+  try { input.value = ''; } catch(e){}
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp)$/i.test(file.type || '')){ toast('JPG · PNG · WEBP 이미지만 올릴 수 있어요'); return; }
+  if (file.size > 25 * 1024 * 1024){ toast('이미지가 너무 커요 (25MB 이하)'); return; }
+  var pair = contiItemById(state.contiSheetTarget);
+  var svc = pair.svc, item = pair.item;
+  if (!svc || !item){ toast('순서 항목을 찾을 수 없어요'); return; }
+  if (item.type !== '찬양'){ toast('찬양 항목만 악보를 올릴 수 있어요'); return; }
+  var sg = item.songId ? getSong(item.songId) : findSongByTitle(item.title);
+  if (!sg){
+    var songs = loadSongs();
+    sg = normSong({ id: uid('sg'), title: (item.title && item.title !== '(제목 없음)') ? item.title : '새 곡', origKey: validKey(item.key) ? item.key : '', bpm: item.bpm || 0, meter: '4/4' });
+    songs.push(sg); saveSongs(songs);
+    var svcs = loadServices();
+    svcs.forEach(function(x){ if (x.id === svc.id) x.items.forEach(function(it){ if (it.id === item.id) it.songId = sg.id; }); });
+    saveServices(svcs);
+  }
+  var songId = sg.id, songTitle = sg.title;
+  toast('악보 이미지를 준비하는 중…');
+  compressSheetFile(file).then(function(out){
+    return commitSheetUpload(songId, songTitle, { dataUrl: out.dataUrl, mime: out.mime, width: out.width, height: out.height });
+  }).then(function(rec){
+    toast('「' + songTitle + '」 악보를 재업로드했어요 (v' + rec.version + ')');
+    renderTabKeepScroll();
+  }).catch(function(){
+    toast('악보를 올리지 못했어요 — 다른 사진으로 다시 시도해 주세요');
+  });
+}
+function deleteContiItemOnly(id){
+  var list = loadServices(), sv = null;
+  for (var i = 0; i < list.length; i++) if (list[i].id === state.contiSel) sv = list[i];
+  if (!sv) return;
+  var before = sv.items.length;
+  sv.items = sv.items.filter(function(it){ return it.id !== id; });
+  if (sv.items.length === before) return;
+  sv.updatedAt = Date.now(); saveServices(list);
+  closeSheet(); renderTabKeepScroll(); toast('콘티에서 뺐어요 — 곡·악보는 악보함에 남아 있어요');
+}
+function deleteContiItemAndSong(id, songId){
+  var list = loadServices(), sv = null;
+  for (var i = 0; i < list.length; i++) if (list[i].id === state.contiSel) sv = list[i];
+  if (sv){ sv.items = sv.items.filter(function(it){ return it.id !== id; }); sv.updatedAt = Date.now(); saveServices(list); }
+  var sgid = songId;
+  if (!sgid){ var pair = contiItemById(id); sgid = pair.item && pair.item.songId; }
+  if (sgid){
+    saveSongs(loadSongs().filter(function(x){ return x.id !== sgid; }));
+    deleteSheet(sgid);
+    if (state.songDetail && state.songDetail.id === sgid) state.songDetail = null;
+  }
+  closeSheet(); renderTabKeepScroll(); toast('곡과 악보를 지웠어요');
+}
+function openItemDeleteSheet(id){
+  var pair = contiItemById(id); var svc = pair.svc, item = pair.item;
+  if (!svc || !item) return;
+  var sg = item.songId ? getSong(item.songId) : findSongByTitle(item.title);
+  var sm = sg ? sheetRecOf(sg.id) : null;
+  var teamNote = team ? ' 팀 공유 중이라 팀원 모두에게서 함께 바뀌어요.' : '';
+  openSheet('<div class="sheet-head"><h2>「' + esc(item.title || '이 곡') + '」 삭제</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
+    '<p class="confirm-text">이 곡을 어떻게 지울까요?</p>' +
+    '<div class="btn-col">' +
+      '<button type="button" class="btn btn-soft btn-block" data-act="item-del-conti" data-id="' + esc(item.id) + '">콘티에서만 빼기</button>' +
+      (sg ? '<button type="button" class="btn btn-danger btn-block" data-act="item-del-song" data-id="' + esc(item.id) + '" data-song="' + esc(sg.id) + '">곡·악보까지 삭제' + (sm ? ' (악보 v' + toInt(sm.version, 1) + ')' : '') + '</button>' : '') +
+      '<button type="button" class="btn btn-ghost btn-block" data-act="sheet-close">취소</button>' +
+    '</div>' +
+    '<p class="hint">「콘티에서만 빼기」는 이 예배 순서에서만 빼고 곡과 악보는 악보함에 남아요. 「곡·악보까지 삭제」는 곡과 저장된 악보도 함께 지우고 되돌릴 수 없어요.' + esc(teamNote) + ' 다른 콘티에 같은 곡이 들어 있으면 그 순서는 남고 악보 연결만 끊겨요.</p>');
+}
 function deleteItemConfirm(id){
   var list = loadServices(); var sv = null;
   for (var i = 0; i < list.length; i++) if (list[i].id === state.contiSel) sv = list[i];
   if (!sv) return;
   var theItem = sv.items.filter(function(it){ return it.id === id; })[0];
   if (!theItem) return;
+  if (theItem.type === '찬양'){ openItemDeleteSheet(id); return; }
   var doDel = function(){
     var l2 = loadServices(); var s2 = null;
     for (var j = 0; j < l2.length; j++) if (l2[j].id === state.contiSel) s2 = l2[j];
@@ -4992,6 +5141,22 @@ function handleAct(act, el){
       break;
     }
     case 'song-full': openSongViewer(el.dataset.id); break;
+    case 'item-edit': {
+      var pe = contiItemById(el.dataset.id);
+      var peg = pe.item ? ((pe.item.songId && getSong(pe.item.songId)) || findSongByTitle(pe.item.title)) : null;
+      if (!peg){ toast('곡 라이브러리에 등록된 곡이 아니에요 — 「저장된 악보 불러오기」로 곡을 골라 주세요'); break; }
+      openSongEditor(peg.id);
+      break;
+    }
+    case 'item-reupload': {
+      var pr = contiItemById(el.dataset.id);
+      if (!pr.item){ toast('순서 항목을 찾을 수 없어요'); break; }
+      state.contiSheetTarget = el.dataset.id;
+      var csi = $('#contiSheetInput'); if (csi) csi.click();
+      break;
+    }
+    case 'item-del-conti': deleteContiItemOnly(el.dataset.id); break;
+    case 'item-del-song': deleteContiItemAndSong(el.dataset.id, el.dataset.song || ''); break;
     case 'pedal-swap': { saveJSON('pedalSwap', !pedalSwapOn()); openPedalOptionsSheet(); break; }
     case 'pedal-volkeys': { saveJSON('pedalVolKeys', !pedalVolOn()); pedalSyncNative(); openPedalOptionsSheet(); break; }
     case 'sheet-replace': { var sdi = $('#sheetDetailInput'); if (sdi) sdi.click(); break; }
@@ -5285,6 +5450,7 @@ function bindGlobal(){
     if (el.id === 'sheetFileInput'){ handleSheetFileInput(el); return; }
     if (el.id === 'sheetDetailInput'){ handleSheetDetailInput(el); return; }
     if (el.id === 'svFileInput'){ handleViewerFileInput(el); return; }
+    if (el.id === 'contiSheetInput'){ handleContiSheetInput(el); return; }
     if (el.dataset && el.dataset.change) onChangeEl(el);
   });
   window.addEventListener('keydown', function(e){

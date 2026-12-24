@@ -167,6 +167,9 @@ def main():
         check("window.addEventListener('keydown', function(e){" in html and "}, true);" in html, "뷰어 키보드 리스너 window capture")
         check('data-tab="team"' in html and "renderTeamTab" in html and "팀/알림" in html, "팀/알림 탭 + 4개 핵심 탭(홈·콘티·악보함·팀/알림) + 더 보기")
         check("openSongViewer" in html and 'data-act="song-full"' in html, "악보함 곡 카드 1탭 전체화면(song-full)")
+        check("contiSheetsCard" in html and "콘티별 악보 보기" in html and 'class="btn btn-primary sm cs-view" data-act="sv-open" data-id=' in html, "홈 「콘티별 악보 보기」 — 콘티별 행 + 그 콘티만 여는 악보 보기(sv-open data-id)")
+        check("contiViewerCta" in html and "이 콘티 악보 전체화면" in html, "콘티 상세 「악보 보기」 항목(contiViewerCta · sv-open data-id)")
+        check('data-act="item-edit"' in html and 'data-act="item-reupload"' in html and 'data-act="item-del-conti"' in html and 'data-act="item-del-song"' in html and "handleContiSheetInput" in html, "콘티 행 수정/재업로드/삭제(콘티에서만 빼기·곡·악보까지 삭제)")
         check("v1.2.2" in privacy and "「자동 입력」" in privacy, "개인정보처리방침 v1.2.2 — 「자동 입력」 누를 때만 OCR 안내")
         check("「자동 입력」" in manifest.get("description", ""), "manifest 설명 — 「자동 입력」 반영")
         check(all(x not in html for x in ("박윤재", "이경민", "양산부산대학교병원", "speed0447@naver.com")), "금지어(실명·병원·이메일) 0건")
@@ -432,6 +435,72 @@ def main():
         page.keyboard.press("Escape"); page.wait_for_timeout(300)
         # 볼륨 키 모드 끄고 정리(다음 세션 테스트를 위해)
         page.evaluate("localStorage.removeItem('wt.pedalVolKeys'); localStorage.removeItem('wt.pedalSwap');")
+
+        # ── G2) 홈 「콘티별 악보 보기」 · 첫 화면 콘티 보기 → 콘티 상세 ─────────
+        page.click('.tabbar .tab[data-tab="today"]'); page.wait_for_timeout(350)
+        check("콘티 보기" in page.inner_text(".hero-actions") and page.locator('.hero-actions [data-act="conti-open"]').count() == 1, "첫 화면 히어로 「콘티 보기 →」 버튼")
+        check(page.locator("#contiSheetsCard").count() == 1 and "콘티별 악보 보기" in page.inner_text("#contiSheetsCard"), "홈 아래 「콘티별 악보 보기」 섹션")
+        row_sv1 = page.locator('.cs-row[data-conti-id="sv1"]')
+        check(row_sv1.count() == 1 and "찬양 3곡" in row_sv1.inner_text() and "악보 1/3" in row_sv1.inner_text(), "콘티별 행 — 주일 2부 · 찬양 3곡 · 악보 1/3 (%s)" % row_sv1.inner_text().replace("\n", " | "))
+        check(page.locator('.cs-row[data-conti-id="sv1"] .cs-view[data-act="sv-open"]').count() == 1, "콘티별 행에 그 콘티 한정 「악보 보기」 버튼(sv-open data-id=sv1)")
+        shot(page, "v122-25-home-conti-sheets.png")
+        # 콘티별 악보 보기 → 그 콘티만 (전체 저장곡 아님)
+        row_sv1.locator(".cs-view").click(); page.wait_for_timeout(450)
+        vc1 = page.inner_text("#svCount").replace(" ", "").replace("\n", "")
+        vt1 = page.inner_text("#svSongTitle").strip() if page.locator("#svSongTitle").count() else ""
+        check(page.locator("#sheetViewer").is_visible() and vc1.endswith("/3") and vt1 in ("천사 찬송하기를", "빛으로 비추시네", "은혜의 강가로"), "홈 콘티별 「악보 보기」 → 그 콘티 3곡만 (%s %s · 저장곡 전체 아님)" % (vc1, vt1))
+        page.keyboard.press("Escape"); page.wait_for_timeout(300)
+        # 히어로 「콘티 보기」 → 콘티 상세
+        page.click('.hero-actions [data-act="conti-open"]'); page.wait_for_timeout(400)
+        check(page.get_attribute("#view", "data-tab") == "conti" and page.locator("#contiViewerCta").count() == 1 and "악보 보기" in page.inner_text("#contiViewerCta"), "첫 화면 「콘티 보기」 → 콘티 상세 + 「악보 보기」 항목 표시")
+        check("주일 2부" in page.inner_text(".vtitle") and "악보 1 / 3곡" in page.inner_text("#contiViewerCta"), "콘티 상세 — 이 콘티 악보 1/3곡 스코프 표시")
+        shot(page, "v122-26-conti-detail-sheet-actions.png")
+        # 콘티 상세의 악보 보기
+        page.click("#contiViewerCta .conti-score-btn"); page.wait_for_timeout(450)
+        vc2 = page.inner_text("#svCount").replace(" ", "").replace("\n", "")
+        check(page.locator("#sheetViewer").is_visible() and vc2.endswith("/3") and "주일 2부" in page.inner_text(".sv-eyebrow"), "콘티 상세 「악보 보기」 → 이 콘티 3곡 전체화면 (%s)" % vc2)
+        page.keyboard.press("Escape"); page.wait_for_timeout(300)
+        # 행별 수정 / 재업로드 / 삭제 버튼
+        check(page.locator(".setlist .sl-item .sl-actions").count() == 3 and page.locator('[data-act="item-edit"]').count() == 3 and page.locator('[data-act="item-reupload"]').count() == 3 and page.locator('[data-act="item-del"]').count() == 3, "등록된 찬양 3곡 각 행에 수정·재업로드·삭제 버튼")
+        acts = page.locator(".sl-item").first.locator(".sl-act").all_inner_texts()
+        check([a.strip() for a in acts] == ["수정", "재업로드", "삭제"], "행 버튼 라벨 = 수정 · 재업로드 · 삭제 (%s)" % acts)
+        check("악보 v1" in page.locator(".sl-item").nth(0).inner_text() and "악보 없음" in page.locator(".sl-item").nth(1).inner_text(), "행마다 악보 상태 배지(악보 v1 / 악보 없음)")
+        # 수정 → 곡 편집 폼
+        page.locator(".sl-item").nth(1).locator('[data-act="item-edit"]').click(); page.wait_for_timeout(400)
+        check(page.get_attribute("#view", "data-tab") == "songs" and page.input_value('[data-bind="song.title"]') == "빛으로 비추시네" and "곡 정보 수정" in page.inner_text(".form-card"), "콘티 행 「수정」 → 그 곡 편집 폼으로 이동(빛으로 비추시네)")
+        page.click('.tabbar .tab[data-tab="conti"]'); page.wait_for_timeout(350)
+        if page.locator('.sv-row[data-act="conti-open"]').count():
+            page.click('.sv-row[data-act="conti-open"]'); page.wait_for_timeout(300)
+        check(page.locator("#contiViewerCta").count() == 1, "콘티 탭 복귀 시 보던 콘티 상세 유지")
+        # 재업로드 → 그 곡 악보 바로 교체
+        page.locator(".sl-item").nth(1).locator('[data-act="item-reupload"]').click(); page.wait_for_timeout(250)
+        page.set_input_files("#contiSheetInput", case1)
+        ok_reup = wait_until(page, "(document.querySelector('#toast') && document.querySelector('#toast').innerText.indexOf('재업로드했어요') >= 0)", 15000, 200)
+        page.wait_for_timeout(400)
+        row1_txt = page.locator(".sl-item").nth(1).inner_text()
+        meta = page.evaluate("window.__worshipSheetMeta()")
+        check(ok_reup and "악보 v1" in row1_txt and "악보 2 / 3곡" in page.inner_text("#contiViewerCta"), "행 「재업로드」 → 빛으로 비추시네 악보 v1 교체 · 콘티 악보 2/3 (%s)" % row1_txt.replace("\n", " | "))
+        check(any(v.get("title") == "빛으로 비추시네" for v in meta.values()) if meta else False, "재업로드 악보가 해당 곡에 저장됨")
+        # 삭제 → 확인 시트: 콘티에서만 빼기 / 곡·악보까지 삭제
+        page.locator(".sl-item").nth(2).locator('[data-act="item-del"]').click(); page.wait_for_timeout(350)
+        sheet_txt = page.inner_text("#sheet")
+        check("콘티에서만 빼기" in sheet_txt and "곡·악보까지 삭제" in sheet_txt and "취소" in sheet_txt, "행 「삭제」 → 확인 시트(콘티에서만 빼기 / 곡·악보까지 삭제 / 취소)")
+        shot(page, "v122-27-conti-item-delete-sheet.png")
+        songs_before = len(page.evaluate("JSON.parse(localStorage.getItem('wt.songs')||'[]')"))
+        page.click('[data-act="item-del-conti"]'); page.wait_for_timeout(400)
+        sv_after = page.evaluate("JSON.parse(localStorage.getItem('wt.services')||'[]').filter(s=>s.id==='sv1')[0]")
+        songs_after = page.evaluate("JSON.parse(localStorage.getItem('wt.songs')||'[]')")
+        check(len(sv_after["items"]) == 2 and len(songs_after) == songs_before and page.locator("#sheetBack").is_hidden(), "「콘티에서만 빼기」 → 순서만 2개 · 곡·악보함 유지(%d곡)" % len(songs_after))
+        # 두 번째 행(빛으로 비추시네 — 방금 재업로드한 곡)을 곡·악보까지 삭제
+        page.locator(".sl-item").nth(1).locator('[data-act="item-del"]').click(); page.wait_for_timeout(350)
+        del_sg = page.locator('[data-act="item-del-song"]').get_attribute("data-song")
+        page.click('[data-act="item-del-song"]'); page.wait_for_timeout(600)
+        sv_after2 = page.evaluate("JSON.parse(localStorage.getItem('wt.services')||'[]').filter(s=>s.id==='sv1')[0]")
+        songs_after2 = page.evaluate("JSON.parse(localStorage.getItem('wt.songs')||'[]')")
+        meta2 = page.evaluate("window.__worshipSheetMeta()")
+        check(len(sv_after2["items"]) == 1 and len(songs_after2) == songs_before - 1 and del_sg not in meta2 and all(x["id"] != del_sg for x in songs_after2), "「곡·악보까지 삭제」 → 순서 1개 · 곡 %d→%d · 그 곡(%s) 악보 메타 삭제" % (songs_before, len(songs_after2), del_sg))
+        # 남은 1곡은 천사 찬송하기를(악보 있음) — 콘티 상세 악보 보기 1/1
+        check("악보 1 / 1곡" in page.inner_text("#contiViewerCta"), "삭제 반영 후 콘티 상세 악보 1/1곡 갱신")
 
         # ── H) 에러·오버플로 ────────────────────────────────────────
         page.wait_for_timeout(200)
