@@ -502,14 +502,35 @@ def main():
         pr = page.evaluate("JSON.parse(localStorage.getItem('ng.prayers'))")
         check(len(pr) == 4, "백업 불러오기 → 기도제목 복원 (4건)")
         # 잘못된 구조 백업 → 원래 기록 유지
+        # 항목이 빠진 백업은 통째로 거부 (기존 기록 보존)
         broken = os.path.join(tempfile.gettempdir(), "broken.json")
         json.dump({"app": "nextgen-diary", "version": 1, "data": {"classes": [{"id": "x", "name": "테스트"}], "students": "nope", "attendance": {"2026-99-99": {}}}}, open(broken, "w", encoding="utf-8"))
         page.set_input_files("#importFile", broken); page.wait_for_timeout(150)
         page.click('#sheet [data-act="confirm-ok"]'); page.wait_for_timeout(200)
-        check(len(page.evaluate("JSON.parse(localStorage.getItem('ng.classes'))")) == 1, "방어적 복원: 깨진 항목 무시")
+        check("빠져 있거나" in toast_text(page) and len(page.evaluate("JSON.parse(localStorage.getItem('ng.classes'))")) == 3, "항목이 빠진 백업 거부 → 기존 3개 반 유지")
+        # 모든 항목은 있지만 내용이 어질러진 백업 → 나쁜 항목만 버리고 정규화 저장 (proto id 교체 포함)
+        messy = os.path.join(tempfile.gettempdir(), "messy.json")
+        json.dump({"app": "nextgen-diary", "version": 1, "data": {
+            "classes": [{"id": "okc1", "name": "  새반  ", "dept": "초등부"}, {"id": "__proto__", "name": "프로토"}],
+            "students": [{"id": "__proto__", "classId": "okc1", "name": "홍길동"}, {"id": "s2", "classId": "없는반", "name": "고아"}],
+            "attendance": {"2026-12-24": {"okc1": {"x": {"s": "bogus"}}}, "2026-99-99": {}},
+            "lessons": [{"id": "l1", "date": "2026-13-01", "title": " 날짜이상 "}],
+            "prayers": [{"id": "p1", "studentName": "홍길동", "text": "기도"}],
+            "events": [{"id": "e1", "title": "행사", "date": "2026-12-31", "endDate": "2026-12-01", "checklist": [{"text": "항목", "cat": "이상"}]}],
+            "settings": {"theme": "neon"}
+        }}, open(messy, "w", encoding="utf-8"), ensure_ascii=False)
+        page.set_input_files("#importFile", messy); page.wait_for_timeout(150)
+        check("지금 이 기기:" in page.locator("#sheet").inner_text() and "불러올 파일:" in page.locator("#sheet").inner_text(), "불러오기 확인 시트에 현재·불러올 건수 비교 표시")
+        page.click('#sheet [data-act="confirm-ok"]'); page.wait_for_timeout(200)
+        mm = page.evaluate("""(function(){var c=JSON.parse(localStorage.getItem('ng.classes'));var s=JSON.parse(localStorage.getItem('ng.students'));var a=JSON.parse(localStorage.getItem('ng.attendance'));var l=JSON.parse(localStorage.getItem('ng.lessons'));var e=JSON.parse(localStorage.getItem('ng.events'));var st=JSON.parse(localStorage.getItem('ng.settings'));return {c:c,s:s,a:a,l:l,e:e,st:st};})()""")
+        check(len(mm["c"]) == 2 and all(x["id"] != "__proto__" and len(x["id"]) <= 48 for x in mm["c"]) and mm["c"][0]["name"] == "새반", "어질러진 백업: 반 정규화 + __proto__ id 교체")
+        check(len(mm["s"]) == 1 and mm["s"][0]["name"] == "홍길동" and mm["s"][0]["id"] != "__proto__", "어질러진 백업: 고아 학생(classId 없음) 제거 · 학생 id 교체")
+        check(mm["l"][0]["date"] == "2026-12-24" and mm["e"][0]["endDate"] == "" and mm["e"][0]["checklist"][0]["cat"] == "준비물" and mm["st"].get("theme") == "auto", "어질러진 백업: 날짜·종료일·구분·테마 정규화")
+        check("2026-99-99" not in mm["a"], "어질러진 백업: 잘못된 날짜 키 제거")
         # restore full backup again
         page.set_input_files("#importFile", tmp); page.wait_for_timeout(150)
         page.click('#sheet [data-act="confirm-ok"]'); page.wait_for_timeout(200)
+        check(len(page.evaluate("JSON.parse(localStorage.getItem('ng.classes'))")) == 3, "원래 백업 다시 불러오기 → 3개 반")
         # theme change via header button cycles
         page.evaluate("window.__toast=0")
         page.click('#themeBtn'); page.wait_for_timeout(80)

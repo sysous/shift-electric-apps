@@ -341,11 +341,13 @@ function ddayOf(dk){
 function nextSundayKey(){ var d = todayDate(); var add = (7 - d.getDay()) % 7; return addDaysKey(todayKey(), add); }
 function lastSundayKey(){ var d = todayDate(); var back = d.getDay() === 0 ? 0 : d.getDay(); return addDaysKey(todayKey(), -back); }
 function getRaw(k){ try { return localStorage.getItem(K + k); } catch(e){ return null; } }
-function setRaw(k, v){ try { localStorage.setItem(K + k, String(v)); return true; } catch(e){ return false; } }
+var _storageWarned = false;
+function setRaw(k, v){ try { localStorage.setItem(K + k, String(v)); return true; } catch(e){ if (!_storageWarned){ _storageWarned = true; try { toast('저장 공간이 부족해 저장하지 못했어요. 설정에서 JSON 백업을 내보내 두세요'); } catch(_){} } return false; } }
 function delRaw(k){ try { localStorage.removeItem(K + k); } catch(e){} }
-function loadJSON(k, def){ var r = getRaw(k); if (r == null) return def; try { var v = JSON.parse(r); return v == null ? def : v; } catch(e){ return def; } }
+function loadJSON(k, def){ var r = getRaw(k); if (r == null) return def; try { var v = JSON.parse(r); return v == null ? def : v; } catch(e){ try { if (!getRaw('corrupt.' + k)) setRaw('corrupt.' + k, r); } catch(_){} return def; } }
 function saveJSON(k, v){ return setRaw(k, JSON.stringify(v)); }
 function uid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function safeId(v){ var x = String(v == null ? '' : v); if (x === '__proto__' || x === 'constructor' || x === 'prototype') return ''; return /^[A-Za-z0-9_-]{1,48}$/.test(x) ? x : ''; }
 function isObj(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
 
 var ICON = {
@@ -391,7 +393,7 @@ function normClass(c){
   if (!isObj(c)) return null;
   var name = oneLine(c.name, 30); if (!name) return null;
   var dept = oneLine(c.dept, 20) || '다음세대';
-  return { id: String(c.id || uid('c')), name: name, dept: dept, teacher: oneLine(c.teacher, 30), createdAt: +c.createdAt || Date.now() };
+  return { id: safeId(c.id) || uid('c'), name: name, dept: dept, teacher: oneLine(c.teacher, 30), createdAt: +c.createdAt || Date.now() };
 }
 function loadClasses(){ var a = loadJSON('classes', []); if (!Array.isArray(a)) a = []; var out = []; a.forEach(function(c){ var n = normClass(c); if (n) out.push(n); }); return out; }
 function saveClasses(a){ return saveJSON('classes', a); }
@@ -400,7 +402,7 @@ function getClass(id){ return loadClasses().filter(function(c){ return c.id === 
 function normStudent(s){
   if (!isObj(s)) return null;
   var name = oneLine(s.name, 24); if (!name) return null;
-  return { id: String(s.id || uid('s')), classId: String(s.classId || ''), name: name, memo: oneLine(s.memo, 80), createdAt: +s.createdAt || Date.now() };
+  return { id: safeId(s.id) || uid('s'), classId: String(s.classId || ''), name: name, memo: oneLine(s.memo, 80), createdAt: +s.createdAt || Date.now() };
 }
 function loadStudents(){ var a = loadJSON('students', []); if (!Array.isArray(a)) a = []; var out = []; a.forEach(function(s){ var n = normStudent(s); if (n) out.push(n); }); return out; }
 function saveStudents(a){ return saveJSON('students', a); }
@@ -467,7 +469,7 @@ function normLesson(l){
   var title = oneLine(l.title, 60); if (!title) return null;
   var date = validDate(l.date) ? l.date : todayKey();
   return {
-    id: String(l.id || uid('l')), date: date, classId: String(l.classId || ''),
+    id: safeId(l.id) || uid('l'), date: date, classId: String(l.classId || ''),
     title: title, passage: oneLine(l.passage, 60),
     points: cleanStr(l.points, 1200), questions: cleanStr(l.questions, 1200),
     materials: oneLine(l.materials, 200), memo: cleanStr(l.memo, 1200),
@@ -482,7 +484,7 @@ function normPrayer(p){
   if (!isObj(p)) return null;
   var text = cleanStr(p.text, 400); if (!text) return null;
   return {
-    id: String(p.id || uid('p')), studentId: String(p.studentId || ''), studentName: oneLine(p.studentName, 24) || '우리 반',
+    id: safeId(p.id) || uid('p'), studentId: String(p.studentId || ''), studentName: oneLine(p.studentName, 24) || '우리 반',
     classId: String(p.classId || ''), text: text, createdAt: +p.createdAt || Date.now(),
     answered: !!p.answered, answeredAt: validDate(p.answeredAt) ? p.answeredAt : '', answeredNote: oneLine(p.answeredNote, 200)
   };
@@ -495,7 +497,7 @@ function normEvItem(it){
   if (!isObj(it)) return null;
   var text = oneLine(it.text, 80); if (!text) return null;
   var cat = EVENT_CATS.indexOf(it.cat) >= 0 ? it.cat : '준비물';
-  return { id: String(it.id || uid('i')), text: text, cat: cat, assignee: oneLine(it.assignee, 30), done: !!it.done };
+  return { id: safeId(it.id) || uid('i'), text: text, cat: cat, assignee: oneLine(it.assignee, 30), done: !!it.done };
 }
 function normEvent(e){
   if (!isObj(e)) return null;
@@ -504,13 +506,14 @@ function normEvent(e){
   var endDate = validDate(e.endDate) && e.endDate >= date ? e.endDate : '';
   var items = [];
   if (Array.isArray(e.checklist)) e.checklist.forEach(function(it){ var n = normEvItem(it); if (n) items.push(n); });
-  return { id: String(e.id || uid('e')), title: title, date: date, endDate: endDate, place: oneLine(e.place, 60), memo: cleanStr(e.memo, 800), checklist: items, createdAt: +e.createdAt || Date.now() };
+  return { id: safeId(e.id) || uid('e'), title: title, date: date, endDate: endDate, place: oneLine(e.place, 60), memo: cleanStr(e.memo, 800), checklist: items, createdAt: +e.createdAt || Date.now() };
 }
 function loadEvents(){ var a = loadJSON('events', []); if (!Array.isArray(a)) a = []; var out = []; a.forEach(function(e){ var n = normEvent(e); if (n) out.push(n); }); return out.sort(function(x, y){ return x.date < y.date ? -1 : x.date > y.date ? 1 : (x.createdAt || 0) - (y.createdAt || 0); }); }
 function saveEvents(a){ return saveJSON('events', a); }
 function getEvent(id){ return loadEvents().filter(function(e){ return e.id === id; })[0] || null; }
 function eventProgress(e){ var total = e.checklist.length, done = e.checklist.filter(function(i){ return i.done; }).length; return { total: total, done: done, pct: total ? Math.round(done / total * 100) : 0 }; }
 function eventWhen(e){ return e.endDate && e.endDate !== e.date ? shortDate(e.date) + ' ~ ' + shortDate(e.endDate) : prettyDate(e.date, true); }
+function eventDday(e){ var tk = todayKey(), end = e.endDate || e.date; if (tk < e.date) return ddayOf(e.date); if (tk <= end) return { t: '진행 중', c: 'today' }; return { t: 'D+' + daysBetween(end, tk), c: 'over' }; }
 
 /* ───────────────── 예시 데이터 ───────────────── */
 function seedSample(){
@@ -684,7 +687,7 @@ function shareText(title, text){
 function fallbackShare(title, text){
   if (navigator.share && window.isSecureContext !== false){
     try {
-      navigator.share({ title: title, text: text }).then(function(){}, function(){ copyOrSelect(text); });
+      navigator.share({ title: title, text: text }).then(function(){}, function(err){ if (err && err.name === 'AbortError') return; copyOrSelect(text); });
       return;
     } catch(e){}
   }
@@ -828,6 +831,8 @@ function applyBackup(b){
   if (!isObj(b) || b.app !== APP_ID) return { ok: false, reason: '다른 앱의 백업 파일이에요. 다음세대 다이어리에서 내보낸 JSON만 불러올 수 있어요.' };
   if (+b.version > 1) return { ok: false, reason: '더 새로운 버전의 백업이에요. 앱을 업데이트한 뒤 불러와 주세요.' };
   if (!isObj(b.data)) return { ok: false, reason: '백업 파일에 기록이 없어요.' };
+  var dd0 = b.data;
+  if (!Array.isArray(dd0.classes) || !Array.isArray(dd0.students) || !Array.isArray(dd0.lessons) || !Array.isArray(dd0.prayers) || !Array.isArray(dd0.events) || !isObj(dd0.attendance)) return { ok: false, reason: '백업 파일에 필요한 항목이 빠져 있거나 형식이 달라요. 다음세대 다이어리에서 새로 내보낸 파일을 불러와 주세요.' };
   var snap = snapshotAll();
   try {
     var d = b.data;
@@ -839,25 +844,27 @@ function applyBackup(b){
     var events = []; if (Array.isArray(d.events)) d.events.forEach(function(e){ var n = normEvent(e); if (n) events.push(n); });
     var att = normAttendance(d.attendance);
     var st = { theme: (d.settings && (d.settings.theme === 'light' || d.settings.theme === 'dark' || d.settings.theme === 'auto')) ? d.settings.theme : 'auto' };
-    saveClasses(classes); saveStudents(students); saveAttendance(att); saveLessons(lessons); savePrayers(prayers); saveEvents(events); saveJSON('settings', st);
+    var okAll = saveClasses(classes) && saveStudents(students) && saveAttendance(att) && saveLessons(lessons) && savePrayers(prayers) && saveEvents(events) && saveJSON('settings', st);
+    if (!okAll) throw new Error('save failed');
     settings = loadSettings();
     state.attClassId = classes.length ? classes[0].id : null;
     state.lessonForm = null; state.eventForm = null; state.eventDetail = null; state.prayerForm = false;
     return { ok: true, summary: summarizeBackup(b) };
   } catch(e){
     restoreSnapshot(snap);
-    return { ok: false, reason: '백업을 읽는 중 문제가 생겨 원래 기록을 그대로 두었어요.' };
+    return { ok: false, reason: '백업을 불러오지 못해 원래 기록을 그대로 두었어요.' };
   }
 }
 function requestImport(file){
   if (!file) return;
+  if (file.size && file.size > 3 * 1024 * 1024){ toast('백업 파일이 너무 커요 (3MB 이하만 불러올 수 있어요)'); return; }
   var reader = new FileReader();
   reader.onload = function(){
     var text = String(reader.result || '');
     var b = null;
     try { b = JSON.parse(text); } catch(e){ toast('JSON 파일을 읽을 수 없어요'); return; }
     if (!isObj(b) || b.app !== APP_ID){ toast('다른 앱의 백업 파일이에요'); return; }
-    confirmSheet('백업을 불러올까요?', summarizeBackup(b) + '\n\n지금 이 기기의 기록은 백업 파일 내용으로 바뀝니다.', '불러오기', function(){
+    confirmSheet('백업을 불러올까요?', '지금 이 기기: ' + summarizeBackup(collectBackup()) + '\n불러올 파일: ' + summarizeBackup(b) + '\n\n지금 이 기기의 기록은 백업 파일 내용으로 바뀝니다.', '불러오기', function(){
       var r = applyBackup(b);
       closeSheet();
       if (r.ok){ settings = loadSettings(); toast('백업을 불러왔어요 (' + r.summary + ')'); }
@@ -957,7 +964,7 @@ function renderToday(){
   // 행사
   html += '<section class="card"><div class="sh"><h2>다가오는 행사</h2><button type="button" class="link" data-act="tab" data-tab="events">행사 전체 ›</button></div>';
   if (nextEv){
-    var dd = ddayOf(nextEv.date), pr = eventProgress(nextEv);
+    var dd = eventDday(nextEv), pr = eventProgress(nextEv);
     html += '<div class="item-top"><div><p class="item-title">' + esc(nextEv.title) + '</p><div class="item-sub">' + esc(eventWhen(nextEv)) + (nextEv.place ? ' · ' + esc(nextEv.place) : '') + '</div></div><span class="pill sun">' + dd.t + '</span></div>' +
       '<div class="bar sun"><i style="width:' + pr.pct + '%"></i></div><div class="hint">준비 체크 ' + pr.done + '/' + pr.total + ' · ' + pr.pct + '%</div>' +
       '<div class="item-actions"><button type="button" class="link" data-act="event-open" data-id="' + esc(nextEv.id) + '">체크리스트 열기</button></div>';
@@ -1200,7 +1207,7 @@ function eventFormHtml(){
   '</section>';
 }
 function eventCardHtml(e){
-  var dd = ddayOf(e.date), pr = eventProgress(e);
+  var dd = eventDday(e), pr = eventProgress(e);
   return '<article class="item"><div class="item-top"><div style="min-width:0"><p class="item-title">' + esc(e.title) + '</p>' +
     '<div class="item-sub">' + esc(eventWhen(e)) + (e.place ? ' · ' + esc(e.place) : '') + '</div></div>' +
     '<span class="pill ' + (dd.c === 'today' ? 'sun' : dd.c === 'over' ? 'coral' : '') + '">' + dd.t + '</span></div>' +
@@ -1212,7 +1219,7 @@ function eventCardHtml(e){
     '<button type="button" class="link danger" data-act="event-del" data-id="' + esc(e.id) + '">삭제</button></div></article>';
 }
 function renderEventDetail(e){
-  var pr = eventProgress(e), dd = ddayOf(e.date);
+  var pr = eventProgress(e), dd = eventDday(e);
   var html = '<div class="btn-row"><button type="button" class="btn btn-ghost sm" data-act="event-back">‹ 행사 목록</button></div>' +
     '<section class="card"><div class="item-top"><div><h2 style="margin:0;font-size:19px;letter-spacing:-.03em">' + esc(e.title) + '</h2>' +
     '<div class="item-sub" style="margin-top:4px">' + esc(eventWhen(e)) + (e.place ? ' · ' + esc(e.place) : '') + '</div></div><span class="pill sun">' + dd.t + '</span></div>' +
@@ -1385,7 +1392,7 @@ document.addEventListener('click', function(ev){
   }
   if (act === 'class-del'){
     var cd = getClass(id); if (!cd) return;
-    confirmSheet(cd.name + ' 반을 지울까요?', '이 반의 학생과 이 반에 기록한 출석도 함께 지워집니다.', '반 삭제', function(){
+    confirmSheet(cd.name + ' 반을 지울까요?', '이 반의 학생과 이 반에 기록한 출석이 함께 지워집니다. 지금까지의 출석률 계산에서도 빠집니다.', '반 삭제', function(){
       var cls = loadClasses().filter(function(c){ return c.id !== id; }); saveClasses(cls);
       var sts = loadStudents(); var sidSet = {}; sts.forEach(function(s){ if (s.classId === id) sidSet[s.id] = true; });
       saveStudents(sts.filter(function(s){ return s.classId !== id; }));
@@ -1405,7 +1412,7 @@ document.addEventListener('click', function(ev){
   }
   if (act === 'student-del'){
     var sdel = getStudent(id); if (!sdel) return;
-    confirmSheet(sdel.name + ' 학생을 지울까요?', '출석 기록에서도 이 학생이 빠집니다. 지금까지 남긴 기도제목은 그대로 남아요.', '학생 삭제', function(){
+    confirmSheet(sdel.name + ' 학생을 지울까요?', '출석 기록과 출석률 계산에서 이 학생이 빠집니다. 지금까지 남긴 기도제목은 그대로 남아요.', '학생 삭제', function(){
       saveStudents(loadStudents().filter(function(s){ return s.id !== id; }));
       state.sheet = { type: 'students', classId: sdel.classId }; closeSheet(); renderSheet(); state.sheet = { type: 'students', classId: sdel.classId }; renderSheet(); toast('학생을 지웠어요'); renderAll();
     }, true); return;
@@ -1549,6 +1556,16 @@ function isNative(){ try { return window.Capacitor && window.Capacitor.isNativeP
 if ('serviceWorker' in navigator && !isNative()){
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
+
+/* 앱을 오래 열어 둔 채 날짜가 바뀌면 출석 기본 날짜를 오늘로 맞춤 */
+var _lastTk = todayKey();
+document.addEventListener('visibilitychange', function(){
+  if (document.visibilityState !== 'visible') return;
+  var tk = todayKey();
+  if (tk === _lastTk) return;
+  if (state.attDate === _lastTk) state.attDate = tk;
+  _lastTk = tk; renderAll();
+});
 
 /* 시작 */
 settings = loadSettings();

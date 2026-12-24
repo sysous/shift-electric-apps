@@ -99,24 +99,31 @@ public class NextgenBridgePlugin extends Plugin {
                 values.put(MediaStore.MediaColumns.DISPLAY_NAME, filename);
                 values.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
                 values.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                values.put(MediaStore.MediaColumns.IS_PENDING, 1);
                 Uri uri = context.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
                 if (uri == null) {
                     call.reject("downloads insert failed");
                     return;
                 }
-                OutputStream os = null;
                 try {
-                    os = context.getContentResolver().openOutputStream(uri);
+                    OutputStream os = context.getContentResolver().openOutputStream(uri);
                     if (os == null) {
+                        try { context.getContentResolver().delete(uri, null, null); } catch (Throwable ignored) { }
                         call.reject("downloads stream failed");
                         return;
                     }
-                    os.write(bytes);
-                    os.flush();
-                } finally {
-                    if (os != null) {
+                    try {
+                        os.write(bytes);
+                        os.flush();
+                    } finally {
                         try { os.close(); } catch (Throwable ignored) { }
                     }
+                    ContentValues done = new ContentValues();
+                    done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                    context.getContentResolver().update(uri, done, null, null);
+                } catch (Throwable writeErr) {
+                    try { context.getContentResolver().delete(uri, null, null); } catch (Throwable ignored) { }
+                    throw writeErr;
                 }
                 savedPath = "Download/" + filename;
             } else {
