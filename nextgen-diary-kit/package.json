@@ -1,0 +1,20 @@
+{
+  "name": "nextgen-diary-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "다음세대 다이어리 — 주일학교 교사 앱(반·학생 출석 체크, 공과 메모, 학생 기도제목, 수련회·행사 체크리스트, 카카오톡 공유, JSON 백업) (Capacitor 안드로이드 래퍼 · PWA 를 APK로 감싼다)",
+  "scripts": {
+    "www": "rm -rf www && mkdir -p www && cp -R ../nextgen-diary/. www/",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "apk": "cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

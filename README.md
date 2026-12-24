@@ -145,6 +145,23 @@
 - 검수: `python3 worship-team-kit/tools/test-worship-app.py` · `python3 worship-team-kit/tools/check-widgets.py` · `review-1-data.py`~`review-4-copy.py` · `documents/weekly-apps/2026-12-23-worship-team/verify_deliverables.py --live`
 - 그래픽: `python3 worship-team-kit/tools/render-assets.py`, `render-promo.py`, `render-widget-previews.py`, `make-manual-pdf.py`
 
+## 2026-12-24 추가 — 다음세대 다이어리 v1.0.0 (주일학교 교사 앱, 교회 다이어리 패밀리 4호)
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/nextgen-diary/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/nextgen-diary-v1.0.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/nextgen-diary/privacy.html |
+| 웹앱 소스 | `nextgen-diary/` |
+| 빌드 키트 | `nextgen-diary-kit/` (Capacitor · 아이콘 · splash · 검수/홍보 도구) |
+
+- 패키지 `com.parkyunjae.nextgendiary`, **v1.0.0(versionCode 1)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서).
+- 5개 탭 + 설정: **오늘**(날짜·다음 주일 D-day·우리 반 출석 현황·이번 주 공과·학생 기도제목·다가오는 행사) · **출석**(반 선택·날짜 이동·원터치 출석/결석/지각·결석 연락 메모·전원 출석·월 출석률·출석/결석 공유) · **공과**(제목·성경 본문 참조·핵심 포인트·적용 질문·준비물·메모, 반별 필터) · **기도**(학생별 기도제목·응답 표시·응답일 자동·응답 메모·필터) · **행사**(수련회·행사 체크리스트 — 준비물/역할/진행·담당·진행률·공유) · **설정**(테마 3종·JSON 백업/복원·전체 요약 공유·기록 지우기·방침).
+- **공유하기 6종**(오늘 요약·출석 요약·결석 연락·공과·기도제목·행사 체크리스트, Android `Intent.ACTION_SEND` 브릿지 `NextgenBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백 → 선택 시트), **JSON 백업 저장** `NextgenBridge.saveBackup`(MediaStore Downloads).
+- 100% 오프라인, `localStorage` 자동 저장, 라이트(미색·화이트)/다크(딥 그린) 테마, 산세리프 현대 디자인, 성경 본문 미수록(장·절 참조만), `allowBackup=false`. 원스토어는 클로드 검수 후 접수(미수신 시 미제출).
+- 검수: `python3 nextgen-diary-kit/tools/test-nextgen-app.py` · `review-independent.py` · `documents/weekly-apps/2026-12-24-nextgen-diary/verify_deliverables.py --live`
+- 그래픽: `python3 nextgen-diary-kit/tools/render-assets.py`, `render-promo.py`, `make-manual-pdf.py`
+
 ## 폴더
 
 ```
@@ -163,9 +180,11 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ pastor-ministry-kit/     사역 다이어리 안드로이드 빌드 키트·검수/홍보 도구
 ├─ worship-team/            찬양팀 다이어리 · 찬양팀·예배봉사자 앱 (index.html, manifest.json, sw.js, privacy.html, icons/)
 ├─ worship-team-kit/        찬양팀 다이어리 안드로이드 빌드 키트·검수/홍보 도구
+├─ nextgen-diary/           다음세대 다이어리 · 주일학교 교사 앱 (index.html, manifest.json, sw.js, privacy.html, icons/)
+├─ nextgen-diary-kit/       다음세대 다이어리 안드로이드 빌드 키트·검수/홍보 도구
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
-├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh (Actions 가 실행하는 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh (Actions 가 실행하는 빌드)
 ├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서

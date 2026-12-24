@@ -17,6 +17,7 @@ KIT="$ROOT/playstore-launch-kit"
 #   pastor-ministry         → 사역 다이어리 (교역자·리더 사역 앱)
 #   worship-team            → 찬양팀 다이어리 (찬양팀·예배봉사자 앱)
 #   emergency-generator     → 비상발전기 실무 점검 (전기시설관리 실무 시리즈 1호)
+#   nextgen-diary           → 다음세대 다이어리 (교회 다이어리 패밀리 4호 · 주일학교 교사 앱)
 TARGET="$(tr -d '[:space:]' < "$ROOT/.artifact-target" 2>/dev/null || true)"
 TARGET="${TARGET:-shift-calendar}"
 echo "== 빌드 대상: $TARGET"
@@ -40,6 +41,9 @@ if [ "$TARGET" = "worship-team" ]; then
 fi
 if [ "$TARGET" = "emergency-generator" ]; then
   exec bash "$ROOT/scripts/build-emergency-apk.sh"
+fi
+if [ "$TARGET" = "nextgen-diary" ]; then
+  exec bash "$ROOT/scripts/build-nextgen-apk.sh"
 fi
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
