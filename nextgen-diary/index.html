@@ -1363,7 +1363,7 @@ document.addEventListener('click', function(ev){
   if (act === 'set-theme'){ var v = el.getAttribute('data-v'); if (v === 'auto' || v === 'light' || v === 'dark'){ settings.theme = v; saveSettings(); applyTheme(); renderAll(); toast(v === 'auto' ? '테마: 기기 설정에 맞춤' : v === 'light' ? '테마: 라이트' : '테마: 다크'); } return; }
   if (act === 'seed-sample'){ confirmSheet('예시 데이터로 채울까요?', '유년부·초등부·중고등부 반과 학생, 지난주 출석, 공과·기도제목·겨울 성경학교 예시가 채워집니다. 언제든 지울 수 있어요.', '예시 채우기', function(){ seedSample(); closeSheet(); toast('예시 데이터를 채웠어요. 자유롭게 고쳐 보세요'); renderAll(); }); return; }
   if (act === 'sheet-close'){ closeSheet(); return; }
-  if (act === 'confirm-ok'){ var fn = state.pendingConfirm; if (typeof fn === 'function'){ var keep = fn; state.pendingConfirm = null; state.sheet = null; try { keep(); } catch(e){ toast('처리 중 문제가 생겼어요'); } } return; }
+  if (act === 'confirm-ok'){ var fn = state.pendingConfirm; if (typeof fn === 'function'){ var keep = fn; state.pendingConfirm = null; state.sheet = null; try { keep(); } catch(e){ toast('처리 중 문제가 생겼어요'); } } else { closeSheet(); } return; }
   if (act === 'open-classes'){ openSheet({ type: 'classes' }); return; }
   if (act === 'open-class-students'){ openSheet({ type: 'students', classId: id }); return; }
   if (act === 'class-edit'){ state.sheet = { type: 'classes', editingClassId: id }; renderSheet(); return; }
@@ -1435,7 +1435,8 @@ document.addEventListener('click', function(ev){
   if (act === 'copy-att-note'){
     var sname = getStudent(id); if (!sname) return;
     var r2 = attOf(loadAttendance(), state.attDate, state.attClassId, id);
-    copyText((r2.n ? r2.n + ' — ' : '') + sname.name + ' 결석').then(function(ok){ toast(ok ? '복사했어요' : '복사하지 못했어요'); }); return;
+    var ctext2 = (r2.n ? r2.n + ' — ' : '') + sname.name + ' 결석';
+    copyText(ctext2).then(function(ok){ if (ok) toast('복사했어요'); else showSelectSheet(ctext2); }); return;
   }
   if (act === 'share-att'){ shareAttendance(state.attClassId, state.attDate); return; }
   if (act === 'share-absent'){ shareAbsent(state.attClassId, state.attDate); return; }

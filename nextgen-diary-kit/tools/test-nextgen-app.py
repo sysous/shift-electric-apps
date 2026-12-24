@@ -571,7 +571,19 @@ def main():
         tab(page, "prayers")
         page.locator('[data-act="prayer-share"]').first.click(); page.wait_for_timeout(150)
         check("공유할 내용" in page.locator("#sheet").inner_text(), "복사·공유 불가 시 선택 시트 표시")
-        page.click('#sheet [data-act="sheet-close"]'); page.wait_for_timeout(80)
+        page.click('#sheet [data-act="confirm-ok"]'); page.wait_for_timeout(100)
+        check(page.locator("#sheetBack").is_hidden(), "선택 시트의 닫기(confirm-ok) 버튼으로 시트가 닫힘")
+        # 결석 메모 복사 실패 시 선택 시트로 내용 보여 주기
+        tab(page, "attendance")
+        page.locator('[data-act="att-class"]').filter(has_text="초등부").click(); page.wait_for_timeout(80)
+        r3 = page.locator('.stu-row').filter(has_text="김민준")
+        r3.locator('[data-s="present"]').click(); page.wait_for_timeout(80)
+        r3.locator('[data-s="absent"]').click(); page.wait_for_timeout(100)
+        page.locator('[data-act="copy-att-note"]').click(); page.wait_for_timeout(150)
+        check("김민준" in page.locator("#sheet").inner_text() and not page.locator("#sheetBack").is_hidden(), "결석 메모 복사 불가 시 선택 시트로 텍스트 표시")
+        page.click('#sheet [data-act="confirm-ok"]'); page.wait_for_timeout(100)
+        check(page.locator("#sheetBack").is_hidden(), "선택 시트 닫힘 확인")
+        tab(page, "prayers")
         page.evaluate("""
           Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: function(t){ window.__clip.push(t); return Promise.resolve(); } } });
         """)
