@@ -130,7 +130,13 @@ def ls(page, key):
 
 
 def tab(page, t):
-    page.click('.tab[data-tab="%s"]' % t)
+    sel = '.tabbar .tab[data-tab="%s"]' % t
+    if page.locator(sel).count():
+        page.click(sel)
+    else:
+        page.click('.tab.tab-more')
+        page.wait_for_timeout(180)
+        page.click('.more-item[data-tab="%s"]' % t)
     page.wait_for_timeout(230)
 
 
@@ -165,7 +171,7 @@ def main():
         # ── 0) 첫 화면 ────────────────────────────────────────────────
         check(page.title() == "찬양팀 다이어리", "문서 제목 · 찬양팀 다이어리")
         check("찬양팀 다이어리" in page.inner_text("header.top"), "헤더 브랜드")
-        check(page.locator(".tab").count() == 6, "하단 탭 6개")
+        check(page.locator(".tabbar .tab").count() == 5 and [x.strip() for x in page.locator(".tabbar .tab").all_inner_texts()] == ["홈", "콘티", "악보함", "팀/알림", "더 보기"], "하단 탭 5개 (홈·콘티·악보함·팀/알림·더 보기)")
         check(page.get_attribute("#view", "data-tab") == "today", "첫 화면 = 오늘 탭")
         hero = page.inner_text(".hero")
         check("12월 23일" in hero and "수요일" in hero, "오늘 날짜 표시 (12월 23일 수요일)")
@@ -610,7 +616,7 @@ def main():
         sw_calls = [c for c in calls if c["m"] == "syncWidget"]
         check(len(sw_calls) >= 1 and sw_calls[-1]["payload"]["songCount"] == 2, "위젯 syncWidget 네이티브 브릿지 호출")
         # 공유도 네이티브 브릿지로
-        page.click('.tab[data-tab="today"]')
+        tab(page, "today")
         page.wait_for_timeout(220)
         page.click('.hero [data-act="share-conti"]')
         page.wait_for_timeout(220)
@@ -645,7 +651,7 @@ def main():
         dl.save_as(path)
         with open(path, encoding="utf-8") as f:
             bk = json.load(f)
-        check(bk.get("app") == "worship-team" and bk.get("version") == "1.2.1", "JSON 백업 · app·version 표기 (1.2.1)")
+        check(bk.get("app") == "worship-team" and bk.get("version") == "1.2.2", "JSON 백업 · app·version 표기 (1.2.2)")
         check(len(bk["data"]["songs"]) == 4 and len(bk["data"]["services"]) == 2 and len(bk["data"]["roster"]) == 4, "JSON 백업 · 곡 4·콘티 2·로스터 4")
         check(dl.suggested_filename == "worship-team-backup-20261223.json", "JSON 백업 파일 이름")
 
@@ -703,51 +709,51 @@ def main():
 
         # 다크 스크린샷
         shot(page, "phone-13-today-dark.png")
-        page.click('.tab[data-tab="conti"]')
+        tab(page, "conti")
         page.wait_for_timeout(220)
         page.click('.sv-row:has-text("주일 2부")')
         page.wait_for_timeout(240)
         shot(page, "phone-14-conti-detail-dark.png")
         page.click('[data-act="conti-back"]')
         page.wait_for_timeout(180)
-        page.click('.tab[data-tab="songs"]')
+        tab(page, "songs")
         page.wait_for_timeout(220)
         page.click('.song-card:has-text("빛으로 비추시네")')
         page.wait_for_timeout(240)
         page.click('[data-act="tp-up"]')
         page.wait_for_timeout(200)
         shot(page, "phone-15-song-transposed-dark.png")
-        page.click('.tab[data-tab="rehearsal"]')
+        tab(page, "rehearsal")
         page.wait_for_timeout(240)
         shot(page, "phone-16-rehearsal-dark.png")
-        page.click('.tab[data-tab="roster"]')
+        tab(page, "roster")
         page.wait_for_timeout(240)
         shot(page, "phone-17-roster-dark.png")
 
         # 테마 auto 복원
-        page.click('.tab[data-tab="settings"]')
+        tab(page, "settings")
         page.wait_for_timeout(200)
         page.click('[data-act="set-theme"][data-theme="auto"]')
         page.wait_for_timeout(200)
         check(page.get_attribute("html", "data-theme") == "auto", "테마 자동 복원")
 
         # ── 10) 나머지 스크린샷 (라이트) ─────────────────────────────
-        page.click('.tab[data-tab="songs"]')
+        tab(page, "songs")
         page.wait_for_timeout(200)
         if page.locator('[data-act="song-back"]').count():
             page.click('[data-act="song-back"]')
             page.wait_for_timeout(200)
         shot(page, "phone-4-songs-list-light.png")
-        page.click('.tab[data-tab="roster"]')
+        tab(page, "roster")
         page.wait_for_timeout(200)
         page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
         page.wait_for_timeout(200)
         shot(page, "phone-10-roster-summary-light.png", top=False)
         page.evaluate("window.scrollTo(0, 0)")
-        page.click('.tab[data-tab="settings"]')
+        tab(page, "settings")
         page.wait_for_timeout(200)
         shot(page, "phone-12-settings-light.png")
-        page.click('.tab[data-tab="songs"]')
+        tab(page, "songs")
         page.wait_for_timeout(200)
         shot(page, "phone-5-song-detail-light.png") if False else None
         page.click('.song-card:has-text("빛으로 비추시네")')
@@ -755,7 +761,7 @@ def main():
         shot(page, "phone-5-song-detail-light.png")
         page.click('[data-act="song-back"]')
         page.wait_for_timeout(180)
-        page.click('.tab[data-tab="conti"]')
+        tab(page, "conti")
         page.wait_for_timeout(200)
         page.click('.sv-row:has-text("수요 예배")')
         page.wait_for_timeout(240)
@@ -767,9 +773,8 @@ def main():
         page.set_viewport_size({"width": 390, "height": 780})
         page.wait_for_timeout(200)
         bad = []
-        for t in ("today", "conti", "songs", "rehearsal", "roster", "settings"):
-            page.click('.tab[data-tab="%s"]' % t)
-            page.wait_for_timeout(180)
+        for t in ("today", "conti", "songs", "team", "rehearsal", "roster", "settings"):
+            tab(page, t)
             over = page.evaluate("""() => {
               const w = window.innerWidth, out = [];
               for (const el of document.querySelectorAll('body *')) {
@@ -797,21 +802,20 @@ def main():
         page.wait_for_timeout(200)
         bad = []
         # 콘티 상세 + 곡 상세 + 폼 화면도 확인
-        page.click('.tab[data-tab="conti"]')
+        tab(page, "conti")
         page.wait_for_timeout(180)
         page.click('.sv-row:has-text("주일 2부")')
         page.wait_for_timeout(220)
-        for t in ("conti", "songs", "rehearsal", "roster", "settings", "today"):
-            page.click('.tab[data-tab="%s"]' % t)
-            page.wait_for_timeout(160)
+        for t in ("conti", "songs", "team", "rehearsal", "roster", "settings", "today"):
+            tab(page, t)
             if page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1"):
                 bad.append(t)
         check(not bad, "360px 모든 탭 가로 오버플로 0 %s" % (bad if bad else ""))
 
         # 터치 크기
-        page.click('.tab[data-tab="today"]')
+        tab(page, "today")
         page.wait_for_timeout(180)
-        th = page.evaluate("() => Math.min(...Array.from(document.querySelectorAll('.tab')).map(b => b.getBoundingClientRect().height))")
+        th = page.evaluate("() => Math.min(...Array.from(document.querySelectorAll('.tabbar .tab')).map(b => b.getBoundingClientRect().height))")
         check(th >= 44, "하단 탭 높이 ≥ 44px (%.0f)" % th)
         bh = page.evaluate("() => Math.min(...Array.from(document.querySelectorAll('.hero-actions .btn')).map(b => b.getBoundingClientRect().height))")
         check(bh >= 44, "주 버튼 높이 ≥ 44px (%.0f)" % bh)

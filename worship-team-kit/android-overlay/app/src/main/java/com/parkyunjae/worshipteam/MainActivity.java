@@ -2,6 +2,8 @@ package com.parkyunjae.worshipteam;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.KeyEvent;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
 import com.getcapacitor.BridgeActivity;
@@ -25,6 +27,15 @@ public class MainActivity extends BridgeActivity {
 
     private String syncScript = "";
     private String pendingScreen = null;
+    /** v1.2.2 — 뷰어에서 「볼륨 키 모드」를 켰을 때만 볼륨 버튼을 악보 넘김으로 쓴다(평소에는 볼륨 조절 그대로). */
+    private volatile boolean volPedalEnabled = false;
+
+    public class PedalBridge {
+        @JavascriptInterface
+        public void setEnabled(boolean on) {
+            volPedalEnabled = on;
+        }
+    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -32,6 +43,27 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         syncScript = readAsset("widget-sync.js");
         captureScreen(getIntent());
+        try {
+            WebView wv = getBridge() != null ? getBridge().getWebView() : null;
+            if (wv != null) wv.addJavascriptInterface(new PedalBridge(), "WorshipPedalNative");
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (volPedalEnabled && event != null
+                && (event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN || event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_UP)) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                final String dir = event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN ? "next" : "prev";
+                final WebView wv = getBridge() != null ? getBridge().getWebView() : null;
+                if (wv != null) {
+                    wv.evaluateJavascript("(function(){try{if(window.__pedalKey)window.__pedalKey('" + dir + "','volume');}catch(e){}})()", null);
+                }
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
     }
 
     @Override
