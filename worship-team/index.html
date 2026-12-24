@@ -100,7 +100,7 @@ var res=[],pending=arr.length;
 arr.forEach(function(f,idx){
 compressImageRec(f).then(function(out){var garbage=filenameGarbage(f.name);var g=guessFromName(f.name);var ft=parseTitleFromFilename(f.name);var tt=garbage?'':(ft||(g.title==='제목 없음'?'':g.title));res[idx]={id:uid('u'),name:f.name||'image',dataUrl:out.dataUrl,mime:out.mime,width:out.width,height:out.height,ocrDataUrl:out.ocrDataUrl,title:tt,key:garbage?'':(g.key||''),bpm:garbage?'':(g.bpm||''),meter:'4/4',memo:'',target:up.pre||''};if(--pending<=0)fin();},function(){toast('읽지 못한 파일: '+f.name);if(--pending<=0)fin();});
 });
-function fin(){up.q=res.filter(Boolean);up.done=0;if(!up.q.length){toast('이미지를 읽지 못했어요');return;}upRender();}
+function fin(){up.q=res.filter(Boolean);up.done=0;if(!up.q.length){toast('이미지를 읽지 못했어요');return;}warmupOcrEngine();upRender();}
 }
 function upSync(){var u=up.q[0];if(!u)return;var t=$('#upTitle'),k=$('#upKey'),b=$('#upBpm'),m=$('#upMeter'),o=$('#upMemo'),g=$('#upTarget');if(t)u.title=t.value.trim();if(k)u.key=k.value;if(b)u.bpm=b.value.trim();if(m)u.meter=m.value;if(o)u.memo=o.value.trim();if(g)u.target=g.value;}
 function upPick(){return '<div class="up-pick"><label class="up-btn cam"><span class="up-btn-ic">📷</span><span class="up-btn-b"><span class="up-btn-t">카메라로 촬영</span><span class="up-btn-s">지금 악보를 찍어서 올려요</span></span><input type="file" id="upCam" accept="image/*" capture="environment" hidden></label><label class="up-btn alb"><span class="up-btn-ic">🖼️</span><span class="up-btn-b"><span class="up-btn-t">앨범에서 여러 장 고르기</span><span class="up-btn-s">저장된 사진을 한 번에 여러 장도 OK</span></span><input type="file" id="upAlb" accept="image/*" multiple hidden></label></div>';}
@@ -967,7 +967,7 @@ function filenameGarbage(name){
 var SHEET_IDB_NAME='worship-team-sheets', SHEET_IDB_STORE='sheets', SHEET_MAX_B64=700000;
 var SHEET_COMPRESS_STEPS=[[1280,0.72],[1180,0.70],[1080,0.68],[1024,0.66],[960,0.62],[880,0.60],[800,0.55],[720,0.50]];
 var TESSERACT_CDN='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-var tessLoadPromise=null, ocrWorkerPromise=null, sectionWorkerPromise=null, chordWorkerPromise=null, headerWorkerPromise=null;
+var tessLoadPromise=null, ocrWorkerPromise=null, ocrWarm=false, ocrQueue=Promise.resolve();
 var sheetImgCache={}, sheetDbPromise=null, sheetStoreLoading=null, sheetStoreReady=false;
 
 function sheetMetaAll(){var m=loadJSON('sheetsMeta',{});return (m&&typeof m==='object'&&!Array.isArray(m))?m:{};}
@@ -1777,14 +1777,14 @@ function upOcrNote(u){
   return '악보 사진에서 글자를 읽어 제목·키·BPM을 채워요. 누를 때만 인식해요.';
 }
 function upExtraHtml(u){
-  return '<div class="up-ocr"><button class="btn soft block" data-act="up-auto"'+(u.ocrBusy?' disabled':'')+'>'+(u.ocrBusy?'✨ 글자 읽는 중…':'✨ 자동 입력 — 제목·키·BPM 읽기')+'</button><span class="small muted" id="upOcrStatus">'+esc(upOcrNote(u))+'</span></div>';
+  return '<div class="up-ocr"><button class="btn soft block" data-act="up-auto"'+(u.ocrBusy?' disabled':'')+'>'+(u.ocrBusy?('✨ '+esc(u.ocrStage||'글자 읽는 중…')):'✨ 자동 입력 — 제목·키·BPM 읽기')+'</button><span class="small muted" id="upOcrStatus">'+esc(upOcrNote(u))+'</span></div>';
 }
 function upAutoFill(){
   var u=up.q[0]; if(!u||u.ocrBusy)return;
   upSync();
-  u.ocrBusy=true; u.ocrDone=false;
+  u.ocrBusy=true; u.ocrDone=false; u.ocrStage='엔진 준비 중…';
   upRender();
-  runSheetOcr(u.ocrDataUrl||u.dataUrl,function(msg){ var st=$('#upOcrStatus'); if(st)st.textContent=msg; }).then(function(ocr){
+  runSheetOcr(u.ocrDataUrl||u.dataUrl,function(msg){ u.ocrStage=msg; var st=$('#upOcrStatus'); if(st)st.textContent=msg; var btn=document.querySelector('[data-act="up-auto"]'); if(btn)btn.textContent='✨ '+msg; }).then(function(ocr){
     var parsed=parseSheetFields(ocr,u.name||'');
     var got=[];
     if(parsed.title){ u.title=parsed.title; got.push('제목'); }
@@ -1796,11 +1796,11 @@ function upAutoFill(){
       if(parsed.sections&&parsed.sections.length)hints.push('구성 '+parsed.sections.join('–'));
       if(hints.length)u.memo=hints.join(' · ').slice(0,60);
     }
-    u.ocrBusy=false; u.ocrDone=true;
+    u.ocrBusy=false; u.ocrDone=true; u.ocrStage='';
     if(up.q[0]===u)upRender();
     toast(got.length?('자동 입력: '+got.join(' · ')):'글자를 읽지 못했어요 — 직접 입력해 주세요');
   },function(){
-    u.ocrBusy=false;
+    u.ocrBusy=false; u.ocrStage='';
     if(up.q[0]===u)upRender();
     var st=$('#upOcrStatus'); if(st)st.textContent='인터넷이 없거나 글자를 읽지 못했어요. 직접 입력해 주세요.';
     toast('자동 입력을 하지 못했어요');
@@ -2061,15 +2061,26 @@ function getOcrWorker(){
   }).catch(function(err){ ocrWorkerPromise = null; throw err; });
   return ocrWorkerPromise;
 }
-/* 섹션 박스(A·B…) 글자 전용 보조 워커 — 본 OCR 워커의 페이지 분할 설정을 건드리지 않는다. */
-function getSectionWorker(){
-  if (sectionWorkerPromise) return sectionWorkerPromise;
-  sectionWorkerPromise = loadTesseractLib().then(function(T){
-    return T.createWorker('eng', 1, { logger: function(){} }).then(function(w){
-      return w.setParameters({ tessedit_pageseg_mode: '10', tessedit_char_whitelist: 'ABCDEFGH' }).then(function(){ return w; });
-    });
-  }).catch(function(err){ sectionWorkerPromise = null; throw err; });
-  return sectionWorkerPromise;
+/* v2.0.1 — OCR 워커 1개(kor+eng)로 통합. 제목·머리말·코드·섹션 모두 같은 워커를
+   파라미터(PSM·화이트리스트)만 바꿔가며 순서대로 쓴다. 워커를 여러 개 만들면
+   언어 데이터(kor+eng)를 그만큼 중복 다운로드·초기화해 첫 인식이 느려진다. */
+function warmupOcrEngine(){
+  /* 악보 파일을 고른 직후 백그라운드에서 워커만 미리 생성(다운로드·초기화).
+     recognize()는 절대 호출하지 않는다 — 「자동 입력」을 누를 때만 글자를 읽는다. */
+  if (ocrWarm) return;
+  ocrWarm = true;
+  try { getOcrWorker().catch(function(){ ocrWarm = false; }); } catch(e){ ocrWarm = false; }
+}
+function ocrRun(worker, img, psm, extra){
+  /* 같은 워커를 쓰므로 setParameters→recognize 를 한 줄로 세워 순서대로 실행 */
+  var job = function(){ return sheetOcrSetParams(worker, psm, extra).then(function(){ return worker.recognize(img); }); };
+  var p = ocrQueue.then(job, job);
+  ocrQueue = p.then(function(){}, function(){});
+  return p;
+}
+function ocrResetParams(worker){
+  if (!worker) return Promise.resolve();
+  return worker.setParameters({ tessedit_pageseg_mode: '3', preserve_interword_spaces: '1', tessedit_char_whitelist: '' }).catch(function(){});
 }
 function makeRegionCanvas(dataUrl, rx, ry, rw, rh, scale, pad){
   return loadImgFromDataUrl(dataUrl).then(function(img){
@@ -2113,25 +2124,31 @@ function detectBlueSectionBands(canvas){
       }
     }
     return total > 0 && (blue / total) >= 0.12;
-  }).slice(0, 6);
+  }).slice(0, 8);
 }
-function readSectionLetters(dataUrl){
-  return loadImgFromDataUrl(dataUrl).then(function(img){
-    var c = document.createElement('canvas'); c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
-    var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+function readSectionLetters(srcOrUrl){
+  var srcP = (srcOrUrl && srcOrUrl.getContext)
+    ? Promise.resolve(srcOrUrl)
+    : loadImgFromDataUrl(srcOrUrl).then(function(img){
+        var c = document.createElement('canvas'); c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
+        var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+        return c;
+      });
+  return srcP.then(function(c){
     var bands = detectBlueSectionBands(c);
     if (!bands.length) return [];
-    return getSectionWorker().then(function(sw){
+    return getOcrWorker().then(function(sw){
       var letters = [];
       var chain = Promise.resolve();
       bands.forEach(function(b){
         chain = chain.then(function(){
+          if (letters.length >= 8) return null;   /* 상한 8개(A~H) — 더 읽을 글자가 없으면 중단 */
           var pad = 6, sc = 3;
           var bw = b.x1 - b.x0 + pad * 2, bh = b.y1 - b.y0 + pad * 2;
           var cc = document.createElement('canvas'); cc.width = bw * sc; cc.height = bh * sc;
           var cx = cc.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cc.width, cc.height);
           cx.drawImage(c, b.x0 - pad, b.y0 - pad, bw, bh, 0, 0, cc.width, cc.height);
-          return sw.recognize(cc).then(function(r){
+          return ocrRun(sw, cc, '10').then(function(r){   /* psm 10 · 화이트리스트 없음 — kor+eng 워커로 박스 글자를 가장 잘 읽음(검증) */
             var t = String((r.data && r.data.text) || '').replace(/[^A-Ha-h]/g, '').toUpperCase();
             if (t && letters.indexOf(t.charAt(0)) < 0) letters.push(t.charAt(0));
           });
@@ -2148,24 +2165,10 @@ function readSectionLetters(dataUrl){
      찬송가 번호·Key/BPM 줄과 우상단 작사/작곡/사보 블록은 따로 확대해 읽는다.
    Pass 2 (색 정리·테두리): max(R,G,B) 그레이스케일로 파란 섹션 박스·색펜/형광펜 표시를
      흰 바탕으로 날려 검은 인쇄 글자만 남기고, 어두운 카메라 테두리는 자동으로 잘라 낸다.
-   Pass 3 (코드·키): 오선 바로 위의 코드 줄만 모아 eng 워커로 따로 읽어 코드 추출을 보강한다.
+   Pass 3 (코드·키): 오선 바로 위의 코드 줄만 모아 단일 kor+eng 워커로 따로 읽어 코드 추출을 보강한다.
    ※ 모든 인식은 기존처럼 Tesseract.js(무료·기기 안 CDN 로드)로만 하고, 유료 API는 쓰지 않는다.
    ※ 읽지 못한 값은 지어내지 않는다(비어 있으면 '직접 확인 필요'). */
-/* 머리말(제목·메타) 전용 kor+eng 워커 — 본문 자동 분할(PSM 3) 워커는 파라미터를 건드리지 않고 그대로 쓴다. */
-function getHeaderWorker(){
-  if (headerWorkerPromise) return headerWorkerPromise;
-  headerWorkerPromise = loadTesseractLib().then(function(T){
-    return T.createWorker('kor+eng', 1, { logger: function(){} });
-  }).catch(function(err){ headerWorkerPromise = null; throw err; });
-  return headerWorkerPromise;
-}
-function getChordWorker(){
-  if (chordWorkerPromise) return chordWorkerPromise;
-  chordWorkerPromise = loadTesseractLib().then(function(T){
-    return T.createWorker('eng', 1, { logger: function(){} });
-  }).catch(function(err){ chordWorkerPromise = null; throw err; });
-  return chordWorkerPromise;
-}
+/* v2.0.1 — 머리말·코드·섹션 모두 getOcrWorker() 한 개(kor+eng)를 공유한다(별도 워커 없음). */
 function sheetOcrLoadCanvas(dataUrl, maxSide){
   return loadImgFromDataUrl(dataUrl).then(function(img){
     var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
@@ -2498,60 +2501,92 @@ function sheetOcrSetParams(w, psm, extra){
   if (extra) Object.keys(extra).forEach(function(k){ p[k] = extra[k]; });
   return w.setParameters(p);
 }
+/* v2.0.1 — 조기 종료·중복 패스 축소 + 단일 워커.
+   · 제목: 1차(Otsu) 결과가 제목답고 confidence>=80 이면 나머지 3종 전처리 생략.
+   · 머리말/작사·작곡 블록: 1차 결과가 confidence>=78 이거나 키·BPM·박자를 이미 찾았으면 나머지 생략.
+   · 전체 1600px 패스: 제목+키/BPM 등 핵심을 확보했으면 생략, 필요할 때만 최대변 1024px.
+   · 오선 위 코드 스트립: 1차에서 코드를 찾으면 2차(Otsu) 생략.
+   · 섹션 박스(A~H): 상한 8개, 같은 워커로 PSM 10 으로 읽고 끝나면 기본값 복원. */
+function sheetOcrTitleOk(r){
+  var t = sheetOcrText(r);
+  var conf = (r && r.data && typeof r.data.confidence === 'number') ? r.data.confidence : 0;
+  if (conf < 80) return false;
+  if (parseTitleFromOcr(t)) return true;                       /* 한글 제목 */
+  var han = (t.match(/[가-힣]/g) || []).length, lat = (t.match(/[A-Za-z]/g) || []).length;
+  return han === 0 && lat >= 3 && !isTitleNoiseLine(t);         /* 영문 제목 */
+}
+function sheetOcrHeaderCore(t){
+  t = String(t || '');
+  return !!(parseKeyFromText(t) && parseBpmFromText(t) && parseMeterFromText(t));
+}
 function runSheetOcr(dataUrl, onProgress){
   var prog = function(s){ try { if (onProgress) onProgress(s); } catch(e){} };
   var parts = { full: '', top: '', meta: '', bodyEng: '', hdrRaw: '', sections: [] };
-  prog('제목·정보 영역 보정 중…');
+  var curStage = '';
+  function setStage(s){ if (s !== curStage){ curStage = s; prog(s); } }
+  var stat = { titlePasses: 0, metaBlocksRead: 0, creditPasses: 0, fullRun: false, fullMaxSide: 0, chordPasses: 0 };
+  window.__lastSheetOcrSkipped = stat;
+  setStage('엔진 준비 중…');
   return sheetOcrLoadCanvas(dataUrl, 1600).then(function(src){
     var rect = sheetOcrTrimRect(src);
     var gray = sheetOcrGrayCanvas(src, rect, 'max');   // 색 표시 제거 — 검은 인쇄 글자용
     var luma = sheetOcrGrayCanvas(src, rect, 'luma');  // 파란 코드 유지 — 본문·코드용
     var lay = sheetOcrAnalyzeLayout(gray);
-    var curStage = '제목·정보 영역 보정 중…';
-    function setStage(s){ if (s !== curStage){ curStage = s; prog(s); } }
     window.__lastSheetOcrLayout = { W: lay.W, H: lay.H, staffCount: lay.staff.length, headerEnd: lay.headerEnd, bands: lay.bands.length, metaBlocks: lay.metaBlocks.length, titleRect: lay.titleRect, creditRect: lay.creditRect, chordBands: lay.chordBands.length };
-    /* Pass 1 — 머리말(제목·메타) 전용 워커로 순서대로 */
-    return getHeaderWorker().then(function(hw){
+    return getOcrWorker().then(function(worker){
       var topLines = [], hdrLines = [], chain = Promise.resolve();
       function addHeader(t){ t = String(t || '').trim(); if (t){ topLines.push(t); hdrLines.push(t); } }
-      /* Pass 1-A — 제목: 대비 강조 + (Otsu 이진화 / 그레이 / 언샤프 그레이 / Sauvola 적응 이진화) 4종을 각각 읽어
-         가장 많이 나온 글자(다수결, 동률이면 신뢰도)를 채택. 한 가지 전처리만으로는 획 하나(하↔아)가 흔들릴 때 대비. */
+      function hdrText(){ return topLines.join('\n'); }
+      /* Pass 1-A — 제목: Otsu 1차 → 충분하면 즉시 종료, 부족할 때만 그레이·언샤프·Sauvola 추가(다수결) */
       if (lay.titleRect){
         chain = chain.then(function(){
+          setStage('제목 읽는 중…');
           var tr = lay.titleRect;
           var crop = sheetOcrSub(gray, tr.x0 - 5, tr.y0 - 3, tr.x1 + 6, tr.y1 + 4);
           var f = Math.max(1.2, Math.min(4, 80 / Math.max(1, tr.h)));
           if (crop.width * f > 1500) f = 1500 / crop.width;
-          var base0 = sheetOcrStretch(sheetOcrClone(crop), 2, 98);
+          var cands = [];
+          function runTitle(img){
+            stat.titlePasses++;
+            return ocrRun(worker, img, '7').then(function(r){
+              cands.push({ text: sheetOcrText(r), conf: (r.data && r.data.confidence) || 0 });
+              return r;
+            });
+          }
           var vO = sheetOcrScalePad(sheetOcrOtsu(sheetOcrStretch(sheetOcrClone(crop), 2, 98)), f, 24);
-          var vR = sheetOcrScalePad(base0, f, 24);
-          var vU = sheetOcrScalePad(sheetOcrUnsharp(sheetOcrStretch(sheetOcrClone(crop), 2, 98), 0.5), f, 24);
-          var vS = sheetOcrScalePad(sheetOcrSauvola(sheetOcrStretch(sheetOcrClone(crop), 2, 98), 0.2), f, 24);
-          var imgs = [vO, vR, vU, vS], cands = [], tchain = Promise.resolve();
-          imgs.forEach(function(img){
-            tchain = tchain.then(function(){
-              return sheetOcrSetParams(hw, '7').then(function(){ return hw.recognize(img); }).then(function(r){
-                cands.push({ text: sheetOcrText(r), conf: (r.data && r.data.confidence) || 0 });
+          return runTitle(vO).then(function(r0){
+            if (sheetOcrTitleOk(r0)) return null;
+            var vR = sheetOcrScalePad(sheetOcrStretch(sheetOcrClone(crop), 2, 98), f, 24);
+            return runTitle(vR).then(function(r1){
+              if (sheetOcrTitleOk(r1)) return null;
+              var vU = sheetOcrScalePad(sheetOcrUnsharp(sheetOcrStretch(sheetOcrClone(crop), 2, 98), 0.5), f, 24);
+              return runTitle(vU).then(function(r2){
+                if (sheetOcrTitleOk(r2)) return null;
+                var vS = sheetOcrScalePad(sheetOcrSauvola(sheetOcrStretch(sheetOcrClone(crop), 2, 98), 0.2), f, 24);
+                return runTitle(vS).then(function(){ return null; });
               });
             });
-          });
-          return tchain.then(function(){
+          }).then(function(){
             window.__lastSheetOcrDebug = { titleCands: cands, f: f, cropW: crop.width, cropH: crop.height };
-            return sheetOcrVote(cands);
-          }).then(function(t){ if (t){ topLines.unshift(t); hdrLines.unshift(t); } });
+            var t = sheetOcrVote(cands);
+            if (t){ topLines.unshift(t); hdrLines.unshift(t); }
+          });
         });
       }
       /* Pass 1-B — 머리말의 나머지 글자 덩어리(찬송가 번호·Key/BPM/악보 정보) */
       if (lay.metaBlocks && lay.metaBlocks.length){
         chain = chain.then(function(){
+          setStage('키·BPM 읽는 중…');
           var mchain = Promise.resolve();
           lay.metaBlocks.slice(0, 8).forEach(function(bl){
             mchain = mchain.then(function(){
+              if (stat.metaBlocksRead > 0 && sheetOcrHeaderCore(hdrText())) return null;  /* 키·BPM·박자를 다 찾았으면 나머지 덩어리 생략 */
+              stat.metaBlocksRead++;
               var crop = sheetOcrSub(gray, bl.x0 - 4, bl.y0 - 3, bl.x1 + 5, bl.y1 + 4);
               var f = Math.max(1.2, Math.min(3.2, 68 / Math.max(1, bl.h)));
               if (crop.width * f > 1600) f = 1600 / crop.width;
               var v = sheetOcrScalePad(sheetOcrOtsu(sheetOcrStretch(sheetOcrClone(crop), 2, 98)), f, 20);
-              return sheetOcrSetParams(hw, '7').then(function(){ return hw.recognize(v); }).then(function(r){
+              return ocrRun(worker, v, '7').then(function(r){
                 var t = sheetOcrText(r); if (t) addHeader(t);
               });
             });
@@ -2559,42 +2594,52 @@ function runSheetOcr(dataUrl, onProgress){
           return mchain;
         });
       }
-      /* 우상단 작사/작곡/사보 블록 — 그레이·Otsu·Sauvola 3종을 줄 단위 다수결(그레이 가중 2)로 합침 */
+      /* 우상단 작사/작곡/사보 블록 — 1차(그레이) 먼저, confidence>=78 또는 키·BPM·박자 확보 시 나머지 2종 생략 */
       if (lay.creditRect){
         chain = chain.then(function(){
+          if (sheetOcrHeaderCore(hdrText())) return null;   /* 키·BPM·박자를 이미 찾았으면 이 블록 생략 */
+          setStage('키·BPM 읽는 중…');
           var cr = lay.creditRect;
           var crop = sheetOcrSub(gray, cr.x0 - 3, cr.y0 - 2, cr.x1 + 4, cr.y1 + 3);
           var f = Math.max(1.5, Math.min(4, 180 / Math.max(1, cr.h)));
           if (crop.width * f > 1500) f = 1500 / crop.width;
-          var vR = sheetOcrScalePad(sheetOcrStretch(sheetOcrClone(crop), 2, 98), f, 24);
-          var vO = sheetOcrScalePad(sheetOcrOtsu(sheetOcrStretch(sheetOcrClone(crop), 2, 98)), f, 24);
-          var vS = sheetOcrScalePad(sheetOcrSauvola(sheetOcrStretch(sheetOcrClone(crop), 2, 98), 0.2), f, 24);
-          var imgs = [vR, vO, vS], weights = [2, 1, 1], got = [], cchain = Promise.resolve();
-          imgs.forEach(function(img, idx){
-            cchain = cchain.then(function(){
-              return sheetOcrSetParams(hw, '6').then(function(){ return hw.recognize(img); }).then(function(r){
-                got.push({ text: sheetOcrText(r), conf: (r.data && r.data.confidence) || 0, weight: weights[idx], idx: idx });
-              });
+          var got = [];
+          function runCredit(img, weight, idx){
+            stat.creditPasses++;
+            return ocrRun(worker, img, '6').then(function(r){
+              got.push({ text: sheetOcrText(r), conf: (r.data && r.data.confidence) || 0, weight: weight, idx: idx });
+              return r;
             });
+          }
+          var vR = sheetOcrScalePad(sheetOcrStretch(sheetOcrClone(crop), 2, 98), f, 24);
+          return runCredit(vR, 2, 0).then(function(r1){
+            if (((r1.data && r1.data.confidence) || 0) >= 78) return null;
+            var vO = sheetOcrScalePad(sheetOcrOtsu(sheetOcrStretch(sheetOcrClone(crop), 2, 98)), f, 24);
+            return runCredit(vO, 1, 1).then(function(r2){
+              if (((r2.data && r2.data.confidence) || 0) >= 78) return null;
+              var vS = sheetOcrScalePad(sheetOcrSauvola(sheetOcrStretch(sheetOcrClone(crop), 2, 98), 0.2), f, 24);
+              return runCredit(vS, 1, 2).then(function(){ return null; });
+            });
+          }).then(function(){
+            parts.meta = (got.length === 1 ? String(got[0].text || '').trim() : sheetOcrLineVote(got)) || '';
           });
-          return cchain.then(function(){ return sheetOcrLineVote(got) || ''; }).then(function(t){ parts.meta = t; });
         });
       }
-      return chain.then(function(){ parts.top = topLines.join('\n'); parts.hdrRaw = hdrLines.join('\n'); });
-    }).then(function(){
-      /* 본문 전체 — 파라미터를 건드리지 않은 기본 워커(자동 페이지 분할 유지). 1600px 기준으로 재조정 */
-      setStage('글자 인식 중…');
-      return getOcrWorker().then(function(worker){
-        var sc = 1600 / Math.max(1, Math.max(luma.width, luma.height));
+      /* Pass 2 — 전체 본문. 머리말에서 제목+키/BPM 등 핵심을 확보했으면 생략, 필요할 때만 최대변 1024px. */
+      return chain.then(function(){ parts.top = topLines.join('\n'); parts.hdrRaw = hdrLines.join('\n'); }).then(function(){
+        var hdrAll = parts.top + '\n' + parts.meta;
+        var core = !!(parseTitleFromOcr(parts.top) && (parseKeyFromText(hdrAll) || parseBpmFromText(hdrAll)));
+        if (core) return null;
+        setStage('악보 글자 확인 중…');
+        stat.fullRun = true; stat.fullMaxSide = 1024;
+        var sc = 1024 / Math.max(1, Math.max(luma.width, luma.height));
         if (sc > 2) sc = 2;
         var fullC = Math.abs(sc - 1) > 0.02 ? sheetOcrScalePad(luma, sc, 0) : luma;
-        return worker.recognize(fullC).then(function(r){ parts.full = sheetOcrText(r); });
-      });
-    }).then(function(){
-      /* Pass 3 — 오선 위 코드 줄만 모아 eng 워커로 별도 인식 */
-      if (!lay.chordBands || !lay.chordBands.length) return null;
-      setStage('악보 코드·키 확인 중…');
-      return getChordWorker().then(function(cw){
+        return ocrRun(worker, fullC, '3').then(function(r){ parts.full = sheetOcrText(r); });
+      }).then(function(){
+        /* Pass 3 — 오선 위 코드 줄만 모아 별도 인식. 1차(그레이)에서 코드를 찾으면 2차(Otsu) 생략 */
+        if (!lay.chordBands || !lay.chordBands.length) return null;
+        setStage('악보 코드 확인 중…');
         var strips = lay.chordBands.map(function(cb){
           var crop = sheetOcrSub(luma, cb.x0, cb.y0, cb.x1, cb.y1);
           var f = Math.min(3, 1400 / Math.max(1, crop.width));
@@ -2607,17 +2652,24 @@ function runSheetOcr(dataUrl, onProgress){
         var sx = stack.getContext('2d'); sx.fillStyle = '#ffffff'; sx.fillRect(0, 0, stack.width, stack.height);
         var oy = pad; strips.forEach(function(s){ sx.drawImage(s, pad, oy); oy += s.height + gap; });
         var stackR = sheetOcrStretch(sheetOcrClone(stack), 2, 98);
-        var stackO = sheetOcrOtsu(sheetOcrStretch(sheetOcrClone(stack), 2, 98));
-        return sheetOcrSetParams(cw, '6').then(function(){ return cw.recognize(stackR); }).then(function(r1){
-          return sheetOcrSetParams(cw, '6').then(function(){ return cw.recognize(stackO); }).then(function(r2){
-            var t1 = sheetOcrText(r1), t2 = sheetOcrText(r2);
+        stat.chordPasses++;
+        return ocrRun(worker, stackR, '6').then(function(r1){
+          var t1 = sheetOcrText(r1);
+          if (sheetOcrChordTextScore(t1) > 0) return t1;    /* 코드를 찾았으면 2차(Otsu) 생략 */
+          var stackO = sheetOcrOtsu(sheetOcrStretch(sheetOcrClone(stack), 2, 98));
+          stat.chordPasses++;
+          return ocrRun(worker, stackO, '6').then(function(r2){
+            var t2 = sheetOcrText(r2);
             return sheetOcrChordTextScore(t2) > sheetOcrChordTextScore(t1) ? t2 : t1;
           });
         }).then(function(t){ parts.bodyEng = t || ''; });
-      });
-    }).then(function(){
-      return readSectionLetters(dataUrl).then(function(letters){ parts.sections = letters || []; }, function(){});
-    }).then(function(){ return parts; });
+      }).then(function(){
+        setStage('구성 확인 중…');
+        return readSectionLetters(dataUrl).then(function(letters){ parts.sections = letters || []; }, function(){});
+      }).then(function(){
+        return ocrResetParams(worker);   /* 워커 파라미터 기본값(PSM 3·화이트리스트 없음) 복원 */
+      }).then(function(){ return parts; });
+    });
   });
 }
 
