@@ -1,0 +1,23 @@
+{
+  "name": "통독·기도 다이어리",
+  "short_name": "통독기도",
+  "description": "성경 66권 1,189장 만년형 통독표, 중보기도와 응답 기록, 진도 통계. 100% 오프라인, 광고 없음, 기록은 기기 안에만 저장됩니다.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f6f3ec",
+  "theme_color": "#2d4a7c",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": ["books", "lifestyle", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

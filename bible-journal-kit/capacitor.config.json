@@ -1,0 +1,16 @@
+{
+  "appId": "com.parkyunjae.biblejournal",
+  "appName": "통독·기도 다이어리",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "loggingBehavior": "none",
+  "backgroundColor": "#f6f3ec",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

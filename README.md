@@ -162,6 +162,23 @@
 - 검수: `python3 nextgen-diary-kit/tools/test-nextgen-app.py` · `review-independent.py` · `documents/weekly-apps/2026-12-24-nextgen-diary/verify_deliverables.py --live`
 - 그래픽: `python3 nextgen-diary-kit/tools/render-assets.py`, `render-promo.py`, `make-manual-pdf.py`
 
+## 2026-12-25 추가 — 통독·기도 다이어리 v1.0.0 (만년형 성경일독·기도수첩, 교회 다이어리 패밀리 5호)
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/bible-journal/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/bible-journal-v1.0.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/bible-journal/privacy.html |
+| 웹앱 소스 | `bible-journal/` |
+| 빌드 키트 | `bible-journal-kit/` (Capacitor · 아이콘 · splash · 검수/홍보 도구) |
+
+- 패키지 `com.parkyunjae.biblejournal`, **v1.0.0(versionCode 1)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서).
+- 4개 탭 + 설정: **오늘**(오늘 읽을 말씀 N장 원터치 체크·이어서 읽기·연속 통독일·진행 중 중보기도) · **통독표**(성경 66권 1,189장 = 구약 39권 929장 + 신약 27권 260장, 책별 진도·장 번호 그리드·검색·구약/신약·안 읽은 책만·회독) · **기도**(중보기도 — 대상·분류 7종·메모·시작일·상태 기도중/응답됨/보류, 응답 기록 타임라인, 필터·검색) · **통계**(전체·구약·신약 진도, 최근 7일·월별 읽은 장, 분류별 응답률, 읽기 목표 3·4·5장/직접 → 완독 예정일) · **설정**(테마 3종·회독 관리·JSON 백업/복원·공유 4종·예시 데이터·초기화·방침).
+- **공유하기 4종**(오늘 진도·중보기도·응답 기록·전체 요약, Android `Intent.ACTION_SEND` 브릿지 `BibleBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백 → 선택 시트), **JSON 백업 저장** `BibleBridge.saveBackup`(MediaStore Downloads).
+- 100% 오프라인, `localStorage` 자동 저장, 라이트(미색 페이퍼·딥 인디고 `#2d4a7c`)/다크 테마, 산세리프 현대 디자인, 성경 본문 미수록(책 이름·약어·장 수만), `allowBackup=false`. 원스토어 등록·뮤즈 전달·미니앱 스토어 제출은 사용자 최종 허락 대기.
+- 검수: `python3 bible-journal-kit/tools/test-bible-journal-app.py` · `review-independent.py`
+- 그래픽: `python3 bible-journal-kit/tools/render-assets.py`, `render-promo.py`, `make-manual-pdf.py`
+
 ## 폴더
 
 ```
@@ -182,9 +199,11 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ worship-team-kit/        찬양팀 다이어리 안드로이드 빌드 키트·검수/홍보 도구
 ├─ nextgen-diary/           다음세대 다이어리 · 주일학교 교사 앱 (index.html, manifest.json, sw.js, privacy.html, icons/)
 ├─ nextgen-diary-kit/       다음세대 다이어리 안드로이드 빌드 키트·검수/홍보 도구
+├─ bible-journal/           통독·기도 다이어리 · 만년형 성경일독·기도수첩 (index.html, manifest.json, sw.js, privacy.html, icons/)
+├─ bible-journal-kit/       통독·기도 다이어리 안드로이드 빌드 키트·검수/홍보 도구
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
-├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh (Actions 가 실행하는 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh · build-bible-journal-apk.sh (Actions 가 실행하는 빌드)
 ├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서
