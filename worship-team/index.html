@@ -149,7 +149,7 @@ a.sv-btn{text-decoration:none}
 <input type="file" id="reCamInput" accept="image/*" capture="environment" hidden>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>(function(){'use strict';var K='wt.', VERSION='2.1.6';
+<script>(function(){'use strict';var K='wt.', VERSION='2.1.7';
 var MODES={
 church:{id:'church',label:'교회',leaderLabel:'인도',leaderMeta:'인도 ',leaderShare:'인도: ',kinds:['주일 1부','주일 2부','수요 예배','금요 기도회','특별 집회','청년부 예배'],defaultKind:'주일 2부',types:['찬양','기도','봉독','봉헌','말씀','축도','광고','기타'],defaultType:'기도',songType:'찬양',countWord:'찬양',kindLabel:'예배 구분',nextWord:'예배',itemAddLabel:'＋ 기도·말씀 등 추가',itemTitlePlaceholder:'예: 대표 기도',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 송년 감사예배'},
 band:{id:'band',label:'일반 밴드',leaderLabel:'리더',leaderMeta:'리더 ',leaderShare:'리더: ',kinds:['합주','공연','버스킹','정기 연주','기타'],defaultKind:'합주',types:['곡','멘트','휴식','튜닝','공지','기타'],defaultType:'멘트',songType:'곡',countWord:'곡',kindLabel:'구분',nextWord:'일정',itemAddLabel:'＋ 멘트·휴식 등 추가',itemTitlePlaceholder:'예: 오프닝 멘트',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 가을 정기 공연'}
@@ -1523,10 +1523,11 @@ function uploadSheetToTeam(songId,opts,prev){
     return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(teamId,'scoreSheets',songId,docData); }),PUSH_TIMEOUT_MS).then(function(){
       putSheetLocal(trec);
       try{var nid=uid('nt');var ntf={id:nid,kind:'sheet',songId:songId,songTitle:title,version:tver,actorUid:uid,actorName:myName,createdAt:now};withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(teamId,'notifications',nid,ntf); }),PUSH_TIMEOUT_MS).then(function(){},function(){});}catch(e){}
+      clearPushErr();
       teamRuntime.lastSyncAt=Date.now();refreshTeamUI();
       return trec;
-    },function(){return markPending();});
-  },function(){return markPending();}).then(function(r){if(r&&r.scope==='local-pending')refreshTeamUI();return r;});
+    },function(err){ notePushErr(err); return markPending(); });
+  },function(err){ notePushErr(err); return markPending(); }).then(function(r){if(r&&r.scope==='local-pending')refreshTeamUI();return r;});
 }
 function commitSheet(songId,opts){
   opts=opts||{};
@@ -1596,7 +1597,7 @@ var team=null;
 var OPERATOR_PROJECT_ID='worship-team-diary';
 var CUSTOM_APP_NAME='customTeam';
 var customCloudCfg=null; /* 내 무료 Firebase 설정 — localStorage wt.customCloud 에만 저장 */
-var teamRuntime={unsubs:[],members:[],synced:{services:{},songs:{},notices:{}},initialDone:{services:false,songs:false,notices:false},lastSyncAt:0,pendingPush:{},pushTimers:{},closing:false,noticesBlocked:false,tombstones:{services:{},songs:{},notices:{},scoreSheets:{}},sheetUploading:false,sheetRetryT:null,pushInflight:{services:0,songs:0,notices:0},pushSkip:{services:{},songs:{},notices:{}},pushNextT:{},pushPriority:{}};
+var teamRuntime={unsubs:[],members:[],synced:{services:{},songs:{},notices:{}},initialDone:{services:false,songs:false,notices:false},lastSyncAt:0,pendingPush:{},pushTimers:{},closing:false,noticesBlocked:false,tombstones:{services:{},songs:{},notices:{},scoreSheets:{}},sheetUploading:false,sheetRetryT:null,pushInflight:{services:0,songs:0,notices:0},pushSkip:{services:{},songs:{},notices:{}},pushNextT:{},pushPriority:{},lastErrCode:'',remoteCreatedBy:{services:{},songs:{},notices:{}}};
 var seenTeamNotifIds={};
 var INVITE_ALPHABET='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 var TOMB_COLS=['services','songs','notices','scoreSheets'];
@@ -1664,6 +1665,32 @@ function withTimeout(p,ms){
     Promise.resolve(p).then(function(v){ if(done)return; done=true; clearTimeout(t); resolve(v); },function(e){ if(done)return; done=true; clearTimeout(t); reject(e); });
   });
 }
+/* v2.1.7 — 실패 사유 코드를 짧게(permission-denied · timeout · unavailable · invalid-argument …) 남겨 화면에 한 줄로 보여 준다 */
+function pushErrCode(err){
+  var c='';
+  try{ c=String((err&&(err.code||err.message))||'unknown'); }catch(e){ c='unknown'; }
+  if(c.indexOf('/')>=0)c=c.split('/').pop();
+  c=c.replace(/\s+/g,' ').trim().slice(0,40);
+  return c||'unknown';
+}
+function notePushErr(err){ teamRuntime.lastErrCode=pushErrCode(err); }
+function clearPushErr(){ if(teamRuntime.lastErrCode)teamRuntime.lastErrCode=''; }
+/* v2.1.7 — 서버에서 마지막으로 받은 createdBy 기억(규칙: update 는 createdBy == 기존 문서의 createdBy)
+   예전 업로드와 PC uid 가 달라 생기는 createdBy 불일치 403 을 막는다 */
+function remoteCreatedByOf(col,id){
+  var m=teamRuntime.remoteCreatedBy&&teamRuntime.remoteCreatedBy[col];
+  if(!m||!Object.prototype.hasOwnProperty.call(m,id))return null;
+  return String(m[id]==null?'':m[id]);
+}
+function setRemoteCreatedBy(col,id,v){
+  if(!teamRuntime.remoteCreatedBy)teamRuntime.remoteCreatedBy={services:{},songs:{},notices:{}};
+  if(!teamRuntime.remoteCreatedBy[col])teamRuntime.remoteCreatedBy[col]={};
+  teamRuntime.remoteCreatedBy[col][id]=String(v==null?'':v);
+}
+function dropRemoteCreatedBy(col,id){
+  var m=teamRuntime.remoteCreatedBy&&teamRuntime.remoteCreatedBy[col];
+  if(m&&Object.prototype.hasOwnProperty.call(m,id))delete m[id];
+}
 /* v2.1.6 — stampLocalChanges 내용 비교용: 기록에 시각이 없어도 normRemote 기본값(Date.now)에 흔들리지 않게 고정값으로 채워 비교한다 */
 function syncCompareKey(col,rec){
   var c={}; if(rec&&typeof rec==='object')Object.keys(rec).forEach(function(k){ c[k]=rec[k]; });
@@ -1720,11 +1747,44 @@ function normRemote(col,data){
   }
   return null;
 }
+function clipPushStr(v,n){ return String(v==null?'':v).slice(0,n); }
+/* v2.1.7 — firestore.rules 가 요구하는 필수 타입·길이를 putDoc 직전에 100% 보장한다.
+   · 모든 필수 문자열 필드는 undefined/null 을 '' 로 강제
+   · 길이 상한(title 200 · artist 120 · chords 8000 · memo 2000 · link 500 · leader 60 · notes 2000 · 이름 20)
+   · updatedAt 은 number · items 는 list(≤100)
+   · createdBy 는 서버에서 마지막으로 받은 값(teamRuntime.remoteCreatedBy[col][id])을 우선 유지,
+     서버에 없던 새 문서면 team.uid(create 규칙) — updatedBy 는 항상 team.uid, updatedByName 은 내 이름(≤20) */
 function stripForPush(col,rec){
+  rec=rec||{};
+  var teamUid=String((team&&team.uid)||'');
+  var myName=clipPushStr(myTeamName(),20);
+  var id=String(rec.id==null?'':rec.id);
+  var rc=remoteCreatedByOf(col,id);
+  var createdBy=(rc!==null)?rc:(teamUid||String(rec.createdBy||''));
+  var createdByName=clipPushStr(rec.createdByName,20)||myName;
+  var updatedBy=teamUid||String(rec.updatedBy||'');
+  var updatedByName=myName||clipPushStr(rec.updatedByName,20);
+  var now=Date.now();
   if(col==='notices'){
-    return {id:rec.id,title:String(rec.title||'').slice(0,80),body:String(rec.body||'').slice(0,2000),author:String(rec.author||'').slice(0,20),pinned:!!rec.pinned,
-      createdAt:String(rec.createdAt||''),updatedAt:String(rec.updatedAt||''),createdBy:rec.createdBy||'',createdByName:rec.createdByName||'',updatedBy:rec.updatedBy||'',updatedByName:rec.updatedByName||'',
-      updatedAtMs:toInt(rec.updatedAtMs,Date.now()),createdAtMs:toInt(rec.createdAtMs,Date.parse(rec.createdAt)||Date.now())};
+    return {id:id,title:clipPushStr(rec.title,80),body:clipPushStr(rec.body,2000),author:clipPushStr(rec.author,20),pinned:!!rec.pinned,
+      createdAt:String(rec.createdAt||''),updatedAt:String(rec.updatedAt||''),createdBy:createdBy,createdByName:clipPushStr(rec.createdByName,20),updatedBy:updatedBy,updatedByName:updatedByName,
+      updatedAtMs:toInt(rec.updatedAtMs,now),createdAtMs:toInt(rec.createdAtMs,Date.parse(rec.createdAt)||now)};
+  }
+  if(col==='songs'){
+    var so={id:id,title:clipPushStr(rec.title,200),artist:clipPushStr(rec.artist,120),origKey:clipPushStr(rec.origKey,40),perfKey:clipPushStr(rec.perfKey,40),
+      bpm:toInt(rec.bpm,0),meter:clipPushStr(rec.meter,20)||'4/4',chords:clipPushStr(rec.chords,8000),memo:clipPushStr(rec.memo,2000),link:clipPushStr(rec.link,500),
+      createdAt:toInt(rec.createdAt,now),updatedAt:toInt(rec.updatedAt,now),
+      createdBy:createdBy,createdByName:createdByName,updatedBy:updatedBy,updatedByName:updatedByName};
+    if(Object.prototype.hasOwnProperty.call(rec,'youtubeUrl'))so.youtubeUrl=safeYoutubeUrl(rec.youtubeUrl);
+    return so;
+  }
+  if(col==='services'){
+    var items=Array.isArray(rec.items)?rec.items.filter(function(x){return x&&typeof x==='object';}).slice(0,100).map(function(it){
+      return {id:String(it.id||''),type:String(it.type||'찬양'),songId:String(it.songId||''),title:String(it.title||''),key:String(it.key||''),bpm:toInt(it.bpm,0),minutes:toInt(it.minutes,0),note:String(it.note||'')};
+    }):[];
+    return {id:id,date:clipPushStr(rec.date,40)||todayKey(),time:clipPushStr(rec.time,20)||'11:00',kind:clipPushStr(rec.kind,40),title:clipPushStr(rec.title,200),leader:clipPushStr(rec.leader,60),notes:clipPushStr(rec.notes,2000),items:items,
+      createdAt:toInt(rec.createdAt,now),updatedAt:toInt(rec.updatedAt,now),
+      createdBy:createdBy,createdByName:createdByName,updatedBy:updatedBy,updatedByName:updatedByName};
   }
   var c={}; Object.keys(rec).forEach(function(k){ if(k!=='rehearsal')c[k]=rec[k]; });
   if(col==='songs'&&Object.prototype.hasOwnProperty.call(c,'youtubeUrl'))c.youtubeUrl=safeYoutubeUrl(c.youtubeUrl);
@@ -1738,6 +1798,7 @@ function onRemoteChanges(col,changes,isInitial){
     teamRuntime.lastSyncAt=Date.now();
     if(ch.type==='removed'){
       delete teamRuntime.synced[col][id];
+      dropRemoteCreatedBy(col,id);
       if(teamRuntime.closing)continue;
       var before=list.length; list=list.filter(function(x){return x.id!==id;});
       if(list.length!==before)changedLocal=true;
@@ -1746,6 +1807,7 @@ function onRemoteChanges(col,changes,isInitial){
     if(!data)continue;
     if(hasTombstone(col,id))continue; /* 이 기기에서 지운 항목은 원격에서 되살리지 않는다 */
     var norm=normRemote(col,data); if(!norm)continue; norm.id=id;
+    if(col==='songs'||col==='services'||col==='notices')setRemoteCreatedBy(col,id,norm.createdBy);
     var cur=null; for(var j=0;j<list.length;j++)if(list[j].id===id)cur=list[j];
     var rStamp=col==='notices'?toInt(norm.updatedAtMs,Date.parse(norm.updatedAt||norm.createdAt||'')||0):toInt(norm.updatedAt,0);
     var cStamp=cur?(col==='notices'?toInt(cur.updatedAtMs,Date.parse(cur.updatedAt||cur.createdAt||'')||0):toInt(cur.updatedAt,0)):-1;
@@ -1865,9 +1927,9 @@ function pushTeamDiff(col,priorityIds,isContinue){
     var dk=col+'/del/'+id; if(pushLockActive(dk))return;
     teamRuntime.pendingPush[dk]=Date.now();
     withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.deleteDoc(team.teamId,col,id); }),PUSH_TIMEOUT_MS).then(function(){
-      delete teamRuntime.pendingPush[dk]; delete teamRuntime.tombstones[col][id]; delete synced[id]; saveTombstones();
+      delete teamRuntime.pendingPush[dk]; delete teamRuntime.tombstones[col][id]; delete synced[id]; dropRemoteCreatedBy(col,id); saveTombstones(); clearPushErr();
       teamRuntime.lastSyncAt=Date.now(); refreshTeamUI();
-    },function(){ delete teamRuntime.pendingPush[dk]; CLOUD.lastError='delete'; refreshTeamUI(); });
+    },function(err){ delete teamRuntime.pendingPush[dk]; CLOUD.lastError='delete'; notePushErr(err); refreshTeamUI(); });
   });
   /* 2) 바뀐 레코드 — 우선순위(방금 수정한 id)는 단독으로 가장 먼저, 나머지는 한 번에 최대 PUSH_BATCH_MAX(5)건 */
   if(!isContinue||!teamRuntime.pushSkip[col])teamPushSkipReset(col);
@@ -1897,15 +1959,29 @@ function pushTeamDiff(col,priorityIds,isContinue){
   batch.forEach(function(item){
     teamRuntime.pendingPush[item.key]=Date.now();
     teamRuntime.pushInflight[col]=(teamRuntime.pushInflight[col]||0)+1;
-    withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(team.teamId,col,item.rec.id,stripForPush(col,item.rec)); }),PUSH_TIMEOUT_MS).then(function(){
+    withTimeout(Promise.resolve().then(function(){
+      var pushRec=stripForPush(col,item.rec);
+      /* v2.1.7 — putDoc 직전 강제 보장: createdBy 는 서버가 마지막으로 준 값 우선, updatedBy 는 항상 team.uid, updatedByName 은 내 이름(≤20) */
+      if(col==='songs'||col==='services'||col==='notices'){
+        var rcb=remoteCreatedByOf(col,item.rec.id);
+        if(rcb!==null)pushRec.createdBy=rcb;
+        pushRec.updatedBy=String((team&&team.uid)||'');
+        pushRec.updatedByName=String(myTeamName()||'').slice(0,20);
+      }
+      return CLOUD.adapter.putDoc(team.teamId,col,item.rec.id,pushRec);
+    }),PUSH_TIMEOUT_MS).then(function(){
       synced[item.rec.id]=item.h; delete teamRuntime.pendingPush[item.key]; delete teamRuntime.pushSkip[col][item.key];
       if(CLOUD.lastError==='push')CLOUD.lastError='';
+      clearPushErr();
+      /* v2.1.7 — 방금 올린 createdBy 기억(서버에 없던 새 문서면 내 uid 로 만들어졌을 것) */
+      if((col==='songs'||col==='services'||col==='notices')&&remoteCreatedByOf(col,item.rec.id)===null)setRemoteCreatedBy(col,item.rec.id,String((team&&team.uid)||''));
       teamRuntime.lastSyncAt=Date.now(); okCount++; refreshTeamUI();
     },function(err){
       delete teamRuntime.pendingPush[item.key];
       teamRuntime.pushSkip[col][item.key]=1;
       if(err&&err.message==='timeout')timeoutCount++;
       CLOUD.lastError='push';
+      notePushErr(err);
       if(col==='notices')teamRuntime.noticesBlocked=true;
       refreshTeamUI();
     }).then(function(){
@@ -1925,8 +2001,8 @@ function flushSheetTombstones(){
     var dk='scoreSheets/del/'+id; if(pushLockActive(dk))return;
     teamRuntime.pendingPush[dk]=Date.now();
     withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.deleteDoc(team.teamId,'scoreSheets',id); }),PUSH_TIMEOUT_MS).then(function(){
-      delete teamRuntime.pendingPush[dk]; delete teamRuntime.tombstones.scoreSheets[id]; saveTombstones(); teamRuntime.lastSyncAt=Date.now(); refreshTeamUI();
-    },function(){ delete teamRuntime.pendingPush[dk]; });
+      delete teamRuntime.pendingPush[dk]; delete teamRuntime.tombstones.scoreSheets[id]; saveTombstones(); clearPushErr(); teamRuntime.lastSyncAt=Date.now(); refreshTeamUI();
+    },function(err){ delete teamRuntime.pendingPush[dk]; notePushErr(err); refreshTeamUI(); });
   });
 }
 function waitTeamInitial(ms){
@@ -1983,6 +2059,8 @@ function teamSyncText(){
   if(pendingN){
     /* v2.1.6 — 마지막 성공 후 10초 이상 지났거나 실패(CLOUD.lastError==='push')면 솔직하게 재시도를 안내한다. 정상일 때 문구는 기존과 100% 동일 */
     var stuck=CLOUD.lastError==='push'||(!!teamRuntime.lastSyncAt&&Date.now()-teamRuntime.lastSyncAt>10000);
+    /* v2.1.7 — 실패 사유 코드(permission-denied · timeout · unavailable · invalid-argument …)를 한 줄에 함께 표시 */
+    if(teamRuntime.lastErrCode)return '전송 대기 중('+pendingN+') · '+teamRuntime.lastErrCode+' · 재시도: ↻';
     if(stuck)return '전송 대기 중('+pendingN+') · 재시도 버튼: ↻';
     return '맞추는 중… ('+pendingN+')';
   }
