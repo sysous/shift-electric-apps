@@ -1,16 +1,23 @@
 package com.parkyunjae.worshipteam;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
+import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
 
+import androidx.activity.result.ActivityResult;
 import androidx.core.content.FileProvider;
 
 import com.getcapacitor.JSArray;
@@ -18,12 +25,15 @@ import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -47,9 +57,176 @@ import java.util.ArrayList;
  *     직접 저장하지 못하므로 네이티브 쪽에서 파일을 만든다). Android 10(Q)+ 는 MediaStore 의
  *     Download 컬렉션에(권한 불필요), 그 이전은 앱 전용 외부 저장소에 쓴다.
  *       (JS) window.Capacitor.Plugins.WorshipBridge.saveBackup({ filename: '...', content: '...' })
+ *
+ *  5) pickGalleryImage — (v2.1.4) 앱 안 「갤러리(앨범)에서 선택」. ACTION_PICK 으로 삼성 갤러리를
+ *     직접 열어(Android 13/14/15 에서 READ_MEDIA_IMAGES 권한 불필요) 고른 사진을 긴 변 1800px·
+ *     JPEG 88 로 리사이즈해 data:image/jpeg;base64,... 로 돌려준다. 취소하면 { cancelled: true }.
+ *       (JS) window.Capacitor.Plugins.WorshipBridge.pickGalleryImage({})
  */
 @CapacitorPlugin(name = "WorshipBridge")
 public class WorshipBridgePlugin extends Plugin {
+
+    private static final int GALLERY_MAX_SIDE = 1800;
+    private static final int GALLERY_JPEG_QUALITY = 88;
+
+    /* ── v2.1.4 — 앱 안 갤러리 선택 (ACTION_PICK → 삼성 갤러리 직접 실행) ─────────── */
+    @PluginMethod
+    public void pickGalleryImage(PluginCall call) {
+        final Activity activity = getActivity();
+        if (activity == null) {
+            call.reject("no activity");
+            return;
+        }
+        try {
+            final Intent pick = new Intent(Intent.ACTION_PICK);
+            pick.setType("image/*");
+            pick.setData(MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+            pick.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            boolean canPick = false;
+            try {
+                canPick = pick.resolveActivity(activity.getPackageManager()) != null;
+            } catch (Throwable ignored) {
+            }
+            if (canPick) {
+                try {
+                    startActivityForResult(call, pick, "galleryPickCallback");
+                    return;
+                } catch (ActivityNotFoundException notFound) {
+                    // 아래 ACTION_GET_CONTENT fallback 으로 넘어간다
+                }
+            }
+            // ACTION_PICK 을 처리할 갤러리 앱이 없는 기기 — 파일 선택기로 대체
+            final Intent alt = new Intent(Intent.ACTION_GET_CONTENT);
+            alt.setType("image/*");
+            alt.addCategory(Intent.CATEGORY_OPENABLE);
+            alt.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivityForResult(call, alt, "galleryPickCallback");
+        } catch (Throwable t) {
+            call.reject("pick failed: " + t.getMessage());
+        }
+    }
+
+    @ActivityCallback
+    private void galleryPickCallback(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        try {
+            if (result == null || result.getResultCode() != Activity.RESULT_OK) {
+                call.resolve(new JSObject().put("cancelled", true));
+                return;
+            }
+            final Intent data = result.getData();
+            final Uri uri = data != null ? data.getData() : null;
+            if (uri == null) {
+                call.resolve(new JSObject().put("cancelled", true));
+                return;
+            }
+            final Context context = getContext();
+            if (context == null) {
+                call.reject("no context");
+                return;
+            }
+            final Activity mainActivity = getActivity();
+            // Bitmap 디코드·리사이즈·Base64 인코딩은 UI 스레드 밖에서 처리한다
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        final JSObject out = readGalleryImage(context, uri);
+                        if (mainActivity != null) {
+                            mainActivity.runOnUiThread(new Runnable() {
+                                @Override public void run() { call.resolve(out); }
+                            });
+                        } else {
+                            call.resolve(out);
+                        }
+                    } catch (final Throwable t) {
+                        if (mainActivity != null) {
+                            mainActivity.runOnUiThread(new Runnable() {
+                                @Override public void run() { call.reject("gallery read failed: " + t.getMessage()); }
+                            });
+                        } else {
+                            call.reject("gallery read failed: " + t.getMessage());
+                        }
+                    }
+                }
+            }, "worship-gallery-pick").start();
+        } catch (Throwable t) {
+            call.reject("gallery read failed: " + t.getMessage());
+        }
+    }
+
+    private static JSObject readGalleryImage(Context context, Uri uri) throws Exception {
+        final ContentResolver cr = context.getContentResolver();
+        final BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        InputStream in1 = cr.openInputStream(uri);
+        if (in1 == null) throw new Exception("stream");
+        try {
+            BitmapFactory.decodeStream(in1, null, bounds);
+        } finally {
+            try { in1.close(); } catch (Throwable ignored) {}
+        }
+        final int srcW = bounds.outWidth, srcH = bounds.outHeight;
+        if (srcW <= 0 || srcH <= 0) throw new Exception("decode bounds");
+
+        // 긴 변이 1800px 을 크게 넘으면 샘플링으로 메모리를 아낀 뒤 정확히 줄인다
+        int sample = 1;
+        while (Math.max(srcW, srcH) / (sample * 2) >= GALLERY_MAX_SIDE) sample *= 2;
+        final BitmapFactory.Options opts = new BitmapFactory.Options();
+        opts.inSampleSize = sample;
+        InputStream in2 = cr.openInputStream(uri);
+        if (in2 == null) throw new Exception("stream");
+        Bitmap bmp;
+        try {
+            bmp = BitmapFactory.decodeStream(in2, null, opts);
+        } finally {
+            try { in2.close(); } catch (Throwable ignored) {}
+        }
+        if (bmp == null) throw new Exception("decode");
+
+        // EXIF 회전 보정 (API 24+)
+        int orientation = ExifInterface.ORIENTATION_NORMAL;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            InputStream in3 = null;
+            try {
+                in3 = cr.openInputStream(uri);
+                if (in3 != null) orientation = new ExifInterface(in3).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+            } catch (Throwable ignored) {
+            } finally {
+                if (in3 != null) { try { in3.close(); } catch (Throwable ignored) {} }
+            }
+        }
+
+        final int w = bmp.getWidth(), h = bmp.getHeight();
+        final float scale = Math.min(1f, (float) GALLERY_MAX_SIDE / (float) Math.max(w, h));
+        final Matrix m = new Matrix();
+        if (orientation == ExifInterface.ORIENTATION_ROTATE_90) m.postRotate(90);
+        else if (orientation == ExifInterface.ORIENTATION_ROTATE_180) m.postRotate(180);
+        else if (orientation == ExifInterface.ORIENTATION_ROTATE_270) m.postRotate(270);
+        else if (orientation == ExifInterface.ORIENTATION_FLIP_HORIZONTAL) m.postScale(-1f, 1f);
+        else if (orientation == ExifInterface.ORIENTATION_FLIP_VERTICAL) m.postScale(1f, -1f);
+        if (scale < 1f) m.postScale(scale, scale);
+
+        Bitmap outBmp;
+        if (!m.isIdentity()) {
+            outBmp = Bitmap.createBitmap(bmp, 0, 0, w, h, m, true);
+            if (outBmp != bmp) bmp.recycle();
+        } else {
+            outBmp = bmp;
+        }
+        final int outW = outBmp.getWidth(), outH = outBmp.getHeight();
+        final ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        final boolean ok = outBmp.compress(Bitmap.CompressFormat.JPEG, GALLERY_JPEG_QUALITY, bos);
+        outBmp.recycle();
+        if (!ok) throw new Exception("compress");
+        final String b64 = Base64.encodeToString(bos.toByteArray(), Base64.NO_WRAP);
+        return new JSObject()
+                .put("cancelled", false)
+                .put("dataUrl", "data:image/jpeg;base64," + b64)
+                .put("mime", "image/jpeg")
+                .put("width", outW)
+                .put("height", outH);
+    }
 
     @PluginMethod
     public void syncWidget(PluginCall call) {
