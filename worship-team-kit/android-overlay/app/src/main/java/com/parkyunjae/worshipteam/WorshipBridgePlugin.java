@@ -78,9 +78,12 @@ public class WorshipBridgePlugin extends Plugin {
             return;
         }
         try {
-            final Intent pick = new Intent(Intent.ACTION_PICK);
-            pick.setType("image/*");
-            pick.setData(MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+            /* v2.1.5 — Android Intent 규격상 setData() 는 mType 을 null 로 지운다.
+               (v2.1.4 는 setType → setData 순서라 type 이 null 이 되어 resolveActivity 가 항상 false,
+                결국 ACTION_GET_CONTENT 파일 선택기로만 빠졌다.)
+               setDataAndType(content URI, "image/*") 로 data·type 을 함께 유지해야 ACTION_PICK 이 삼성 갤러리로 바로 간다. */
+            final Intent pick = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+            pick.setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
             pick.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             boolean canPick = false;
             try {
@@ -92,8 +95,18 @@ public class WorshipBridgePlugin extends Plugin {
                     startActivityForResult(call, pick, "galleryPickCallback");
                     return;
                 } catch (ActivityNotFoundException notFound) {
-                    // 아래 ACTION_GET_CONTENT fallback 으로 넘어간다
+                    // 아래 방어 시도로 넘어간다
                 }
+            }
+            /* v2.1.5 — resolveActivity 가 null 이어도(일부 삼성/Android 13~15 패키지 가시성) type 없이 content:// URI 만 든
+               ACTION_PICK 을 한 번 더 시도한다. 삼성 갤러리(com.sec.android.gallery3d)는 이 형태로도 잘 열린다. */
+            try {
+                final Intent pickDataOnly = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+                pickDataOnly.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivityForResult(call, pickDataOnly, "galleryPickCallback");
+                return;
+            } catch (Throwable ignored2) {
+                // 아래 ACTION_GET_CONTENT fallback 으로 넘어간다
             }
             // ACTION_PICK 을 처리할 갤러리 앱이 없는 기기 — 파일 선택기로 대체
             final Intent alt = new Intent(Intent.ACTION_GET_CONTENT);

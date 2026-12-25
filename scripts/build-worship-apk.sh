@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 콘티 다이어리 (찬양팀 다이어리) — 안드로이드 릴리스 APK 빌드 (v2.1.4) (GitHub Actions / Linux 기준)
+# 콘티 다이어리 (찬양팀 다이어리) — 안드로이드 릴리스 APK 빌드 (v2.1.5) (GitHub Actions / Linux 기준)
 #
 # scripts/build-apk.sh 가 저장소 루트의 `.artifact-target` 값을 보고 이 스크립트로 넘어옵니다.
 # (.artifact-target = worship-team 이면 이 앱을 빌드해 아티팩트 자리에 놓는다)
@@ -12,8 +12,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/worship-team-kit"
 SIGN_KIT="$ROOT/playstore-launch-kit"
 APP_NAME="콘티 다이어리"
-VERSION_NAME="2.1.4"
-VERSION_CODE="12"
+VERSION_NAME="2.1.5"
+VERSION_CODE="13"
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
 if [ -d /usr/lib/jvm ]; then

@@ -7,12 +7,22 @@
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- v2.1.4 — 악보 재업로드 「갤러리(앨범)에서 선택」의 ACTION_PICK 이 Android 11+ 에서도
+    <!-- v2.1.4~2.1.5 — 악보 재업로드 「갤러리(앨범)에서 선택」의 ACTION_PICK 이 Android 11+ 에서도
          삼성 갤러리를 찾을 수 있게 한다. READ_MEDIA_IMAGES 권한은 선언하지 않는다
          (ACTION_PICK 이 고른 사진 1장의 임시 URI 권한을 준다). -->
     <queries>
         <intent>
             <action android:name="android.intent.action.PICK" />
+            <data android:mimeType="image/*" />
+        </intent>
+        <!-- v2.1.5 — ACTION_PICK + content:// URI(setDataAndType) 형태도 Android 11+ 패키지 가시성에 걸리지 않게 -->
+        <intent>
+            <action android:name="android.intent.action.PICK" />
+            <data android:scheme="content" android:mimeType="image/*" />
+        </intent>
+        <!-- v2.1.5 — 갤러리가 없어 파일 선택기로 대체할 때(ACTION_GET_CONTENT)도 보이도록 -->
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
             <data android:mimeType="image/*" />
         </intent>
     </queries>
