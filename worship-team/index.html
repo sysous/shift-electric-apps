@@ -148,7 +148,7 @@ a.sv-btn{text-decoration:none}
 <input type="file" id="reFileInput" accept="image/*" hidden>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>(function(){'use strict';var K='wt.', VERSION='2.1.2';
+<script>(function(){'use strict';var K='wt.', VERSION='2.1.3';
 var MODES={
 church:{id:'church',label:'교회',leaderLabel:'인도',leaderMeta:'인도 ',leaderShare:'인도: ',kinds:['주일 1부','주일 2부','수요 예배','금요 기도회','특별 집회','청년부 예배'],defaultKind:'주일 2부',types:['찬양','기도','봉독','봉헌','말씀','축도','광고','기타'],defaultType:'기도',songType:'찬양',countWord:'찬양',kindLabel:'예배 구분',nextWord:'예배',itemAddLabel:'＋ 기도·말씀 등 추가',itemTitlePlaceholder:'예: 대표 기도',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 송년 감사예배'},
 band:{id:'band',label:'일반 밴드',leaderLabel:'리더',leaderMeta:'리더 ',leaderShare:'리더: ',kinds:['합주','공연','버스킹','정기 연주','기타'],defaultKind:'합주',types:['곡','멘트','휴식','튜닝','공지','기타'],defaultType:'멘트',songType:'곡',countWord:'곡',kindLabel:'구분',nextWord:'일정',itemAddLabel:'＋ 멘트·휴식 등 추가',itemTitlePlaceholder:'예: 오프닝 멘트',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 가을 정기 공연'}
@@ -185,7 +185,34 @@ function normKeyText(s){var v=String(s==null?'':s).trim().replace(/♯/g,'#').re
 function sheetSavedToast(rec,okMsg){if(rec&&rec.scope==='local-pending'){toast('기기에만 저장했어요 — 팀 업로드 실패 · 연결 확인 후 다시 시도해 주세요');}else toast(okMsg||'악보를 저장했어요');}
 function pad(n){return n<10?'0'+n:''+n;}function uid(p){return (p||'x')+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36);}function getRaw(k){try{return localStorage.getItem(K+k);}catch(e){return null;}}function setRaw(k,v){try{localStorage.setItem(K+k,String(v));}catch(e){}}function loadJSON(k,fb){try{var r=getRaw(k);if(r==null)return fb;var v=JSON.parse(r);return v==null?fb:v;}catch(e){return fb;}}function saveJSON(k,v){try{setRaw(k,JSON.stringify(v));}catch(e){toast('저장 공간이 부족해 저장하지 못했어요');}}function dkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}function todayKey(){var n=new Date();return dkey(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12));}function parseDk(dk){var p=String(dk||'').split('-');return new Date(+p[0],(+p[1]||1)-1,(+p[2]||1),12);}function addDays(dk,n){var d=parseDk(dk);d.setDate(d.getDate()+n);return dkey(d);}var WD=['주일','월요일','화요일','수요일','목요일','금요일','토요일'];var WD_S=['주','월','화','수','목','금','토'];function prettyDate(dk){var d=parseDk(dk);return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')';}function shortDate(dk){var d=parseDk(dk);return (d.getMonth()+1)+'.'+d.getDate()+'('+WD_S[d.getDay()]+')';}function dayDiff(dk){return Math.round((parseDk(dk)-parseDk(todayKey()))/86400000);}function ddayText(dk){var n=dayDiff(dk);if(n===0)return '오늘';if(n===1)return '내일';if(n>1)return 'D-'+n;if(n===-1)return '어제';return 'D+'+(-n);}function nowStamp(){var d=new Date();return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes());}/* ── 저장소 ── */
 function getSongs(){var a=loadJSON('songs',[]);return Array.isArray(a)?a:[];}function saveSongs(a){if(typeof team==='object'&&team)stampLocalChanges('songs',a);saveJSON('songs',a);if(typeof teamReady==='function'&&teamReady())scheduleTeamPush('songs');}function getServices(){var a=loadJSON('services',[]);return Array.isArray(a)?a:[];}function saveServices(a){if(typeof team==='object'&&team)stampLocalChanges('services',a);saveJSON('services',a);if(typeof teamReady==='function'&&teamReady())scheduleTeamPush('services');}function getSheets(){return mergedSheets();}function saveSheets(m){saveSheetsMerged(m);}function getSettings(){var s=loadJSON('settings',{});return (s&&typeof s==='object')?s:{theme:'auto'};}function saveSettings(s){saveJSON('settings',s);}function getNotifs(){var a=loadJSON('notifs',[]);return Array.isArray(a)?a:[];}function saveNotifs(a){saveJSON('notifs',a);}function pushNotif(text,kind,opt){var a=getNotifs();var id=(opt&&opt.id)||uid('n');if(opt&&opt.id&&a.some(function(x){return x.id===id;}))return;a.unshift({id:id,text:String(text||''),kind:kind||'info',at:nowStamp(),read:!!(opt&&opt.read)});if(a.length>40)a=a.slice(0,40);saveNotifs(a);if(state.tab!=='alerts'){state.unread=true;}updateTabDot();}function unreadCount(){return getNotifs().filter(function(n){return !n.read;}).length;}function updateTabDot(){var d=$('#tabDotAlerts');if(!d)return;var n=unreadCount();d.textContent=n>99?'99+':String(n);d.classList.toggle('on',state.tab!=='alerts'&&n>0);}/* ── 토스트 · 확인 · 시트 ── */
-var toastT=null;function toast(msg,ms){var el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},ms||1900);}var cfCb=null;function askConfirm(title,msg,yesLabel,onYes){$('#cfT').textContent=title;$('#cfM').textContent=msg;$('#cfYes').textContent=yesLabel||'확인';cfCb=onYes;$('#confirmBack').hidden=false;}function closeConfirm(){cfCb=null;$('#confirmBack').hidden=true;}$('#cfNo').addEventListener('click',closeConfirm);$('#confirmBack').addEventListener('click',function(ev){if(ev.target===$('#confirmBack'))closeConfirm();});$('#cfYes').addEventListener('click',function(){var cb=cfCb;closeConfirm();if(typeof cb==='function')cb();});function sheetOpen(title,bodyHtml,after){$('#sheet').innerHTML='<div class="sheet-h"><h2>'+esc(title)+'</h2><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div><div class="sheet-body">'+bodyHtml+'</div>';$('#sheetBack').hidden=false;$('#sheetBack').scrollTop=0;$('#sheet').scrollTop=0;if(typeof after==='function')after($('#sheet'));}function sheetClose(){$('#sheetBack').hidden=true;$('#sheet').innerHTML='';}/* ── 테마 ── */
+var toastT=null;function toast(msg,ms){var el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},ms||1900);}var cfCb=null;function askConfirm(title,msg,yesLabel,onYes){$('#cfT').textContent=title;$('#cfM').textContent=msg;$('#cfYes').textContent=yesLabel||'확인';cfCb=onYes;$('#confirmBack').hidden=false;}function closeConfirm(){cfCb=null;$('#confirmBack').hidden=true;}$('#cfNo').addEventListener('click',closeConfirm);$('#cfYes').addEventListener('click',function(){var cb=cfCb;closeConfirm();if(typeof cb==='function')cb();});/* v2.1.3 — 시트·확인창 바깥 어두운 배경(백드롭) 자체를 누르면 닫기. pointerdown·pointerup 이 모두 배경에서 시작·종료된 '진짜 배경 탭'만 허용(카드 안쪽 클릭·입력·안쪽→바깥 드래그로 잘못 닫히지 않게) */
+function bindBackdropClose(back,onClose){
+  if(!back)return;
+  var down=null,up=null;
+  back.addEventListener('pointerdown',function(ev){down=ev.target;up=null;},true);
+  back.addEventListener('pointerup',function(ev){up=ev.target;},true);
+  back.addEventListener('pointercancel',function(){down=null;up=null;},true);
+  back.addEventListener('click',function(ev){
+    if(ev.target!==back){down=null;up=null;return;}
+    var fromBack=(down===back&&up===back);
+    down=null;up=null;
+    if(fromBack)onClose();
+  });
+}
+/* v2.1.3 — 설정 시트를 다시 그릴 때(refreshTeamUI) 스크롤 위치를 그대로 보존 */
+function scrollSnapshot(){var sh=$('#sheet'),sb=$('#sheetBack'),bd=sh?sh.querySelector('.sheet-body'):null;return {sheet:sh?sh.scrollTop:0,back:sb?sb.scrollTop:0,body:bd?bd.scrollTop:0};}
+function scrollRestore(sn){if(!sn)return;var sh=$('#sheet'),sb=$('#sheetBack'),bd=sh?sh.querySelector('.sheet-body'):null;if(sb)sb.scrollTop=sn.back||0;if(sh)sh.scrollTop=sn.sheet||0;if(bd)bd.scrollTop=sn.body||0;}
+function sheetOpen(title,bodyHtml,after,keepScroll){
+  $('#sheet').innerHTML='<div class="sheet-h"><h2>'+esc(title)+'</h2><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div><div class="sheet-body">'+bodyHtml+'</div>';
+  $('#sheetBack').hidden=false;
+  $('#sheetBack').scrollTop=keepScroll?(keepScroll.back||0):0;
+  $('#sheet').scrollTop=keepScroll?(keepScroll.sheet||0):0;
+  if(typeof after==='function')after($('#sheet'));
+  if(keepScroll)scrollRestore(keepScroll);
+}
+function sheetClose(){$('#sheetBack').hidden=true;$('#sheet').innerHTML='';}
+bindBackdropClose($('#confirmBack'),closeConfirm);
+bindBackdropClose($('#sheetBack'),function(){sheetClose();render();});/* ── 테마 ── */
 function applyTheme(t){if(THEMES.indexOf(t)<0)t='auto';document.documentElement.setAttribute('data-theme',t);}function cycleTheme(){var s=getSettings();var th=document.documentElement.getAttribute('data-theme');var isDark=(th==='dark')||((th==='auto'||!th)&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var nx=isDark?'light':'dark';s.theme=nx;saveSettings(s);applyTheme(nx);toast('테마: '+THEME_NAME[nx]);if(!$('#sheetBack').hidden&&$('#sheet').getAttribute('data-kind')==='settings')openSettings();}
 var state={tab:'home',contiSel:null,noticeSel:null,songQuery:'',songKey:'',unread:false,teamJoinKind:''};function nextService(){var list=getServices().slice().sort(function(a,b){return String(a.date+a.time).localeCompare(String(b.date+b.time));});var tk=todayKey();for(var i=0;i<list.length;i++){if(String(list[i].date)>=tk)return list[i];}return list.length?list[list.length-1]:null;}function serviceById(id){var l=getServices();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function songById(id){var l=getSongs();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function sheetCount(){var sh=getSheets();return Object.keys(sh).filter(function(k){return sh[k]&&sh[k].dataUrl;}).length;}/* ── 헤더 ── */
 function renderHdr(){var svc=nextService();$('#hdrSub').textContent=svc?('다음 '+modeCfg().nextWord+' '+ddayText(svc.date)+' · '+shortDate(svc.date)+' '+(svc.time||'')+' '+(svc.kind||'')):'악보 보기 · 콘티 · 악보함';var s=getSettings();$('#themeBtn').title='테마: '+THEME_NAME[s.theme||'auto'];var bb=$('#bellBtn');if(bb){bb.classList.toggle('on',state.tab==='alerts');bb.setAttribute('aria-label','알림'+(unreadCount()?' (새 알림 '+unreadCount()+'개)':''));}updateTeamRefreshBtn();}/* ── 홈 ── */
@@ -1713,7 +1740,10 @@ function refreshTeamUI(){
   updateTabDot();
   if($('#sheetBack').hidden||$('#sheet').getAttribute('data-kind')!=='settings')return;
   var ae=document.activeElement; if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
+  /* v2.1.3 — 스크롤 튕김 방지: 다시 그리기 직전 스크롤을 저장하고 openSettings() 직후 그대로 복원한다(0으로 튀지 않음) */
+  var keep=scrollSnapshot();
   openSettings();
+  scrollRestore(keep);
 }
 function finishCloudInit(){
   CLOUD.status='loading'; refreshTeamUI();
@@ -2098,6 +2128,7 @@ function pedalCardHtml(){
     '<button class="btn sm '+(pedalVolOn()?'primary':'')+'" data-act="pedal-volkeys">볼륨 버튼: '+(pedalVolOn()?'켬':'끔')+'</button></div></div>';
 }
 function openSettings(){
+  var keep=(!$('#sheetBack').hidden&&$('#sheet').getAttribute('data-kind')==='settings')?scrollSnapshot():null;
   var s=getSettings(); var cur=s.theme||'auto'; var mode=curMode();
   var songs=getSongs(),svcs=getServices(),nf=getNotifs(),ncs=getNotices();
   var html='<div class="fld"><span>사용 모드 <i>교회 / 일반 밴드 — 화면 글자가 바로 바뀌어요</i></span><div class="seg" id="modeSeg">'+
@@ -2112,7 +2143,7 @@ function openSettings(){
     '<div class="fld"><span>백업 (복사해서 보관)</span><div class="btnrow"><button class="btn sm" data-act="backup-export">📤 내보내기</button><button class="btn sm" data-act="backup-import">📥 가져오기</button></div></div>'+
     '<div class="btnrow" style="margin-top:14px"><button class="btn danger" data-act="reset-all">모든 데이터 초기화</button></div>'+
     '<p class="notice">콘티 다이어리 v'+VERSION+' · '+(teamReady()?'팀 공유 중':(team?'팀 연결 대기':'이 기기만 사용'))+'. 혼자 쓸 때는 기기 안에만 저장됩니다. 팀 공유를 쓰려면 팀 전용 무료 클라우드(Firebase)를 연결해 주세요. 올린 악보의 저작권 책임은 각 팀에 있습니다.</p>';
-  sheetOpen('설정',html,function(root){root.setAttribute('data-kind','settings');});
+  sheetOpen('설정',html,function(root){root.setAttribute('data-kind','settings');},keep);
 }
 function teamBusyBtn(act,busy,label){var b=$('[data-act="'+act+'"]');if(!b)return;b.disabled=!!busy;if(label)b.textContent=label;}
 function openNewTeamFlow(){
@@ -3966,7 +3997,7 @@ registerServiceWorker();
 })();
 /* 디버그·검증용 노출 (읽기 전용) */
 /* 디버그·검증용 노출 (읽기 전용) */
-window.WT={state:state,songs:getSongs,services:getServices,sheets:getSheets,notifs:getNotifs,notices:getNotices,settings:getSettings,openViewer:openViewer,closeViewer:closeViewer,sv:sv,guessFromName:guessFromName,serviceText:serviceText,VERSION:VERSION,sheetImg:function(id){return sheetImgCache[id]||'';},team:function(){return team;},cloud:CLOUD,teamRuntime:teamRuntime,commitSheet:commitSheet,modeCfg:modeCfg,curMode:curMode,pedalStep:pedalStep,runOcr:function(url){return runSheetOcr(url);},filenameGarbage:filenameGarbage,isSafeSheetUrl:isSafeSheetUrl,normKeyText:normKeyText,pushTeamDiff:pushTeamDiff,flushPendingSheets:flushPendingSheets,handleTeamClosedByRemote:handleTeamClosedByRemote,saveTeam:saveTeam,isKakaoInApp:isKakaoInApp,kakaoExternalUrl:kakaoExternalUrl,parseFirebaseConfigText:parseFirebaseConfigText,validateFirebaseConfig:validateFirebaseConfig,getCustomCloudConfig:getCustomCloudConfig,saveCustomCloudConfig:saveCustomCloudConfig,clearCustomCloudConfig:clearCustomCloudConfig,buildTeamInviteText:buildTeamInviteText,buildCustomCloudShareText:buildCustomCloudShareText,ensureCloudReady:ensureCloudReady,openNewTeamFlow:openNewTeamFlow,openTeamCreateGuardSheet:openTeamCreateGuardSheet,openFirebaseWizardSheet:openFirebaseWizardSheet,openGoogleDriveGuideSheet:openGoogleDriveGuideSheet,disconnectCustomCloudConfirm:disconnectCustomCloudConfirm,cloudKind:function(){return CLOUD.kind;},customCloudAppName:CUSTOM_APP_NAME,operatorProjectId:OPERATOR_PROJECT_ID,firestoreRulesText:FIRESTORE_RULES_TEXT,syncOnWake:syncOnWake,refreshTeamNow:refreshTeamNow,resyncTeamLight:resyncTeamLight,safeYoutubeUrl:safeYoutubeUrl,stripForPush:stripForPush};
+window.WT={state:state,songs:getSongs,services:getServices,sheets:getSheets,notifs:getNotifs,notices:getNotices,settings:getSettings,openViewer:openViewer,closeViewer:closeViewer,sv:sv,guessFromName:guessFromName,serviceText:serviceText,VERSION:VERSION,sheetImg:function(id){return sheetImgCache[id]||'';},team:function(){return team;},cloud:CLOUD,teamRuntime:teamRuntime,commitSheet:commitSheet,modeCfg:modeCfg,curMode:curMode,pedalStep:pedalStep,runOcr:function(url){return runSheetOcr(url);},filenameGarbage:filenameGarbage,isSafeSheetUrl:isSafeSheetUrl,normKeyText:normKeyText,pushTeamDiff:pushTeamDiff,flushPendingSheets:flushPendingSheets,handleTeamClosedByRemote:handleTeamClosedByRemote,saveTeam:saveTeam,isKakaoInApp:isKakaoInApp,kakaoExternalUrl:kakaoExternalUrl,parseFirebaseConfigText:parseFirebaseConfigText,validateFirebaseConfig:validateFirebaseConfig,getCustomCloudConfig:getCustomCloudConfig,saveCustomCloudConfig:saveCustomCloudConfig,clearCustomCloudConfig:clearCustomCloudConfig,buildTeamInviteText:buildTeamInviteText,buildCustomCloudShareText:buildCustomCloudShareText,ensureCloudReady:ensureCloudReady,openNewTeamFlow:openNewTeamFlow,openTeamCreateGuardSheet:openTeamCreateGuardSheet,openFirebaseWizardSheet:openFirebaseWizardSheet,openGoogleDriveGuideSheet:openGoogleDriveGuideSheet,disconnectCustomCloudConfirm:disconnectCustomCloudConfirm,cloudKind:function(){return CLOUD.kind;},customCloudAppName:CUSTOM_APP_NAME,operatorProjectId:OPERATOR_PROJECT_ID,firestoreRulesText:FIRESTORE_RULES_TEXT,syncOnWake:syncOnWake,refreshTeamNow:refreshTeamNow,resyncTeamLight:resyncTeamLight,refreshTeamUI:refreshTeamUI,scrollSnapshot:scrollSnapshot,scrollRestore:scrollRestore,safeYoutubeUrl:safeYoutubeUrl,stripForPush:stripForPush};
 })();
 </script>
 </body>
