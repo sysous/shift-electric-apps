@@ -12,8 +12,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/worship-team-kit"
 SIGN_KIT="$ROOT/playstore-launch-kit"
 APP_NAME="콘티 다이어리"
-VERSION_NAME="2.1.8"
-VERSION_CODE="16"
+VERSION_NAME="2.1.9"
+VERSION_CODE="17"
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
 if [ -d /usr/lib/jvm ]; then
