@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>콘티 다이어리</title>
-<meta name="description" content="콘티 다이어리 — 악보 보기·악보 올리기·콘티·공지·알림을 한 곳에서. 악보를 크게 바로 보고, 콘티를 만들고, 카톡으로 알리는 찬양팀·밴드 콘티 다이어리. 악보 사진의 「자동 입력」을 누르면 제목·키·BPM·박자를 기기 안에서 읽어 채우고, 여러 장 악보는 대기열(1/N)로 한 장씩 확인해 저장합니다. 「악보 보기」는 그 콘티의 악보만 세트 순서대로 전체화면에서 넘겨 보며 키보드·블루투스 페달(Guitar·Bass·Piano)로도 넘길 수 있습니다. 교회·일반 밴드 모드, 초대코드 6자리로 팀을 만들면 콘티·곡·악보·공지를 Firebase(무료 Spark)로 실시간 공유하고 카톡으로 문구와 악보를 함께 보냅니다. 기본은 100% 오프라인(기록은 기기 안), 광고 없음.">
+<meta name="description" content="찬양팀 콘티·악보 실시간 공유 &amp; 큰 화면 악보 보기 — 크롬·사파리로 열면 내 팀과 악보가 그대로 보여요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="콘티 다이어리">
+<meta property="og:description" content="찬양팀 콘티·악보 실시간 공유 &amp; 큰 화면 악보 보기">
+<meta property="og:url" content="https://sysous.github.io/shift-electric-apps/worship-team/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f3ee">
 <style>:root{--paper:#f4f3ee;--paper2:#e9e7e0;--card:#fff;--card2:#f6f5f0;--ink:#181a22;--ink2:#4d5360;--ink3:#666d7c;--line:rgba(24,26,34,.11);--line2:rgba(24,26,34,.06);--violet:#5b4bd6;--violet2:#7b6cf0;--vsoft:rgba(91,75,214,.10);--vline:rgba(91,75,214,.30);--amber:#8f6518;--asoft:rgba(143,101,24,.12);--blue:#3567b8;--bsoft:rgba(53,103,184,.11);--red:#b03e3a;--rsoft:rgba(176,62,58,.10);--teal:#1e7a72;--tsoft:rgba(30,122,114,.11);--primary:#5b4bd6;--onprimary:#fff;--shadow:0 18px 40px -32px rgba(22,20,52,.45),0 1px 0 rgba(255,255,255,.8) inset;--navbg:rgba(255,255,255,.92);--r:22px;--sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,sans-serif}:root[data-theme="dark"]{--paper:#0c0c15;--paper2:#14141f;--card:#15151f;--card2:#1c1c2b;--ink:#f0f0f5;--ink2:#bfc1d0;--ink3:#878b9e;--line:rgba(240,240,245,.13);--line2:rgba(240,240,245,.07);--violet:#a79bff;--violet2:#c0b8ff;--vsoft:rgba(167,155,255,.13);--vline:rgba(167,155,255,.36);--amber:#e6b45e;--asoft:rgba(230,180,94,.13);--blue:#8ab3ef;--bsoft:rgba(138,179,239,.13);--red:#f09088;--rsoft:rgba(240,144,136,.12);--teal:#6fd2c8;--tsoft:rgba(111,210,200,.12);--primary:#5c4dd6;--onprimary:#fff;--shadow:0 22px 44px -30px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.04) inset;--navbg:rgba(15,15,24,.92)}@media (prefers-color-scheme:dark){:root[data-theme="auto"]{--paper:#0c0c15;--paper2:#14141f;--card:#15151f;--card2:#1c1c2b;--ink:#f0f0f5;--ink2:#bfc1d0;--ink3:#878b9e;--line:rgba(240,240,245,.13);--line2:rgba(240,240,245,.07);--violet:#a79bff;--violet2:#c0b8ff;--vsoft:rgba(167,155,255,.13);--vline:rgba(168,156,255,.36);--amber:#e6b45e;--asoft:rgba(230,180,94,.13);--blue:#8ab3ef;--bsoft:rgba(138,179,239,.13);--red:#f09088;--rsoft:rgba(240,144,136,.12);--teal:#6fd2c8;--tsoft:rgba(111,210,200,.12);--primary:#5c4dd6;--onprimary:#fff;--shadow:0 22px 44px -30px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.04) inset;--navbg:rgba(15,15,24,.92)}}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}body{background:radial-gradient(120% 52% at 50% -8%,var(--vsoft),transparent 58%),var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden}button{font-family:inherit;color:inherit}input,textarea,select{font-family:inherit;min-width:0;color:var(--ink)}[hidden]{display:none!important}a{color:var(--violet)}#app{max-width:640px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom));min-height:100vh}.hdr{display:flex;align-items:center;gap:6px;padding:18px 0 10px}.brand{flex:1;min-width:0}.brand .ttl{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.2}.brand .sub{font-size:12px;color:var(--ink3);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ibtn{position:relative;width:42px;height:42px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;color:var(--ink2)}.ibtn:active{transform:scale(.95)}.ibtn.on{color:var(--violet);background:var(--vsoft);border-color:var(--vline)}.ibtn.bell{font-size:19px}.bdg{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#c0392b;color:#fff;font-size:11px;font-weight:800;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--paper);display:none}.bdg.on{display:block}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navbg);border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-bottom:env(safe-area-inset-bottom)}.tabbar-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 10px;gap:8px}.tab{position:relative;appearance:none;border:0;background:transparent;cursor:pointer;min-height:60px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13.5px;font-weight:800;color:var(--ink3);letter-spacing:-.02em;white-space:nowrap;padding:0 4px}.tab .ic{font-size:23px;line-height:1}.tab.on{color:var(--violet);background:var(--vsoft)}.viewbox{min-width:0}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;min-width:0}.card+.card{margin-top:12px}.sec{margin-top:18px}.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 8px}.sec-h h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.02em}.sec-h .more{font-size:12px;font-weight:700;color:var(--violet);background:none;border:0;cursor:pointer;padding:6px 4px;min-height:32px}.muted{color:var(--ink3)}.small{font-size:12px}.empty{padding:26px 14px;text-align:center;color:var(--ink3);font-size:13px;line-height:1.7}.dday{display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:999px;background:var(--vsoft);color:var(--violet);font-size:11.5px;font-weight:800;letter-spacing:-.01em}.dday.today{background:var(--primary);color:var(--onprimary)}.svc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.svc-date{font-size:13px;font-weight:800;color:var(--ink)}.svc-kind{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 9px}.svc-title{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px;line-height:1.3}.svc-meta{font-size:12.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 12px}.home-hero{position:relative;overflow:hidden;margin-top:2px;padding:22px 18px 18px;border:1.5px solid var(--vline);border-radius:24px;background:linear-gradient(170deg,var(--vsoft),var(--card) 52%);box-shadow:0 20px 42px -28px rgba(91,75,214,.6),var(--shadow)}.home-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#6a5ae0,#9587ff)}.home-hero.link{cursor:pointer}.home-hero.link:active{transform:scale(.995)}.home-hero.link:focus-visible{outline:3px solid var(--violet);outline-offset:2px}.hh-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hh-badge{display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;background:var(--primary);color:var(--onprimary);font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.25}.hh-badge.next{background:var(--vsoft);color:var(--violet);border:1px solid var(--vline);padding:5px 12px}.hh-date{font-size:14px;font-weight:800;color:var(--ink)}.hh-kind{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 11px}.home-hero .svc-title{font-size:24px;line-height:1.25;margin:8px 0 6px;letter-spacing:-.035em}.hh-meta{font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}.hh-notes{font-size:13.5px;font-weight:600;color:var(--ink2);margin-top:2px}.hh-more{display:inline-flex;align-items:center;gap:4px;margin-top:14px;min-height:42px;padding:0 17px;border-radius:999px;background:var(--card);border:1.5px solid var(--vline);color:var(--violet);font-size:14.5px;font-weight:800;letter-spacing:-.01em}.hh-act{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px}.hh-act .hh-more{margin-top:0}.hh-nav{display:flex;align-items:center;gap:4px}.hh-arr{width:42px;height:42px;flex:none;padding:0;border-radius:14px;border:1.5px solid var(--vline);background:var(--card);color:var(--violet);font-size:25px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer}.hh-arr:active{transform:scale(.93);background:var(--vsoft)}.hh-arr:disabled{opacity:.34;color:var(--ink3);border-color:var(--line);pointer-events:none}.hh-idx{min-width:32px;text-align:center;font-size:12.5px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}.home-hero.swipe{touch-action:pan-y}@keyframes hhR{from{opacity:.25;transform:translateX(16px)}to{opacity:1;transform:none}}@keyframes hhL{from{opacity:.25;transform:translateX(-16px)}to{opacity:1;transform:none}}.home-hero.an-r{animation:hhR .24s ease-out}.home-hero.an-l{animation:hhL .24s ease-out}.hero{display:flex;align-items:center;gap:14px;width:100%;border:0;cursor:pointer;text-align:left;border-radius:26px;padding:20px 18px;background:linear-gradient(140deg,#6a5ae0,#5b4bd6 58%,#4a3bc2);color:#fff;box-shadow:0 22px 40px -24px rgba(91,75,214,.85);margin-top:12px}.hero:active{transform:scale(.99)}.hero .h-ico{width:52px;height:52px;flex:none;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:26px}.hero .h-txt{flex:1;min-width:0;display:block}.hero .h-t{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2}.hero .h-s{display:block;font-size:12.5px;font-weight:600;opacity:1;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero .h-go{flex:none;font-size:22px;opacity:1}.hero.empty-cta{background:linear-gradient(140deg,#6b6e86,#4b4e66)}.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:46px;padding:0 14px;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;letter-spacing:-.01em}.btn:active{transform:scale(.99)}.btn.primary{background:var(--primary);border-color:transparent;color:var(--onprimary)}.btn.soft{background:var(--vsoft);border-color:transparent;color:var(--violet)}.btn.ghost{background:transparent}.btn.danger{background:var(--rsoft);border-color:transparent;color:var(--red)}.btn.sm{min-height:38px;padding:0 11px;font-size:12px;border-radius:11px}.btn.block{width:100%}.btn.cta{width:100%;min-height:58px;padding:0 18px;border-radius:18px;background:var(--primary);border-color:transparent;color:#fff;font-size:17px;font-weight:800;letter-spacing:-.02em;gap:8px;box-shadow:0 14px 28px -18px rgba(70,55,180,.95)}.btn.cta .plus{font-size:21px;font-weight:800;line-height:1;margin-top:-1px}.btn.cta:active{transform:scale(.99);filter:brightness(.95)}.cta-wrap{margin:12px 0}.cta-wrap.top{margin:0 0 12px}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.btnrow>.btn{flex:1;min-width:120px}.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--card2);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}.chip.violet{background:var(--vsoft);border-color:transparent;color:var(--violet)}.chip.amber{background:var(--asoft);border-color:transparent;color:var(--amber)}.chip.blue{background:var(--bsoft);border-color:transparent;color:var(--blue)}.chip.teal{background:var(--tsoft);border-color:transparent;color:var(--teal)}.chip.red{background:var(--rsoft);border-color:transparent;color:var(--red)}.fld{display:flex;flex-direction:column;gap:4px;margin-top:10px}.fld>span{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:-.01em}.fld>span i{font-style:normal;font-weight:600;opacity:.8;margin-left:4px}.inp,select.inp,textarea.inp{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:13px;padding:11px 12px;font-size:15px;font-weight:600;outline:none;min-height:46px}textarea.inp{line-height:1.6;resize:vertical;font-weight:500}.inp:focus{border-color:var(--violet);box-shadow:0 0 0 3px var(--vsoft)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.seg{display:flex;gap:4px;padding:4px;background:var(--card2);border:1px solid var(--line);border-radius:14px}.seg button{flex:1;min-height:40px;border:0;background:transparent;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--ink2);cursor:pointer}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(20,18,40,.12)}.list{display:flex;flex-direction:column;gap:10px}.scard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;box-shadow:0 10px 26px -24px rgba(22,20,52,.5);min-height:64px}.scard:active{background:var(--card2)}
@@ -18,6 +22,25 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="콘티 다이어리">
 <style id="v2-extra-css">
+.kakao-banner{position:sticky;top:0;z-index:60;margin:10px 0 0;padding:11px 12px;border-radius:14px;border:1px solid var(--amber);background:var(--card);color:var(--ink);box-shadow:0 8px 22px -14px rgba(24,26,34,.45);font-size:13px;line-height:1.45}
+.kakao-banner[hidden]{display:none}
+.kb-top{display:flex;align-items:flex-start;gap:10px}
+.kb-msg{flex:1;font-weight:800;letter-spacing:-.01em}
+.kb-x{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--ink2);font-size:14px;cursor:pointer;line-height:1}
+.kb-open{display:block;width:100%;margin-top:9px;min-height:44px;border:0;border-radius:12px;background:var(--amber);color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.kb-hint{margin-top:7px;font-size:12px;color:var(--ink2)}
+/* 악보 미리보기 클릭 → 크게 보기 라이트박스 (등록·수정 시트 위에 덮고 시트 상태는 그대로) */
+.up-prev img,.sheetprev img{cursor:zoom-in}
+.sheetzoom-hint{margin:6px 2px 2px;font-size:11.5px;color:var(--ink3);display:flex;align-items:center;gap:4px}
+.sheetzoom{position:fixed;inset:0;z-index:90;background:rgba(8,9,16,.95);color:#fff;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+.sheetzoom[hidden]{display:none}
+.sz-bar{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;flex-wrap:wrap}
+.sz-btn{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.sz-pct{min-width:46px;text-align:center;font-size:12px;font-weight:800;color:rgba(255,255,255,.82)}
+.sz-x{margin-left:auto;min-height:40px;padding:0 16px;border-radius:10px;border:0;background:#fff;color:#161826;font-weight:900;font-size:14px;cursor:pointer}
+.sz-stage{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.sz-stage img{flex:none;max-width:none;max-height:none;display:block;transform-origin:center center;will-change:transform;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.55);-webkit-user-drag:none}
+.sz-hint{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);font-size:11.5px;color:rgba(255,255,255,.9);white-space:nowrap;pointer-events:none}
 .up-ocr{display:flex;flex-direction:column;gap:4px;margin:8px 0 4px}
 .up-ocr .btn[disabled]{opacity:.6}
 .team-box{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 13px;box-shadow:none}
@@ -38,6 +61,11 @@
 </head>
 <body>
 <div id="app">
+  <div id="kakaoBanner" class="kakao-banner" hidden role="region" aria-label="카톡 인앱 브라우저 안내">
+    <div class="kb-top"><span class="kb-msg">카톡 안에서 열렸어요 · 내 팀과 악보가 안 보이면 기본 브라우저로 열어 주세요</span><button class="kb-x" data-act="kakao-close" aria-label="안내 닫기">✕</button></div>
+    <button class="kb-open" data-act="kakao-open">크롬(기본 브라우저)으로 열기</button>
+    <div class="kb-hint" id="kbHint" hidden>안 열리면 화면 아래 ⋮(또는 ···) → 다른 브라우저로 열기</div>
+  </div>
   <header class="hdr">
     <div class="brand"><div class="ttl">콘티 다이어리</div><div class="sub" id="hdrSub">악보 보기 · 콘티 · 악보함</div></div>
     <button class="ibtn bell" id="bellBtn" data-act="bell" aria-label="알림" title="알림">🔔<span class="bdg" id="tabDotAlerts"></span></button>
@@ -57,6 +85,18 @@
 <div id="sheetBack" class="sheet-back" hidden><section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="창"></section></div>
 <div id="confirmBack" class="confirm-back" hidden><div class="confirm" role="dialog" aria-modal="true"><h3 id="cfT"></h3><p id="cfM"></p><div class="btnrow"><button class="btn" id="cfNo">취소</button><button class="btn danger" id="cfYes">확인</button></div></div></div>
 <div id="sheetViewer" class="sv" hidden role="dialog" aria-modal="true" aria-label="악보 보기 전체화면"></div>
+<div id="sheetZoom" class="sheetzoom" hidden role="dialog" aria-modal="true" aria-label="악보 크게 보기" tabindex="-1">
+  <div class="sz-bar">
+    <button class="sz-btn" data-act="sz-out" aria-label="축소">−</button>
+    <span class="sz-pct" id="szPct">맞춤</span>
+    <button class="sz-btn" data-act="sz-in" aria-label="확대">＋</button>
+    <button class="sz-btn" data-act="sz-fit">맞춤</button>
+    <button class="sz-btn" data-act="sz-100">100%</button>
+    <button class="sz-x" data-act="sz-close" aria-label="닫기">✕ 닫기</button>
+  </div>
+  <div class="sz-stage" id="szStage"><img id="szImg" alt="악보 크게 보기" draggable="false"></div>
+  <div class="sz-hint">두 손가락으로 확대 · 끌어서 이동 · 바깥을 누르면 닫기</div>
+</div>
 <input type="file" id="svFileInput" accept="image/*" hidden>
 <input type="file" id="reFileInput" accept="image/*" hidden>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -110,7 +150,8 @@ if(!u){
 if(up.done)h+='<div class="card" style="margin-bottom:12px"><div class="empty"><b style="font-size:16px;color:var(--ink)">악보 '+up.done+'장을 '+(up.pendingMsg?'기기에':'')+' 저장했어요</b><br>'+esc(up.pendingMsg||'악보함에서 확인할 수 있어요.')+'</div><div class="btnrow" style="gap:8px"><button class="btn primary" data-act="up-songs">📚 악보함 보기</button><button class="btn soft" data-act="sheet-close">닫기</button></div></div>';
 return h+upPick()+'<p class="notice">고른 사진은 이 기기에서 <b>압축</b>되어 <b>악보함</b>에 저장돼요. 파일 이름이 깔끔하면 제목·키·BPM을 먼저 채우고, 미리보기에서 <b>✨ 자동 입력</b>을 누르면 사진에서 글자를 읽어 채워요.</p>';
 }
-h+='<div class="card"><div class="up-prev">'+(isSafeSheetUrl(u.dataUrl)?'<img src="'+esc(u.dataUrl)+'" alt="악보 미리보기">':'<div class="empty">미리보기를 표시할 수 없어요</div>')+'</div>';
+h+='<div class="card"><div class="up-prev">'+(isSafeSheetUrl(u.dataUrl)?'<img src="'+esc(u.dataUrl)+'" alt="악보 미리보기" data-zoom-sheet="1">':'<div class="empty">미리보기를 표시할 수 없어요</div>')+'</div>';
+if(isSafeSheetUrl(u.dataUrl))h+='<div class="sheetzoom-hint">🔍 악보를 누르면 크게 볼 수 있어요</div>';
 
 h+=upExtraHtml(u);
 h+='<div class="fld"><span>곡 제목</span><input class="inp" id="upTitle" maxlength="60" placeholder="곡 제목" value="'+esc(u.title)+'"></div>';
@@ -396,6 +437,7 @@ else if(a==='to-conti'){var cid=sv.svcId;closeViewer();if(cid){state.tab='conti'
 });
 document.addEventListener('keydown',function(ev){
 if($('#confirmBack').hidden===false){if(ev.key==='Escape')closeConfirm();return;}
+if(sz.open){if(ev.key==='Escape'){ev.preventDefault();closeSheetZoom();}else if(ev.key==='+'||ev.key==='='){szSetZ(sz.z*1.25);}else if(ev.key==='-'){szSetZ(sz.z/1.25);}return;}
 if(!sv.open){
 if(ev.key==='Escape'&&!$('#sheetBack').hidden)sheetClose();
 return;
@@ -409,7 +451,109 @@ else if(k==='-'){svZoom(0.8);}
 else if(k==='h'||k==='H'){svToggleUi();}
 else if(k==='0'){sv.scale=1;sv.tx=0;sv.ty=0;svApply();}
 });
-window.addEventListener('resize',function(){if(sv.open)svFit();});
+window.addEventListener('resize',function(){if(sv.open)svFit();if(sz.open)szFit();});
+/* ── 악보 미리보기 클릭 → 크게 보기 라이트박스 (시트를 닫지 않고·입력값 그대로) ── */
+var sz={open:false,z:1,fit:1,tx:0,ty:0,hist:false,iw:0,ih:0};
+function szEls(){return {box:document.getElementById('sheetZoom'),stage:document.getElementById('szStage'),img:document.getElementById('szImg'),pct:document.getElementById('szPct')};}
+function szApply(){
+var e=szEls();if(!e.img)return;
+e.img.style.transform='translate('+(sz.tx||0)+'px,'+(sz.ty||0)+'px) scale('+(sz.fit*sz.z)+')';
+if(e.pct)e.pct.textContent=sz.z<=1.01?'맞춤':Math.round(sz.fit*sz.z*100)+'%';
+if(e.stage)e.stage.style.cursor=sz.z>1.01?'grab':'zoom-in';
+}
+function szClamp(){
+var e=szEls();if(!e.stage||!sz.iw)return;
+var sw=e.stage.clientWidth||window.innerWidth,sh=e.stage.clientHeight||window.innerHeight;
+var w=sz.iw*sz.fit*sz.z,h=sz.ih*sz.fit*sz.z;
+var mx=Math.max(0,(w-sw)/2),my=Math.max(0,(h-sh)/2);
+if(sz.tx>mx)sz.tx=mx;if(sz.tx<-mx)sz.tx=-mx;if(sz.ty>my)sz.ty=my;if(sz.ty<-my)sz.ty=-my;
+}
+function szFit(){
+var e=szEls();if(!e.stage)return;
+var sw=e.stage.clientWidth||window.innerWidth,sh=e.stage.clientHeight||window.innerHeight;
+sz.fit=Math.min(sw/Math.max(1,sz.iw),sh/Math.max(1,sz.ih));
+if(!(sz.fit>0)||!isFinite(sz.fit))sz.fit=1;
+sz.z=1;sz.tx=0;sz.ty=0;szApply();
+}
+function szSetZ(nz,cx,cy){
+var e=szEls();if(!e.stage)return;
+var old=sz.z;
+nz=Math.max(0.6,Math.min(8,nz));
+if(cx!=null&&cy!=null&&old>0){
+var sw=e.stage.clientWidth||window.innerWidth,sh=e.stage.clientHeight||window.innerHeight;
+var ox=cx-sw/2-sz.tx,oy=cy-sh/2-sz.ty,k=nz/old;
+sz.tx-=ox*(k-1);sz.ty-=oy*(k-1);
+}
+sz.z=nz;szClamp();szApply();
+}
+function openSheetZoom(src){
+if(!isSafeSheetUrl(src))return;
+var e=szEls();if(!e.box||!e.img)return;
+sz.open=true;sz.iw=0;sz.ih=0;sz.z=1;sz.tx=0;sz.ty=0;sz.fit=1;
+e.img.style.width='';e.img.style.height='';e.img.style.transform='';
+function ready(){sz.iw=e.img.naturalWidth||0;sz.ih=e.img.naturalHeight||0;if(!sz.iw)return;e.img.style.width=sz.iw+'px';e.img.style.height=sz.ih+'px';szFit();}
+e.img.onload=ready;
+e.img.src=src;
+e.box.hidden=false;
+if(e.img.complete&&e.img.naturalWidth>0)ready();
+if(!sz.hist){try{history.pushState({sheetZoom:1},'');sz.hist=true;}catch(err){}}
+try{e.box.focus({preventScroll:true});}catch(err){}
+}
+function closeSheetZoom(fromPop){
+var e=szEls();if(!e.box)return;
+if(!sz.open&&e.box.hidden)return;
+sz.open=false;e.box.hidden=true;try{e.img.removeAttribute('src');}catch(err){}
+if(sz.hist&&!fromPop){sz.hist=false;try{history.back();}catch(err){}}
+sz.hist=false;
+}
+function bindSheetZoom(){
+var e=szEls();if(!e.stage)return;
+var pts={},npts=0,pinch0=1,z0=1,last=null,moved=false,downT=0,downTarget=null,lastTapT=0;
+function vals(){var a=[];Object.keys(pts).forEach(function(k){a.push(pts[k]);});return a;}
+e.stage.addEventListener('pointerdown',function(ev){
+if(!sz.open)return;
+ev.preventDefault();
+try{e.stage.setPointerCapture(ev.pointerId);}catch(_){}
+pts[ev.pointerId]={x:ev.clientX,y:ev.clientY};npts=Object.keys(pts).length;
+moved=false;downT=Date.now();downTarget=ev.target;
+if(npts===1)last={x:ev.clientX,y:ev.clientY,tx:sz.tx,ty:sz.ty};
+else if(npts===2){var a=vals();pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;z0=sz.z;}
+});
+e.stage.addEventListener('pointermove',function(ev){
+if(!sz.open||!pts[ev.pointerId])return;
+pts[ev.pointerId]={x:ev.clientX,y:ev.clientY};npts=Object.keys(pts).length;
+if(npts===2){
+var a=vals(),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),r=e.stage.getBoundingClientRect();
+szSetZ(z0*d/pinch0,(a[0].x+a[1].x)/2-r.left,(a[0].y+a[1].y)/2-r.top);moved=true;
+}else if(npts===1&&last){
+var dx=ev.clientX-last.x,dy=ev.clientY-last.y;
+if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+if(sz.z>1.01){sz.tx=last.tx+dx;sz.ty=last.ty+dy;szClamp();szApply();}
+}
+});
+function up(ev){
+if(!pts[ev.pointerId])return;
+delete pts[ev.pointerId];npts=Object.keys(pts).length;
+if(npts===0){
+var quick=(Date.now()-downT)<400&&!moved;
+if(quick&&downTarget===e.stage){closeSheetZoom();}                 /* 배경(여백) 탭 → 닫기 */
+else if(quick&&downTarget!==e.stage&&ev.pointerType!=='mouse'){    /* 두 번 탭 → 맞춤 ↔ 2.2배 */
+var now=Date.now();
+if(now-lastTapT<320){var r=e.stage.getBoundingClientRect();if(sz.z>1.05){sz.z=1;sz.tx=0;sz.ty=0;szApply();}else szSetZ(2.2,ev.clientX-r.left,ev.clientY-r.top);lastTapT=0;}
+else lastTapT=now;
+}
+last=null;
+}
+}
+e.stage.addEventListener('pointerup',up);
+e.stage.addEventListener('pointercancel',up);
+e.stage.addEventListener('wheel',function(ev){if(!sz.open)return;ev.preventDefault();var r=e.stage.getBoundingClientRect();szSetZ(sz.z*(ev.deltaY<0?1.15:1/1.15),ev.clientX-r.left,ev.clientY-r.top);},{passive:false});
+document.addEventListener('click',function(ev){
+var z=ev.target&&ev.target.closest?ev.target.closest('[data-zoom-sheet]'):null;
+if(!z)return;openSheetZoom(z.getAttribute('src')||'');
+});
+}
+bindSheetZoom();
 /* 뷰어에서 바로 악보 올리기 */
 var svPendingSongId=null;
 $('#svFileInput').addEventListener('change',function(){
@@ -561,7 +705,7 @@ var html='<div class="fld"><span>제목</span><input class="inp" id="sg-title" v
 '<div class="fld"><span>링크 (선택)</span><input class="inp" id="sg-link" inputmode="url" value="'+esc(s.link||'')+'"></div>'+
 '<div class="fld"><span>악보</span>'+
 (rec&&isSafeSheetUrl(rec.dataUrl)?
-'<div class="sheetprev"><img src="'+esc(rec.dataUrl)+'" alt="악보 미리보기"><div class="sp-b"><button class="btn sm primary" data-act="sv-song" data-song="'+esc(s.id)+'">🎼 악보 보기</button><button class="btn sm soft" data-act="sheet-replace" data-id="'+esc(s.id)+'"> 다른 악보로 교체</button><button class="btn sm danger" data-act="sheet-del" data-id="'+esc(s.id)+'">악보 삭제</button></div></div>':
+'<div class="sheetprev"><img src="'+esc(rec.dataUrl)+'" alt="악보 미리보기" data-zoom-sheet="1"><div class="sheetzoom-hint" style="padding:6px 10px 0">🔍 악보를 누르면 크게 볼 수 있어요</div><div class="sp-b"><button class="btn sm primary" data-act="sv-song" data-song="'+esc(s.id)+'">🎼 악보 보기</button><button class="btn sm soft" data-act="sheet-replace" data-id="'+esc(s.id)+'"> 다른 악보로 교체</button><button class="btn sm danger" data-act="sheet-del" data-id="'+esc(s.id)+'">악보 삭제</button></div></div>':
 '<button class="btn block soft" data-act="sheet-add" data-id="'+esc(s.id)+'">📤 이 곡에 악보 올리기</button>')+
 '</div>'+
 (cIdx>=0?'<div class="btnrow" style="margin-top:10px"><button class="btn sm soft" data-act="item-edit" data-svc="'+esc(cSvc.id)+'" data-i="'+cIdx+'">이 콘티 순서 설정 (분·메모)</button></div>':'')+
@@ -1752,7 +1896,7 @@ window.__pedalKey=function(dir,src){
   return pedalStep(d,src==='volume'?'볼륨 키':(d>0?'다음':'이전'));
 };
 window.__worshipPedalState=function(){ return {swap:pedalSwapOn(),volKeys:pedalVolOn(),last:svPedalLast,debounce:svPedalDebounce}; };
-window.addEventListener('popstate',function(){ if(sv.open)closeViewer(true); });
+window.addEventListener('popstate',function(){ if(sz.open)closeSheetZoom(true); if(sv.open)closeViewer(true); });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden&&svWakeWanted&&!svWakeLock&&sv.open)viewerWakeOn(); });
 
 /* ── 4) OCR 연결: 수동 「자동 입력」 ───────────────────────────────────── */
@@ -1807,6 +1951,27 @@ function upAutoFill(){
   });
 }
 
+/* ── 카톡 인앱 브라우저 안내 — 카톡 안에서 열리면 저장 공간이 기본 브라우저와 분리돼 팀·악보가 비어 보인다 ── */
+function isKakaoInApp(){ return /\bKAKAOTALK\b/i.test(navigator.userAgent || ''); }
+function kakaoExternalUrl(){ return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href.split('#')[0]); }
+function initKakaoBanner(){
+  if (!isKakaoInApp()) return;                 /* 크롬·삼성인터넷·사파리·APK WebView에서는 절대 표시하지 않음 */
+  var el = document.getElementById('kakaoBanner');
+  if (!el) return;
+  try { if (sessionStorage.getItem('wt.kbClosed') === '1') return; } catch(e){}
+  el.hidden = false;
+}
+function kakaoOpenExternal(){
+  var hint = document.getElementById('kbHint');
+  if (hint) hint.hidden = false;               /* 안 열리는 경우(일부 iOS 등) 안내 문구 표시 */
+  try { location.href = kakaoExternalUrl(); } catch(e){}
+}
+function kakaoCloseBanner(){
+  var el = document.getElementById('kakaoBanner');
+  if (el) el.hidden = true;
+  try { sessionStorage.setItem('wt.kbClosed', '1'); } catch(e){}
+}
+
 /* ── v2.0.0 전용 이벤트 (새 동작) ─────────────────────────────────────── */
 document.addEventListener('click',function(ev){
   var t=ev.target.closest?ev.target.closest('[data-act]'):null; if(!t)return;
@@ -1815,6 +1980,13 @@ document.addEventListener('click',function(ev){
   if(a==='pedal-swap'){ saveJSON('pedalSwap',!pedalSwapOn()); openSettings(); toast('좌↔우 반전: '+(pedalSwapOn()?'켬':'끔')); return; }
   if(a==='pedal-volkeys'){ saveJSON('pedalVolKeys',!pedalVolOn()); pedalSyncNative(); openSettings(); toast('볼륨 버튼 모드: '+(pedalVolOn()?'켬':'끔')); return; }
   if(a==='up-auto'){ upAutoFill(); return; }
+  if(a==='kakao-open'){ kakaoOpenExternal(); return; }
+  if(a==='kakao-close'){ kakaoCloseBanner(); return; }
+  if(a==='sz-in'){ szSetZ(sz.z*1.25); return; }
+  if(a==='sz-out'){ szSetZ(sz.z/1.25); return; }
+  if(a==='sz-fit'){ sz.z=1; sz.tx=0; sz.ty=0; szApply(); return; }
+  if(a==='sz-100'){ szSetZ(1/Math.max(0.05,sz.fit||1)); return; }   /* 원본 크기(1px=1px) */
+  if(a==='sz-close'){ closeSheetZoom(); return; }
   if(a==='team-create-open'){ openTeamCreateSheet(); return; }
   if(a==='team-join-open'){ openTeamJoinSheet(); return; }
   if(a==='team-create-submit'){ submitTeamCreate(); return; }
@@ -2093,6 +2265,8 @@ function makeRegionCanvas(dataUrl, rx, ry, rw, rh, scale, pad){
     return c;
   });
 }
+/* v2.0.1+ — 그림자·어두운 조명에서도 파란 섹션 박스를 찾도록 밝기 대신 상대적 파랑 비율로 판별 */
+function isBlueSectionPx(r, g, b){ return b > 70 && (b - r) > Math.max(40, b * 0.30) && (b - g) > Math.max(22, b * 0.16); }
 function detectBlueSectionBands(canvas){
   var d;
   try { d = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data; } catch(e){ return []; }
@@ -2102,7 +2276,7 @@ function detectBlueSectionBands(canvas){
     var lo = 1e9, hi = -1;
     for (var x = 0; x < maxX; x += 2){
       var i = (y * W + x) * 4, r = d[i], g = d[i+1], b = d[i+2];
-      if (b > 140 && b > r + 50 && b > g + 25){ if (x < lo) lo = x; if (x > hi) hi = x; }
+      if (isBlueSectionPx(r, g, b)){ if (x < lo) lo = x; if (x > hi) hi = x; }
     }
     if (hi >= 0){
       if (cur && y - cur.y1 <= 8){ cur.y1 = y; cur.x0 = Math.min(cur.x0, lo); cur.x1 = Math.max(cur.x1, hi); }
@@ -2120,7 +2294,7 @@ function detectBlueSectionBands(canvas){
     for (var yy = Math.max(0, b.y0); yy <= Math.min(H - 1, b.y1); yy += 2){
       for (var xx = Math.max(0, b.x0); xx <= Math.min(W - 1, b.x1); xx += 2){
         var j = (yy * W + xx) * 4; total++;
-        if (d[j + 2] > 140 && d[j + 2] > d[j] + 50 && d[j + 2] > d[j + 1] + 25) blue++;
+        if (isBlueSectionPx(d[j], d[j + 1], d[j + 2])) blue++;
       }
     }
     return total > 0 && (blue / total) >= 0.12;
@@ -2148,9 +2322,15 @@ function readSectionLetters(srcOrUrl){
           var cc = document.createElement('canvas'); cc.width = bw * sc; cc.height = bh * sc;
           var cx = cc.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cc.width, cc.height);
           cx.drawImage(c, b.x0 - pad, b.y0 - pad, bw, bh, 0, 0, cc.width, cc.height);
+          function sectionLetter(r){
+            /* v2.0.1+ — 상자 안 글자 OCR 보정: 8→B, 4→A (섹션 글자는 A~H 뿐) */
+            var raw = String((r.data && r.data.text) || '');
+            var t = raw.replace(/[^A-Ha-h8４4]/g, '').toUpperCase().replace(/8/g, 'B');
+            return t ? t.charAt(0) : '';
+          }
           return ocrRun(sw, cc, '10').then(function(r){   /* psm 10 · 화이트리스트 없음 — kor+eng 워커로 박스 글자를 가장 잘 읽음(검증) */
-            var t = String((r.data && r.data.text) || '').replace(/[^A-Ha-h]/g, '').toUpperCase();
-            if (t && letters.indexOf(t.charAt(0)) < 0) letters.push(t.charAt(0));
+            var lt = sectionLetter(r);
+            if (lt && letters.indexOf(lt) < 0) letters.push(lt);
           });
         });
       });
@@ -2217,6 +2397,89 @@ function sheetOcrGrayCanvas(src, rect, mode){
   }
   x.putImageData(im, 0, 0);
   return c;
+}
+/* v2.0.1+ — 불균일 조명(폰 촬영 그림자) 평탄화: 국소 평균 배경으로 나눠 종이를 흰색으로 되돌린다.
+   글자 획보다 훨씬 큰 창(최소변의 3%)을 박스 평균으로 훑어 배경을 추정한다. */
+function sheetOcrFlatten(c){
+  var w = c.width, h = c.height, x = c.getContext('2d'), im, d;
+  try { im = x.getImageData(0, 0, w, h); d = im.data; } catch(e){ return c; }
+  var n = w * h, a = new Float32Array(n);
+  for (var i = 0, p = 0; i < d.length; i += 4, p++) a[p] = d[i];
+  var r = Math.max(8, Math.round(Math.min(w, h) * 0.03));
+  var tmp = new Float32Array(n), bg = new Float32Array(n);
+  for (var y = 0; y < h; y++){
+    var row = y * w, sum = 0, hi0 = Math.min(w - 1, r), cnt = hi0 + 1, xx;
+    for (xx = 0; xx <= hi0; xx++) sum += a[row + xx];
+    for (xx = 0; xx < w; xx++){
+      tmp[row + xx] = sum / cnt;
+      var outX = xx - r, inX = xx + r + 1;
+      if (outX >= 0){ sum -= a[row + outX]; cnt--; }
+      if (inX < w){ sum += a[row + inX]; cnt++; }
+    }
+  }
+  for (var x2 = 0; x2 < w; x2++){
+    var sum2 = 0, hiY = Math.min(h - 1, r), cnt2 = hiY + 1, yy;
+    for (yy = 0; yy <= hiY; yy++) sum2 += tmp[yy * w + x2];
+    for (yy = 0; yy < h; yy++){
+      bg[yy * w + x2] = sum2 / cnt2;
+      var outY = yy - r, inY = yy + r + 1;
+      if (outY >= 0){ sum2 -= tmp[outY * w + x2]; cnt2--; }
+      if (inY < h){ sum2 += tmp[inY * w + x2]; cnt2++; }
+    }
+  }
+  for (var j = 0, p2 = 0; j < d.length; j += 4, p2++){
+    var b = bg[p2]; if (b < 40) b = 40;
+    var v = Math.round(a[p2] * 255 / b);
+    if (v < 0) v = 0; else if (v > 255) v = 255;
+    d[j] = d[j+1] = d[j+2] = v;
+  }
+  x.putImageData(im, 0, 0);
+  return c;
+}
+/* v2.0.1+ — 미세 기울기(deskew) 추정: 작게 줄인 흑백 이미지에서 잉크 점을 각도별로 가로줄에 투영해
+   분산(제곱합)이 가장 큰 각도를 찾는다. ±3°, 0.25° 간격 → 0.05° 정밀. 0.2° 미만이면 보정 안 함. */
+function sheetOcrSkewAngle(flat){
+  var w = flat.width, h = flat.height;
+  var sw = Math.min(360, w), sc = sw / w, sh = Math.max(1, Math.round(h * sc));
+  var small = document.createElement('canvas'); small.width = sw; small.height = sh;
+  var sx = small.getContext('2d'); sx.fillStyle = '#ffffff'; sx.fillRect(0, 0, sw, sh);
+  sx.imageSmoothingEnabled = true;
+  try { sx.drawImage(flat, 0, 0, w, h, 0, 0, sw, sh); } catch(e){ return 0; }
+  var d;
+  try { d = sx.getImageData(0, 0, sw, sh).data; } catch(e){ return 0; }
+  var xs = new Int16Array(sw * sh), ys = new Int16Array(sw * sh), n = 0;
+  for (var y = 0; y < sh; y++){ for (var x = 0; x < sw; x++){ if (d[(y * sw + x) * 4] < 128){ xs[n] = x; ys[n] = y; n++; } } }
+  if (n < 200) return 0;
+  var cx = sw / 2, cy = sh / 2, bins = sh * 2, off = sh / 2;
+  function score(deg){
+    var rad = deg * Math.PI / 180, sn = Math.sin(rad), cs = Math.cos(rad);
+    var hist = new Float64Array(bins);
+    for (var k = 0; k < n; k++){
+      var yy = -(xs[k] - cx) * sn + (ys[k] - cy) * cs + off;
+      var bi = Math.round(yy);
+      if (bi >= 0 && bi < bins) hist[bi]++;
+    }
+    var s = 0; for (var b = 0; b < bins; b++) s += hist[b] * hist[b];
+    return s;
+  }
+  var s0 = score(0), bestA = 0, bestS = s0, a;
+  for (a = -3; a <= 3.001; a += 0.25){ var sc2 = score(a); if (sc2 > bestS){ bestS = sc2; bestA = a; } }
+  if (Math.abs(bestA) < 0.2) return 0;
+  var fine = bestA, fs = bestS;
+  for (var a2 = bestA - 0.25; a2 <= bestA + 0.251; a2 += 0.05){ var s3 = score(a2); if (s3 > fs){ fs = s3; fine = a2; } }
+  if (fs <= s0 * 1.05) return 0;
+  if (Math.abs(fine) < 0.2) return 0;
+  return Math.round(fine * 100) / 100;
+}
+function sheetOcrRotate(c, deg){
+  var rad = deg * Math.PI / 180, sn = Math.abs(Math.sin(rad)), cs = Math.abs(Math.cos(rad));
+  var w = c.width, h = c.height;
+  var nw = Math.ceil(w * cs + h * sn), nh = Math.ceil(w * sn + h * cs);
+  var o = document.createElement('canvas'); o.width = nw; o.height = nh;
+  var x = o.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, nw, nh);
+  x.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
+  x.translate(nw / 2, nh / 2); x.rotate(rad); x.drawImage(c, -w / 2, -h / 2);
+  return o;
 }
 function sheetOcrClone(c){ var o = document.createElement('canvas'); o.width = c.width; o.height = c.height; o.getContext('2d').drawImage(c, 0, 0); return o; }
 function sheetOcrStretch(c, loPct, hiPct){
@@ -2323,7 +2586,7 @@ function sheetOcrSub(gray, x0, y0, x1, y1){
 /* 머리말·오선·코드 줄 레이아웃 분석 (색 정리된 max-그레이스케일 기준) */
 function sheetOcrAnalyzeLayout(gray){
   var W = gray.width, H = gray.height, d;
-  try { d = gray.getContext('2d').getImageData(0, 0, W, H).data; } catch(e){ return { W: W, H: H, staff: [], headerEnd: Math.round(H * 0.26), bands: [], metaBlocks: [], titleRect: null, creditRect: null, chordBands: [] }; }
+  try { d = gray.getContext('2d').getImageData(0, 0, W, H).data; } catch(e){ return { W: W, H: H, staff: [], headerEnd: Math.round(H * 0.26), bands: [], metaBlocks: [], titleRect: null, titleLines: [], creditRect: null, chordBands: [] }; }
   function isInk(x, y){ return d[(y * W + x) * 4] < 145; }
   /* 오선 찾기 — 가운데 86% 구간에서 어두운 픽셀이 42% 이상인 가로줄 */
   var staffRows = [], xa = Math.round(W * 0.07), xb = Math.round(W * 0.93), stepX = Math.max(2, Math.round(W / 500));
@@ -2392,6 +2655,23 @@ function sheetOcrAnalyzeLayout(gray){
     b.maxBlockH = mh;
     if (mh > titleH){ titleH = mh; titleBand = b; }
   });
+  /* v2.0.1+ — 2줄 제목: 가장 큰 글자 줄과 높이가 비슷한 줄이 바로 위에 있으면 위쪽 줄을 제목 첫 줄로 삼는다 */
+  if (titleBand){
+    for (var ti = bands.indexOf(titleBand) - 1; ti >= 0; ti--){
+      var pb = bands[ti];
+      if (titleBand.y0 - pb.y1 > titleH * 0.85) break;
+      if (pb.maxBlockH < titleH * 0.75) break;
+      var pkeep = pb.blocks.filter(function(bl){ return bl.h >= pb.maxBlockH * 0.6; });
+      var tkeepA = titleBand.blocks.filter(function(bl){ return bl.h >= titleBand.maxBlockH * 0.6; });
+      if (!pkeep.length || !tkeepA.length) break;
+      var px0 = 1e9, px1 = -1, tx0a = 1e9, tx1a = -1;
+      pkeep.forEach(function(bl){ if (bl.x0 < px0) px0 = bl.x0; if (bl.x1 > px1) px1 = bl.x1; });
+      tkeepA.forEach(function(bl){ if (bl.x0 < tx0a) tx0a = bl.x0; if (bl.x1 > tx1a) tx1a = bl.x1; });
+      var tolT = Math.max(W * 0.08, pb.maxBlockH);
+      if (Math.abs(px0 - tx0a) > tolT && Math.abs((px0 + px1) / 2 - (tx0a + tx1a) / 2) > tolT) break;
+      titleBand = pb; titleH = pb.maxBlockH;
+    }
+  }
   var titleRect = null, metaBlocks = [];
   if (titleBand){
     var keep = titleBand.blocks.filter(function(bl){ return bl.h >= titleBand.maxBlockH * 0.55; });
@@ -2401,9 +2681,34 @@ function sheetOcrAnalyzeLayout(gray){
       titleRect = { x0: tx0, y0: ty0, x1: tx1, y1: ty1, h: ty1 - ty0 + 1 };
     }
   }
+  /* v2.0.1+ — 2줄 제목: 제목 줄 바로 아래에 같은 크기의 큰 글자가 이어지면 제목 둘째 줄로 묶는다.
+     (괄호 부제·작사/작곡·찬송가 번호처럼 작은 글씨는 높이 조건에서 제외) */
+  var titleLines = titleRect ? [{ x0: titleRect.x0, y0: titleRect.y0, x1: titleRect.x1, y1: titleRect.y1, h: titleRect.h }] : [];
+  if (titleBand && titleRect){
+    var prevY1 = titleBand.y1, extra = 0;
+    for (var bi2 = bands.indexOf(titleBand) + 1; bi2 < bands.length && extra < 2; bi2++){
+      var nb = bands[bi2];
+      if (nb.y0 <= prevY1) continue;
+      if (nb.y0 - prevY1 > titleH * 0.85) break;
+      var tol0 = Math.max(W * 0.06, titleRect.h);
+      var aligned = nb.blocks.filter(function(bl){ var bc = (bl.x0 + bl.x1) / 2; return bc >= titleRect.x0 - tol0 && bc <= titleRect.x1 + tol0; });
+      if (!aligned.length) break;   /* 제목 줄 가로 범위와 겹치는 덩어리만(우상단 작사/작곡 블록 제외) */
+      var ah = 0; aligned.forEach(function(bl){ if (bl.h > ah) ah = bl.h; });
+      if (ah < titleH * 0.62) break;
+      var keep2 = aligned.filter(function(bl){ return bl.h >= ah * 0.6; });
+      if (!keep2.length) break;
+      var lx0 = 1e9, lx1 = -1, ly0 = 1e9, ly1 = -1;
+      keep2.forEach(function(bl){ if (bl.x0 < lx0) lx0 = bl.x0; if (bl.x1 > lx1) lx1 = bl.x1; if (bl.y0 < ly0) ly0 = bl.y0; if (bl.y1 > ly1) ly1 = bl.y1; });
+      var tolX = Math.max(W * 0.08, titleRect.h);
+      if (Math.abs(lx0 - titleRect.x0) > tolX && Math.abs((lx0 + lx1) / 2 - (titleRect.x0 + titleRect.x1) / 2) > tolX) break;
+      titleLines.push({ x0: lx0, y0: ly0, x1: lx1, y1: ly1, h: ly1 - ly0 + 1 });
+      prevY1 = nb.y1; extra++;
+    }
+  }
   bands.forEach(function(b){
     b.blocks.forEach(function(bl){
-      var inTitle = !!(titleRect && bl.x0 >= titleRect.x0 - 2 && bl.x1 <= titleRect.x1 + 2 && bl.y0 >= titleRect.y0 - 2 && bl.y1 <= titleRect.y1 + 2);
+      var inTitle = false;
+      titleLines.forEach(function(tl){ if (bl.x0 >= tl.x0 - 2 && bl.x1 <= tl.x1 + 2 && bl.y0 >= tl.y0 - 2 && bl.y1 <= tl.y1 + 2) inTitle = true; });
       if (!inTitle && bl.h >= Math.max(7, Math.round(H * 0.007)) && bl.w >= Math.max(16, Math.round(W * 0.03))) metaBlocks.push(bl);
     });
   });
@@ -2430,21 +2735,39 @@ function sheetOcrAnalyzeLayout(gray){
       creditRect = { x0: cx0, y0: cy0, x1: cx1, y1: cy1, h: cy1 - cy0 + 1 };
   }
 
-  /* 오선 바로 위 코드 줄 — 오선 위 1~4.7% 구간(코드 심볼만 있는 띠) */
+  /* v2.0.1+ — 오선 바로 위 '붙어 있는 잉크 군집'만 코드 밴드로.
+     기존 고정 구간(1~4.7%)은 오선에 닿은 코드 글자 아랫부분이 잘리고 위쪽 ♩=68 줄까지 섞였다.
+     오선 3px 위에서 위로 훑어 올라가다 빈 줄 간격이 커지면 멈춘다. */
   var chordBands = [];
   staff.forEach(function(g){
-    var by1 = g.y0 - Math.round(H * 0.009), by0 = g.y0 - Math.round(H * 0.047);
-    if (by1 - by0 < 8) return;
-    by0 = Math.max(0, by0); by1 = Math.min(H - 1, by1);
-    var cx0 = Math.round(W * 0.06), cx1 = Math.round(W * 0.99), iy0 = 1e9, iy1 = -1;
-    for (var yy3 = by0; yy3 <= by1; yy3++){
-      var ic = 0;
-      for (var xx3 = cx0; xx3 < cx1; xx3 += 2){ if (isInk(xx3, yy3)) ic++; }
-      if (ic >= 3){ if (yy3 < iy0) iy0 = yy3; if (yy3 > iy1) iy1 = yy3; }
+    var maxY = Math.max(0, g.y0 - 3), minY = Math.max(0, g.y0 - Math.round(H * 0.075));
+    if (maxY - minY < 10) return;
+    var cx0 = Math.round(W * 0.06), cx1 = Math.round(W * 0.99);
+    var ic = new Int16Array(maxY - minY + 1), yy3;
+    for (yy3 = minY; yy3 <= maxY; yy3++){
+      var c3 = 0;
+      for (var xx3 = cx0; xx3 < cx1; xx3 += 2){ if (isInk(xx3, yy3)) c3++; }
+      ic[yy3 - minY] = c3;
     }
-    if (iy1 > iy0 && (iy1 - iy0 + 1) >= 6) chordBands.push({ x0: cx0, y0: Math.max(by0, iy0 - 3), x1: cx1, y1: Math.min(by1, iy1 + 3) });
+    var bottom = -1;
+    for (yy3 = maxY; yy3 >= minY; yy3--){ if (ic[yy3 - minY] >= 3){ bottom = yy3; break; } }
+    if (bottom < 0) return;
+    var top = bottom, lastInk = bottom, gapTol = Math.max(6, Math.round(H * 0.009));
+    for (yy3 = bottom - 1; yy3 >= minY; yy3--){
+      if (ic[yy3 - minY] >= 3){ top = yy3; lastInk = yy3; }
+      else if (lastInk - yy3 > gapTol) break;
+    }
+    var y0c = Math.max(minY, top - 3), y1c = Math.min(maxY, bottom + 3);
+    var maxH = Math.round(H * 0.06);
+    if (y1c - y0c + 1 > maxH) y0c = y1c - maxH + 1;
+    if (y1c - y0c + 1 >= 6) chordBands.push({ x0: cx0, y0: y0c, x1: cx1, y1: y1c });
   });
-  return { W: W, H: H, staff: staff, headerEnd: headerEnd, bands: bands, metaBlocks: metaBlocks, titleRect: titleRect, creditRect: creditRect, chordBands: chordBands };
+  /* 코드 밴드와 겹치는 머리말 덩어리(첫 코드 줄이 머리말 구간에 걸친 경우)는 metaBlocks 에서 뺀다 */
+  metaBlocks = metaBlocks.filter(function(bl){
+    for (var ci = 0; ci < chordBands.length; ci++){ var cb = chordBands[ci]; if (bl.y1 >= cb.y0 - 2 && bl.y0 <= cb.y1 + 2) return false; }
+    return true;
+  });
+  return { W: W, H: H, staff: staff, headerEnd: headerEnd, bands: bands, metaBlocks: metaBlocks, titleRect: titleRect, titleLines: titleLines, creditRect: creditRect, chordBands: chordBands };
 }
 function sheetOcrText(r){ return String((r && r.data && r.data.text) || '').trim(); }
 function sheetOcrScore(r, wantHangul){
@@ -2507,13 +2830,36 @@ function sheetOcrSetParams(w, psm, extra){
    · 전체 1600px 패스: 제목+키/BPM 등 핵심을 확보했으면 생략, 필요할 때만 최대변 1024px.
    · 오선 위 코드 스트립: 1차에서 코드를 찾으면 2차(Otsu) 생략.
    · 섹션 박스(A~H): 상한 8개, 같은 워커로 PSM 10 으로 읽고 끝나면 기본값 복원. */
+/* v2.0.1+ — 제목 OCR 결과가 오타·깨짐 의심인지.
+   의심되면 조기 종료하지 않고 다른 전처리(vR/vU/vS)까지 돌려 점수제로 고른다. */
+function sheetOcrTitleSuspect(t){
+  t = String(t || '').trim();
+  if (!t) return true;
+  if (/[\ufffd~^|_=×<>{}`\\]/.test(t)) return true;                     /* 깨진 기호 */
+  if (/[ㄱ-ㅎㅏ-ㅣ]/.test(t)) return true;                               /* 자모 단독 */
+  var han = (t.match(/[가-힣]/g) || []).length;
+  var lat = (t.match(/[A-Za-z]/g) || []).length;
+  var dig = (t.match(/\d/g) || []).length;
+  var other = t.replace(/[\s가-힣A-Za-z0-9()\[\]·,.\-&'!?]/g, '').length;
+  var letters = han + lat + dig + other;
+  if (letters < 2) return true;
+  if (han >= 1 && han / Math.max(1, letters) < 0.5) return true;        /* 한글 제목인데 한글 비율이 낮음 */
+  if (dig > han && dig > 1) return true;                                /* 숫자 비정상 다수 */
+  if (other / Math.max(1, letters) > 0.15) return true;                 /* 기호 오염 */
+  var toks = t.split(/\s+/).filter(Boolean);
+  for (var i = 0; i < toks.length; i++){
+    if (toks[i].length === 1 && !/[가-힣]/.test(toks[i]) && /[A-Za-z0-9]/.test(toks[i])) return true;  /* 영문·숫자 1글자 섞임 */
+  }
+  return false;
+}
 function sheetOcrTitleOk(r){
   var t = sheetOcrText(r);
   var conf = (r && r.data && typeof r.data.confidence === 'number') ? r.data.confidence : 0;
   if (conf < 80) return false;
-  if (parseTitleFromOcr(t)) return true;                       /* 한글 제목 */
+  var cand = parseTitleFromOcr(t);
+  if (cand) return !sheetOcrTitleSuspect(cand);                 /* 한글 제목 — 깨짐 의심 패턴이면 추가 패스 */
   var han = (t.match(/[가-힣]/g) || []).length, lat = (t.match(/[A-Za-z]/g) || []).length;
-  return han === 0 && lat >= 3 && !isTitleNoiseLine(t);         /* 영문 제목 */
+  return han === 0 && lat >= 3 && !isTitleNoiseLine(t) && !sheetOcrTitleSuspect(t);   /* 영문 제목 */
 }
 function sheetOcrHeaderCore(t){
   t = String(t || '');
@@ -2530,45 +2876,100 @@ function runSheetOcr(dataUrl, onProgress){
   return sheetOcrLoadCanvas(dataUrl, 1600).then(function(src){
     var rect = sheetOcrTrimRect(src);
     var gray = sheetOcrGrayCanvas(src, rect, 'max');   // 색 표시 제거 — 검은 인쇄 글자용
-    var luma = sheetOcrGrayCanvas(src, rect, 'luma');  // 파란 코드 유지 — 본문·코드용
+    var lumaRaw = sheetOcrGrayCanvas(src, rect, 'luma');  // 파란 코드 유지 — 전체 패스(원본 밝기 그대로: 평탄화하면 Tesseract가 느려짐 실측)
+    /* v2.0.1+ — 불균일 조명 평탄화 + 미세 기울기 보정(그림자·기울어진 폰 사진 대응) */
+    gray = sheetOcrFlatten(gray);
+    var luma = sheetOcrFlatten(sheetOcrClone(lumaRaw));   // 코드 스트립용(그림자 평탄화)
+    var skew = sheetOcrSkewAngle(gray);
+    if (skew){ gray = sheetOcrRotate(gray, -skew); luma = sheetOcrRotate(luma, -skew); lumaRaw = sheetOcrRotate(lumaRaw, -skew); }
+    window.__lastSheetOcrDeskew = { angle: skew };
+    if (window.__OCR_DEBUG_DUMP){ try { window.__lastSheetOcrGrayDump = gray.toDataURL('image/jpeg', 0.85); } catch(e){} }
     var lay = sheetOcrAnalyzeLayout(gray);
-    window.__lastSheetOcrLayout = { W: lay.W, H: lay.H, staffCount: lay.staff.length, headerEnd: lay.headerEnd, bands: lay.bands.length, metaBlocks: lay.metaBlocks.length, titleRect: lay.titleRect, creditRect: lay.creditRect, chordBands: lay.chordBands.length };
+    window.__lastSheetOcrLayout = { W: lay.W, H: lay.H, staffCount: lay.staff.length, headerEnd: lay.headerEnd, bands: lay.bands.length, metaBlocks: lay.metaBlocks.length, titleRect: lay.titleRect, titleLines: (lay.titleLines || []).length, creditRect: lay.creditRect, chordBands: lay.chordBands.length, chordBandRects: lay.chordBands };
     return getOcrWorker().then(function(worker){
       var topLines = [], hdrLines = [], chain = Promise.resolve();
       function addHeader(t){ t = String(t || '').trim(); if (t){ topLines.push(t); hdrLines.push(t); } }
       function hdrText(){ return topLines.join('\n'); }
-      /* Pass 1-A — 제목: Otsu 1차 → 충분하면 즉시 종료, 부족할 때만 그레이·언샤프·Sauvola 추가(다수결) */
-      if (lay.titleRect){
+      /* Pass 1-A — 제목(1~3줄): Otsu 1차 → 충분하면 즉시 종료, 깨짐 의심·저신뢰일 때만 그레이·언샤프·Sauvola 추가(다수결) */
+      var titleLineRects = (lay.titleLines && lay.titleLines.length) ? lay.titleLines : (lay.titleRect ? [lay.titleRect] : []);
+      if (titleLineRects.length){
         chain = chain.then(function(){
           setStage('제목 읽는 중…');
-          var tr = lay.titleRect;
-          var crop = sheetOcrSub(gray, tr.x0 - 5, tr.y0 - 3, tr.x1 + 6, tr.y1 + 4);
-          var f = Math.max(1.2, Math.min(4, 80 / Math.max(1, tr.h)));
-          if (crop.width * f > 1500) f = 1500 / crop.width;
-          var cands = [];
-          function runTitle(img){
-            stat.titlePasses++;
-            return ocrRun(worker, img, '7').then(function(r){
-              cands.push({ text: sheetOcrText(r), conf: (r.data && r.data.confidence) || 0 });
-              return r;
-            });
-          }
-          var vO = sheetOcrScalePad(sheetOcrOtsu(sheetOcrStretch(sheetOcrClone(crop), 2, 98)), f, 24);
-          return runTitle(vO).then(function(r0){
-            if (sheetOcrTitleOk(r0)) return null;
-            var vR = sheetOcrScalePad(sheetOcrStretch(sheetOcrClone(crop), 2, 98), f, 24);
-            return runTitle(vR).then(function(r1){
-              if (sheetOcrTitleOk(r1)) return null;
-              var vU = sheetOcrScalePad(sheetOcrUnsharp(sheetOcrStretch(sheetOcrClone(crop), 2, 98), 0.5), f, 24);
-              return runTitle(vU).then(function(r2){
-                if (sheetOcrTitleOk(r2)) return null;
-                var vS = sheetOcrScalePad(sheetOcrSauvola(sheetOcrStretch(sheetOcrClone(crop), 2, 98), 0.2), f, 24);
-                return runTitle(vS).then(function(){ return null; });
+          var titleOut = [], titleDebug = [];
+          var tchain = Promise.resolve();
+          titleLineRects.forEach(function(tr, li){
+            tchain = tchain.then(function(){
+              var crop = sheetOcrSub(gray, tr.x0 - 5, tr.y0 - 3, tr.x1 + 6, tr.y1 + 4);
+              var f = Math.max(1.2, Math.min(4, 72 / Math.max(1, tr.h)));   /* 글자 높이 목표 72px — 80px 이상은 한글 자모 오인(주→수) 잦음(실측) */
+              if (crop.width * f > 1500) f = 1500 / crop.width;
+              var cands = [];
+              function runTitle(img){
+                stat.titlePasses++;
+                return ocrRun(worker, img, '7').then(function(r){
+                  cands.push({ text: sheetOcrText(r), conf: (r.data && r.data.confidence) || 0 });
+                  return r;
+                });
+              }
+              function makeVariant(kind){
+                var c = sheetOcrStretch(sheetOcrClone(crop), 2, 98);
+                if (kind === 'o') c = sheetOcrOtsu(c);
+                else if (kind === 'u') c = sheetOcrUnsharp(c, 0.5);
+                else if (kind === 's') c = sheetOcrSauvola(c, 0.2);
+                return sheetOcrScalePad(c, f, 24);
+              }
+              /* 둘째 줄용 판정: 제목다운 글인지(채택) / 확실히 제목이 아닌지(찬송가 번호·부제 → 바로 중단) */
+              function extraOk(r){
+                var t = sheetOcrText(r);
+                var c2 = parseTitleFromOcr(t);
+                return !!(c2 && !sheetOcrTitleSuspect(c2) && !isTitleNoiseLine(t));
+              }
+              function extraNo(r){
+                var t = sheetOcrText(r);
+                return isTitleNoiseLine(t) || (t.match(/[가-힣]/g) || []).length < 2;
+              }
+              return runTitle(makeVariant('o')).then(function(r0){
+                if (li > 0){
+                  if (extraOk(r0) || extraNo(r0)) return null;
+                  return runTitle(makeVariant('r')).then(function(r1){
+                    if (extraOk(r1) || extraNo(r1)) return null;
+                    return runTitle(makeVariant('u')).then(function(r2){
+                      if (extraOk(r2) || extraNo(r2)) return null;
+                      return runTitle(makeVariant('s')).then(function(){ return null; });
+                    });
+                  });
+                }
+                if (!sheetOcrTitleOk(r0)){
+                  return runTitle(makeVariant('r')).then(function(r1){
+                    if (sheetOcrTitleOk(r1)) return null;
+                    return runTitle(makeVariant('u')).then(function(r2){
+                      if (sheetOcrTitleOk(r2)) return null;
+                      return runTitle(makeVariant('s')).then(function(){ return null; });
+                    });
+                  });
+                }
+                /* 1차가 통과해도 다른 이진화(vR)로 한 번 더 확인 — 서로 다르면 vU·vS 까지 돌려 점수제로 고른다 */
+                return runTitle(makeVariant('r')).then(function(r1){
+                  var t0 = sheetOcrText(r0).replace(/\s+/g, ' ').trim(), t1 = sheetOcrText(r1).replace(/\s+/g, ' ').trim();
+                  if (t0 === t1) return null;
+                  return runTitle(makeVariant('u')).then(function(r2){
+                    return runTitle(makeVariant('s')).then(function(){ return null; });
+                  });
+                });
+              }).then(function(){
+                titleDebug.push({ line: li, cands: cands, f: f, cropW: crop.width, cropH: crop.height });
+                var t = sheetOcrVote(cands);
+                if (!t) return;
+                if (li === 0){ titleOut.push(t); return; }
+                /* 둘째 줄부터는 제목다운 글(한글 제목, 잡음 아님)일 때만 합친다 — 찬송가 번호·부제·작사 줄 제외 */
+                var c2 = parseTitleFromOcr(t);
+                if (c2 && !sheetOcrTitleSuspect(c2) && !isTitleNoiseLine(t)){ titleOut.push(c2); return; }
+                addHeader(t);   /* 제목이 아닌 둘째 줄(찬송가 번호 등)도 머리말 텍스트로 남겨 찬송가장 파싱에 쓴다 */
               });
             });
-          }).then(function(){
-            window.__lastSheetOcrDebug = { titleCands: cands, f: f, cropW: crop.width, cropH: crop.height };
-            var t = sheetOcrVote(cands);
+          });
+          return tchain.then(function(){
+            window.__lastSheetOcrDebug = { titleCands: (titleDebug[0] && titleDebug[0].cands) || [], titleLines: titleDebug };
+            var t = titleOut.join(' ').replace(/\s+/g, ' ').trim();
             if (t){ topLines.unshift(t); hdrLines.unshift(t); }
           });
         });
@@ -2634,7 +3035,7 @@ function runSheetOcr(dataUrl, onProgress){
         stat.fullRun = true; stat.fullMaxSide = 1024;
         var sc = 1024 / Math.max(1, Math.max(luma.width, luma.height));
         if (sc > 2) sc = 2;
-        var fullC = Math.abs(sc - 1) > 0.02 ? sheetOcrScalePad(luma, sc, 0) : luma;
+        var fullC = Math.abs(sc - 1) > 0.02 ? sheetOcrScalePad(lumaRaw, sc, 0) : lumaRaw;
         return ocrRun(worker, fullC, '3').then(function(r){ parts.full = sheetOcrText(r); });
       }).then(function(){
         /* Pass 3 — 오선 위 코드 줄만 모아 별도 인식. 1차(그레이)에서 코드를 찾으면 2차(Otsu) 생략 */
@@ -2678,20 +3079,34 @@ var CHORD_PC = {C:0, 'C#':1, Db:1, D:2, 'D#':3, Eb:3, E:4, 'E#':5, F:5, 'F#':6, 
 function decodeUriSafe(s){ try { return decodeURIComponent(String(s || '')); } catch(e){ return String(s || ''); } }
 function normalizeOcrText(t){
   return String(t || '').replace(/\u00a0/g, ' ').replace(/\r/g, '')
-    .replace(/♭/g, 'b').replace(/♯/g, '#');
+    .replace(/♭/g, 'b').replace(/♯/g, '#')
+    .replace(/[ㆍ･]/g, '·');
+}
+/* v2.0.1+ — 키 문맥 전용 OCR 보정: 8→B · 0→D · 6→G · 소문자/대문자 정리. 키 표기 뒤에서만 쓴다. */
+function ocrKeyFix(s){
+  s = String(s || '').trim();
+  if (!s) return '';
+  var c0 = s.charAt(0);
+  if (c0 === '8') c0 = 'B'; else if (c0 === '0') c0 = 'D'; else if (c0 === '6') c0 = 'G';
+  else c0 = c0.toUpperCase();
+  var k = c0 + s.slice(1).toLowerCase();
+  return validKey(k) ? k : '';
 }
 function parseKeyFromText(text){
   var t = normalizeOcrText(text);
-  var m;
-  var re1 = /(?:원키|인도키|key|키)\s*[:：=]?\s*([A-G][#b]?)\s*(m)?(?![A-Za-z])/gi;
+  var m, k;
+  var re1 = /(?:원키|인도키|key|키)\s*[:：=]?\s*([A-Ga-g806][#b]?)\s*(m)?(?![A-Za-z])/gi;
   while ((m = re1.exec(t))){
-    var k1 = m[1] + (m[2] ? 'm' : '');
-    if (validKey(k1)) return k1;
+    k = ocrKeyFix(m[1] + (m[2] ? 'm' : ''));
+    if (k) return k;
   }
-  var re2 = /(?:^|[\s(\[,])([A-G][#b]?)(m)?\s*(?:키|key)(?![A-Za-z])/gi;
+  var re1b = /\bkey\s+of\s+([A-Ga-g806][#b]?)\s*(m)?(?![A-Za-z])/i;
+  m = re1b.exec(t);
+  if (m){ k = ocrKeyFix(m[1] + (m[2] ? 'm' : '')); if (k) return k; }
+  var re2 = /(?:^|[\s(\[,])([A-Ga-g806][#b]?)(m)?\s*(?:키|key)(?![A-Za-z])/gi;
   while ((m = re2.exec(t))){
-    var k2 = m[1] + (m[2] ? 'm' : '');
-    if (validKey(k2)) return k2;
+    k = ocrKeyFix(m[1] + (m[2] ? 'm' : ''));
+    if (k) return k;
   }
   return '';
 }
@@ -2714,14 +3129,17 @@ function parseBpmFromText(text){
   var pats = [
     /(?:bpm|tempo|템포|빠르기)\s*[:：=]?\s*(\d{2,3})/i,
     /(\d{2,3})\s*bpm(?![a-z])/i,
-    /[♩♪𝅘𝅥𝅮qQJ]\s*[=＝]\s*(\d{2,3})/,
-    /=\s*(\d{2,3})(?:\s|$)/
+    /[♩♪♫𝅘𝅥𝅮qQJj]\s*[=＝]\s*(\d{2,3})/,
+    /=\s*(\d{2,3})(?:\s|$)/,
+    /* v2.0.1+ — "Slowly (72)" · "Moderately (84)" 같은 빠르기 말 + 괄호 숫자, M.M. 72 */
+    /(?:slowly|slow|moderately|moderate|medium|mid|fast|andante|adagio|allegro|moderato|flow|steady|worship|ballad|drive|upbeat|intimate|gently|gospel)\s*[\(（\[]?\s*(\d{2,3})\s*[\)）\]]?/i,
+    /\bM\.?\s*M\.?\s*[=:：]?\s*(\d{2,3})/i
   ];
   for (var i = 0; i < pats.length; i++){
     var m = pats[i].exec(t);
     if (m){
       var n = toInt(m[1], 0);
-      if (n >= 40 && n <= 220) return n;
+      if (n >= 40 && n <= 220) return n;   /* 범위 밖 숫자는 지어내지 않는다 */
     }
   }
   return 0;
@@ -2735,8 +3153,9 @@ function parseBpmFromFilename(fn){
 }
 function parseMeterFromText(text){
   var t = normalizeOcrText(text);
-  var m = /(?:^|[^\d])(12\/8|6\/8|4\/4|3\/4|2\/4)(?=$|[^\d])/.exec(t);
-  return m ? m[1] : '';
+  var m = /(?:^|[^\d])(12|6|4|3|2)\s*[\/⁄]\s*(8|4)(?=$|[^\d])/.exec(t);   /* v2.0.1+ — '4 / 4' 처럼 띄어 써도 허용 */
+  if (m){ var mm = m[1] + '/' + m[2]; if (METERS.indexOf(mm) >= 0) return mm; }
+  return '';
 }
 function parseMeterFromFilename(fn){
   if (!fn) return '';
@@ -2748,7 +3167,7 @@ function parseMeterFromFilename(fn){
   return '';
 }
 function parseHymnFromText(text){
-  var t = normalizeOcrText(text);
+  var t = normalizeOcrText(text).replace(/찬\s*송\s*가/g, '찬송가').replace(/(\d)\s+(\d)/g, '$1$2');   /* v2.0.1+ — OCR '찬 송 가 1 26장' 공백 보정 */
   var m = /\[\s*(새\s*찬송가|찬송가)\s*(\d{1,3})\s*장\s*\]/.exec(t) || /(새\s*찬송가|찬송가)\s*[:#]?\s*(\d{1,3})\s*장/.exec(t);
   if (m){
     var kind = m[1].replace(/\s+/g, '');
@@ -2774,9 +3193,17 @@ function parseTitleFromFilename(fn){
   return title;
 }
 function cleanTitleLine(s){
-  var t = String(s || '').trim();
+  var t = String(s || '').replace(/[ㆍ･]/g, '·').trim();
+  /* v2.0.1+ — 괄호·대괄호 부제(찬송가 번호·키·Ver.)를 먼저 분리한 뒤 바깥 기호를 정리 */
+  t = t.replace(/\s*[\(\[（【]\s*(?:새\s*)?찬송가\s*\d{1,3}\s*장?\s*[\)\]）】]\s*/g, ' ');
+  t = t.replace(/\s*[\(\[（【][^\)\]）】]*(?:찬송가|장|key|bpm|tempo|템포|키|ver\.?|worship|original|live|acoustic|remix)[^\)\]）】]*[\)\]）】]\s*$/i, '');
+  t = t.replace(/\s*[\(\[（【]\s*(?:원키\s*)?[A-G][#b]?m?\s*(?:키|key)?\s*[\)\]）】]\s*$/i, '');   /* (G), (F#m), (Bb) 같은 키 표기 */
+  t = t.replace(/\s*(?:[-–—~]\s*)?(?:worship\s*)?ver\.?\s*$/i, '');
+  t = t.replace(/^\s*(?:새\s*)?찬송가\s*\d{1,3}\s*장?\s*/, '');
+  t = t.replace(/\s*(?:새\s*)?찬송가\s*\d{1,3}\s*장?\s*$/, '');
+  t = t.replace(/^\s*\d{1,3}\s*장\s*/, '');
+  t = t.replace(/\s+(?:4\/4|3\/4|6\/8|12\/8|2\/4)\s*$/, '');   /* 끝에 붙은 박자 표기 제거 */
   t = t.replace(/^[\[\]\(\)\{\}「」『』<>"'\s]+/, '').replace(/[\[\]\(\)\{\}「」『』<>"'\s]+$/, '');
-  t = t.replace(/\s*[\(\[](?:[^\)\]]*(?:찬송가|장|key|bpm|키)[^\)\]]*)[\)\]]\s*$/i, '').trim();
   t = t.replace(/[\s\-–—|·:]+$/, '').trim();
   t = t.replace(/^[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]+/g, '');
   if (/[가-힣]/.test(t)){
@@ -2805,31 +3232,44 @@ function parseTitleFromOcr(text){
   var lines = String(text || '').split('\n').filter(function(l){ return l.trim(); });
   for (var i = 0; i < Math.min(lines.length, 8); i++){
     var raw = lines[i];
+    /* v2.0.1+ — 괄호 안 Key 표기((Original Key: D))까지 통째로 제거한 결과가 제목답면 그것을 채택 */
+    var direct = cleanTitleLine(raw);
+    if (direct && direct.length >= 2){
+      var dhan = (direct.match(/[가-힣]/g) || []).length;
+      if (dhan >= 2 && !isTitleNoiseLine(direct) && !/(?:작사|작곡|사보|화음|tempo|bpm)\s*[:：=]/i.test(direct) && !/key\s*[:：=]/i.test(direct)) return direct;
+    }
     var cut = raw.search(/(?:작사|작곡|사보|화음|Key\s*[:：=]|BPM|Tempo|♩)/i);
     if (cut > 0) raw = raw.slice(0, cut);
     var segs = raw.split(/\s{2,}|\t/).map(function(x){ return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
     for (var j = 0; j < segs.length; j++){
       var seg = segs[j];
-      if (isTitleNoiseLine(seg)) continue;
-      var han = (seg.match(/[가-힣]/g) || []).length;
+      var cleaned = cleanTitleLine(seg);        /* v2.0.1+ — 부제·찬송가 번호를 뺀 뒤에 잡음 줄인지 판정 */
+      if (isTitleNoiseLine(cleaned)) continue;
+      var han = (cleaned.match(/[가-힣]/g) || []).length;
       if (han < 2) continue;
-      var title = cleanTitleLine(seg);
-      if (title && title.length >= 2) return title;
+      if (cleaned && cleaned.length >= 2) return cleaned;
     }
   }
   return '';
 }
 var KNOWN_TEAMS = ['어노인팅', '마커스', '제이어스', '위러브', '소진영', '히즈윌', '한국장로교찬양단', '땀흘리는선교사', '예람워십', '아이자야씩스티원', 'WELOVE', 'Markers', 'Hillsong', 'Bethel', 'Jesus Culture'];
 function cleanCreditName(v){
-  v = String(v || '').replace(/\s+/g, ' ').trim();
+  v = String(v || '').replace(/[ㆍ･]/g, '·').replace(/\s+/g, ' ').trim();
   var k = v.lastIndexOf(']'); if (k >= 0) v = v.slice(k + 1).trim();
   v = v.replace(/^[^0-9A-Za-z가-힣]+/, '');
+  v = v.replace(/\s*[·ㆍ,]\s*작곡\s*[:：]?\s*/g, ' / ');
   return v.replace(/\s*\/\s*/g, ' / ').trim().slice(0, 120);
 }
 function parseArtistFromText(text){
   var t = normalizeOcrText(text);
   var lines = t.split('\n').map(function(l){ return l.replace(/\s+/g, ' ').trim(); });
   for (var i = 0; i < lines.length; i++){
+    /* v2.0.1+ — "작사 김하늘 · 작곡 박서준" 처럼 한 줄에 나뉜 표기 → "김하늘 / 박서준" */
+    var m0 = /^작사\s*[:：]?\s*(.+?)\s*(?:[\/·ㆍ,]\s*)?작곡\s*[:：]?\s*(.+)$/.exec(lines[i]);
+    if (m0 && m0[1] && m0[2]){
+      var a0 = cleanCreditName(m0[1]), b0 = cleanCreditName(m0[2]);
+      if (a0 && b0 && a0.length >= 2 && b0.length >= 2) return (a0 + ' / ' + b0).slice(0, 100);
+    }
     var m = /작사\s*[/·,]?\s*작곡\s*[:：]?\s*(.*)$/.exec(lines[i]);
     if (m){
       var v = m[1].trim();
@@ -2859,6 +3299,7 @@ function cleanOcrChordToken(tok){
   var t = String(tok || '').replace(/[|,;:\[\]\(\)\{\}]/g, '').trim();
   if (!t) return '';
   t = t.replace(/[’'`´]/g, '7').replace(/[?？]/g, '7');
+  if (/^8[#b]?/.test(t)) t = 'B' + t.slice(1);   /* v2.0.1+ — OCR '8b' → 'Bb', '8m' → 'Bm' */
   if (!/^[A-Ga-g]/.test(t)) return '';
   if (/^[a-g]/.test(t)) t = t.charAt(0).toUpperCase() + t.slice(1);
   t = t.replace(/^([A-G][#b]?)c(?=\d|$)/, '$1');
@@ -2867,9 +3308,15 @@ function cleanOcrChordToken(tok){
   if (!m || !CHORD_PC.hasOwnProperty(m[1])) return '';
   return t;
 }
+function chordQualityOf(c){
+  var m = /^[A-G][#b]?(.*)$/.exec(c); var suf = m ? m[1] : '';
+  if (/^(m(?!aj)|min)/.test(suf)) return 'min';
+  if (/dim|°/.test(suf)) return 'dim';
+  return 'maj';   /* '', 7, maj7, sus4, add9 등은 장조 계열로 본다 */
+}
 function extractChordsFromText(text){
   var lines = String(text || '').split('\n');
-  var counts = {}, seq = [];
+  var counts = {}, qmaj = {}, qmin = {}, seq = [];
   lines.forEach(function(line){
     var han = (line.match(/[가-힣]/g) || []).length;
     var toks = line.trim().split(/\s+/).filter(Boolean);
@@ -2881,20 +3328,28 @@ function extractChordsFromText(text){
     if (cands.length < Math.max(1, Math.floor(toks.length * 0.3)) && latinish < toks.length - 1) return;
     cands.forEach(function(c){
       var root = /^([A-G][#b]?)/.exec(c)[1];
+      var q = chordQualityOf(c);
       counts[root] = (counts[root] || 0) + 1;
-      seq.push({ chord: c, root: root });
+      if (q === 'min') qmin[root] = (qmin[root] || 0) + 1; else qmaj[root] = (qmaj[root] || 0) + 1;
+      seq.push({ chord: c, root: root, q: q });
     });
   });
-  return { counts: counts, seq: seq };
+  return { counts: counts, seq: seq, qmaj: qmaj, qmin: qmin };
 }
 function inferKeyFromChords(counts, seq){
+  /* v2.0.1+ — 근음 빈도 + 코드 품질(장/단) + 첫 코드·끝 코드 가중. (counts, seq) 또는 chords 객체 모두 받는다. */
+  var qmaj = {}, qmin = {};
+  if (counts && counts.counts){ var ch = counts; counts = ch.counts; seq = ch.seq; qmaj = ch.qmaj || {}; qmin = ch.qmin || {}; }
   var roots = Object.keys(counts || {});
   var total = 0; roots.forEach(function(r){ total += counts[r]; });
   if (total < 3 || !seq || !seq.length) return null;
   var MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10];
   var MAJOR_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
   var MINOR_NAMES = ['Cm', 'C#m', 'Dm', 'Ebm', 'Em', 'Fm', 'F#m', 'Gm', 'G#m', 'Am', 'Bbm', 'Bm'];
+  var MAJ_Q = {0:'maj', 2:'min', 4:'min', 5:'maj', 7:'maj', 9:'min', 11:'dim'};
+  var MIN_Q = {0:'min', 2:'dim', 3:'maj', 5:'min', 7:'min', 8:'maj', 10:'maj'};
   function score(tonic, scale, isMinor){
+    var Q = isMinor ? MIN_Q : MAJ_Q;
     var sc = 0;
     roots.forEach(function(r){
       var pc = CHORD_PC[r]; if (pc == null) return;
@@ -2903,12 +3358,20 @@ function inferKeyFromChords(counts, seq){
       if (deg >= 0){
         var bonus = deg === 0 ? 2.2 : (deg === 4 ? 1.5 : (deg === 3 ? 1.15 : 1.0));
         sc += cnt * bonus;
+        var mMaj = qmaj[r] || 0, mMin = qmin[r] || 0, expQ = Q[rel];
+        if (expQ === 'min') sc += mMin * 0.22 - mMaj * 0.18;
+        else if (expQ === 'maj') sc += mMaj * 0.22 - mMin * 0.18;
       } else if (rel === 2 || rel === 9){ sc += cnt * 0.25; }
       else { sc -= cnt * 0.15; }
     });
     var first = CHORD_PC[seq[0].root], last = CHORD_PC[seq[seq.length - 1].root];
     if (first === tonic) sc += isMinor ? 1.2 : 2.2;
-    if (last === tonic) sc += isMinor ? 2.2 : 2.8;
+    if (last === tonic){
+      sc += isMinor ? 2.2 : 2.8;
+      var lastQ = seq[seq.length - 1].q;
+      if (isMinor && lastQ === 'min') sc += 0.8;
+      if (!isMinor && lastQ !== 'min') sc += 0.8;
+    }
     return sc;
   }
   var best = null;
@@ -2942,7 +3405,7 @@ function parseSheetFields(ocr, fileName){
   var chords = (bodyChords.seq.length >= 3) ? bodyChords : extractChordsFromText(full);
   var inferred = null;
   if (!key){
-    inferred = inferKeyFromChords(chords.counts, chords.seq);
+    inferred = inferKeyFromChords(chords);
     if (inferred){ key = inferred.key; keySource = 'chords'; }
   }
   return { title: title || '', titleSource: titleSource, key: key || '', keySource: keySource, bpm: bpm || 0, bpmSource: bpmSource,
@@ -2973,13 +3436,14 @@ team=loadTeam();
 teamRuntime.tombstones=loadTombstones();
 state.tab='home';
 render();
+initKakaoBanner();
 initSheetStore();
 resolveCloud();
 registerServiceWorker();
 })();
 /* 디버그·검증용 노출 (읽기 전용) */
 /* 디버그·검증용 노출 (읽기 전용) */
-window.WT={state:state,songs:getSongs,services:getServices,sheets:getSheets,notifs:getNotifs,notices:getNotices,settings:getSettings,openViewer:openViewer,closeViewer:closeViewer,sv:sv,guessFromName:guessFromName,serviceText:serviceText,VERSION:VERSION,sheetImg:function(id){return sheetImgCache[id]||'';},team:function(){return team;},cloud:CLOUD,teamRuntime:teamRuntime,commitSheet:commitSheet,modeCfg:modeCfg,curMode:curMode,pedalStep:pedalStep,runOcr:function(url){return runSheetOcr(url);},filenameGarbage:filenameGarbage,isSafeSheetUrl:isSafeSheetUrl,normKeyText:normKeyText,pushTeamDiff:pushTeamDiff,flushPendingSheets:flushPendingSheets,handleTeamClosedByRemote:handleTeamClosedByRemote,saveTeam:saveTeam};
+window.WT={state:state,songs:getSongs,services:getServices,sheets:getSheets,notifs:getNotifs,notices:getNotices,settings:getSettings,openViewer:openViewer,closeViewer:closeViewer,sv:sv,guessFromName:guessFromName,serviceText:serviceText,VERSION:VERSION,sheetImg:function(id){return sheetImgCache[id]||'';},team:function(){return team;},cloud:CLOUD,teamRuntime:teamRuntime,commitSheet:commitSheet,modeCfg:modeCfg,curMode:curMode,pedalStep:pedalStep,runOcr:function(url){return runSheetOcr(url);},filenameGarbage:filenameGarbage,isSafeSheetUrl:isSafeSheetUrl,normKeyText:normKeyText,pushTeamDiff:pushTeamDiff,flushPendingSheets:flushPendingSheets,handleTeamClosedByRemote:handleTeamClosedByRemote,saveTeam:saveTeam,isKakaoInApp:isKakaoInApp,kakaoExternalUrl:kakaoExternalUrl};
 })();
 </script>
 </body>
