@@ -103,6 +103,9 @@
 .fld-err{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--red)}
 a.sv-btn{text-decoration:none}
 .sv-yt{background:rgba(192,57,43,.88);font-size:15px}
+/* v2.1.8 — 한글 IME 입력 지연·커서 튕김: 시트가 열려 있는 동안 뒤 화면(악보 339장 등)은 그리지 않는다 + 긴 목록의 화면 밖 카드는 레이아웃을 건너뛴다 */
+body.sheet-open #app,body.sheet-open .tabbar{visibility:hidden}
+.scard{content-visibility:auto;contain-intrinsic-size:auto 86px}
 </style>
 </head>
 <body>
@@ -149,7 +152,7 @@ a.sv-btn{text-decoration:none}
 <input type="file" id="reCamInput" accept="image/*" capture="environment" hidden>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>(function(){'use strict';var K='wt.', VERSION='2.1.7';
+<script>(function(){'use strict';var K='wt.', VERSION='2.1.8';
 var MODES={
 church:{id:'church',label:'교회',leaderLabel:'인도',leaderMeta:'인도 ',leaderShare:'인도: ',kinds:['주일 1부','주일 2부','수요 예배','금요 기도회','특별 집회','청년부 예배'],defaultKind:'주일 2부',types:['찬양','기도','봉독','봉헌','말씀','축도','광고','기타'],defaultType:'기도',songType:'찬양',countWord:'찬양',kindLabel:'예배 구분',nextWord:'예배',itemAddLabel:'＋ 기도·말씀 등 추가',itemTitlePlaceholder:'예: 대표 기도',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 송년 감사예배'},
 band:{id:'band',label:'일반 밴드',leaderLabel:'리더',leaderMeta:'리더 ',leaderShare:'리더: ',kinds:['합주','공연','버스킹','정기 연주','기타'],defaultKind:'합주',types:['곡','멘트','휴식','튜닝','공지','기타'],defaultType:'멘트',songType:'곡',countWord:'곡',kindLabel:'구분',nextWord:'일정',itemAddLabel:'＋ 멘트·휴식 등 추가',itemTitlePlaceholder:'예: 오프닝 멘트',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 가을 정기 공연'}
@@ -206,12 +209,13 @@ function scrollRestore(sn){if(!sn)return;var sh=$('#sheet'),sb=$('#sheetBack'),b
 function sheetOpen(title,bodyHtml,after,keepScroll){
   $('#sheet').innerHTML='<div class="sheet-h"><h2>'+esc(title)+'</h2><button class="sheet-x" id="sheetClose" data-act="sheet-close" aria-label="닫기">✕</button></div><div class="sheet-body">'+bodyHtml+'</div>';
   $('#sheetBack').hidden=false;
+  document.body.classList.add('sheet-open');
   $('#sheetBack').scrollTop=keepScroll?(keepScroll.back||0):0;
   $('#sheet').scrollTop=keepScroll?(keepScroll.sheet||0):0;
   if(typeof after==='function')after($('#sheet'));
   if(keepScroll)scrollRestore(keepScroll);
 }
-function sheetClose(){$('#sheetBack').hidden=true;$('#sheet').innerHTML='';try{$('#sheetBack').style.zIndex='';}catch(e){}}
+function sheetClose(){$('#sheetBack').hidden=true;$('#sheet').innerHTML='';document.body.classList.remove('sheet-open');try{$('#sheetBack').style.zIndex='';}catch(e){}}
 bindBackdropClose($('#confirmBack'),closeConfirm);
 bindBackdropClose($('#sheetBack'),function(){sheetClose();render();});
 /* v2.1.5 — 시트 안에서 손가락/마우스를 누르고 있는 동안(pointerdown~pointerup)에는 구조 재렌더를 미룬다.
@@ -226,6 +230,10 @@ function releaseSheetPress(ev){
 }
 document.addEventListener('pointerup',releaseSheetPress,true);
 document.addEventListener('pointercancel',releaseSheetPress,true);
+/* v2.1.8 — 한글 IME 조합 중(compositionstart~compositionend)에는 원격 반영·설정 재렌더가 입력을 가로채지 않게 한다 */
+var imeComposing=false;
+document.addEventListener('compositionstart',function(){imeComposing=true;},true);
+document.addEventListener('compositionend',function(){imeComposing=false;},true);
 /* ── 테마 ── */
 function applyTheme(t){if(THEMES.indexOf(t)<0)t='auto';document.documentElement.setAttribute('data-theme',t);}function cycleTheme(){var s=getSettings();var th=document.documentElement.getAttribute('data-theme');var isDark=(th==='dark')||((th==='auto'||!th)&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var nx=isDark?'light':'dark';s.theme=nx;saveSettings(s);applyTheme(nx);toast('테마: '+THEME_NAME[nx]);if(!$('#sheetBack').hidden&&$('#sheet').getAttribute('data-kind')==='settings')openSettings();}
 var state={tab:'home',contiSel:null,noticeSel:null,songQuery:'',songKey:'',unread:false,teamJoinKind:'',settingsSig:''};function nextService(){var list=getServices().slice().sort(function(a,b){return String(a.date+a.time).localeCompare(String(b.date+b.time));});var tk=todayKey();for(var i=0;i<list.length;i++){if(String(list[i].date)>=tk)return list[i];}return list.length?list[list.length-1]:null;}function serviceById(id){var l=getServices();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function songById(id){var l=getSongs();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function sheetCount(){var sh=getSheets();return Object.keys(sh).filter(function(k){return sh[k]&&sh[k].dataUrl;}).length;}/* ── 헤더 ── */
@@ -252,6 +260,41 @@ function lastSungOf(songId){
   var p=String(svc.date).split('-');var md=((+p[1])||1)+'.'+((+p[2])||1);
   var kind=String(svc.kind||svc.title||'').trim();
   return {date:svc.date,svcId:svc.id,planned:!past,text:(past?'최근: ':'예정: ')+md+(kind?' '+kind:'')};
+}
+/* v2.1.8 — 목록용: 마지막 찬양일을 곡별로 한 번에 계산한다(곡마다 getServices() 를 다시 읽지 않는다) */
+function lastSungMap(){
+  var tk=todayKey(),list=getServices(),map={},i,j;
+  for(i=0;i<list.length;i++){
+    var sv=list[i];if(!sv||!sv.date)continue;
+    var its=sv.items||[];
+    for(j=0;j<its.length;j++){
+      var sid=its[j]&&its[j].songId;if(!sid)continue;
+      var m=map[sid]||(map[sid]={past:null,future:null});
+      var k=String(sv.date)+' '+(sv.time||'');
+      if(String(sv.date)<=tk){if(!m.past||k>String(m.past.date)+' '+(m.past.time||''))m.past=sv;}
+      else{if(!m.future||k<String(m.future.date)+' '+(m.future.time||''))m.future=sv;}
+    }
+  }
+  var out={};
+  Object.keys(map).forEach(function(sid){
+    var m=map[sid];var svc=m.past||m.future;if(!svc)return;
+    var p=String(svc.date).split('-');var md=((+p[1])||1)+'.'+((+p[2])||1);
+    var kind=String(svc.kind||svc.title||'').trim();
+    out[sid]={date:svc.date,svcId:svc.id,planned:!m.past,text:(m.past?'최근: ':'예정: ')+md+(kind?' '+kind:'')};
+  });
+  return out;
+}
+/* v2.1.8 — 목록 썸네일: innerHTML 에 대용량 dataUrl(수십~수백 KB × 339장)을 직접 넣지 않고 자리표시만 그린 뒤
+   캐시의 주소를 .src 로 바로 채운다 + loading=lazy 로 화면 밖 디코드를 미룬다 */
+function hydrateSheetThumbs(root){
+  if(!root)return;
+  var imgs=root.querySelectorAll('img[data-sheet-thumb]');if(!imgs.length)return;
+  for(var i=0;i<imgs.length;i++){
+    var el=imgs[i],id=el.getAttribute('data-sheet-thumb');if(!id||el.__hyd)continue;
+    el.__hyd=1;
+    var du=sheetImgCache[id]||'';
+    if(du)el.src=du;
+  }
 }
 /* ── v2.1.4 — 악보함 중복 곡 찾기: 제목 정규화(공백·문장부호·괄호·키 표기 제거 + 소문자) ── */
 function normTitleForDup(t){
@@ -289,9 +332,9 @@ function openDupSheet(){
   h+='<p class="notice">제목의 공백·문장부호·괄호·키 표기를 빼고 같은 곡만 모았어요. 자동으로 합치거나 지우지 않아요 — 직접 확인하고 정리해 주세요.</p>';
   sheetOpen('중복 곡 찾기',h,function(root){root.setAttribute('data-kind','dup');});
 }
-function renderSongs(){var q=(state.songQuery||'').trim().toLowerCase();var songs=getSongs().slice().sort(function(a,b){return String(a.title||'').localeCompare(String(b.title||''),'ko');});var sh=getSheets();var dg=dupTitleGroups();var h='<div class="btnrow" style="margin-top:2px"><button class="btn primary" data-act="upload-open" style="flex:2">＋ 악보 올리기</button><button class="btn" data-act="song-new">＋ 새 곡 추가</button></div>'+'<div class="search" style="margin-top:10px"><input class="inp" id="songQuery" placeholder="곡 제목·가사·메모·코드 검색" value="'+esc(state.songQuery)+'" inputmode="search"></div>';if(dg.length)h+='<div class="dup-chiprow"><button class="dup-chip" data-act="dup-open" aria-label="중복 찾기" title="중복 찾기">🧩 중복 '+dg.length+'묶음</button></div>';h+='<div class="keybar">';h+='<button class="kbtn'+(state.songKey?'':' on')+'" data-act="key-filter" data-key="">전체 '+songs.length+'</button>';var keysPresent={};songs.forEach(function(s){if(s.perfKey)keysPresent[s.perfKey]=1;});KEYS.forEach(function(k){if(keysPresent[k])h+='<button class="kbtn'+(state.songKey===k?' on':'')+'" data-act="key-filter" data-key="'+k+'">'+k+'</button>';});h+='</div>';var list=songs.filter(function(s){if(state.songKey&&s.perfKey!==state.songKey)return false;if(!q)return true;var hay=((s.title||'')+' '+(s.artist||'')+' '+(s.chords||'')+' '+(s.memo||'')+' '+(s.lyrics||'')).toLowerCase();return hay.indexOf(q)>=0;});h+='<div class="sec"><div class="sec-h"><h2>곡 '+list.length+' · 악보 '+sheetCount()+'장</h2></div>';if(!songs.length){h+='<div class="card"><div class="empty">아직 저장된 곡이 없어요.<br>「악보 올리기」로 악보 사진을 올리거나 「새 곡 추가」로 직접 적어 보세요.</div></div>';}else if(!list.length){h+='<div class="card"><div class="empty">조건에 맞는 곡이 없어요.</div></div>';}else{h+='<div class="list">';list.forEach(function(s){var rec=sh[s.id];var okImg=rec&&isSafeSheetUrl(rec.dataUrl);var ls=lastSungOf(s.id);h+='<div class="scard sr"><button class="s-main" data-act="song-open" data-id="'+esc(s.id)+'"><span class="thumb">'+(okImg?'<img src="'+esc(rec.dataUrl)+'" alt="">':'♪')+'</span><span class="s-body"><span class="s-t">'+esc(s.title||'제목 없음')+'</span><span class="s-m">'+esc([s.artist||'',s.bpm?s.bpm+' BPM':'',s.meter||'',okImg?'악보 있음':'악보 없음'].filter(Boolean).join(' · '))+'</span>'+(ls?'<span class="s-d">'+esc(ls.text)+'</span>':'')+'</span><span class="s-k">'+esc(s.perfKey||'—')+'<small>KEY</small></span></button><button class="btn sm danger s-del" data-act="song-del-row" data-id="'+esc(s.id)+'" aria-label="삭제">삭제</button></div>';});h+='</div>';}h+='</div>';return h;}/* ── 알림 ── */
+function renderSongs(){var q=(state.songQuery||'').trim().toLowerCase();var songs=getSongs().slice().sort(function(a,b){return String(a.title||'').localeCompare(String(b.title||''),'ko');});var sh=getSheets();var dg=dupTitleGroups();var lsMap=lastSungMap();var h='<div class="btnrow" style="margin-top:2px"><button class="btn primary" data-act="upload-open" style="flex:2">＋ 악보 올리기</button><button class="btn" data-act="song-new">＋ 새 곡 추가</button></div>'+'<div class="search" style="margin-top:10px"><input class="inp" id="songQuery" placeholder="곡 제목·가사·메모·코드 검색" value="'+esc(state.songQuery)+'" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>';if(dg.length)h+='<div class="dup-chiprow"><button class="dup-chip" data-act="dup-open" aria-label="중복 찾기" title="중복 찾기">🧩 중복 '+dg.length+'묶음</button></div>';h+='<div class="keybar">';h+='<button class="kbtn'+(state.songKey?'':' on')+'" data-act="key-filter" data-key="">전체 '+songs.length+'</button>';var keysPresent={};songs.forEach(function(s){if(s.perfKey)keysPresent[s.perfKey]=1;});KEYS.forEach(function(k){if(keysPresent[k])h+='<button class="kbtn'+(state.songKey===k?' on':'')+'" data-act="key-filter" data-key="'+k+'">'+k+'</button>';});h+='</div>';var list=songs.filter(function(s){if(state.songKey&&s.perfKey!==state.songKey)return false;if(!q)return true;var hay=((s.title||'')+' '+(s.artist||'')+' '+(s.chords||'')+' '+(s.memo||'')+' '+(s.lyrics||'')).toLowerCase();return hay.indexOf(q)>=0;});h+='<div class="sec"><div class="sec-h"><h2>곡 '+list.length+' · 악보 '+sheetCount()+'장</h2></div>';if(!songs.length){h+='<div class="card"><div class="empty">아직 저장된 곡이 없어요.<br>「악보 올리기」로 악보 사진을 올리거나 「새 곡 추가」로 직접 적어 보세요.</div></div>';}else if(!list.length){h+='<div class="card"><div class="empty">조건에 맞는 곡이 없어요.</div></div>';}else{h+='<div class="list">';list.forEach(function(s){var rec=sh[s.id];var okImg=rec&&isSafeSheetUrl(rec.dataUrl);var ls=lsMap[s.id];h+='<div class="scard sr"><button class="s-main" data-act="song-open" data-id="'+esc(s.id)+'"><span class="thumb">'+(okImg?'<img data-sheet-thumb="'+esc(s.id)+'" alt="" loading="lazy" decoding="async">':'♪')+'</span><span class="s-body"><span class="s-t">'+esc(s.title||'제목 없음')+'</span><span class="s-m">'+esc([s.artist||'',s.bpm?s.bpm+' BPM':'',s.meter||'',okImg?'악보 있음':'악보 없음'].filter(Boolean).join(' · '))+'</span>'+(ls?'<span class="s-d">'+esc(ls.text)+'</span>':'')+'</span><span class="s-k">'+esc(s.perfKey||'—')+'<small>KEY</small></span></button><button class="btn sm danger s-del" data-act="song-del-row" data-id="'+esc(s.id)+'" aria-label="삭제">삭제</button></div>';});h+='</div>';}h+='</div>';return h;}/* ── 알림 ── */
 function renderAlerts(){var list=getNotifs();var svc=nextService();var h='<div class="detailbar"><button class="btn sm ghost" data-act="go" data-tab="home">‹ 홈으로</button><span class="detailtag">🔔 알림</span></div>';h+='<section class="card" style="margin-top:8px"><div class="sec-h" style="margin:0 0 8px"><h2>카톡으로 알리기</h2></div>'+'<p class="small muted" style="margin:0 0 10px">콘티나 변경 내용을 문구로 만들어 복사한 뒤 카톡·문자로 붙여 넣어 보내세요.</p>'+'<div class="btnrow">'+(svc?'<button class="btn primary" data-act="kakao" data-svc="'+esc(svc.id)+'">💬 다음 예배 콘티 문구</button>':'')+'<button class="btn" data-act="notif-new">➕ 알림 문구 직접 쓰기</button></div></section>';h+='<div class="sec"><div class="sec-h"><h2>알림 기록 ('+list.length+')</h2>'+(list.length?'<button class="more" data-act="notif-clear">전체 지우기</button>':'')+'</div>';if(!list.length){h+='<div class="card"><div class="empty">아직 알림 기록이 없어요.<br>콘티를 만들거나 악보를 올리면 여기에 차곡차곡 남아요.</div></div>';}else{h+='<div class="nlist">';list.forEach(function(n){h+='<div class="nrow" data-nid="'+esc(n.id)+'"><span class="n-ic">'+(n.kind==='conti'?'📋':n.kind==='sheet'?'🎼':n.kind==='kakao'?'💬':'🔔')+'</span><span class="n-b"><span class="n-t">'+esc(n.text)+'</span><span class="n-d">'+esc(n.at||'')+'</span></span><button class="ib del" data-act="notif-del" data-id="'+esc(n.id)+'" aria-label="삭제">✕</button></div>';});h+='</div>';}h+='</div>';h+='<p class="notice"><b>안내</b> — 팀을 연결하면 팀원이 새 콘티를 올리거나 악보를 수정할 때 여기에 알림이 쌓여요. 앱 밖 원격 푸시는 무료 모드에서 지원하지 않아요.</p>';return h;}/* ── 공지사항 ── */
-function getNotices(){var a=loadJSON('notices',[]);return Array.isArray(a)?a:[];}function saveNotices(a){var pids=[];if(typeof team==='object'&&team)pids=stampLocalChanges('notices',a)||[];saveJSON('notices',a);if(typeof teamReady==='function'&&teamReady())scheduleTeamPush('notices',pids);}function noticeById(id){var l=getNotices();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function sortNotices(a){return a.slice().sort(function(x,y){return (y.pinned?1:0)-(x.pinned?1:0)||String(y.createdAt||'').localeCompare(String(x.createdAt||''));});}function nDate(s){return String(s||'').slice(0,10).replace(/-/g,'.');}function renderNotices(){if(state.noticeSel){var n=noticeById(state.noticeSel);if(n)return renderNoticeDetail(n);state.noticeSel=null;}var list=sortNotices(getNotices());var h='<div class="sec-h" style="margin-top:4px"><h2>공지사항</h2>'+(list.length?'<span class="detailtag">'+list.length+'개</span>':'')+'</div><button class="btn cta" data-act="notice-new"><span class="plus" aria-hidden="true">＋</span>공지 올리기</button>';if(!list.length)return h+'<div class="card" style="margin-top:12px"><div class="empty">아직 공지사항이 없어요.<br>첫 공지로 팀에 알릴 내용을 올려 보세요.</div><div class="btnrow" style="padding:0 16px 18px"><button class="btn soft" data-act="notice-new">＋ 첫 공지 올리기</button></div></div>';return h+'<div class="nlist" style="margin-top:12px">'+list.map(function(n){return '<button class="nc-item'+(n.pinned?' pin':'')+'" data-act="notice-open" data-id="'+esc(n.id)+'"><span class="nc-h">'+(n.pinned?'<span class="nc-pin">📌 고정</span>':'')+(n.author?'<span class="nc-meta">'+esc(n.author)+'</span>':'')+'<span class="nc-date">'+esc(nDate(n.createdAt))+'</span></span><span class="nc-ttl">'+esc(n.title||'제목 없음')+'</span><span class="nc-prev">'+esc(String(n.body||'').split('\n')[0])+'</span></button>';}).join('')+'</div>';}function renderNoticeDetail(n){return '<div class="detailbar"><button class="btn sm ghost" data-act="notice-back">‹ 공지 목록</button><span class="detailtag">📢 공지사항</span></div><section class="card" style="margin-top:10px"><div class="nc-h">'+(n.pinned?'<span class="nc-pin">📌 고정</span>':'')+'<span class="nc-meta">'+esc(nDate(n.createdAt))+(n.author?' · '+esc(n.author):'')+'</span>'+(n.updatedAt&&n.updatedAt!==n.createdAt?'<span class="nc-date">수정 '+esc(nDate(n.updatedAt))+'</span>':'')+'</div><h2 class="nc-ttl big">'+esc(n.title||'제목 없음')+'</h2><div class="nc-bd">'+esc(n.body||'').replace(/\n/g,'<br>')+'</div><div class="btnrow" style="margin-top:16px"><button class="btn sm" data-act="notice-edit" data-id="'+esc(n.id)+'">수정</button><button class="btn sm danger" data-act="notice-del" data-id="'+esc(n.id)+'">삭제</button></div></section>';}function openNoticeForm(id){var n=id?noticeById(id):null;var html='<div class="fld"><span>제목</span><input class="inp" id="nfTitle" maxlength="80" placeholder="예: 12월 4주차 콘티 안내" value="'+esc(n?n.title:'')+'"></div><div class="fld"><span>내용</span><textarea class="inp" id="nfBody" rows="7" placeholder="찬양팀에 알릴 내용을 적어 주세요">'+esc(n?n.body:'')+'</textarea></div><div class="fld"><span>작성자 <i>선택</i></span><input class="inp" id="nfAuthor" maxlength="20" placeholder="예: 인도자 · 찬양팀" value="'+esc(n?n.author:'')+'"></div><label class="nc-pinrow"><input type="checkbox" id="nfPin"'+(n&&n.pinned?' checked':'')+'><b>상단 고정</b> <small>맨 위에 고정해서 보여 줘요</small></label><div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="notice-save" data-id="'+esc(n?n.id:'')+'">'+(n?'수정 저장':'공지 올리기')+'</button></div>';sheetOpen(n?'공지 수정':'공지 올리기',html);}function saveNoticeForm(id){var t=($('#nfTitle').value||'').trim(),b=($('#nfBody').value||'').trim(),a=($('#nfAuthor').value||'').trim(),p=!!($('#nfPin')&&$('#nfPin').checked);if(!t){toast('제목을 입력해 주세요');return;}if(!b){toast('내용을 입력해 주세요');return;}var l=getNotices(),now=new Date().toISOString(),nid=id;if(id){for(var i=0;i<l.length;i++)if(l[i].id===id){l[i].title=t;l[i].body=b;l[i].author=a;l[i].pinned=p;l[i].updatedAt=now;}pushNotif('공지 수정 · '+t,'info');}else{nid=uid('nc');l.unshift({id:nid,title:t,body:b,author:a,pinned:p,createdAt:now,updatedAt:now});pushNotif('새 공지 · '+t,'info');}saveNotices(l);sheetClose();state.tab='notices';state.noticeSel=nid;render();window.scrollTo(0,0);toast(id?'공지를 수정했어요':'공지를 올렸어요');}function deleteNotice(id){var n=noticeById(id);if(!n)return;askConfirm('공지를 삭제할까요?','「'+(n.title||'')+'」 공지를 지워요. 되돌릴 수 없어요.','삭제',function(){saveNotices(getNotices().filter(function(x){return x.id!==id;}));state.noticeSel=null;render();toast('공지를 삭제했어요');});}function openSongDel(id){var s=songById(id);if(!s)return;var rec=getSheets()[id];
+function getNotices(){var a=loadJSON('notices',[]);return Array.isArray(a)?a:[];}function saveNotices(a){var pids=[];if(typeof team==='object'&&team)pids=stampLocalChanges('notices',a)||[];saveJSON('notices',a);if(typeof teamReady==='function'&&teamReady())scheduleTeamPush('notices',pids);}function noticeById(id){var l=getNotices();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function sortNotices(a){return a.slice().sort(function(x,y){return (y.pinned?1:0)-(x.pinned?1:0)||String(y.createdAt||'').localeCompare(String(x.createdAt||''));});}function nDate(s){return String(s||'').slice(0,10).replace(/-/g,'.');}function renderNotices(){if(state.noticeSel){var n=noticeById(state.noticeSel);if(n)return renderNoticeDetail(n);state.noticeSel=null;}var list=sortNotices(getNotices());var h='<div class="sec-h" style="margin-top:4px"><h2>공지사항</h2>'+(list.length?'<span class="detailtag">'+list.length+'개</span>':'')+'</div><button class="btn cta" data-act="notice-new"><span class="plus" aria-hidden="true">＋</span>공지 올리기</button>';if(!list.length)return h+'<div class="card" style="margin-top:12px"><div class="empty">아직 공지사항이 없어요.<br>첫 공지로 팀에 알릴 내용을 올려 보세요.</div><div class="btnrow" style="padding:0 16px 18px"><button class="btn soft" data-act="notice-new">＋ 첫 공지 올리기</button></div></div>';return h+'<div class="nlist" style="margin-top:12px">'+list.map(function(n){return '<button class="nc-item'+(n.pinned?' pin':'')+'" data-act="notice-open" data-id="'+esc(n.id)+'"><span class="nc-h">'+(n.pinned?'<span class="nc-pin">📌 고정</span>':'')+(n.author?'<span class="nc-meta">'+esc(n.author)+'</span>':'')+'<span class="nc-date">'+esc(nDate(n.createdAt))+'</span></span><span class="nc-ttl">'+esc(n.title||'제목 없음')+'</span><span class="nc-prev">'+esc(String(n.body||'').split('\n')[0])+'</span></button>';}).join('')+'</div>';}function renderNoticeDetail(n){return '<div class="detailbar"><button class="btn sm ghost" data-act="notice-back">‹ 공지 목록</button><span class="detailtag">📢 공지사항</span></div><section class="card" style="margin-top:10px"><div class="nc-h">'+(n.pinned?'<span class="nc-pin">📌 고정</span>':'')+'<span class="nc-meta">'+esc(nDate(n.createdAt))+(n.author?' · '+esc(n.author):'')+'</span>'+(n.updatedAt&&n.updatedAt!==n.createdAt?'<span class="nc-date">수정 '+esc(nDate(n.updatedAt))+'</span>':'')+'</div><h2 class="nc-ttl big">'+esc(n.title||'제목 없음')+'</h2><div class="nc-bd">'+esc(n.body||'').replace(/\n/g,'<br>')+'</div><div class="btnrow" style="margin-top:16px"><button class="btn sm" data-act="notice-edit" data-id="'+esc(n.id)+'">수정</button><button class="btn sm danger" data-act="notice-del" data-id="'+esc(n.id)+'">삭제</button></div></section>';}function openNoticeForm(id){var n=id?noticeById(id):null;var html='<div class="fld"><span>제목</span><input class="inp" id="nfTitle" maxlength="80" placeholder="예: 12월 4주차 콘티 안내" value="'+esc(n?n.title:'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div><div class="fld"><span>내용</span><textarea class="inp" id="nfBody" rows="7" placeholder="찬양팀에 알릴 내용을 적어 주세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">'+esc(n?n.body:'')+'</textarea></div><div class="fld"><span>작성자 <i>선택</i></span><input class="inp" id="nfAuthor" maxlength="20" placeholder="예: 인도자 · 찬양팀" value="'+esc(n?n.author:'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div><label class="nc-pinrow"><input type="checkbox" id="nfPin"'+(n&&n.pinned?' checked':'')+'><b>상단 고정</b> <small>맨 위에 고정해서 보여 줘요</small></label><div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="notice-save" data-id="'+esc(n?n.id:'')+'">'+(n?'수정 저장':'공지 올리기')+'</button></div>';sheetOpen(n?'공지 수정':'공지 올리기',html);}function saveNoticeForm(id){var t=($('#nfTitle').value||'').trim(),b=($('#nfBody').value||'').trim(),a=($('#nfAuthor').value||'').trim(),p=!!($('#nfPin')&&$('#nfPin').checked);if(!t){toast('제목을 입력해 주세요');return;}if(!b){toast('내용을 입력해 주세요');return;}var l=getNotices(),now=new Date().toISOString(),nid=id;if(id){for(var i=0;i<l.length;i++)if(l[i].id===id){l[i].title=t;l[i].body=b;l[i].author=a;l[i].pinned=p;l[i].updatedAt=now;}pushNotif('공지 수정 · '+t,'info');}else{nid=uid('nc');l.unshift({id:nid,title:t,body:b,author:a,pinned:p,createdAt:now,updatedAt:now});pushNotif('새 공지 · '+t,'info');}saveNotices(l);sheetClose();state.tab='notices';state.noticeSel=nid;render();window.scrollTo(0,0);toast(id?'공지를 수정했어요':'공지를 올렸어요');}function deleteNotice(id){var n=noticeById(id);if(!n)return;askConfirm('공지를 삭제할까요?','「'+(n.title||'')+'」 공지를 지워요. 되돌릴 수 없어요.','삭제',function(){saveNotices(getNotices().filter(function(x){return x.id!==id;}));state.noticeSel=null;render();toast('공지를 삭제했어요');});}function openSongDel(id){var s=songById(id);if(!s)return;var rec=getSheets()[id];
 var refs=getServices().filter(function(v){return (v.items||[]).some(function(it){return it.songId===id;});});
 var html='<p class="delq">아래 곡과 악보를 삭제할까요? 되돌릴 수 없어요.</p><div class="card" style="padding:12px 14px"><b style="font-size:16px">'+esc(s.title||'제목 없음')+'</b><div class="small muted">'+esc([s.perfKey?s.perfKey+'키':'',s.bpm?s.bpm+' BPM':'',rec&&rec.dataUrl?'악보 있음':'악보 없음'].filter(Boolean).join(' · '))+'</div></div>'+(refs.length?'<p class="small muted" style="margin:8px 0 0">콘티 '+refs.length+'개에서도 함께 빠져요: '+esc(refs.map(function(v){return v.title||shortDate(v.date);}).join(', '))+'</p>':'')+'<div class="btnrow" style="margin-top:14px"><button class="btn" data-act="sheet-close">취소</button><button class="btn danger" data-act="song-del-go" data-id="'+esc(id)+'">삭제</button></div>';
 sheetOpen('악보 삭제',html,function(root){root.setAttribute('data-kind','song-del');});}
@@ -321,10 +364,10 @@ h+='<div class="card"><div class="up-prev">'+(isSafeSheetUrl(u.dataUrl)?'<img sr
 if(isSafeSheetUrl(u.dataUrl))h+='<div class="sheetzoom-hint">🔍 악보를 누르면 크게 볼 수 있어요</div>';
 
 h+=upExtraHtml(u);
-h+='<div class="fld"><span>곡 제목</span><input class="inp" id="upTitle" maxlength="60" placeholder="곡 제목" value="'+esc(u.title)+'"></div>';
-h+='<div class="grid2"><div class="fld"><span>원키</span><select class="inp" id="upKey"><option value="">키 선택</option>'+KEYS.map(function(k){return '<option'+(u.key===k?' selected':'')+'>'+k+'</option>';}).join('')+'</select></div><div class="fld"><span>BPM</span><input class="inp" id="upBpm" inputmode="numeric" placeholder="예: 72" value="'+esc(u.bpm)+'"></div></div>';
+h+='<div class="fld"><span>곡 제목</span><input class="inp" id="upTitle" maxlength="60" placeholder="곡 제목" value="'+esc(u.title)+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>';
+h+='<div class="grid2"><div class="fld"><span>원키</span><select class="inp" id="upKey"><option value="">키 선택</option>'+KEYS.map(function(k){return '<option'+(u.key===k?' selected':'')+'>'+k+'</option>';}).join('')+'</select></div><div class="fld"><span>BPM</span><input class="inp" id="upBpm" inputmode="numeric" placeholder="예: 72" value="'+esc(u.bpm)+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div></div>';
 h+='<div class="grid2"><div class="fld"><span>박자</span><select class="inp" id="upMeter">'+['4/4','3/4','6/8','2/4','기타'].map(function(k){return '<option'+(u.meter===k?' selected':'')+'>'+k+'</option>';}).join('')+'</select></div><div class="fld"><span>콘티에 바로 담기</span><select class="inp" id="upTarget">'+upTgtOpts(u.target)+'</select></div></div>';
-h+='<div class="fld"><span>메모 <i>선택</i></span><input class="inp" id="upMemo" maxlength="60" placeholder="예: 인트로 반복 · 2절부터" value="'+esc(u.memo)+'"></div>';
+h+='<div class="fld"><span>메모 <i>선택</i></span><input class="inp" id="upMemo" maxlength="60" placeholder="예: 인트로 반복 · 2절부터" value="'+esc(u.memo)+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>';
 h+='<div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="up-save" style="flex:2">💾 악보함에 저장</button><button class="btn soft" data-act="up-skip">건너뛰기</button></div><button class="btn ghost block" style="margin-top:8px" data-act="up-clear">처음부터 다시 고르기</button></div>';
 return h;
 }
@@ -362,19 +405,37 @@ else if(state.tab==='songs')h=renderSongs();
 else if(state.tab==='notices')h=renderNotices();
 else h=renderAlerts();
 $('#view').innerHTML=h;
+hydrateSheetThumbs($('#view'));
 $$('#tabbar .tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===state.tab);});
 renderHdr();updateTabDot();
 if(state.tab==='alerts'){var a=getNotifs();if(a.some(function(n){return !n.read;})){a.forEach(function(n){n.read=true;});saveNotifs(a);updateTabDot();}}
-if(state.tab==='songs'){var qi=$('#songQuery');if(qi){qi.addEventListener('input',function(){state.songQuery=qi.value;var pos=qi.selectionStart;renderSongsListOnly();var q2=$('#songQuery');if(q2){q2.focus();try{q2.setSelectionRange(pos,pos);}catch(e){}}});}}
+if(state.tab==='songs'){bindSongSearch();}
+}
+/* v2.1.8 — 한글 IME 조합(composition) 중에는 검색 목록을 다시 그리지 않는다.
+   조합이 끝나면(compositionend) 바로, 영문·붙여넣기 같은 일반 입력은 140ms 디바운스 뒤 한 번만 그린다.
+   input 마다 focus()/setSelectionRange() 를 다시 잡던 코드는 지웠다 — 안드로이드(삼성 키보드)에서
+   조합을 끊어 글자가 한 자씩 늦게 들어오고 커서가 중간으로 옮겨지지 않던 원인. */
+var SEARCH_DEBOUNCE_MS=140,songSearchT=null,songSearchComp=false;
+function applySongSearch(){songSearchT=null;var qi=$('#songQuery');if(!qi)return;state.songQuery=qi.value;renderSongsListOnly();}
+function bindSongSearch(){
+  var qi=$('#songQuery');if(!qi)return;
+  qi.addEventListener('compositionstart',function(){songSearchComp=true;});
+  qi.addEventListener('compositionend',function(){songSearchComp=false;if(songSearchT)clearTimeout(songSearchT);songSearchT=setTimeout(applySongSearch,0);});
+  qi.addEventListener('input',function(ev){
+    if(songSearchComp||(ev&&ev.isComposing))return;
+    if(songSearchT)clearTimeout(songSearchT);
+    songSearchT=setTimeout(applySongSearch,SEARCH_DEBOUNCE_MS);
+  });
 }
 function renderSongsListOnly(){
-// 가볍게 리스트만 다시 그림 (입력 포커스 유지)
+// 가볍게 리스트만 다시 그림 (입력칸 DOM·포커스·커서는 건드리지 않는다)
 var tmp=document.createElement('div');tmp.innerHTML=renderSongs();
 var cur=$('#view');if(!cur)return;
 var newList=tmp.querySelector('.sec');
 var oldList=cur.querySelector('.sec');
 if(newList&&oldList){oldList.parentNode.replaceChild(newList,oldList);}
-var kb=$('#view .keybar');kb.querySelectorAll('.kbtn').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-key')||'')===(state.songKey||''));});
+var kb=$('#view .keybar');if(kb)kb.querySelectorAll('.kbtn').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-key')||'')===(state.songKey||''));});
+hydrateSheetThumbs(cur.querySelector('.sec'));
 }
 /* ── 악보 보기 (전체화면) ── */
 var sv={open:false,list:[],idx:0,scale:1,tx:0,ty:0,noui:false,base:null,fitScale:1,label:'',scoped:false,svcId:''};
@@ -863,12 +924,26 @@ return svc;
 /* ── 저장된 악보 불러오기 (콘티에 추가) ── */
 function openPicker(mode,svcId){
 state.pick={mode:mode||'conti',svcId:svcId||'',q:''};
-var html='<div class="search"><input class="inp" id="pickQuery" placeholder="곡 제목·키·아티스트 검색" inputmode="search"></div><div class="keybar" id="pickKeys"></div><div id="pickList" class="list" style="margin-top:10px"></div>';
+var html='<div class="search"><input class="inp" id="pickQuery" placeholder="곡 제목·키·아티스트 검색" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div><div class="keybar" id="pickKeys"></div><div id="pickList" class="list" style="margin-top:10px"></div>';
 sheetOpen('저장된 악보 불러오기',html,function(root){
 root.setAttribute('data-kind','pick');
 var qi=root.querySelector('#pickQuery');
-qi.addEventListener('input',function(){state.pick.q=qi.value;renderPickList();});
+bindPickSearch(qi);
 renderPickList();
+});
+}
+/* v2.1.8 — pickQuery 도 한글 조합 중에는 목록을 다시 그리지 않고, 조합이 끝난 뒤 한 번만 그린다
+   (조합마다 339곡 목록 + base64 썸네일 innerHTML 재생성으로 입력이 밀리던 원인) */
+var pickSearchT=null,pickSearchComp=false;
+function applyPickSearch(){pickSearchT=null;var qi=$('#pickQuery');if(!qi)return;state.pick.q=qi.value;renderPickList();}
+function bindPickSearch(qi){
+if(!qi)return;
+qi.addEventListener('compositionstart',function(){pickSearchComp=true;});
+qi.addEventListener('compositionend',function(){pickSearchComp=false;if(pickSearchT)clearTimeout(pickSearchT);pickSearchT=setTimeout(applyPickSearch,0);});
+qi.addEventListener('input',function(ev){
+if(pickSearchComp||(ev&&ev.isComposing))return;
+if(pickSearchT)clearTimeout(pickSearchT);
+pickSearchT=setTimeout(applyPickSearch,SEARCH_DEBOUNCE_MS);
 });
 }
 function renderPickList(){
@@ -876,17 +951,19 @@ var host=$('#pickList');if(!host)return;
 var q=(state.pick.q||'').trim().toLowerCase();
 var songs=getSongs().slice().sort(function(a,b){return String(a.title||'').localeCompare(String(b.title||''),'ko');});
 var sh=getSheets();
+var lsMap=lastSungMap();
 var curSvc=state.pick.mode==='conti'&&state.pick.svcId?serviceById(state.pick.svcId):null;
 var already={};(curSvc&&curSvc.items||[]).forEach(function(it){if(it.songId)already[it.songId]=1;});
 var kb=$('#pickKeys');
-if(kb){kb.innerHTML='<button class="kbtn" data-act="pick-all">전체</button>'+KEYS.filter(function(k){return songs.some(function(s){return s.perfKey===k;});}).map(function(k){return '<button class="kbtn" data-act="pick-key" data-key="'+k+'">'+k+'</button>';}).join('');}
+if(kb&&!kb.__built){kb.__built=1;kb.innerHTML='<button class="kbtn" data-act="pick-all">전체</button>'+KEYS.filter(function(k){return songs.some(function(s){return s.perfKey===k;});}).map(function(k){return '<button class="kbtn" data-act="pick-key" data-key="'+k+'">'+k+'</button>';}).join('');}
 var list=songs.filter(function(s){if(!q)return true;return ((s.title||'')+' '+(s.artist||'')+' '+(s.perfKey||'')+' '+(s.chords||'')).toLowerCase().indexOf(q)>=0;});
 if(!songs.length){host.innerHTML='<div class="empty">저장된 곡이 없어요.<br>먼저 악보를 올려 주세요.</div>';return;}
 if(!list.length){host.innerHTML='<div class="empty">검색 결과가 없어요.</div>';return;}
 host.innerHTML=list.map(function(s){
-var rec=sh[s.id];var okImg=rec&&isSafeSheetUrl(rec.dataUrl);
-return '<div class="scard" style="cursor:default"><span class="thumb">'+(okImg?'<img src="'+esc(rec.dataUrl)+'" alt="">':'♪')+'</span><span class="s-body"><span class="s-t">'+esc(s.title||'제목 없음')+'</span><span class="s-m">'+esc([s.artist||'',s.perfKey?s.perfKey+'키':'',s.bpm?s.bpm+' BPM':'',okImg?'악보 있음':'악보 없음'].filter(Boolean).join(' · '))+'</span>'+(lastSungOf(s.id)?'<span class="s-d">'+esc(lastSungOf(s.id).text)+'</span>':'')+'</span><button class="btn sm primary" data-act="pick-add" data-id="'+esc(s.id)+'">'+(already[s.id]?'＋ 한 번 더':'＋ 추가')+'</button></div>';
+var rec=sh[s.id];var okImg=rec&&isSafeSheetUrl(rec.dataUrl);var ls=lsMap[s.id];
+return '<div class="scard" style="cursor:default"><span class="thumb">'+(okImg?'<img data-sheet-thumb="'+esc(s.id)+'" alt="" loading="lazy" decoding="async">':'♪')+'</span><span class="s-body"><span class="s-t">'+esc(s.title||'제목 없음')+'</span><span class="s-m">'+esc([s.artist||'',s.perfKey?s.perfKey+'키':'',s.bpm?s.bpm+' BPM':'',okImg?'악보 있음':'악보 없음'].filter(Boolean).join(' · '))+'</span>'+(ls?'<span class="s-d">'+esc(ls.text)+'</span>':'')+'</span><button class="btn sm primary" data-act="pick-add" data-id="'+esc(s.id)+'">'+(already[s.id]?'＋ 한 번 더':'＋ 추가')+'</button></div>';
 }).join('');
+hydrateSheetThumbs(host);
 }
 function pickAdd(songId){
 var s=songById(songId);if(!s)return;
@@ -916,12 +993,12 @@ if(cSvc)(cSvc.items||[]).forEach(function(it,k){if(it.songId===s.id&&cIdx<0)cIdx
 var keyOpts=KEYS.map(function(k){return '<option value="'+k+'"'+(s.perfKey===k?' selected':'')+'>'+k+'</option>';}).join('');
 var yu=songYoutubeUrl(s);
 var yuInput=yu;var sgLS=lastSungOf(s.id);
-var html='<div class="fld"><span>제목</span><input class="inp" id="sg-title" value="'+esc(s.title||'')+'"></div>'+(sgLS?'<div class="sung-line" id="sg-last-sung">'+esc(sgLS.text)+'</div>':'')+
-'<div class="grid2"><div class="fld"><span>아티스트·작사</span><input class="inp" id="sg-artist" value="'+esc(s.artist||'')+'"></div><div class="fld"><span>원키</span><select class="inp" id="sg-orig"><option value="">—</option>'+KEYS.map(function(k){return '<option value="'+k+'"'+(s.origKey===k?' selected':'')+'>'+k+'</option>';}).join('')+'</select></div></div>'+
-'<div class="grid3"><div class="fld"><span>BPM</span><input class="inp" id="sg-bpm" inputmode="numeric" value="'+esc(s.bpm||'')+'"></div><div class="fld"><span>박자</span><select class="inp" id="sg-meter">'+['4/4','3/4','6/8','12/8','2/4'].map(function(m){return '<option'+(s.meter===m?' selected':'')+'>'+m+'</option>';}).join('')+'</select></div><div class="fld"><span>키</span><select class="inp" id="sg-key">'+keyOpts+'</select></div></div>'+
-'<div class="fld"><span>코드 진행 <i>키 기준</i></span><textarea class="inp" id="sg-chords" rows="4" placeholder="예: G  D/F#  Em7  C">'+esc(s.chords||'')+'</textarea></div>'+
-'<div class="fld"><span>가사 · 메모</span><textarea class="inp" id="sg-memo" rows="2" placeholder="가사 첫 줄·인트로·후렴·분위기 메모 (검색됨)">'+esc(s.memo||'')+'</textarea></div>'+
-'<div class="fld"><span>유튜브 링크 (선택)</span><input class="inp" id="sg-youtube" inputmode="url" placeholder="https://youtu.be/..." value="'+esc(yuInput)+'"><div class="fld-err" id="sg-youtube-msg" hidden>유튜브 주소만 입력할 수 있어요</div></div>'+
+var html='<div class="fld"><span>제목</span><input class="inp" id="sg-title" value="'+esc(s.title||'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+(sgLS?'<div class="sung-line" id="sg-last-sung">'+esc(sgLS.text)+'</div>':'')+
+'<div class="grid2"><div class="fld"><span>아티스트·작사</span><input class="inp" id="sg-artist" value="'+esc(s.artist||'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div><div class="fld"><span>원키</span><select class="inp" id="sg-orig"><option value="">—</option>'+KEYS.map(function(k){return '<option value="'+k+'"'+(s.origKey===k?' selected':'')+'>'+k+'</option>';}).join('')+'</select></div></div>'+
+'<div class="grid3"><div class="fld"><span>BPM</span><input class="inp" id="sg-bpm" inputmode="numeric" value="'+esc(s.bpm||'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div><div class="fld"><span>박자</span><select class="inp" id="sg-meter">'+['4/4','3/4','6/8','12/8','2/4'].map(function(m){return '<option'+(s.meter===m?' selected':'')+'>'+m+'</option>';}).join('')+'</select></div><div class="fld"><span>키</span><select class="inp" id="sg-key">'+keyOpts+'</select></div></div>'+
+'<div class="fld"><span>코드 진행 <i>키 기준</i></span><textarea class="inp" id="sg-chords" rows="4" placeholder="예: G  D/F#  Em7  C" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">'+esc(s.chords||'')+'</textarea></div>'+
+'<div class="fld"><span>가사 · 메모</span><textarea class="inp" id="sg-memo" rows="2" placeholder="가사 첫 줄·인트로·후렴·분위기 메모 (검색됨)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">'+esc(s.memo||'')+'</textarea></div>'+
+'<div class="fld"><span>유튜브 링크 (선택)</span><input class="inp" id="sg-youtube" inputmode="url" placeholder="https://youtu.be/..." value="'+esc(yuInput)+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="fld-err" id="sg-youtube-msg" hidden>유튜브 주소만 입력할 수 있어요</div></div>'+
 (yu?'<a class="btn soft yt-btn yt-link" href="'+esc(yu)+'" target="_blank" rel="noopener noreferrer">▶ 유튜브로 듣기</a>':'')+
 '<div class="fld"><span>악보</span>'+
 (rec&&isSafeSheetUrl(rec.dataUrl)?
@@ -975,12 +1052,12 @@ sheetClose();toast('저장했어요');render();
 }
 /* ── 새 곡 ── */
 function openSongNew(){
-var html='<div class="fld"><span>제목</span><input class="inp" id="ns-title" placeholder="곡 제목"></div>'+
-'<div class="grid2"><div class="fld"><span>아티스트·작사</span><input class="inp" id="ns-artist"></div><div class="fld"><span>키</span><select class="inp" id="ns-key">'+KEYS.map(function(k){return '<option'+(k==='G'?' selected':'')+'>'+k+'</option>';}).join('')+'</select></div></div>'+
-'<div class="grid2"><div class="fld"><span>BPM</span><input class="inp" id="ns-bpm" inputmode="numeric" placeholder="예: 76"></div><div class="fld"><span>박자</span><select class="inp" id="ns-meter">'+['4/4','3/4','6/8','12/8','2/4'].map(function(m){return '<option>'+m+'</option>';}).join('')+'</select></div></div>'+
-'<div class="fld"><span>코드 진행 (선택)</span><textarea class="inp" id="ns-chords" rows="3" placeholder="예: G  D/F#  Em7  C"></textarea></div>'+
-'<div class="fld"><span>메모 (선택)</span><textarea class="inp" id="ns-memo" rows="2"></textarea></div>'+
-'<div class="fld"><span>유튜브 링크 (선택)</span><input class="inp" id="ns-youtube" inputmode="url" placeholder="https://youtu.be/..."><div class="fld-err" id="ns-youtube-msg" hidden>유튜브 주소만 입력할 수 있어요</div></div>'+
+var html='<div class="fld"><span>제목</span><input class="inp" id="ns-title" placeholder="곡 제목" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+'<div class="grid2"><div class="fld"><span>아티스트·작사</span><input class="inp" id="ns-artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div><div class="fld"><span>키</span><select class="inp" id="ns-key">'+KEYS.map(function(k){return '<option'+(k==='G'?' selected':'')+'>'+k+'</option>';}).join('')+'</select></div></div>'+
+'<div class="grid2"><div class="fld"><span>BPM</span><input class="inp" id="ns-bpm" inputmode="numeric" placeholder="예: 76" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div><div class="fld"><span>박자</span><select class="inp" id="ns-meter">'+['4/4','3/4','6/8','12/8','2/4'].map(function(m){return '<option>'+m+'</option>';}).join('')+'</select></div></div>'+
+'<div class="fld"><span>코드 진행 (선택)</span><textarea class="inp" id="ns-chords" rows="3" placeholder="예: G  D/F#  Em7  C" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>'+
+'<div class="fld"><span>메모 (선택)</span><textarea class="inp" id="ns-memo" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>'+
+'<div class="fld"><span>유튜브 링크 (선택)</span><input class="inp" id="ns-youtube" inputmode="url" placeholder="https://youtu.be/..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="fld-err" id="ns-youtube-msg" hidden>유튜브 주소만 입력할 수 있어요</div></div>'+
 '<div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="song-new-save">저장</button></div>';
 sheetOpen('새 곡 추가',html,function(root){root.setAttribute('data-kind','songnew');});
 }
@@ -1000,9 +1077,9 @@ var tk=todayKey();
 var nextSun=(function(){var d=parseDk(tk);var add=(7-d.getDay())%7||7;return addDays(tk,add);})();
 var html='<div class="grid2"><div class="fld"><span>날짜</span><input class="inp" type="date" id="sv-date" value="'+nextSun+'"></div><div class="fld"><span>시간</span><input class="inp" type="time" id="sv-time" value="11:00"></div></div>'+
 '<div class="fld"><span>'+modeCfg().kindLabel+'</span><select class="inp" id="sv-kind">'+kindOpts('')+'</select></div>'+
-'<div class="fld"><span>제목 (선택)</span><input class="inp" id="sv-title" placeholder="'+modeCfg().titlePlaceholder+'"></div>'+
-'<div class="fld"><span>'+modeCfg().leaderLabel+' (선택)</span><input class="inp" id="sv-leader"></div>'+
-'<div class="fld"><span>메모 (선택)</span><input class="inp" id="sv-notes" placeholder="예: 성찬식"></div>'+
+'<div class="fld"><span>제목 (선택)</span><input class="inp" id="sv-title" placeholder="'+modeCfg().titlePlaceholder+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+'<div class="fld"><span>'+modeCfg().leaderLabel+' (선택)</span><input class="inp" id="sv-leader" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+'<div class="fld"><span>메모 (선택)</span><input class="inp" id="sv-notes" placeholder="예: 성찬식" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
 '<div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="service-new-save">콘티 만들기</button></div>';
 sheetOpen('새 콘티',html,function(root){root.setAttribute('data-kind','svcenew');});
 }
@@ -1017,9 +1094,9 @@ function openServiceEdit(id){
 var svc=serviceById(id);if(!svc)return;
 var html='<div class="grid2"><div class="fld"><span>날짜</span><input class="inp" type="date" id="se-date" value="'+esc(svc.date||'')+'"></div><div class="fld"><span>시간</span><input class="inp" type="time" id="se-time" value="'+esc(svc.time||'')+'"></div></div>'+
 '<div class="fld"><span>'+modeCfg().kindLabel+'</span><select class="inp" id="se-kind">'+kindOpts(svc.kind)+'</select></div>'+
-'<div class="fld"><span>제목</span><input class="inp" id="se-title" value="'+esc(svc.title||'')+'"></div>'+
-'<div class="fld"><span>'+modeCfg().leaderLabel+'</span><input class="inp" id="se-leader" value="'+esc(svc.leader||'')+'"></div>'+
-'<div class="fld"><span>메모</span><input class="inp" id="se-notes" value="'+esc(svc.notes||'')+'"></div>'+
+'<div class="fld"><span>제목</span><input class="inp" id="se-title" value="'+esc(svc.title||'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+'<div class="fld"><span>'+modeCfg().leaderLabel+'</span><input class="inp" id="se-leader" value="'+esc(svc.leader||'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+'<div class="fld"><span>메모</span><input class="inp" id="se-notes" value="'+esc(svc.notes||'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
 '<div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="service-edit-save" data-id="'+esc(svc.id)+'">저장</button></div>';
 sheetOpen('콘티 수정',html,function(root){root.setAttribute('data-kind','svceedit');});
 }
@@ -1049,8 +1126,8 @@ toast('다음 주 날짜로 복사했어요');render();
 }
 function openItemNew(svcId){
 var html='<div class="fld"><span>종류</span><select class="inp" id="ni-type">'+typeOpts('')+'</select></div>'+
-'<div class="fld"><span>제목</span><input class="inp" id="ni-title" placeholder="'+modeCfg().itemTitlePlaceholder+'"></div>'+
-'<div class="grid2"><div class="fld"><span>시간(분)</span><input class="inp" id="ni-min" inputmode="numeric" placeholder="2"></div><div class="fld"><span>메모 (선택)</span><input class="inp" id="ni-note"></div></div>'+
+'<div class="fld"><span>제목</span><input class="inp" id="ni-title" placeholder="'+modeCfg().itemTitlePlaceholder+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+'<div class="grid2"><div class="fld"><span>시간(분)</span><input class="inp" id="ni-min" inputmode="numeric" placeholder="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div><div class="fld"><span>메모 (선택)</span><input class="inp" id="ni-note" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div></div>'+
 '<div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="item-new-save" data-svc="'+esc(svcId)+'">추가</button></div>';
 sheetOpen('순서 항목 추가',html,function(root){root.setAttribute('data-kind','itemnew');});
 }
@@ -1067,9 +1144,9 @@ function openItemEdit(svcId,i){
 var svc=serviceById(svcId);if(!svc||!svc.items[i])return;
 var it=svc.items[i];
 var html=(it.songId?'<p class="small muted" style="margin:0 0 4px">연결된 곡: <b>'+esc(it.title||'')+'</b> (곡 정보는 악보함에서 수정)</p>':'<div class="fld"><span>종류</span><select class="inp" id="ie-type">'+optList(it.type,itemTypes())+'</select></div>')+
-'<div class="fld"><span>제목</span><input class="inp" id="ie-title" value="'+esc(it.title||'')+'"></div>'+
-'<div class="grid3"><div class="fld"><span>키</span><input class="inp" id="ie-key" value="'+esc(it.key||'')+'"></div><div class="fld"><span>BPM</span><input class="inp" id="ie-bpm" inputmode="numeric" value="'+esc(it.bpm||'')+'"></div><div class="fld"><span>분</span><input class="inp" id="ie-min" inputmode="numeric" value="'+esc(it.minutes||'')+'"></div></div>'+
-'<div class="fld"><span>메모</span><input class="inp" id="ie-note" value="'+esc(it.note||'')+'" placeholder="'+modeCfg().itemNotePlaceholder+'"></div>'+
+'<div class="fld"><span>제목</span><input class="inp" id="ie-title" value="'+esc(it.title||'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+'<div class="grid3"><div class="fld"><span>키</span><input class="inp" id="ie-key" value="'+esc(it.key||'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div><div class="fld"><span>BPM</span><input class="inp" id="ie-bpm" inputmode="numeric" value="'+esc(it.bpm||'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div><div class="fld"><span>분</span><input class="inp" id="ie-min" inputmode="numeric" value="'+esc(it.minutes||'')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div></div>'+
+'<div class="fld"><span>메모</span><input class="inp" id="ie-note" value="'+esc(it.note||'')+'" placeholder="'+modeCfg().itemNotePlaceholder+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
 '<div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="item-edit-save" data-svc="'+esc(svcId)+'" data-i="'+i+'">저장</button></div>';
 sheetOpen('항목 수정',html,function(root){root.setAttribute('data-kind','itemedit');});
 }
@@ -1246,7 +1323,7 @@ toast('악보 '+ls.length+'장을 순서대로 저장해요');
 /* ── 알림 직접 쓰기 ── */
 /* ── 알림 직접 쓰기 ── */
 function openNotifNew(){
-var html='<div class="fld"><span>알림 문구</span><textarea class="inp" id="nn-text" rows="3" placeholder="예: 이번 주 수요 예배 시간이 19:30으로 바뀌었어요"></textarea></div>'+
+var html='<div class="fld"><span>알림 문구</span><textarea class="inp" id="nn-text" rows="3" placeholder="예: 이번 주 수요 예배 시간이 19:30으로 바뀌었어요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>'+
 '<div class="btnrow" style="margin-top:12px"><button class="btn primary" data-act="notif-new-save">기록하고 문구 복사</button></div>';
 sheetOpen('알림 문구 직접 쓰기',html,function(root){root.setAttribute('data-kind','nnew');});
 }
@@ -1258,7 +1335,7 @@ var html='<p class="small muted" style="margin:0 0 8px">아래 내용을 복사�
 sheetOpen('백업 내보내기',html,function(root){root.setAttribute('data-kind','backup');root.setAttribute('data-json',json);});
 }
 function backupImport(){
-var html='<p class="small muted" style="margin:0 0 8px">내보낸 백업 내용을 붙여 넣고 가져오기를 누르세요. 지금 내용은 덮어써요.</p><textarea class="inp" id="imp-text" rows="8" placeholder=\'{"v":"1.3.0",...}\'></textarea><div class="btnrow" style="margin-top:12px"><button class="btn primary" data-act="backup-import-go">가져오기</button></div>';
+var html='<p class="small muted" style="margin:0 0 8px">내보낸 백업 내용을 붙여 넣고 가져오기를 누르세요. 지금 내용은 덮어써요.</p><textarea class="inp" id="imp-text" rows="8" placeholder=\'{"v":"1.3.0",...}\' autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><div class="btnrow" style="margin-top:12px"><button class="btn primary" data-act="backup-import-go">가져오기</button></div>';
 sheetOpen('백업 가져오기',html,function(root){root.setAttribute('data-kind','import');});
 }
 /* ── 이벤트 ── */
@@ -2048,6 +2125,7 @@ function uploadLocalToTeam(){
 }
 function refreshUIFromRemote(){
   updateTabDot();
+  if(imeComposing)return;
   if(!$('#sheetBack').hidden||!$('#confirmBack').hidden||sv.open)return;
   var ae=document.activeElement; if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
   render();
@@ -2081,6 +2159,7 @@ function updateTeamDynamicText(){
 function refreshTeamUI(){
   updateTeamRefreshBtn();
   updateTabDot();
+  if(imeComposing)return;
   if($('#sheetBack').hidden||$('#sheet').getAttribute('data-kind')!=='settings'){ pendingSettingsRerender=false; return; }
   /* 1) 설정 시트가 열려 있고 동기화 상태 요소가 있으면 → DOM 유지, 글자만 제자리 갱신 (× 버튼·스크롤 그대로) */
   if($('#teamSyncStatus')&&state.settingsSig===settingsStructureSig()){
@@ -2521,13 +2600,13 @@ function firebaseWizardHtml(){
   h+='<div class="wstep"><span class="wstep-no">3</span><div class="wstep-b"><div class="wstep-t">Firestore Database 만들기</div><div class="wstep-d">왼쪽 「빌드 → Firestore Database」 → 「데이터베이스 만들기」 → <b>프로덕션 모드</b> → 위치 <b>asia-northeast3 (서울)</b>.</div></div></div>';
   h+='<div class="wstep"><span class="wstep-no">4</span><div class="wstep-b"><div class="wstep-t">보안 규칙 붙여넣고 게시</div><div class="wstep-d">Firestore → 「규칙」 탭에 아래 규칙을 <b>전부</b> 붙여넣고 「게시」를 누르세요.</div><div class="btnrow"><button class="btn soft" data-act="cf-rules-open" id="cfRulesBtn">📋 보안 규칙 보기·복사</button></div></div></div>';
   h+='<div class="wstep"><span class="wstep-no">5</span><div class="wstep-b"><div class="wstep-t">웹 앱 설정(firebaseConfig) 붙여넣기</div><div class="wstep-d">프로젝트 설정(⚙) → 내 앱 → <b>웹 앱(&lt;/&gt;)</b> 추가 → 화면에 나오는 <b>firebaseConfig</b>를 통째로 복사해 아래에 붙여넣으세요.</div>'+
-     '<textarea class="inp" id="cf-json" rows="6" spellcheck="false" autocomplete="off" style="margin-top:6px;font-size:12.5px" placeholder="const firebaseConfig = { apiKey: &quot;AIza...&quot;, projectId: &quot;my-church-team&quot;, appId: &quot;1:...:web:...&quot;, authDomain: &quot;my-church-team.firebaseapp.com&quot; };">'+(cc?esc(JSON.stringify({firebaseConfig:cc.firebaseConfig},null,2)):'')+'</textarea>'+
+     '<textarea class="inp" id="cf-json" rows="6" spellcheck="false" autocomplete="off" style="margin-top:6px;font-size:12.5px" placeholder="const firebaseConfig = { apiKey: &quot;AIza...&quot;, projectId: &quot;my-church-team&quot;, appId: &quot;1:...:web:...&quot;, authDomain: &quot;my-church-team.firebaseapp.com&quot; };" autocorrect="off" autocapitalize="off">'+(cc?esc(JSON.stringify({firebaseConfig:cc.firebaseConfig},null,2)):'')+'</textarea>'+
      '<button class="linkbtn" data-act="cf-direct-toggle" id="cfDirectToggle" style="margin-top:6px">또는 항목별로 직접 입력 ▾</button>'+
      '<div id="cfDirectBox" hidden>'+
-       '<div class="fld"><span>apiKey</span><input class="inp" id="cf-apikey" autocomplete="off" placeholder="AIza..."></div>'+
-       '<div class="fld"><span>projectId</span><input class="inp" id="cf-projectid" autocomplete="off" placeholder="my-church-team"></div>'+
-       '<div class="fld"><span>appId</span><input class="inp" id="cf-appid" autocomplete="off" placeholder="1:123456789:web:abcd"></div>'+
-       '<div class="fld"><span>authDomain</span><input class="inp" id="cf-authdomain" autocomplete="off" placeholder="my-church-team.firebaseapp.com"></div>'+
+       '<div class="fld"><span>apiKey</span><input class="inp" id="cf-apikey" autocomplete="off" placeholder="AIza..." autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+       '<div class="fld"><span>projectId</span><input class="inp" id="cf-projectid" autocomplete="off" placeholder="my-church-team" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+       '<div class="fld"><span>appId</span><input class="inp" id="cf-appid" autocomplete="off" placeholder="1:123456789:web:abcd" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+       '<div class="fld"><span>authDomain</span><input class="inp" id="cf-authdomain" autocomplete="off" placeholder="my-church-team.firebaseapp.com" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
      '</div>'+
      '<div class="btnrow" style="margin-top:8px"><button class="btn primary" data-act="cf-apply" id="cfApplyBtn">연결 저장</button></div>';
   if(state.cfMsg)h+='<div class="cf-msg '+(state.cfMsg.ok?'ok':'err')+'" id="cf-msg">'+esc(state.cfMsg.text)+'</div>';
@@ -2603,8 +2682,8 @@ function openTeamCreateSheet(kind){
     ?'<div class="cf-on" id="tcTarget">연결 대상 · <b>내 Firebase</b> (프로젝트 '+esc(cc.projectId)+')</div>'
     :'<div class="cf-msg err" id="tcTarget" style="margin:0 0 8px">연결 대상 · 기존 팀 전용 서버(운영자). 새 교회는 「내 Firebase 연결」을 먼저 해 주세요.</div>';
   var html='<p class="small muted" style="margin:0 0 4px">팀 이름을 정하면 <b>6자리 초대코드</b>가 만들어져요. 팀원은 회원가입 없이 그 코드로 합류해 콘티·곡·악보를 함께 보고 고칠 수 있어요.</p>'+target+
-    '<div class="fld"><span>팀 이름 *</span><input class="inp" id="tf-name" maxlength="30" placeholder="예: 베들레헴 찬양팀" autocomplete="off"></div>'+
-    '<div class="fld"><span>내 표시 이름 (닉네임) *</span><input class="inp" id="tf-nick" maxlength="12" value="'+esc(lastNick)+'" placeholder="예: 윤재" autocomplete="off"></div>'+
+    '<div class="fld"><span>팀 이름 *</span><input class="inp" id="tf-name" maxlength="30" placeholder="예: 베들레헴 찬양팀" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+    '<div class="fld"><span>내 표시 이름 (닉네임) *</span><input class="inp" id="tf-nick" maxlength="12" value="'+esc(lastNick)+'" placeholder="예: 윤재" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
     '<label class="chkrow" style="margin-top:8px"><input type="checkbox" id="tf-upload" checked><span>내 기록 올리기 — 곡 '+getSongs().length+' · 콘티 '+getServices().length+' · 악보 '+sheetCount()+'장 · 공지 '+getNotices().length+'</span></label>'+
     '<div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="team-create-submit">팀 만들기</button><button class="btn ghost" data-act="team-settings-back">취소</button></div>';
   sheetOpen('새 팀 만들기',html,function(root){root.setAttribute('data-kind','teamnew');});
@@ -2654,8 +2733,8 @@ function openTeamJoinSheet(kind){
     ?'<div class="cf-on" id="tjTarget">연결 대상 · <b>내 Firebase</b> (프로젝트 '+esc(cc.firebaseConfig.projectId)+')</div>'
     :'<div class="cf-on" id="tjTarget">연결 대상 · 기존 팀 전용 서버 (초대받은 팀)</div>';
   var html='<p class="small muted" style="margin:0 0 4px">리더가 알려 준 <b>6자리 초대코드</b>와 내 표시 이름(닉네임)을 적어 주세요. 회원가입 없이 바로 합류해요.</p>'+target+
-    '<div class="fld"><span>초대코드 (영문·숫자 6자리) *</span><input class="inp" id="tf-code" maxlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" placeholder="ABC234" style="letter-spacing:.18em;text-transform:uppercase;font-weight:800"></div>'+
-    '<div class="fld"><span>내 표시 이름 (닉네임) *</span><input class="inp" id="tf-nick" maxlength="12" value="'+esc(lastNick)+'" placeholder="예: 수빈" autocomplete="off"></div>'+
+    '<div class="fld"><span>초대코드 (영문·숫자 6자리) *</span><input class="inp" id="tf-code" maxlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" placeholder="ABC234" style="letter-spacing:.18em;text-transform:uppercase;font-weight:800" autocorrect="off" spellcheck="false"></div>'+
+    '<div class="fld"><span>내 표시 이름 (닉네임) *</span><input class="inp" id="tf-nick" maxlength="12" value="'+esc(lastNick)+'" placeholder="예: 수빈" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
     '<label class="chkrow" style="margin-top:8px"><input type="checkbox" id="tf-upload"><span>내 곡·콘티·악보·공지도 팀에 올리기 (곡 '+getSongs().length+' · 콘티 '+getServices().length+' · 악보 '+sheetCount()+'장)</span></label>'+
     '<div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="team-join-submit">합류하기</button><button class="btn ghost" data-act="team-settings-back">취소</button></div>';
   sheetOpen('초대코드로 합류',html,function(root){root.setAttribute('data-kind','teamjoin');});
@@ -2684,7 +2763,7 @@ function submitTeamJoin(){
 function openTeamNickSheet(){
   if(!team)return;
   var html='<p class="small muted" style="margin:0 0 4px">팀원 목록과 콘티 작성자에 보이는 이름이에요.</p>'+
-    '<div class="fld"><span>내 표시 이름 (닉네임) *</span><input class="inp" id="tf-nick" maxlength="12" value="'+esc(myTeamName())+'" autocomplete="off"></div>'+
+    '<div class="fld"><span>내 표시 이름 (닉네임) *</span><input class="inp" id="tf-nick" maxlength="12" value="'+esc(myTeamName())+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
     '<div class="btnrow" style="margin-top:14px"><button class="btn primary" data-act="team-nick-save">저장</button><button class="btn ghost" data-act="team-settings-back">취소</button></div>';
   sheetOpen('내 표시 이름 바꾸기',html,function(root){root.setAttribute('data-kind','teamnick');});
 }
