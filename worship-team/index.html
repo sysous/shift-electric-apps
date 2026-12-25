@@ -57,6 +57,35 @@
 .chkrow{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);min-height:36px}
 .chkrow input{width:18px;height:18px;accent-color:var(--violet)}
 .pedal-status{margin:0;padding:10px 12px;border-radius:12px;border:1px solid var(--vline);background:var(--vsoft);font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.5}
+/* v2.1.0 — 저장·공유 3모드 · 내 Firebase 연결 마법사 */
+.smode{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:10px 12px;margin-top:8px}
+.smode.on{border-color:var(--vline);background:linear-gradient(170deg,var(--vsoft),var(--card) 70%)}
+.smode.soon{background:var(--card)}
+.smode-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.smode-h b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.smode-no{flex:none;width:22px;height:22px;border-radius:999px;background:var(--vsoft);color:var(--violet);font-size:12px;font-weight:800;display:grid;place-items:center}
+.smode p{margin:4px 0 8px}
+.smode .btnrow{margin-top:6px}
+.smode-note{margin:8px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.65}
+.cf-on{margin:6px 0 8px;padding:8px 10px;border-radius:11px;border:1px solid var(--vline);background:var(--vsoft);font-size:12.5px;font-weight:700;line-height:1.5}
+.guard-hero{display:flex;gap:10px;align-items:flex-start;padding:12px 13px;border-radius:14px;border:1px solid var(--vline);background:var(--vsoft);margin:4px 0 10px}
+.guard-hero .gi{font-size:22px;line-height:1.15;flex:none}
+.guard-hero b{font-size:14px;font-weight:800;line-height:1.5;letter-spacing:-.02em}
+.guard-acts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.guard-acts .btn{width:100%}
+.admin-fold{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.cf-msg{margin:8px 0 0;padding:9px 11px;border-radius:11px;font-size:12.5px;font-weight:700;line-height:1.55}
+.cf-msg.ok{background:var(--tsoft);color:var(--teal);border:1px solid rgba(30,122,114,.35)}
+.cf-msg.err{background:var(--rsoft);color:var(--red);border:1px solid rgba(176,62,58,.35)}
+.wstep{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.wstep:last-child{border-bottom:0}
+.wstep-no{flex:none;width:26px;height:26px;border-radius:999px;background:var(--primary);color:var(--onprimary);font-size:12.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.wstep-b{flex:1;min-width:0}
+.wstep-t{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.wstep-d{font-size:12px;color:var(--ink2);line-height:1.6;margin-top:2px}
+.wstep .btnrow{margin-top:7px}
+.wstep textarea.inp{width:100%;max-width:100%;min-width:0}
+.guide-link{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:11px;border:1px solid var(--vline);background:var(--card);color:var(--violet);font-size:12.5px;font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
@@ -101,7 +130,7 @@
 <input type="file" id="reFileInput" accept="image/*" hidden>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>(function(){'use strict';var K='wt.', VERSION='2.0.1';
+<script>(function(){'use strict';var K='wt.', VERSION='2.1.0';
 var MODES={
 church:{id:'church',label:'교회',leaderLabel:'인도',leaderMeta:'인도 ',leaderShare:'인도: ',kinds:['주일 1부','주일 2부','수요 예배','금요 기도회','특별 집회','청년부 예배'],defaultKind:'주일 2부',types:['찬양','기도','봉독','봉헌','말씀','축도','광고','기타'],defaultType:'기도',songType:'찬양',countWord:'찬양',kindLabel:'예배 구분',nextWord:'예배',itemAddLabel:'＋ 기도·말씀 등 추가',itemTitlePlaceholder:'예: 대표 기도',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 송년 감사예배'},
 band:{id:'band',label:'일반 밴드',leaderLabel:'리더',leaderMeta:'리더 ',leaderShare:'리더: ',kinds:['합주','공연','버스킹','정기 연주','기타'],defaultKind:'합주',types:['곡','멘트','휴식','튜닝','공지','기타'],defaultType:'멘트',songType:'곡',countWord:'곡',kindLabel:'구분',nextWord:'일정',itemAddLabel:'＋ 멘트·휴식 등 추가',itemTitlePlaceholder:'예: 오프닝 멘트',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 가을 정기 공연'}
@@ -114,7 +143,7 @@ function normKeyText(s){var v=String(s==null?'':s).trim().replace(/♯/g,'#').re
 function sheetSavedToast(rec,okMsg){if(rec&&rec.scope==='local-pending'){toast('기기에만 저장했어요 — 팀 업로드 실패 · 연결 확인 후 다시 시도해 주세요');}else toast(okMsg||'악보를 저장했어요');}
 function pad(n){return n<10?'0'+n:''+n;}function uid(p){return (p||'x')+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36);}function getRaw(k){try{return localStorage.getItem(K+k);}catch(e){return null;}}function setRaw(k,v){try{localStorage.setItem(K+k,String(v));}catch(e){}}function loadJSON(k,fb){try{var r=getRaw(k);if(r==null)return fb;var v=JSON.parse(r);return v==null?fb:v;}catch(e){return fb;}}function saveJSON(k,v){try{setRaw(k,JSON.stringify(v));}catch(e){toast('저장 공간이 부족해 저장하지 못했어요');}}function dkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}function todayKey(){var n=new Date();return dkey(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12));}function parseDk(dk){var p=String(dk||'').split('-');return new Date(+p[0],(+p[1]||1)-1,(+p[2]||1),12);}function addDays(dk,n){var d=parseDk(dk);d.setDate(d.getDate()+n);return dkey(d);}var WD=['주일','월요일','화요일','수요일','목요일','금요일','토요일'];var WD_S=['주','월','화','수','목','금','토'];function prettyDate(dk){var d=parseDk(dk);return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')';}function shortDate(dk){var d=parseDk(dk);return (d.getMonth()+1)+'.'+d.getDate()+'('+WD_S[d.getDay()]+')';}function dayDiff(dk){return Math.round((parseDk(dk)-parseDk(todayKey()))/86400000);}function ddayText(dk){var n=dayDiff(dk);if(n===0)return '오늘';if(n===1)return '내일';if(n>1)return 'D-'+n;if(n===-1)return '어제';return 'D+'+(-n);}function nowStamp(){var d=new Date();return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes());}/* ── 저장소 ── */
 function getSongs(){var a=loadJSON('songs',[]);return Array.isArray(a)?a:[];}function saveSongs(a){if(typeof team==='object'&&team)stampLocalChanges('songs',a);saveJSON('songs',a);if(typeof teamReady==='function'&&teamReady())scheduleTeamPush('songs');}function getServices(){var a=loadJSON('services',[]);return Array.isArray(a)?a:[];}function saveServices(a){if(typeof team==='object'&&team)stampLocalChanges('services',a);saveJSON('services',a);if(typeof teamReady==='function'&&teamReady())scheduleTeamPush('services');}function getSheets(){return mergedSheets();}function saveSheets(m){saveSheetsMerged(m);}function getSettings(){var s=loadJSON('settings',{});return (s&&typeof s==='object')?s:{theme:'auto'};}function saveSettings(s){saveJSON('settings',s);}function getNotifs(){var a=loadJSON('notifs',[]);return Array.isArray(a)?a:[];}function saveNotifs(a){saveJSON('notifs',a);}function pushNotif(text,kind,opt){var a=getNotifs();var id=(opt&&opt.id)||uid('n');if(opt&&opt.id&&a.some(function(x){return x.id===id;}))return;a.unshift({id:id,text:String(text||''),kind:kind||'info',at:nowStamp(),read:!!(opt&&opt.read)});if(a.length>40)a=a.slice(0,40);saveNotifs(a);if(state.tab!=='alerts'){state.unread=true;}updateTabDot();}function unreadCount(){return getNotifs().filter(function(n){return !n.read;}).length;}function updateTabDot(){var d=$('#tabDotAlerts');if(!d)return;var n=unreadCount();d.textContent=n>99?'99+':String(n);d.classList.toggle('on',state.tab!=='alerts'&&n>0);}/* ── 토스트 · 확인 · 시트 ── */
-var toastT=null;function toast(msg){var el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},1900);}var cfCb=null;function askConfirm(title,msg,yesLabel,onYes){$('#cfT').textContent=title;$('#cfM').textContent=msg;$('#cfYes').textContent=yesLabel||'확인';cfCb=onYes;$('#confirmBack').hidden=false;}function closeConfirm(){cfCb=null;$('#confirmBack').hidden=true;}$('#cfNo').addEventListener('click',closeConfirm);$('#confirmBack').addEventListener('click',function(ev){if(ev.target===$('#confirmBack'))closeConfirm();});$('#cfYes').addEventListener('click',function(){var cb=cfCb;closeConfirm();if(typeof cb==='function')cb();});function sheetOpen(title,bodyHtml,after){$('#sheet').innerHTML='<div class="sheet-h"><h2>'+esc(title)+'</h2><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div><div class="sheet-body">'+bodyHtml+'</div>';$('#sheetBack').hidden=false;$('#sheetBack').scrollTop=0;$('#sheet').scrollTop=0;if(typeof after==='function')after($('#sheet'));}function sheetClose(){$('#sheetBack').hidden=true;$('#sheet').innerHTML='';}/* ── 테마 ── */
+var toastT=null;function toast(msg,ms){var el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},ms||1900);}var cfCb=null;function askConfirm(title,msg,yesLabel,onYes){$('#cfT').textContent=title;$('#cfM').textContent=msg;$('#cfYes').textContent=yesLabel||'확인';cfCb=onYes;$('#confirmBack').hidden=false;}function closeConfirm(){cfCb=null;$('#confirmBack').hidden=true;}$('#cfNo').addEventListener('click',closeConfirm);$('#confirmBack').addEventListener('click',function(ev){if(ev.target===$('#confirmBack'))closeConfirm();});$('#cfYes').addEventListener('click',function(){var cb=cfCb;closeConfirm();if(typeof cb==='function')cb();});function sheetOpen(title,bodyHtml,after){$('#sheet').innerHTML='<div class="sheet-h"><h2>'+esc(title)+'</h2><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div><div class="sheet-body">'+bodyHtml+'</div>';$('#sheetBack').hidden=false;$('#sheetBack').scrollTop=0;$('#sheet').scrollTop=0;if(typeof after==='function')after($('#sheet'));}function sheetClose(){$('#sheetBack').hidden=true;$('#sheet').innerHTML='';}/* ── 테마 ── */
 function applyTheme(t){if(THEMES.indexOf(t)<0)t='auto';document.documentElement.setAttribute('data-theme',t);}function cycleTheme(){var s=getSettings();var th=document.documentElement.getAttribute('data-theme');var isDark=(th==='dark')||((th==='auto'||!th)&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var nx=isDark?'light':'dark';s.theme=nx;saveSettings(s);applyTheme(nx);toast('테마: '+THEME_NAME[nx]);if(!$('#sheetBack').hidden&&$('#sheet').getAttribute('data-kind')==='settings')openSettings();}
 var state={tab:'home',contiSel:null,noticeSel:null,songQuery:'',songKey:'',unread:false};function nextService(){var list=getServices().slice().sort(function(a,b){return String(a.date+a.time).localeCompare(String(b.date+b.time));});var tk=todayKey();for(var i=0;i<list.length;i++){if(String(list[i].date)>=tk)return list[i];}return list.length?list[list.length-1]:null;}function serviceById(id){var l=getServices();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function songById(id){var l=getSongs();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function sheetCount(){var sh=getSheets();return Object.keys(sh).filter(function(k){return sh[k]&&sh[k].dataUrl;}).length;}/* ── 헤더 ── */
 function renderHdr(){var svc=nextService();$('#hdrSub').textContent=svc?('다음 '+modeCfg().nextWord+' '+ddayText(svc.date)+' · '+shortDate(svc.date)+' '+(svc.time||'')+' '+(svc.kind||'')):'악보 보기 · 콘티 · 악보함';var s=getSettings();$('#themeBtn').title='테마: '+THEME_NAME[s.theme||'auto'];var bb=$('#bellBtn');if(bb){bb.classList.toggle('on',state.tab==='alerts');bb.setAttribute('aria-label','알림'+(unreadCount()?' (새 알림 '+unreadCount()+'개)':''));}}/* ── 홈 ── */
@@ -898,6 +927,8 @@ lines.push((i+1)+'. '+(it.type||'')+(it.songId?' · ':' · ')+(it.title||'')+(me
 var sh=getSheets();var songs=(svc.items||[]).filter(function(it){return it.songId;});
 if(songs.length){var has=songs.filter(function(it){return sh[it.songId]&&sh[it.songId].dataUrl;}).length;lines.push('악보: '+has+'/'+songs.length+'곡 준비됨');}
 lines.push('— 콘티 다이어리');
+/* v2.1.0 — 카톡 인앱에서 URL 클릭 시 빈 브라우저·중복 합류가 생기지 않게 문구에 링크를 넣지 않는다 */
+lines.push('평소 쓰시는 콘티 다이어리 앱(홈 화면 아이콘)에서 확인해 주세요.');
 return lines.join('\n');
 }
 /* ── 복사 · 카톡 알리기 ── */
@@ -913,6 +944,21 @@ navigator.clipboard.writeText(txt).then(function(){toast(doneMsg||'복사했어�
 }else{
 if(fallback())toast(doneMsg||'복사했어요');else toast('복사가 안 되면 아래 글을 길게 눌러 복사하세요');
 }
+}
+/* v2.1.0 — 카톡 여러 장 공유 시 문구 자동 복사 (토스트는 공유 호출부에서 한 번만) */
+function copyTextSilent(txt){
+try{
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(txt).catch(function(){try{
+var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);
+}catch(e){}});
+return true;
+}
+}catch(e){}
+try{
+var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;
+}catch(e){return false;}
 }
 function svcSheets(svc){
 var sh=getSheets(),out=[];
@@ -934,19 +980,23 @@ var html='<p class="small muted" style="margin:0 0 8px">콘티 문구와 악보�
 '<div class="copybox" id="kakaoText" style="max-height:170px;min-height:0;overflow:auto">'+esc(txt)+'</div>'+
 '<button class="btn primary block" style="margin-top:12px" data-act="kakao-share" data-svc="'+esc(svc.id)+'">📤 '+(shs.length?'문구 + 악보 '+shs.length+'장 같이 공유':'문구 공유')+'</button>'+
 '<div class="btnrow" style="margin-top:8px"><button class="btn" data-act="kakao-copy" data-svc="'+esc(svc.id)+'">📋 콘티 문구 복사</button>'+(shs.length?'<button class="btn soft" data-act="kakao-save" data-svc="'+esc(svc.id)+'">💾 악보 이미지 저장</button>':'')+'</div>'+
-'<p class="notice">공유가 안 되면 <b>문구 복사</b>와 <b>악보 이미지 저장</b>을 써서 카톡에 보내세요.</p>';
+'<p class="notice">카톡은 사진 여러 장 보낼 때 글자가 빠질 수 있어요 · 위 버튼을 누르면 문구가 자동 복사되니 카톡방에서 붙여 넣으세요.</p>';
 sheetOpen('카톡으로 알리기',html,function(root){root.setAttribute('data-kind','kakao');});
 pushNotif('알림 문구 준비 · '+shortDate(svc.date)+' '+(svc.kind||''),'kakao');
 }
 function kakaoShare(svcId){
 var svc=serviceById(svcId);if(!svc)return;
 var txt=serviceText(svc),shs=svcSheets(svc),title='[콘티 다이어리] '+(svc.title||(shortDate(svc.date)+' '+(svc.kind||'')));
+/* v2.1.0 — 악보 사진 여러 장을 카톡으로 보낼 때는 글자가 빠지므로, 공유 직전에 문구를 클립보드에 자동 복사 */
+var autoCopied=shs.length>0;var AUTO_COPY_MSG="문구를 자동 복사했어요! 카톡방에 사진 보낸 뒤 '붙여넣기' 하세요";
+if(autoCopied)copyTextSilent(txt);
+function shareDone(){if(autoCopied)toast(AUTO_COPY_MSG,3200);else toast('공유 창을 열었어요');}
 /* Android APK: 네이티브 공유 시트로 문구 + 악보 JPG N장을 한 번에 (ACTION_SEND_MULTIPLE) */
 try{
 var WB=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.WorshipBridge;
 if(WB&&typeof WB.shareFiles==='function'){
 var files=shs.map(function(s,i){return {name:kName(i,s.title),dataUrl:s.dataUrl};});
-WB.shareFiles({title:title,text:txt,files:files}).then(function(){toast('공유 창을 열었어요');},function(){toast('공유가 안 돼요 · 문구 복사와 악보 저장을 이용해 주세요');});
+WB.shareFiles({title:title,text:txt,files:files}).then(shareDone,function(){toast('공유가 안 돼요 · 문구 복사와 악보 저장을 이용해 주세요');});
 return;
 }
 }catch(e){}
@@ -955,11 +1005,11 @@ function fail(e){if(!e||e.name!=='AbortError')toast('공유가 안 돼요 · 문
 if(shs.length){
 try{
 var files=shs.map(function(s,i){return dataUrlToFile(s.dataUrl,kName(i,s.title));});
-if(navigator.canShare&&navigator.canShare({files:files})){navigator.share({files:files,title:title,text:txt}).then(function(){toast('공유 창을 열었어요');},fail);return;}
+if(navigator.canShare&&navigator.canShare({files:files})){navigator.share({files:files,title:title,text:txt}).then(shareDone,fail);return;}
 }catch(e){}
 toast('여러 장 공유가 안 되는 기기예요 · 문구 복사와 악보 저장을 이용해 주세요');return;
 }
-navigator.share({title:title,text:txt}).then(function(){toast('공유 창을 열었어요');},fail);
+navigator.share({title:title,text:txt}).then(shareDone,fail);
 }
 function kakaoSaveList(svcId){
 var svc=serviceById(svcId);if(!svc)return;var shs=svcSheets(svc);if(!shs.length){toast('저장할 악보가 없어요');return;}
@@ -1291,8 +1341,11 @@ function deleteSheetRec(songId){
 }
 
 /* ── 2) 팀 실시간 동기화 (Firebase Spark · 6자리 초대코드) ─────────────── */
-var CLOUD={adapter:null,config:null,status:'idle',lastError:'',started:false,uid:''};
+var CLOUD={adapter:null,config:null,status:'idle',lastError:'',started:false,uid:'',kind:''};
 var team=null;
+var OPERATOR_PROJECT_ID='worship-team-diary';
+var CUSTOM_APP_NAME='customTeam';
+var customCloudCfg=null; /* 내 무료 Firebase 설정 — localStorage wt.customCloud 에만 저장 */
 var teamRuntime={unsubs:[],members:[],synced:{services:{},songs:{},notices:{}},initialDone:{services:false,songs:false,notices:false},lastSyncAt:0,pendingPush:{},pushTimers:{},closing:false,noticesBlocked:false,tombstones:{services:{},songs:{},notices:{},scoreSheets:{}}};
 var seenTeamNotifIds={};
 var INVITE_ALPHABET='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -1307,7 +1360,7 @@ function addTombstone(col,id){if(!teamRuntime.tombstones[col])teamRuntime.tombst
 function loadTeam(){
   var t=loadJSON('team',null);
   if(!t||typeof t!=='object'||!t.teamId||!t.uid)return null;
-  return {teamId:String(t.teamId),code:String(t.code||'').toUpperCase(),name:String(t.name||''),role:t.role==='owner'?'owner':'member',uid:String(t.uid),displayName:String(t.displayName||'').slice(0,20),joinedAt:t.joinedAt||Date.now(),notify:{inapp:!(t.notify&&t.notify.inapp===false)}};
+  return {teamId:String(t.teamId),code:String(t.code||'').toUpperCase(),name:String(t.name||''),role:t.role==='owner'?'owner':'member',uid:String(t.uid),displayName:String(t.displayName||'').slice(0,20),joinedAt:t.joinedAt||Date.now(),notify:{inapp:!(t.notify&&t.notify.inapp===false)},cloud:t.cloud==='custom'?'custom':'default',projectId:String(t.projectId||'')};
 }
 function saveTeam(t){ var prevId=team&&team.teamId; team=t; if(t)saveJSON('team',t); else { try{localStorage.removeItem(K+'team');}catch(e){} } if(!t||(prevId&&t.teamId&&prevId!==t.teamId))clearAllTombstones(); updateTabDot(); }
 function myTeamName(){ return (team&&team.displayName)||''; }
@@ -1583,25 +1636,78 @@ function refreshTeamUI(){
 }
 function finishCloudInit(){
   CLOUD.status='loading'; refreshTeamUI();
-  Promise.resolve().then(function(){ return CLOUD.adapter.init(); }).then(function(res){
+  return Promise.resolve().then(function(){ return CLOUD.adapter.init(); }).then(function(res){
     CLOUD.uid=(res&&res.uid)||''; CLOUD.status='ready'; CLOUD.lastError=''; refreshTeamUI();
     if(team)startTeamSync();
     updateTabDot();
     if(team&&CLOUD.uid&&team.uid!==CLOUD.uid)CLOUD.lastError='uid-change';
+    return true;
   },function(err){
     CLOUD.status='error'; CLOUD.lastError=(err&&err.message)||'init'; refreshTeamUI();
+    return false;
   });
 }
-function resolveCloud(){
-  if(CLOUD.started)return;
-  CLOUD.started=true; CLOUD.status='loading';
-  if(window.__WT_TEST_CLOUD__&&typeof window.__WT_TEST_CLOUD__==='object'){ CLOUD.adapter=window.__WT_TEST_CLOUD__; finishCloudInit(); return; }
+/* v2.1.0 — 팀마다 쓰는 클라우드가 다르다: 기존 팀 전용 서버(default) · 교회 전용 내 Firebase(custom, 별도 앱 인스턴스) */
+function defaultTeamAdapter(cfg){
+  if(window.__WT_TEST_CLOUD__&&typeof window.__WT_TEST_CLOUD__==='object')return window.__WT_TEST_CLOUD__;
+  if(typeof window.__WT_TEST_DEFAULT_ADAPTER_FACTORY__==='function')return window.__WT_TEST_DEFAULT_ADAPTER_FACTORY__(cfg,'[DEFAULT]');
+  return buildRealAdapter(cfg,'[DEFAULT]');
+}
+function customTeamAdapter(cfg){
+  if(typeof window.__WT_TEST_CUSTOM_ADAPTER_FACTORY__==='function')return window.__WT_TEST_CUSTOM_ADAPTER_FACTORY__(cfg,CUSTOM_APP_NAME);
+  return buildRealAdapter(cfg,CUSTOM_APP_NAME);
+}
+function startDefaultCloud(){
+  CLOUD.kind='default'; CLOUD.status='loading'; refreshTeamUI();
   fetch('./firebase-config.js',{cache:'no-store'}).then(function(res){ return res.ok?res.text():''; }).catch(function(){ return ''; }).then(function(txt){
     if(txt){ try{ (new Function(txt))(); }catch(e){} }
     var cfg=window.WT_FIREBASE_CONFIG;
-    if(!cfg||!cfg.firebaseConfig||!cfg.firebaseConfig.apiKey||!cfg.firebaseConfig.projectId){ CLOUD.status='unavailable'; CLOUD.config=null; refreshTeamUI(); return; }
-    CLOUD.config=cfg; CLOUD.adapter=buildRealAdapter(cfg); finishCloudInit();
+    if(!cfg||!cfg.firebaseConfig||!cfg.firebaseConfig.apiKey||!cfg.firebaseConfig.projectId){ CLOUD.status='unavailable'; CLOUD.config=null; CLOUD.adapter=null; CLOUD.uid=''; CLOUD.started=false; refreshTeamUI(); return; }
+    CLOUD.config=cfg; CLOUD.adapter=defaultTeamAdapter(cfg); finishCloudInit();
   });
+}
+function startCustomCloud(rec){
+  if(!rec||!rec.firebaseConfig){ CLOUD.kind='custom'; CLOUD.status='config-missing'; CLOUD.adapter=null; CLOUD.uid=''; refreshTeamUI(); return; }
+  CLOUD.kind='custom'; CLOUD.config=rec; CLOUD.status='loading'; refreshTeamUI();
+  CLOUD.adapter=customTeamAdapter(rec); finishCloudInit();
+}
+function waitCloudReady(ms){
+  return new Promise(function(resolve){
+    var t0=Date.now();
+    (function poll(){
+      if(CLOUD.status==='ready')return resolve(true);
+      if(CLOUD.status==='error'||CLOUD.status==='unavailable'||CLOUD.status==='config-missing'||CLOUD.status==='off')return resolve(false);
+      if(Date.now()-t0>ms)return resolve(false);
+      setTimeout(poll,70);
+    })();
+  });
+}
+/* 필요한 클라우드(custom=내 Firebase · default=기존 팀 전용 서버)를 그때그때 연결한다.
+   「이 기기만 사용」 사용자는 이 함수를 부르지 않으므로 서버 요청이 0건이다. */
+function ensureCloudReady(kind){
+  kind=(kind==='custom'||kind==='default')?kind:(customCloudCfg?'custom':'default');
+  if(CLOUD.status==='ready'&&CLOUD.kind===kind&&CLOUD.adapter&&CLOUD.uid)return Promise.resolve(true);
+  if(CLOUD.status==='loading'&&CLOUD.kind===kind&&CLOUD.adapter)return waitCloudReady(8000);
+  if(kind==='custom'){
+    if(!customCloudCfg)return Promise.resolve(false);
+    CLOUD.started=true; CLOUD.adapter=null; CLOUD.uid=''; startCustomCloud(customCloudCfg);
+  } else {
+    CLOUD.started=true; CLOUD.adapter=null; CLOUD.uid=''; startDefaultCloud();
+  }
+  return waitCloudReady(8000);
+}
+function resolveCloud(){
+  if(CLOUD.started)return;
+  CLOUD.started=true;
+  if(team&&team.cloud==='custom'){
+    if(!customCloudCfg){ CLOUD.kind='custom'; CLOUD.status='config-missing'; CLOUD.adapter=null; CLOUD.uid=''; CLOUD.started=false; refreshTeamUI(); return; }
+    startCustomCloud(customCloudCfg); return;
+  }
+  if(window.__WT_TEST_CLOUD__&&typeof window.__WT_TEST_CLOUD__==='object'){ CLOUD.kind='default'; CLOUD.status='loading'; CLOUD.adapter=window.__WT_TEST_CLOUD__; finishCloudInit(); return; }
+  if(team){ startDefaultCloud(); return; }
+  /* 이 기기만 사용(기본) — 팀도 내 클라우드도 없으면 Firebase 를 아예 부르지 않는다 (서버 저장·요청 0) */
+  CLOUD.started=false; CLOUD.kind=''; CLOUD.status='off'; CLOUD.adapter=null; CLOUD.config=null; CLOUD.uid='';
+  refreshTeamUI();
 }
 function stopTeamSync(){
   teamRuntime.unsubs.forEach(function(u){ try{ if(typeof u==='function')u(); }catch(e){} });
@@ -1643,8 +1749,13 @@ function startTeamSync(){
 }
 function retryCloud(){
   stopTeamSync();
-  CLOUD.started=false; CLOUD.status='idle';
-  if(team&&CLOUD.adapter&&CLOUD.status==='idle'&&!window.__WT_TEST_CLOUD__){ CLOUD.started=true; CLOUD.adapter=buildRealAdapter(CLOUD.config||window.WT_FIREBASE_CONFIG); finishCloudInit(); return; }
+  CLOUD.started=false; CLOUD.status='idle'; CLOUD.adapter=null; CLOUD.uid=''; CLOUD.lastError='';
+  if(window.__WT_TEST_CLOUD__&&typeof window.__WT_TEST_CLOUD__==='object'){ CLOUD.started=true; CLOUD.kind='default'; CLOUD.adapter=window.__WT_TEST_CLOUD__; finishCloudInit(); return; }
+  if(team&&team.cloud==='custom'){
+    if(!customCloudCfg){ CLOUD.kind='custom'; CLOUD.status='config-missing'; refreshTeamUI(); return; }
+    CLOUD.started=true; startCustomCloud(customCloudCfg); return;
+  }
+  if(team){ CLOUD.started=true; startDefaultCloud(); return; }
   resolveCloud();
 }
 function handleTeamClosedByRemote(){
@@ -1667,7 +1778,23 @@ window.addEventListener('online',function(){
 window.addEventListener('offline',function(){ if(team)refreshTeamUI(); });
 function buildTeamInviteText(){
   if(!team)return '';
+  if(team.cloud==='custom'){
+    return '['+(team.name||'우리 팀')+' 콘티 다이어리] 이 팀은 교회 전용 클라우드를 사용해요 · 설정 → 팀 연결 → 내 Firebase 설정 불러오기 후 초대코드를 입력하세요\n'+
+      '(리더가 보낸 Firebase 설정 JSON을 설정 → 팀 연결 → 「내 Firebase 연결」에 붙여넣은 뒤, 아래 초대코드를 입력해 주세요.)\n\n'+
+      '• 링크: https://sysous.github.io/shift-electric-apps/worship-team/\n'+
+      '• 초대코드: '+team.code;
+  }
   return '['+(team.name||'우리 팀')+' 콘티 다이어리]\n아래 링크 열고 설정 → 팀 연결 → 초대코드로 합류해 주세요!\n(아이폰도 사파리로 열어 공유 버튼 → \'홈 화면에 추가\' 하면 앱처럼 쓸 수 있어요)\n\n• 링크: https://sysous.github.io/shift-electric-apps/worship-team/\n• 초대코드: '+team.code;
+}
+/* 교회 전용 Firebase 설정 공유용 — 웹 공개용 클라이언트 식별자만 담고 개인 비밀번호·결제 정보는 없다 */
+function buildCustomCloudShareText(){
+  if(!customCloudCfg||!team)return '';
+  var cfg=customCloudCfg.firebaseConfig;
+  return '['+(team.name||'우리 팀')+' 콘티 다이어리] 교회 전용 Firebase 설정\n'+
+    '아래 설정을 설정 → 팀 연결 → 「내 Firebase 연결」에 붙여넣고, 초대코드를 입력해 주세요.\n\n'+
+    JSON.stringify({firebaseConfig:cfg},null,2)+'\n\n'+
+    '• 초대코드: '+team.code+'\n'+
+    '※ apiKey·projectId 등은 웹 공개용 클라이언트 식별자이며 개인 비밀번호·결제 정보는 들어 있지 않아요.';
 }
 function shareText(title,text){
   try{
@@ -1681,14 +1808,101 @@ function shareText(title,text){
   copyText(text||'','문구를 복사했어요');
 }
 
-/* ── 팀 연결 UI ─────────────────────────────────────────────────────── */
+/* ── v2.1.0 · 내 무료 Firebase(교회 전용 클라우드) 설정 검증·저장 ─────────── */
+var FIRESTORE_RULES_TEXT = "rules_version = '2';\n\n// ─────────────────────────────────────────────────────────────\n// 콘티 다이어리 v2.0.1 · Firestore 보안 규칙 (Spark 무료 요금제)\n//\n// 원칙\n//  1. 로그인한(익명 포함) 사용자만 접근한다.  `allow read, write: if true` 같은 전체 공개 규칙 없음.\n//  2. 초대코드(inviteCodes/{code})로 합류해 members/{uid} 문서가 있는 사람만 팀 데이터를 읽고 쓴다.\n//  3. 팀원 누구나 콘티(services)·곡(songs)를 만들고·고치고·지울 수 있다.\n//     (콘티를 돌아가면서 만들고, 삭제도 팀원 누구나 가능 — 단, 앱에서 확인 다이얼로그를 거친다)\n//  4. 팀 설정(팀 이름·초대코드 재발급·팀 해산·팀원 내보내기)은 리더(ownerUid)만 할 수 있다.\n//  5. 모든 쓰기는 보낸 사람 uid(updatedBy)와 작성자(createdBy)를 검증하고, 문자열·개수 상한으로 악용을 막는다.\n// ─────────────────────────────────────────────────────────────\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function signedIn() {\n      return request.auth != null;\n    }\n    function teamRef(teamId) {\n      return /databases/$(database)/documents/teams/$(teamId);\n    }\n    function memberRef(teamId, uid) {\n      return /databases/$(database)/documents/teams/$(teamId)/members/$(uid);\n    }\n    function teamExists(teamId) {\n      return exists(teamRef(teamId));\n    }\n    function teamData(teamId) {\n      return get(teamRef(teamId)).data;\n    }\n    function isMember(teamId) {\n      return signedIn() && teamExists(teamId) && exists(memberRef(teamId, request.auth.uid));\n    }\n    function isOwner(teamId) {\n      return signedIn() && teamExists(teamId) && teamData(teamId).ownerUid == request.auth.uid;\n    }\n    function validCode(code) {\n      return code is string && code.matches('^[A-Z0-9]{6}$');\n    }\n    function validName(s) {\n      return s is string && s.size() >= 1 && s.size() <= 20;\n    }\n    function validTeamName(s) {\n      return s is string && s.size() >= 1 && s.size() <= 30;\n    }\n    function maxLen(v, n) {\n      return v is string && v.size() <= n;\n    }\n    function teamFields() {\n      return ['app', 'v', 'name', 'ownerUid', 'code', 'createdAt', 'updatedAt', 'closing'];\n    }\n    function memberFields() {\n      return ['uid', 'name', 'role', 'joinedAt', 'viaCode'];\n    }\n\n    // ── 초대코드 → 팀 ID 안내표 ────────────────────────────────\n    // 로그인한 사용자는 6자리 코드 한 건만 조회할 수 있다(합류용). 목록 조회는 막는다.\n    match /inviteCodes/{code} {\n      allow get: if signedIn();\n      allow list: if false;\n      allow create: if signedIn()\n        && validCode(code)\n        && request.resource.data.keys().hasOnly(['teamId', 'name', 'ownerUid', 'createdAt'])\n        && request.resource.data.ownerUid == request.auth.uid\n        && request.resource.data.teamId is string\n        && maxLen(request.resource.data.name, 30)\n        && teamExists(request.resource.data.teamId)\n        && teamData(request.resource.data.teamId).ownerUid == request.auth.uid\n        && teamData(request.resource.data.teamId).code == code;\n      allow update: if false;\n      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;\n    }\n\n    // ── 팀 문서 ────────────────────────────────────────────────\n    match /teams/{teamId} {\n      allow get: if isMember(teamId);\n      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;\n      allow create: if signedIn()\n        && request.resource.data.keys().hasOnly(teamFields())\n        && request.resource.data.ownerUid == request.auth.uid\n        && validTeamName(request.resource.data.name)\n        && validCode(request.resource.data.code);\n      allow update: if isOwner(teamId)\n        && request.resource.data.keys().hasOnly(teamFields())\n        && request.resource.data.ownerUid == resource.data.ownerUid\n        && validTeamName(request.resource.data.name)\n        && validCode(request.resource.data.code)\n        && request.resource.data.get('closing', false) is bool;\n      allow delete: if isOwner(teamId);\n    }\n\n    // ── 팀원 ───────────────────────────────────────────────────\n    // 본인만 만들 수 있고, 리더(owner)는 팀의 ownerUid, 팀원(member)은 현재 초대코드가 맞아야 한다.\n    // 닉네임 변경은 본인만, 내보내기는 리더만, 나가기는 본인만 할 수 있다.\n    match /teams/{teamId}/members/{memberUid} {\n      allow read: if isMember(teamId);\n      allow create: if signedIn() && request.auth.uid == memberUid\n        && request.resource.data.keys().hasOnly(memberFields())\n        && request.resource.data.uid == memberUid\n        && validName(request.resource.data.name)\n        && (\n             (request.resource.data.role == 'owner' && teamData(teamId).ownerUid == request.auth.uid)\n          || (request.resource.data.role == 'member' && teamData(teamId).code == request.resource.data.viaCode)\n        );\n      allow update: if signedIn() && request.auth.uid == memberUid\n        && request.resource.data.keys().hasOnly(memberFields())\n        && request.resource.data.uid == resource.data.uid\n        && request.resource.data.role == resource.data.role\n        && request.resource.data.joinedAt == resource.data.joinedAt\n        && validName(request.resource.data.name);\n      allow delete: if isOwner(teamId) || (signedIn() && request.auth.uid == memberUid);\n    }\n\n    // ── 콘티(예배 일정) — 팀원 누구나 생성·수정·삭제 ─────────────\n    match /teams/{teamId}/services/{docId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.leader, 60)\n        && maxLen(request.resource.data.notes, 2000)\n        && request.resource.data.items is list\n        && request.resource.data.items.size() <= 100;\n      allow update: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.leader, 60)\n        && maxLen(request.resource.data.notes, 2000)\n        && request.resource.data.items is list\n        && request.resource.data.items.size() <= 100;\n      allow delete: if isMember(teamId);\n    }\n\n    // ── 곡 라이브러리 — 팀원 누구나 생성·수정·삭제 ───────────────\n    match /teams/{teamId}/songs/{docId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.artist, 120)\n        && maxLen(request.resource.data.chords, 8000)\n        && maxLen(request.resource.data.memo, 2000)\n        && maxLen(request.resource.data.link, 500);\n      allow update: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.artist, 120)\n        && maxLen(request.resource.data.chords, 8000)\n        && maxLen(request.resource.data.memo, 2000)\n        && maxLen(request.resource.data.link, 500);\n      allow delete: if isMember(teamId);\n    }\n\n    // ── 팀 공유 악보(수정본) — 팀원 누구나 읽기·올리기·교체·삭제 (v1.2.0) ──\n    //   1곡당 1장(문서 ID = songId). 압축 JPEG/WebP base64 ≤ 900,000자(≈675KB)로 1MiB 문서 한도 안에 둔다.\n    function scoreSheetFields() {\n      return ['songId', 'title', 'dataUrl', 'mime', 'width', 'height', 'version', 'updatedBy', 'updatedByName', 'updatedAt', 'createdBy', 'createdByName', 'createdAt'];\n    }\n    function validScoreSheet(songId) {\n      return request.resource.data.keys().hasOnly(scoreSheetFields())\n        && request.resource.data.songId == songId\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && maxLen(request.resource.data.createdByName, 20)\n        && request.resource.data.dataUrl is string\n        && request.resource.data.dataUrl.size() <= 900000\n        && request.resource.data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')\n        && request.resource.data.mime in ['image/jpeg', 'image/webp']\n        && request.resource.data.width is int && request.resource.data.width > 0 && request.resource.data.width <= 6000\n        && request.resource.data.height is int && request.resource.data.height > 0 && request.resource.data.height <= 6000\n        && request.resource.data.version is int && request.resource.data.version >= 1\n        && request.resource.data.updatedAt is number\n        && request.resource.data.createdAt is number;\n    }\n    match /teams/{teamId}/scoreSheets/{songId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && validScoreSheet(songId)\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.version == 1;\n      allow update: if isMember(teamId)\n        && validScoreSheet(songId)\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.version == resource.data.version + 1;\n      allow delete: if isMember(teamId);\n    }\n\n    // ── 악보 수정 알림 — 팀원이 악보를 올리면 팀원 모두에게 보일 알림 문서 (v1.2.0) ──\n    function notificationFields() {\n      return ['id', 'kind', 'songId', 'songTitle', 'version', 'actorUid', 'actorName', 'createdAt'];\n    }\n    match /teams/{teamId}/notifications/{notifId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.keys().hasOnly(notificationFields())\n        && request.resource.data.id == notifId\n        && request.resource.data.kind == 'sheet'\n        && request.resource.data.actorUid == request.auth.uid\n        && maxLen(request.resource.data.songId, 120)\n        && maxLen(request.resource.data.songTitle, 200)\n        && request.resource.data.version is int && request.resource.data.version >= 1\n        && maxLen(request.resource.data.actorName, 20)\n        && request.resource.data.createdAt is number;\n      allow update: if false;\n      allow delete: if isMember(teamId) && (resource.data.actorUid == request.auth.uid || isOwner(teamId));\n    }\n\n    // ── 공지(notices) — v2.0.0 · 팀원 누구나 올리기·수정·삭제 ─────\n    //    이 규칙을 배포(firebase deploy --only firestore:rules)하면 앱 「공지」 탭이 팀원끼리 실시간 공유된다.\n    //    규칙이 아직 배포되지 않았으면 앱은 403 없이 조용히 기기 저장으로 동작한다.\n    function noticeFields() {\n      return ['id', 'title', 'body', 'author', 'pinned', 'createdAt', 'updatedAt', 'createdBy', 'createdByName', 'updatedBy', 'updatedByName', 'updatedAtMs', 'createdAtMs'];\n    }\n    match /teams/{teamId}/notices/{noticeId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.keys().hasOnly(noticeFields())\n        && request.resource.data.id == noticeId\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.title, 80) && request.resource.data.title.size() >= 1\n        && maxLen(request.resource.data.body, 2000)\n        && maxLen(request.resource.data.author, 20)\n        && maxLen(request.resource.data.createdAt, 40) && maxLen(request.resource.data.updatedAt, 40)\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.pinned is bool\n        && request.resource.data.updatedAtMs is number\n        && request.resource.data.createdAtMs is number;\n      allow update: if isMember(teamId)\n        && request.resource.data.keys().hasOnly(noticeFields())\n        && request.resource.data.id == noticeId\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.title, 80) && request.resource.data.title.size() >= 1\n        && maxLen(request.resource.data.body, 2000)\n        && maxLen(request.resource.data.author, 20)\n        && maxLen(request.resource.data.createdAt, 40) && maxLen(request.resource.data.updatedAt, 40)\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.pinned is bool\n        && request.resource.data.updatedAtMs is number\n        && request.resource.data.createdAtMs is number;\n      allow delete: if isMember(teamId);\n    }\n\n\n    // ── (향후 Blaze + FCM 푸시 확장용) 기기 푸시 토큰 ─────────────\n    // Spark 무료 모드에서는 쓰지 않는다. 앱은 본인 토큰만 쓰고, 팀원은 읽을 수 있다.\n    match /teams/{teamId}/tokens/{memberUid} {\n      allow read: if isMember(teamId);\n      allow create, update: if signedIn() && request.auth.uid == memberUid\n        && exists(memberRef(teamId, memberUid))\n        && request.resource.data.token is string\n        && request.resource.data.token.size() >= 16\n        && request.resource.data.token.size() <= 4096;\n      allow delete: if (signedIn() && request.auth.uid == memberUid) || isOwner(teamId);\n    }\n\n    // 그 밖의 모든 경로는 차단\n    match /{document=**} {\n      allow read, write: if false;\n    }\n  }\n}\n";
+var CUSTOM_CFG_FIELDS=['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId','measurementId'];
+function fbCfgErr(code,message){ return {ok:false,error:code,message:message}; }
+function cleanStr(v,max){ return String(v==null?'':v).trim().slice(0,max); }
+function validateFirebaseConfig(obj){
+  if(!obj||typeof obj!=='object'||Array.isArray(obj))return fbCfgErr('not-object','firebaseConfig 형식이 아니에요. { } 안의 설정을 붙여넣어 주세요.');
+  var src=(obj.firebaseConfig&&typeof obj.firebaseConfig==='object'&&!Array.isArray(obj.firebaseConfig))?obj.firebaseConfig:obj;
+  var apiKey=cleanStr(src.apiKey,200), authDomain=cleanStr(src.authDomain,120).toLowerCase(), projectId=cleanStr(src.projectId,80), appId=cleanStr(src.appId,200);
+  if(!apiKey||!projectId||!appId||!authDomain)return fbCfgErr('missing','apiKey · authDomain · projectId · appId 네 가지가 모두 필요해요.');
+  if(/YOUR_|<|>|\s/.test(apiKey+authDomain+projectId+appId))return fbCfgErr('placeholder','예시(YOUR_...) 값이에요. Firebase 콘솔에서 내 프로젝트의 실제 값을 복사해 주세요.');
+  if(!/^AIza[0-9A-Za-z_-]{20,}$/.test(apiKey))return fbCfgErr('apikey','apiKey가 올바른 형식이 아니에요 (AIza... 로 시작해요).');
+  if(!/^[a-z0-9][a-z0-9-]{3,49}$/.test(projectId))return fbCfgErr('projectid','projectId 형식이 아니에요 (예: my-church-team).');
+  if(projectId===OPERATOR_PROJECT_ID)return fbCfgErr('operator','운영자 서버(worship-team-diary)는 내 교회 전용 클라우드로 연결할 수 없어요. 내가 새로 만든 Firebase 프로젝트를 입력해 주세요.');
+  if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(authDomain))return fbCfgErr('authdomain','authDomain 형식이 아니에요 (예: my-team.firebaseapp.com).');
+  if(!/^1:[0-9]+:web:[0-9a-zA-Z_-]+$/.test(appId))return fbCfgErr('appid','appId가 웹 앱 형식이 아니에요 (콘솔에서 「웹 앱」을 추가하면 나와요).');
+  var out={apiKey:apiKey,authDomain:authDomain,projectId:projectId,appId:appId};
+  ['storageBucket','messagingSenderId','measurementId'].forEach(function(k){ var v=cleanStr(src[k],120); if(v&&!/[<>"'\s]/.test(v))out[k]=v; });
+  return {ok:true,config:out};
+}
+/* Firebase 콘솔의 `const firebaseConfig = { apiKey: "...", ... };` 복사본(따옴표 없는 키·홑따옴표·끝 쉼표)과 순수 JSON 둘 다 받는다. eval 없이 안전하게 정규화 */
+function parseFirebaseConfigText(raw){
+  var s=String(raw==null?'':raw).trim();
+  if(!s)return fbCfgErr('empty','붙여넣은 설정이 비어 있어요.');
+  var i=s.indexOf('{'), j=s.lastIndexOf('}');
+  if(i<0||j<=i)return fbCfgErr('not-object','firebaseConfig의 { ... } 부분을 통째로 붙여넣어 주세요.');
+  var body=s.slice(i,j+1), obj=null;
+  try{ obj=JSON.parse(body); }catch(e){
+    var t=body.replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|[^:])\/\/.*$/gm,'$1');
+    t=t.replace(/([{,]\s*)([A-Za-z_$][A-Za-z0-9_$]*)(\s*:)/g,'$1"$2"$3');
+    t=t.replace(/'((?:[^'\\]|\\.)*)'/g,function(m,inner){ return JSON.stringify(inner.replace(/\\'/g,"'")); });
+    t=t.replace(/,\s*([}\]])/g,'$1');
+    try{ obj=JSON.parse(t); }catch(e2){ return fbCfgErr('invalid-json','JSON을 읽지 못했어요. firebaseConfig의 { 부터 } 까지를 빠짐없이 복사했는지 확인해 주세요.'); }
+  }
+  return validateFirebaseConfig(obj);
+}
+function loadCustomCloudCfg(){
+  var rec=loadJSON('customCloud',null);
+  if(!rec||typeof rec!=='object')return null;
+  var v=validateFirebaseConfig(rec.firebaseConfig||rec);
+  if(!v.ok)return null;
+  return {v:1,firebaseConfig:v.config,savedAt:toInt(rec.savedAt,Date.now())};
+}
+function getCustomCloudConfig(){ return customCloudCfg||null; }
+function saveCustomCloudConfig(cfg){
+  var v=validateFirebaseConfig(cfg);
+  if(!v.ok)return v;
+  customCloudCfg={v:1,firebaseConfig:v.config,savedAt:Date.now()};
+  saveJSON('customCloud',customCloudCfg);
+  return {ok:true,config:v.config};
+}
+function clearCustomCloudConfig(){
+  customCloudCfg=null;
+  try{ localStorage.removeItem(K+'customCloud'); }catch(e){}
+}
+
+/* ── 팀 연결 UI (v2.1.0 — 저장·공유 3모드 · 내 무료 Firebase 연결 · 새 팀 보호) ── */
+function cloudProjectIdOfTeam(){
+  if(!team)return '';
+  if(team.cloud==='custom')return team.projectId||(customCloudCfg&&customCloudCfg.firebaseConfig.projectId)||'';
+  return '';
+}
+function teamModeCardHtml(){
+  var cc=customCloudCfg, isCustom=!!cc, s='';
+  s+='<div class="team-head"><b>팀 연결</b><span class="chip '+(isCustom?'violet':'')+'" id="storeModeChip">'+(isCustom?'내 Firebase 연결 준비됨':'이 기기만 사용')+'</span></div>';
+  s+='<p class="small muted" style="margin:0 0 8px">혼자 쓸 때는 기기 안에만 저장됩니다. 팀 공유를 쓰려면 팀 전용 무료 클라우드(Firebase)를 연결해 주세요. 올린 악보의 저작권 책임은 각 팀에 있습니다.</p>';
+  s+='<div class="smode on" id="smodeDevice"><div class="smode-h"><span class="smode-no">1</span><b>이 기기만 사용</b><span class="chip">'+(isCustom?'기본':'지금 모드')+'</span></div>'+
+     '<p class="small muted">서버에 아무것도 올리지 않아요(0바이트). 악보·콘티는 이 기기 안에만 저장되고, 카톡으로 문구와 악보를 바로 보낼 수 있어요.</p></div>';
+  s+='<div class="smode" id="smodeTeam"><div class="smode-h"><span class="smode-no">2</span><b>우리 팀 전용 서버</b></div>'+
+     '<p class="small muted">초대받은 팀이 있으면 6자리 초대코드로 합류해 콘티·곡·악보를 <b>실시간으로 함께</b> 봐요.</p>'+
+     '<div class="btnrow"><button class="btn soft" data-act="team-join-open" id="teamJoinBtn">초대코드로 합류</button></div></div>';
+  s+='<div class="smode'+(isCustom?' on':'')+'" id="smodeChurch"><div class="smode-h"><span class="smode-no">3</span><b>다른 교회 · 내 무료 클라우드</b></div>'+
+     '<p class="small muted">교회마다 자기 무료 Firebase를 연결해 팀을 만들어요. 교회 악보는 그 교회 Firebase에만 저장돼요.</p>';
+  if(isCustom){
+    s+='<div class="cf-on" id="cfConnected"><b>내 Firebase 연결됨</b> · 프로젝트 <b>'+esc(cc.firebaseConfig.projectId)+'</b></div>'+
+       '<div class="btnrow"><button class="btn primary" data-act="team-create-open" id="teamCreateBtn">새 팀 만들기</button><button class="btn sm" data-act="cf-wizard-open" id="cfWizardBtn">설정 보기·변경</button><button class="btn sm danger" data-act="cf-disconnect" id="cfDisconnectBtn">연결 해제</button></div>';
+  } else {
+    s+='<div class="btnrow"><button class="btn primary" data-act="team-create-open" id="teamCreateBtn">새 팀 만들기</button><button class="btn" data-act="cf-wizard-open" id="cfWizardBtn">내 Firebase 연결 (5단계)</button></div>';
+  }
+  s+='</div>';
+  s+='<div class="smode soon" id="smodeDrive"><div class="smode-h"><span class="smode-no">☁</span><b>Google Drive로 팀 연결</b><span class="chip amber">준비 중</span></div>'+
+     '<p class="small muted">구글 계정 한 번으로 연결하는 방법을 준비하고 있어요. 지금은 위 「내 무료 Firebase」로 같은 실시간 공유를 바로 쓸 수 있어요.</p>'+
+     '<div class="btnrow"><button class="btn sm" data-act="gd-info-open" id="gdInfoBtn">Google Drive 연결 (설정 후 활성화)</button></div></div>';
+  if(CLOUD.status==='loading')s+='<p class="small muted" style="margin:8px 0 0">연결 중…</p>';
+  return s;
+}
 function teamCardHtml(){
   var st=CLOUD.status, h='<div class="team-box" id="teamCard">';
   if(!team){
-    if(st==='ready')return h+'<div class="team-head"><b>팀 연결</b><span class="chip violet">무료 팀 공유</span></div><p class="small muted" style="margin:0 0 10px">초대코드 6자리로 팀원과 콘티·곡·악보를 <b>실시간으로 함께</b> 봐요. 회원가입 없이 연결돼요.</p><div class="btnrow"><button class="btn primary" data-act="team-create-open">새 팀 만들기</button><button class="btn soft" data-act="team-join-open">초대코드로 합류</button></div></div>';
-    if(st==='loading'||st==='idle')return h+'<div class="team-head"><b>팀 연결</b><span class="chip">확인 중…</span></div><p class="small muted" style="margin:0">팀 연결을 확인하고 있어요.</p></div>';
-    if(st==='error')return h+'<div class="team-head"><b>팀 연결</b><span class="chip red">연결 오류</span></div><p class="small muted" style="margin:0 0 10px">팀 공유에 연결하지 못했어요. 인터넷 연결을 확인해 주세요. 혼자 쓰기는 그대로 돼요.</p><div class="btnrow"><button class="btn" data-act="team-retry">다시 연결</button></div></div>';
-    return h+'<div class="team-head"><b>팀 연결</b><span class="chip">오프라인</span></div><p class="small muted" style="margin:0">지금은 혼자 쓰기로 모든 기능이 그대로 돼요. 인터넷이 연결되면 팀 공유를 켤 수 있어요.</p></div>';
+    return h+teamModeCardHtml()+'</div>';
+  }
+  if(st==='config-missing'){
+    return h+'<div class="team-head"><b>'+esc(team.name||'우리 팀')+'</b><span class="chip amber">클라우드 설정 필요</span></div>'+
+      '<p class="small muted" style="margin:0 0 8px">이 팀은 <b>교회 전용 클라우드(내 Firebase)</b>를 사용해요. 이 기기에 Firebase 설정이 없어 아직 연결되지 않았어요. 설정을 불러오면 팀과 다시 연결돼요.</p>'+
+      '<div class="btnrow"><button class="btn primary" data-act="cf-wizard-open">내 Firebase 설정 불러오기</button><button class="btn sm danger" data-act="team-leave">팀에서 나가기</button></div></div>';
   }
   if(st!=='ready'){
     return h+'<div class="team-head"><b>'+esc(team.name||'우리 팀')+'</b><span class="chip amber">'+(st==='loading'||st==='idle'?'연결 중…':'연결 끊김')+'</span></div>'+
@@ -1705,13 +1919,19 @@ function teamCardHtml(){
   var pendingN=Object.keys(teamRuntime.pendingPush).length;
   var syncTxt=pendingN?('맞추는 중… ('+pendingN+')'):(navigator.onLine===false?'오프라인 — 연결되면 자동으로 맞춰져요':(teamRuntime.lastSyncAt?'실시간 동기화 중 · 마지막 반영 '+fmtStamp(teamRuntime.lastSyncAt,true):'실시간 동기화 중'));
   var noticesNote=teamRuntime.noticesBlocked?'<p class="small muted" style="margin:6px 0 0">공지는 지금 이 기기에만 저장돼요. (팀 공지 동기화는 Firebase 규칙에 notices 를 허용하면 켜져요.)</p>':'';
+  var customTeam=team.cloud==='custom';
+  var cloudLine=customTeam
+    ?'<div class="small muted" style="margin:2px 0 0">☁ 교회 전용 클라우드 · 내 Firebase ('+esc(cloudProjectIdOfTeam())+')</div>'
+    :'<div class="small muted" style="margin:2px 0 0">☁ 우리 팀 전용 서버 연결됨</div>';
+  var extraBtns=customTeam?'<button class="btn sm" data-act="cf-share-config">⚙ 설정 JSON 공유</button><button class="btn sm" data-act="cf-wizard-open">내 Firebase 설정</button>':'';
   return h+'<div class="team-head"><b>'+esc(team.name||'우리 팀')+'</b><span class="chip violet">'+(isTeamLeader()?'리더':'팀원')+'</span></div>'+
-    '<div class="team-code-row"><span class="team-code">초대코드 <b>'+esc(team.code)+'</b></span><button class="btn sm soft" data-act="team-copy-code">복사</button><button class="btn sm" data-act="team-share-code">💬 공유</button></div>'+
+    '<div class="team-code-row"><span class="team-code">초대코드 <b>'+esc(team.code)+'</b></span><button class="btn sm soft" data-act="team-copy-code">복사</button><button class="btn sm" data-act="team-share-code">💬 공유</button></div>'+cloudLine+
     '<div class="small muted" style="margin:4px 0 8px">내 이름 · '+esc(myTeamName())+' <button class="linkbtn" data-act="team-nickname">바꾸기</button> · 팀원 '+members.length+'명</div>'+
     '<div class="member-list">'+(memberRows||'<div class="small muted">팀원 정보를 불러오는 중…</div>')+'</div>'+noticesNote+
     '<label class="chkrow"><input type="checkbox" id="teamNotifyChk"'+(team.notify.inapp?' checked':'')+'><span>새 콘티·악보 수정 알림 받기</span></label>'+
     '<div class="small muted" style="margin:2px 0 0">'+esc(syncTxt)+'</div>'+
-    '<div class="btnrow" style="margin-top:10px">'+(isTeamLeader()?'<button class="btn sm" data-act="team-reissue">초대코드 새로 만들기</button><button class="btn sm danger" data-act="team-disband">팀 해산하기</button>':'<button class="btn sm danger" data-act="team-leave">팀에서 나가기</button>')+'</div></div>';
+    '<div class="btnrow" style="margin-top:10px">'+(isTeamLeader()?'<button class="btn sm" data-act="team-reissue">초대코드 새로 만들기</button><button class="btn sm danger" data-act="team-disband">팀 해산하기</button>':'<button class="btn sm danger" data-act="team-leave">팀에서 나가기</button>')+extraBtns+'</div>'+
+    '<p class="smode-note">올린 악보의 저작권 책임은 각 팀에 있습니다. 혼자 쓸 때는 기기 안에만 저장됩니다.</p></div>';
 }
 function pedalCardHtml(){
   var lastTxt=svPedalLast?('감지됨: '+svPedalLast.text+' → '+svPedalLast.action):'마지막 입력: 아직 없음 — 페달을 밟아 보세요';
@@ -1728,20 +1948,121 @@ function openSettings(){
     '<button class="'+(mode==='church'?'on':'')+'" data-act="mode-set" data-m="church">교회</button>'+
     '<button class="'+(mode==='band'?'on':'')+'" data-act="mode-set" data-m="band">일반 밴드</button></div>'+
     '<p class="small muted" style="margin:2px 0 0">'+esc(modePoint())+'</p></div>'+
-    '<div class="fld"><span>팀 연결 <i>초대코드 6자리 · 실시간 공유</i></span>'+teamCardHtml()+'</div>'+
+    '<div class="fld"><span>팀 연결 <i>저장·공유 방법 3가지</i></span>'+teamCardHtml()+'</div>'+
     '<div class="fld"><span>블루투스 페달 <i>Guitar · Bass · Piano</i></span>'+pedalCardHtml()+'</div>'+
     '<div class="fld"><span>테마</span><div class="seg" id="thSeg">'+THEMES.map(function(t){return '<button class="'+(t===cur?'on':'')+'" data-act="set-theme" data-t="'+t+'">'+THEME_NAME[t]+'</button>';}).join('')+'</div></div>'+
     '<div class="fld"><span>저장 현황</span><div class="card" style="padding:4px 12px;box-shadow:none">'+
     '<div class="kv"><span>곡</span><b>'+songs.length+'개</b></div><div class="kv"><span>악보 이미지</span><b>'+sheetCount()+'장</b></div><div class="kv"><span>콘티</span><b>'+svcs.length+'개</b></div><div class="kv"><span>공지</span><b>'+ncs.length+'개</b></div><div class="kv"><span>알림 기록</span><b>'+nf.length+'개</b></div></div></div>'+
     '<div class="fld"><span>백업 (복사해서 보관)</span><div class="btnrow"><button class="btn sm" data-act="backup-export">📤 내보내기</button><button class="btn sm" data-act="backup-import">📥 가져오기</button></div></div>'+
     '<div class="btnrow" style="margin-top:14px"><button class="btn danger" data-act="reset-all">모든 데이터 초기화</button></div>'+
-    '<p class="notice">콘티 다이어리 v'+VERSION+' · '+(teamReady()?'팀 공유 중':'기본 오프라인')+'. 기록은 이 기기에 저장되고, 팀을 연결하면 팀원과 실시간으로 함께 봐요.</p>';
+    '<p class="notice">콘티 다이어리 v'+VERSION+' · '+(teamReady()?'팀 공유 중':(team?'팀 연결 대기':'이 기기만 사용'))+'. 혼자 쓸 때는 기기 안에만 저장됩니다. 팀 공유를 쓰려면 팀 전용 무료 클라우드(Firebase)를 연결해 주세요. 올린 악보의 저작권 책임은 각 팀에 있습니다.</p>';
   sheetOpen('설정',html,function(root){root.setAttribute('data-kind','settings');});
 }
 function teamBusyBtn(act,busy,label){var b=$('[data-act="'+act+'"]');if(!b)return;b.disabled=!!busy;if(label)b.textContent=label;}
-function openTeamCreateSheet(){
+function openNewTeamFlow(){
+  if(customCloudCfg)openTeamCreateSheet('custom');
+  else openTeamCreateGuardSheet();
+}
+function openTeamCreateGuardSheet(){
+  var html='<div class="guard-hero"><span class="gi">🔒</span><b>저작권·보관 보호를 위해 다른 교회의 악보는 운영자 서버에 저장하지 않아요</b></div>'+
+    '<p class="small muted" style="margin:0 0 4px">새 팀을 만들려면 <b>내 교회의 무료 Firebase</b>를 연결해 주세요. Google 계정으로 무료(Spark)로 만들고 카드 등록은 없어요. 악보는 그 교회 Firebase에만 저장되고, 운영자 서버에는 0장이에요.</p>'+
+    '<div class="guard-acts">'+
+      '<button class="btn primary block" data-act="cf-wizard-open" id="guardWizardBtn">① 내 무료 Firebase 연결하기 — 5단계 따라하기</button>'+
+      '<button class="btn block" data-act="team-guard-stay" id="guardStayBtn">② 이 기기에만 저장하고 계속 쓰기 — 카톡 공유는 그대로</button>'+
+      '<button class="btn ghost block" data-act="gd-info-open" id="guardDriveBtn">☁ Google Drive 연결 (준비 중 · 설정 후 활성화)</button>'+
+    '</div>'+
+    '<div class="admin-fold">'+
+      '<button class="linkbtn" data-act="team-guard-admin" id="guardAdminToggle">관리자·기존 팀 연결 ▾</button>'+
+      '<div id="guardAdminBox" hidden>'+
+        '<p class="small muted" style="margin:4px 0 8px">베들레헴 찬양팀처럼 이미 운영자 서버(팀 전용 서버)를 쓰는 <b>기존 팀 관리자</b>만 사용해요. 새 교회는 위 ① 내 무료 Firebase를 연결해 주세요.</p>'+
+        '<button class="btn sm" data-act="team-create-legacy" id="teamCreateLegacyBtn">기존 팀 전용 서버로 새 팀 만들기</button>'+
+      '</div>'+
+    '</div>';
+  sheetOpen('새 팀 만들기 — 내 클라우드가 필요해요',html,function(root){root.setAttribute('data-kind','teamguard');});
+}
+function firebaseWizardHtml(){
+  var cc=customCloudCfg, h='';
+  h+='<p class="small muted" style="margin:0 0 4px">내 교회의 <b>무료 Firebase</b>(Google 계정 · 카드 등록 없음)에 팀 악보를 저장해요. 다른 교회 악보는 운영자 서버에 저장되지 않아요.</p>';
+  h+='<div class="wstep"><span class="wstep-no">1</span><div class="wstep-b"><div class="wstep-t">무료 Firebase 프로젝트 만들기</div><div class="wstep-d">아래 콘솔을 열고 「프로젝트 만들기」를 누르세요. 요금제는 그대로 <b>Spark(무료)</b>예요. Google Analytics는 꺼도 돼요.</div><div class="btnrow"><a class="guide-link" href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase 콘솔 열기 ↗</a></div></div></div>';
+  h+='<div class="wstep"><span class="wstep-no">2</span><div class="wstep-b"><div class="wstep-t">Firestore Database 만들기</div><div class="wstep-d">왼쪽 「빌드 → Firestore Database」 → 「데이터베이스 만들기」 → <b>프로덕션 모드</b> → 위치 <b>asia-northeast3 (서울)</b>.</div></div></div>';
+  h+='<div class="wstep"><span class="wstep-no">3</span><div class="wstep-b"><div class="wstep-t">보안 규칙 붙여넣고 게시</div><div class="wstep-d">Firestore → 「규칙」 탭에 아래 규칙을 <b>전부</b> 붙여넣고 「게시」를 누르세요.</div><div class="btnrow"><button class="btn soft" data-act="cf-rules-open" id="cfRulesBtn">📋 보안 규칙 보기·복사</button></div></div></div>';
+  h+='<div class="wstep"><span class="wstep-no">4</span><div class="wstep-b"><div class="wstep-t">웹 앱 설정(firebaseConfig) 붙여넣기</div><div class="wstep-d">프로젝트 설정(⚙) → 내 앱 → <b>웹 앱(&lt;/&gt;)</b> 추가 → 화면에 나오는 <b>firebaseConfig</b>를 통째로 복사해 아래에 붙여넣으세요.</div>'+
+     '<textarea class="inp" id="cf-json" rows="6" spellcheck="false" autocomplete="off" style="margin-top:6px;font-size:12.5px" placeholder="const firebaseConfig = { apiKey: &quot;AIza...&quot;, projectId: &quot;my-church-team&quot;, appId: &quot;1:...:web:...&quot;, authDomain: &quot;my-church-team.firebaseapp.com&quot; };">'+(cc?esc(JSON.stringify({firebaseConfig:cc.firebaseConfig},null,2)):'')+'</textarea>'+
+     '<button class="linkbtn" data-act="cf-direct-toggle" id="cfDirectToggle" style="margin-top:6px">또는 항목별로 직접 입력 ▾</button>'+
+     '<div id="cfDirectBox" hidden>'+
+       '<div class="fld"><span>apiKey</span><input class="inp" id="cf-apikey" autocomplete="off" placeholder="AIza..."></div>'+
+       '<div class="fld"><span>projectId</span><input class="inp" id="cf-projectid" autocomplete="off" placeholder="my-church-team"></div>'+
+       '<div class="fld"><span>appId</span><input class="inp" id="cf-appid" autocomplete="off" placeholder="1:123456789:web:abcd"></div>'+
+       '<div class="fld"><span>authDomain</span><input class="inp" id="cf-authdomain" autocomplete="off" placeholder="my-church-team.firebaseapp.com"></div>'+
+     '</div>'+
+     '<div class="btnrow" style="margin-top:8px"><button class="btn primary" data-act="cf-apply" id="cfApplyBtn">연결 저장</button></div>';
+  if(state.cfMsg)h+='<div class="cf-msg '+(state.cfMsg.ok?'ok':'err')+'" id="cf-msg">'+esc(state.cfMsg.text)+'</div>';
+  else h+='<div class="cf-msg" id="cf-msg" hidden></div>';
+  h+='</div></div>';
+  h+='<div class="wstep"><span class="wstep-no">5</span><div class="wstep-b"><div class="wstep-t">팀 만들기 · 초대</div><div class="wstep-d">'+(cc?'<b>연결됨</b> · 프로젝트 '+esc(cc.firebaseConfig.projectId)+'. 이제 새 팀을 만들거나 초대코드로 합류하세요.':'4단계에서 「연결 저장」을 누르면 여기서 팀을 만들 수 있어요.')+'</div>';
+  if(cc)h+='<div class="btnrow" style="margin-top:7px"><button class="btn primary" data-act="cf-wizard-team-create" id="cfWizardCreateBtn">새 팀 만들기</button><button class="btn soft" data-act="cf-wizard-team-join" id="cfWizardJoinBtn">초대코드로 합류</button><button class="btn sm danger" data-act="cf-disconnect" id="cfDisconnectBtn2">연결 해제</button></div>';
+  h+='</div></div>';
+  h+='<p class="smode-note">※ apiKey·projectId는 웹 공개용 클라이언트 식별자예요. 이 화면의 설정은 <b>이 기기(localStorage)에만</b> 저장되고 운영자 서버로 보내지 않아요. 개인 비밀번호·결제 정보는 넣지 마세요.</p>';
+  return h;
+}
+function openFirebaseWizardSheet(keepMsg){
+  if(!keepMsg)state.cfMsg=null;
+  var title=customCloudCfg?'내 무료 Firebase 연결 (연결됨)':'내 무료 Firebase 연결 — 5단계';
+  sheetOpen(title,firebaseWizardHtml(),function(root){root.setAttribute('data-kind','cfwizard');});
+}
+function openFirestoreRulesSheet(){
+  var html='<p class="small muted" style="margin:0 0 6px">아래 규칙 <b>전체</b>를 복사해 Firebase 콘솔 → Firestore Database → <b>규칙</b> 탭에 붙여넣고 <b>게시</b>하세요. 규칙이 없으면 악보가 저장되지 않아요.</p>'+
+    '<div class="copybox" id="cfRulesBox" style="max-height:250px;overflow:auto;font-size:11px">'+esc(FIRESTORE_RULES_TEXT)+'</div>'+
+    '<div class="btnrow" style="margin-top:12px"><button class="btn primary" data-act="cf-rules-copy" id="cfRulesCopyBtn">📋 규칙 전체 복사</button><button class="btn" data-act="cf-wizard-open">← 마법사로 돌아가기</button></div>';
+  sheetOpen('Firestore 보안 규칙 (복사용)',html,function(root){root.setAttribute('data-kind','cfrules');});
+}
+function openGoogleDriveGuideSheet(){
+  var html='<div class="guard-hero"><span class="gi">☁️</span><b>Google Drive로 팀 연결 — 준비 중</b></div>'+
+    '<p class="small muted" style="margin:0 0 8px">구글 계정 한 번으로 연결하면 누구나 쉽게 쓸 수 있지만, 앱마다 구글 클라우드에서 OAuth 동의(권한 승인)를 받아야 동작해요. 지금은 <b>내 무료 Firebase 연결</b>로 같은 실시간 공유를 바로 쓸 수 있어요.</p>'+
+    '<div class="card" style="box-shadow:none;padding:12px"><div class="small" style="font-weight:800;margin-bottom:4px">앞으로 이렇게 연결돼요</div>'+
+    '<div class="small muted" style="line-height:1.7">① 설정 → 팀 연결 → 「Google Drive 연결」을 누르고 구글 로그인<br>② 리더가 고른 폴더(예: 교회 찬양팀)에만 악보·콘티 파일이 저장돼요 (drive.file 최소 권한)<br>③ 팀원은 리더가 공유한 폴더 링크로 초대돼요<br>④ 운영자 서버에는 아무것도 저장되지 않아요(0바이트)</div></div>'+
+    '<div class="btnrow" style="margin-top:12px"><button class="btn primary" data-act="cf-wizard-open">지금은 내 무료 Firebase 연결하기</button><button class="btn ghost" data-act="sheet-close">닫기</button></div>'+
+    '<p class="smode-note">운영자 설정 방법은 <b>GOOGLE_DRIVE_SETUP_GUIDE.md</b> 문서에 정리돼 있어요.</p>';
+  sheetOpen('Google Drive 연결 (설정 후 활성화)',html,function(root){root.setAttribute('data-kind','gddrive');});
+}
+function applyCustomCloudFromForm(){
+  var ta=$('#cf-json'), raw=ta?ta.value:'', res;
+  if(String(raw||'').trim()){ res=parseFirebaseConfigText(raw); }
+  else {
+    res=validateFirebaseConfig({apiKey:($('#cf-apikey')||{}).value||'',projectId:($('#cf-projectid')||{}).value||'',appId:($('#cf-appid')||{}).value||'',authDomain:($('#cf-authdomain')||{}).value||''});
+  }
+  if(!res.ok){ state.cfMsg={ok:false,text:res.message}; var m=$('#cf-msg'); if(m){m.hidden=false;m.className='cf-msg err';m.textContent=res.message;} toast(res.message); return false; }
+  saveCustomCloudConfig(res.config);
+  state.cfMsg={ok:true,text:'연결 저장 완료 · 프로젝트 '+res.config.projectId+'. 이제 5단계에서 팀을 만들 수 있어요.'};
+  if(CLOUD.kind==='custom'&&!team){ CLOUD.adapter=null; CLOUD.uid=''; }
+  if(team&&team.cloud==='custom'){ CLOUD.started=true; CLOUD.adapter=null; CLOUD.uid=''; startCustomCloud(customCloudCfg); }
+  toast('내 Firebase 설정을 저장했어요');
+  openFirebaseWizardSheet(true);
+  return true;
+}
+function disconnectCustomCloudConfirm(){
+  if(!customCloudCfg){ toast('연결된 내 Firebase가 없어요'); return; }
+  var inUse=!!(team&&team.cloud==='custom');
+  askConfirm('내 Firebase 연결을 해제할까요?', inUse?'이 팀은 교회 전용 클라우드(내 Firebase)에 연결돼 있어요. 설정을 해제하면 팀 연결이 멈추고, 다시 설정을 넣어야 팀이 다시 보여요. 이 기기의 콘티·곡·악보는 그대로 남아요.':'이 기기에 저장한 내 Firebase 설정을 지워요. 기기의 콘티·곡·악보는 그대로 남고 「이 기기만 사용」으로 돌아가요.','연결 해제',function(){
+    clearCustomCloudConfig();
+    if(inUse){ stopTeamSync(); CLOUD.started=false; CLOUD.adapter=null; CLOUD.uid=''; CLOUD.kind='custom'; CLOUD.status='config-missing'; }
+    else if(CLOUD.kind==='custom'||CLOUD.kind===''){ CLOUD.started=false; CLOUD.adapter=null; CLOUD.uid=''; CLOUD.kind=''; CLOUD.status='off'; }
+    var kindNow=!$('#sheetBack').hidden?$('#sheet').getAttribute('data-kind'):'';
+    if(kindNow==='cfwizard'){ state.cfMsg=null; openFirebaseWizardSheet(); }
+    else if(kindNow==='settings') openSettings();
+    refreshTeamUI();
+    toast(inUse?'내 Firebase 연결을 해제했어요 — 설정을 다시 넣으면 팀이 연결돼요':'내 Firebase 연결을 해제했어요');
+  });
+}
+function openTeamCreateSheet(kind){
+  kind=(kind==='custom'||kind==='default')?kind:(customCloudCfg?'custom':'default');
+  state.teamCreateKind=kind;
   var lastNick=getRaw('lastNick')||'';
-  var html='<p class="small muted" style="margin:0 0 4px">팀 이름을 정하면 <b>6자리 초대코드</b>가 만들어져요. 팀원은 회원가입 없이 그 코드로 합류해 콘티·곡·악보를 함께 보고 고칠 수 있어요.</p>'+
+  var cc=(kind==='custom'&&customCloudCfg)?customCloudCfg.firebaseConfig:null;
+  var target=cc
+    ?'<div class="cf-on" id="tcTarget">연결 대상 · <b>내 Firebase</b> (프로젝트 '+esc(cc.projectId)+')</div>'
+    :'<div class="cf-msg err" id="tcTarget" style="margin:0 0 8px">연결 대상 · 기존 팀 전용 서버(운영자). 새 교회는 「내 Firebase 연결」을 먼저 해 주세요.</div>';
+  var html='<p class="small muted" style="margin:0 0 4px">팀 이름을 정하면 <b>6자리 초대코드</b>가 만들어져요. 팀원은 회원가입 없이 그 코드로 합류해 콘티·곡·악보를 함께 보고 고칠 수 있어요.</p>'+target+
     '<div class="fld"><span>팀 이름 *</span><input class="inp" id="tf-name" maxlength="30" placeholder="예: 베들레헴 찬양팀" autocomplete="off"></div>'+
     '<div class="fld"><span>내 표시 이름 (닉네임) *</span><input class="inp" id="tf-nick" maxlength="12" value="'+esc(lastNick)+'" placeholder="예: 윤재" autocomplete="off"></div>'+
     '<label class="chkrow" style="margin-top:8px"><input type="checkbox" id="tf-upload" checked><span>내 기록 올리기 — 곡 '+getSongs().length+' · 콘티 '+getServices().length+' · 악보 '+sheetCount()+'장 · 공지 '+getNotices().length+'</span></label>'+
@@ -1756,29 +2077,41 @@ function submitTeamCreate(){
   if(name.length>30){toast('팀 이름은 30자까지 적을 수 있어요');return;}
   if(!nick){toast('내 표시 이름(닉네임)을 적어 주세요');return;}
   if(nick.length>12)nick=nick.slice(0,12);
-  if(!CLOUD.adapter||CLOUD.status!=='ready'){toast('Firebase 연결이 준비되지 않았어요');return;}
+  var kind=(state.teamCreateKind==='custom'||state.teamCreateKind==='default')?state.teamCreateKind:(customCloudCfg?'custom':'default');
+  if(kind==='custom'&&!customCloudCfg){ toast('내 Firebase를 먼저 연결해 주세요'); return; }
   state.teamBusy=true; teamBusyBtn('team-create-submit',true,'만드는 중…');
-  var code=genInviteCode(), tries=0;
-  function makeCode(){ return CLOUD.adapter.checkCodeFree(code).then(function(free){ if(free)return code; if(++tries>5)throw new Error('code'); code=genInviteCode(); return makeCode(); }); }
-  makeCode().then(function(c){ return CLOUD.adapter.createTeam({name:name,code:c,ownerName:nick}).then(function(res){ return {teamId:res.teamId,code:c}; }); }).then(function(r){
-    var t={teamId:r.teamId,code:r.code,name:name,role:'owner',uid:CLOUD.uid,displayName:nick,joinedAt:Date.now(),notify:{inapp:true}};
-    saveTeam(t); setRaw('lastNick',nick); startTeamSync();
-    var upP=upload?uploadLocalToTeam():Promise.resolve(0);
-    return upP.then(function(n){ state.teamBusy=false; openTeamCodeSheet(true,n); render(); });
-  }).catch(function(){ state.teamBusy=false; teamBusyBtn('team-create-submit',false,'팀 만들기'); toast('팀을 만들지 못했어요 — 인터넷 연결을 확인해 주세요'); });
+  ensureCloudReady(kind).then(function(ok){
+    if(!ok||!CLOUD.adapter||CLOUD.status!=='ready'){ state.teamBusy=false; teamBusyBtn('team-create-submit',false,'팀 만들기'); toast(kind==='custom'?'내 Firebase에 연결하지 못했어요 — 설정을 확인해 주세요':'Firebase 연결이 준비되지 않았어요'); return; }
+    var code=genInviteCode(), tries=0;
+    function makeCode(){ return CLOUD.adapter.checkCodeFree(code).then(function(free){ if(free)return code; if(++tries>5)throw new Error('code'); code=genInviteCode(); return makeCode(); }); }
+    return makeCode().then(function(c){ return CLOUD.adapter.createTeam({name:name,code:c,ownerName:nick}).then(function(res){ return {teamId:res.teamId,code:c}; }); }).then(function(r){
+      var projectId=(kind==='custom'&&customCloudCfg)?customCloudCfg.firebaseConfig.projectId:'';
+      var t={teamId:r.teamId,code:r.code,name:name,role:'owner',uid:CLOUD.uid,displayName:nick,joinedAt:Date.now(),notify:{inapp:true},cloud:kind,projectId:projectId};
+      saveTeam(t); setRaw('lastNick',nick); startTeamSync();
+      var upP=upload?uploadLocalToTeam():Promise.resolve(0);
+      return upP.then(function(n){ state.teamBusy=false; openTeamCodeSheet(true,n); render(); });
+    }).catch(function(){ state.teamBusy=false; teamBusyBtn('team-create-submit',false,'팀 만들기'); toast('팀을 만들지 못했어요 — 인터넷 연결을 확인해 주세요'); });
+  },function(){ state.teamBusy=false; teamBusyBtn('team-create-submit',false,'팀 만들기'); toast('팀을 만들지 못했어요 — 인터넷 연결을 확인해 주세요'); });
 }
 function openTeamCodeSheet(isNew,uploaded){
   if(!team)return;
+  var customNote=team.cloud==='custom'
+    ?'<p class="small muted" style="margin:8px 0 0">이 팀은 <b>교회 전용 클라우드(내 Firebase)</b>를 사용해요. 팀원은 리더가 보낸 Firebase 설정과 초대코드를 넣어 합류해요. <button class="linkbtn" data-act="cf-share-config">설정 JSON 공유</button></p>'
+    :'';
   var html='<p class="small muted" style="margin:0 0 4px"><b>'+esc(team.name)+'</b> 팀원에게 아래 6자리 초대코드를 알려 주세요.'+(uploaded?' 내 기록 '+uploaded+'건을 팀에 올렸어요.':'')+'</p>'+
     '<div class="team-code-row" style="justify-content:center;padding:14px 0"><span class="team-code">초대코드 <b style="font-size:30px">'+esc(team.code)+'</b></span></div>'+
     '<div class="btnrow"><button class="btn soft" data-act="team-copy-code">코드 복사</button><button class="btn primary" data-act="team-share-code">💬 카톡·문자로 보내기</button></div>'+
-    '<p class="small muted" style="margin:8px 0 0">팀원은 앱 → 설정(⚙) → 팀 연결 → 「초대코드로 합류」에서 코드를 입력하면 돼요.</p>'+
+    '<p class="small muted" style="margin:8px 0 0">팀원은 앱 → 설정(⚙) → 팀 연결 → 「초대코드로 합류」에서 코드를 입력하면 돼요.</p>'+customNote+
     '<div class="btnrow" style="margin-top:14px"><button class="btn ghost block" data-act="team-settings-back">확인</button></div>';
   sheetOpen(isNew?'팀이 만들어졌어요':'팀 초대코드',html,function(root){root.setAttribute('data-kind','teamcode');});
 }
 function openTeamJoinSheet(){
   var lastNick=getRaw('lastNick')||'';
-  var html='<p class="small muted" style="margin:0 0 4px">리더가 알려 준 <b>6자리 초대코드</b>와 내 표시 이름(닉네임)을 적어 주세요. 회원가입 없이 바로 합류해요.</p>'+
+  var cc=customCloudCfg;
+  var target=cc
+    ?'<div class="cf-on" id="tjTarget">연결 대상 · <b>내 Firebase</b> (프로젝트 '+esc(cc.firebaseConfig.projectId)+')</div>'
+    :'<div class="cf-on" id="tjTarget">연결 대상 · 기존 팀 전용 서버 (초대받은 팀)</div>';
+  var html='<p class="small muted" style="margin:0 0 4px">리더가 알려 준 <b>6자리 초대코드</b>와 내 표시 이름(닉네임)을 적어 주세요. 회원가입 없이 바로 합류해요.</p>'+target+
     '<div class="fld"><span>초대코드 (영문·숫자 6자리) *</span><input class="inp" id="tf-code" maxlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" placeholder="ABC234" style="letter-spacing:.18em;text-transform:uppercase;font-weight:800"></div>'+
     '<div class="fld"><span>내 표시 이름 (닉네임) *</span><input class="inp" id="tf-nick" maxlength="12" value="'+esc(lastNick)+'" placeholder="예: 수빈" autocomplete="off"></div>'+
     '<label class="chkrow" style="margin-top:8px"><input type="checkbox" id="tf-upload"><span>내 곡·콘티·악보·공지도 팀에 올리기 (곡 '+getSongs().length+' · 콘티 '+getServices().length+' · 악보 '+sheetCount()+'장)</span></label>'+
@@ -1792,15 +2125,19 @@ function submitTeamJoin(){
   if(code.length!==6){toast('초대코드 6자리를 입력해 주세요');return;}
   if(!nick){toast('내 표시 이름(닉네임)을 적어 주세요');return;}
   if(nick.length>12)nick=nick.slice(0,12);
-  if(!CLOUD.adapter||CLOUD.status!=='ready'){toast('Firebase 연결이 준비되지 않았어요');return;}
   state.teamBusy=true; teamBusyBtn('team-join-submit',true,'합류 중…');
-  CLOUD.adapter.lookupCode(code).then(function(inv){ if(!inv||!inv.teamId)throw new Error('notfound'); return CLOUD.adapter.joinTeam({teamId:inv.teamId,code:code,name:nick}).then(function(){return inv;}); })
-    .then(function(inv){ return CLOUD.adapter.getTeam(inv.teamId).then(function(td){
-      var t={teamId:inv.teamId,code:code,name:(td&&td.name)||inv.name||'우리 팀',role:(td&&td.ownerUid===CLOUD.uid)?'owner':'member',uid:CLOUD.uid,displayName:nick,joinedAt:Date.now(),notify:{inapp:true}};
-      saveTeam(t); setRaw('lastNick',nick); startTeamSync();
-      return waitTeamInitial(5000).then(function(){ if(!upload)return 0; return uploadLocalToTeam(); });
-    }); }).then(function(n){ state.teamBusy=false; sheetClose(); render(); toast(team.name+' 팀에 합류했어요'+(n?' — 내 기록 '+n+'건도 올렸어요':'')); })
-    .catch(function(err){ state.teamBusy=false; teamBusyBtn('team-join-submit',false,'합류하기'); if(err&&err.message==='notfound')toast('초대코드를 찾을 수 없어요 — 코드를 다시 확인해 주세요'); else toast('합류하지 못했어요 — 인터넷 연결을 확인해 주세요'); });
+  var kind=customCloudCfg?'custom':'default';
+  ensureCloudReady(kind).then(function(ok){
+    if(!ok||!CLOUD.adapter||CLOUD.status!=='ready'){ state.teamBusy=false; teamBusyBtn('team-join-submit',false,'합류하기'); toast('Firebase 연결이 준비되지 않았어요 — 인터넷 연결을 확인해 주세요'); return; }
+    return CLOUD.adapter.lookupCode(code).then(function(inv){ if(!inv||!inv.teamId)throw new Error('notfound'); return CLOUD.adapter.joinTeam({teamId:inv.teamId,code:code,name:nick}).then(function(){return inv;}); })
+      .then(function(inv){ return CLOUD.adapter.getTeam(inv.teamId).then(function(td){
+        var projectId=(kind==='custom'&&customCloudCfg)?customCloudCfg.firebaseConfig.projectId:'';
+        var t={teamId:inv.teamId,code:code,name:(td&&td.name)||inv.name||'우리 팀',role:(td&&td.ownerUid===CLOUD.uid)?'owner':'member',uid:CLOUD.uid,displayName:nick,joinedAt:Date.now(),notify:{inapp:true},cloud:kind,projectId:projectId};
+        saveTeam(t); setRaw('lastNick',nick); startTeamSync();
+        return waitTeamInitial(5000).then(function(){ if(!upload)return 0; return uploadLocalToTeam(); });
+      }); }).then(function(n){ state.teamBusy=false; sheetClose(); render(); toast(team.name+' 팀에 합류했어요'+(n?' — 내 기록 '+n+'건도 올렸어요':'')); })
+      .catch(function(err){ state.teamBusy=false; teamBusyBtn('team-join-submit',false,'합류하기'); if(err&&err.message==='notfound')toast('초대코드를 찾을 수 없어요 — 코드를 다시 확인해 주세요'); else toast('합류하지 못했어요 — 인터넷 연결을 확인해 주세요'); });
+  },function(){ state.teamBusy=false; teamBusyBtn('team-join-submit',false,'합류하기'); toast('Firebase 연결이 준비되지 않았어요 — 인터넷 연결을 확인해 주세요'); });
 }
 function openTeamNickSheet(){
   if(!team)return;
@@ -1987,8 +2324,21 @@ document.addEventListener('click',function(ev){
   if(a==='sz-fit'){ sz.z=1; sz.tx=0; sz.ty=0; szApply(); return; }
   if(a==='sz-100'){ szSetZ(1/Math.max(0.05,sz.fit||1)); return; }   /* 원본 크기(1px=1px) */
   if(a==='sz-close'){ closeSheetZoom(); return; }
-  if(a==='team-create-open'){ openTeamCreateSheet(); return; }
+  if(a==='team-create-open'){ openNewTeamFlow(); return; }
   if(a==='team-join-open'){ openTeamJoinSheet(); return; }
+  if(a==='team-guard-stay'){ sheetClose(); toast('이 기기에만 저장돼요 — 카톡 공유는 그대로 돼요'); return; }
+  if(a==='team-guard-admin'){ var gbox=$('#guardAdminBox'); if(gbox){ gbox.hidden=!gbox.hidden; var gtg=$('#guardAdminToggle'); if(gtg)gtg.textContent='관리자·기존 팀 연결 '+(gbox.hidden?'▾':'▴'); } return; }
+  if(a==='team-create-legacy'){ openTeamCreateSheet('default'); return; }
+  if(a==='cf-wizard-open'){ openFirebaseWizardSheet(); return; }
+  if(a==='cf-rules-open'){ openFirestoreRulesSheet(); return; }
+  if(a==='cf-rules-copy'){ copyText(FIRESTORE_RULES_TEXT,'보안 규칙을 복사했어요 — Firebase 콘솔 규칙 탭에 붙여넣고 게시하세요'); return; }
+  if(a==='cf-apply'){ applyCustomCloudFromForm(); return; }
+  if(a==='cf-direct-toggle'){ var dd=$('#cfDirectBox'); if(dd)dd.hidden=!dd.hidden; return; }
+  if(a==='cf-disconnect'){ disconnectCustomCloudConfirm(); return; }
+  if(a==='cf-share-config'){ if(customCloudCfg&&team)shareText('교회 전용 Firebase 설정',buildCustomCloudShareText()); else toast('연결된 내 Firebase 설정이 없어요'); return; }
+  if(a==='gd-info-open'){ openGoogleDriveGuideSheet(); return; }
+  if(a==='cf-wizard-team-create'){ if(customCloudCfg)openTeamCreateSheet('custom'); else toast('먼저 내 Firebase 설정을 저장해 주세요'); return; }
+  if(a==='cf-wizard-team-join'){ openTeamJoinSheet(); return; }
   if(a==='team-create-submit'){ submitTeamCreate(); return; }
   if(a==='team-join-submit'){ submitTeamJoin(); return; }
   if(a==='team-copy-code'){ if(team)copyText(team.code,'초대코드를 복사했어요'); return; }
@@ -2008,7 +2358,7 @@ document.addEventListener('change',function(ev){
 });
 
 
-function buildRealAdapter(cfg){
+function buildRealAdapter(cfg, appName){
   var SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
   var fb = null, fbLoading = null;
   function now(){ return Date.now(); }
@@ -2019,14 +2369,24 @@ function buildRealAdapter(cfg){
     if (!cfg || !cfg.firebaseConfig || !cfg.firebaseConfig.apiKey || !cfg.firebaseConfig.projectId) return Promise.reject(new Error('no-config'));
     fbLoading = Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]).then(function(m){
       var A = m[0], AU = m[1], FS = m[2];
-      var app = A.initializeApp(cfg.firebaseConfig);
-      var auth = AU.getAuth(app);
-      var db;
-      try {
-        db = FS.initializeFirestore(app, { localCache: FS.persistentLocalCache({ tabManager: FS.persistentMultipleTabManager() }) });
-      } catch(e){ db = FS.getFirestore(app); }
-      fb = { app: app, auth: auth, db: db, AU: AU, FS: FS };
-      return fb;
+      var an = appName || '[DEFAULT]';
+      var ex = null;
+      try { ex = A.getApp(an); } catch(e){ ex = null; }
+      var prep = Promise.resolve();
+      if (ex && ex.options && (ex.options.projectId !== cfg.firebaseConfig.projectId || ex.options.apiKey !== cfg.firebaseConfig.apiKey)) {
+        prep = Promise.resolve(A.deleteApp(ex)).catch(function(){});
+      }
+      return prep.then(function(){
+        var app = null;
+        try { app = A.getApp(an); } catch(e){ app = A.initializeApp(cfg.firebaseConfig, an); }
+        var auth = AU.getAuth(app);
+        var db;
+        try {
+          db = FS.initializeFirestore(app, { localCache: FS.persistentLocalCache({ tabManager: FS.persistentMultipleTabManager() }) });
+        } catch(e){ db = FS.getFirestore(app); }
+        fb = { app: app, auth: auth, db: db, AU: AU, FS: FS };
+        return fb;
+      });
     });
     return fbLoading;
   }
@@ -3433,6 +3793,7 @@ if(!st.theme){st.theme='auto';}
 if(!st.mode){st.mode='church';}
 applyTheme(st.theme||'auto');
 team=loadTeam();
+customCloudCfg=loadCustomCloudCfg();
 teamRuntime.tombstones=loadTombstones();
 state.tab='home';
 render();
@@ -3443,7 +3804,7 @@ registerServiceWorker();
 })();
 /* 디버그·검증용 노출 (읽기 전용) */
 /* 디버그·검증용 노출 (읽기 전용) */
-window.WT={state:state,songs:getSongs,services:getServices,sheets:getSheets,notifs:getNotifs,notices:getNotices,settings:getSettings,openViewer:openViewer,closeViewer:closeViewer,sv:sv,guessFromName:guessFromName,serviceText:serviceText,VERSION:VERSION,sheetImg:function(id){return sheetImgCache[id]||'';},team:function(){return team;},cloud:CLOUD,teamRuntime:teamRuntime,commitSheet:commitSheet,modeCfg:modeCfg,curMode:curMode,pedalStep:pedalStep,runOcr:function(url){return runSheetOcr(url);},filenameGarbage:filenameGarbage,isSafeSheetUrl:isSafeSheetUrl,normKeyText:normKeyText,pushTeamDiff:pushTeamDiff,flushPendingSheets:flushPendingSheets,handleTeamClosedByRemote:handleTeamClosedByRemote,saveTeam:saveTeam,isKakaoInApp:isKakaoInApp,kakaoExternalUrl:kakaoExternalUrl};
+window.WT={state:state,songs:getSongs,services:getServices,sheets:getSheets,notifs:getNotifs,notices:getNotices,settings:getSettings,openViewer:openViewer,closeViewer:closeViewer,sv:sv,guessFromName:guessFromName,serviceText:serviceText,VERSION:VERSION,sheetImg:function(id){return sheetImgCache[id]||'';},team:function(){return team;},cloud:CLOUD,teamRuntime:teamRuntime,commitSheet:commitSheet,modeCfg:modeCfg,curMode:curMode,pedalStep:pedalStep,runOcr:function(url){return runSheetOcr(url);},filenameGarbage:filenameGarbage,isSafeSheetUrl:isSafeSheetUrl,normKeyText:normKeyText,pushTeamDiff:pushTeamDiff,flushPendingSheets:flushPendingSheets,handleTeamClosedByRemote:handleTeamClosedByRemote,saveTeam:saveTeam,isKakaoInApp:isKakaoInApp,kakaoExternalUrl:kakaoExternalUrl,parseFirebaseConfigText:parseFirebaseConfigText,validateFirebaseConfig:validateFirebaseConfig,getCustomCloudConfig:getCustomCloudConfig,saveCustomCloudConfig:saveCustomCloudConfig,clearCustomCloudConfig:clearCustomCloudConfig,buildTeamInviteText:buildTeamInviteText,buildCustomCloudShareText:buildCustomCloudShareText,ensureCloudReady:ensureCloudReady,openNewTeamFlow:openNewTeamFlow,openTeamCreateGuardSheet:openTeamCreateGuardSheet,openFirebaseWizardSheet:openFirebaseWizardSheet,openGoogleDriveGuideSheet:openGoogleDriveGuideSheet,disconnectCustomCloudConfirm:disconnectCustomCloudConfirm,cloudKind:function(){return CLOUD.kind;},customCloudAppName:CUSTOM_APP_NAME,operatorProjectId:OPERATOR_PROJECT_ID,firestoreRulesText:FIRESTORE_RULES_TEXT};
 })();
 </script>
 </body>
