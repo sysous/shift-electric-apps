@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ─────────────────────────────────────────────────────────────
-// 콘티 다이어리 v2.0.1 · Firestore 보안 규칙 (Spark 무료 요금제)
+// 콘티 다이어리 v2.1.2 · Firestore 보안 규칙 (Spark 무료 요금제 · 운영자 프로젝트 worship-team-diary 전용)
 //
 // 원칙
 //  1. 로그인한(익명 포함) 사용자만 접근한다.  `allow read, write: if true` 같은 전체 공개 규칙 없음.
@@ -10,6 +10,9 @@ rules_version = '2';
 //     (콘티를 돌아가면서 만들고, 삭제도 팀원 누구나 가능 — 단, 앱에서 확인 다이얼로그를 거친다)
 //  4. 팀 설정(팀 이름·초대코드 재발급·팀 해산·팀원 내보내기)은 리더(ownerUid)만 할 수 있다.
 //  5. 모든 쓰기는 보낸 사람 uid(updatedBy)와 작성자(createdBy)를 검증하고, 문자열·개수 상한으로 악용을 막는다.
+//  6. [v2.1.2 · 클로드 교차검수 C1] 이 파일은 운영자 프로젝트(worship-team-diary)에 게시하는 규칙이다.
+//     새 팀 생성은 차단한다(allow create: if false). 운영자 서버에는 이미 만든 7HMJAU 팀만 있고,
+//     다른 교회는 자기 Firebase에 붙여넣는 앱 내장 규칙(create 허용)을 쓴다.
 // ─────────────────────────────────────────────────────────────
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -56,6 +59,8 @@ service cloud.firestore {
 
     // ── 초대코드 → 팀 ID 안내표 ────────────────────────────────
     // 로그인한 사용자는 6자리 코드 한 건만 조회할 수 있다(합류용). 목록 조회는 막는다.
+    // [v2.1.2 확인] create 는 teamExists + 팀 ownerUid == request.auth.uid + 팀 code == code 를 모두 요구하므로
+    //   팀 생성이 막힌 운영자 서버에서는 기존 팀 리더의 코드 재발급 외에는 타인이 만들 수 없다.
     match /inviteCodes/{code} {
       allow get: if signedIn();
       allow list: if false;
@@ -76,11 +81,8 @@ service cloud.firestore {
     match /teams/{teamId} {
       allow get: if isMember(teamId);
       allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(teamFields())
-        && request.resource.data.ownerUid == request.auth.uid
-        && validTeamName(request.resource.data.name)
-        && validCode(request.resource.data.code);
+      /* v2.1.2 · C1 — 운영자 서버에 새 팀 만들기 완전 차단. 기존 팀 읽기·수정·멤버 합류·곡·콘티·악보·공지 동기화는 그대로 */
+      allow create: if false;
       allow update: if isOwner(teamId)
         && request.resource.data.keys().hasOnly(teamFields())
         && request.resource.data.ownerUid == resource.data.ownerUid

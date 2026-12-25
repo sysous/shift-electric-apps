@@ -2,7 +2,7 @@
 
 | 파일 | 역할 | 상태 |
 |---|---|---|
-| `firestore.rules` | Firestore 보안 규칙 (v2.0.1: `teamFields()` 에 `closing` 추가 · `dataUrl` 정규식 `base64,[A-Za-z0-9+/=]+$` 강화 · v2.0.0 `notices` · v1.2.0 `scoreSheets`·`notifications` 포함) | **게시·검증 완료(2026-12-25 08:59 KST)** — `worship-team-diary` 콘솔에 v2.0.1 게시, `test-firestore-rules.py` **68/68 PASS · 0 FAIL** (`documents/app-upgrades/conti-diary-v2.0.1/evidence/rules-test-results.txt`). 직전 라이브는 v2.0.0(07:16 KST · 60/60 PASS). |
+| `firestore.rules` | Firestore 보안 규칙 (v2.1.2: **운영자 서버 새 팀 생성 차단 `teams.allow create: if false`** · v2.0.1: `teamFields()` 에 `closing` 추가 · `dataUrl` 정규식 `base64,[A-Za-z0-9+/=]+$` 강화 · v2.0.0 `notices` · v1.2.0 `scoreSheets`·`notifications` 포함) | **로컬 수정 완료(v2.1.2) · 실서버 게시 대기(승인 후)** — 라이브는 v2.0.1(2026-12-25 08:59 KST 게시 · `test-firestore-rules.py` 68/68 PASS). v2.1.2는 로컬 평가 검증 **75/75 PASS** (`documents/app-upgrades/conti-diary-v2.1.2/evidence/rules-local-test-results.txt`) · 게시 전까지 운영자 서버 팀 생성 차단은 앱 UI(관리자 접힘 옵션 제거)에만 적용됨. |
 | `firebase.json` | Firebase CLI 설정(규칙 배포용) | 참고용 |
 | `google-services.json` | Android 앱(`com.parkyunjae.worshipteam`) 구성 파일 | 내려받아 보관 (현재 네이티브 FCM 미사용) |
 | `functions/` | 향후 Blaze + Cloud Functions FCM 푸시용 코드 | **미배포** (사용자 동의 시에만 사용) |
@@ -37,3 +37,12 @@
 - `test-firestore-rules.py` 추가 검증 8건: closing 기록(리더 200 · 팀원 403 · 타입 위반 403 · false 되돌리기 200 · 팀원 읽기 200), 따옴표 섞인 dataUrl 생성/교체 차단(403), 공백·개행 섞인 dataUrl 교체 차단(403). 기존 notices 15건 포함 총 **68건**.
 - 결과 저장 경로: `documents/app-upgrades/conti-diary-v2.0.1/evidence/rules-test-results.txt` — 게시 후 실행 결과 **68 / 68 PASS · 0 FAIL** (2026-12-25 09:00 KST).
 - 게시 증빙: `documents/app-upgrades/conti-diary-v2.0.1/screenshots/firestore-rules-published-v201.png` (콘솔 타임라인 「오늘 8:59 오전」, Spark 무료 $0/월).
+
+## v2.1.2 수정 규칙 (클로드 교차검수 C1 반영 · 2026-12-25 **로컬 준비 · 게시 대기**)
+
+- `teams/{teamId}` 의 `allow create` 를 **`if false`** 로 변경 — 운영자 프로젝트(`worship-team-diary`)에 새 팀을 누구도 만들 수 없다.
+  - 기존 `7HMJAU` 팀의 get/list/update/delete 와 members · services · songs · scoreSheets · notifications · notices · roster · tokens 규칙은 **그대로**.
+  - `inviteCodes` 의 `create` 는 기존 그대로 `teamExists && 팀 ownerUid == auth.uid && 팀 code == code` 를 요구하므로 기존 팀 리더의 코드 재발급 외에는 타인이 만들 수 없다.
+  - 앱 내장 `FIRESTORE_RULES_TEXT`(다른 교회가 자기 Firebase에 붙여넣는 규칙)는 **create 허용을 유지**한다 — 다른 교회는 자기 Firebase에서 팀을 만들어야 하므로 이 파일만 바꾼다.
+- **게시 필수(승인 후)**: Firebase 콘솔 → `worship-team-diary` → Firestore → 규칙 탭에 `firestore.rules` 전문을 붙여넣고 「게시」. 게시 전에는 앱 UI 차단(관리자 접힘 옵션 제거)만 적용된 상태다.
+- 로컬 검증: `documents/app-upgrades/conti-diary-v2.1.2/test-firestore-rules-local.py` → **75/75 PASS** (운영자 규칙 파일을 실제로 읽어 `teams` create 거부, 기존 팀 read/update/delete·members·services·songs·scoreSheets·notices 정상, 변경 전 규칙 대조·앱 내장 규칙 create 허용 대조). 실서버 게시 후에는 기존 `test-firestore-rules.py` 를 그대로 다시 실행해 확인한다.

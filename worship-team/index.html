@@ -94,6 +94,8 @@
 @media (prefers-reduced-motion:reduce){#teamRefreshBtn.spin .rf-ic{animation:none}}
 .kc-banner{margin-top:10px;padding:10px 12px;border-radius:13px;border:1px solid var(--vline);background:linear-gradient(135deg,var(--vsoft),var(--tsoft));color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.55;text-align:center}
 .kc-banner[hidden]{display:none}
+/* v2.1.2 — 자동 복사 실패 안내 배너(연한 빨강) */
+.kc-banner.err{border-color:rgba(176,62,58,.35);background:var(--rsoft);color:var(--red)}
 /* v2.1.1 — 유튜브로 듣기 */
 .yt-pill{display:inline-flex;align-items:center;gap:3px;min-height:26px;padding:0 9px;margin-left:6px;border-radius:999px;border:1px solid transparent;background:var(--rsoft);color:var(--red);font-size:11px;font-weight:800;letter-spacing:-.01em;text-decoration:none;vertical-align:middle;white-space:nowrap}
 .yt-pill:active{transform:scale(.97)}
@@ -146,7 +148,7 @@ a.sv-btn{text-decoration:none}
 <input type="file" id="reFileInput" accept="image/*" hidden>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>(function(){'use strict';var K='wt.', VERSION='2.1.1';
+<script>(function(){'use strict';var K='wt.', VERSION='2.1.2';
 var MODES={
 church:{id:'church',label:'교회',leaderLabel:'인도',leaderMeta:'인도 ',leaderShare:'인도: ',kinds:['주일 1부','주일 2부','수요 예배','금요 기도회','특별 집회','청년부 예배'],defaultKind:'주일 2부',types:['찬양','기도','봉독','봉헌','말씀','축도','광고','기타'],defaultType:'기도',songType:'찬양',countWord:'찬양',kindLabel:'예배 구분',nextWord:'예배',itemAddLabel:'＋ 기도·말씀 등 추가',itemTitlePlaceholder:'예: 대표 기도',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 송년 감사예배'},
 band:{id:'band',label:'일반 밴드',leaderLabel:'리더',leaderMeta:'리더 ',leaderShare:'리더: ',kinds:['합주','공연','버스킹','정기 연주','기타'],defaultKind:'합주',types:['곡','멘트','휴식','튜닝','공지','기타'],defaultType:'멘트',songType:'곡',countWord:'곡',kindLabel:'구분',nextWord:'일정',itemAddLabel:'＋ 멘트·휴식 등 추가',itemTitlePlaceholder:'예: 오프닝 멘트',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 가을 정기 공연'}
@@ -168,6 +170,8 @@ function safeYoutubeUrl(u){
     return url.href;
   }catch(e){return '';}
 }
+/* [추가 지시] 전용 유튜브 칸(youtubeUrl)이 비어 있으면 예전 '링크(link)'에 넣어 둔 유튜브 주소를 자동으로 쓴다 — 이미 저장된 곡도 다시 입력 없이 ▶ 유튜브 표시 */
+function songYoutubeUrl(s){ if(!s)return ''; return safeYoutubeUrl(s.youtubeUrl)||safeYoutubeUrl(s.link)||''; }
 function readYoutubeField(id){
   var el=$('#'+id); if(!el)return {ok:true,value:''};
   var raw=(el.value||'').trim(), msg=$('#'+id+'-msg');
@@ -183,10 +187,10 @@ function pad(n){return n<10?'0'+n:''+n;}function uid(p){return (p||'x')+Date.now
 function getSongs(){var a=loadJSON('songs',[]);return Array.isArray(a)?a:[];}function saveSongs(a){if(typeof team==='object'&&team)stampLocalChanges('songs',a);saveJSON('songs',a);if(typeof teamReady==='function'&&teamReady())scheduleTeamPush('songs');}function getServices(){var a=loadJSON('services',[]);return Array.isArray(a)?a:[];}function saveServices(a){if(typeof team==='object'&&team)stampLocalChanges('services',a);saveJSON('services',a);if(typeof teamReady==='function'&&teamReady())scheduleTeamPush('services');}function getSheets(){return mergedSheets();}function saveSheets(m){saveSheetsMerged(m);}function getSettings(){var s=loadJSON('settings',{});return (s&&typeof s==='object')?s:{theme:'auto'};}function saveSettings(s){saveJSON('settings',s);}function getNotifs(){var a=loadJSON('notifs',[]);return Array.isArray(a)?a:[];}function saveNotifs(a){saveJSON('notifs',a);}function pushNotif(text,kind,opt){var a=getNotifs();var id=(opt&&opt.id)||uid('n');if(opt&&opt.id&&a.some(function(x){return x.id===id;}))return;a.unshift({id:id,text:String(text||''),kind:kind||'info',at:nowStamp(),read:!!(opt&&opt.read)});if(a.length>40)a=a.slice(0,40);saveNotifs(a);if(state.tab!=='alerts'){state.unread=true;}updateTabDot();}function unreadCount(){return getNotifs().filter(function(n){return !n.read;}).length;}function updateTabDot(){var d=$('#tabDotAlerts');if(!d)return;var n=unreadCount();d.textContent=n>99?'99+':String(n);d.classList.toggle('on',state.tab!=='alerts'&&n>0);}/* ── 토스트 · 확인 · 시트 ── */
 var toastT=null;function toast(msg,ms){var el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},ms||1900);}var cfCb=null;function askConfirm(title,msg,yesLabel,onYes){$('#cfT').textContent=title;$('#cfM').textContent=msg;$('#cfYes').textContent=yesLabel||'확인';cfCb=onYes;$('#confirmBack').hidden=false;}function closeConfirm(){cfCb=null;$('#confirmBack').hidden=true;}$('#cfNo').addEventListener('click',closeConfirm);$('#confirmBack').addEventListener('click',function(ev){if(ev.target===$('#confirmBack'))closeConfirm();});$('#cfYes').addEventListener('click',function(){var cb=cfCb;closeConfirm();if(typeof cb==='function')cb();});function sheetOpen(title,bodyHtml,after){$('#sheet').innerHTML='<div class="sheet-h"><h2>'+esc(title)+'</h2><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div><div class="sheet-body">'+bodyHtml+'</div>';$('#sheetBack').hidden=false;$('#sheetBack').scrollTop=0;$('#sheet').scrollTop=0;if(typeof after==='function')after($('#sheet'));}function sheetClose(){$('#sheetBack').hidden=true;$('#sheet').innerHTML='';}/* ── 테마 ── */
 function applyTheme(t){if(THEMES.indexOf(t)<0)t='auto';document.documentElement.setAttribute('data-theme',t);}function cycleTheme(){var s=getSettings();var th=document.documentElement.getAttribute('data-theme');var isDark=(th==='dark')||((th==='auto'||!th)&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var nx=isDark?'light':'dark';s.theme=nx;saveSettings(s);applyTheme(nx);toast('테마: '+THEME_NAME[nx]);if(!$('#sheetBack').hidden&&$('#sheet').getAttribute('data-kind')==='settings')openSettings();}
-var state={tab:'home',contiSel:null,noticeSel:null,songQuery:'',songKey:'',unread:false};function nextService(){var list=getServices().slice().sort(function(a,b){return String(a.date+a.time).localeCompare(String(b.date+b.time));});var tk=todayKey();for(var i=0;i<list.length;i++){if(String(list[i].date)>=tk)return list[i];}return list.length?list[list.length-1]:null;}function serviceById(id){var l=getServices();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function songById(id){var l=getSongs();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function sheetCount(){var sh=getSheets();return Object.keys(sh).filter(function(k){return sh[k]&&sh[k].dataUrl;}).length;}/* ── 헤더 ── */
+var state={tab:'home',contiSel:null,noticeSel:null,songQuery:'',songKey:'',unread:false,teamJoinKind:''};function nextService(){var list=getServices().slice().sort(function(a,b){return String(a.date+a.time).localeCompare(String(b.date+b.time));});var tk=todayKey();for(var i=0;i<list.length;i++){if(String(list[i].date)>=tk)return list[i];}return list.length?list[list.length-1]:null;}function serviceById(id){var l=getServices();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function songById(id){var l=getSongs();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}function sheetCount(){var sh=getSheets();return Object.keys(sh).filter(function(k){return sh[k]&&sh[k].dataUrl;}).length;}/* ── 헤더 ── */
 function renderHdr(){var svc=nextService();$('#hdrSub').textContent=svc?('다음 '+modeCfg().nextWord+' '+ddayText(svc.date)+' · '+shortDate(svc.date)+' '+(svc.time||'')+' '+(svc.kind||'')):'악보 보기 · 콘티 · 악보함';var s=getSettings();$('#themeBtn').title='테마: '+THEME_NAME[s.theme||'auto'];var bb=$('#bellBtn');if(bb){bb.classList.toggle('on',state.tab==='alerts');bb.setAttribute('aria-label','알림'+(unreadCount()?' (새 알림 '+unreadCount()+'개)':''));}updateTeamRefreshBtn();}/* ── 홈 ── */
 function homeList(){return getServices().slice().sort(function(a,b){var da=String(a.date||''),db=String(b.date||'');return da===db?((parseInt(a.time,10)||0)-(parseInt(b.time,10)||0)):da.localeCompare(db);});}function homeSvc(list){list=list||homeList();if(!list.length)return null;if(state.homeSel){for(var i=0;i<list.length;i++)if(list[i].id===state.homeSel)return list[i];state.homeSel=null;}return nextService();}function homeStep(d){var l=homeList();if(l.length<2)return;var cur=homeSvc(l),i=0;for(var j=0;j<l.length;j++)if(cur&&l[j].id===cur.id)i=j;var n=i+d;if(n<0){toast('처음 콘티예요');return;}if(n>=l.length){toast('마지막 콘티예요');return;}state.homeSel=l[n].id;render();var el=$('#view .home-hero');if(el)el.classList.add(d>0?'an-r':'an-l');}function newContiCta(wrapCls){return '<div class="cta-wrap'+(wrapCls?' '+wrapCls:'')+'"><button class="btn cta" data-act="service-new"><span class="plus" aria-hidden="true">＋</span>새 콘티 만들기</button></div>';}function renderHome(){var hl=homeList(), svc=homeSvc(hl), sh=getSheets();var h='';var nt=sortNotices(getNotices())[0];h+='<div class="sec" style="margin:2px 0 10px"><button class="nc-card" data-act="go" data-tab="notices">'+(nt?'<span class="nc-h"><span class="nc-t">📢 공지사항</span>'+(nt.pinned?'<span class="nc-pin">📌 고정</span>':'')+'<span class="nc-more">전체 보기 ›</span></span><span class="nc-ttl">'+esc(nt.title||'제목 없음')+'</span><span class="nc-prev">'+esc(String(nt.body||'').split('\n')[0])+'</span>':'<span class="nc-h"><span class="nc-t">📢 공지사항</span></span><span class="nc-prev">등록된 공지가 없어요 · 공지 올리기 ›</span>')+'</button></div>';if(svc){var li=0;for(var q=0;q<hl.length;q++)if(hl[q].id===svc.id)li=q;var multi=hl.length>1;var items=svc.items||[];var songItems=items.filter(function(it){return it.songId;});var withSheet=songItems.filter(function(it){return sh[it.songId]&&sh[it.songId].dataUrl;}).length;var dn=dayDiff(svc.date);var badge=dn===0?'오늘 콘티':(dn>0?'다음 콘티 · '+(dn===1?'내일':'D-'+dn):'지난 콘티');var cfg=modeCfg();var meta=[];if(svc.leader)meta.push(cfg.leaderMeta+svc.leader);meta.push(countText(songItems.length));meta.push('악보 '+withSheet+'장');var ktxt=((svc.time||'')+' '+(svc.kind||'')).trim();h+='<section class="home-hero link'+(multi?' swipe':'')+'" role="button" tabindex="0" data-act="conti-open" data-id="'+esc(svc.id)+'" aria-label="'+esc(badge)+' 정보 보기">'+'<div class="hh-top"><span class="hh-badge'+(dn===0?'':' next')+'">'+esc(badge)+'</span><span class="hh-date">'+esc(prettyDate(svc.date))+'</span></div>'+(ktxt?'<div><span class="hh-kind">'+esc(ktxt)+'</span></div>':'')+'<div class="svc-title">'+esc(svc.title||svc.kind||'다음 예배')+'</div>'+'<div class="hh-meta">'+esc(meta.join(' · '))+'</div>'+(svc.notes?'<div class="hh-notes">'+esc(svc.notes)+'</div>':'')+'<div class="hh-act"><div class="hh-more">콘티 정보 보기 <span aria-hidden="true">›</span></div>'+(multi?'<div class="hh-nav" role="group" aria-label="콘티 고르기"><button class="hh-arr" data-act="home-step" data-d="-1" aria-label="이전 콘티"'+(li<=0?' disabled':'')+'>‹</button><span class="hh-idx">'+(li+1)+' / '+hl.length+'</span><button class="hh-arr" data-act="home-step" data-d="1" aria-label="다음 콘티"'+(li>=hl.length-1?' disabled':'')+'>›</button></div>':'')+'</div></section>';if(withSheet){h+='<button class="hero" data-act="sv-open" data-svc="'+esc(svc.id)+'"><span class="h-ico">🎼</span><span class="h-txt"><span class="h-t">악보 보기</span><span class="h-s">'+esc(svc.title||'다음 예배')+' · 악보 '+withSheet+'장 모아 보기</span></span><span class="h-go">›</span></button>';}else{h+='<button class="hero empty-cta" data-act="conti-open" data-id="'+esc(svc.id)+'"><span class="h-ico">🎼</span><span class="h-txt"><span class="h-t">악보 보기</span><span class="h-s">'+(songItems.length?'아직 등록된 악보가 없어요 · 콘티 정보에서 올리기':'아직 담긴 곡이 없어요 · 콘티 정보에서 담기')+'</span></span><span class="h-go">›</span></button>';}}else{h+='<section class="home-hero"><div class="hh-top"><span class="hh-badge next">오늘 콘티</span></div><div class="svc-title">아직 콘티가 없어요</div><div class="hh-meta">콘티 탭의 「＋ 새 콘티 만들기」 버튼으로 첫 콘티를 만들어 보세요.</div></section>';}var un=unreadCount();if(un>0){h+='<div class="sec"><button class="scard" data-act="go" data-tab="alerts"><span class="thumb">🔔</span><span class="s-body"><span class="s-t">새 알림 '+un+'개</span><span class="s-m">'+esc(getNotifs()[0].text.split('\n')[0].slice(0,40))+'</span></span><span class="s-k">›</span></button></div>';}h+='<p class="notice">저장한 기록은 <b>이 기기</b>에 저장돼요. 팀을 연결하면 팀원과 실시간으로 함께 보고, 악보 이미지는 이 기기에서 압축해 저장합니다.</p>';return h;}/* ── 콘티 ── */
-function renderConti(){if(state.contiSel){var svc=serviceById(state.contiSel);if(svc)return renderContiDetail(svc);state.contiSel=null;}var list=getServices().slice().sort(function(a,b){return String(a.date+(a.time||'')).localeCompare(String(b.date+(b.time||'')));});var sh=getSheets();var h='<div class="sec-h" style="margin-top:4px"><h2>콘티 목록</h2></div>'+newContiCta('top');if(!list.length){h+='<div class="card"><div class="empty">아직 콘티가 없어요.<br>위 「＋ 새 콘티 만들기」 버튼으로 예배 날짜를 정하고 곡을 담아 보세요.</div></div>';return h;}h+='<div class="list">';list.forEach(function(svc){var items=svc.items||[], songs=items.filter(function(it){return it.songId;});var withSheet=songs.filter(function(it){return sh[it.songId]&&sh[it.songId].dataUrl;}).length;var n=dayDiff(svc.date);h+='<div class="crow"><div class="crow-top"><span class="dday'+(n===0?' today':'')+'">'+esc(ddayText(svc.date))+'</span><span class="chip">'+esc(prettyDate(svc.date))+' '+(svc.time?esc(svc.time):'')+'</span><span class="chip violet">'+esc(svc.kind||modeCfg().nextWord)+'</span></div>'+'<button class="crow-t" data-act="conti-open" data-id="'+esc(svc.id)+'">'+esc(svc.title||'제목 없음')+'</button>'+'<div class="crow-m">'+(svc.leader?'<span>'+modeCfg().leaderMeta+esc(svc.leader)+'</span>':'')+'<span>항목 '+items.length+' · '+countText(songs.length)+'</span><span>악보 '+withSheet+'/'+songs.length+'</span></div>'+'<div class="btnrow" style="margin-top:4px"><button class="btn sm primary" data-act="conti-open" data-id="'+esc(svc.id)+'">열기 · 편집</button><button class="btn sm soft" data-act="sv-open" data-svc="'+esc(svc.id)+'">🎼 악보 보기</button></div></div>';});h+='</div>';return h;}function renderContiDetail(svc){var items=svc.items||[], sh=getSheets();var songs=items.filter(function(it){return it.songId;});var withSheet=songs.filter(function(it){return sh[it.songId]&&sh[it.songId].dataUrl;}).length;var h='<div class="detailbar"><button class="btn sm ghost" data-act="conti-back">‹ 콘티 목록</button><span class="detailtag">콘티 정보</span></div>';h+='<section class="card" style="margin-top:8px"><div class="svc-top"><span class="dday'+(dayDiff(svc.date)===0?' today':'')+'">'+esc(ddayText(svc.date))+'</span><span class="svc-date">'+esc(prettyDate(svc.date))+'</span><span class="svc-kind">'+esc((svc.time||'')+' '+(svc.kind||''))+'</span></div>'+'<div class="svc-title">'+esc(svc.title||'제목 없음')+'</div>'+'<div class="svc-meta">'+(svc.leader?'<span>'+modeCfg().leaderMeta+esc(svc.leader)+'</span>':'')+'<span>'+countText(songs.length)+'</span><span>악보 '+withSheet+'장</span>'+(svc.notes?'<span>'+esc(svc.notes)+'</span>':'')+'</div>'+'<div class="btnrow" style="margin-top:12px"><button class="btn primary" data-act="sv-open" data-svc="'+esc(svc.id)+'">🎼 악보 보기'+(withSheet?' ('+withSheet+')':'')+'</button><button class="btn soft" data-act="kakao" data-svc="'+esc(svc.id)+'">💬 카톡으로 알리기</button></div>'+'<div class="btnrow" style="margin-top:8px"><button class="btn sm" data-act="service-edit" data-id="'+esc(svc.id)+'">콘티 수정</button><button class="btn sm" data-act="service-dup" data-id="'+esc(svc.id)+'">복사</button><button class="btn sm danger" data-act="service-del" data-id="'+esc(svc.id)+'">콘티 삭제</button></div></section>';h+='<div class="sec"><div class="sec-h"><h2>순서 ('+items.length+')</h2><button class="more" data-act="conti-copy" data-id="'+esc(svc.id)+'">콘티 복사</button></div><div class="card" style="padding:6px 14px">';if(!items.length){h+='<div class="empty">아직 순서가 비어 있어요.<br>아래에서 저장된 악보를 불러와 추가해 보세요.</div>';}items.forEach(function(it,i){var s=it.songId?songById(it.songId):null;var hasSheet=it.songId&&sh[it.songId]&&sh[it.songId].dataUrl;var yt=s?safeYoutubeUrl(s.youtubeUrl):'';var sub=[];if(it.key)sub.push(it.key+'키');if(it.bpm)sub.push(it.bpm+' BPM');if(it.note)sub.push(it.note);h+='<div class="itm" data-iid="'+esc(it.id)+'"><div class="itm-top"><span class="i-no">'+(i+1)+'</span><span class="chip'+(it.songId?' violet':'')+'">'+esc(ITEM_IC[it.type]||'•')+' '+esc(it.type||'')+'</span>'+'<div class="i-body"><div class="i-t">'+esc(it.title||(s?s.title:'')||'')+(yt?' <a class="yt-pill yt-link" href="'+esc(yt)+'" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" aria-label="유튜브로 듣기">▶ 유튜브</a>':'')+(it.songId&&!hasSheet?' <span class="chip amber">악보 없음</span>':'')+'</div>'+(sub.length?'<div class="i-s">'+sub.map(esc).join(' · ')+'</div>':'')+'</div>'+'<div class="i-act"><button class="ib" data-act="item-up" data-svc="'+esc(svc.id)+'" data-i="'+i+'" aria-label="위로"'+(i===0?' disabled':'')+'>↑</button><button class="ib" data-act="item-down" data-svc="'+esc(svc.id)+'" data-i="'+i+'" aria-label="아래로"'+(i===items.length-1?' disabled':'')+'>↓</button></div></div>'+(it.songId
+function renderConti(){if(state.contiSel){var svc=serviceById(state.contiSel);if(svc)return renderContiDetail(svc);state.contiSel=null;}var list=getServices().slice().sort(function(a,b){return String(a.date+(a.time||'')).localeCompare(String(b.date+(b.time||'')));});var sh=getSheets();var h='<div class="sec-h" style="margin-top:4px"><h2>콘티 목록</h2></div>'+newContiCta('top');if(!list.length){h+='<div class="card"><div class="empty">아직 콘티가 없어요.<br>위 「＋ 새 콘티 만들기」 버튼으로 예배 날짜를 정하고 곡을 담아 보세요.</div></div>';return h;}h+='<div class="list">';list.forEach(function(svc){var items=svc.items||[], songs=items.filter(function(it){return it.songId;});var withSheet=songs.filter(function(it){return sh[it.songId]&&sh[it.songId].dataUrl;}).length;var n=dayDiff(svc.date);h+='<div class="crow"><div class="crow-top"><span class="dday'+(n===0?' today':'')+'">'+esc(ddayText(svc.date))+'</span><span class="chip">'+esc(prettyDate(svc.date))+' '+(svc.time?esc(svc.time):'')+'</span><span class="chip violet">'+esc(svc.kind||modeCfg().nextWord)+'</span></div>'+'<button class="crow-t" data-act="conti-open" data-id="'+esc(svc.id)+'">'+esc(svc.title||'제목 없음')+'</button>'+'<div class="crow-m">'+(svc.leader?'<span>'+modeCfg().leaderMeta+esc(svc.leader)+'</span>':'')+'<span>항목 '+items.length+' · '+countText(songs.length)+'</span><span>악보 '+withSheet+'/'+songs.length+'</span></div>'+'<div class="btnrow" style="margin-top:4px"><button class="btn sm primary" data-act="conti-open" data-id="'+esc(svc.id)+'">열기 · 편집</button><button class="btn sm soft" data-act="sv-open" data-svc="'+esc(svc.id)+'">🎼 악보 보기</button></div></div>';});h+='</div>';return h;}function renderContiDetail(svc){var items=svc.items||[], sh=getSheets();var songs=items.filter(function(it){return it.songId;});var withSheet=songs.filter(function(it){return sh[it.songId]&&sh[it.songId].dataUrl;}).length;var h='<div class="detailbar"><button class="btn sm ghost" data-act="conti-back">‹ 콘티 목록</button><span class="detailtag">콘티 정보</span></div>';h+='<section class="card" style="margin-top:8px"><div class="svc-top"><span class="dday'+(dayDiff(svc.date)===0?' today':'')+'">'+esc(ddayText(svc.date))+'</span><span class="svc-date">'+esc(prettyDate(svc.date))+'</span><span class="svc-kind">'+esc((svc.time||'')+' '+(svc.kind||''))+'</span></div>'+'<div class="svc-title">'+esc(svc.title||'제목 없음')+'</div>'+'<div class="svc-meta">'+(svc.leader?'<span>'+modeCfg().leaderMeta+esc(svc.leader)+'</span>':'')+'<span>'+countText(songs.length)+'</span><span>악보 '+withSheet+'장</span>'+(svc.notes?'<span>'+esc(svc.notes)+'</span>':'')+'</div>'+'<div class="btnrow" style="margin-top:12px"><button class="btn primary" data-act="sv-open" data-svc="'+esc(svc.id)+'">🎼 악보 보기'+(withSheet?' ('+withSheet+')':'')+'</button><button class="btn soft" data-act="kakao" data-svc="'+esc(svc.id)+'">💬 카톡으로 알리기</button></div>'+'<div class="btnrow" style="margin-top:8px"><button class="btn sm" data-act="service-edit" data-id="'+esc(svc.id)+'">콘티 수정</button><button class="btn sm" data-act="service-dup" data-id="'+esc(svc.id)+'">복사</button><button class="btn sm danger" data-act="service-del" data-id="'+esc(svc.id)+'">콘티 삭제</button></div></section>';h+='<div class="sec"><div class="sec-h"><h2>순서 ('+items.length+')</h2><button class="more" data-act="conti-copy" data-id="'+esc(svc.id)+'">콘티 복사</button></div><div class="card" style="padding:6px 14px">';if(!items.length){h+='<div class="empty">아직 순서가 비어 있어요.<br>아래에서 저장된 악보를 불러와 추가해 보세요.</div>';}items.forEach(function(it,i){var s=it.songId?songById(it.songId):null;var hasSheet=it.songId&&sh[it.songId]&&sh[it.songId].dataUrl;var yt=s?songYoutubeUrl(s):'';var sub=[];if(it.key)sub.push(it.key+'키');if(it.bpm)sub.push(it.bpm+' BPM');if(it.note)sub.push(it.note);h+='<div class="itm" data-iid="'+esc(it.id)+'"><div class="itm-top"><span class="i-no">'+(i+1)+'</span><span class="chip'+(it.songId?' violet':'')+'">'+esc(ITEM_IC[it.type]||'•')+' '+esc(it.type||'')+'</span>'+'<div class="i-body"><div class="i-t">'+esc(it.title||(s?s.title:'')||'')+(yt?' <a class="yt-pill yt-link" href="'+esc(yt)+'" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" aria-label="유튜브로 듣기">▶ 유튜브</a>':'')+(it.songId&&!hasSheet?' <span class="chip amber">악보 없음</span>':'')+'</div>'+(sub.length?'<div class="i-s">'+sub.map(esc).join(' · ')+'</div>':'')+'</div>'+'<div class="i-act"><button class="ib" data-act="item-up" data-svc="'+esc(svc.id)+'" data-i="'+i+'" aria-label="위로"'+(i===0?' disabled':'')+'>↑</button><button class="ib" data-act="item-down" data-svc="'+esc(svc.id)+'" data-i="'+i+'" aria-label="아래로"'+(i===items.length-1?' disabled':'')+'>↓</button></div></div>'+(it.songId
 ?'<div class="itm-acts"><button class="btn sm soft" data-act="open-item" data-svc="'+esc(svc.id)+'" data-i="'+i+'">악보 보기</button><button class="btn sm" data-act="item-song-edit" data-svc="'+esc(svc.id)+'" data-i="'+i+'">수정</button><button class="btn sm" data-act="item-reupload" data-svc="'+esc(svc.id)+'" data-i="'+i+'">'+(hasSheet?'재업로드':'악보 올리기')+'</button><button class="btn sm danger" data-act="item-sheet-del" data-svc="'+esc(svc.id)+'" data-i="'+i+'">삭제</button></div>'
 :'<div class="itm-acts two"><button class="btn sm" data-act="item-edit" data-svc="'+esc(svc.id)+'" data-i="'+i+'">수정</button><button class="btn sm danger" data-act="item-del" data-svc="'+esc(svc.id)+'" data-i="'+i+'">삭제</button></div>')+'</div>';});h+='</div></div>';h+='<div class="sec"><div class="btnrow"><button class="btn primary" data-act="pick-open" data-mode="conti" data-svc="'+esc(svc.id)+'">📚 저장된 악보 불러오기</button><button class="btn" data-act="item-new" data-svc="'+esc(svc.id)+'">'+modeCfg().itemAddLabel+'</button></div></div>';h+='<div class="sec"><button class="btn block" data-act="upload-open" data-svc="'+esc(svc.id)+'">📤 이 콘티에 악보 올리기</button></div>';return h;}/* ── 악보함 ── */
 function renderSongs(){var q=(state.songQuery||'').trim().toLowerCase();var songs=getSongs().slice().sort(function(a,b){return String(a.title||'').localeCompare(String(b.title||''),'ko');});var sh=getSheets();var h='<div class="btnrow" style="margin-top:2px"><button class="btn primary" data-act="upload-open" style="flex:2">＋ 악보 올리기</button><button class="btn" data-act="song-new">＋ 새 곡 추가</button></div>'+'<div class="search" style="margin-top:10px"><input class="inp" id="songQuery" placeholder="곡 제목·가사·메모·코드 검색" value="'+esc(state.songQuery)+'" inputmode="search"></div>';h+='<div class="keybar">';h+='<button class="kbtn'+(state.songKey?'':' on')+'" data-act="key-filter" data-key="">전체 '+songs.length+'</button>';var keysPresent={};songs.forEach(function(s){if(s.perfKey)keysPresent[s.perfKey]=1;});KEYS.forEach(function(k){if(keysPresent[k])h+='<button class="kbtn'+(state.songKey===k?' on':'')+'" data-act="key-filter" data-key="'+k+'">'+k+'</button>';});h+='</div>';var list=songs.filter(function(s){if(state.songKey&&s.perfKey!==state.songKey)return false;if(!q)return true;var hay=((s.title||'')+' '+(s.artist||'')+' '+(s.chords||'')+' '+(s.memo||'')+' '+(s.lyrics||'')).toLowerCase();return hay.indexOf(q)>=0;});h+='<div class="sec"><div class="sec-h"><h2>곡 '+list.length+' · 악보 '+sheetCount()+'장</h2></div>';if(!songs.length){h+='<div class="card"><div class="empty">아직 저장된 곡이 없어요.<br>「악보 올리기」로 악보 사진을 올리거나 「새 곡 추가」로 직접 적어 보세요.</div></div>';}else if(!list.length){h+='<div class="card"><div class="empty">조건에 맞는 곡이 없어요.</div></div>';}else{h+='<div class="list">';list.forEach(function(s){var rec=sh[s.id];var okImg=rec&&isSafeSheetUrl(rec.dataUrl);h+='<div class="scard sr"><button class="s-main" data-act="song-open" data-id="'+esc(s.id)+'"><span class="thumb">'+(okImg?'<img src="'+esc(rec.dataUrl)+'" alt="">':'♪')+'</span><span class="s-body"><span class="s-t">'+esc(s.title||'제목 없음')+'</span><span class="s-m">'+esc([s.artist||'',s.bpm?s.bpm+' BPM':'',s.meter||'',okImg?'악보 있음':'악보 없음'].filter(Boolean).join(' · '))+'</span></span><span class="s-k">'+esc(s.perfKey||'—')+'<small>KEY</small></span></button><button class="btn sm danger s-del" data-act="song-del-row" data-id="'+esc(s.id)+'" aria-label="삭제">삭제</button></div>';});h+='</div>';}h+='</div>';return h;}/* ── 알림 ── */
@@ -333,7 +337,7 @@ var it=svCur(), img=$('#svImg'), em=$('#svEmpty'), cnt=$('#svCount'), ttl=$('#sv
 var n=sv.list.length;
 cnt.textContent=n?(sv.idx+1)+' / '+n:'0 / 0';
 ttl.textContent=it?(it.title||'제목 없음'):'악보 보기';
-var sRec=it?songById(it.songId):null;var ytU=sRec?safeYoutubeUrl(sRec.youtubeUrl):'';
+var sRec=it?songById(it.songId):null;var ytU=songYoutubeUrl(sRec);
 var ytb=$('#svYtBtn');if(ytb){if(ytU){ytb.href=ytU;ytb.hidden=false;}else{ytb.hidden=true;ytb.removeAttribute('href');}}
 sv.scale=1;sv.tx=0;sv.ty=0;
 $('#svZoomVal').textContent='100%';
@@ -766,14 +770,14 @@ var sh=getSheets();var rec=sh[s.id];
 var cSvc=state.tab==='conti'&&state.contiSel?serviceById(state.contiSel):null;var cIdx=-1;
 if(cSvc)(cSvc.items||[]).forEach(function(it,k){if(it.songId===s.id&&cIdx<0)cIdx=k;});
 var keyOpts=KEYS.map(function(k){return '<option value="'+k+'"'+(s.perfKey===k?' selected':'')+'>'+k+'</option>';}).join('');
-var yu=safeYoutubeUrl(s.youtubeUrl);
+var yu=songYoutubeUrl(s);
+var yuInput=yu;
 var html='<div class="fld"><span>제목</span><input class="inp" id="sg-title" value="'+esc(s.title||'')+'"></div>'+
 '<div class="grid2"><div class="fld"><span>아티스트·작사</span><input class="inp" id="sg-artist" value="'+esc(s.artist||'')+'"></div><div class="fld"><span>원키</span><select class="inp" id="sg-orig"><option value="">—</option>'+KEYS.map(function(k){return '<option value="'+k+'"'+(s.origKey===k?' selected':'')+'>'+k+'</option>';}).join('')+'</select></div></div>'+
 '<div class="grid3"><div class="fld"><span>BPM</span><input class="inp" id="sg-bpm" inputmode="numeric" value="'+esc(s.bpm||'')+'"></div><div class="fld"><span>박자</span><select class="inp" id="sg-meter">'+['4/4','3/4','6/8','12/8','2/4'].map(function(m){return '<option'+(s.meter===m?' selected':'')+'>'+m+'</option>';}).join('')+'</select></div><div class="fld"><span>키</span><select class="inp" id="sg-key">'+keyOpts+'</select></div></div>'+
 '<div class="fld"><span>코드 진행 <i>키 기준</i></span><textarea class="inp" id="sg-chords" rows="4" placeholder="예: G  D/F#  Em7  C">'+esc(s.chords||'')+'</textarea></div>'+
 '<div class="fld"><span>가사 · 메모</span><textarea class="inp" id="sg-memo" rows="2" placeholder="가사 첫 줄·인트로·후렴·분위기 메모 (검색됨)">'+esc(s.memo||'')+'</textarea></div>'+
-'<div class="fld"><span>링크 (선택)</span><input class="inp" id="sg-link" inputmode="url" value="'+esc(s.link||'')+'"></div>'+
-'<div class="fld"><span>유튜브 링크 (선택)</span><input class="inp" id="sg-youtube" inputmode="url" placeholder="https://youtu.be/..." value="'+esc(s.youtubeUrl||'')+'"><div class="fld-err" id="sg-youtube-msg" hidden>유튜브 주소만 입력할 수 있어요</div></div>'+
+'<div class="fld"><span>유튜브 링크 (선택)</span><input class="inp" id="sg-youtube" inputmode="url" placeholder="https://youtu.be/..." value="'+esc(yuInput)+'"><div class="fld-err" id="sg-youtube-msg" hidden>유튜브 주소만 입력할 수 있어요</div></div>'+
 (yu?'<a class="btn soft yt-btn yt-link" href="'+esc(yu)+'" target="_blank" rel="noopener noreferrer">▶ 유튜브로 듣기</a>':'')+
 '<div class="fld"><span>악보</span>'+
 (rec&&isSafeSheetUrl(rec.dataUrl)?
@@ -813,7 +817,8 @@ s.bpm=v($('#sg-bpm'))?parseInt(v($('#sg-bpm')),10)||'':'';
 s.meter=v($('#sg-meter'))||s.meter||'4/4';
 s.chords=v($('#sg-chords'));
 s.memo=v($('#sg-memo'));
-s.link=v($('#sg-link'));
+/* [추가 지시] 곡 상세는 유튜브 링크 1칸만 쓴다. link 가 유튜브 주소인 기존 곡은 그 한 칸과 함께 맞추고, 유튜브가 아닌 일반 link 는 건드리지 않고 보존한다 */
+if(safeYoutubeUrl(s.link))s.link=yuRes.value;
 s.youtubeUrl=yuRes.value;
 for(var i=0;i<songs.length;i++)if(songs[i].id===id){songs[i]=s;break;}
 saveSongs(songs);
@@ -970,7 +975,7 @@ else if(svc.notes)lines.push(svc.notes);
 (svc.items||[]).forEach(function(it,i){
 var meta=[];if(it.key)meta.push(it.key+'키');if(it.bpm)meta.push(it.bpm+' BPM');
 lines.push((i+1)+'. '+(it.type||'')+(it.songId?' · ':' · ')+(it.title||'')+(meta.length?' ('+meta.join(', ')+')':'')+(it.note?' — '+it.note:''));
-var ytSong=it.songId?songById(it.songId):null;var ytUrl=ytSong?safeYoutubeUrl(ytSong.youtubeUrl):'';
+var ytSong=it.songId?songById(it.songId):null;var ytUrl=songYoutubeUrl(ytSong);
 if(ytUrl)lines.push('  ▶ '+ytUrl);
 });
 var sh=getSheets();var songs=(svc.items||[]).filter(function(it){return it.songId;});
@@ -994,20 +999,27 @@ navigator.clipboard.writeText(txt).then(function(){toast(doneMsg||'복사했어�
 if(fallback())toast(doneMsg||'복사했어요');else toast('복사가 안 되면 아래 글을 길게 눌러 복사하세요');
 }
 }
-/* v2.1.0 — 카톡 여러 장 공유 시 문구 자동 복사 (토스트는 공유 호출부에서 한 번만) */
-function copyTextSilent(txt){
+/* v2.1.2 — 공유 직전 동기 복사(execCommand)를 먼저 시도하고, 실제 성공/실패를 Promise<boolean> 으로 돌려준다 (M7 거짓 성공 방지) */
+function execCopyText(txt){
+var ta=document.createElement('textarea'),ok=false;
 try{
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(txt).catch(function(){try{
-var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);
-}catch(e){}});
-return true;
+ta.value=txt;ta.readOnly=true;ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0';
+document.body.appendChild(ta);ta.focus({preventScroll:true});
+try{ ta.setSelectionRange(0,txt.length); }catch(e2){ ta.select(); }
+ok=document.execCommand('copy')===true;
+}catch(e){ok=false;}
+try{ if(ta.parentNode)ta.parentNode.removeChild(ta); }catch(e){}
+return ok;
+}
+function copyTextSilent(txt){
+var s=String(txt==null?'':txt);
+if(execCopyText(s))return Promise.resolve(true);
+try{
+if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+return navigator.clipboard.writeText(s).then(function(){return true;},function(){return false;});
 }
 }catch(e){}
-try{
-var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
-var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;
-}catch(e){return false;}
+return Promise.resolve(false);
 }
 function svcSheets(svc){
 var sh=getSheets(),out=[];
@@ -1020,11 +1032,13 @@ return out;
 }
 function kName(i,t){var s=String(t||'악보').replace(/[\\\/:*?"<>|#%]+/g,' ').replace(/\s+/g,' ').trim().slice(0,32)||'악보';return (i+1<10?'0':'')+(i+1)+'_'+s+'.jpg';}
 function dataUrlToFile(du,name){var p=String(du).split(','),bin=atob(p[1]||''),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return new File([u8],name,{type:'image/jpeg'});}
-/* v2.1.1 — 카톡 공유 후 10초 유지 안내 배너 (카톡에서 돌아와도 남은 시간만큼 표시) */
+/* v2.1.1 — 카톡 공유 후 10초 유지 안내 배너 (카톡에서 돌아와도 남은 시간만큼 표시) · v2.1.2 성공/실패 문구 구분 */
 var KC_BANNER_MS=10000,kcBannerUntil=0,kcBannerT=null;
+var KC_BANNER_OK='문구 복사 완료! 카톡방에서 길게 눌러 붙여 넣으세요.';
+var KC_BANNER_ERR='자동 복사에 실패했어요 · 아래 [콘티 문구 복사]를 눌러 주세요.';
 function hideKakaoCopiedBanner(){kcBannerUntil=0;clearTimeout(kcBannerT);kcBannerT=null;var b=$('#kakao-copied-banner');if(b)b.hidden=true;}
 function kcBannerArrange(){var b=$('#kakao-copied-banner');if(!b){kcBannerUntil=0;kcBannerT=null;return;}var left=kcBannerUntil-monoNow();if(left<=0){hideKakaoCopiedBanner();return;}b.hidden=false;clearTimeout(kcBannerT);kcBannerT=document.hidden?null:setTimeout(kcBannerArrange,left);}
-function showKakaoCopiedBanner(){var b=$('#kakao-copied-banner');if(!b)return;b.hidden=false;kcBannerUntil=monoNow()+KC_BANNER_MS;clearTimeout(kcBannerT);kcBannerT=document.hidden?null:setTimeout(kcBannerArrange,KC_BANNER_MS);}
+function showKakaoCopiedBanner(ok){var b=$('#kakao-copied-banner');if(!b)return;var good=(ok!==false);b.className='kc-banner'+(good?'':' err');b.textContent=good?KC_BANNER_OK:KC_BANNER_ERR;b.hidden=false;kcBannerUntil=monoNow()+KC_BANNER_MS;clearTimeout(kcBannerT);kcBannerT=document.hidden?null:setTimeout(kcBannerArrange,KC_BANNER_MS);}
 function openKakao(svcId){
 var svc=svcId?serviceById(svcId):nextService();
 if(!svc){toast('보낼 콘티가 없어요');return;}
@@ -1044,9 +1058,15 @@ var svc=serviceById(svcId);if(!svc)return;
 var txt=serviceText(svc),shs=svcSheets(svc),title='[콘티 다이어리] '+(svc.title||(shortDate(svc.date)+' '+(svc.kind||'')));
 /* v2.1.0 — 악보 사진 여러 장을 카톡으로 보낼 때는 글자가 빠지므로, 공유 직전에 문구를 클립보드에 자동 복사 */
 var autoCopied=shs.length>0;var AUTO_COPY_MSG="문구를 자동 복사했어요! 카톡방에 사진 보낸 뒤 '붙여넣기' 하세요";
-if(autoCopied)copyTextSilent(txt);
-if(autoCopied)showKakaoCopiedBanner();
-function shareDone(){if(autoCopied)toast(AUTO_COPY_MSG,3200);else toast('공유 창을 열었어요');}
+var AUTO_COPY_FAIL_MSG='자동 복사에 실패했어요 · 아래 [콘티 문구 복사]를 눌러 주세요.';
+/* v2.1.2 — 복사 실제 성공/실패를 확인해서 성공일 때만 완료 배너·토스트를 띄운다 */
+var copyOk=null,copyP=autoCopied?copyTextSilent(txt):null;
+if(copyP)copyP.then(function(ok){copyOk=(ok===true);if($('#kakao-copied-banner'))showKakaoCopiedBanner(copyOk);});
+function shareDone(){
+  if(!autoCopied){toast('공유 창을 열었어요');return;}
+  if(copyOk===null&&copyP){copyP.then(function(ok){toast(ok===true?AUTO_COPY_MSG:AUTO_COPY_FAIL_MSG,3200);});return;}
+  toast(copyOk===true?AUTO_COPY_MSG:AUTO_COPY_FAIL_MSG,3200);
+}
 /* Android APK: 네이티브 공유 시트로 문구 + 악보 JPG N장을 한 번에 (ACTION_SEND_MULTIPLE) */
 try{
 var WB=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.WorshipBridge;
@@ -1935,13 +1955,35 @@ function validateFirebaseConfig(obj){
   ['storageBucket','messagingSenderId','measurementId'].forEach(function(k){ var v=cleanStr(src[k],120); if(v&&!/[<>"'\s]/.test(v))out[k]=v; });
   return {ok:true,config:out};
 }
-/* Firebase 콘솔의 `const firebaseConfig = { apiKey: "...", ... };` 복사본(따옴표 없는 키·홑따옴표·끝 쉼표)과 순수 JSON 둘 다 받는다. eval 없이 안전하게 정규화 */
+/* v2.1.2 — 중괄호 짝을 맞춰 `firebaseConfig = { ... }` 블록만 정확히 꺼낸다 (import { initializeApp } 의 { 를 잡지 않음) */
+function balancedObjectText(s,start){
+  var depth=0,inStr='',esc=false,inLine=false,inBlock=false;
+  for(var k=start;k<s.length;k++){
+    var ch=s.charAt(k),nx=s.charAt(k+1);
+    if(inLine){ if(ch==='\n'||ch==='\r')inLine=false; continue; }
+    if(inBlock){ if(ch==='*'&&nx==='/'){inBlock=false;k++;} continue; }
+    if(inStr){ if(esc){esc=false;} else if(ch==='\\'){esc=true;} else if(ch===inStr){inStr='';} continue; }
+    if(ch==='/'&&nx==='/'){inLine=true;k++;continue;}
+    if(ch==='/'&&nx==='*'){inBlock=true;k++;continue;}
+    if(ch==='"'||ch==="'"){inStr=ch;continue;}
+    if(ch==='{')depth++;
+    else if(ch==='}'){ depth--; if(depth===0)return s.slice(start,k+1); }
+  }
+  return '';
+}
+/* Firebase 콘솔 스니펫 전체(import { initializeApp } ... const firebaseConfig = { ... };), 따옴표 없는 키·홀따옴표·끝 쉼표, 순수 JSON 둘 다 받는다. eval 없이 안전하게 정규화 */
 function parseFirebaseConfigText(raw){
-  var s=String(raw==null?'':raw).trim();
+  var s=String(raw==null?'':raw).replace(/^\uFEFF/,'').trim();
   if(!s)return fbCfgErr('empty','붙여넣은 설정이 비어 있어요.');
-  var i=s.indexOf('{'), j=s.lastIndexOf('}');
-  if(i<0||j<=i)return fbCfgErr('not-object','firebaseConfig의 { ... } 부분을 통째로 붙여넣어 주세요.');
-  var body=s.slice(i,j+1), obj=null;
+  var body='',m=null,re=/firebaseConfig\s*=\s*\{/g;
+  while((m=re.exec(s))){
+    var cand=balancedObjectText(s,s.indexOf('{',m.index));
+    if(cand&&cand.indexOf('apiKey')>=0){ body=cand; break; }
+  }
+  if(!body){ var m2=/\{[^{}]*apiKey[^{}]*\}/.exec(s); if(m2)body=m2[0]; }
+  if(!body&&s.charAt(0)==='{'&&s.charAt(s.length-1)==='}')body=s;
+  if(!body)return fbCfgErr('not-object','apiKey가 들어 있는 { } 부분을 찾지 못했어요. firebaseConfig의 { 부터 } 까지를 통째로 붙여넣어 주세요.');
+  var obj=null;
   try{ obj=JSON.parse(body); }catch(e){
     var t=body.replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|[^:])\/\/.*$/gm,'$1');
     t=t.replace(/([{,]\s*)([A-Za-z_$][A-Za-z0-9_$]*)(\s*:)/g,'$1"$2"$3');
@@ -1985,14 +2027,14 @@ function teamModeCardHtml(){
      '<p class="small muted">서버에 아무것도 올리지 않아요(0바이트). 악보·콘티는 이 기기 안에만 저장되고, 카톡으로 문구와 악보를 바로 보낼 수 있어요.</p></div>';
   s+='<div class="smode" id="smodeTeam"><div class="smode-h"><span class="smode-no">2</span><b>우리 팀 전용 서버</b></div>'+
      '<p class="small muted">초대받은 팀이 있으면 6자리 초대코드로 합류해 콘티·곡·악보를 <b>실시간으로 함께</b> 봐요.</p>'+
-     '<div class="btnrow"><button class="btn soft" data-act="team-join-open" id="teamJoinBtn">초대코드로 합류</button></div></div>';
+     '<div class="btnrow"><button class="btn soft" data-act="team-join-open" data-kind="default" id="teamJoinBtn">초대코드로 합류</button></div></div>';
   s+='<div class="smode'+(isCustom?' on':'')+'" id="smodeChurch"><div class="smode-h"><span class="smode-no">3</span><b>다른 교회 · 내 무료 클라우드</b></div>'+
      '<p class="small muted">교회마다 자기 무료 Firebase를 연결해 팀을 만들어요. 교회 악보는 그 교회 Firebase에만 저장돼요.</p>';
   if(isCustom){
     s+='<div class="cf-on" id="cfConnected"><b>내 Firebase 연결됨</b> · 프로젝트 <b>'+esc(cc.firebaseConfig.projectId)+'</b></div>'+
        '<div class="btnrow"><button class="btn primary" data-act="team-create-open" id="teamCreateBtn">새 팀 만들기</button><button class="btn sm" data-act="cf-wizard-open" id="cfWizardBtn">설정 보기·변경</button><button class="btn sm danger" data-act="cf-disconnect" id="cfDisconnectBtn">연결 해제</button></div>';
   } else {
-    s+='<div class="btnrow"><button class="btn primary" data-act="team-create-open" id="teamCreateBtn">새 팀 만들기</button><button class="btn" data-act="cf-wizard-open" id="cfWizardBtn">내 Firebase 연결 (5단계)</button></div>';
+    s+='<div class="btnrow"><button class="btn primary" data-act="team-create-open" id="teamCreateBtn">새 팀 만들기</button><button class="btn" data-act="cf-wizard-open" id="cfWizardBtn">내 Firebase 연결 (6단계)</button></div>';
   }
   s+='</div>';
   s+='<div class="smode soon" id="smodeDrive"><div class="smode-h"><span class="smode-no">☁</span><b>Google Drive로 팀 연결</b><span class="chip amber">준비 중</span></div>'+
@@ -2000,6 +2042,12 @@ function teamModeCardHtml(){
      '<div class="btnrow"><button class="btn sm" data-act="gd-info-open" id="gdInfoBtn">Google Drive 연결 (설정 후 활성화)</button></div></div>';
   if(CLOUD.status==='loading')s+='<p class="small muted" style="margin:8px 0 0">연결 중…</p>';
   return s;
+}
+function customCloudMismatchHtml(){
+  if(!team||team.cloud!=='custom'||!team.projectId||!customCloudCfg)return '';
+  var cp=customCloudCfg.firebaseConfig.projectId;
+  if(cp===team.projectId)return '';
+  return '<div class="cf-msg err" id="cfProjectMismatch" style="margin:6px 0 0">이 팀의 프로젝트('+esc(team.projectId)+')와 저장된 설정('+esc(cp)+')이 달라요. 리더에게 받은 설정을 넣어 주세요.</div>';
 }
 function teamCardHtml(){
   var st=CLOUD.status, h='<div class="team-box" id="teamCard">';
@@ -2014,7 +2062,7 @@ function teamCardHtml(){
   if(st!=='ready'){
     return h+'<div class="team-head"><b>'+esc(team.name||'우리 팀')+'</b><span class="chip amber">'+(st==='loading'||st==='idle'?'연결 중…':'연결 끊김')+'</span></div>'+
       '<div class="small muted" style="margin:0 0 6px">내 이름 · '+esc(myTeamName())+'</div>'+
-      '<p class="small muted" style="margin:0">지금은 연결되지 않아 이 기기의 기록만 보여요. 연결되면 자동으로 팀과 맞춰져요.</p>'+
+      '<p class="small muted" style="margin:0">지금은 연결되지 않아 이 기기의 기록만 보여요. 연결되면 자동으로 팀과 맞춰져요.</p>'+customCloudMismatchHtml()+
       '<div class="btnrow" style="margin-top:10px"><button class="btn sm" data-act="team-retry">다시 연결</button><button class="btn sm danger" data-act="team-leave">팀에서 나가기</button></div></div>';
   }
   var members=(teamRuntime.members||[]).slice().sort(function(a,b){return (a.role==='owner'?0:1)-(b.role==='owner'?0:1)||(a.joinedAt||0)-(b.joinedAt||0);});
@@ -2030,6 +2078,7 @@ function teamCardHtml(){
   var cloudLine=customTeam
     ?'<div class="small muted" style="margin:2px 0 0">☁ 교회 전용 클라우드 · 내 Firebase ('+esc(cloudProjectIdOfTeam())+')</div>'
     :'<div class="small muted" style="margin:2px 0 0">☁ 우리 팀 전용 서버 연결됨</div>';
+  cloudLine+=customCloudMismatchHtml();
   var extraBtns=customTeam?'<button class="btn sm" data-act="cf-share-config">⚙ 설정 JSON 공유</button><button class="btn sm" data-act="cf-wizard-open">내 Firebase 설정</button>':'';
   return h+'<div class="team-head"><b>'+esc(team.name||'우리 팀')+'</b><span class="chip violet">'+(isTeamLeader()?'리더':'팀원')+'</span></div>'+
     '<div class="team-code-row"><span class="team-code">초대코드 <b>'+esc(team.code)+'</b></span><button class="btn sm soft" data-act="team-copy-code">복사</button><button class="btn sm" data-act="team-share-code">💬 공유</button></div>'+cloudLine+
@@ -2074,26 +2123,21 @@ function openTeamCreateGuardSheet(){
   var html='<div class="guard-hero"><span class="gi">🔒</span><b>저작권·보관 보호를 위해 다른 교회의 악보는 운영자 서버에 저장하지 않아요</b></div>'+
     '<p class="small muted" style="margin:0 0 4px">새 팀을 만들려면 <b>내 교회의 무료 Firebase</b>를 연결해 주세요. Google 계정으로 무료(Spark)로 만들고 카드 등록은 없어요. 악보는 그 교회 Firebase에만 저장되고, 운영자 서버에는 0장이에요.</p>'+
     '<div class="guard-acts">'+
-      '<button class="btn primary block" data-act="cf-wizard-open" id="guardWizardBtn">① 내 무료 Firebase 연결하기 — 5단계 따라하기</button>'+
+      '<button class="btn primary block" data-act="cf-wizard-open" id="guardWizardBtn">① 내 무료 Firebase 연결하기 — 6단계 따라하기</button>'+
       '<button class="btn block" data-act="team-guard-stay" id="guardStayBtn">② 이 기기에만 저장하고 계속 쓰기 — 카톡 공유는 그대로</button>'+
       '<button class="btn ghost block" data-act="gd-info-open" id="guardDriveBtn">☁ Google Drive 연결 (준비 중 · 설정 후 활성화)</button>'+
     '</div>'+
-    '<div class="admin-fold">'+
-      '<button class="linkbtn" data-act="team-guard-admin" id="guardAdminToggle">관리자·기존 팀 연결 ▾</button>'+
-      '<div id="guardAdminBox" hidden>'+
-        '<p class="small muted" style="margin:4px 0 8px">베들레헴 찬양팀처럼 이미 운영자 서버(팀 전용 서버)를 쓰는 <b>기존 팀 관리자</b>만 사용해요. 새 교회는 위 ① 내 무료 Firebase를 연결해 주세요.</p>'+
-        '<button class="btn sm" data-act="team-create-legacy" id="teamCreateLegacyBtn">기존 팀 전용 서버로 새 팀 만들기</button>'+
-      '</div>'+
-    '</div>';
+    '<p class="smode-note" id="guardLegacyNote">이미 「우리 팀 전용 서버」를 쓰는 기존 팀은 설정 → 팀 연결 → 「초대코드로 합류」로 들어오세요.</p>';
   sheetOpen('새 팀 만들기 — 내 클라우드가 필요해요',html,function(root){root.setAttribute('data-kind','teamguard');});
 }
 function firebaseWizardHtml(){
   var cc=customCloudCfg, h='';
-  h+='<p class="small muted" style="margin:0 0 4px">내 교회의 <b>무료 Firebase</b>(Google 계정 · 카드 등록 없음)에 팀 악보를 저장해요. 다른 교회 악보는 운영자 서버에 저장되지 않아요.</p>';
+  h+='<p class="small muted" style="margin:0 0 4px">내 교회의 <b>무료 Firebase</b>(Google 계정 · 카드 등록 없음)에 팀 악보를 저장해요. 다른 교회 악보는 운영자 서버에 저장되지 않아요. <b>PC에서</b> 하시면 쉬워요 — 리더 한 분만 하면 돼요.</p>';
   h+='<div class="wstep"><span class="wstep-no">1</span><div class="wstep-b"><div class="wstep-t">무료 Firebase 프로젝트 만들기</div><div class="wstep-d">아래 콘솔을 열고 「프로젝트 만들기」를 누르세요. 요금제는 그대로 <b>Spark(무료)</b>예요. Google Analytics는 꺼도 돼요.</div><div class="btnrow"><a class="guide-link" href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase 콘솔 열기 ↗</a></div></div></div>';
-  h+='<div class="wstep"><span class="wstep-no">2</span><div class="wstep-b"><div class="wstep-t">Firestore Database 만들기</div><div class="wstep-d">왼쪽 「빌드 → Firestore Database」 → 「데이터베이스 만들기」 → <b>프로덕션 모드</b> → 위치 <b>asia-northeast3 (서울)</b>.</div></div></div>';
-  h+='<div class="wstep"><span class="wstep-no">3</span><div class="wstep-b"><div class="wstep-t">보안 규칙 붙여넣고 게시</div><div class="wstep-d">Firestore → 「규칙」 탭에 아래 규칙을 <b>전부</b> 붙여넣고 「게시」를 누르세요.</div><div class="btnrow"><button class="btn soft" data-act="cf-rules-open" id="cfRulesBtn">📋 보안 규칙 보기·복사</button></div></div></div>';
-  h+='<div class="wstep"><span class="wstep-no">4</span><div class="wstep-b"><div class="wstep-t">웹 앱 설정(firebaseConfig) 붙여넣기</div><div class="wstep-d">프로젝트 설정(⚙) → 내 앱 → <b>웹 앱(&lt;/&gt;)</b> 추가 → 화면에 나오는 <b>firebaseConfig</b>를 통째로 복사해 아래에 붙여넣으세요.</div>'+
+  h+='<div class="wstep"><span class="wstep-no">2</span><div class="wstep-b"><div class="wstep-t">익명 로그인 켜기</div><div class="wstep-d">왼쪽 「빌드 → Authentication」 → 「시작하기」 → 「로그인 방법」 → <b>익명(Anonymous)</b> → 사용 설정 → 저장. 이걸 켜야 팀을 만들고 합류할 수 있어요.</div></div></div>';
+  h+='<div class="wstep"><span class="wstep-no">3</span><div class="wstep-b"><div class="wstep-t">Firestore Database 만들기</div><div class="wstep-d">왼쪽 「빌드 → Firestore Database」 → 「데이터베이스 만들기」 → <b>프로덕션 모드</b> → 위치 <b>asia-northeast3 (서울)</b>.</div></div></div>';
+  h+='<div class="wstep"><span class="wstep-no">4</span><div class="wstep-b"><div class="wstep-t">보안 규칙 붙여넣고 게시</div><div class="wstep-d">Firestore → 「규칙」 탭에 아래 규칙을 <b>전부</b> 붙여넣고 「게시」를 누르세요.</div><div class="btnrow"><button class="btn soft" data-act="cf-rules-open" id="cfRulesBtn">📋 보안 규칙 보기·복사</button></div></div></div>';
+  h+='<div class="wstep"><span class="wstep-no">5</span><div class="wstep-b"><div class="wstep-t">웹 앱 설정(firebaseConfig) 붙여넣기</div><div class="wstep-d">프로젝트 설정(⚙) → 내 앱 → <b>웹 앱(&lt;/&gt;)</b> 추가 → 화면에 나오는 <b>firebaseConfig</b>를 통째로 복사해 아래에 붙여넣으세요.</div>'+
      '<textarea class="inp" id="cf-json" rows="6" spellcheck="false" autocomplete="off" style="margin-top:6px;font-size:12.5px" placeholder="const firebaseConfig = { apiKey: &quot;AIza...&quot;, projectId: &quot;my-church-team&quot;, appId: &quot;1:...:web:...&quot;, authDomain: &quot;my-church-team.firebaseapp.com&quot; };">'+(cc?esc(JSON.stringify({firebaseConfig:cc.firebaseConfig},null,2)):'')+'</textarea>'+
      '<button class="linkbtn" data-act="cf-direct-toggle" id="cfDirectToggle" style="margin-top:6px">또는 항목별로 직접 입력 ▾</button>'+
      '<div id="cfDirectBox" hidden>'+
@@ -2106,15 +2150,15 @@ function firebaseWizardHtml(){
   if(state.cfMsg)h+='<div class="cf-msg '+(state.cfMsg.ok?'ok':'err')+'" id="cf-msg">'+esc(state.cfMsg.text)+'</div>';
   else h+='<div class="cf-msg" id="cf-msg" hidden></div>';
   h+='</div></div>';
-  h+='<div class="wstep"><span class="wstep-no">5</span><div class="wstep-b"><div class="wstep-t">팀 만들기 · 초대</div><div class="wstep-d">'+(cc?'<b>연결됨</b> · 프로젝트 '+esc(cc.firebaseConfig.projectId)+'. 이제 새 팀을 만들거나 초대코드로 합류하세요.':'4단계에서 「연결 저장」을 누르면 여기서 팀을 만들 수 있어요.')+'</div>';
-  if(cc)h+='<div class="btnrow" style="margin-top:7px"><button class="btn primary" data-act="cf-wizard-team-create" id="cfWizardCreateBtn">새 팀 만들기</button><button class="btn soft" data-act="cf-wizard-team-join" id="cfWizardJoinBtn">초대코드로 합류</button><button class="btn sm danger" data-act="cf-disconnect" id="cfDisconnectBtn2">연결 해제</button></div>';
+  h+='<div class="wstep"><span class="wstep-no">6</span><div class="wstep-b"><div class="wstep-t">팀 만들기 · 초대</div><div class="wstep-d">'+(cc?'<b>연결됨</b> · 프로젝트 '+esc(cc.firebaseConfig.projectId)+'. 이제 새 팀을 만들거나 초대코드로 합류하세요.':'5단계에서 「연결 저장」을 누르면 여기서 팀을 만들 수 있어요.')+'</div>';
+  if(cc)h+='<div class="btnrow" style="margin-top:7px"><button class="btn primary" data-act="cf-wizard-team-create" id="cfWizardCreateBtn">새 팀 만들기</button><button class="btn soft" data-act="cf-wizard-team-join" data-kind="custom" id="cfWizardJoinBtn">초대코드로 합류</button><button class="btn sm danger" data-act="cf-disconnect" id="cfDisconnectBtn2">연결 해제</button></div>';
   h+='</div></div>';
   h+='<p class="smode-note">※ apiKey·projectId는 웹 공개용 클라이언트 식별자예요. 이 화면의 설정은 <b>이 기기(localStorage)에만</b> 저장되고 운영자 서버로 보내지 않아요. 개인 비밀번호·결제 정보는 넣지 마세요.</p>';
   return h;
 }
 function openFirebaseWizardSheet(keepMsg){
   if(!keepMsg)state.cfMsg=null;
-  var title=customCloudCfg?'내 무료 Firebase 연결 (연결됨)':'내 무료 Firebase 연결 — 5단계';
+  var title=customCloudCfg?'내 무료 Firebase 연결 (연결됨)':'내 무료 Firebase 연결 — 6단계';
   sheetOpen(title,firebaseWizardHtml(),function(root){root.setAttribute('data-kind','cfwizard');});
 }
 function openFirestoreRulesSheet(){
@@ -2139,8 +2183,14 @@ function applyCustomCloudFromForm(){
     res=validateFirebaseConfig({apiKey:($('#cf-apikey')||{}).value||'',projectId:($('#cf-projectid')||{}).value||'',appId:($('#cf-appid')||{}).value||'',authDomain:($('#cf-authdomain')||{}).value||''});
   }
   if(!res.ok){ state.cfMsg={ok:false,text:res.message}; var m=$('#cf-msg'); if(m){m.hidden=false;m.className='cf-msg err';m.textContent=res.message;} toast(res.message); return false; }
+  if(team&&team.cloud==='custom'&&team.projectId&&res.config.projectId!==team.projectId){
+    var mm='이 팀의 프로젝트('+team.projectId+')와 다른 설정이에요. 리더에게 받은 설정을 넣어 주세요.';
+    state.cfMsg={ok:false,text:mm};
+    var em=$('#cf-msg'); if(em){em.hidden=false;em.className='cf-msg err';em.textContent=mm;}
+    toast(mm); return false;
+  }
   saveCustomCloudConfig(res.config);
-  state.cfMsg={ok:true,text:'연결 저장 완료 · 프로젝트 '+res.config.projectId+'. 이제 5단계에서 팀을 만들 수 있어요.'};
+  state.cfMsg={ok:true,text:'연결 저장 완료 · 프로젝트 '+res.config.projectId+'. 이제 6단계에서 팀을 만들 수 있어요.'};
   if(CLOUD.kind==='custom'&&!team){ CLOUD.adapter=null; CLOUD.uid=''; }
   if(team&&team.cloud==='custom'){ CLOUD.started=true; CLOUD.adapter=null; CLOUD.uid=''; startCustomCloud(customCloudCfg); }
   toast('내 Firebase 설정을 저장했어요');
@@ -2212,9 +2262,11 @@ function openTeamCodeSheet(isNew,uploaded){
     '<div class="btnrow" style="margin-top:14px"><button class="btn ghost block" data-act="team-settings-back">확인</button></div>';
   sheetOpen(isNew?'팀이 만들어졌어요':'팀 초대코드',html,function(root){root.setAttribute('data-kind','teamcode');});
 }
-function openTeamJoinSheet(){
+function openTeamJoinSheet(kind){
   var lastNick=getRaw('lastNick')||'';
-  var cc=customCloudCfg;
+  /* v2.1.2 — ② 우리 팀 전용 서버(기본)는 내 Firebase 설정이 저장돼 있어도 default(기존 7HMJAU 팀 서버)로 연결 */
+  state.teamJoinKind=(kind==='custom'&&customCloudCfg)?'custom':'default';
+  var cc=(state.teamJoinKind==='custom')?customCloudCfg:null;
   var target=cc
     ?'<div class="cf-on" id="tjTarget">연결 대상 · <b>내 Firebase</b> (프로젝트 '+esc(cc.firebaseConfig.projectId)+')</div>'
     :'<div class="cf-on" id="tjTarget">연결 대상 · 기존 팀 전용 서버 (초대받은 팀)</div>';
@@ -2233,7 +2285,7 @@ function submitTeamJoin(){
   if(!nick){toast('내 표시 이름(닉네임)을 적어 주세요');return;}
   if(nick.length>12)nick=nick.slice(0,12);
   state.teamBusy=true; teamBusyBtn('team-join-submit',true,'합류 중…');
-  var kind=customCloudCfg?'custom':'default';
+  var kind=(state.teamJoinKind==='custom'&&customCloudCfg)?'custom':'default';
   ensureCloudReady(kind).then(function(ok){
     if(!ok||!CLOUD.adapter||CLOUD.status!=='ready'){ state.teamBusy=false; teamBusyBtn('team-join-submit',false,'합류하기'); toast('Firebase 연결이 준비되지 않았어요 — 인터넷 연결을 확인해 주세요'); return; }
     return CLOUD.adapter.lookupCode(code).then(function(inv){ if(!inv||!inv.teamId)throw new Error('notfound'); return CLOUD.adapter.joinTeam({teamId:inv.teamId,code:code,name:nick}).then(function(){return inv;}); })
@@ -2436,10 +2488,8 @@ document.addEventListener('click',function(ev){
   if(a==='sz-100'){ szSetZ(1/Math.max(0.05,sz.fit||1)); return; }   /* 원본 크기(1px=1px) */
   if(a==='sz-close'){ closeSheetZoom(); return; }
   if(a==='team-create-open'){ openNewTeamFlow(); return; }
-  if(a==='team-join-open'){ openTeamJoinSheet(); return; }
+  if(a==='team-join-open'){ openTeamJoinSheet(t.getAttribute('data-kind')); return; }
   if(a==='team-guard-stay'){ sheetClose(); toast('이 기기에만 저장돼요 — 카톡 공유는 그대로 돼요'); return; }
-  if(a==='team-guard-admin'){ var gbox=$('#guardAdminBox'); if(gbox){ gbox.hidden=!gbox.hidden; var gtg=$('#guardAdminToggle'); if(gtg)gtg.textContent='관리자·기존 팀 연결 '+(gbox.hidden?'▾':'▴'); } return; }
-  if(a==='team-create-legacy'){ openTeamCreateSheet('default'); return; }
   if(a==='cf-wizard-open'){ openFirebaseWizardSheet(); return; }
   if(a==='cf-rules-open'){ openFirestoreRulesSheet(); return; }
   if(a==='cf-rules-copy'){ copyText(FIRESTORE_RULES_TEXT,'보안 규칙을 복사했어요 — Firebase 콘솔 규칙 탭에 붙여넣고 게시하세요'); return; }
@@ -2449,7 +2499,7 @@ document.addEventListener('click',function(ev){
   if(a==='cf-share-config'){ if(customCloudCfg&&team)shareText('교회 전용 Firebase 설정',buildCustomCloudShareText()); else toast('연결된 내 Firebase 설정이 없어요'); return; }
   if(a==='gd-info-open'){ openGoogleDriveGuideSheet(); return; }
   if(a==='cf-wizard-team-create'){ if(customCloudCfg)openTeamCreateSheet('custom'); else toast('먼저 내 Firebase 설정을 저장해 주세요'); return; }
-  if(a==='cf-wizard-team-join'){ openTeamJoinSheet(); return; }
+  if(a==='cf-wizard-team-join'){ openTeamJoinSheet('custom'); return; }
   if(a==='team-create-submit'){ submitTeamCreate(); return; }
   if(a==='team-join-submit'){ submitTeamJoin(); return; }
   if(a==='team-copy-code'){ if(team)copyText(team.code,'초대코드를 복사했어요'); return; }
