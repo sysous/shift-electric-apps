@@ -1523,7 +1523,7 @@ window.addEventListener('online',function(){
 window.addEventListener('offline',function(){ if(team)refreshTeamUI(); });
 function buildTeamInviteText(){
   if(!team)return '';
-  return '[콘티 다이어리] 「'+(team.name||'우리 팀')+'」 팀 초대코드: '+team.code+'\n앱 → 설정(⚙) → 팀 연결 → 「초대코드로 합류」에서 이 코드를 입력하면 함께 볼 수 있어요.';
+  return '['+(team.name||'우리 팀')+' 콘티 다이어리]\n아래 링크 열고 설정 → 팀 연결 → 초대코드로 합류해 주세요!\n(아이폰도 사파리로 열어 공유 버튼 → \'홈 화면에 추가\' 하면 앱처럼 쓸 수 있어요)\n\n• 링크: https://sysous.github.io/shift-electric-apps/worship-team/\n• 초대코드: '+team.code;
 }
 function shareText(title,text){
   try{
