@@ -431,6 +431,7 @@ function normRound(r, i){
       var key = keys[k], m = /^(\d{1,2})-(\d{1,3})$/.exec(key);
       if (!m) return null;
       var b = +m[1], c = +m[2];
+      if (key !== (b + '-' + c)) return null;
       if (b >= BOOKS.length || c < 1 || c > BOOKS[b].ch) return null;
       var v = String(r.checks[key] == null ? '' : r.checks[key]);
       if (!validDate(v)) return null;
@@ -448,14 +449,16 @@ function normRound(r, i){
   };
 }
 function loadRounds(){
+  var raw = getRaw('rounds');
   var a = loadJSON('rounds', null);
   if (!Array.isArray(a)) return [];
-  var out = [], seen = {};
+  var out = [], seen = {}, dropped = false;
   a.forEach(function(r, i){
-    var n = normRound(r, i); if (!n) return;
+    var n = normRound(r, i); if (!n){ dropped = true; return; }
     if (seen[n.id]) n.id = n.id + '_' + i;
     seen[n.id] = true; out.push(n);
   });
+  if (dropped && raw != null && !getRaw('corrupt.rounds')) setRaw('corrupt.rounds', raw);
   return out;
 }
 function saveRounds(a){ return saveJSON('rounds', a); }
@@ -513,7 +516,9 @@ function readDates(r){
 }
 function todayReadCount(r){ return Object.keys(r.checks).filter(function(k){ return r.checks[k] === todayKey(); }).length; }
 function streakOf(r){
-  var m = readDates(r), tk = todayKey();
+  var m = {}, tk = todayKey();
+  loadRounds().forEach(function(x){ var d = readDates(x); Object.keys(d).forEach(function(k){ m[k] = (m[k] || 0) + d[k]; }); });
+  if (r){ var d0 = readDates(r); Object.keys(d0).forEach(function(k){ m[k] = m[k] || d0[k]; }); }
   var cur = m[tk] ? tk : addDaysKey(tk, -1), n = 0;
   while (m[cur]){ n++; cur = addDaysKey(cur, -1); }
   return n;
@@ -559,14 +564,17 @@ function normPrayer(p){
     memo: cleanStr(p.memo, 600),
     startedAt: validDate(p.startedAt) ? p.startedAt : todayKey(),
     status: st,
-    answeredAt: (st === 'answered' && validDate(p.answeredAt)) ? p.answeredAt : '',
+    answeredAt: validDate(p.answeredAt) ? p.answeredAt : '',
     thanks: cleanStr(p.thanks, 600),
     createdAt: +p.createdAt || Date.now()
   };
 }
 function loadPrayers(){
+  var raw = getRaw('prayers');
   var a = loadJSON('prayers', []); if (!Array.isArray(a)) a = [];
-  var out = []; a.forEach(function(p){ var n = normPrayer(p); if (n) out.push(n); });
+  var out = [], dropped = false;
+  a.forEach(function(p){ var n = normPrayer(p); if (n) out.push(n); else dropped = true; });
+  if (dropped && raw != null && !getRaw('corrupt.prayers')) setRaw('corrupt.prayers', raw);
   return out.sort(function(x, y){ return (y.createdAt || 0) - (x.createdAt || 0); });
 }
 function savePrayers(a){ return saveJSON('prayers', a); }
@@ -825,16 +833,18 @@ function applyBackup(b){
   var d = b.data;
   if (!Array.isArray(d.rounds) || !Array.isArray(d.prayers)) return { ok: false, reason: '백업 파일에 필요한 항목이 빠져 있거나 형식이 달라요. 통독·기도 다이어리에서 새로 내보낸 파일을 불러와 주세요.' };
   if (!d.rounds.length) return { ok: false, reason: '백업 파일에 회독 기록이 없어요.' };
-  var rounds = [], prayers = [];
+  var rounds = [], prayers = [], seenR = {}, seenP = {};
   for (var i = 0; i < d.rounds.length; i++){
     var rr = normRound(d.rounds[i], i);
     if (!rr) return { ok: false, reason: '백업 파일의 통독 기록 형식이 올바르지 않아 불러오지 않았어요.' };
-    rounds.push(rr);
+    if (seenR[rr.id]) rr.id = rr.id + '_' + i;
+    seenR[rr.id] = true; rounds.push(rr);
   }
   for (var j = 0; j < d.prayers.length; j++){
     var pp = normPrayer(d.prayers[j]);
     if (!pp) return { ok: false, reason: '백업 파일의 기도 기록 형식이 올바르지 않아 불러오지 않았어요.' };
-    prayers.push(pp);
+    if (seenP[pp.id]) pp.id = pp.id + '_' + j;
+    seenP[pp.id] = true; prayers.push(pp);
   }
   var snap = snapshotAll();
   try {
@@ -895,7 +905,8 @@ function bookProgress(r, b){
 function renderToday(){
   var r = activeRound(), gi = goalInfo(r), tr = todayReadCount(r), st = streakOf(r);
   var d = todayDate(), tk = todayKey();
-  var fu = firstUnread(r), list = nextUnread(r, settings.goal);
+  var fu = firstUnread(r), remainToday = Math.max(0, gi.goal - tr);
+  var list = nextUnread(r, remainToday > 0 ? remainToday : Math.min(3, gi.goal));
   var prayers = loadPrayers(), pc = prayerCounts(prayers);
   var openList = prayers.filter(function(p){ return p.status === 'open'; }).slice(0, 3);
   var compat = BOOKS.length === 66 && TOTAL === 1189;
@@ -945,7 +956,8 @@ function renderToday(){
         '<span class="tc-num">' + (BOOK_INDEX(x.b, x.c)) + '</span>' +
         '</div>';
     });
-    if (tr >= gi.goal) html += '<p class="hint">오늘 목표 ' + gi.goal + '장을 채웠어요.</p>';
+    if (tr >= gi.goal) html += '<p class="hint">오늘 목표 ' + gi.goal + '장을 채웠어요. 더 읽어도 좋아요.</p>';
+    else if (tr > 0) html += '<p class="hint">오늘 목표 ' + gi.goal + '장 중 ' + tr + '장을 읽었어요 — ' + remainToday + '장 남았어요.</p>';
     else html += '<p class="hint">체크하면 오늘 읽은 장으로 기록돼요.</p>';
   }
   html += '</section>';
@@ -1248,7 +1260,7 @@ function renderSettings(){
     '<div class="btn-row"><button type="button" class="btn btn-primary sm" data-act="export-json">JSON 내보내기</button>' +
     '<button type="button" class="btn btn-ghost sm" data-act="import-json">JSON 불러오기</button></div>' +
     '<input type="file" id="importFile" accept="application/json,.json" hidden aria-label="백업 파일 고르기">' +
-    '<p class="hint">내보낸 파일은 안드로이드 앱에서는 다운로드 폴더에, 웹에서는 내려받기 폴더에 저장돼요. 폰을 바꾸거나 앱을 다시 설치하기 전에 꼭 내보내 두세요.</p>' +
+    '<p class="hint">내보낸 파일은 안드로이드 앱에서는 다운로드 폴더에, 웹에서는 내려받기 폴더에 저장돼요. 폰을 바꾸거나 앱을 다시 설치하기 전에 꼭 내보내 두세요. 파일 안에는 기도 제목과 대상 이름이 평문으로 담기니, 필요 없을 때는 파일을 지워 주세요.</p>' +
     '<div class="item-actions"><button type="button" class="link" data-act="share-all">전체 기록 요약 복사·공유</button></div></section>';
 
   html += '<section class="card"><div class="sh"><h2>공유</h2></div><div class="btn-row">' +
@@ -1371,10 +1383,17 @@ document.addEventListener('click', function(ev){
     saveRounds(arr); toast(n0 ? BOOKS[bb].name + ' ' + n0 + '장을 읽음으로 표시했어요' : '이미 다 읽은 책이에요'); renderAll(); return;
   }
   if (act === 'book-clear'){
-    var bc = +el.getAttribute('data-b'), arr2 = ensureRounds(), rr2 = findActive(arr2), n1 = 0;
-    for (var c2 = 1; c2 <= BOOKS[bc].ch; c2++){ var kk2 = bc + '-' + c2; if (rr2.checks[kk2]){ delete rr2.checks[kk2]; n1++; } }
-    rr2.finishedAt = Object.keys(rr2.checks).length >= TOTAL ? rr2.finishedAt : '';
-    saveRounds(arr2); toast(n1 ? BOOKS[bc].name + ' 기록을 비웠어요' : '비울 기록이 없어요'); renderAll(); return;
+    var bc = +el.getAttribute('data-b'), rrc = findActive(ensureRounds()), have = 0;
+    for (var c3 = 1; c3 <= BOOKS[bc].ch; c3++) if (rrc.checks[bc + '-' + c3]) have++;
+    if (!have){ toast('비울 기록이 없어요'); return; }
+    confirmSheet(BOOKS[bc].name + ' 기록을 비울까요?', BOOKS[bc].name + '에서 체크한 ' + have + '장을 지웁니다. 되돌릴 수 없어요.', '비우기', function(){
+      var arr2 = ensureRounds(), rr2 = findActive(arr2);
+      for (var c2 = 1; c2 <= BOOKS[bc].ch; c2++) delete rr2.checks[bc + '-' + c2];
+      rr2.finishedAt = Object.keys(rr2.checks).length >= TOTAL ? rr2.finishedAt : '';
+      saveRounds(arr2); closeSheet(); state.bookOpen = bc; openSheet({ type: 'book', b: bc });
+      toast(BOOKS[bc].name + ' 기록을 비웠어요'); renderAll();
+    }, true);
+    return;
   }
   if (act === 'plan-filter'){ state.planFilter = el.getAttribute('data-f') || 'all'; renderAll(); return; }
   if (act === 'plan-unread'){ state.planUnread = !state.planUnread; renderAll(); return; }
@@ -1422,7 +1441,7 @@ document.addEventListener('click', function(ev){
     var ns = el.getAttribute('data-s') === 'answered' ? 'answered' : 'open';
     var allp = loadPrayers().map(function(p){
       if (p.id !== id) return p;
-      return normPrayer({ id: p.id, who: p.who, cat: p.cat, title: p.title, memo: p.memo, startedAt: p.startedAt, status: ns, answeredAt: ns === 'answered' ? (p.answeredAt || todayKey()) : '', thanks: p.thanks, createdAt: p.createdAt });
+      return normPrayer({ id: p.id, who: p.who, cat: p.cat, title: p.title, memo: p.memo, startedAt: p.startedAt, status: ns, answeredAt: ns === 'answered' ? (p.answeredAt || todayKey()) : p.answeredAt, thanks: p.thanks, createdAt: p.createdAt });
     });
     savePrayers(allp.filter(Boolean));
     toast(ns === 'answered' ? '응답을 함께 기뻐해요 — 감사 메모도 남겨 보세요' : '다시 기도 중으로 바꿨어요');

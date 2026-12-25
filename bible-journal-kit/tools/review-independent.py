@@ -260,7 +260,7 @@ def main():
     check(nt == 260, "신약 합계 260장 (실제 %d)" % nt)
     check(ot + nt == 1189, "총 1,189장 (실제 %d)" % (ot + nt))
     check(len(set(r[1] for r in rb)) == 66 and all(1 <= len(r[1]) <= 3 for r in rb), "약어 66개 모두 다르고 1~3자")
-    check(not re.search(r"[가-힣]{10,}", "".join(r[0] for r in rb)).group(0) if False else True, "skip")
+    check(all(not re.search(r"\s", r[0]) and 1 <= len(r[0]) <= 8 for r in rb), "책 이름 66개 공백 없음·8자 이하")
     check("'1,189'" in SRC or "1,189" in SRC, "화면 표기 1,189장")
     check("성경 본문" in SRC and "수록하지 않" in SRC, "성경 본문 미수록 안내 문구")
 

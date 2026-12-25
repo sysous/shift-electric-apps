@@ -211,7 +211,7 @@ def main():
         rounds = store(page, "rounds")
         check(rounds[0]["checks"].get("0-1") == "2026-12-25", "창세기 1장 체크 → 오늘 날짜로 저장")
         check("오늘 1 / 4장" in view_text(page), "오늘 1 / 4장 표시")
-        check(page.locator(".tchap").count() == 4 and "창세기 2장" in page.locator(".tchap").first.inner_text(), "체크한 장은 목록에서 빠지고 다음 장이 올라옴 (창세기 2장)")
+        check(page.locator(".tchap").count() == 3 and "창세기 2장" in page.locator(".tchap").first.inner_text(), "체크한 장은 목록에서 빠지고 남은 3장(창세기 2장부터)이 올라옴")
         # 해제: 방금 체크한 장이 통독표 시트에서 해제되는지 (오늘 목록은 남은 장만 보여 주므로)
         page.locator('.book-row').count()  # noop
         for i in range(3):
@@ -257,7 +257,8 @@ def main():
         check("신명기 7장" in vt, "예시: 이어서 읽을 곳 신명기 7장")
         check("연속 40일" in ctext(page).replace("연속40일", "연속 40일") or "연속 40일" in vt.replace(" ", "") or "40일" in vt, "예시: 연속 통독 40일")
         check("진행 중 중보기도" in vt and "아내의 다음세대 사역과 건강을 위해" in vt, "오늘 탭 진행 중 중보기도 미리보기")
-        check(page.locator(".tchap").count() == 4 and "신명기 7장" in page.locator(".tchap").first.inner_text(), "오늘 읽을 말씀 첫 줄 신명기 7장")
+        check(page.locator(".tchap").count() == 1 and "신명기 7장" in page.locator(".tchap").first.inner_text(), "오늘 읽을 말씀: 남은 1장(신명기 7장)만 표시")
+        check("오늘 목표 4장 중 3장을 읽었어요 — 1장 남았어요" in vt, "오늘 읽은 3장 반영 안내 (1장 남음)")
         shot(page, "phone-2-today-light")
 
         # ── 3) 통독표 탭 ─────────────────────────────────────
@@ -306,7 +307,10 @@ def main():
         check(len(store(page, "rounds")[0]["checks"]) == 187, "모두 읽음 → 187장")
         page.click('#sheet [data-act="book-clear"]')
         page.wait_for_timeout(120)
-        check("0 / 34장" in page.locator("#sheet").inner_text() and len(store(page, "rounds")[0]["checks"]) == 153, "이 책 비우기 → 153장")
+        check("신명기 기록을 비울까요?" in page.locator("#sheet").inner_text(), "이 책 비우기 → 확인 시트")
+        page.click('#sheet [data-act="confirm-ok"]')
+        page.wait_for_timeout(150)
+        check("0 / 34장" in page.locator("#sheet").inner_text() and len(store(page, "rounds")[0]["checks"]) == 153, "비우기 확인 → 0 / 34장 · 153장")
         page.click('#sheet [data-act="sheet-close"]')
         page.wait_for_timeout(100)
         check(page.locator("#sheetBack").is_hidden(), "책 시트 닫힘")
@@ -427,7 +431,7 @@ def main():
         card.locator('[data-act="prayer-status"]').click()
         page.wait_for_timeout(120)
         mom = [x for x in store(page, "prayers") if "어머니" in x["title"]][0]
-        check(mom["status"] == "answered" and mom["answeredAt"] == "2026-12-25", "다시 응답됨 → 오늘 응답일")
+        check(mom["status"] == "answered" and mom["answeredAt"] == "2026-12-15", "다시 응답됨 → 처음 응답일(2026-12-15) 유지")
         check(mom["thanks"] == "검사 결과가 잘 나와서 진심으로 감사해요.", "상태 전환에도 감사 메모 유지")
 
         # XSS
@@ -567,6 +571,28 @@ def main():
         page.wait_for_timeout(120)
         check("형식이 올바르지 않아" in toast_text(page), "없는 장 번호(창세기 51장) 거부")
         check(len(store(page, "rounds")[0]["checks"]) == 159, "잘못된 장 번호 후 기록 유지")
+
+        # 정규형이 아닌 키 (00-001 — 같은 장이 두 번 집계될 수 있음)
+        bad_key = json.loads(json.dumps(exported))
+        bad_key["data"]["rounds"][0]["checks"] = {"00-001": "2026-12-25"}
+        page.set_input_files("#importFile", write_json("bad_key.json", bad_key))
+        page.wait_for_timeout(200)
+        page.click('#sheet [data-act="confirm-ok"]')
+        page.wait_for_timeout(120)
+        check("형식이 올바르지 않아" in toast_text(page), "정규형 아닌 키(00-001) 거부")
+        check(len(store(page, "rounds")[0]["checks"]) == 159, "정규형 아닌 키 후 기록 유지")
+
+        # 빈 회독 배열
+        bad_empty = json.loads(json.dumps(exported))
+        bad_empty["data"]["rounds"] = []
+        page.set_input_files("#importFile", write_json("bad_empty.json", bad_empty))
+        page.wait_for_timeout(200)
+        check("회독 기록이 없어요" in toast_text(page) or "백업을 불러올까요?" in page.locator("#sheet").inner_text(), "빈 회독 배열 처리")
+        if not page.locator("#sheetBack").is_hidden():
+            page.click('#sheet [data-act="confirm-ok"]')
+            page.wait_for_timeout(120)
+            check("회독 기록이 없어요" in toast_text(page), "빈 회독 배열 거부")
+        check(len(store(page, "rounds")) == 1 and len(store(page, "rounds")[0]["checks"]) == 159, "빈 회독 배열 후 기록 유지")
 
         # 기도 항목 타입 오류
         bad_p = json.loads(json.dumps(exported))
@@ -742,6 +768,38 @@ def main():
           return out;
         }""")
         check(len(small) == 0, "주요 버튼 터치 크기 44px 이상 (%s)" % (small[:3] if small else "0건"))
+
+        # 360px 책 시트 장 버튼 크기
+        page.set_viewport_size({"width": 360, "height": 844})
+        page.wait_for_timeout(80)
+        tab(page, "plan")
+        page.locator(".book-row").first.click()
+        page.wait_for_timeout(120)
+        smallest = page.evaluate("""() => {
+          var m = 99;
+          document.querySelectorAll('#sheet .chap').forEach(function(el){ var r = el.getBoundingClientRect(); m = Math.min(m, r.width, r.height); });
+          return m;
+        }""")
+        check(smallest >= 43.5, "360px 장 그리드 버튼 44px 이상 (최소 %.1fpx)" % smallest)
+        page.click('#sheet [data-act="sheet-close"]')
+        page.wait_for_timeout(80)
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.wait_for_timeout(80)
+
+        # 손상된 회독 항목은 원문을 bj.corrupt.rounds 에 보관 (다음 저장에 영구 삭제되지 않게)
+        before_c = page.evaluate("localStorage.getItem('bj.rounds')")
+        page.evaluate("""() => {
+          var a = JSON.parse(localStorage.getItem('bj.rounds'));
+          a.push({ id: 'bad1', no: 9, checks: { '99-1': '2026-12-25' } });
+          localStorage.setItem('bj.rounds', JSON.stringify(a));
+          localStorage.removeItem('bj.corrupt.rounds');
+        }""")
+        page.reload(wait_until="load")
+        page.wait_for_timeout(250)
+        check(page.evaluate("(localStorage.getItem('bj.corrupt.rounds') || '').indexOf('bad1') >= 0"), "잘못된 회독 항목 원문을 bj.corrupt.rounds 에 보관")
+        tab(page, "plan")
+        check(page.locator('.chip-btn[data-act="round-select"]').count() == 1, "잘못된 회독 항목은 빼고 정상 회독 1개만 사용")
+        tab(page, "today")
 
         # ── 9) 오류 · 외부 요청 ───────────────────────────────
         check(len(console_errors) == 0, "콘솔 에러 0건 (%d)" % len(console_errors))
