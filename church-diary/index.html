@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
   :root{
+    --fs:1;
     --bg:#FAF9F6; --card:#FFFFFF; --fill:#F3F1EC; --fill-2:#EAE6DE;
     --line:#EBE8E2; --line-2:#F3F0EA;
     --ink:#18181B; --ink-2:#494950; --ink-3:#62626A; --faint:#6D6C74;
@@ -30,6 +31,8 @@
     --shadow-tab:0 10px 30px rgba(24,24,27,.10);
   }
   :root[data-theme="light"]{ color-scheme:light }
+  :root[data-fs="lg"]{ --fs:1.15 }
+  :root[data-fs="xl"]{ --fs:1.3 }
   :root[data-theme="dark"]{
     color-scheme:dark;
       --bg:#111110; --card:#1A1A18; --fill:#242421; --fill-2:#2D2D29;
@@ -71,7 +74,7 @@
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-    font-size:15px; line-height:1.55; font-variant-numeric:tabular-nums;
+    font-size:calc(15px * var(--fs,1)); line-height:1.55; font-variant-numeric:tabular-nums;
     word-break:keep-all; overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
   }
@@ -92,7 +95,7 @@
   .app{width:100%; max-width:764px; margin:0 auto; padding:0 16px calc(108px + env(safe-area-inset-bottom))}
   @media (min-width:720px){ .app{padding-left:28px; padding-right:28px} }
   .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:calc(14px + env(safe-area-inset-top)); padding-bottom:8px}
-  .brand{font-family:Hahmlet,Pretendard,serif; font-size:19px; font-weight:600; letter-spacing:-.01em; line-height:1.2; color:var(--ink)}
+  .brand{font-family:Hahmlet,Pretendard,serif; font-size:calc(19px * var(--fs,1)); font-weight:600; letter-spacing:-.01em; line-height:1.2; color:var(--ink)}
   .view{display:block}
   .view.enter{animation:viewIn .22s cubic-bezier(.2,.7,.3,1)}
   @keyframes viewIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
@@ -104,26 +107,28 @@
     padding:5px; background:var(--nav-bg); border:1px solid var(--line); border-radius:25px;
     box-shadow:var(--shadow-tab); -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4);
   }
-  .tab{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:50px; min-width:44px; padding:0 2px; border-radius:20px; color:var(--ink-3); font-size:11px; font-weight:600; letter-spacing:-.01em; white-space:nowrap; transition:background-color .18s ease, color .18s ease, transform .12s ease}
+  .tab{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:50px; min-width:44px; padding:0 2px; border-radius:20px; color:var(--ink-3); font-size:calc(11px * var(--fs,1)); font-weight:600; letter-spacing:-.01em; white-space:nowrap; transition:background-color .18s ease, color .18s ease, transform .12s ease}
   .tab .ic{width:20px; height:20px}
   .tab[aria-selected="true"]{color:var(--forest); background:var(--forest-soft)}
-  @media (max-width:374px){ .tab{font-size:10.5px; min-height:48px; gap:1px} .tab .ic{width:19px; height:19px} }
+  @media (max-width:374px){ .tab{font-size:calc(10.5px * var(--fs,1)); min-height:48px; gap:1px} .tab .ic{width:19px; height:19px} }
 
   /* ── cards & typography ── */
   .stack{display:flex; flex-direction:column; gap:12px}
   .stack > *{min-width:0}
   .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; min-width:0}
   .card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; min-height:24px}
-  .card-head h2{margin:0; font-size:15px; font-weight:700; letter-spacing:-.01em}
+  .card-head h2{margin:0; font-size:calc(15px * var(--fs,1)); font-weight:700; letter-spacing:-.01em}
   .page-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:2px 2px 12px}
-  .page-title{font-size:23px; font-weight:700; letter-spacing:-.03em; line-height:1.25}
-  .page-sub{margin-top:4px; font-size:13px; line-height:1.45; color:var(--ink-3)}
+  .page-title{font-size:calc(23px * var(--fs,1)); font-weight:700; letter-spacing:-.03em; line-height:1.25}
+  .page-sub{margin-top:4px; font-size:calc(13px * var(--fs,1)); line-height:1.45; color:var(--ink-3)}
   .serif{font-family:Hahmlet,Pretendard,serif}
-  .hint{margin-top:8px; font-size:12px; line-height:1.55; color:var(--ink-3)}
-  .hint-inline{font-size:11.5px; color:var(--ink-3); white-space:nowrap}
-  .savehint{font-size:11.5px; color:var(--ink-3); white-space:nowrap}
+  .hint{margin-top:8px; font-size:calc(12px * var(--fs,1)); line-height:1.55; color:var(--ink-3)}
+  .hint-inline{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3); white-space:nowrap}
+  .savehint{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3); white-space:nowrap}
   .savehint.on{color:var(--forest)}
-  .empty-line{margin:6px 0 2px; font-size:13px; line-height:1.55; color:var(--ink-3)}
+  .draft-hint{margin:2px 0 0; font-size:calc(12px * var(--fs,1)); line-height:1.5; color:var(--ink-3)}
+  .draft-hint.on{color:var(--forest)}
+  .empty-line{margin:6px 0 2px; font-size:calc(13px * var(--fs,1)); line-height:1.55; color:var(--ink-3)}
   .muted{color:var(--ink-3)}
 
   /* ── icons ── */
@@ -131,7 +136,7 @@
   .ic.fill{fill:currentColor}
 
   /* ── buttons ── */
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:46px; min-width:44px; padding:0 18px; border-radius:14px; font-size:14px; font-weight:600; letter-spacing:-.01em; background:var(--fill); color:var(--ink); text-align:center}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:46px; min-width:44px; padding:0 18px; border-radius:14px; font-size:calc(14px * var(--fs,1)); font-weight:600; letter-spacing:-.01em; background:var(--fill); color:var(--ink); text-align:center}
   .btn .ic{width:18px; height:18px}
   .btn.primary{background:var(--key-bg); color:var(--key-fg)}
   .btn.ghost{background:transparent; border:1px solid var(--line); color:var(--ink-2)}
@@ -141,14 +146,14 @@
   .btn.block{display:flex; width:100%}
   .btn.icon-only{width:46px; padding:0; flex:0 0 auto}
   a.btn{text-decoration:none}
-  .btn.sm{min-height:44px; padding:0 14px; font-size:13px}
+  .btn.sm{min-height:44px; padding:0 14px; font-size:calc(13px * var(--fs,1))}
   .iconbtn{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; border-radius:14px; background:var(--fill); color:var(--ink-2)}
   .iconbtn.ghost{background:transparent}
   .iconbtn.danger{color:var(--danger-text)}
-  .linkbtn{display:inline-flex; align-items:center; justify-content:flex-end; gap:2px; min-height:44px; min-width:44px; padding:0 4px; margin:-10px -4px -10px 0; color:var(--forest); font-size:13px; font-weight:600; white-space:nowrap}
+  .linkbtn{display:inline-flex; align-items:center; justify-content:flex-end; gap:2px; min-height:44px; min-width:44px; padding:0 4px; margin:-10px -4px -10px 0; color:var(--forest); font-size:calc(13px * var(--fs,1)); font-weight:600; white-space:nowrap}
   .linkbtn .ic{width:16px; height:16px}
   .linkbtn.danger{color:var(--danger-text)}
-  .chip{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; min-width:44px; padding:0 14px; border-radius:999px; background:var(--fill); color:var(--ink-2); font-size:13px; font-weight:600; white-space:nowrap}
+  .chip{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; min-width:44px; padding:0 14px; border-radius:999px; background:var(--fill); color:var(--ink-2); font-size:calc(13px * var(--fs,1)); font-weight:600; white-space:nowrap}
   .chip .ic{width:15px; height:15px}
   .chip.on, .chip[aria-pressed="true"]{background:var(--key-bg); color:var(--key-fg)}
   .chip.soft-on[aria-pressed="true"]{background:var(--forest-soft); color:var(--forest)}
@@ -161,8 +166,8 @@
 
   /* ── form controls ── */
   .field{display:flex; flex-direction:column; gap:6px; min-width:0}
-  .field > span{font-size:12.5px; font-weight:600; color:var(--ink-3)}
-  .input,.textarea{width:100%; min-height:46px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--fill); color:var(--ink); font-size:16px; line-height:1.5; -webkit-appearance:none; appearance:none}
+  .field > span{font-size:calc(12.5px * var(--fs,1)); font-weight:600; color:var(--ink-3)}
+  .input,.textarea{width:100%; min-height:46px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--fill); color:var(--ink); font-size:calc(16px * var(--fs,1)); line-height:1.5; -webkit-appearance:none; appearance:none}
   .input:focus,.textarea:focus{outline:none; border-color:var(--forest); background:var(--card)}
   .input::placeholder,.textarea::placeholder{color:var(--faint)}
   .textarea{resize:vertical; min-height:96px}
@@ -188,14 +193,15 @@
   }
   .today-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:4px 2px 2px; min-width:0}
   .th-left{min-width:0}
-  .th-year{margin-bottom:2px; font-size:13px; font-weight:600; color:var(--ink-3)}
-  .th-date{font-size:34px; line-height:1.12; letter-spacing:-.03em; font-weight:700; white-space:nowrap}
+  .th-year{margin-bottom:2px; font-size:calc(13px * var(--fs,1)); font-weight:600; color:var(--ink-3)}
+  .th-date{font-size:calc(34px * var(--fs,1)); line-height:1.12; letter-spacing:-.03em; font-weight:700; white-space:nowrap}
   .th-date .serif{font-weight:700}
-  .th-unit{font-size:20px; font-weight:600; margin-left:1px}
-  .th-wd{font-size:16px; font-weight:600; color:var(--ink-2); letter-spacing:-.01em}
-  .th-badges{display:flex; flex-direction:column; align-items:flex-end; gap:6px; min-width:0}
+  .th-unit{font-size:calc(20px * var(--fs,1)); font-weight:600; margin-left:1px}
+  .th-wd{font-size:calc(16px * var(--fs,1)); font-weight:600; color:var(--ink-2); letter-spacing:-.01em}
+  .th-badges{display:flex; flex-direction:column; align-items:flex-end; gap:6px; min-width:0; flex:0 1 auto}
+  .th-badges .badge{white-space:normal; text-align:right; line-height:1.35; justify-content:flex-end}
 
-  .badge{display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:5px 10px; border-radius:999px; background:var(--fill); font-size:11.5px; font-weight:500; color:var(--ink-2); white-space:nowrap}
+  .badge{display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:5px 10px; border-radius:999px; background:var(--fill); font-size:calc(11.5px * var(--fs,1)); font-weight:500; color:var(--ink-2); white-space:nowrap}
   .badge b{font-weight:700; color:var(--ink)}
   .badge .dot{width:5px; height:5px}
   .badge.ch .dot{background:var(--gold)}
@@ -209,19 +215,19 @@
   .hero-art svg{display:block; width:100%; height:100%}
   .hero-main,.hero-ring,.hero-foot{position:relative; z-index:1}
   .hero-main{min-width:0}
-  .hero-kicker{margin-bottom:4px; font-size:12.5px; font-weight:600; letter-spacing:.01em; color:var(--hero-gold)}
-  .hero-big{margin:0; font-family:Hahmlet,serif; font-size:46px; font-weight:700; line-height:1.02; letter-spacing:-.03em; color:var(--hero-ink)}
-  .hero-sub{margin-top:8px; font-size:12.5px; color:var(--hero-quiet)}
+  .hero-kicker{margin-bottom:4px; font-size:calc(12.5px * var(--fs,1)); font-weight:600; letter-spacing:.01em; color:var(--hero-gold)}
+  .hero-big{margin:0; font-family:Hahmlet,serif; font-size:calc(46px * var(--fs,1)); font-weight:700; line-height:1.02; letter-spacing:-.03em; color:var(--hero-ink)}
+  .hero-sub{margin-top:8px; font-size:calc(12.5px * var(--fs,1)); color:var(--hero-quiet)}
   .hero-ring{position:relative; width:96px; height:96px; padding:0; border-radius:50%; flex:0 0 auto; color:inherit}
   .hero-ring:active{transform:scale(.97)}
   .hero-ring .ring{width:100%; height:100%; display:block; transform:rotate(-90deg)}
   .ring-track{fill:none; stroke:var(--hero-track); stroke-width:8}
   .ring-val{fill:none; stroke:var(--hero-gold); stroke-width:8; stroke-linecap:round; transition:stroke-dashoffset .5s ease-out}
   .ring-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1}
-  .ring-center b{font-family:Hahmlet,serif; font-size:21px; font-weight:700; letter-spacing:-.02em}
-  .ring-center small{font-size:10.5px; font-weight:600; color:var(--hero-quiet)}
+  .ring-center b{font-family:Hahmlet,serif; font-size:calc(21px * var(--fs,1)); font-weight:700; letter-spacing:-.02em}
+  .ring-center small{font-size:calc(10.5px * var(--fs,1)); font-weight:600; color:var(--hero-quiet)}
   .hero-foot{grid-column:1/-1}
-  .hb-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:11.5px; color:var(--hero-quiet); margin-bottom:6px}
+  .hb-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:calc(11.5px * var(--fs,1)); color:var(--hero-quiet); margin-bottom:6px}
   .hb-top b{color:var(--hero-ink); font-weight:600}
   .hb-track{height:5px; border-radius:99px; background:var(--hero-track); overflow:hidden}
   .hb-track i{display:block; height:100%; border-radius:99px; background:var(--hero-gold)}
@@ -231,8 +237,8 @@
   .qc-icon{color:var(--forest); display:inline-flex; flex:0 0 auto}
   .qc-icon .ic{width:19px; height:19px}
   .qc-body{min-width:0; flex:1; display:flex; flex-direction:column; gap:1px}
-  .qc-body b{display:block; font-size:13.5px; font-weight:700; letter-spacing:-.01em; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .qc-body span{display:block; font-size:11px; line-height:1.4; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .qc-body b{display:block; font-size:calc(13.5px * var(--fs,1)); font-weight:700; letter-spacing:-.01em; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .qc-body span{display:block; font-size:calc(11px * var(--fs,1)); line-height:1.4; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .qc-arrow{color:var(--faint); display:inline-flex; flex:0 0 auto}
   .qc-arrow .ic{width:15px; height:15px}
 
@@ -242,9 +248,9 @@
   .tcheck{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; margin-left:-10px; border-radius:12px}
   .todo-row.done .cbox{background:var(--key-bg); border-color:var(--key-bg); color:var(--key-fg)}
   .todo-body{flex:1; min-width:0; padding:11px 0 8px}
-  .todo-text{font-size:14.5px; line-height:1.45; color:var(--ink); overflow-wrap:anywhere}
+  .todo-text{font-size:calc(14.5px * var(--fs,1)); line-height:1.45; color:var(--ink); overflow-wrap:anywhere}
   .todo-row.done .todo-text{color:var(--ink-3); text-decoration:line-through; text-decoration-color:var(--faint)}
-  .todo-meta{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:4px; font-size:11.5px; color:var(--ink-3)}
+  .todo-meta{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:4px; font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3)}
   .tmeta{display:inline-flex; align-items:center; gap:5px}
   .tdate.over{color:var(--danger-text); font-weight:600}
   .timp{display:inline-flex; align-items:center; gap:3px; color:var(--gold-ink); font-weight:600}
@@ -254,20 +260,20 @@
   .dot.s{background:var(--gold)} .dot.q{background:var(--forest)} .dot.t{background:var(--slate)} .dot.p{background:var(--sun)}
   .dot.cat-1{background:var(--gold)} .dot.cat-2{background:var(--forest)} .dot.cat-3{background:var(--slate)}
 
-  .rs-line{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12.5px; color:var(--ink-3); margin-bottom:6px}
-  .rs-line b{color:var(--ink); font-weight:700; font-size:13px}
-  .rs-row{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12.5px; color:var(--ink-3); margin-bottom:4px}
-  .rs-row b{font-size:12.5px; color:var(--ink); font-weight:700}
+  .rs-line{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:calc(12.5px * var(--fs,1)); color:var(--ink-3); margin-bottom:6px}
+  .rs-line b{color:var(--ink); font-weight:700; font-size:calc(13px * var(--fs,1))}
+  .rs-row{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:calc(12.5px * var(--fs,1)); color:var(--ink-3); margin-bottom:4px}
+  .rs-row b{font-size:calc(12.5px * var(--fs,1)); color:var(--ink); font-weight:700}
   .bar{height:6px; border-radius:99px; background:var(--fill); overflow:hidden}
   .bar i{display:block; height:100%; border-radius:99px; background:var(--forest)}
   .sug-list{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
   .sug-chip{background:var(--fill); color:var(--ink); font-weight:600}
-  .sug-chip .sug-add{color:var(--forest); font-size:11.5px; font-weight:700}
+  .sug-chip .sug-add{color:var(--forest); font-size:calc(11.5px * var(--fs,1)); font-weight:700}
   .up-list{display:flex; flex-direction:column; margin:0 -8px}
   .up-row{display:flex; align-items:center; gap:12px; min-height:46px; padding:0 8px; border-radius:12px; text-align:left; width:100%}
-  .up-date{font-size:12.5px; color:var(--ink-3); min-width:44px; flex:0 0 auto}
-  .up-name{flex:1; min-width:0; font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .up-dday{font-size:11.5px; font-weight:700; color:var(--gold-ink); white-space:nowrap}
+  .up-date{font-size:calc(12.5px * var(--fs,1)); color:var(--ink-3); min-width:44px; flex:0 0 auto}
+  .up-name{flex:1; min-width:0; font-size:calc(14px * var(--fs,1)); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .up-dday{font-size:calc(11.5px * var(--fs,1)); font-weight:700; color:var(--gold-ink); white-space:nowrap}
 
   /* ── calendar ── */
   .cal-card{padding:16px 12px 14px}
@@ -275,21 +281,21 @@
   @media (max-width:374px){ .cal-card{padding-left:7px; padding-right:7px} }
   .cal-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
   .cal-mid{text-align:center; min-width:0}
-  .cal-month{margin:0; font-family:Hahmlet,serif; font-size:22px; font-weight:700; letter-spacing:-.02em; line-height:1.25}
-  .cal-tag{margin-top:3px; font-size:12px; color:var(--ink-3)}
+  .cal-month{margin:0; font-family:Hahmlet,serif; font-size:calc(22px * var(--fs,1)); font-weight:700; letter-spacing:-.02em; line-height:1.25}
+  .cal-tag{margin-top:3px; font-size:calc(12px * var(--fs,1)); color:var(--ink-3)}
   .cal-tools{display:flex; justify-content:flex-end; gap:6px; margin:8px 4px 2px}
-  .cal-tools .chip{font-size:12px; padding:0 12px}
+  .cal-tools .chip{font-size:calc(12px * var(--fs,1)); padding:0 12px}
   .wd-row{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin-top:6px}
-  .wd-row span{text-align:center; font-size:11.5px; font-weight:600; color:var(--ink-3); padding:6px 0}
+  .wd-row span{text-align:center; font-size:calc(11.5px * var(--fs,1)); font-weight:600; color:var(--ink-3); padding:6px 0}
   .wd-row .sun{color:var(--sun)}
   .cal-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px 0; margin-top:2px}
   .cal-day{display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:2px; min-height:66px; min-width:0; padding:5px 1px 6px; border-radius:12px; text-align:center}
-  .cd-num{width:28px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-size:13.5px; font-weight:600; color:var(--ink)}
+  .cd-num{width:28px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-size:calc(13.5px * var(--fs,1)); font-weight:600; color:var(--ink)}
   .cal-day.is-sun .cd-num{color:var(--sun)}
   .cal-day.is-out{opacity:.36}
   .cal-day.is-today .cd-num{background:var(--key-bg); color:var(--key-fg)}
   .cal-day.is-sel{background:var(--forest-soft); box-shadow:inset 0 0 0 1px var(--forest-line)}
-  .cd-label{display:block; width:100%; font-size:9px; line-height:1.2; letter-spacing:-.04em; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .cd-label{display:block; width:100%; font-size:calc(9px * var(--fs,1)); line-height:1.2; letter-spacing:-.04em; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .cal-day.is-hol .cd-label{color:var(--sun)}
   .cal-day.is-ch .cd-label{color:var(--gold-ink); font-weight:600}
   .cal-day.is-hol.is-ch .cd-label{color:var(--sun)}
@@ -301,46 +307,46 @@
     .legend{padding:0 4px}
   }
   .cd-dots{display:flex; align-items:center; justify-content:center; gap:2px; height:4px}
-  .legend{display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:center; margin:10px 2px 6px; font-size:11px; color:var(--ink-3)}
+  .legend{display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:center; margin:10px 2px 6px; font-size:calc(11px * var(--fs,1)); color:var(--ink-3)}
   .lg{display:inline-flex; align-items:center; gap:5px}
   .lg-ch{width:6px; height:6px; background:var(--gold); transform:rotate(45deg); border-radius:1px; display:inline-block}
   .lg-hol{width:6px; height:6px; background:var(--sun); border-radius:2px; display:inline-block}
   .stat-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; text-align:center}
-  .stat b{display:block; font-family:Hahmlet,serif; font-size:22px; font-weight:700; line-height:1.25}
-  .stat span{font-size:11.5px; color:var(--ink-3)}
+  .stat b{display:block; font-family:Hahmlet,serif; font-size:calc(22px * var(--fs,1)); font-weight:700; line-height:1.25}
+  .stat span{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3)}
   .day-detail .dd-block + .dd-block{margin-top:16px}
   .dd-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; min-height:24px}
-  .dd-head h3{margin:0; font-size:13px; font-weight:700; color:var(--ink-2)}
-  .dd-title{margin:0; font-size:18px; font-weight:700; letter-spacing:-.02em}
+  .dd-head h3{margin:0; font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--ink-2)}
+  .dd-title{margin:0; font-size:calc(18px * var(--fs,1)); font-weight:700; letter-spacing:-.02em}
   .dd-title .serif{font-family:Hahmlet,serif}
-  .dd-text{font-size:13.5px; line-height:1.55; color:var(--ink-2); margin:2px 0 4px; overflow-wrap:anywhere}
+  .dd-text{font-size:calc(13.5px * var(--fs,1)); line-height:1.55; color:var(--ink-2); margin:2px 0 4px; overflow-wrap:anywhere}
   .dd-text b{color:var(--ink); font-weight:600}
   .evlines{display:flex; flex-direction:column; gap:4px; margin-bottom:8px}
-  .evline{display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink); min-width:0}
+  .evline{display:flex; align-items:center; gap:8px; font-size:calc(13.5px * var(--fs,1)); color:var(--ink); min-width:0}
   .evline span:last-child{min-width:0; overflow-wrap:anywhere}
-  .evtag{flex:0 0 auto; font-size:11px; font-weight:700; color:var(--gold-ink); background:var(--gold-soft); padding:2px 7px; border-radius:999px}
+  .evtag{flex:0 0 auto; font-size:calc(11px * var(--fs,1)); font-weight:700; color:var(--gold-ink); background:var(--gold-soft); padding:2px 7px; border-radius:999px}
   .evtag.hol{color:var(--sun); background:var(--danger-soft)}
   .evtag.sun{color:var(--forest); background:var(--forest-soft)}
   .ev-lists{display:grid; gap:12px}
   @media (min-width:720px){ .ev-lists{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
   .ev-row{display:flex; align-items:center; gap:10px; min-height:46px; width:100%; padding:0 4px; border-radius:10px; text-align:left}
-  .ev-date{min-width:52px; flex:0 0 auto; font-size:12.5px; color:var(--ink-3)}
-  .ev-name{min-width:0; font-size:13.5px; font-weight:500; overflow-wrap:anywhere}
+  .ev-date{min-width:52px; flex:0 0 auto; font-size:calc(12.5px * var(--fs,1)); color:var(--ink-3)}
+  .ev-name{min-width:0; font-size:calc(13.5px * var(--fs,1)); font-weight:500; overflow-wrap:anywhere}
 
   /* ── qt ── */
   .datebar{display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:6px; padding:10px 12px}
   .datebar-mid{text-align:center; min-width:0}
-  .datebar-mid b{display:block; font-family:Hahmlet,serif; font-size:19px; font-weight:700; letter-spacing:-.02em; line-height:1.35}
-  .datebar-mid span{font-size:12px; color:var(--ink-3)}
+  .datebar-mid b{display:block; font-family:Hahmlet,serif; font-size:calc(19px * var(--fs,1)); font-weight:700; letter-spacing:-.02em; line-height:1.35}
+  .datebar-mid span{font-size:calc(12px * var(--fs,1)); color:var(--ink-3)}
   .datebar-badges{display:flex; flex-wrap:wrap; justify-content:center; gap:4px; margin-top:4px}
   .datebar-badges .badge{white-space:normal; text-align:center; line-height:1.35}
   .qt-stats{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
-  .st{display:inline-flex; align-items:center; gap:4px; min-height:26px; padding:0 9px; border-radius:999px; background:var(--fill); font-size:11.5px; font-weight:600; color:var(--ink-3)}
+  .st{display:inline-flex; align-items:center; gap:4px; min-height:26px; padding:0 9px; border-radius:999px; background:var(--fill); font-size:calc(11.5px * var(--fs,1)); font-weight:600; color:var(--ink-3)}
   .st.on{background:var(--forest-soft); color:var(--forest)}
   .st .ic{width:13px; height:13px; stroke-width:2.2}
   .numfield{display:flex; align-items:center; gap:10px}
   .numfield + .numfield{margin-top:8px}
-  .numfield .n{width:22px; flex:0 0 auto; font-family:Hahmlet,serif; font-size:16px; font-weight:700; color:var(--gold-ink); text-align:center}
+  .numfield .n{width:22px; flex:0 0 auto; font-family:Hahmlet,serif; font-size:calc(16px * var(--fs,1)); font-weight:700; color:var(--gold-ink); text-align:center}
   .numfield .input{flex:1; min-width:0}
   .prayer-add{display:flex; align-items:center; gap:8px; margin-bottom:10px}
   .prayer-add .input{flex:1; min-width:0}
@@ -349,9 +355,9 @@
   .pcheck{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; margin-left:-10px; border-radius:12px}
   .prayer-item.answered .cbox{background:var(--key-bg); border-color:var(--key-bg); color:var(--key-fg)}
   .pbody{flex:1; min-width:0; padding:10px 0 8px}
-  .pbody p{font-size:14.5px; line-height:1.45; overflow-wrap:anywhere}
+  .pbody p{font-size:calc(14.5px * var(--fs,1)); line-height:1.45; overflow-wrap:anywhere}
   .prayer-item.answered .pbody p{color:var(--ink-3); text-decoration:line-through; text-decoration-color:var(--faint)}
-  .pmeta{display:block; margin-top:3px; font-size:11.5px; color:var(--ink-3)}
+  .pmeta{display:block; margin-top:3px; font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3)}
   .pdel{width:44px; height:44px; flex:0 0 auto}
 
   /* ── sermon ── */
@@ -361,16 +367,16 @@
   .sermon-card{display:flex; flex-direction:column; gap:6px}
   .sc-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
   .sc-date{display:flex; align-items:baseline; gap:7px; min-width:0}
-  .sc-date b{font-family:Hahmlet,serif; font-size:17px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
-  .sc-date span{font-size:12px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .sc-title{margin-top:2px; font-family:Hahmlet,serif; font-size:20px; font-weight:700; line-height:1.35; letter-spacing:-.015em; overflow-wrap:anywhere}
-  .sc-meta{font-size:13px; color:var(--ink-2)}
-  .points{margin:4px 0 0; padding:0 0 0 18px; font-size:14px; line-height:1.6; color:var(--ink)}
+  .sc-date b{font-family:Hahmlet,serif; font-size:calc(17px * var(--fs,1)); font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+  .sc-date span{font-size:calc(12px * var(--fs,1)); color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sc-title{margin-top:2px; font-family:Hahmlet,serif; font-size:calc(20px * var(--fs,1)); font-weight:700; line-height:1.35; letter-spacing:-.015em; overflow-wrap:anywhere}
+  .sc-meta{font-size:calc(13px * var(--fs,1)); color:var(--ink-2)}
+  .points{margin:4px 0 0; padding:0 0 0 18px; font-size:calc(14px * var(--fs,1)); line-height:1.6; color:var(--ink)}
   .points li::marker{color:var(--gold-ink); font-weight:700}
-  .sc-step{margin-top:4px; font-size:13.5px; line-height:1.55; color:var(--ink-2); overflow-wrap:anywhere}
-  .sc-step b{color:var(--forest); font-weight:700; font-size:12px; margin-right:6px}
+  .sc-step{margin-top:4px; font-size:calc(13.5px * var(--fs,1)); line-height:1.55; color:var(--ink-2); overflow-wrap:anywhere}
+  .sc-step b{color:var(--forest); font-weight:700; font-size:calc(12px * var(--fs,1)); margin-right:6px}
   .taglist{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px}
-  .tag{display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle; padding:2px 9px; border-radius:999px; background:var(--fill); font-size:11.5px; font-weight:600; line-height:1.6; color:var(--ink-2)}
+  .tag{display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle; padding:2px 9px; border-radius:999px; background:var(--fill); font-size:calc(11.5px * var(--fs,1)); font-weight:600; line-height:1.6; color:var(--ink-2)}
   .tag.done{background:var(--forest-soft); color:var(--forest)}
   .sc-actions{display:flex; gap:4px; margin:4px -8px -10px auto; flex-wrap:wrap}
   .sc-actions .linkbtn{margin:0; padding:0 8px}
@@ -396,29 +402,29 @@
   .ring-wrap .ring-val{stroke:var(--forest); stroke-width:8; stroke-linecap:round; transition:stroke-dashoffset .5s ease-out}
   .ring-wrap.nt .ring-val{stroke:var(--gold)}
   .ring-center2{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05}
-  .ring-center2 b{font-family:Hahmlet,serif; font-size:19px; font-weight:700; letter-spacing:-.02em}
-  .ring-wrap.main .ring-center2 b{font-size:25px}
-  .ring-center2 small{margin-top:3px; font-size:9.5px; color:var(--ink-3); font-weight:600}
-  .ring-label{margin-top:6px; font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap}
-  .ring-cap{font-size:11px; color:var(--ink-3); white-space:nowrap}
+  .ring-center2 b{font-family:Hahmlet,serif; font-size:calc(19px * var(--fs,1)); font-weight:700; letter-spacing:-.02em}
+  .ring-wrap.main .ring-center2 b{font-size:calc(25px * var(--fs,1))}
+  .ring-center2 small{margin-top:3px; font-size:calc(9.5px * var(--fs,1)); color:var(--ink-3); font-weight:600}
+  .ring-label{margin-top:6px; font-size:calc(12.5px * var(--fs,1)); font-weight:700; color:var(--ink); white-space:nowrap}
+  .ring-cap{font-size:calc(11px * var(--fs,1)); color:var(--ink-3); white-space:nowrap}
   .read-sum .pace{margin-top:16px}
-  .pace{font-size:12.5px; line-height:1.55; color:var(--ink-2)}
+  .pace{font-size:calc(12.5px * var(--fs,1)); line-height:1.55; color:var(--ink-2)}
   .pace b{color:var(--ink)}
   .seg{display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:16px; background:var(--fill); border:1px solid var(--line)}
-  .seg button{min-height:44px; min-width:0; border-radius:12px; font-size:13px; font-weight:600; color:var(--ink-3); padding:0 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .seg button{min-height:44px; min-width:0; border-radius:12px; font-size:calc(13px * var(--fs,1)); font-weight:600; color:var(--ink-3); padding:0 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .seg button.on{background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(24,24,27,.10), inset 0 0 0 1px var(--line)}
   .seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .books-card{padding:6px 12px 10px}
   .book{min-width:0}
   .book-head{display:flex; align-items:center; gap:10px; width:100%; min-height:52px; padding:0 4px; text-align:left}
-  .book-name{font-size:14px; font-weight:600; min-width:64px; white-space:nowrap}
+  .book-name{font-size:calc(14px * var(--fs,1)); font-weight:600; min-width:64px; white-space:nowrap}
   .book-bar{flex:1; height:5px; border-radius:99px; background:var(--fill); overflow:hidden; min-width:24px}
   .book-bar i{display:block; height:100%; background:var(--forest); border-radius:99px}
-  .book-count{font-size:11.5px; color:var(--ink-3); min-width:44px; text-align:right}
+  .book-count{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3); min-width:44px; text-align:right}
   .book-chev{color:var(--faint); display:inline-flex; transition:transform .15s ease-out}
   .book.open .book-chev{transform:rotate(180deg)}
   .chaps{display:grid; grid-template-columns:repeat(auto-fill,minmax(44px,1fr)); gap:6px; padding:2px 2px 12px}
-  .ch{min-height:44px; border-radius:10px; background:var(--fill); color:var(--ink-2); font-size:13px; font-weight:600; transition:background-color .18s ease, color .18s ease, transform .14s ease}
+  .ch{min-height:44px; border-radius:10px; background:var(--fill); color:var(--ink-2); font-size:calc(13px * var(--fs,1)); font-weight:600; transition:background-color .18s ease, color .18s ease, transform .14s ease}
   .ch.on{background:var(--key-bg); color:var(--key-fg)}
   .book-foot{grid-column:1/-1; display:flex; justify-content:flex-end; margin-top:2px}
   .plan-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px}
@@ -433,66 +439,66 @@
   .jm-core{fill:var(--card)}
   .jm-node.is-done .jm-core{fill:var(--gold)}
   .jm-check{fill:none; stroke:#1A1A18; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
-  .jm-pct{font-size:8.5px; font-weight:700; fill:var(--ink-2); text-anchor:middle; dominant-baseline:central}
-  .jm-name{font-size:11px; font-weight:700; fill:var(--ink); text-anchor:middle}
-  .jm-count{font-size:9px; font-weight:600; fill:var(--ink-3); text-anchor:middle}
-  .jm-cap{margin-top:8px; font-size:11.5px; line-height:1.5; color:var(--ink-3)}
+  .jm-pct{font-size:calc(8.5px * var(--fs,1)); font-weight:700; fill:var(--ink-2); text-anchor:middle; dominant-baseline:central}
+  .jm-name{font-size:calc(11px * var(--fs,1)); font-weight:700; fill:var(--ink); text-anchor:middle}
+  .jm-count{font-size:calc(9px * var(--fs,1)); font-weight:600; fill:var(--ink-3); text-anchor:middle}
+  .jm-cap{margin-top:8px; font-size:calc(11.5px * var(--fs,1)); line-height:1.5; color:var(--ink-3)}
   .tpl-field{margin-bottom:12px}
   .tpl-field > span{margin-bottom:6px}
-  .chip.tpl{background:var(--forest-soft); color:var(--forest); box-shadow:inset 0 0 0 1px var(--forest-line); font-size:12.5px; padding:0 12px}
-  .chip.starter{background:var(--gold-soft); color:var(--gold-ink); font-size:12.5px; padding:0 12px}
-  .chip.course{font-size:12.5px; padding:0 12px}
+  .chip.tpl{background:var(--forest-soft); color:var(--forest); box-shadow:inset 0 0 0 1px var(--forest-line); font-size:calc(12.5px * var(--fs,1)); padding:0 12px}
+  .chip.starter{background:var(--gold-soft); color:var(--gold-ink); font-size:calc(12.5px * var(--fs,1)); padding:0 12px}
+  .chip.course{font-size:calc(12.5px * var(--fs,1)); padding:0 12px}
   .chip.soft-on[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--forest-line)}
-  .starter-hint{margin:8px 0 4px; font-size:11.5px; line-height:1.5; color:var(--ink-3)}
-  .copybox{min-height:180px; font-size:13px; line-height:1.6; -webkit-user-select:text; user-select:text; white-space:pre-wrap}
+  .starter-hint{margin:8px 0 4px; font-size:calc(11.5px * var(--fs,1)); line-height:1.5; color:var(--ink-3)}
+  .copybox{min-height:180px; font-size:calc(13px * var(--fs,1)); line-height:1.6; -webkit-user-select:text; user-select:text; white-space:pre-wrap}
 
   /* ── v1.3 실시간 받아쓰기 · 기기 내 자동 요약 ── */
   .dict-card{border:1px solid var(--forest-line); border-radius:16px; padding:12px; background:var(--forest-soft); display:flex; flex-direction:column; gap:10px; min-width:0}
   .dict-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; min-width:0}
-  .dict-title{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em; min-width:0}
-  .dict-title .em{font-size:15px; line-height:1}
+  .dict-title{display:inline-flex; align-items:center; gap:6px; font-size:calc(13.5px * var(--fs,1)); font-weight:700; color:var(--ink); letter-spacing:-.01em; min-width:0}
+  .dict-title .em{font-size:calc(15px * var(--fs,1)); line-height:1}
   .dict-status{display:inline-flex; align-items:center; gap:6px; min-width:0}
   .dict-dot{width:9px; height:9px; border-radius:50%; background:var(--faint); flex:0 0 auto}
   .dict-card[data-status="recording"] .dict-dot{background:var(--sun); animation:dictPulse 1s ease-in-out infinite}
   .dict-card[data-status="paused"] .dict-dot{background:var(--gold)}
   .dict-card[data-status="done"] .dict-dot{background:var(--forest)}
   @keyframes dictPulse{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.25; transform:scale(.78)}}
-  .dict-state{font-size:11.5px; font-weight:700; color:var(--ink-2); white-space:nowrap}
+  .dict-state{font-size:calc(11.5px * var(--fs,1)); font-weight:700; color:var(--ink-2); white-space:nowrap}
   .dict-card[data-status="recording"] .dict-state{color:var(--sun)}
   .dict-card[data-status="paused"] .dict-state{color:var(--gold-ink)}
   .dict-card[data-status="done"] .dict-state{color:var(--forest)}
-  .dict-time{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; font-weight:700; color:var(--ink-2); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:1px 8px; font-variant-numeric:tabular-nums}
-  .dict-msg{margin:0; font-size:11.5px; line-height:1.5; color:var(--ink-3)}
-  .dict-err{margin:0; font-size:12px; line-height:1.5; color:var(--danger-text); font-weight:600}
-  .dict-live{min-height:40px; padding:8px 10px; border-radius:10px; background:var(--card); border:1px dashed var(--forest-line); font-size:13px; line-height:1.5; color:var(--ink-3); overflow-wrap:anywhere}
+  .dict-time{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:calc(12px * var(--fs,1)); font-weight:700; color:var(--ink-2); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:1px 8px; font-variant-numeric:tabular-nums}
+  .dict-msg{margin:0; font-size:calc(11.5px * var(--fs,1)); line-height:1.5; color:var(--ink-3)}
+  .dict-err{margin:0; font-size:calc(12px * var(--fs,1)); line-height:1.5; color:var(--danger-text); font-weight:600}
+  .dict-live{min-height:40px; padding:8px 10px; border-radius:10px; background:var(--card); border:1px dashed var(--forest-line); font-size:calc(13px * var(--fs,1)); line-height:1.5; color:var(--ink-3); overflow-wrap:anywhere}
   .dict-live .ph{color:var(--faint)}
   .dict-live .interim{color:var(--ink-3); font-style:italic}
-  .dict-text{min-height:88px; max-height:190px; font-size:14px; line-height:1.6; background:var(--card)}
-  .dict-edit-hint{font-style:normal; font-weight:500; font-size:11px; color:var(--faint)}
+  .dict-text{min-height:88px; max-height:190px; font-size:calc(14px * var(--fs,1)); line-height:1.6; background:var(--card)}
+  .dict-edit-hint{font-style:normal; font-weight:500; font-size:calc(11px * var(--fs,1)); color:var(--faint)}
   .dict-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; min-width:0}
   .dict-actions .btn{flex:0 1 auto}
   .dict-actions .btn.grow{flex:1 1 auto}
   .dict-target{display:flex; align-items:center; gap:8px; min-width:0}
-  .dict-target label{font-size:11.5px; font-weight:600; color:var(--ink-3); white-space:nowrap}
-  .dict-target select{min-height:44px; height:44px; padding:0 28px 0 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:13px; font-weight:600; flex:1; min-width:0; max-width:100%}
+  .dict-target label{font-size:calc(11.5px * var(--fs,1)); font-weight:600; color:var(--ink-3); white-space:nowrap}
+  .dict-target select{min-height:44px; height:44px; padding:0 28px 0 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:calc(13px * var(--fs,1)); font-weight:600; flex:1; min-width:0; max-width:100%}
   .btn:disabled{opacity:.45}
   .sum-card{border:1px solid var(--line); border-radius:16px; background:var(--card); padding:12px; display:flex; flex-direction:column; gap:10px; min-width:0}
   .sum-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
-  .sum-head h3{margin:0; display:inline-flex; align-items:center; gap:5px; font-size:13.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em}
+  .sum-head h3{margin:0; display:inline-flex; align-items:center; gap:5px; font-size:calc(13.5px * var(--fs,1)); font-weight:700; color:var(--ink); letter-spacing:-.01em}
   .sum-head h3 .ic{width:16px; height:16px; color:var(--gold-ink)}
   .sum-badges{display:inline-flex; gap:5px; flex-wrap:wrap}
-  .sum-badge{display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--fill); font-size:11px; font-weight:700; color:var(--ink-2); white-space:nowrap}
+  .sum-badge{display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--fill); font-size:calc(11px * var(--fs,1)); font-weight:700; color:var(--ink-2); white-space:nowrap}
   .sum-sec{display:flex; flex-direction:column; gap:5px; min-width:0}
-  .sum-lbl{font-size:11px; font-weight:700; letter-spacing:.02em; color:var(--gold-ink)}
-  .sum-card ol{margin:0; padding-left:18px; font-size:13px; line-height:1.55; color:var(--ink)}
+  .sum-lbl{font-size:calc(11px * var(--fs,1)); font-weight:700; letter-spacing:.02em; color:var(--gold-ink)}
+  .sum-card ol{margin:0; padding-left:18px; font-size:calc(13px * var(--fs,1)); line-height:1.55; color:var(--ink)}
   .sum-card ol li{margin:3px 0; overflow-wrap:anywhere}
-  .sum-card p{margin:0; font-size:13px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere}
-  .sum-raw{font-size:12.5px; line-height:1.55; color:var(--ink-2); white-space:pre-wrap; overflow-wrap:anywhere; background:var(--fill); border-radius:10px; padding:8px 10px; max-height:140px; overflow:auto}
-  .sum-note{font-size:11px; color:var(--ink-3)}
+  .sum-card p{margin:0; font-size:calc(13px * var(--fs,1)); line-height:1.55; color:var(--ink); overflow-wrap:anywhere}
+  .sum-raw{font-size:calc(12.5px * var(--fs,1)); line-height:1.55; color:var(--ink-2); white-space:pre-wrap; overflow-wrap:anywhere; background:var(--fill); border-radius:10px; padding:8px 10px; max-height:140px; overflow:auto}
+  .sum-note{font-size:calc(11px * var(--fs,1)); color:var(--ink-3)}
   .sum-card .form-actions .btn{white-space:nowrap}
   .sum-card .form-actions .btn.grow{flex:1 1 100%}
-  .sum-short{font-size:12.5px; line-height:1.55; color:var(--ink-2); background:var(--gold-soft); border-radius:10px; padding:8px 10px}
-  .sc-memo{font-size:13px; line-height:1.55; color:var(--ink-2); white-space:pre-line; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; margin:2px 0 0}
+  .sum-short{font-size:calc(12.5px * var(--fs,1)); line-height:1.55; color:var(--ink-2); background:var(--gold-soft); border-radius:10px; padding:8px 10px}
+  .sc-memo{font-size:calc(13px * var(--fs,1)); line-height:1.55; color:var(--ink-2); white-space:pre-line; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; margin:2px 0 0}
   .memo-field textarea{min-height:112px}
 
   /* ── sheet & toast ── */
@@ -501,12 +507,12 @@
   .sheet{width:min(540px,100%); max-height:88vh; overflow-y:auto; overscroll-behavior:contain; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:18px 18px 20px; box-shadow:var(--shadow-sheet); animation:sheetIn .24s cubic-bezier(.2,.7,.3,1)}
   @keyframes sheetIn{from{opacity:0; transform:translateY(18px) scale(.985)} to{opacity:1; transform:none}}
   .sheet-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px}
-  .sheet-head h2{font-size:17px; font-weight:700; letter-spacing:-.02em}
+  .sheet-head h2{font-size:calc(17px * var(--fs,1)); font-weight:700; letter-spacing:-.02em}
   .set-block + .set-block{margin-top:18px}
-  .set-block h3{margin-bottom:8px; font-size:13px; font-weight:700; color:var(--ink-2)}
+  .set-block h3{margin-bottom:8px; font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--ink-2)}
   .btn-col{display:flex; flex-direction:column; gap:8px}
-  .confirm-text{margin-bottom:14px; font-size:14px; line-height:1.6; color:var(--ink-2); overflow-wrap:anywhere}
-  .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(88px + env(safe-area-inset-bottom)); z-index:80; max-width:calc(100% - 36px); padding:10px 16px; border-radius:999px; background:#1E1E1B; color:#F7F5F0; font-size:13px; font-weight:600; text-align:center; box-shadow:0 10px 28px rgba(0,0,0,.22); animation:toastIn .2s ease-out}
+  .confirm-text{margin-bottom:14px; font-size:calc(14px * var(--fs,1)); line-height:1.6; color:var(--ink-2); overflow-wrap:anywhere}
+  .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(88px + env(safe-area-inset-bottom)); z-index:80; max-width:calc(100% - 36px); padding:10px 16px; border-radius:999px; background:#1E1E1B; color:#F7F5F0; font-size:calc(13px * var(--fs,1)); font-weight:600; text-align:center; box-shadow:0 10px 28px rgba(0,0,0,.22); animation:toastIn .2s ease-out}
   :root[data-theme="dark"] .toast{background:#F3F2EE; color:#18181B}
   @media (prefers-color-scheme: dark){ :root[data-theme="auto"] .toast{background:#F3F2EE; color:#18181B} }
   @keyframes toastIn{from{opacity:0; transform:translate(-50%,8px)} to{opacity:1; transform:translate(-50%,0)}}
@@ -564,7 +570,7 @@
 <script>
 (function(){
 'use strict';
-var K = 'cd.', VERSION = '1.3.0', TOTAL_CH = 1189, OT_TOTAL = 929, NT_TOTAL = 260;
+var K = 'cd.', VERSION = '1.4.0', TOTAL_CH = 1189, OT_TOTAL = 929, NT_TOTAL = 260;
 var TODO_CATS = ['사역·봉사','말씀·기도','일상'];
 var WD = ['주일','월요일','화요일','수요일','목요일','금요일','토요일'];
 var WD_S = ['일','월','화','수','목','금','토'];
@@ -780,7 +786,7 @@ function normSermon(raw, dk){
 }
 function getSermon(dk){ var s = loadJSON('sermon.' + dk, null); return s && typeof s === 'object' ? normSermon(s, dk) : null; }
 function sermonHas(s){ return !!(s && (s.title.trim() || s.passage.trim() || s.preacher.trim() || s.step.trim() || (s.memo || '').trim() || (s.points || []).some(function(p){ return p.trim(); }))); }
-function saveSermon(dk, s){ setRaw('sermon.' + dk, JSON.stringify(s)); scheduleWidgetSync(); }
+function saveSermon(dk, s){ var ok = setRaw('sermon.' + dk, JSON.stringify(s)); scheduleWidgetSync(); return ok; }
 function delSermon(dk){ delRaw('sermon.' + dk); scheduleWidgetSync(); }
 function allSermonKeys(){
   return dateKeys('sermon.').filter(function(k){ var s = getSermon(k); return s && sermonHas(s); }).sort().reverse();
@@ -792,6 +798,68 @@ function latestSermon(tk){
   return { dk: dk, s: getSermon(dk) };
 }
 function allSermonTags(){ var seen = {}, out = []; allSermonKeys().forEach(function(k){ var s = getSermon(k); (s.tags || []).forEach(function(t){ if (!seen[t]){ seen[t] = 1; out.push(t); } }); }); return out; }
+
+/* ── 설교 노트 자동 임시 저장(초안) ──
+   설교 중 앱이 닫히거나 화면이 꺼져도 적은 내용이 날아가지 않도록 입력 0.3초 뒤 기기에 임시 저장한다.
+   저장 · 초안 지우기(취소 확인) · 삭제 때 지운다. */
+var draftTimer = null, draftSince = 0;
+function sermonFormMounted(){ var v = $('#view'); return !!(v && v.querySelector && v.querySelector('[data-bind="sermon.title"]')); }
+function clearSermonDraft(){ if (draftTimer){ clearTimeout(draftTimer); draftTimer = null; } delRaw('sermonDraft'); }
+function dictDraftText(){ return String(dict && dict.committed || ''); }
+function loadSermonDraft(){
+  var d = loadJSON('sermonDraft', null);
+  if (!d || typeof d !== 'object' || !d.f || typeof d.f !== 'object') return null;
+  var dk = isValidDk(d.f.date) ? d.f.date : todayKey();
+  var f = normSermon(d.f, dk); f.date = dk;
+  var dt = sstr(d.dict);
+  if (!sermonHas(f) && !dt.trim()) return null;
+  return { orig: isValidDk(d.orig) ? d.orig : null, f: f, dict: dt, savedAt: sstr(d.savedAt) };
+}
+function draftHint(saved){
+  var el = $('#view [data-sermon-draft]'); if (!el) return;
+  if (saved){
+    var d = new Date();
+    el.textContent = '임시 저장됨 · ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · 「저장」을 눌러야 노트에 남아요';
+    el.classList.add('on');
+  } else {
+    el.textContent = '작성하는 내용은 이 기기에 임시 저장돼요 · 「저장」을 눌러야 노트에 남아요';
+    el.classList.remove('on');
+  }
+}
+function saveSermonDraftNow(){
+  draftTimer = null;
+  if (!state.sf) return;
+  var f = sermonFormMounted() ? readSermonForm() : state.sf;
+  state.sf = f;
+  var dt = dictDraftText();
+  var hasSermon = sermonHas(f), hasDict = !!dt.trim();
+  /* 저장된 노트를 고치다가 원래 내용 그대로 되돌아오면 초안은 필요 없다 */
+  if (hasSermon && state.sfOrig && !sermonDirty(f)){ delRaw('sermonDraft'); draftHint(false); return; }
+  if (!hasSermon && !hasDict){ delRaw('sermonDraft'); draftHint(false); return; }
+  var dk = isValidDk(f.date) ? f.date : todayKey();
+  var d = normSermon(f, dk); d.date = dk;
+  var payload = { orig: state.sfOrig || null, f: d, savedAt: isoNow() };
+  if (hasDict) payload.dict = dt;
+  var ok = setRaw('sermonDraft', JSON.stringify(payload));
+  if (ok) draftHint(true);
+}
+function scheduleDraftSave(){
+  if (!state.sf) return;
+  var now = Date.now();
+  if (!draftTimer) draftSince = now;
+  clearTimeout(draftTimer);
+  /* 입력이 이어져도 처음 입력 후 1.5초 안에는 반드시 한 번 저장 (디바운스 기아 방지) */
+  draftTimer = setTimeout(saveSermonDraftNow, Math.max(0, Math.min(300, draftSince + 1500 - now)));
+}
+function flushSermonDraft(){ if (!draftTimer) return; clearTimeout(draftTimer); saveSermonDraftNow(); }
+function sermonDirty(f){
+  if (!f) return false;
+  if (!state.sfOrig) return sermonHas(f);
+  if (f.date !== state.sfOrig) return true;
+  var o = getSermon(state.sfOrig); if (!o) return sermonHas(f);
+  function key(x){ return JSON.stringify([(x.title || '').trim(), (x.passage || '').trim(), (x.preacher || '').trim(), x.tags || [], (x.points || []).map(function(p){ return (p || '').trim(); }), (x.step || '').trim(), (x.memo || '').trim(), !!x.done]); }
+  return key(normSermon(f, state.sfOrig)) !== key(normSermon(o, state.sfOrig));
+}
 
 /* ── QT ── */
 function normQt(raw){
@@ -905,13 +973,18 @@ function journeyStats(sum){
 }
 
 /* ────────── 테마 · 기존 v1.1.0 데이터 이전 · 네이티브 브리지 ────────── */
-function loadSettings(){ var s = loadJSON('settings', {}); return { theme: (s && (s.theme === 'light' || s.theme === 'dark' || s.theme === 'auto')) ? s.theme : 'auto' }; }
-function saveSettings(){ saveJSON('settings', { theme: settings.theme }); }
-function applyTheme(){ try { document.documentElement.setAttribute('data-theme', settings.theme); } catch(e){} }
+function loadSettings(){ var s = loadJSON('settings', {}); return { theme: (s && (s.theme === 'light' || s.theme === 'dark' || s.theme === 'auto')) ? s.theme : 'auto', fontSize: (s && (s.fontSize === 'lg' || s.fontSize === 'xl')) ? s.fontSize : 'md' }; }
+function saveSettings(){ saveJSON('settings', { theme: settings.theme, fontSize: settings.fontSize }); }
+function applyTheme(){ try { document.documentElement.setAttribute('data-theme', settings.theme); document.documentElement.setAttribute('data-fs', settings.fontSize || 'md'); } catch(e){} }
 function setTheme(t){
   if (t !== 'auto' && t !== 'light' && t !== 'dark') return;
   settings.theme = t; saveSettings(); applyTheme();
   toast(t === 'auto' ? '테마: 기기 설정 따름' : t === 'light' ? '테마: 밝게' : '테마: 어둡게');
+}
+function setFontSize(f){
+  if (f !== 'md' && f !== 'lg' && f !== 'xl') return;
+  settings.fontSize = f; saveSettings(); applyTheme();
+  toast(f === 'md' ? '글자 크기: 보통' : f === 'lg' ? '글자 크기: 크게' : '글자 크기: 아주 크게');
 }
 function isNativePlatform(){
   try { var C = window.Capacitor; return !!(C && typeof C.isNativePlatform === 'function' && C.isNativePlatform()); } catch(e){ return false; }
@@ -1062,6 +1135,7 @@ function dictLiveHtml(){
   return '<span class="ph">「🎙️ 받아쓰기 시작」을 누르면 설교를 실시간으로 받아 적어요.</span>';
 }
 function dictPaintLive(){
+  if (state.sf) scheduleDraftSave();
   var live = $('[data-dict="live"]'); if (live) live.innerHTML = dictLiveHtml();
   var ta = $('[data-dict="text"]'); if (ta && document.activeElement !== ta && ta.value !== dict.committed) ta.value = dict.committed;
   var msg = $('[data-dict="msg"]');
@@ -1269,7 +1343,7 @@ function dictApplySummary(){
   f.memo = memo;
   state.sf = f;
   dict.inserted = raw ? raw.split('\n').length : 0;
-  renderAll({ keepScroll: window.scrollY });
+  renderAll({ keepScroll: window.scrollY }); scheduleDraftSave();
   toast(s.short ? '원문과 본문 후보를 노트에 넣었어요' : '요약본을 노트에 적용했어요 · 원문은 설교 메모에 보관했어요');
 }
 function dictStateLabel(){ return dict.status === 'recording' ? '녹음·인식 중' : dict.status === 'paused' ? '일시정지됨' : dict.status === 'done' ? '완료' : '대기'; }
@@ -1301,7 +1375,7 @@ function dictPanelHtml(){
     msgHtml +
     '<div class="dict-live" data-dict="live" aria-live="polite">' + dictLiveHtml() + '</div>' +
     '<label class="field"><span>받아쓴 내용 <em class="dict-edit-hint">직접 고칠 수 있어요</em></span>' +
-      '<textarea class="textarea dict-text" data-dict="text" rows="3" placeholder="받아쓴 말씀이 여기에 차곡차곡 쌓여요. 직접 적거나 붙여넣어도 돼요." aria-label="받아쓴 내용">' + esc(dict.committed) + '</textarea></label>' +
+      '<textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="textarea dict-text" data-dict="text" rows="3" placeholder="받아쓴 말씀이 여기에 차곡차곡 쌓여요. 직접 적거나 붙여넣어도 돼요." aria-label="받아쓴 내용">' + esc(dict.committed) + '</textarea></label>' +
     '<div class="dict-actions">' + btns + '</div>' +
     '<div class="dict-actions">' +
       '<button type="button" class="btn sm grow" data-act="dict-insert"' + (hasText ? '' : ' disabled') + '>' + ic('plus') + esc(insLabel) + '</button>' +
@@ -1571,6 +1645,8 @@ var state = {
   todayTodoText: ''
 };
 var pendingConfirm = null, toastTimer = null;
+var searchRenderTimer = null;
+function renderSermonListNow(){ var l = $('#sermonList'); if (l) l.innerHTML = renderSermonList(); }
 
 function toast(msg){
   var t = $('#toast'); if (!t) return;
@@ -1635,6 +1711,7 @@ function applySermonTpl(id){
   if (!(f.step || '').trim() && tpl.step){ f.step = tpl.step; filled++; }
   state.sf = f;
   renderAll({ keepScroll: window.scrollY });
+  if (filled) scheduleDraftSave();
   toast(filled ? '「' + tpl.label + '」 뼈대를 빈칸에 채웠어요' : '이미 적은 내용은 그대로 두었어요');
 }
 function setCourse(c){
@@ -1733,7 +1810,7 @@ function renderTodayTodoCard(){
   var empty = doneToday ? '오늘 할 일을 모두 마쳤어요. 수고하셨어요.' : '오늘 예정된 할 일이 없어요. 위에 적어 보세요.';
   return '<section class="card">' +
     '<div class="card-head"><h2>오늘 할 일</h2><button type="button" class="linkbtn" data-act="tab" data-tab="todo">전체 ' + ic('chevr-r') + '</button></div>' +
-    '<div class="add-row"><input class="input" id="todayTodoInput" type="text" data-bind="today.todo" value="' + esc(state.todayTodoText) + '" placeholder="오늘 할 일을 한 줄로" aria-label="오늘 할 일 추가">' +
+    '<div class="add-row"><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" id="todayTodoInput" type="text" data-bind="today.todo" value="' + esc(state.todayTodoText) + '" placeholder="오늘 할 일을 한 줄로" aria-label="오늘 할 일 추가">' +
     '<button type="button" class="btn primary icon-only" data-act="today-todo-add" aria-label="오늘 할 일 추가">' + ic('plus') + '</button></div>' +
     (list.length ? '<div class="todo-list" style="margin-top:8px">' + rows + (list.length > 5 ? '<p class="empty-line">외 ' + (list.length - 5) + '개 더 있어요.</p>' : '') + '</div>' : '<p class="empty-line">' + empty + '</p>') +
   '</section>';
@@ -1774,14 +1851,15 @@ function renderToday(){
   var hero = renderHero(tk, td, read, pct);
   var latest = latestSermon(tk);
   var qtSub = qtHas(qt) ? (qt.passage.trim() || '오늘 기록됨') : '묵상 남기기';
-  var sSub = latest ? (latest.s.title || '(제목 없음)') : '첫 노트 쓰기';
+  var hasDraft = !!state.sf;
+  var sSub = hasDraft ? '작성 중인 초안 이어쓰기' : latest ? (latest.s.title || '(제목 없음)') : '첫 노트 쓰기';
   var quick = '<div class="quick-grid span2">' +
     quickCard('go-qt', 'qt', '오늘의 QT', qtSub) +
-    quickCard(latest ? 'open-latest-sermon' : 'sermon-new', 'sermon', '주일 설교', sSub) +
+    quickCard(hasDraft ? 'draft-open' : latest ? 'open-latest-sermon' : 'sermon-new', 'sermon', '주일 설교', sSub) +
   '</div>';
   var lineCard = '<section class="card">' +
     '<div class="card-head"><h2>오늘의 한 줄 기도 · 감사</h2><span class="savehint" data-savehint>자동 저장</span></div>' +
-    '<textarea class="textarea" rows="2" data-bind="qt.line" data-day="' + tk + '" placeholder="오늘의 감사와 기도를 한 줄로 적어 보세요" aria-label="오늘의 한 줄 기도와 감사">' + esc(qt.line) + '</textarea>' +
+    '<textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="textarea" rows="2" data-bind="qt.line" data-day="' + tk + '" placeholder="오늘의 감사와 기도를 한 줄로 적어 보세요" aria-label="오늘의 한 줄 기도와 감사">' + esc(qt.line) + '</textarea>' +
     '<div style="margin-top:8px">' + starterChips(tk) + '</div>' +
   '</section>';
   return '<div class="today-grid">' + head + hero + quick + renderTodayTodoCard() + lineCard + renderTodayRead(read, pct) + renderTodayUpcoming() + '</div>';
@@ -1828,7 +1906,7 @@ function renderDayDetail(){
     '<div class="dd-block"><div class="dd-head"><h3>주일 설교 노트</h3></div>' + sBlock + '</div>' +
     '<div class="dd-block"><div class="dd-head"><h3>말씀 QT</h3><button type="button" class="linkbtn" data-act="day-qt" data-day="' + dk + '">열기 ' + ic('chevr-r') + '</button></div>' + qBlock + '</div>' +
     '<div class="dd-block"><div class="dd-head"><h3>할 일</h3></div>' + (tdList.length ? '<div class="todo-list">' + tdList.map(function(t){ return todoRowHtml(t, true); }).join('') + '</div>' : '<p class="empty-line">이 날 예정된 할 일이 없어요.</p>') +
-      '<div class="add-row" style="margin-top:6px"><input class="input" id="dayTodoInput" type="text" data-day="' + dk + '" placeholder="이 날 할 일 추가" aria-label="이 날 할 일 추가"><button type="button" class="btn primary icon-only" data-act="day-todo-add" data-day="' + dk + '" aria-label="이 날 할 일 추가">' + ic('plus') + '</button></div></div>' +
+      '<div class="add-row" style="margin-top:6px"><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" id="dayTodoInput" type="text" data-day="' + dk + '" placeholder="이 날 할 일 추가" aria-label="이 날 할 일 추가"><button type="button" class="btn primary icon-only" data-act="day-todo-add" data-day="' + dk + '" aria-label="이 날 할 일 추가">' + ic('plus') + '</button></div></div>' +
     (pToday.length ? '<div class="dd-block"><div class="dd-head"><h3>기도</h3></div>' + pBlock + '</div>' : '') +
   '</section>';
 }
@@ -1884,6 +1962,7 @@ function renderCalendar(){
 /* ────────── 설교 노트 ────────── */
 function renderSermonForm(){
   var f = state.sf, editing = !!state.sfOrig;
+  var dft = loadSermonDraft();
   var pts = f.points || ['', '', ''];
   var tplChips = '<div class="chips-row">' + SERMON_TPLS.map(function(t){ return '<button type="button" class="chip wrap tpl" data-act="sermon-tpl" data-tpl="' + t.id + '">' + esc(t.label) + '</button>'; }).join('') + '</div>';
   return '<section class="card">' +
@@ -1891,17 +1970,18 @@ function renderSermonForm(){
     '<div class="field tpl-field"><span>빠른 템플릿 · 1탭으로 뼈대 채우기</span>' + tplChips + '</div>' +
     '<div class="fstack">' +
       '<label class="field"><span>예배 날짜</span><input class="input" type="date" data-change="sermon.date" value="' + esc(f.date) + '"></label>' +
-      '<label class="field"><span>설교 제목</span><input class="input" type="text" data-bind="sermon.title" value="' + esc(f.title) + '" placeholder="예: 두려움 너머의 평안"></label>' +
-      '<div class="two"><label class="field"><span>본문 구절</span><input class="input" type="text" data-bind="sermon.passage" value="' + esc(f.passage) + '" placeholder="예: 시편 23:1-6"></label>' +
-      '<label class="field"><span>설교자</span><input class="input" type="text" data-bind="sermon.preacher" value="' + esc(f.preacher) + '" placeholder="예: 담임목사"></label></div>' +
-      '<label class="field"><span>태그 (쉼표로 구분)</span><input class="input" type="text" data-bind="sermon.tags" value="' + esc((f.tags || []).join(', ')) + '" placeholder="예: 믿음, 평안"></label>' +
+      '<label class="field"><span>설교 제목</span><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" type="text" data-bind="sermon.title" value="' + esc(f.title) + '" placeholder="예: 두려움 너머의 평안"></label>' +
+      '<div class="two"><label class="field"><span>본문 구절</span><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" type="text" data-bind="sermon.passage" value="' + esc(f.passage) + '" placeholder="예: 시편 23:1-6"></label>' +
+      '<label class="field"><span>설교자</span><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" type="text" data-bind="sermon.preacher" value="' + esc(f.preacher) + '" placeholder="예: 담임목사"></label></div>' +
+      '<label class="field"><span>태그 (쉼표로 구분)</span><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" type="text" data-bind="sermon.tags" value="' + esc((f.tags || []).join(', ')) + '" placeholder="예: 믿음, 평안"></label>' +
       dictPanelHtml() +
-      '<label class="field memo-field"><span>설교 메모 · 받아쓴 본문</span><textarea class="textarea" rows="4" data-bind="sermon.memo" placeholder="받아쓴 설교 내용이 여기에 쌓여요. 직접 적어도 돼요.">' + esc(f.memo || '') + '</textarea></label>' +
+      '<label class="field memo-field"><span>설교 메모 · 받아쓴 본문</span><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="textarea" rows="4" data-bind="sermon.memo" placeholder="받아쓴 설교 내용이 여기에 쌓여요. 직접 적어도 돼요.">' + esc(f.memo || '') + '</textarea></label>' +
       '<div class="field"><span>핵심 메시지 3줄</span>' +
-        [0, 1, 2].map(function(i){ return '<div class="numfield"><span class="n">' + (i + 1) + '</span><input class="input" type="text" data-bind="sermon.point.' + i + '" value="' + esc(pts[i] || '') + '" placeholder="핵심 메시지 ' + (i + 1) + '줄째" aria-label="핵심 메시지 ' + (i + 1) + '"></div>'; }).join('') +
+        [0, 1, 2].map(function(i){ return '<div class="numfield"><span class="n">' + (i + 1) + '</span><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" type="text" data-bind="sermon.point.' + i + '" value="' + esc(pts[i] || '') + '" placeholder="핵심 메시지 ' + (i + 1) + '줄째" aria-label="핵심 메시지 ' + (i + 1) + '"></div>'; }).join('') +
       '</div>' +
-      '<label class="field"><span>내 삶에 적용할 한 걸음</span><textarea class="textarea" rows="2" data-bind="sermon.step" placeholder="이번 주에 실제로 해볼 한 가지">' + esc(f.step) + '</textarea></label>' +
+      '<label class="field"><span>내 삶에 적용할 한 걸음</span><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="textarea" rows="2" data-bind="sermon.step" placeholder="이번 주에 실제로 해볼 한 가지">' + esc(f.step) + '</textarea></label>' +
       '<button type="button" class="chip" data-act="sermon-done" aria-pressed="' + (f.done ? 'true' : 'false') + '">' + ic('check') + '이번 주에 실천했어요</button>' +
+      '<p class="draft-hint' + (dft ? ' on' : '') + '" data-sermon-draft>' + (dft ? ('임시 저장됨 · ' + esc(String(dft.savedAt || '').slice(11, 16)) + ' · 「저장」을 눌러야 노트에 남아요') : '작성하는 내용은 이 기기에 임시 저장돼요 · 「저장」을 눌러야 노트에 남아요') + '</p>' +
       '<div class="form-actions"><button type="button" class="btn primary grow" data-act="sermon-save">저장</button><button type="button" class="btn ghost" data-act="sermon-cancel">취소</button>' + (editing ? '<button type="button" class="btn danger-ghost" data-act="sermon-del-form">삭제</button>' : '') + '</div>' +
     '</div></section>';
 }
@@ -1938,7 +2018,7 @@ function renderSermon(){
     tags.map(function(t){ return '<button type="button" class="chip wrap tagchip' + (state.sermonTag === t ? ' on' : '') + '" data-act="sermon-tag" data-tag="' + esc(t) + '">#' + esc(t) + '</button>'; }).join('');
   return head + '<div class="stack">' +
       (tags.length ? '<div class="chips-row">' + chips + '</div>' : '') +
-      '<div class="search-wrap">' + ic('search') + '<input class="input" type="text" inputmode="search" data-bind="sermon.search" value="' + esc(state.sermonQuery) + '" placeholder="제목 · 본문 · 설교자 · 태그로 찾기" aria-label="설교 노트 검색"></div>' +
+      '<div class="search-wrap">' + ic('search') + '<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" type="text" inputmode="search" data-bind="sermon.search" value="' + esc(state.sermonQuery) + '" placeholder="제목 · 본문 · 설교자 · 태그로 찾기" aria-label="설교 노트 검색"></div>' +
       '<div id="sermonList" class="stack">' + renderSermonList() + '</div>' +
     '</div>';
 }
@@ -1980,23 +2060,23 @@ function renderQt(){
       '<div class="card-head"><h2>본문과 묵상</h2><span class="savehint" data-savehint>자동 저장</span></div>' +
       '<div class="qt-stats" data-qt-stats data-day="' + dk + '">' + qtStatsHtml(q) + '</div>' +
       '<div class="fstack">' +
-        '<label class="field"><span>본문 (책 · 장 · 절)</span><input class="input" type="text" data-bind="qt.passage" data-day="' + dk + '" value="' + esc(q.passage) + '" placeholder="예: 시편 23:1-6"></label>' +
-        '<label class="field"><span>내게 주신 음성 · 묵상</span><textarea class="textarea" rows="5" data-bind="qt.meditation" data-day="' + dk + '" placeholder="이 말씀이 지금 내게 무엇을 말씀하시나요?">' + esc(q.meditation) + '</textarea></label>' +
+        '<label class="field"><span>본문 (책 · 장 · 절)</span><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" type="text" data-bind="qt.passage" data-day="' + dk + '" value="' + esc(q.passage) + '" placeholder="예: 시편 23:1-6"></label>' +
+        '<label class="field"><span>내게 주신 음성 · 묵상</span><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="textarea" rows="5" data-bind="qt.meditation" data-day="' + dk + '" placeholder="이 말씀이 지금 내게 무엇을 말씀하시나요?">' + esc(q.meditation) + '</textarea></label>' +
       '</div>' +
       '<p class="hint">성경 본문은 수록하지 않아요. 읽으신 구절과 묵상을 직접 적어 주세요.</p>' +
     '</section>' +
     '<section class="card">' +
       '<div class="card-head"><h2>한 줄 기도 · 감사</h2></div>' +
-      '<textarea class="textarea" rows="2" data-bind="qt.line" data-day="' + dk + '" placeholder="오늘의 감사와 기도를 한 줄로 적어 보세요" aria-label="한 줄 기도와 감사">' + esc(q.line) + '</textarea>' +
+      '<textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="textarea" rows="2" data-bind="qt.line" data-day="' + dk + '" placeholder="오늘의 감사와 기도를 한 줄로 적어 보세요" aria-label="한 줄 기도와 감사">' + esc(q.line) + '</textarea>' +
       '<p class="starter-hint">빠른 시작 · 탭하면 빈칸에 채워지거나 끝에 더해져요</p>' + starterChips(dk) +
     '</section>' +
     '<section class="card">' +
       '<div class="card-head"><h2>감사 3가지</h2><span class="hint-inline" data-thanks-count data-day="' + dk + '">' + thanksCount(q) + ' / 3</span></div>' +
-      [0, 1, 2].map(function(i){ return '<div class="numfield"><span class="n">' + (i + 1) + '</span><input class="input" type="text" data-bind="qt.thanks.' + i + '" data-day="' + dk + '" value="' + esc(q.thanks[i]) + '" placeholder="감사한 일을 한 가지 적어요" aria-label="감사 ' + (i + 1) + '"></div>'; }).join('') +
+      [0, 1, 2].map(function(i){ return '<div class="numfield"><span class="n">' + (i + 1) + '</span><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" type="text" data-bind="qt.thanks.' + i + '" data-day="' + dk + '" value="' + esc(q.thanks[i]) + '" placeholder="감사한 일을 한 가지 적어요" aria-label="감사 ' + (i + 1) + '"></div>'; }).join('') +
     '</section>' +
     '<section class="card">' +
       '<div class="card-head"><h2>기도제목</h2><span class="hint-inline">기도 중 ' + openN + ' · 응답 ' + ansN + '</span></div>' +
-      '<div class="prayer-add"><input class="input" id="prayerInput" type="text" placeholder="새 기도제목을 적어 주세요" aria-label="새 기도제목"><button type="button" class="btn primary icon-only" data-act="prayer-add" aria-label="기도제목 추가">' + ic('plus') + '</button></div>' +
+      '<div class="prayer-add"><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" id="prayerInput" type="text" placeholder="새 기도제목을 적어 주세요" aria-label="새 기도제목"><button type="button" class="btn primary icon-only" data-act="prayer-add" aria-label="기도제목 추가">' + ic('plus') + '</button></div>' +
       '<div class="chips-row" style="margin-bottom:8px">' + fc + '</div>' +
       '<div class="prayer-list">' + renderPrayerList() + '</div>' +
     '</section>' +
@@ -2018,7 +2098,7 @@ function renderTodo(){
     '<div class="stack">' +
     '<section class="card">' +
       '<div class="card-head"><h2>새 할 일</h2><span class="hint-inline">' + (d.always ? '상시' : '날짜 지정') + '</span></div>' +
-      '<div class="add-row"><input class="input" id="todoInput" type="text" data-bind="todo.draft.text" value="' + esc(d.text) + '" placeholder="예: 주일 식당 봉사 준비" aria-label="새 할 일"><button type="button" class="btn primary" data-act="todo-add">추가</button></div>' +
+      '<div class="add-row"><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" id="todoInput" type="text" data-bind="todo.draft.text" value="' + esc(d.text) + '" placeholder="예: 주일 식당 봉사 준비" aria-label="새 할 일"><button type="button" class="btn primary" data-act="todo-add">추가</button></div>' +
       '<div class="opt-row"><div class="chips-row">' + catChips + '</div></div>' +
       '<div class="opt-row"><label class="field" style="flex:1 1 130px"><span>날짜</span><input class="input" type="date" id="todoDate" data-change="todo.draft.date" value="' + esc(d.date) + '"' + (d.always ? ' disabled' : '') + '></label>' +
         '<button type="button" class="chip" data-act="todo-always" aria-pressed="' + (d.always ? 'true' : 'false') + '">상시</button>' +
@@ -2128,8 +2208,10 @@ function recordStats(){
 function settingsHtml(){
   var st = recordStats();
   var th = [['auto', '자동'], ['light', '밝게'], ['dark', '어둡게']].map(function(x){ return '<button type="button" class="' + (settings.theme === x[0] ? 'on' : '') + '" data-act="set-theme" data-theme="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+  var fs = [['md', '보통'], ['lg', '크게'], ['xl', '아주 크게']].map(function(x){ return '<button type="button" class="' + (settings.fontSize === x[0] ? 'on' : '') + '" data-act="set-fs" data-fs="' + x[0] + '">' + x[1] + '</button>'; }).join('');
   return '<div class="sheet-head"><h2>설정과 백업</h2><button type="button" class="iconbtn ghost" data-act="sheet-close" aria-label="닫기">' + ic('x') + '</button></div>' +
     '<div class="set-block"><h3>테마</h3><div class="seg three">' + th + '</div><p class="hint">자동은 기기의 라이트·다크 설정을 따릅니다.</p></div>' +
+    '<div class="set-block"><h3>글자 크기</h3><div class="seg three">' + fs + '</div><p class="hint">글씨를 키우면 화면이 조금 길어져요. 언제든 바꿀 수 있습니다.</p></div>' +
     '<div class="set-block"><h3>기록 현황</h3><div class="stat-grid"><div class="stat"><b>' + st.sermons + '</b><span>설교 노트</span></div><div class="stat"><b>' + st.qtDays + '</b><span>QT</span></div><div class="stat"><b>' + st.answered + '/' + st.prayers + '</b><span>기도 응답</span></div><div class="stat"><b>' + st.todoOpen + '</b><span>할 일 남음</span></div></div>' +
       '<p class="hint">성경 통독 ' + fmtNum(st.read) + ' / ' + fmtNum(TOTAL_CH) + '장 · 모든 기록은 이 기기의 저장소에만 보관돼요.</p></div>' +
     '<div class="set-block"><h3>백업 · 복원</h3><div class="btn-col">' +
@@ -2137,7 +2219,7 @@ function settingsHtml(){
       '<button type="button" class="btn block" data-act="import-json">' + ic('upload') + 'JSON 백업 불러오기</button>' +
       '<input type="file" id="importFile" accept="application/json,.json" hidden>' +
       '<button type="button" class="btn block" data-act="copy-summary">' + ic('copy') + '전체 기록 텍스트 보기</button>' +
-    '</div><p class="hint">폰을 바꾸기 전에 내보내 두세요. 불러오면 지금 기록을 백업 내용으로 바꿔요.</p></div>' +
+    '</div><p class="hint">폰을 바꾸기 전에 내보내 두세요. 불러오면 지금 기록을 백업 내용으로 바꿔요. 작성 중인 설교 초안은 백업에 포함되지 않아요.</p></div>' +
     '<div class="set-block"><h3>홈 화면 위젯 · 공유</h3><div class="btn-col">' +
       '<button type="button" class="btn block" data-act="widget-help">' + ic('today') + '위젯 놓는 방법 보기 (안드로이드)</button>' +
       '<button type="button" class="btn block" data-act="widget-sync">' + ic('refresh') + '위젯 지금 새로고침</button>' +
@@ -2153,7 +2235,7 @@ function settingsHtml(){
 function openWidgetHelp(){
   openSheet('<div class="sheet-head"><h2>홈 화면 위젯 놓는 방법</h2><button type="button" class="iconbtn ghost" data-act="sheet-close" aria-label="닫기">' + ic('x') + '</button></div>' +
     '<p class="confirm-text">안드로이드 앱(설치 파일)에서 홈 화면 위젯을 놓을 수 있어요.</p>' +
-    '<ol style="margin:0 0 12px; padding-left:20px; font-size:13px; line-height:1.9; color:var(--ink-2)"><li>홈 화면의 빈곳을 길게 누릅니다.</li><li><b>위젯</b>을 고르고 목록에서 <b>교회 다이어리</b>를 찾습니다.</li><li><b>교회 다이어리 · 오늘·할 일</b>(4×2) 또는 <b>교회 다이어리 · 말씀·일독 요약</b>(4×1)을 골라 원하는 자리에 놓습니다.</li><li>위젯을 누르면 앱이 열리고, 할 일·QT·일독을 저장할 때마다 위젯이 자동으로 새로 그려집니다.</li></ol>' +
+    '<ol style="margin:0 0 12px; padding-left:20px; font-size:calc(13px * var(--fs,1)); line-height:1.9; color:var(--ink-2)"><li>홈 화면의 빈곳을 길게 누릅니다.</li><li><b>위젯</b>을 고르고 목록에서 <b>교회 다이어리</b>를 찾습니다.</li><li><b>교회 다이어리 · 오늘·할 일</b>(4×2) 또는 <b>교회 다이어리 · 말씀·일독 요약</b>(4×1)을 골라 원하는 자리에 놓습니다.</li><li>위젯을 누르면 앱이 열리고, 할 일·QT·일독을 저장할 때마다 위젯이 자동으로 새로 그려집니다.</li></ol>' +
     '<p class="hint">위젯에는 오늘 날짜·절기, 오늘 할 일과 남은 개수, 오늘의 QT 본문·묵상 한 줄, 성경 일독 진행률이 보입니다. iOS와 웹앱(PWA)에서는 위젯을 지원하지 않아요.</p>' +
     '<div class="form-actions"><button type="button" class="btn primary" data-act="sheet-close">확인</button></div>', '홈 화면 위젯 놓는 방법');
 }
@@ -2241,17 +2323,32 @@ function readSermonForm(){
     tags: rawTags.split(',').map(function(x){ return x.trim().replace(/^#/, ''); }).filter(Boolean),
     points: [v('sermon.point.0'), v('sermon.point.1'), v('sermon.point.2')], step: v('sermon.step'), memo: v('sermon.memo'), done: !!(doneEl && doneEl.getAttribute('aria-pressed') === 'true') };
 }
+function withDraftGuard(proceed, sameTarget){
+  var f = state.sf;
+  try { if (sermonFormMounted()) f = readSermonForm(); } catch(e){}
+  if (f && sermonDirty(f) && !(sameTarget && sameTarget())){
+    confirmSheet('작성 중인 설교 초안', '저장하지 않은 초안이 있어요. 지금 다른 노트를 열면 쓰던 초안이 지워져요.', '초안 버리고 열기', function(){
+      clearSermonDraft(); state.sf = null; state.sfOrig = null; proceed();
+    }, true);
+    return;
+  }
+  proceed();
+}
 function newSermon(dk){
   var date = (dk && /^\d{4}-\d{2}-\d{2}$/.test(dk)) ? dk : defaultSermonDate();
-  dictAbort();
-  state.sfOrig = null; state.sf = normSermon({}, date);
-  state.tab = 'sermon'; renderAll({ animate: true, scrollTo: 0 });
+  withDraftGuard(function(){
+    dictAbort(); if (draftTimer){ clearTimeout(draftTimer); draftTimer = null; }
+    state.sfOrig = null; state.sf = normSermon({}, date);
+    state.tab = 'sermon'; renderAll({ animate: true, scrollTo: 0 });
+  });
 }
 function editSermon(dk){
   var s = getSermon(dk); if (!s || !sermonHas(s)) return;
-  dictAbort();
-  state.sfOrig = dk; var n = normSermon(s, dk); n.date = dk; state.sf = n;
-  state.tab = 'sermon'; renderAll({ animate: true, scrollTo: 0 });
+  withDraftGuard(function(){
+    dictAbort(); if (draftTimer){ clearTimeout(draftTimer); draftTimer = null; }
+    state.sfOrig = dk; var n = normSermon(s, dk); n.date = dk; state.sf = n;
+    state.tab = 'sermon'; renderAll({ animate: true, scrollTo: 0 });
+  }, function(){ return state.sfOrig === dk; });
 }
 function trimSermon(f){
   var o = { date: f.date, title: (f.title || '').trim(), passage: (f.passage || '').trim(), preacher: (f.preacher || '').trim(),
@@ -2265,16 +2362,38 @@ function saveSermonForm(){
   var f = readSermonForm();
   if (!sermonHas(f)){ toast('내용을 적어 주세요'); return; }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) f.date = defaultSermonDate();
-  if (state.sfOrig && state.sfOrig !== f.date) delSermon(state.sfOrig);
-  saveSermon(f.date, trimSermon(f));
+  var orig = state.sfOrig;
+  var tgt = getSermon(f.date);
+  if (tgt && sermonHas(tgt) && f.date !== orig){
+    confirmSheet('다른 설교 노트 덮어쓰기', mdLabel(f.date) + '에 이미 설교 노트 「' + (tgt.title || '(제목 없음)') + '」가 있어요. 덮어쓸까요?', '덮어쓰기', function(){ doSaveSermonForm(f, orig); }, true);
+    return;
+  }
+  doSaveSermonForm(f, orig);
+}
+function doSaveSermonForm(f, orig){
+  var ok = saveSermon(f.date, trimSermon(f));
+  if (!ok){ toast('저장하지 못했어요 · 기기 저장 공간을 확인해 주세요'); return; }
+  if (orig && orig !== f.date) delSermon(orig);
+  clearSermonDraft();
   state.sf = null; state.sfOrig = null;
   renderAll({ keepScroll: 0 });
   toast('설교 노트를 저장했어요');
 }
-function cancelSermonForm(){ dictAbort(); state.sf = null; state.sfOrig = null; renderAll({ keepScroll: window.scrollY }); }
+function cancelSermonForm(){
+  dictAbort();
+  var f = state.sf;
+  try { if (sermonFormMounted()) f = readSermonForm(); } catch(e){}
+  if (f && sermonDirty(f)){
+    confirmSheet('저장하지 않은 내용', '저장하지 않은 변경이 있어요. 그만두면 작성 중인 초안도 지워져요.', state.sfOrig ? '수정 내용 버리기' : '초안 지우기', function(){
+      clearSermonDraft(); state.sf = null; state.sfOrig = null; renderAll({ keepScroll: window.scrollY }); toast('설교 초안을 지웠어요');
+    }, true);
+    return;
+  }
+  clearSermonDraft(); state.sf = null; state.sfOrig = null; renderAll({ keepScroll: window.scrollY });
+}
 function deleteSermonWithConfirm(dk){
   confirmSheet('설교 노트 삭제', prettyDate(dk) + ' 설교 노트를 지울까요? 지운 내용은 되돌릴 수 없어요.', '삭제', function(){
-    delSermon(dk); if (state.sfOrig === dk){ state.sf = null; state.sfOrig = null; }
+    delSermon(dk); if (state.sfOrig === dk){ clearSermonDraft(); state.sf = null; state.sfOrig = null; }
     renderAll({ keepScroll: window.scrollY }); toast('설교 노트를 삭제했어요');
   }, true);
 }
@@ -2342,7 +2461,7 @@ function openTodoEdit(id){
   var cats = TODO_CATS.map(function(c){ return '<button type="button" class="chip' + (t.cat === c ? ' on' : '') + '" data-act="todo-edit-cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
   openSheet('<div class="sheet-head"><h2>할 일 수정</h2><button type="button" class="iconbtn ghost" data-act="sheet-close" aria-label="닫기">' + ic('x') + '</button></div>' +
     '<div class="fstack">' +
-      '<label class="field"><span>할 일</span><input class="input" id="todoEditText" type="text" value="' + esc(t.text) + '"></label>' +
+      '<label class="field"><span>할 일</span><input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="input" id="todoEditText" type="text" value="' + esc(t.text) + '"></label>' +
       '<div class="date-inline"><label class="field" style="flex:1 1 140px"><span>날짜</span><input class="input" id="todoEditDate" type="date" value="' + esc(t.date || todayKey()) + '"' + (always ? ' disabled' : '') + '></label>' +
         '<button type="button" class="chip" id="todoEditAlways" data-act="todo-edit-always" aria-pressed="' + (always ? 'true' : 'false') + '">상시</button></div>' +
       '<div class="field"><span>카테고리</span><div class="chips-row" id="todoEditCats">' + cats + '</div></div>' +
@@ -2443,7 +2562,7 @@ function handleImportFile(input){
 function applyBackup(obj){
   var d = obj.data || {};
   allCdKeys().forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
-  settings = { theme: (d.settings && (d.settings.theme === 'light' || d.settings.theme === 'dark' || d.settings.theme === 'auto')) ? d.settings.theme : 'auto' };
+  settings = { theme: (d.settings && (d.settings.theme === 'light' || d.settings.theme === 'dark' || d.settings.theme === 'auto')) ? d.settings.theme : 'auto', fontSize: (d.settings && (d.settings.fontSize === 'lg' || d.settings.fontSize === 'xl')) ? d.settings.fontSize : 'md' };
   if (d.settings && typeof d.settings === 'object') saveSettings(); else delRaw('settings');
   applyTheme();
   if (d.sermons && typeof d.sermons === 'object' && !Array.isArray(d.sermons)) Object.keys(d.sermons).forEach(function(k){ if (isValidDk(k)){ var s = normSermon(d.sermons[k], k); if (sermonHas(s)) saveSermon(k, s); } });
@@ -2455,14 +2574,14 @@ function applyBackup(obj){
   if (d.read && typeof d.read === 'object' && !Array.isArray(d.read)) Object.keys(d.read).forEach(function(k){ var bi = +k; if (Number.isInteger(bi) && bi >= 0 && bi < BOOKS.length && Array.isArray(d.read[k])) saveReadBook(bi, d.read[k].map(Number).filter(function(c){ return Number.isInteger(c) && c >= 1 && c <= BOOKS[bi].ch; })); });
   if (d.plan && typeof d.plan === 'object' && !Array.isArray(d.plan)){ var ps = isValidDk(d.plan.start) ? d.plan.start : '2027-01-01', pt = isValidDk(d.plan.target) ? d.plan.target : '2027-12-31'; if (ps > pt){ ps = '2027-01-01'; pt = '2027-12-31'; } savePlan({ start: ps, target: pt }); }
   if (d.course === 'order' || d.course === 'nt' || d.course === 'psalm') saveCourse(d.course);
-  state.sf = null; state.sfOrig = null; state.qtDay = todayKey(); state.selDay = null; state.openBook = null; state.sermonQuery = ''; state.sermonTag = 'all'; state.pFilter = 'all'; state.todoFilter = 'open';
+  dictAbort(); clearSermonDraft(); state.sf = null; state.sfOrig = null; state.qtDay = todayKey(); state.selDay = null; state.openBook = null; state.sermonQuery = ''; state.sermonTag = 'all'; state.pFilter = 'all'; state.todoFilter = 'open';
   state.todoDraft = { text: '', date: todayKey(), always: false, cat: '일상', imp: false };
   renderAll({ keepScroll: 0 }); scheduleWidgetSync(); toast('백업을 불러왔어요');
 }
 function resetRecords(){
   confirmSheet('모든 기록 지우기', '설교 노트, QT·감사, 기도제목, 할 일, 성경 통독 기록을 모두 지웁니다. 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 내보내 주세요.', '모두 지우기', function(){
     allCdKeys().forEach(function(k){ if (k === K + 'settings') return; try { localStorage.removeItem(k); } catch(e){} });
-    state.sf = null; state.sfOrig = null; state.qtDay = todayKey(); state.selDay = null; state.openBook = null; state.sermonQuery = ''; state.sermonTag = 'all'; state.pFilter = 'all'; state.todoFilter = 'open';
+    dictAbort(); clearSermonDraft(); state.sf = null; state.sfOrig = null; state.qtDay = todayKey(); state.selDay = null; state.openBook = null; state.sermonQuery = ''; state.sermonTag = 'all'; state.pFilter = 'all'; state.todoFilter = 'open';
     state.todoDraft = { text: '', date: todayKey(), always: false, cat: '일상', imp: false };
     renderAll({ keepScroll: 0 }); scheduleWidgetSync(); toast('모든 기록을 지웠어요');
   }, true);
@@ -2481,9 +2600,10 @@ function onBindInput(el){
     saveQt(dk, q); markSaved(); refreshQtStats(dk);
   } else if (bind === 'sermon.search'){
     state.sermonQuery = el.value;
-    var l = $('#sermonList'); if (l) l.innerHTML = renderSermonList();
+    /* 목록만 다시 그리므로 입력창과 한글 조합은 그대로 유지된다 — 140ms 디바운스만 둔다 */
+    clearTimeout(searchRenderTimer); searchRenderTimer = setTimeout(renderSermonListNow, 140);
   } else if (bind.indexOf('sermon.') === 0){
-    if (state.sf) state.sf = readSermonForm();
+    if (state.sf){ state.sf = readSermonForm(); scheduleDraftSave(); }
   } else if (bind === 'today.todo'){
     state.todayTodoText = el.value;
   } else if (bind === 'todo.draft.text'){
@@ -2496,6 +2616,7 @@ function onChangeEl(el){
     if (/^\d{4}-\d{2}-\d{2}$/.test(el.value) && state.sf){
       state.sf.date = el.value;
       var hint = $('#view .card-head .savehint'); if (hint) hint.textContent = mdLabel(el.value);
+      scheduleDraftSave();
     }
   } else if (ch === 'dict.target'){
     DICT_TARGETS.forEach(function(t){ if (t[0] === el.value) dict.target = t[0]; });
@@ -2519,13 +2640,15 @@ function handleAct(act, el){
     case 'tab': { var t = el.dataset.tab; if (t) switchTab(t); break; }
     case 'settings': openSheet(settingsHtml(), '설정과 백업'); break;
     case 'set-theme': setTheme(el.dataset.theme); if (!$('#sheetBack').hidden) openSheet(settingsHtml(), '설정과 백업'); break;
+    case 'set-fs': setFontSize(el.dataset.fs); if (!$('#sheetBack').hidden) openSheet(settingsHtml(), '설정과 백업'); break;
     case 'widget-help': openWidgetHelp(); break;
     case 'widget-sync': { if (!syncWidgetNow(false)) toast('안드로이드 앱에서만 위젯을 새로 고칠 수 있어요. 앱을 열 때마다 자동으로 맞춰집니다.'); break; }
     case 'sheet-close': closeSheet(); break;
     case 'share-select': { var sta = $('#shareText'); if (sta){ sta.focus(); sta.select(); try { sta.setSelectionRange(0, sta.value.length); } catch(e){} toast('전체 선택했어요. 길게 눌러 복사하세요'); } break; }
     case 'confirm-ok': { var cb = pendingConfirm; pendingConfirm = null; closeSheet(); if (cb) cb(); break; }
     case 'go-qt': state.qtDay = todayKey(); switchTab('qt'); break;
-    case 'open-latest-sermon': { var ls = latestSermon(todayKey()); if (ls) editSermon(ls.dk); break; }
+    case 'draft-open': switchTab('sermon'); break;
+    case 'open-latest-sermon': { if (state.sf){ switchTab('sermon'); break; } var ls = latestSermon(todayKey()); if (ls) editSermon(ls.dk); break; }
     case 'sermon-new': newSermon(); break;
     case 'day-sermon': { var sd = el.dataset.day; var se = getSermon(sd); if (se && sermonHas(se)) editSermon(sd); else newSermon(sd); break; }
     case 'sermon-edit': editSermon(el.dataset.id); break;
@@ -2544,7 +2667,7 @@ function handleAct(act, el){
     case 'dict-apply': dictApplySummary(); break;
     case 'dict-raw': dictRawInsert(); break;
     case 'dict-resummarize': dictResummarize(); break;
-    case 'sermon-done': { var on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on ? 'true' : 'false'); if (state.sf) state.sf.done = on; break; }
+    case 'sermon-done': { var on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on ? 'true' : 'false'); if (state.sf) state.sf.done = on; scheduleDraftSave(); break; }
     case 'sermon-tag': state.sermonTag = el.dataset.tag; renderAll({ keepScroll: window.scrollY }); break;
     case 'quick-read': quickReadToggle(+el.dataset.bi, +el.dataset.ch); break;
     case 'cal-prev': state.calM--; if (state.calM < 0){ state.calM = 11; state.calY--; } state.selDay = null; renderAll({ keepScroll: window.scrollY }); break;
@@ -2621,7 +2744,7 @@ function bindGlobal(){
   });
   document.addEventListener('input', function(e){
     var el = e.target; if (!el || !el.dataset) return;
-    if (el.dataset.dict === 'text'){ dict.committed = el.value || ''; var n = dict.committed ? dict.committed.split('\n').length : 0; if (dict.inserted > n) dict.inserted = n; dictSyncButtons(); return; }
+    if (el.dataset.dict === 'text'){ dict.committed = el.value || ''; var n = dict.committed ? dict.committed.split('\n').length : 0; if (dict.inserted > n) dict.inserted = n; dictSyncButtons(); if (state.sf) scheduleDraftSave(); return; }
     if (el.dataset.bind) onBindInput(el);
   });
   document.addEventListener('change', function(e){
@@ -2631,7 +2754,7 @@ function bindGlobal(){
   });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape'){ if (!$('#sheetBack').hidden) closeSheet(); return; }
-    if (e.key === 'Enter' && e.target){
+    if (e.key === 'Enter' && e.target && !e.isComposing && e.keyCode !== 229){
       var id = e.target.id;
       if (id === 'prayerInput'){ e.preventDefault(); addPrayer(); }
       else if (id === 'todoInput'){ e.preventDefault(); addTodoFromForm(); }
@@ -2639,6 +2762,8 @@ function bindGlobal(){
       else if (id === 'dayTodoInput'){ e.preventDefault(); dayTodoAdd(e.target.dataset.day); }
     }
   });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) flushSermonDraft(); });
+  window.addEventListener('pagehide', flushSermonDraft);
   var sb = $('#sheetBack');
   sb.addEventListener('click', function(e){ if (e.target === sb) closeSheet(); });
 }
@@ -2659,6 +2784,7 @@ function init(){
   var td = parseDk(tk);
   state.calY = td.getFullYear(); state.calM = td.getMonth();
   state.todoDraft.date = tk;
+  try { var dr = loadSermonDraft(); if (dr){ state.sf = dr.f; state.sfOrig = dr.orig; if (dr.dict && dr.dict.trim()){ dict.committed = dr.dict; dict.status = 'paused'; dict.elapsedMs = 0; } } } catch(e){}
   bindGlobal();
   renderAll({});
   /* 안드로이드 앱(WebView)에서는 서비스워커를 쓰지 않는다 — APK 자산과 캐시가 어긋나는 것을 막는다.

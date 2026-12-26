@@ -1,6 +1,6 @@
-/* 교회 다이어리 · 오프라인 서비스 워커 (v1.3.0)
+/* 교회 다이어리 · 오프라인 서비스 워커 (v1.4.0)
    처음 한 번 열어 두면 이후에는 인터넷이 없어도 앱이 켜집니다. */
-var VERSION = 'church-diary-v1.3.0';
+var VERSION = 'church-diary-v1.4.0';
 var CORE = [
   './',
   './index.html',
