@@ -191,18 +191,18 @@
     .today-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px}
     .span2{grid-column:1/-1}
   }
-  .today-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:4px 2px 2px; min-width:0}
-  .th-left{min-width:0}
+  .today-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 12px; margin:4px 2px 2px; min-width:0}
+  .th-left{min-width:0; flex:0 0 auto}
   .th-year{margin-bottom:2px; font-size:calc(13px * var(--fs,1)); font-weight:600; color:var(--ink-3)}
   .th-date{font-size:calc(34px * var(--fs,1)); line-height:1.12; letter-spacing:-.03em; font-weight:700; white-space:nowrap}
   .th-date .serif{font-weight:700}
   .th-unit{font-size:calc(20px * var(--fs,1)); font-weight:600; margin-left:1px}
   .th-wd{font-size:calc(16px * var(--fs,1)); font-weight:600; color:var(--ink-2); letter-spacing:-.01em}
-  .th-badges{display:flex; flex-direction:column; align-items:flex-end; gap:6px; min-width:0; flex:0 1 auto}
+  .th-badges{display:flex; flex-direction:column; align-items:flex-end; gap:6px; min-width:0; flex:0 0 auto; max-width:100%; margin-left:auto}
   .th-badges .badge{white-space:normal; text-align:right; line-height:1.35; justify-content:flex-end}
 
   .badge{display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:5px 10px; border-radius:999px; background:var(--fill); font-size:calc(11.5px * var(--fs,1)); font-weight:500; color:var(--ink-2); white-space:nowrap}
-  .badge b{font-weight:700; color:var(--ink)}
+  .badge b{font-weight:700; color:var(--ink); white-space:nowrap}
   .badge .dot{width:5px; height:5px}
   .badge.ch .dot{background:var(--gold)}
   .badge.hol .dot{background:var(--sun)}
