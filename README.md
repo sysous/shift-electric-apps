@@ -179,6 +179,23 @@
 - 검수: `python3 bible-journal-kit/tools/test-bible-journal-app.py` · `review-independent.py`
 - 그래픽: `python3 bible-journal-kit/tools/render-assets.py`, `render-promo.py`, `make-manual-pdf.py`
 
+## 2026-12-26 추가 — 수변전설비 실무 점검 v1.0.0 (전기시설관리 실무 시리즈 2호)
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/substation/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/substation-v1.0.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/substation/privacy.html |
+| 웹앱 소스 | `substation/` |
+| 빌드 키트 | `substation-kit/` (Capacitor · 아이콘 · splash · Android 브릿지 `SubstationBridge`) |
+
+- 패키지 `com.parkyunjae.substation`, **v1.0.0(versionCode 1)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서), **`captureInput: false`**(안드로이드 WebView 한글 입력 문제 대응).
+- 5탭: **점검**(일간 7·주간 5·월간 6·분기 6·반기·연간 9 = 33항목, 정상/이상/N/A + 측정값·메모·사진) · **가이드**(7분류 42항목: 계통 이해·수전 방식 / 인입구·피뢰·개폐기 / 계기용변성기·계량 / 변압기 / 차단기·보호계전기 / 저압 배전반·역률 / 안전·법정 관리, 부위 사진 14컷, 기준값 빠른표 15개, 법정 기준 5개) · **대응**(고장·트립 13개) · **일지**(기록·날짜 필터·JSON 백업/복원·텍스트 요약·시스템 공유) · **설정**(시리즈 로드맵 1~12호).
+- **공유·백업**: Android `Intent.ACTION_SEND` 브릿지 `SubstationBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백, `SubstationBridge.saveBackup`(MediaStore Downloads).
+- 100% 오프라인, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
+- 검수·검증 기록: `documents/facility-series/02-substation/VERIFICATION.md` · `REVIEWS.md`
+- 원스토어 등록·뮤즈 예약·피클 미니앱 최종 제출은 사용자 최종 허락 대기.
+
 ## 폴더
 
 ```
@@ -201,9 +218,11 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ nextgen-diary-kit/       다음세대 다이어리 안드로이드 빌드 키트·검수/홍보 도구
 ├─ bible-journal/           통독·기도 다이어리 · 만년형 성경일독·기도수첩 (index.html, manifest.json, sw.js, privacy.html, icons/)
 ├─ bible-journal-kit/       통독·기도 다이어리 안드로이드 빌드 키트·검수/홍보 도구
+├─ substation/              수변전설비 실무 점검 · 전기시설관리 실무 시리즈 2호 (index.html, manifest.json, sw.js, privacy.html, icons/, photos/)
+├─ substation-kit/          수변전설비 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · SubstationBridge)
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
-├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh · build-bible-journal-apk.sh (Actions 가 실행하는 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh · build-bible-journal-apk.sh · build-substation-apk.sh (Actions 가 실행하는 빌드)
 ├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서
