@@ -179,18 +179,20 @@
 - 검수: `python3 bible-journal-kit/tools/test-bible-journal-app.py` · `review-independent.py`
 - 그래픽: `python3 bible-journal-kit/tools/render-assets.py`, `render-promo.py`, `make-manual-pdf.py`
 
-## 2026-12-26 추가 — 수변전설비 실무 점검 v1.0.0 (전기시설관리 실무 시리즈 2호)
+## 2026-12-26 추가 — 수변전설비 실무 점검 v1.0.1 (전기시설관리 실무 시리즈 2호)
+
+- **v1.0.1(versionCode 2)**: 교체 5 + 신규 10 = **부위 사진 24컷**(MOF·전력량계·몰드변압기·보호계전기·유입변압기·VCB·큐비클 내부·호흡기·열화상·진상용 콘덴서·ACB·절연유·환기팬·접지저항계·절연저항계), `sf-3` **정전·복전 절차 흐름도(제319조) 도해**, 책 원고 v1.1(70쪽·그림 7-1 교체), 권한·문구·SW 캐시 `substation-v1.0.1` 갱신. 미니앱은 유튜브 링크를 정적 `<a href>`(138개)로 전환.
 
 | 무엇 | 주소/경로 |
 |---|---|
 | 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/substation/ |
-| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/substation-v1.0.0.apk |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/substation-v1.0.1.apk |
 | 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/substation/privacy.html |
 | 웹앱 소스 | `substation/` |
 | 빌드 키트 | `substation-kit/` (Capacitor · 아이콘 · splash · Android 브릿지 `SubstationBridge`) |
 
-- 패키지 `com.parkyunjae.substation`, **v1.0.0(versionCode 1)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서), **`captureInput: false`**(안드로이드 WebView 한글 입력 문제 대응).
-- 5탭: **점검**(일간 7·주간 5·월간 6·분기 6·반기·연간 9 = 33항목, 정상/이상/N/A + 측정값·메모·사진) · **가이드**(7분류 42항목: 계통 이해·수전 방식 / 인입구·피뢰·개폐기 / 계기용변성기·계량 / 변압기 / 차단기·보호계전기 / 저압 배전반·역률 / 안전·법정 관리, 부위 사진 14컷, 기준값 빠른표 15개, 법정 기준 5개) · **대응**(고장·트립 13개) · **일지**(기록·날짜 필터·JSON 백업/복원·텍스트 요약·시스템 공유) · **설정**(시리즈 로드맵 1~12호).
+- 패키지 `com.parkyunjae.substation`, **v1.0.1(versionCode 2)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서), **`captureInput: false`**(안드로이드 WebView 한글 입력 문제 대응).
+- 5탭: **점검**(일간 7·주간 5·월간 6·분기 6·반기·연간 9 = 33항목, 정상/이상/N/A + 측정값·메모·사진) · **가이드**(7분류 42항목: 계통 이해·수전 방식 / 인입구·피뢰·개폐기 / 계기용변성기·계량 / 변압기 / 차단기·보호계전기 / 저압 배전반·역률 / 안전·법정 관리, 부위 사진 24컷 + 정전·복전 절차 흐름도(제319조), 기준값 빠른표 15개, 법정 기준 5개) · **대응**(고장·트립 13개) · **일지**(기록·날짜 필터·JSON 백업/복원·텍스트 요약·시스템 공유) · **설정**(시리즈 로드맵 1~12호).
 - **공유·백업**: Android `Intent.ACTION_SEND` 브릿지 `SubstationBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백, `SubstationBridge.saveBackup`(MediaStore Downloads).
 - 100% 오프라인, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
 - 검수·검증 기록: `documents/facility-series/02-substation/VERIFICATION.md` · `REVIEWS.md`
