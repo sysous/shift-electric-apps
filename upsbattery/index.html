@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>UPS·정류기반·축전지 실무 점검 — 전기시설관리 실무 시리즈 3호</title>
+<meta name="description" content="UPS·정류기반·축전지 점검 항목·점검 방법·정상 기준·이상 시 조치·안전 포인트와 검증된 한국어 YouTube 영상을 한 곳에. 일간·주간·월간·분기·반기 연간 점검표, 고장 대응, 점검일지·백업까지 인터넷 없이 쓰는 현장 점검 앱.">
+<meta name="theme-color" content="#0B1017">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#F3F5F9; --sf:#FFFFFF; --sf2:#F8FAFC; --ink:#0E1726; --ink2:#46536A; --ink3:#7A879B;
+  --ln:#E1E7F0; --ln2:#EDF1F6;
+  --acc:#A85C00; --acc2:#8A4A00; --accSoft:#FFF1D6; --accInk:#8A4700;
+  --ok:#0B8F63; --okSoft:#E4F6EE; --bad:#D92424; --badSoft:#FDECEC; --na:#5F6F85; --naSoft:#ECF0F6;
+  --warn:#B45309; --warnSoft:#FFF3DE; --warnLn:#F3D8A8;
+  --r:16px; --r2:12px; --sh:0 12px 28px -22px rgba(14,23,38,.45);
+  --sans:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --tabh:66px;
+}
+:root[data-theme="dark"]{
+  --bg:#090E16; --sf:#111925; --sf2:#0D141E; --ink:#EEF3FA; --ink2:#A6B3C6; --ink3:#7C8BA1;
+  --ln:#223047; --ln2:#1A2638;
+  --acc:#F2A93B; --acc2:#FFC15E; --accSoft:#33260E; --accInk:#FFC46B;
+  --ok:#3DD79E; --okSoft:#0D2A21; --bad:#FF7C7C; --badSoft:#33161A; --na:#93A2B6; --naSoft:#1A2433;
+  --warn:#FFB84D; --warnSoft:#33270E; --warnLn:#5A4420;
+  --sh:0 12px 28px -20px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+html[data-big="1"]{font-size:18px}
+html,body{margin:0; padding:0}
+body{background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:.95rem; line-height:1.55; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere; min-height:100vh; padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 16px)}
+button{font:inherit; color:inherit; cursor:pointer}
+input,textarea,select{font:inherit; color:inherit}
+a{color:var(--acc)}
+:focus-visible{outline:2.5px solid var(--acc); outline-offset:2px; border-radius:8px}
+.wrap{max-width:760px; margin:0 auto; padding:0 14px}
+
+/* 헤더 */
+header.top{position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--ln2)}
+.topin{max-width:760px; margin:0 auto; display:flex; align-items:center; gap:10px; padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top))}
+.brand{display:flex; align-items:center; gap:10px; min-width:0; flex:1}
+.logo{width:40px; height:40px; border-radius:12px; background:linear-gradient(150deg,#2B4464,#0C1A2E); display:grid; place-items:center; color:#F7B23B; flex:none; box-shadow:0 8px 18px -10px rgba(12,26,46,.75)}
+.logo svg{width:24px; height:24px}
+.brand b{display:block; font-size:1.02rem; letter-spacing:-.03em; font-weight:800; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand small{display:block; font-size:.7rem; color:var(--ink3); font-weight:700; letter-spacing:.01em}
+.topbtns{display:flex; gap:6px; flex:none}
+.iconbtn{width:44px; height:44px; border-radius:13px; border:1px solid var(--ln); background:var(--sf); display:grid; place-items:center; font-weight:800; font-size:.86rem; color:var(--ink2)}
+.iconbtn.on{border-color:var(--acc); background:var(--accSoft); color:var(--accInk)}
+.iconbtn svg{width:20px; height:20px}
+
+/* 화면 */
+.view{display:none; padding:14px 0 8px}
+.view.active{display:block; animation:fade .18s ease}
+@keyframes fade{from{opacity:.4; transform:translateY(3px)} to{opacity:1; transform:none}}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin:4px 0 10px}
+.sec-head h2{margin:0; font-size:1.22rem; letter-spacing:-.04em; font-weight:800}
+.sec-head .sub{font-size:.76rem; color:var(--ink3); font-weight:700; margin-top:2px}
+.card{background:var(--sf); border:1px solid var(--ln); border-radius:var(--r); box-shadow:var(--sh)}
+.pad{padding:14px}
+.muted{color:var(--ink3)}
+.small{font-size:.78rem}
+.row{display:flex; align-items:center; gap:8px}
+.between{justify-content:space-between}
+.wrapflex{flex-wrap:wrap}
+
+/* 칩 */
+.chips{display:flex; gap:7px; overflow-x:auto; padding:2px 2px 8px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none; min-height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--ln); background:var(--sf); color:var(--ink2); font-weight:700; font-size:.84rem; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:6px}
+.chip small{font-size:.68rem; font-weight:800; color:var(--ink3); background:var(--naSoft); padding:2px 6px; border-radius:999px}
+.chip.on{background:var(--acc); border-color:var(--acc); color:#fff}
+.chip.on small{background:rgba(255,255,255,.22); color:#fff}
+html[data-theme="dark"] .chip.on{color:#07101E}
+
+/* 점검 카드 */
+.cycle-card{padding:14px 14px 12px; margin-bottom:10px}
+.cycle-card h3{margin:0; font-size:1.06rem; letter-spacing:-.03em; font-weight:800}
+.cycle-note{font-size:.8rem; color:var(--ink2); margin-top:4px}
+.lawtag{display:inline-flex; align-items:center; gap:5px; margin-top:8px; font-size:.72rem; font-weight:800; color:var(--warn); background:var(--warnSoft); border:1px solid var(--warnLn); padding:4px 9px; border-radius:999px}
+.prog{margin-top:12px}
+.progbar{height:10px; border-radius:999px; background:var(--naSoft); overflow:hidden; display:flex}
+.progbar i{display:block; height:100%}
+.progbar .p-ok{background:var(--ok)} .progbar .p-bad{background:var(--bad)} .progbar .p-na{background:var(--na)}
+.progmeta{display:flex; justify-content:space-between; align-items:center; margin-top:7px; font-size:.78rem; color:var(--ink2); font-weight:700; flex-wrap:wrap; gap:6px; row-gap:6px}
+.savebadge{display:inline-flex; align-items:center; gap:5px; font-size:.72rem; font-weight:800; color:var(--ok); background:var(--okSoft); padding:3px 8px; border-radius:999px}
+.savebadge.idle{color:var(--ink3); background:var(--naSoft)}
+.savebadge.warn{color:var(--warn); background:var(--warnSoft)}
+.datebar{display:flex; gap:8px; align-items:center; margin-bottom:10px}
+.datebar input[type=date]{flex:1; min-width:0; min-height:44px; border:1px solid var(--ln); border-radius:12px; background:var(--sf); padding:0 12px; font-weight:700}
+.datebar .todaybtn{min-height:44px; padding:0 12px; border-radius:12px; border:1px solid var(--ln); background:var(--sf); font-weight:800; font-size:.8rem; color:var(--ink2)}
+.inspbar{display:flex; gap:8px; align-items:center; margin-bottom:10px}
+.inspbar label{font-size:.76rem; font-weight:800; color:var(--ink3); flex:none}
+.inspbar input{flex:1; min-width:0; width:100%; min-height:44px; border:1px solid var(--ln); border-radius:12px; background:var(--sf); padding:0 12px; font-weight:700}
+
+.q-item{background:var(--sf); border:1px solid var(--ln); border-radius:var(--r); margin-bottom:9px; overflow:hidden; transition:border-color .15s}
+.q-item[data-s="ok"]{border-color:color-mix(in srgb, var(--ok) 45%, var(--ln))}
+.q-item[data-s="bad"]{border-color:color-mix(in srgb, var(--bad) 55%, var(--ln)); box-shadow:0 0 0 1px color-mix(in srgb, var(--bad) 35%, transparent)}
+.q-item[data-s="na"]{opacity:.92}
+.q-top{display:flex; gap:8px; align-items:flex-start; padding:13px 13px 4px}
+.q-num{flex:none; width:26px; height:26px; border-radius:9px; background:var(--accSoft); color:var(--accInk); font-size:.72rem; font-weight:800; display:grid; place-items:center; margin-top:1px}
+.q-title{flex:1; min-width:0}
+.q-title b{display:block; font-size:.94rem; letter-spacing:-.02em; font-weight:800; line-height:1.4}
+.q-hint{display:block; font-size:.76rem; color:var(--ink3); margin-top:2px}
+.q-glink{flex:none; white-space:nowrap; text-decoration:none; min-height:36px; padding:0 9px; border-radius:10px; border:1px solid var(--ln); background:var(--sf2); font-size:.72rem; font-weight:800; color:var(--accInk); display:inline-flex; align-items:center; gap:2px}
+.q-body{padding:6px 13px 12px 47px}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+.seg button{min-height:46px; border-radius:12px; border:1.5px solid var(--ln); background:var(--sf2); font-weight:800; font-size:.86rem; color:var(--ink2); display:flex; align-items:center; justify-content:center; gap:5px}
+.seg button svg{width:17px; height:17px}
+.seg button.ok.on{background:var(--okSoft); border-color:var(--ok); color:var(--ok)}
+.seg button.bad.on{background:var(--badSoft); border-color:var(--bad); color:var(--bad)}
+.seg button.na.on{background:var(--naSoft); border-color:var(--na); color:var(--na)}
+.q-tools{display:flex; gap:6px; margin-top:8px; align-items:center; flex-wrap:wrap}
+.tool{min-height:40px; white-space:nowrap; text-decoration:none; padding:0 11px; border-radius:11px; border:1px solid var(--ln); background:var(--sf); font-size:.76rem; font-weight:800; color:var(--ink2); display:inline-flex; align-items:center; gap:6px}
+.tool svg{width:16px; height:16px}
+.tool.on{border-color:var(--acc); color:var(--accInk); background:var(--accSoft)}
+.q-extra{display:none; margin-top:9px}
+.q-item.open .q-extra{display:block}
+.q-item.open .q-memo-toggle{display:none}
+.meas{width:100%; min-height:44px; border:1px solid var(--ln); border-radius:12px; background:var(--sf2); padding:0 11px; font-size:.86rem; margin-bottom:7px; font-weight:600}
+.memo{width:100%; min-height:74px; border:1px solid var(--ln); border-radius:12px; background:var(--sf2); padding:10px 11px; resize:vertical; font-size:.86rem; line-height:1.5}
+.photo-row{display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap}
+.thumb{position:relative; width:68px; height:68px; border-radius:12px; overflow:hidden; border:1px solid var(--ln); background:var(--naSoft); display:grid; place-items:center; font-size:.66rem; color:var(--ink3); font-weight:700}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.thumb .x{position:absolute; top:2px; right:2px; width:24px; height:24px; border-radius:999px; border:0; background:rgba(0,0,0,.65); color:#fff; font-size:.8rem; line-height:1; display:grid; place-items:center}
+.badnote{display:none; margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--badSoft); color:var(--bad); font-size:.76rem; font-weight:800; align-items:center; justify-content:space-between; gap:8px}
+.q-item[data-s="bad"] .badnote{display:flex}
+.badnote button{white-space:nowrap; flex:none; border:1px solid currentColor; background:transparent; color:inherit; border-radius:9px; min-height:34px; padding:0 10px; font-weight:800; font-size:.74rem}
+.cycle-actions{display:flex; gap:8px; margin-top:10px}
+.btn{min-height:48px; white-space:nowrap; text-decoration:none; border-radius:13px; border:1px solid var(--ln); background:var(--sf); padding:0 16px; font-weight:800; font-size:.88rem; display:inline-flex; align-items:center; justify-content:center; gap:7px; color:var(--ink)}
+.btn.primary{background:var(--acc); border-color:var(--acc); color:#fff}
+html[data-theme="dark"] .btn.primary{color:#06101F}
+.btn.soft{background:var(--accSoft); border-color:transparent; color:var(--accInk)}
+.btn.danger{color:var(--bad); border-color:color-mix(in srgb, var(--bad) 40%, var(--ln))}
+.btn.block{width:100%}
+.btn.flex1{flex:1}
+.btn svg{width:18px; height:18px}
+.hintbox{margin-top:10px; padding:10px 12px; border-radius:12px; background:var(--sf2); border:1px dashed var(--ln); color:var(--ink2); font-size:.78rem; line-height:1.55}
+
+/* 가이드 */
+.search{position:relative; margin-bottom:10px}
+.search input{width:100%; min-height:48px; border-radius:14px; border:1px solid var(--ln); background:var(--sf); padding:0 14px 0 42px; font-weight:700}
+.search svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--ink3)}
+.grp{margin-bottom:10px; overflow:hidden}
+.grp-head{width:100%; display:flex; align-items:center; gap:11px; padding:13px 13px; border:0; background:transparent; text-align:left}
+.grp-no{flex:none; width:38px; height:38px; border-radius:12px; background:var(--accSoft); color:var(--accInk); font-weight:900; font-size:.82rem; display:grid; place-items:center}
+.grp-t{flex:1; min-width:0}
+.grp-t b{display:block; font-size:.98rem; font-weight:800; letter-spacing:-.025em}
+.grp-t small{display:block; font-size:.74rem; color:var(--ink3); font-weight:600; margin-top:1px}
+.grp-cnt{font-size:.7rem; font-weight:800; color:var(--ink3); background:var(--naSoft); border-radius:999px; padding:3px 8px}
+.grp-head .chev{width:18px; height:18px; color:var(--ink3); transition:transform .18s}
+.grp.open .chev{transform:rotate(180deg)}
+.grp-items{display:none; border-top:1px solid var(--ln2); padding:6px 8px 8px}
+.grp.open .grp-items{display:block}
+.g-item{display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:0; background:transparent; padding:11px 8px; border-radius:12px}
+.g-item:hover{background:var(--sf2)}
+.g-item .gi-main{flex:1; min-width:0}
+.g-item b{display:block; font-size:.88rem; font-weight:800; letter-spacing:-.015em; line-height:1.4}
+.g-item span{display:block; font-size:.75rem; color:var(--ink3); margin-top:2px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical}
+.g-item .gi-arrow{color:var(--ink3); font-size:1rem; flex:none}
+.refcard{margin-bottom:10px}
+.refcard summary{list-style:none; display:flex; align-items:center; gap:9px; padding:13px 14px; font-weight:800; font-size:.9rem; cursor:pointer}
+.refcard summary::-webkit-details-marker{display:none}
+.refcard summary .chev{margin-left:auto; width:18px; height:18px; color:var(--ink3)}
+.reftable{width:100%; border-collapse:collapse; font-size:.78rem}
+.reftable th{text-align:left; padding:8px 10px; color:var(--ink3); font-size:.7rem; letter-spacing:.02em; border-top:1px solid var(--ln2); border-bottom:1px solid var(--ln2); background:var(--sf2)}
+.reftable td{padding:9px 10px; border-bottom:1px solid var(--ln2); vertical-align:top; line-height:1.5}
+.reftable td:first-child{font-weight:800; white-space:nowrap; color:var(--ink)}
+.reftable td small{display:block; color:var(--ink3); font-size:.68rem; margin-top:2px}
+.reftable tr:last-child td{border-bottom:0}
+.lawitem{padding:11px 14px; border-bottom:1px solid var(--ln2)}
+.lawitem:last-child{border-bottom:0}
+.lawitem b{display:block; font-size:.83rem; font-weight:800; line-height:1.45}
+.lawitem span{display:block; font-size:.77rem; color:var(--ink2); margin-top:3px; line-height:1.55}
+
+/* 대응 */
+.alert{border-radius:var(--r); padding:12px 14px; background:var(--warnSoft); border:1px solid var(--warnLn); color:var(--warn); font-size:.8rem; font-weight:700; margin-bottom:10px; display:flex; gap:9px; align-items:flex-start}
+.alert svg{width:18px; height:18px; flex:none; margin-top:1px}
+.t-item{margin-bottom:9px; overflow:hidden}
+.t-head{width:100%; display:flex; gap:10px; align-items:flex-start; text-align:left; border:0; background:transparent; padding:13px}
+.t-ico{flex:none; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--badSoft); color:var(--bad); font-weight:900; font-size:.78rem}
+.t-item[data-urgent="0"] .t-ico{background:var(--warnSoft); color:var(--warn)}
+.t-tt{flex:1; min-width:0}
+.t-tt b{display:block; font-size:.92rem; font-weight:800; letter-spacing:-.02em; line-height:1.4}
+.t-tt small{display:block; font-size:.76rem; color:var(--ink3); margin-top:2px; line-height:1.45}
+.t-head .chev{width:18px; height:18px; color:var(--ink3); margin-top:4px; transition:transform .18s; flex:none}
+.t-item.open .t-head .chev{transform:rotate(180deg)}
+.t-body{display:none; padding:0 13px 14px; border-top:1px solid var(--ln2)}
+.t-item.open .t-body{display:block}
+.t-label{font-size:.72rem; font-weight:900; letter-spacing:.06em; color:var(--ink3); margin:12px 0 5px}
+.t-steps{margin:0; padding:0; list-style:none; counter-reset:st}
+.t-steps li{counter-increment:st; position:relative; padding:0 0 8px 32px; font-size:.86rem; line-height:1.55}
+.t-steps li::before{content:counter(st); position:absolute; left:0; top:1px; width:22px; height:22px; border-radius:8px; background:var(--accSoft); color:var(--accInk); font-size:.7rem; font-weight:900; display:grid; place-items:center}
+.t-dont{margin:0; padding:0; list-style:none}
+.t-dont li{position:relative; padding:0 0 6px 22px; font-size:.82rem; color:var(--bad); line-height:1.5; font-weight:600}
+.t-dont li::before{content:"✕"; position:absolute; left:2px; top:0; font-size:.72rem; font-weight:900}
+
+/* 영상 링크 */
+.yt-list{display:flex; flex-direction:column; gap:7px}
+.yt{display:flex; gap:10px; align-items:center; padding:10px 11px; border-radius:12px; border:1px solid var(--ln); background:var(--sf2); text-decoration:none; color:inherit}
+.yt .play{flex:none; width:38px; height:30px; border-radius:8px; background:#FF0033; color:#fff; display:grid; place-items:center}
+.yt .play svg{width:16px; height:16px}
+.yt b{display:block; font-size:.8rem; font-weight:800; line-height:1.35; letter-spacing:-.01em}
+.yt small{display:block; font-size:.7rem; color:var(--ink3); margin-top:2px}
+.yt .go{margin-left:auto; flex:none; font-size:.7rem; font-weight:800; color:var(--accInk); white-space:nowrap}
+
+/* 일지 */
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px}
+.stat{padding:12px 10px; text-align:center}
+.stat b{display:block; font-size:1.25rem; font-weight:900; letter-spacing:-.03em}
+.stat small{display:block; font-size:.7rem; color:var(--ink3); font-weight:800; margin-top:1px}
+.logcard{margin-bottom:10px; overflow:hidden}
+.log-head{padding:13px 14px}
+.log-date{font-size:.96rem; font-weight:800; letter-spacing:-.02em}
+.log-meta{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px}
+.pill{font-size:.7rem; font-weight:800; padding:3px 8px; border-radius:999px; background:var(--naSoft); color:var(--ink2)}
+.pill.ok{background:var(--okSoft); color:var(--ok)}
+.pill.bad{background:var(--badSoft); color:var(--bad)}
+.pill.acc{background:var(--accSoft); color:var(--accInk)}
+.log-items{border-top:1px solid var(--ln2); padding:4px 14px 12px}
+.log-item{display:flex; gap:9px; padding:8px 0; border-bottom:1px solid var(--ln2); align-items:flex-start}
+.log-item:last-child{border-bottom:0}
+.dot{flex:none; width:22px; height:22px; border-radius:7px; display:grid; place-items:center; font-size:.68rem; font-weight:900; margin-top:1px}
+.dot.ok{background:var(--okSoft); color:var(--ok)} .dot.bad{background:var(--badSoft); color:var(--bad)} .dot.na{background:var(--naSoft); color:var(--na)} .dot.none{background:var(--naSoft); color:var(--ink3)}
+.log-item .li-main{flex:1; min-width:0}
+.log-item b{display:block; font-size:.82rem; font-weight:800; line-height:1.4}
+.log-item .li-memo{display:block; font-size:.78rem; color:var(--ink2); margin-top:2px; white-space:pre-wrap}
+.log-item .thumb{margin-top:6px; width:62px; height:62px}
+.log-actions{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+.empty{padding:28px 16px; text-align:center; color:var(--ink3); font-size:.84rem; line-height:1.6}
+.empty svg{width:34px; height:34px; opacity:.5; margin-bottom:6px}
+.io-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px}
+.io-grid .btn{min-height:46px; font-size:.82rem; padding:0 8px}
+.filters{display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap}
+.filters input[type=date]{flex:1; min-height:44px; border:1px solid var(--ln); border-radius:12px; background:var(--sf); padding:0 12px; font-weight:700; min-width:150px}
+
+/* 설정 */
+.ser-grid{display:grid; gap:7px}
+.ser{display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:12px; border:1px solid var(--ln); background:var(--sf2)}
+.ser.cur{border-color:var(--acc); background:var(--accSoft)}
+.ser .sno{flex:none; width:28px; height:28px; border-radius:9px; background:var(--sf); border:1px solid var(--ln); display:grid; place-items:center; font-size:.7rem; font-weight:900; color:var(--ink2)}
+.ser.cur .sno{background:var(--acc); border-color:var(--acc); color:#fff}
+.ser .st{flex:1; min-width:0}
+.ser b{display:block; font-size:.85rem; font-weight:800; letter-spacing:-.015em}
+.ser small{display:block; font-size:.7rem; color:var(--ink3); margin-top:1px}
+.ser .badge{flex:none; font-size:.66rem; font-weight:900; padding:3px 7px; border-radius:999px; background:var(--naSoft); color:var(--ink3)}
+.ser.cur .badge{background:var(--acc); color:#fff}
+.setrow{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border-bottom:1px solid var(--ln2)}
+.setrow:last-child{border-bottom:0}
+.setrow .sl b{display:block; font-size:.86rem; font-weight:800}
+.setrow .sl small{display:block; font-size:.73rem; color:var(--ink3); margin-top:1px}
+.seg2{display:inline-flex; border:1px solid var(--ln); border-radius:11px; overflow:hidden; flex:none}
+.seg2 button{min-height:40px; padding:0 12px; border:0; background:var(--sf); font-weight:800; font-size:.78rem; color:var(--ink2)}
+.seg2 button.on{background:var(--acc); color:#fff}
+html[data-theme="dark"] .seg2 button.on{color:#06101F}
+.sw{width:54px; height:32px; border-radius:999px; border:1px solid var(--ln); background:var(--naSoft); position:relative; flex:none}
+.sw::after{content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:999px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.25); transition:transform .16s}
+.sw.on{background:var(--acc); border-color:var(--acc)}
+.sw.on::after{transform:translateX(22px)}
+.about{font-size:.78rem; color:var(--ink2); line-height:1.65}
+.about b{color:var(--ink)}
+
+/* 부위 사진 (v1.1) */
+.q-photo{width:100%; display:flex; align-items:center; gap:9px; margin:0 0 8px; padding:5px 10px 5px 5px; border-radius:12px; border:1px solid var(--ln); background:var(--sf2); text-align:left}
+.q-photo img{flex:none; width:72px; height:50px; object-fit:cover; border-radius:8px; display:block; background:var(--naSoft)}
+.q-photo .qp-t{flex:1; min-width:0}
+.q-photo b{display:block; font-size:.76rem; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.3}
+.q-photo small{display:block; font-size:.67rem; color:var(--ink3); font-weight:700; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.q-photo .gi-arrow{flex:none; color:var(--ink3); font-size:1rem}
+.gphoto{display:block; width:100%; margin:12px 0 0; padding:0; border:1px solid var(--ln); border-radius:var(--r); background:var(--sf); overflow:hidden; text-align:left; position:relative}
+.gphoto img{display:block; width:100%; height:auto; max-height:270px; object-fit:cover; background:var(--naSoft)}
+.gphoto .zoomtag{position:absolute; right:10px; top:10px; background:rgba(8,14,24,.72); color:#fff; font-size:.66rem; font-weight:800; border-radius:999px; padding:4px 9px; pointer-events:none}
+.gphoto .gph-cap{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px 6px; font-size:.76rem; font-weight:800; color:var(--ink); line-height:1.4}
+.gphoto .gph-cap em{flex:none; font-style:normal; font-size:.66rem; font-weight:800; color:var(--accInk); background:var(--accSoft); border-radius:999px; padding:3px 8px}
+.gphoto .gph-note{display:block; padding:0 12px 10px; font-size:.67rem; color:var(--ink3); font-weight:600; line-height:1.45}
+.gphoto.dgm img{max-height:none; height:auto; object-fit:contain; background:#fff}
+.zoom{position:fixed; inset:0; z-index:70; background:#05090F; display:flex; flex-direction:column}
+.zoom[hidden]{display:none}
+.zoom-in{display:flex; flex-direction:column; width:100%; height:100%; max-width:900px; margin:0 auto}
+.zoom-hd{display:flex; align-items:center; gap:10px; padding:12px 14px; padding-top:calc(12px + env(safe-area-inset-top)); color:#fff; flex:none}
+.zoom-hd b{flex:1; font-size:.9rem; font-weight:800; line-height:1.35; letter-spacing:-.01em}
+.zoom-hd .x{width:44px; height:44px; border-radius:13px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.1); color:#fff; display:grid; place-items:center; font-size:1rem}
+.zoom-bd{flex:1; min-height:0; overflow:auto; padding:0 12px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; justify-content:center; align-items:center}
+.zoom-bd img{max-width:100%; height:auto; border-radius:12px; display:block; background:#0b1017}
+.zoom-cap{color:#D3DEEC; font-size:.78rem; font-weight:700; line-height:1.5; text-align:center; padding:10px 4px 0}
+.zoom-cap small{display:block; color:#8FA0BA; font-size:.68rem; font-weight:600; margin-top:4px}
+
+/* 시트·모달 */
+.sheet{position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; justify-content:flex-end; background:rgba(6,12,22,.55); backdrop-filter:blur(2px)}
+.sheet[hidden]{display:none}
+.sheet-in{background:var(--bg); border-radius:22px 22px 0 0; max-height:94vh; height:94vh; display:flex; flex-direction:column; width:100%; max-width:760px; margin:0 auto; overflow:hidden; box-shadow:0 -18px 50px rgba(0,0,0,.35)}
+.sheet-hd{display:flex; align-items:center; gap:10px; padding:12px 14px; padding-top:calc(12px + env(safe-area-inset-top)); border-bottom:1px solid var(--ln2); background:var(--bg); flex:none}
+.sheet-hd b{flex:1; font-size:.95rem; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+.sheet-hd .x{width:44px; height:44px; border-radius:13px; border:1px solid var(--ln); background:var(--sf); display:grid; place-items:center; font-size:1rem; color:var(--ink2)}
+.sheet-bd{overflow-y:auto; padding:14px 14px calc(20px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling:touch}
+.d-title{font-size:1.16rem; font-weight:900; letter-spacing:-.035em; line-height:1.35; margin:0 0 4px}
+.d-lead{font-size:.86rem; color:var(--ink2); line-height:1.6}
+.d-sec{margin-top:14px; background:var(--sf); border:1px solid var(--ln); border-radius:var(--r); padding:13px}
+.d-sec h4{margin:0 0 8px; font-size:.78rem; font-weight:900; letter-spacing:.05em; color:var(--accInk); display:flex; align-items:center; gap:6px}
+.d-sec h4 i{font-style:normal; width:20px; height:20px; border-radius:7px; background:var(--accSoft); display:grid; place-items:center; font-size:.68rem}
+.d-sec.warn h4{color:var(--warn)} .d-sec.warn h4 i{background:var(--warnSoft)}
+.d-sec.ok h4{color:var(--ok)} .d-sec.ok h4 i{background:var(--okSoft)}
+.d-sec.bad h4{color:var(--bad)} .d-sec.bad h4 i{background:var(--badSoft)}
+.d-steps{margin:0; padding:0; list-style:none; counter-reset:ds}
+.d-steps li{counter-increment:ds; position:relative; padding:0 0 8px 30px; font-size:.86rem; line-height:1.6}
+.d-steps li:last-child{padding-bottom:0}
+.d-steps li::before{content:counter(ds); position:absolute; left:0; top:2px; width:21px; height:21px; border-radius:7px; background:var(--accSoft); color:var(--accInk); font-size:.68rem; font-weight:900; display:grid; place-items:center}
+.d-list{margin:0; padding:0; list-style:none}
+.d-list li{position:relative; padding:0 0 7px 19px; font-size:.85rem; line-height:1.6}
+.d-list li:last-child{padding-bottom:0}
+.d-list li::before{content:""; position:absolute; left:4px; top:.62em; width:6px; height:6px; border-radius:2px; background:var(--ok)}
+.d-list.warnlist li::before{background:var(--warn)}
+.d-ab{margin:0; padding:0; list-style:none}
+.d-ab li{padding:0 0 9px}
+.d-ab li:last-child{padding-bottom:0}
+.d-ab .s{display:block; font-size:.84rem; font-weight:800; color:var(--bad); line-height:1.5}
+.d-ab .a{display:block; font-size:.84rem; line-height:1.6; margin-top:2px; color:var(--ink)}
+.d-ab .a::before{content:"→ "; color:var(--ink3); font-weight:800}
+.textarea-copy{width:100%; min-height:46vh; border:1px solid var(--ln); border-radius:12px; padding:10px 11px; background:var(--sf2); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.72rem; line-height:1.55; white-space:pre; overflow:auto}
+
+/* 탭바 */
+nav.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:40; background:color-mix(in srgb, var(--sf) 92%, transparent); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-top:1px solid var(--ln); padding-bottom:env(safe-area-inset-bottom)}
+.tabin{max-width:760px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); height:var(--tabh)}
+.tab{border:0; background:transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:.66rem; font-weight:800; color:var(--ink3); letter-spacing:-.01em; padding:0; min-height:100%}
+.tab svg{width:22px; height:22px}
+.tab.on{color:var(--acc)}
+.tab.on .tico{background:var(--accSoft); color:var(--accInk)}
+.tico{width:42px; height:26px; border-radius:999px; display:grid; place-items:center; transition:background .15s}
+html[data-big="1"] .tab{font-size:.6rem}
+html[data-big="1"] .seg button{font-size:.8rem}
+
+/* 토스트 */
+#toast{position:fixed; left:50%; bottom:calc(var(--tabh) + 20px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); z-index:80; background:#0E1726; color:#fff; padding:10px 15px; border-radius:999px; font-size:.8rem; font-weight:800; opacity:0; pointer-events:none; transition:all .2s; max-width:88vw; text-align:center}
+#toast.show{opacity:1; transform:translate(-50%, 0)}
+:root[data-theme="dark"] #toast{background:#EEF3FA; color:#0E1726}
+
+@media (max-width:360px){
+  .wrap{padding:0 10px}
+  .q-body{padding-left:13px}
+  .q-num{display:none}
+  .stats{gap:6px}
+  .stat b{font-size:1.1rem}
+  html[data-big="1"] .brand small{display:none}
+}
+@media print{
+  header.top, nav.tabbar, .topbtns, .chips, .q-glink, .q-tools, .cycle-actions, #toast, .sheet{display:none !important}
+  body{background:#fff; padding:0}
+  .view{display:block !important}
+  .card,.q-item{box-shadow:none; break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.2 4.8 13.1h6.1l-1.1 8.7 8.6-11.1h-6.2l1-8.5Z" fill="currentColor"/></svg></span>
+      <div><b>UPS·정류기반·축전지 실무 점검</b><small>전기시설관리 실무 시리즈 · 3호</small></div>
+    </div>
+    <div class="topbtns">
+      <button class="iconbtn" id="btnBig" type="button" aria-label="큰 글씨·한 손 모드" title="큰 글씨·한 손 모드">가+</button>
+      <button class="iconbtn" id="btnTheme" type="button" aria-label="라이트·다크 전환" title="라이트·다크 전환"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section id="view-check" class="view active" aria-label="오늘·주기별 점검"></section>
+  <section id="view-guide" class="view" aria-label="점검 방법 백과"></section>
+  <section id="view-trouble" class="view" aria-label="고장·트립 빠른 대응"></section>
+  <section id="view-log" class="view" aria-label="점검일지·백업"></section>
+  <section id="view-settings" class="view" aria-label="시리즈 안내·설정"></section>
+</main>
+
+<nav class="tabbar" aria-label="주요 메뉴">
+  <div class="tabin">
+    <button class="tab on" data-tab="check" type="button"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17.5" rx="3.2"/><path d="m8 12 2.6 2.6L16 9"/></svg></span>점검</button>
+    <button class="tab" data-tab="guide" type="button"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8 7.5h8M8 11h5"/></svg></span>가이드</button>
+    <button class="tab" data-tab="trouble" type="button"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 19.5h18.4L12 3Z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg></span>대응</button>
+    <button class="tab" data-tab="log" type="button"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5 4Z"/><path d="M8 3v3M16 3v3M7.5 11h9M7.5 15h6"/></svg></span>일지</button>
+    <button class="tab" data-tab="settings" type="button"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l1.8-1.4-1.8-3.1-2.1.8a7 7 0 0 0-2-1.2L14.5 3.5h-5l-.3 2.4a7 7 0 0 0-2 1.2l-2.1-.8L3.3 9.4 5.1 10.8A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-1.8 1.4 1.8 3.1 2.1-.8c.6.5 1.3.9 2 1.2l.3 2.4h5l.3-2.4c.7-.3 1.4-.7 2-1.2l2.1.8 1.8-3.1-1.8-1.4c.1-.4.1-.8.1-1.2Z"/></svg></span>설정</button>
+  </div>
+</nav>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
+  <div class="sheet-in">
+    <div class="sheet-hd"><b id="sheet-title"></b><button class="x" id="sheet-close" type="button" aria-label="닫기">✕</button></div>
+    <div class="sheet-bd" id="sheet-body"></div>
+  </div>
+</div>
+
+<div class="sheet" id="textmodal" hidden role="dialog" aria-modal="true">
+  <div class="sheet-in" style="height:auto; max-height:92vh">
+    <div class="sheet-hd"><b id="tm-title"></b><button class="x" id="tm-close" type="button" aria-label="닫기">✕</button></div>
+    <div class="sheet-bd" id="tm-body"></div>
+  </div>
+</div>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="부위 사진 크게 보기">
+  <div class="zoom-in">
+    <div class="zoom-hd"><b id="zoom-title"></b><button class="x" id="zoom-close" type="button" aria-label="닫기">✕</button></div>
+    <div class="zoom-bd"><img id="zoom-img" alt=""><div class="zoom-cap" id="zoom-cap"></div></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="photoFile" accept="image/*" capture="environment" hidden>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+window.__UB_DATA__ = {"meta":{"app":"upsbattery","title":"UPS·정류기반·축전지 실무 점검 가이드","series":"전기시설관리 실무 시리즈","vol":"3호","version":"1.0.0","updated":"2026-12-27"},"yt":{"mdTCyulPLf8":{"title":"UPS 무정전장치  설명4;20","author":"강미란","note":"UPS 무정전장치 기본 설명","url":"https://www.youtube.com/watch?v=mdTCyulPLf8"},"nbeg664dP_c":{"title":"무정전 전원 장치 UPS, 실무에 필요한 내용만 정리했습니다. [픽써엘]","author":"Fixer L.","note":"UPS 실무 핵심 정리","url":"https://www.youtube.com/watch?v=nbeg664dP_c"},"i4Sa1MpEZgw":{"title":"[전기기사] 단답암기신공_UPS 원리 및 구성","author":"전기Lab","note":"UPS 원리·구성","url":"https://www.youtube.com/watch?v=i4Sa1MpEZgw"},"wUh0f55UGgU":{"title":"[SE 아카데미] 데이터센터 인프라 솔루션 - UPS 2편: UPS의 분류와 운영방식 | 슈나이더 일렉트릭 코리아","author":"Schneider Electric 코리아","note":"UPS 분류·운영방식","url":"https://www.youtube.com/watch?v=wUh0f55UGgU"},"l6tbXYb2KY4":{"title":"UPS의 종류! 쉽고 깔끔하게 정리해드립니다! #무정전전원장치 #온라인UPS #오프라인UPS","author":"제이씨현시스템 AX","note":"온라인·오프라인 UPS 구분","url":"https://www.youtube.com/watch?v=l6tbXYb2KY4"},"dwYfThacqE0":{"title":"[전기_36] 갑작스러운 정전이 되면 무정전전원장지(UPS)는 어덯게 동작하나요?","author":"KOREANWINE","note":"정전 시 UPS 동작","url":"https://www.youtube.com/watch?v=dwYfThacqE0"},"zz7uB4PGs-I":{"title":"[065]무정전전원장치(UPS)원리+정류회로","author":"티비마이","note":"UPS 원리와 정류회로","url":"https://www.youtube.com/watch?v=zz7uB4PGs-I"},"5lIDEaCsNZ0":{"title":"정전돼도 컴퓨터가 안 꺼지는 이유, UPS 세 가지 방식·콘센트·배터리까지","author":"딸깍주의","note":"UPS 세 가지 방식","url":"https://www.youtube.com/watch?v=5lIDEaCsNZ0"},"tlTYToKIy4k":{"title":"UPS는 정전 시에도 무순단 전력공급을 유지하는 핵심 설비입니다.소방·통신·의료·발전소 등에서 비상전원 확보를 위해 반드시 설치되며","author":"소방안전의 정석","note":"UPS 역할·적용처","url":"https://www.youtube.com/watch?v=tlTYToKIy4k"},"tEDr3fQwjbQ":{"title":"ups 설치 사용법 설명","author":"금트리","note":"UPS 설치·사용법","url":"https://www.youtube.com/watch?v=tEDr3fQwjbQ"},"7C4PZIDOZOE":{"title":"UPS 정상인데 서버만 재부팅? 배터리보다 먼저 볼 곳","author":"전기공조 현장노트","note":"UPS 정상인데 서버 재부팅 — 먼저 볼 곳","url":"https://www.youtube.com/watch?v=7C4PZIDOZOE"},"lldd3Iz9_HU":{"title":"UPS 이상은 대부분 열, 전압 불균형, 접촉 불량에서 시작됩니다.정기 점검 시 다음 네 가지를 반드시 확인하세요:","author":"소방안전의 정석","note":"UPS 정기점검 4가지","url":"https://www.youtube.com/watch?v=lldd3Iz9_HU"},"8kkaEzBItMI":{"title":"UPS는 정전 시에도 무순단 전력공급을 유지하는 핵심 설비입니다.소방·통신·의료·발전소 등에서 비상전원 확보를 위해 반드시 설치되며,","author":"소방안전의 정석","note":"UPS 역할과 적용","url":"https://www.youtube.com/watch?v=8kkaEzBItMI"},"OYIDm2cXVqM":{"title":"무정전 전원 공급 장치 UPS 갤럭시 VX, 파헤쳐봅시다! | 슈나이더 일렉트릭 코리아","author":"Schneider Electric 코리아","note":"대용량 UPS 내부 (갤럭시 VX)","url":"https://www.youtube.com/watch?v=OYIDm2cXVqM"},"Flttx5a5C4Y":{"title":"Liebert Hipulse E Model 300kVA UPS Overhaul #ups배터리 #OVERHAUL #유지보수 #LIEBERT #HIPULSE","author":"비에스테크","note":"300kVA UPS 정비","url":"https://www.youtube.com/watch?v=Flttx5a5C4Y"},"1K577Yz5FUs":{"title":"(전기안전관리) UPS점검방법, 월차점검, 전기안전관리 월차점검, 무정전전원장치 점검방법, 전기안전관리 직무고시, 전기안전관리 점검, ups점검, 전기설비 점검, 안전사고 예방","author":"오빤전기쟁이","note":"UPS 월차 점검법","url":"https://www.youtube.com/watch?v=1K577Yz5FUs"},"Oig0TQ7XteY":{"title":"UPS & 정류기반 배터리의 점검","author":"현대전기서비스(전기안전관리자 직무고시점검대행)","note":"UPS·정류기반 배터리 점검","url":"https://www.youtube.com/watch?v=Oig0TQ7XteY"},"VSMhtBKY9HM":{"title":"UPS 교체 작업: 다시 진행한 현장 사례 | 이디라티비","author":"이디라 TV (EDR TV)","note":"UPS 교체 현장 사례","url":"https://www.youtube.com/watch?v=VSMhtBKY9HM"},"Y_xPmwGilds":{"title":"#107 UPS(무정전 전원공급장치) 과부하 알람 조치 및 대응","author":"오백천사의짜릿짜릿","note":"UPS 과부하 알람 조치","url":"https://www.youtube.com/watch?v=Y_xPmwGilds"},"nhTpS5BldLY":{"title":"APC GALAXY5500 UPS 정전 대응 (실전) - 케이엠파워","author":"APC UPS 전문가 - 케이엠파워김종억","note":"UPS 정전 대응 실전","url":"https://www.youtube.com/watch?v=nhTpS5BldLY"},"qOLbHH_Gezs":{"title":"UPS ATS 절체시험","author":"종친배의 마구마구 기록집","note":"UPS ATS 절체시험","url":"https://www.youtube.com/watch?v=qOLbHH_Gezs"},"G5LB3NNSh_A":{"title":"전기실무 ATS (자동절체스윗치)","author":"김정곤 TV ","note":"ATS 자동절체스위치","url":"https://www.youtube.com/watch?v=G5LB3NNSh_A"},"QA9xr6DDbas":{"title":"Beyond X CTTS (무정전 자동절체 스위치)","author":"LS ELECTRIC Tech Hub","note":"무정전 자동절체 스위치","url":"https://www.youtube.com/watch?v=QA9xr6DDbas"},"QGU5gEXRJXI":{"title":"APC SURT3K UPS Bypass 스위치 전환 방법 - 케이엠파워","author":"APC UPS 전문가 - 케이엠파워김종억","note":"UPS 바이패스 전환 방법","url":"https://www.youtube.com/watch?v=QGU5gEXRJXI"},"WZiwqhRwUoQ":{"title":"건물 UPS 배터리 폭발 위험과 시설관리 점검 이야기 | 이디라티비","author":"이디라 TV (EDR TV)","note":"UPS 배터리 폭발 위험·점검","url":"https://www.youtube.com/watch?v=WZiwqhRwUoQ"},"H_4W0XnidBI":{"title":"정전 대비 필수 지식! UPS '전력 보상시간' 쉽게 알아보기","author":"현대파워시스템(주) Hyundai Power System","note":"UPS 전력 보상시간","url":"https://www.youtube.com/watch?v=H_4W0XnidBI"},"bxBZNx4h3x8":{"title":"[파워텔 수원전기학원] 건축전기설비기술사 - UPS 용량선정,병렬운전, 사고시 대책 [김홍술기술사]","author":"파워텔 수원전기학원","note":"UPS 용량선정·병렬운전","url":"https://www.youtube.com/watch?v=bxBZNx4h3x8"},"pO_KoiFn_V0":{"title":"전기기술사 실무과정 UPS&축전기_Part2","author":"전기기술사","note":"UPS·축전기 실무","url":"https://www.youtube.com/watch?v=pO_KoiFn_V0"},"Z7gCIBnekDw":{"title":"[데이터센터운영1-3]데이터센터 전력 경로: 수전에서 UPS·분전반을 거쳐 랙까지, UPS 잔여 시간 계산","author":"xOC Range","note":"UPS 잔여시간 계산","url":"https://www.youtube.com/watch?v=Z7gCIBnekDw"},"PfjFd6rOcHM":{"title":"정류기반 배터리·축전지 설비 상세 설명 | 이디라티비","author":"이디라 TV (EDR TV)","note":"정류기반 배터리·축전지 설비","url":"https://www.youtube.com/watch?v=PfjFd6rOcHM"},"vytO9yvB-FA":{"title":"정류기반 실무이론: 배터리 설비 설명 | 이디라티비","author":"이디라 TV (EDR TV)","note":"정류기반 배터리 설비 이론","url":"https://www.youtube.com/watch?v=vytO9yvB-FA"},"4EyLqsS85cY":{"title":"정류기반 점검·운영 관리 실무 | 이디라티비","author":"이디라 TV (EDR TV)","note":"정류기반 점검·운영 관리","url":"https://www.youtube.com/watch?v=4EyLqsS85cY"},"N4DCEMk9IMc":{"title":"정류기반 구성 설명 #정류기 #배터리 #균등 #부동","author":"김세용 발송배전","note":"정류기반 구성 (균등·부동)","url":"https://www.youtube.com/watch?v=N4DCEMk9IMc"},"jsO2VYT5Qvk":{"title":"정류기반 내부 구조 간단설명 #정류기반 #배터리 #수배전반 #전기실무","author":"김세용 발송배전","note":"정류기반 내부 구조","url":"https://www.youtube.com/watch?v=jsO2VYT5Qvk"},"gOK2XhbeACE":{"title":"정류기반 구성요소 설명 #정류기 #배터리 #균등충전 #부동충전","author":"김세용 발송배전","note":"정류기반 구성요소","url":"https://www.youtube.com/watch?v=gOK2XhbeACE"},"500AYpBt_sI":{"title":"{전기_51] 전기실의 마지막 보루, DC 정류기반/배터리 시스템 아주 쉽게 이해하기!","author":"KOREANWINE","note":"DC 정류기반·배터리 시스템","url":"https://www.youtube.com/watch?v=500AYpBt_sI"},"OxxYq_M5VKQ":{"title":"수배전반 정류기 점검/ 전기교육","author":"791번지","note":"정류기 점검 교육","url":"https://www.youtube.com/watch?v=OxxYq_M5VKQ"},"1-joRvskCbo":{"title":"수배전 정류기 부품교제 및 관리방법/ 전기교육","author":"791번지","note":"정류기 부품·관리방법","url":"https://www.youtube.com/watch?v=1-joRvskCbo"},"UURF5n_YU50":{"title":"정류기반 점검 및 역할, 정류기반 배터리 교체, 정류기반 배터리 점검, 정류기반 구조, 정류기반 배터리 교체주기, 수변전실 정류기, 배터리 부동충전방식, 정류기반, 균등충전방식","author":"오빤전기쟁이","note":"정류기반 역할·점검","url":"https://www.youtube.com/watch?v=UURF5n_YU50"},"IpoDHWVbkmQ":{"title":"전기실 정류기 배터리의 전압, 전류를 테스트할 경우 주의할 점은 무엇인지 자세히 알고 싶습니다","author":"오빤전기쟁이","note":"정류기 배터리 측정 주의점","url":"https://www.youtube.com/watch?v=IpoDHWVbkmQ"},"L5jW5eQh0vk":{"title":"(전기안전관리) 전기실 정류기반 배터리 교체작업","author":"오빤전기쟁이","note":"정류기반 배터리 교체작업","url":"https://www.youtube.com/watch?v=L5jW5eQh0vk"},"sXQdLQ1pcvE":{"title":"정류기함의 역할과 정류 이유 그리고 적정 직류값 (전기실의 신경망)","author":"전기알자","note":"정류기함 역할·적정 직류값","url":"https://www.youtube.com/watch?v=sXQdLQ1pcvE"},"9rOA9BkA1mE":{"title":"[098]이럴 때 정류기반 배터리를 교체해야 합니다(배터리 점검 요령)","author":"티비마이","note":"정류기반 배터리 교체 시기","url":"https://www.youtube.com/watch?v=9rOA9BkA1mE"},"2DYyCa3iKNQ":{"title":"수배전반 직류 공급용 충전기 구조 분석(부동충전과 균등 충전, 갈바닉절연, 비접지  DC 지락대책)","author":"기영도 TV","note":"충전기 구조·부동/균등·DC 지락","url":"https://www.youtube.com/watch?v=2DYyCa3iKNQ"},"Ci7RXF6Wu1g":{"title":"ESS_충방전시험_DC 지락 검출을 위한 IMD 동작 실습(10분) #ESS #충방전 #시험 #DC #지락 #검출 #IMD","author":"김세용 발송배전","note":"DC 지락 검출 IMD 실습","url":"https://www.youtube.com/watch?v=Ci7RXF6Wu1g"},"UWed_GxG1PA":{"title":"비접지 지락 모의장비 시험사례 설명(23분) #비접지 #SGR  #지락 #시험장비","author":"김세용 발송배전","note":"비접지 지락 시험사례","url":"https://www.youtube.com/watch?v=UWed_GxG1PA"},"uYwlKL4vR2Y":{"title":"DC차단기소개","author":"파워센터 캠핑전기 닷 컴","note":"DC 차단기 소개","url":"https://www.youtube.com/watch?v=uYwlKL4vR2Y"},"vAvwEw8lIR4":{"title":"DC배터리 시스템에서 퓨즈를 안전하게 사용하는 방법","author":"퀀텀캣&MD홍","note":"DC 배터리 시스템 퓨즈","url":"https://www.youtube.com/watch?v=vAvwEw8lIR4"},"LY0NBwCU-cY":{"title":"태양광 접속함 DC 퓨즈 정격 고르는 법 | 전기안전공사 2026-1호 1.5~2.4×Isc_mod · Imod max ocpr 검토 [전기설계 5분 강의 2회]","author":"에코케이코리아","note":"DC 퓨즈 정격 선정","url":"https://www.youtube.com/watch?v=LY0NBwCU-cY"},"G2b8z3iylgg":{"title":"전기기사 실기 - 부동충전방식 이게 모지?  | 📖 모지사전 전기용어편","author":"모아 전기TV","note":"부동충전방식","url":"https://www.youtube.com/watch?v=G2b8z3iylgg"},"vsw7MswWtD0":{"title":"소방기사 전기일반 필기 핵심이론_부동 충전방식","author":"모아 소방TV","note":"부동충전 핵심이론","url":"https://www.youtube.com/watch?v=vsw7MswWtD0"},"QysTdUFYsLs":{"title":"[전기기사] 단답암기신공_축전지 충전방식","author":"전기Lab","note":"축전지 충전방식","url":"https://www.youtube.com/watch?v=QysTdUFYsLs"},"VlG8IKFe8dg":{"title":"정류반에서 자동운전이 있는데 균등충전과 부동충전이 어떻게 이루어지는지 궁금합니다","author":"오빤전기쟁이","note":"균등충전·부동충전 문답","url":"https://www.youtube.com/watch?v=VlG8IKFe8dg"},"3EwzbjXNYbM":{"title":"선박 충방전반 어떻게 작동할까? 부동충전과 균등충전 모드 과연 어떤방식으로 충전해야 될까요 How ship charging and discharging panels work","author":"바다 위의 작은집  일상속으로","note":"부동·균등충전 모드","url":"https://www.youtube.com/watch?v=3EwzbjXNYbM"},"c_MWmMbugEk":{"title":"무보수 밀폐형 배터리 균등 충전","author":"오빤전기쟁이","note":"밀폐형 배터리 균등충전","url":"https://www.youtube.com/watch?v=c_MWmMbugEk"},"GrY1ye5GWTo":{"title":"[암기신공 R093] 축전지 충전방식 5가지 한방 암기!｜세균보급부｜세류·균등·보통·급속·부동충전｜전기기사 실기","author":"정기장TV","note":"축전지 충전방식 5가지","url":"https://www.youtube.com/watch?v=GrY1ye5GWTo"},"sOPy0MM9aSM":{"title":"[무림실무비책] 아파트 기계실·전기실 배터리 안전 관리법: 부동충전과 균등충전의 차이부터 열폭주 예방까지","author":"무림하우징","note":"배터리 안전 관리·열폭주 예방","url":"https://www.youtube.com/watch?v=sOPy0MM9aSM"},"KDGR67aCBZY":{"title":"단답형공부55 부동충전방식이란","author":"ky S","note":"부동충전방식이란","url":"https://www.youtube.com/watch?v=KDGR67aCBZY"},"4pGfUy5kL9M":{"title":"📘납축전지📘 책으로만 봤었는데... 이렇게 생겼구나! 👍","author":"전병칠","note":"납축전지 구조","url":"https://www.youtube.com/watch?v=4pGfUy5kL9M"},"gC-b8gAE3VU":{"title":"#축전지, 자동차 배터리(Lead-Acid Battery) 내부구조 및 충,방전 화학반응 원리!","author":"카닷TV[자동차정비]","note":"납축전지 내부구조·화학반응","url":"https://www.youtube.com/watch?v=gC-b8gAE3VU"},"Vo5SgcfDKtk":{"title":"[전기기사] 단답암기신공_연축전지 고장 현상","author":"전기Lab","note":"연축전지 고장 현상","url":"https://www.youtube.com/watch?v=Vo5SgcfDKtk"},"Ntb0zDLrM9A":{"title":"(배터리 기초) 배터리의 동작원리를 낱낱이 파헤쳐 보자!!","author":"삼성SDI","note":"배터리 동작원리","url":"https://www.youtube.com/watch?v=Ntb0zDLrM9A"},"QiD_mgUc-hE":{"title":"(배터리 기초) 전기차 배터리, 셀은 뭐고 모듈은 뭐고 팩은 대체 뭐야?","author":"삼성SDI","note":"배터리 셀·모듈·팩","url":"https://www.youtube.com/watch?v=QiD_mgUc-hE"},"pdn9O5ML0TM":{"title":"배터리(축전지) 용량 측정 방법","author":"골든벨 TV","note":"축전지 용량 측정 방법","url":"https://www.youtube.com/watch?v=pdn9O5ML0TM"},"aDpYphQGcgY":{"title":"EBD-A20H Battery Capacity Tester / 배터리 방전 테스트 사용방법 / 방전기 /  진반장","author":"진반장","note":"배터리 방전 테스트 사용법","url":"https://www.youtube.com/watch?v=aDpYphQGcgY"},"Jhh9j_yZbVw":{"title":"축전지 자기방전 - 조성환 기술사","author":"대한전기학원","note":"축전지 자기방전","url":"https://www.youtube.com/watch?v=Jhh9j_yZbVw"},"kBd7GOr72bo":{"title":"밀폐형배터리(납축전지) 용량 및 전압 셋팅하기","author":"파워센터 캠핑전기 닷 컴","note":"밀폐형 납축전지 전압 설정","url":"https://www.youtube.com/watch?v=kBd7GOr72bo"},"VIWB9Aul0P0":{"title":"배터리 충전 전압, 제대로 알고 계신가요? 14.6V라는 숫자가 정말 중요한 의미를 가질까요?","author":"퀀텀캣&MD홍","note":"배터리 충전 전압","url":"https://www.youtube.com/watch?v=VIWB9Aul0P0"},"v5CPQQ2J238":{"title":"BATTERY 전압, 용량 측정 및 충전하는 방법 / 한방에 배우자","author":"엔진돌리는 남자 (Engine Guy)","note":"배터리 전압·용량 측정","url":"https://www.youtube.com/watch?v=v5CPQQ2J238"},"XdQyhN9EpQQ":{"title":"대대장배터리 셀전압계 인산철배터리 관리 필수품 ISDT BG8S 셀모니터 밸런스 작업 셀전압 체크","author":"대대장 배터리","note":"셀전압계 (ISDT BG8S)","url":"https://www.youtube.com/watch?v=XdQyhN9EpQQ"},"Y4rjKqzEMaI":{"title":"배터리 단자가 녹았다고!?시동이 안걸린다고!?","author":"메카닉수리남","note":"배터리 단자 부식","url":"https://www.youtube.com/watch?v=Y4rjKqzEMaI"},"OEJ1jrrjEWI":{"title":"배터리 단자 하얀가루 누액 청소및 완벽 예방방법 꿀팁","author":"홈스빠나","note":"단자 백화 청소·예방","url":"https://www.youtube.com/watch?v=OEJ1jrrjEWI"},"8h_kwTBbHUY":{"title":"[영상] 풍선처럼 부풀어 오른 스마트폰 배터리... 수명이 다해서?","author":"CBS노컷뉴스","note":"풍선처럼 부푼 배터리","url":"https://www.youtube.com/watch?v=8h_kwTBbHUY"},"ii7XOXnF9Fc":{"title":"아이폰8 배터리 팽창 사례 잇따라 / YTN 사이언스","author":"YTN 사이언스","note":"배터리 팽창 사례","url":"https://www.youtube.com/watch?v=ii7XOXnF9Fc"},"GI1yxL1Csp0":{"title":"#BMS , 배터리 성능보다 중요한 배터리 관리","author":"바나나파츠","note":"BMS와 배터리 관리","url":"https://www.youtube.com/watch?v=GI1yxL1Csp0"},"mj5VE4B_IBQ":{"title":"전기차·파워뱅크 유저 필독! BMS 전문가의 인산철(LFP) 배터리 최적 사용 가이드","author":"퀀텀캣&MD홍","note":"LFP 배터리 최적 사용 가이드","url":"https://www.youtube.com/watch?v=mj5VE4B_IBQ"},"nQXCGtaB-LQ":{"title":"배터리의 두뇌 'BMS', 소비자 불안 잠재울까? (2024.08.26/뉴스데스크/MBC)","author":"MBCNEWS","note":"배터리의 두뇌 BMS","url":"https://www.youtube.com/watch?v=nQXCGtaB-LQ"},"TNdowaZWtq0":{"title":"BMS 원리 완전정리: SOC 추정, 칼만 필터, 밸런싱, 기능안전까지 배터리 관리 시스템 강의","author":"세온이앤에스","note":"BMS 원리 (SOC·밸런싱)","url":"https://www.youtube.com/watch?v=TNdowaZWtq0"},"3txSLlIc5cY":{"title":"배터리 과용 검사에 고속 열화상을 사용하는 배터리 혁신 센터","author":"Teledyne FLIR APAC","note":"배터리 고속 열화상 검사","url":"https://www.youtube.com/watch?v=3txSLlIc5cY"},"4N5tekJPR4U":{"title":"배터리 내부저항 측정법의 진실","author":"배터리 박사","note":"배터리 내부저항 측정법","url":"https://www.youtube.com/watch?v=4N5tekJPR4U"},"lQZkTSBq-tE":{"title":"5편 ) 배터리 내부 저항 값 얼마나 유용할까? How useful is the battery internal resistance value??","author":"DIY world-능선아래","note":"배터리 내부저항의 유용성","url":"https://www.youtube.com/watch?v=lQZkTSBq-tE"},"hxu7NKOV7lI":{"title":"배터리 내부저항 측정방법","author":"종친배의 마구마구 기록집","note":"배터리 내부저항 측정방법","url":"https://www.youtube.com/watch?v=hxu7NKOV7lI"},"G2G91v2z4Ww":{"title":"[소느로] 배터리 내부저항 측정기ㅣ배터리 상태 순식간에 진단ㅣRC3563","author":"소느로 스튜디오","note":"배터리 내부저항 측정기 (RC3563)","url":"https://www.youtube.com/watch?v=G2G91v2z4Ww"},"KK4gHEA5FD0":{"title":"배터리(축전지) 전해액 비중 측정 방법","author":"골든벨 TV","note":"축전지 전해액 비중 측정","url":"https://www.youtube.com/watch?v=KK4gHEA5FD0"},"ICs9fUvBA94":{"title":"배터리 비중 측정하기 Battery Specific Gravity Test","author":"Tire Hyundai","note":"배터리 비중 측정","url":"https://www.youtube.com/watch?v=ICs9fUvBA94"},"n8LpJE9dufQ":{"title":"배터리비중 점검(자동차 정비기능사)","author":"권스타","note":"배터리 비중 점검","url":"https://www.youtube.com/watch?v=n8LpJE9dufQ"},"5MLsDnd6lBs":{"title":"4월 축전지 유지보수 및 안전 정비","author":"안심검수팀","note":"축전지 유지보수·안전 정비","url":"https://www.youtube.com/watch?v=5MLsDnd6lBs"},"tYYGUXvDHfY":{"title":"UPS배터리교체 현대파워시스템 HD-903","author":"글로벌배터리(주)베네텍","note":"UPS 배터리 교체 (HD-903)","url":"https://www.youtube.com/watch?v=tYYGUXvDHfY"},"FqcnqrFS86s":{"title":"충북 UPS 배터리 교체 #ups배터리 #산업용축전지 #유지보수 #정류기반배터리 #비상용배터리 #한국이차전지 #대진전지 #UPN600-2 #MSB #세방전지 #GSL600-2","author":"비에스테크","note":"충북 UPS 배터리 교체","url":"https://www.youtube.com/watch?v=FqcnqrFS86s"},"dLdD0zr8wuc":{"title":"공장 가동을 멈추지 않는 힘  UPS 산업용 배터리 설치 관리 가이드 | 밧데리몬스터","author":"밧데리몬스터","note":"UPS 산업용 배터리 설치·관리","url":"https://www.youtube.com/watch?v=dLdD0zr8wuc"},"q8NxODc81zk":{"title":"실패 없는 UPS 산업용 배터리 선택 체크리스트","author":"밧데리몬스터","note":"UPS 산업용 배터리 선택 체크리스트","url":"https://www.youtube.com/watch?v=q8NxODc81zk"},"d8riAH9IK4s":{"title":"절연저항측정의 올바른 방법","author":"전기알자","note":"절연저항 측정의 올바른 방법","url":"https://www.youtube.com/watch?v=d8riAH9IK4s"},"FW-9K4y3yqs":{"title":"절연저항계 측정방법, 절연저항이란, 측정시 주의사항","author":"GOOD 시설관리","note":"절연저항계 측정방법·주의사항","url":"https://www.youtube.com/watch?v=FW-9K4y3yqs"},"btYlGDfXTio":{"title":"[접지저항 3부] 접지저항 측정 방법 실무 | 이디라티비","author":"이디라 TV (EDR TV)","note":"[접지저항 3부] 접지저항 측정 방법 실무","url":"https://www.youtube.com/watch?v=btYlGDfXTio"},"V4yxw6UM-iY":{"title":"(전기안전관리) 정전작업 차단기 순서(저압 차단기 - 기중차단기ACB - 고압차단기 VCB)","author":"오빤전기쟁이","note":"정전작업 차단기 순서 (저압→ACB→VCB)","url":"https://www.youtube.com/watch?v=V4yxw6UM-iY"},"E99bi3xIIYk":{"title":"인버터 판넬 LOTO(잠금장치) 실시방법","author":"안전튜브[Safety Engineer]","note":"인버터 판넬 LOTO 실시방법","url":"https://www.youtube.com/watch?v=E99bi3xIIYk"},"jvVqJVCx2lc":{"title":"어느날 끝없이 반복되는 시간에 갇혀버렸다? - Lock-out, Tag-out 절차 바로알기","author":"안전보건공단","note":"LOTO(잠금·꼬리표) 절차 바로알기","url":"https://www.youtube.com/watch?v=jvVqJVCx2lc"},"t6KUHSM1Gi0":{"title":"[전기실무] 전기작업시 꼭 지켜야 할 안전수칙.","author":"전기기술인","note":"전기 작업 시 꼭 지켜야 할 안전수칙","url":"https://www.youtube.com/watch?v=t6KUHSM1Gi0"},"OYte9T_arsE":{"title":"오래된 고압 절연장화·절연장갑을 계속 써도 될까? | 이디라티비","author":"이디라 TV (EDR TV)","note":"오래된 절연장화·절연장갑 사용 가능 여부","url":"https://www.youtube.com/watch?v=OYte9T_arsE"},"OStoqFn9RMA":{"title":"[단독] “절연장갑 없이 주먹구구”…또 감전 사고, 일용직 중태 [제보K] / KBS  2025.11.26.","author":"KBS News","note":"절연장갑 없이 작업한 감전 사고 사례","url":"https://www.youtube.com/watch?v=OStoqFn9RMA"},"zppB5QcF33w":{"title":"열화상카메라사용하여 전기설비점검해보니 #전기기사 #열화상카메라 #직무고시","author":"이디라 TV (EDR TV)","note":"열화상카메라로 전기설비 점검","url":"https://www.youtube.com/watch?v=zppB5QcF33w"},"v5cNHh2kdRc":{"title":"전기안전관리자 현장실물  변전실 수배전반 열화상측정, 육안검사 등","author":"오빤전기쟁이","note":"변전실 수배전반 열화상 측정·육안검사","url":"https://www.youtube.com/watch?v=v5cNHh2kdRc"},"k6bt2F_WwLA":{"title":"전기주임 전기실 급배기휀(모터부분)","author":"전기안전관리자(전기과장)","note":"전기실 급배기휀(환기팬) 점검","url":"https://www.youtube.com/watch?v=k6bt2F_WwLA"},"Cx79ZzExb90":{"title":"#193 배터리 과충전시 폭발위험성/배터리가 배가불러오면 즉시 분리하세요","author":"대장간 Motorcycle ","note":"배터리 과충전 시 폭발 위험성","url":"https://www.youtube.com/watch?v=Cx79ZzExb90"},"JRPt95RFUZg":{"title":"순식간에 불길이...리튬배터리 과충전 시 '열폭주' / YTN","author":" YTN","note":"리튬배터리 과충전 시 열폭주","url":"https://www.youtube.com/watch?v=JRPt95RFUZg"},"g1wAj8GEKiM":{"title":"‘과충전·충격·노후화’…배터리 내부 합선 원인 / KBS  2025.03.15.","author":"KBS News","note":"과충전·충격·노후화 — 배터리 내부 합선 원인","url":"https://www.youtube.com/watch?v=g1wAj8GEKiM"},"5SRm_L5HNrI":{"title":"수배전반 정류기 교체 IGBT방식 (Insulated Gate Bipolar Transistor)Control 방식","author":"글로벌배터리(주)베네텍","note":"수배전반 정류기 교체 (IGBT 방식)","url":"https://www.youtube.com/watch?v=5SRm_L5HNrI"},"P06izrdk_LQ":{"title":"전기안전관리자 직무고시 점검 업무는 어떻게 할까? | 이디라티비","author":"이디라 TV (EDR TV)","note":"전기안전관리자 직무고시 점검 업무","url":"https://www.youtube.com/watch?v=P06izrdk_LQ"},"35hgucji9Qw":{"title":"직무고시 전기설비 자체점검 방법 | 이디라티비","author":"이디라 TV (EDR TV)","note":"직무고시 전기설비 자체점검 방법","url":"https://www.youtube.com/watch?v=35hgucji9Qw"},"Q8bf7GUvXQc":{"title":"전기안전관리 일지와 필요한 서류 | 이디라티비","author":"이디라 TV (EDR TV)","note":"전기안전관리 일지와 필요한 서류","url":"https://www.youtube.com/watch?v=Q8bf7GUvXQc"},"D7FsMLUtdjY":{"title":"(전기안전관리자) 정류기반 배터리 교체","author":"오빤전기쟁이","note":"정류기반 배터리 교체","url":"https://www.youtube.com/watch?v=D7FsMLUtdjY"}},"groups":[{"id":"overview","no":"01","title":"계통 이해·방식·용량","icon":"bolt","tagline":"UPS·정류기반·축전지 계통, 방식 구분, 명판·용량, 축전지 종류, 백업시간","desc":"점검을 시작하기 전에 내 사업장의 UPS 방식(이중변환·라인인터랙티브·오프라인)과 DC 전원 계통(정류기반 → DC 모선 → 부하 + 축전지)을 먼저 확정합니다. 계통을 모르면 어느 차단기를 먼저 열고, 배터리 백업시간이 얼마인지 판단할 수 없습니다.","items":[{"id":"ov-1","title":"UPS·정류기반·축전지 계통 구성과 단선결선도","lead":"상용전원 → 입력 차단기 → 정류기(컨버터) → DC 링크·축전지 → 인버터 → 출력 차단기 → 부하로 이어지는 UPS 계통과, 상용전원 → 정류기 → DC 모선 → 제어전원·계전기·비상조명 부하로 이어지는 정류기반 계통을 단선결선도로 한 줄로 따라갑니다.","how":["단선결선도(설계도면)를 펼쳐 ‘입력 → 정류기 → DC 링크(축전지) → 인버터 → 출력 → 부하’ 순서를 현장 표지와 하나씩 대조합니다.","UPS 캐비닛의 입력 차단기·출력 차단기·축전지(배터리) 차단기·수동 바이패스 스위치 위치와 명칭을 확인합니다.","축전지 뱅크의 셀 수(또는 12V 블록 수)와 DC 전압(예: 110V·220V·48V)을 확인하고 UPS·정류기반 명판의 DC 정격과 맞춥니다.","정류기반이 공급하는 DC 부하(차단기 조작전원·보호계전기·비상조명·통신·계측기)를 분전반 표지에서 확인합니다.","바이패스 경로(정적 바이패스·수동 바이패스)가 어느 차단기를 거쳐 부하로 연결되는지 도면에 표시해 둡니다."],"normal":["단선결선도·표지·차단기 명칭이 현장 설비와 모두 일치합니다.","UPS·정류기반·축전지의 DC 전압 정격(예: 110V·220V)이 서로 맞고, 축전지 셀 수가 정격 전압과 일치합니다.","입력·출력·배터리 차단기와 바이패스 스위치의 위치 표시가 실제 상태와 같습니다."],"abnormal":[{"s":"도면·표지가 현장과 다름","a":"설계도서·납품 자료로 확인한 뒤 표지를 최신으로 정비하고 담당자에게 보고합니다."},{"s":"차단기 명칭이 지워지거나 바뀜","a":"잘못 조작하면 부하 정전·역송전·단락으로 이어지므로 즉시 명칭을 복구합니다."}],"safety":["도면만으로는 활선 여부를 알 수 없습니다. 캐비닛 내부 확인·조작 전에는 반드시 정전·검전 여부를 확인합니다.","축전지는 항상 충전 상태(활선)입니다. 절연장갑·방호구 없이 축전지 단자와 DC 모선에 손을 대지 않습니다."],"videos":["mdTCyulPLf8","nbeg664dP_c","500AYpBt_sI"],"photo":"01-ups-overview","diagram":"ups-double-conversion-bypass"},{"id":"ov-2","title":"UPS 방식 구분 — 이중변환(온라인)·라인인터랙티브·오프라인","lead":"UPS는 전원 변환 방식에 따라 이중변환(온라인, VFI)·라인인터랙티브(VI)·오프라인(스탠바이, VFD)으로 나뉩니다. 방식에 따라 정전 시 전환 시간과 점검 항목이 달라집니다.","how":["UPS 명판·매뉴얼에서 방식(온라인 이중변환 / 라인인터랙티브 / 오프라인)과 정격(kVA·kW)을 확인합니다.","이중변환이면 AC → DC → AC로 항상 인버터를 거쳐 부하에 공급되는지 확인합니다(정전 시 전환 없음).","라인인터랙티브·오프라인이면 정전 시 인버터(배터리)로 전환되는 시간(수 ms)과 전환 시 부하 영향 여부를 확인합니다.","병렬 운전·병렬 이중화 구성(예: N+1)인지 확인하고 각 유닛의 부하 분담을 기록합니다.","의료·서버·통신 등 순단 불허 부하는 반드시 이중변환(온라인) UPS인지 확인합니다."],"normal":["UPS 방식이 부하의 요구(순단 불허·허용 전환 시간)에 맞게 선정되어 있습니다.","이중변환 UPS는 정상 시에도 인버터가 부하를 공급하고, 표시부에 ‘INVERTER / NORMAL’ 상태가 표시됩니다.","병렬 구성이면 유닛 간 부하 분담 편차가 제조사 허용 범위 안입니다."],"abnormal":[{"s":"순단 불허 부하에 오프라인·라인인터랙티브 UPS가 설치됨","a":"전환 시간·순단 영향을 담당자에게 보고하고 이중변환 UPS로 교체·이중화를 검토합니다."},{"s":"병렬 유닛 한 대에 부하가 쏠림","a":"병렬 통신선·동기 상태를 확인하고 제조사 점검을 의뢰합니다."}],"safety":["UPS 방식·정격 확인도 캐비닛 문을 여는 작업이므로 절연장갑·방호구를 갖추고 1인 작업을 피합니다.","병렬 UPS는 한 유닛만 끄면 다른 유닛에 부하가 쏠릴 수 있어 절차서·제조사 지침 없이 분리하지 않습니다."],"videos":["l6tbXYb2KY4","5lIDEaCsNZ0","wUh0f55UGgU"],"photo":"01-ups-overview"},{"id":"ov-3","title":"정류기반(DC 전원 설비)의 역할과 DC 부하","lead":"정류기반은 상용 교류를 직류(DC)로 바꿔 차단기 조작전원·보호계전기·비상조명·통신 설비에 공급하고, 동시에 축전지를 부동충전합니다. 정류기반이 멈추면 차단기가 열리지 않아 정전 복구 자체가 불가능해질 수 있습니다.","how":["정류기반이 공급하는 DC 전압(예: 110V·125V·48V)과 부하 목록(조작전원·계전기·비상조명·통신)을 도면에서 확인합니다.","정류기반 판넬의 직류 전압계·전류계 지시값과 축전지 충전 상태를 확인합니다.","부하 분기별 DC 차단기·퓨즈의 정격과 부하 명칭 표지를 대조합니다.","정류기반이 비상발전기·UPS와 어떻게 연결되는지(정전 시 발전기 투입 후 정류기 전원 유지)를 확인합니다.","정전 시나리오에서 조작전원·계전기 전원이 유지되는 시간(축전지 백업시간)을 확인합니다."],"normal":["정류기반 DC 전압이 부동충전 설정값(예: 110V 계통 122~126V 수준, 제조사 기준) 안에 있습니다.","축전지 충전전류가 부하전류에 맞게 흐르고, 정류기 출력 전류가 정격 이내입니다.","DC 분기 차단기·퓨즈의 표지와 실제 부하가 일치하고 예비 분기가 확보되어 있습니다."],"abnormal":[{"s":"정류기반 정지·DC 전압 저하","a":"축전지가 부하를 대신 공급하고 있는 상태이므로 즉시 원인(AC 입력·정류기 모듈·퓨즈)을 확인하고 담당자에게 보고합니다."},{"s":"DC 부하 과부하·분기 퓨즈 용단","a":"해당 분기 부하를 확인하고 동일 정격의 DC 전용 퓨즈로 교체합니다."}],"safety":["DC 모선은 비접지(떠 있는) 계통이 일반적이어서 한쪽 선만 만져도 감전·단락 위험이 있습니다. 절연공구와 절연장갑을 사용합니다.","정류기반 내부에는 AC 입력(상용전원)과 DC 출력이 함께 있습니다. 차단기를 끄기 전에 어느 전원이 남아 있는지 확인합니다."],"videos":["PfjFd6rOcHM","sXQdLQ1pcvE","vytO9yvB-FA"],"photo":"04-rectifier-panel"},{"id":"ov-4","title":"명판·정격·용량 확인 (UPS·정류기·축전지)","lead":"UPS 명판의 정격용량(kVA·kW)·역률·DC 전압, 정류기반 명판의 정격 전압·전류, 축전지 명판의 정격전압·용량(Ah)·제작년월을 읽어 도면·점검표와 맞춥니다.","how":["UPS 명판: 정격용량(kVA), 출력 역률(kW), 입력·출력 전압(380/220V), 주파수(60Hz), DC 전압(Vdc), 제작년월을 읽습니다.","정류기반 명판: 정격 입력(AC V·A), 정격 출력(DC V·A), 충전 방식(부동·균등), 최대 충전전류를 확인합니다.","축전지 명판: 정격전압(2V 셀 / 12V 블록), 정격용량(Ah, 예: 10시간율 C10), 형식(VRLA·플랜트é·LiFePO4), 제작년월·로트를 확인합니다.","축전지 제작년월로 사용 연수를 계산하고 설계수명(VRLA 소형 범용 3~5년·장수명형 10년급 별도, 산업용 납축전지 10~15년, 리튬이온 8~10년 — 제조사 기준)과 비교합니다.","명판 값을 점검표·도면에 적어 두고, 오염·훼손된 명판은 청소하거나 사진으로 남깁니다."],"normal":["명판 값이 도면·설계도서·점검표와 일치합니다.","UPS 부하율이 정격 대비 권장 범위(예: 80% 이하) 안입니다.","축전지 제작년월·로트가 기록되어 있고 설계수명 이내입니다."],"abnormal":[{"s":"명판과 도면 값이 다름","a":"납품 자료·시험 성적서로 확인하고 잘못된 표지를 정비합니다."},{"s":"축전지 사용 연수가 설계수명을 초과","a":"용량·내부저항 시험 결과와 함께 교체 계획을 수립합니다."}],"safety":["명판 확인도 충전부 근접 작업입니다. 캐비닛 문을 열 때는 절연장갑·방호구를 갖추고 1인 작업을 피합니다.","축전지 명판 확인 시 금속 시계·반지·펜을 단자에 떨어뜨리지 않도록 주의합니다(단락·화상 위험)."],"videos":["Oig0TQ7XteY","1K577Yz5FUs","q8NxODc81zk"],"photo":"04-rectifier-panel"},{"id":"ov-5","title":"축전지 종류 — VRLA(AGM·겔)·산업용 납축전지·리튬이온","lead":"축전지는 VRLA(AGM·겔, 밀폐형)·산업용 납축전지(액식, 관형·플랜트é)·리튬이온(LFP)으로 나뉩니다. 종류에 따라 점검 방법(비중계·액면 확인 가능 여부)과 수명·안전 대응이 달라집니다.","how":["축전지 외관·명판에서 VRLA(밀폐형), 액식 산업용 납축전지, 리튬이온(LiFePO4) 중 어느 형식인지 확인합니다.","VRLA는 전해액 보충·비중 측정을 하지 않고(밀폐형), 셀 전압·내부저항·외관 팽창을 중심으로 점검합니다.","액식 산업용 납축전지는 액면(상·하한선)과 비중계(완충 시 비중)를 측정하고 증류수 보충 이력을 관리합니다.","리튬이온 배터리랙은 BMS 표시(SOC·SOH·셀 전압·온도)와 알람 이력, 냉각·소화 설비를 확인합니다.","서로 다른 종류·제조사·사용 연수의 축전지를 같은 뱅크에 혼용하지 않았는지 확인합니다."],"normal":["축전지 형식·정격·제조일자가 뱅크 전체가 동일(또는 제조사 허용 범위)합니다.","VRLA는 외관 팽창·균열·누액이 없고, 액식은 액면이 상·하한선 사이이며, 리튬이온은 BMS 알람이 없습니다.","UPS·정류기반의 충전전압 설정이 해당 축전지 형식의 제조사 기준과 일치합니다."],"abnormal":[{"s":"VRLA에 비중계로 전해액을 확인하려 하거나 액식에 밀폐형 충전전압을 적용","a":"형식을 먼저 확정하고 제조사 매뉴얼의 충전전압·점검법을 적용합니다."},{"s":"제조일자·용량이 다른 축전지 혼용","a":"편차·조기 열화가 생기므로 동일 로트로 교체하는 계획을 세웁니다."}],"safety":["액식 축전지 전해액(묽은 황산)은 피부·눈에 닿으면 화상·실명 위험이 있습니다. 고무장갑·보안경·앞치마를 착용하고, 중화제(탄산수소나트륨)를 준비합니다.","리튬이온은 외부 충격·과충전·과열 시 열폭주 위험이 있습니다. 팽창·변색·발열이 보이면 접근하지 말고 담당자에게 보고합니다."],"videos":["4pGfUy5kL9M","gC-b8gAE3VU","GI1yxL1Csp0"],"photo":"05-vrla-battery-bank"},{"id":"ov-6","title":"UPS 부하율·백업(보상)시간 계산과 점검일지","lead":"UPS 부하율은 실제 부하(kW 또는 kVA) ÷ UPS 정격용량으로 계산하고, 백업시간은 축전지 용량(Ah)·DC 전압(V)·효율 ÷ 부하(W)로 어림합니다(단위 h). 계산 결과를 점검일지에 남겨 정전 대비를 확인합니다.","how":["UPS 출력의 상별 전류·역률을 읽어 부하(kVA·kW)를 구하고 정격용량과 비교해 부하율(%)을 계산합니다.","축전지 용량(Ah) × 시스템 DC 전압(V) × 효율(예: 0.85~0.9) ÷ (부하 kW × 1000)으로 백업시간(h)을 어림합니다. 예: 100Ah × 384V × 0.9 ÷ (10kW × 1000) ≈ 3.46h(이론치).","방전 종지전압(납축전지 셀당 1.6~1.75V 수준 — 방전 전류가 클수록 낮아짐, 제조사 기준)과 방전 전류를 확인해 제조사 정전력 방전표로 보정합니다.","부하 증설·축전지 노후(용량 80% 미만)가 있으면 실제 백업시간이 계산값보다 짧을 수 있으므로 보수적으로 판단합니다.","UPS LCD의 부하율·배터리 잔량·백업시간 표시를 일지에 기록하고, 수배전일지·점검일지에 특이사항을 남깁니다."],"normal":["UPS 부하율이 권장 범위(예: 80% 이하) 안에서 안정적으로 유지됩니다.","계산된 백업시간이 설계 목표(예: 10분·30분 이상)를 만족합니다.","일지에 부하율·백업시간·경보 유무가 매일 기록됩니다."],"abnormal":[{"s":"부하율 80% 초과 또는 급증","a":"부하 구성을 확인하고 부하 분산·증설·UPS 용량 검토를 담당자에게 보고합니다."},{"s":"백업시간이 설계 목표보다 짧음","a":"축전지 용량 시험·내부저항 측정으로 열화를 확인하고 교체를 검토합니다."}],"safety":["부하 측정·계산은 전기안전관리자 지휘 아래 실시하고, 배전반 내부 측정은 절연장갑·방호구를 착용합니다.","정전 대비 계산은 참고용이며, 실제 백업시간은 부하·온도·축전지 상태·제조사 특성에 따라 달라집니다(제조사 매뉴얼·시험 결과 우선)."],"videos":["H_4W0XnidBI","Z7gCIBnekDw","bxBZNx4h3x8"],"photo":"03-ups-lcd","diagram":"battery-outage-restore"}]},{"id":"ups","no":"02","title":"UPS 본체·인버터·바이패스","icon":"ups","tagline":"운전 상태·LCD, 입력부, 인버터 출력, 정적 바이패스, 수동 바이패스, 냉각팬·DC 링크","desc":"UPS 본체는 입력부·정류기·DC 링크·인버터·바이패스로 구성됩니다. 표시부와 경보, 입력·출력값, 바이패스 전환, 냉각 계통을 순서대로 확인하면 UPS가 ‘정말’ 부하를 지키고 있는지 판단할 수 있습니다.","items":[{"id":"up-1","title":"UPS 운전 상태·LCD 패널·경보 확인","lead":"UPS 표시부(LCD·LED)에서 운전 모드(인버터·바이패스·배터리), 입력·출력 전압·주파수, 부하율, 배터리 잔량, 알람 이력을 확인합니다.","how":["LCD·LED에서 현재 운전 모드(INVERTER 정상 / BYPASS / BATTERY / FAULT)와 초록·황색·적색 표시등 상태를 확인합니다.","LCD의 입력 전압·주파수, 출력 전압·주파수, 부하율(%), 배터리 잔량·DC 전압을 읽고 일지에 기록합니다.","경보(alarm)·주의(warning) 이력 메뉴를 열어 최근 알람 코드와 발생 시각을 확인합니다.","배터리 자동 시험 결과(정기 자가진단 PASS/FAIL)와 마지막 시험 시각을 확인합니다.","표시값이 실제 계측기(멀티미터·클램프) 값과 크게 다르면 계측 회로·전원을 확인합니다."],"normal":["운전 모드가 ‘인버터 정상’이고 경보·트립 표시가 없습니다.","입력·출력 전압·주파수가 정격(380/220V, 60Hz) 허용 범위 안이고 부하율이 권장 범위 안입니다.","배터리 자동 시험 결과가 정상(PASS)이며 배터리 잔량 100%를 유지합니다."],"abnormal":[{"s":"경보음·적색 램프 점등","a":"LCD의 알람 코드·메시지를 기록하고 매뉴얼의 원인·조치표에 따라 확인한 뒤 담당자에게 보고합니다."},{"s":"바이패스·배터리 모드 표시","a":"인버터 고장·과부하·정전 여부를 확인하고, 원인 해소 전까지 부하를 추가하지 않습니다."}],"safety":["알람을 끄기 위해 설정값을 임의로 바꾸거나 리셋 버튼을 반복 누르지 않습니다(원인 확인이 먼저).","LCD 메뉴 조작은 절연장갑을 착용한 상태에서 캐비닛 외부 버튼만 사용합니다."],"videos":["nbeg664dP_c","mdTCyulPLf8","7C4PZIDOZOE"],"photo":"03-ups-lcd"},{"id":"up-2","title":"입력부·정류기 입력 전압·주파수·입력 차단기","lead":"UPS 입력부(입력 차단기·필터·정류기 입력)의 전압·주파수·상 불평형과 입력 차단기 상태를 확인합니다. 입력 이상은 정류기·배터리 충전 부족으로 이어집니다.","how":["UPS 입력 차단기(또는 입력 전원용 MCCB)의 투입 상태·트립 표시를 확인합니다.","LCD 또는 입력측 계측기에서 3상 입력 전압(예: 380V 선간)·주파수(60Hz)와 허용 범위 이탈 여부를 확인합니다.","상별 입력 전류의 불평형과 정격 대비 과전류 여부를 확인합니다.","입력 측 전압 강하(케이블·단자 접속부 과열)와 입력 퓨즈(있는 경우) 상태를 확인합니다.","같은 모선의 다른 부하(대용량 전동기 기동 등)로 순간 전압 강하가 생기는지 확인합니다."],"normal":["입력 전압·주파수가 UPS 허용 입력 범위(예: 전압 ±15%, 주파수 ±5% — 제조사 기준) 안입니다.","입력 차단기가 투입 상태이고 트립·과열 흔적이 없습니다.","3상 입력 전류가 균형 잡혀 있고 정격 이내입니다."],"abnormal":[{"s":"입력 전압 저하·결상","a":"한전·변압기 측 전원 상태를 확인하고, 정류기 정지·배터리 소모 여부를 점검합니다."},{"s":"입력 차단기 트립","a":"단락·과부하·정류기 내부 고장 여부를 정전 상태에서 점검하고 원인 없이 재투입하지 않습니다."}],"safety":["입력 측은 고압·저압 활선부가 드러나 있습니다. 캐비닛 문을 열고 측정할 때는 절연장갑·방호구를 착용합니다.","입력 차단기를 열어도 바이패스·축전지 쪽 전원이 남아 있을 수 있으므로, 작업 전 모든 전원 경로를 확인합니다."],"videos":["i4Sa1MpEZgw","zz7uB4PGs-I","tEDr3fQwjbQ"],"photo":"02-ups-interior"},{"id":"up-3","title":"인버터 출력 전압·주파수·파형과 부하율","lead":"인버터 출력의 전압·주파수·파형(THD), 상별 부하 전류와 부하율을 확인합니다. 출력값이 정격을 벗어나거나 부하가 쏠리면 UPS 과부하·정지로 이어집니다.","how":["LCD 또는 출력측 계측기에서 출력 전압(220/380V)과 주파수(60Hz)를 읽어 정격·허용 편차 안인지 확인합니다.","출력부의 3상 전류(클램프미터)를 측정해 상별 불평형과 정격 대비 부하율을 계산합니다.","부하율이 80%를 넘으면 과부하 경보 이력과 부하 구성을 확인합니다.","인버터 출력 파형의 왜곡(THD) 또는 비선형 부하(SMPS·의료기기) 여부를 확인합니다.","출력 차단기 상태와 출력 단자·케이블 접속부 과열 흔적을 확인합니다."],"normal":["출력 전압·주파수가 정격과 허용 편차(예: 전압 ±1~2%, 주파수 ±0.1% — 제조사 기준) 안입니다.","3상 부하 전류 불평형이 허용 범위 안이고 부하율이 80% 이하입니다.","출력 차단기가 투입 상태이고 접속부 온도·변색이 없습니다."],"abnormal":[{"s":"부하율 80% 초과·과부하 경보","a":"부하를 분산·차단하고 UPS 정격·증설 필요성을 검토합니다."},{"s":"출력 전압·주파수 이상","a":"인버터 고장·바이패스 전환 여부를 확인하고 제조사 점검을 의뢰합니다."}],"safety":["출력 측 전류 측정은 절연장갑을 착용하고 클램프미터를 사용합니다(활선 직접 접촉 금지).","과부하 상태에서 바이패스·입력 차단기를 임의로 조작하지 않습니다."],"videos":["tlTYToKIy4k","nhTpS5BldLY","lldd3Iz9_HU"],"photo":"01-ups-overview"},{"id":"up-4","title":"정적(자동) 바이패스와 전환 조건","lead":"정적 바이패스는 인버터 고장·과부하·과열 때 부하를 상용전원으로 자동 전환하는 회로입니다. 전환 조건과 동기(동상) 여부, 전환 후 상태를 확인합니다.","how":["정적 바이패스(자동 바이패스) 회로의 위치(SCR·릴레이)와 동작 표시(LCD ‘BYPASS’)를 확인합니다.","LCD·이력에서 최근 바이패스 전환 기록(시각·원인: 과부하·과열·인버터 이상)을 확인합니다.","바이패스 전환 시 인버터 출력과 상용전원이 동기되어야 무순단 전환이 되므로, 동기 상태 표시·동기 실패 이력을 확인합니다.","비상발전기 운전 중에는 발전기 주파수·전압 변동으로 바이패스 동기가 어긋날 수 있으므로 동기 범위를 확인합니다.","정적 바이패스 동작 시험은 제조사 절차·정비 기간에 실시하고 결과를 기록합니다."],"normal":["정상 시 LCD에 ‘BYPASS’ 경보가 없고 인버터가 부하를 공급합니다.","바이패스 전환 이력이 없거나, 있었다면 원인이 해소되어 인버터로 복귀했습니다.","동기 상태가 정상이고 바이패스 전원 측 전압·주파수가 정상입니다."],"abnormal":[{"s":"바이패스 모드로 전환되어 유지됨","a":"인버터 고장·과부하·과열 원인을 확인하고 인버터 복귀 절차를 제조사 지침대로 실시합니다."},{"s":"바이패스 전환 시 부하가 순간 정지함","a":"동기 실패·바이패스 스위치 이상을 점검하고 제조사 점검을 의뢰합니다."}],"safety":["바이패스 상태에서는 부하가 상용전원에 직접 연결되어 서지·정전에 그대로 노출됩니다. 정전 대비를 강화합니다.","바이패스 회로에는 SCR·퓨즈 등 고장 시 단락 전류가 흐르는 부품이 있어 정전·방전 없이 만지지 않습니다."],"videos":["qOLbHH_Gezs","G5LB3NNSh_A","QA9xr6DDbas"],"photo":"13-bypass-switch"},{"id":"up-5","title":"수동(메인터넌스) 바이패스 절차와 인터록","lead":"UPS 정비·교체 때 부하를 끊지 않고 상용전원으로 돌리는 수동(메인터넌스) 바이패스 스위치의 조작 순서와 인터록을 확인합니다. 순서를 틀리면 순단 정전 또는 병렬 단락이 발생합니다.","how":["수동 바이패스 스위치(회전 선택형·차단기형)의 위치(정상/바이패스/오프)와 인터록(기계·전기 잠금) 상태를 확인합니다.","바이패스 투입 전 인버터가 정상 동기 운전 중인지 LCD에서 확인합니다.","절차(제조사 매뉴얼 우선): ① 인버터 정상 운전·출력 동기 확인 → ② 정적(자동) 바이패스로 절체(또는 동기 확인 후 수동 바이패스 투입) → ③ 수동(메인터넌스) 바이패스 스위치(MBS) 투입 → ④ 인버터·정류기 정지 → ⑤ 출력·배터리 차단기 개방 → ⑥ LOTO 잠금 후 작업, 순으로 실시합니다.","복귀는 역순: ① 작업 완료·공구 철수 → ② 배터리 충전·출력 차단기 투입 → ③ 인버터 기동·동기 확인 → ④ 바이패스 해제 → ⑤ 정상 운전 확인.","조작 후 LCD·계측기에서 부하 전압·주파수와 UPS 상태(인버터)를 확인하고 일지에 기록합니다."],"normal":["수동 바이패스 스위치가 정상(UPS 공급) 위치에 있고 인터록이 정상입니다.","바이패스 조작 시 부하 전압·주파수가 유지되고 순단이 없습니다.","조작 절차서가 캐비닛에 비치되어 있고 조작 이력이 기록됩니다."],"abnormal":[{"s":"바이패스 스위치 위치와 LCD 표시가 불일치","a":"즉시 조작을 멈추고 도면·제조사 매뉴얼로 위치를 확인합니다."},{"s":"인터록이 해제(무력화)되어 있음","a":"병렬 단락·순단 위험이 있으므로 원상 복구하고 담당자에게 보고합니다."}],"safety":["수동 바이패스 조작은 자격을 갖춘 전기안전관리자 지휘 아래 2인 1조(조작·감시)로 실시합니다.","부하가 상용전원에 직접 연결된 바이패스 상태에서는 UPS 보호가 없는 무보호 상태이므로 서지·정전에 취약합니다. 작업 시간을 최소화하고 부하 담당자에게 사전 통보합니다.","인터록을 무력화(우회)하지 않습니다."],"videos":["QGU5gEXRJXI","qOLbHH_Gezs","G5LB3NNSh_A"],"photo":"13-bypass-switch"},{"id":"up-6","title":"냉각팬·에어필터·내부 온도와 DC 링크 커패시터","lead":"UPS는 내부 발열이 큰 설비입니다. 냉각팬·에어필터·통풍구 막힘과 내부 온도, DC 링크 커패시터(전해 커패시터)의 경년 열화를 확인합니다.","how":["냉각팬 동작 소리·회전 여부와 ‘팬 고장(FAN FAIL)’ 경보 유무를 확인합니다.","에어필터(먼지 필터)의 막힘·오염 상태를 확인하고 청소·교체 주기를 지킵니다.","캐비닛 통풍구·배기구 주변 적치물과 실내 온도(권장 20~25℃ 수준)를 확인합니다.","LCD·내부 온도 표시와 과열 경보 이력을 확인합니다.","DC 링크 커패시터는 사용 연수(예: 7~10년, 제조사 기준)와 외관(부풀음·누액)을 확인하고 교체 계획을 세웁니다."],"normal":["냉각팬이 정상 회전하고 팬 고장 경보가 없습니다.","에어필터가 깨끗하고 통풍구가 열려 있으며 실내 온도가 권장 범위 안입니다.","내부 온도·DC 링크 전압이 정상이고 커패시터 외관 이상이 없습니다."],"abnormal":[{"s":"팬 고장 경보·과열","a":"부하를 줄이고 냉각팬·필터를 정비할 때까지 과열 추세를 감시합니다."},{"s":"커패시터 부풀음·누액·사용 연수 초과","a":"DC 링크 전압 리플 증가·인버터 정지 위험이 있으므로 제조사와 교체 일정을 협의합니다."}],"safety":["캐비닛 내부는 커패시터에 잔류전하가 남습니다. 전원 차단 후에도 방전 시간(예: 5~10분, 제조사 기준)을 두고 확인합니다.","회전 중인 팬에 손·공구를 넣지 않습니다."],"videos":["OYIDm2cXVqM","Flttx5a5C4Y","8kkaEzBItMI"],"photo":"12-cooling-fan-filter"}]},{"id":"rectifier","no":"03","title":"정류기반·DC 전원 계통","icon":"rectifier","tagline":"정류기반 구성, 부동충전·균등충전, 충전전류, DC 지락감시, DC 차단기·퓨즈","desc":"정류기반은 DC 부하에 전원을 공급하면서 축전지를 충전합니다. 부동충전 전압·충전전류·DC 지락 감시·DC 차단기/퓨즈를 바르게 확인해야 정전 때 차단기 조작과 계전기가 동작합니다.","items":[{"id":"rc-1","title":"정류기반 구성 — 정류기·DC 모선·분전반","lead":"정류기반은 AC 입력 → 정류기(충전기) → DC 모선 → DC 부하 분기 + 축전지로 구성됩니다. 각 부분의 명칭·위치·차단기를 확인합니다.","how":["정류기반 판넬의 구성(AC 입력 차단기·정류기 모듈·DC 전압계/전류계·DC 모선·분기 차단기·축전지 차단기)을 확인합니다.","정류기 모듈(다이오드·사이리스터·IGBT 방식)의 동작 표시·고장 램프를 확인합니다.","DC 모선의 전압계 지시값과 축전지 단자 전압이 일치하는지 확인합니다.","분기별 DC 차단기·퓨즈의 부하 명칭 표지와 실제 부하(제어전원·계전기·비상조명·통신)를 대조합니다.","축전지 연결 차단기·퓨즈의 상태와 접속부 과열 흔적을 확인합니다."],"normal":["정류기 모듈이 정상 동작하고 고장 램프가 없습니다.","DC 전압계·전류계 지시값이 정상 범위이고 축전지 전압과 일치합니다.","분기 차단기·퓨즈에 과열·트립·용단 표시가 없고 표지가 실제 부하와 일치합니다."],"abnormal":[{"s":"정류기 고장 램프·출력 저하","a":"정류기 모듈·입력 전원·퓨즈를 점검하고 예비 모듈로 전환하거나 제조사 점검을 의뢰합니다."},{"s":"DC 전압이 설정값과 다름","a":"부동충전 설정값·온도 보상·전압계 정확도를 확인합니다."}],"safety":["정류기반 내부에는 AC 입력과 DC 출력이 함께 있어 두 전원 모두를 확인해야 합니다.","DC 모선은 비접지 계통이어서 지락이 있어도 운전이 계속됩니다. 절연감시 경보를 방치하지 않습니다."],"videos":["N4DCEMk9IMc","gOK2XhbeACE","jsO2VYT5Qvk"],"photo":"04-rectifier-panel"},{"id":"rc-2","title":"부동충전(플로트) 전압 설정과 온도 보상","lead":"부동충전은 축전지를 항상 만충 상태로 유지하면서 자기방전을 보충하는 충전 방식입니다. 셀당 부동충전 전압(VRLA 2.25~2.30V/셀 수준, 12V 블록 13.5~13.8V)과 온도 보상을 확인합니다.","how":["정류기반의 부동충전 설정값(예: 12V 블록 13.5~13.8V, 2V 셀 2.23~2.30V)을 축전지 제조사 기준과 대조합니다.","DC 전압계의 실제 전압이 설정값과 일치하는지 확인합니다(축전지 단자에서 직접 측정).","온도 보상 기능(예: 25℃ 기준 ±3mV/℃/셀 — VRLA 제조사 기준)의 설정 여부와 온도 센서 위치를 확인합니다.","축전지실 온도가 25℃에서 크게 벗어나면 보상 전압이 적용되는지 확인합니다.","전압계·전류계의 지시 정확도(교정·고장)를 확인합니다."],"normal":["부동충전 전압이 제조사 권장 범위 안이고 셀·블록 간 편차가 작습니다.","온도 보상 기능이 설정되어 있고 축전지실 온도가 관리 범위(20~25℃) 안입니다.","축전지가 과충전(가스 발생·발열)이나 충전 부족 징후 없이 유지됩니다."],"abnormal":[{"s":"부동충전 전압이 낮아 충전 부족","a":"설정값·전압계 오차·정류기 출력을 확인하고 제조사 기준으로 조정합니다."},{"s":"전압이 높아 과충전(VRLA 팽창·발열)","a":"설정값을 낮추고 온도 보상·정류기 고장 여부를 확인합니다."}],"safety":["충전전압·전류 설정 변경은 전기안전관리자 승인 아래 실시하고 변경 이력을 기록합니다.","축전지 단자 전압 측정 시 절연장갑과 절연 테스트 리드를 사용하고, 리드가 다른 단자에 닿지 않게 합니다."],"videos":["G2b8z3iylgg","vsw7MswWtD0","KDGR67aCBZY"],"photo":"04-rectifier-panel"},{"id":"rc-3","title":"균등충전(이퀄라이징) 전압·실시 조건과 밀폐형 제한","lead":"균등충전은 방전 후 셀 전압·비중 편차를 줄이기 위해 일정 시간 부동충전보다 높은 전압(예: 2.33~2.40V/셀)으로 충전하는 방식입니다. VRLA(밀폐형)는 가스·발열 제한이 있어 제조사 허용 범위를 지킵니다.","how":["정류기반의 충전 모드(부동/균등 자동 또는 수동)와 현재 모드 표시를 확인합니다.","균등충전 실시 조건(방전 시험 후, 셀 편차 클 때, 장기 정전 후)과 실시 시간(예: 수~수십 시간, 제조사 기준)을 확인합니다.","균등충전 전압·전류가 축전지 형식(액식·VRLA·리튬이온)의 제조사 한도 안인지 확인합니다.","균등충전 중 축전지 온도·가스 발생·액면·발열을 확인하고, 종료 후 부동충전으로 자동 복귀하는지 확인합니다.","균등충전 이력(일시·기간·전압)을 일지에 기록합니다."],"normal":["균등충전이 필요한 시점에만 자동·수동으로 실시되고 종료 후 부동충전으로 복귀합니다.","균등충전 전압·전류가 제조사 기준 안이고 축전지 온도가 정상입니다.","VRLA·리튬이온은 제조사가 허용한 범위에서만 균등충전이 적용됩니다."],"abnormal":[{"s":"균등충전이 해제되지 않고 계속됨","a":"과충전·팽창·건조 위험이 있으므로 모드 전환 스위치·타이머를 확인하고 부동으로 복귀시킵니다."},{"s":"밀폐형(VRLA)에 액식용 균등전압 적용","a":"제조사 허용 범위로 낮추고 과충전 여부를 확인합니다."}],"safety":["균등충전 중에는 가스(수소) 발생이 늘어나므로 축전지실 환기를 확인하고 화기·스파크를 금지합니다.","축전지 온도가 급상승하면 충전을 중지하고 담당자에게 보고합니다."],"videos":["VlG8IKFe8dg","c_MWmMbugEk","3EwzbjXNYbM"],"photo":"04-rectifier-panel"},{"id":"rc-4","title":"정류기 출력 전류·충전전류 제한·전류계 확인","lead":"정류기 출력 전류는 부하전류와 축전지 충전전류의 합입니다. 충전전류 제한값과 전류계 지시값, 과도 충전 방지 기능을 확인합니다.","how":["정류기반 DC 전류계 지시값을 읽고 부하전류와 충전전류를 구분해 기록합니다.","충전전류 제한 설정(예: C10 용량의 0.1~0.2C 수준, 제조사 기준)과 실제 충전전류를 비교합니다.","방전 후 복귀 시 충전전류가 제한값 안에서 서서히 줄어드는지 확인합니다.","정류기 정격 출력 전류에 여유가 있는지(부하 + 최대 충전전류) 확인합니다.","전류계·션트 전환·표시값이 실제 클램프미터 측정값과 일치하는지 확인합니다."],"normal":["충전전류가 제한값 안에서 안정되고 부동 상태에서 전류가 작아집니다.","정류기 출력 전류가 정격 이내이고 전류계 지시값이 실제 측정값과 일치합니다.","방전 후 재충전이 정상적으로 이루어집니다."],"abnormal":[{"s":"충전전류 과대·정류기 과부하","a":"축전지 단락·내부 단락·제한 설정 이상을 확인하고 담당자에게 보고합니다."},{"s":"충전전류가 거의 흐르지 않음","a":"정류기 고장·축전지 개방·퓨즈 용단 여부를 확인합니다."}],"safety":["DC 전류 측정은 클램프미터(직류 대응) 또는 판넬 계기를 사용하고, DC 회로를 개방하지 않습니다.","축전지 단락을 막기 위해 공구에 절연 테이프를 감고 금속 장신구를 제거합니다."],"videos":["QysTdUFYsLs","IpoDHWVbkmQ","GrY1ye5GWTo"],"photo":"04-rectifier-panel"},{"id":"rc-5","title":"DC 모선 전압·지락(절연) 감시 — IMD·지락계전기","lead":"비접지 DC 계통은 지락이 있어도 부하가 계속 동작하므로, 절연감시장치(IMD)·지락계전기로 대지 절연을 감시합니다. 대지 전압 불평형과 지락 경보를 확인합니다.","how":["정류기반의 절연감시장치(IMD)·지락계전기 표시와 경보 유무를 확인합니다.","DC 모선의 + 대지 전압과 − 대지 전압을 측정해 대칭(정상)인지 편차(지락 의심)가 있는지 확인합니다. 대칭이어도 양극이 동시에 절연저하되는 경우가 있으므로 IMD 표시·절연저항 측정과 함께 판단합니다.","지락 경보가 있으면 분기 차단기를 순차적으로 열어 지락 분기를 찾습니다(절차·부하 영향 사전 확인).","지락 부위의 케이블 손상·습기·오염·접촉부 노출 여부를 확인합니다.","지락 경보 시험(모의 저항 투입) 기능이 있으면 정기적으로 시험합니다."],"normal":["절연감시장치·지락계전기 경보가 없고 절연저항이 기준 이상입니다.","DC +·− 대지 전압이 대칭으로 측정됩니다.","지락 경보 이력이 없거나, 있었다면 원인 제거 후 해제되었습니다."],"abnormal":[{"s":"DC 지락 경보","a":"지락된 분기를 찾아 격리하고 절연을 복구한 뒤 경보를 해제합니다."},{"s":"대지 전압 한쪽만 0V·비정상","a":"지락 또는 절연감시장치 고장을 의심하고 확인합니다."}],"safety":["DC 계통 지락 탐색 중 다른 선을 만지면 단락·감전 위험이 있으므로 절연장갑·절연공구를 사용합니다.","중요 부하(제어전원·계전기) 분기는 담당자와 협의 없이 차단하지 않습니다."],"videos":["2DYyCa3iKNQ","Ci7RXF6Wu1g","UWed_GxG1PA"],"photo":"11-dc-breaker-fuse"},{"id":"rc-6","title":"DC 차단기·DC 퓨즈·DC 분전반 점검","lead":"DC 회로는 AC와 달리 아크가 잘 꺼지지 않으므로 반드시 DC 전용 정격의 차단기·퓨즈를 사용합니다. 정격·극성·용단 표시·예비품을 확인합니다.","how":["DC 분전반의 차단기·퓨즈가 DC 전용 정격(전압·전류)인지 명판에서 확인합니다(AC용 MCCB 사용 금지).","차단기 극성(+·−) 연결과 배선이 도면과 일치하는지 확인합니다(극성 지정 제품은 결선 방향 준수).","퓨즈 용단 표시(표시 창·표시 핀)와 차단기 트립 표시를 확인합니다.","차단기·퓨즈 접속부의 변색·과열·단자 이완 여부를 확인합니다.","동일 정격의 예비 퓨즈·차단기를 비치하고 교체 이력을 기록합니다."],"normal":["모든 DC 차단기·퓨즈가 DC 전용 정격이고 정상 투입·용단 없음 상태입니다.","접속부에 과열·변색·느슨함이 없습니다.","예비 퓨즈·차단기가 정격별로 준비되어 있습니다."],"abnormal":[{"s":"퓨즈 용단·차단기 트립","a":"부하 측 단락·과부하 원인을 확인한 뒤 동일 정격의 DC 전용 퓨즈로 교체합니다."},{"s":"AC용 차단기를 DC에 사용","a":"아크 소호 능력 부족으로 화재·폭발 위험이 있어 DC 전용으로 교체합니다."}],"safety":["DC는 AC보다 아크가 길게 유지되어 화상·화재 위험이 큽니다. 차단기 조작 시 절연장갑·방호구를 착용합니다.","용단된 퓨즈는 반드시 전원을 차단한 뒤 교체하고, 임의로 굵은 퓨즈·구리선으로 대체하지 않습니다."],"videos":["uYwlKL4vR2Y","vAvwEw8lIR4","LY0NBwCU-cY"],"photo":"11-dc-breaker-fuse"}]},{"id":"battery","no":"04","title":"축전지 뱅크·셀 점검","icon":"battery","tagline":"뱅크 구성, 셀 전압, 액면·비중, 내부저항, 단자 부식, 팽창·누액, 리튬이온·BMS","desc":"UPS·정류기반의 마지막 보루는 축전지입니다. 셀(블록) 전압 편차, 내부저항, 단자 접촉 상태, 외관 팽창·누액을 주기적으로 기록해 열화 추세를 잡아야 정전 때 백업시간이 버텨 줍니다.","items":[{"id":"bt-1","title":"축전지 뱅크 구성·직렬 연결·케이블 확인","lead":"축전지 뱅크는 셀(또는 12V 블록)을 직렬로 연결해 UPS·정류기반의 DC 전압(예: 110V·220V·48V)을 만듭니다. 셀 수·연결 순서·케이블 굵기와 접속 상태를 확인합니다.","how":["뱅크의 셀(블록) 수와 정격 전압을 확인합니다(예: 12V 블록 9~10개로 110V 계통, 18~20개로 220V 계통 — 실제는 부동전압 포함 제조사 설계 기준).","직렬 연결 순서(1번 셀 +극 → 2번 셀 −극 …)와 전체 뱅크의 +·− 단자 위치를 확인합니다.","연결 케이블·부스바의 굵기, 단자 연결 상태, 케이블 피복 손상·변색을 확인합니다.","각 셀에 번호 스티커가 붙어 있고 점검표 번호와 일치하는지 확인합니다.","병렬 스트링 구성이면 스트링 간 전압·전류 분담과 케이블 길이가 균등한지 확인합니다."],"normal":["셀 수·정격전압이 UPS·정류기반 DC 정격과 일치하고 번호 표기가 있습니다.","연결 케이블·부스바에 변색·과열·피복 손상이 없고 단자가 단단히 조여져 있습니다.","병렬 스트링이 있으면 스트링 간 전압·전류가 균형 잡혀 있습니다."],"abnormal":[{"s":"셀 번호 누락·뱅크 전압 이상","a":"셀 수와 연결 순서를 도면과 대조하고 잘못된 연결을 확인합니다."},{"s":"케이블 변색·단자 발열","a":"접촉 불량·과전류 여부를 확인하고 정전 후 단자 조임·케이블 교체를 실시합니다."}],"safety":["축전지 뱅크는 항상 충전 상태이며 뱅크 전체 전압이 수백 V에 이릅니다. 절연공구·절연장갑 없이 만지지 않습니다.","금속 공구·시계·반지가 인접 셀 단자에 동시에 닿으면 단락·아크 화상이 발생합니다. 공구에 절연 테이프를 감습니다."],"videos":["QiD_mgUc-hE","Ntb0zDLrM9A","pO_KoiFn_V0"],"photo":"05-vrla-battery-bank"},{"id":"bt-2","title":"셀(블록) 전압 측정과 편차 확인","lead":"부동충전 상태에서 각 셀(12V 블록)의 전압을 측정해 뱅크 평균과 비교합니다. 편차가 크면 과충전·충전부족·내부 단락·열화의 신호입니다.","how":["부동충전 상태에서 멀티미터(DC 전압)로 각 셀(블록)의 +·− 단자 전압을 측정해 기록합니다.","블록 전압을 뱅크 평균과 비교해 편차를 계산합니다(예: 12V 블록 편차 ±0.2V, 2V 셀 ±0.05V 수준 — 제조사 기준).","전압이 낮은 셀은 충전 부족·내부 단락·열화 여부를, 높은 셀은 과충전·비중 이상 여부를 확인합니다.","방전 시험 중에는 셀 전압을 주기적으로 측정해 종지전압(예: 1.6~1.75V/셀, 제조사 기준) 도달 여부를 확인합니다.","측정값을 일지에 남겨 회차별 추세를 비교합니다."],"normal":["셀(블록) 전압이 부동충전 전압 범위 안이고 셀 간 편차가 제조사 허용 범위 안입니다.","방전 시 모든 셀이 비슷한 속도로 전압이 내려갑니다.","회차별 셀 전압 추세에 뚜렷한 하락 셀이 없습니다."],"abnormal":[{"s":"특정 셀만 전압이 낮음","a":"균등충전 후 재측정하고, 계속 낮으면 내부저항·용량 확인 후 교체를 검토합니다."},{"s":"셀 전압 편차가 기준 초과","a":"균등충전·밸런싱을 실시하고 축전지 제조사 기준으로 열화 여부를 판정합니다."}],"safety":["측정 리드가 인접 단자에 닿지 않게 하고, 절연장갑을 착용 후 측정합니다.","방전 시험 중에는 셀 단자 발열·액면 저하를 함께 감시합니다."],"videos":["v5CPQQ2J238","XdQyhN9EpQQ","kBd7GOr72bo"],"photo":"15-cell-voltage"},{"id":"bt-3","title":"액면·비중 측정 (액식 산업용 납축전지)","lead":"액식 산업용 납축전지(투명 용기·관형·플랜트é)는 전해액 액면이 상·하한선 사이인지, 완충 시 비중이 제조사 기준 안인지 확인합니다. VRLA(밀폐형)는 비중 측정을 하지 않습니다.","how":["액면이 상한선과 하한선 사이에 있는지 확인하고, 낮으면 증류수만 보충합니다(황산·전해액 임의 보충 금지).","비중계(유리·광학식)로 각 셀의 전해액 비중을 측정합니다. 완충 시 비중은 셀 형식·명판·제조사 기준값(온도 보정)과 비교합니다(예: 거치형 OPzS 계열은 1.24 안팎 — 형식별로 다르므로 명판·제조사 기준 우선).","비중 차이가 큰 셀은 충전 상태·내부 단락·열화 여부를 확인합니다.","전해액 오염·탁도·이물, 용기 균열·누액 흔적을 확인합니다.","측정값·보충량·보충일을 일지에 기록합니다."],"normal":["액면이 상·하한선 사이에 있고 전해액 색이 맑습니다.","각 셀 비중이 제조사 완충 기준 안이고 셀 간 차이가 작습니다.","용기 균열·누액·오염이 없습니다."],"abnormal":[{"s":"액면이 하한선 아래","a":"증류수만 보충하고 부족 원인(과충전·누액·증발)을 확인합니다."},{"s":"비중이 낮거나 셀 간 차이 큼","a":"균등충전 후 재측정하고 내부 단락·열화 여부를 확인합니다."}],"safety":["전해액은 묽은 황산으로 화상·실명 위험이 있습니다. 고무장갑·보안경·앞치마를 착용하고, 눈·피부에 닿으면 다량의 물로 씻고 의료 도움을 받습니다.","중화제(탄산수소나트륨)를 준비하고, 충전 직후에는 가스가 남아 있을 수 있으므로 화기·스파크를 금지합니다."],"videos":["KK4gHEA5FD0","ICs9fUvBA94","n8LpJE9dufQ"],"photo":"08-hydrometer-electrolyte"},{"id":"bt-4","title":"내부저항 측정과 열화 판정","lead":"배터리 내부저항은 용량 저하·열화를 조기에 보여 주는 지표입니다. 전용 배터리 테스터로 셀(블록) 내부저항을 측정해 초기값·이전 측정값과 비교합니다.","how":["배터리 내부저항 테스터(4단자 클램프식)로 각 셀(블록)의 내부저항(mΩ)을 측정합니다.","첫 측정 시 기준값(baseline)을 기록하고 이후 회차별 추세를 비교합니다.","초기값 대비 20~30% 상승부터 주의(추세 확인) 단계로 보고, 1.5~2배 증가 또는 다른 셀 대비 큰 편차(예: +30~50% 이상 — 제조사·기준서 확인)는 열화 의심으로 봅니다.","내부저항이 높은 셀은 셀 전압·비중·용량 시험 결과와 함께 종합 판정합니다.","측정 시 단자 접촉을 확실히 하고, 같은 온도·충전 상태에서 측정해 비교합니다."],"normal":["모든 셀의 내부저항이 기준값 범위 안이고 셀 간 편차가 작습니다.","이전 측정값 대비 뚜렷한 증가가 없습니다.","내부저항 추세가 안정적입니다."],"abnormal":[{"s":"특정 셀 내부저항이 크게 증가","a":"용량 시험·셀 전압과 함께 열화로 판정하고 교체 계획을 세웁니다."},{"s":"전체 셀 내부저항이 전반적으로 상승","a":"수명 도래·사용 연수·온도 이력을 확인하고 뱅크 전체 교체를 검토합니다."}],"safety":["측정 중 테스터 클램프가 다른 단자에 닿지 않도록 주의하고, 절연장갑을 착용합니다.","내부저항 측정은 충전 상태에서 실시하며, 방전 직후·온도가 크게 다른 상태에서는 비교하지 않습니다."],"videos":["4N5tekJPR4U","hxu7NKOV7lI","G2G91v2z4Ww"],"photo":"09-battery-ir-tester"},{"id":"bt-5","title":"단자·접속부 부식·열화·접촉저항 점검","lead":"배터리 단자·접속부의 백반(하얀 가루)·녹·변색은 접촉 불량과 발열, 단자 전압 강하의 원인입니다. 접속부 청소·조임과 열화상 점검을 함께 합니다.","how":["단자·부스바 연결부의 백반·녹·변색·부식 흔적을 눈으로 확인합니다.","단자 볼트의 조임 상태(규정 토크)와 케이블 단자 흠집·느슨함을 확인합니다.","열화상 카메라로 단자·접속부 온도를 촬영해 다른 상·셀과 비교합니다.","부식은 베이킹소다(탄산수소나트륨) 수용액으로 중화·청소하고, 건조 후 보호 그리스(제조사 허용)를 바릅니다.","청소·조임 후 셀 전압·접촉저항(또는 전압 강하)을 다시 측정해 개선 여부를 확인합니다."],"normal":["단자·접속부에 백반·녹·변색이 없고 볼트가 규정 토크로 조여져 있습니다.","열화상에서 다른 셀 대비 유난히 뜨거운 접속부가 없습니다.","단자 전압 강하·접촉저항이 작고 균일합니다."],"abnormal":[{"s":"단자 백반·부식","a":"전원 차단 후 청소·중화하고, 부식 원인(가스·습기·세척)을 제거합니다."},{"s":"접속부 과열·변색","a":"접촉 불량·토크 부족·케이블 굵기 부족을 확인하고 정전 후 조임·교체합니다."}],"safety":["단자 청소 중 금속 브러시·공구가 인접 단자에 닿지 않게 합니다(단락 위험).","청소 용액·물이 다른 단자·기기에 들어가지 않게 하고, 작업 후 완전히 건조합니다."],"videos":["Y4rjKqzEMaI","OEJ1jrrjEWI","lQZkTSBq-tE"],"photo":"14-terminal-corrosion"},{"id":"bt-6","title":"외관 점검 — 팽창·균열·누액·발열·변색","lead":"축전지 외형의 팽창(swelling)·균열·누액·발열·변색은 내부 가스·과충전·열화·열폭주의 신호입니다. 매일 눈으로 확인하는 첫 점검입니다.","how":["각 셀(블록)의 외형이 부풀거나(팽창), 찌그러지거나, 균열이 없는지 확인합니다.","용기 밑·단자 주변의 누액·적갈색 흔적, 흰 가루, 탄 냄새를 확인합니다.","셀 표면·케이스의 변색·발열(손으로 만지지 않고 열화상·복사열로 확인)을 확인합니다.","VRLA 밸브(안전밸브) 주변의 누액·변색과 리튬이온 모듈의 부풀음·변색을 확인합니다.","이상 셀은 번호·사진을 기록하고 즉시 담당자에게 보고합니다."],"normal":["모든 셀·모듈의 외형이 정상이고 팽창·균열·누액·발열이 없습니다.","단자 주변에 백반·녹·탄 흔적이 없습니다.","이상 냄새·연기·온도 상승이 없습니다."],"abnormal":[{"s":"VRLA·리튬이온 팽창","a":"과충전·열화·내부 단락 신호이므로 즉시 충전을 중지하고 격리·교체를 의뢰합니다."},{"s":"누액·발열·탄 냄새","a":"접근하지 말고 전원·충전을 차단한 뒤 담당자·제조사에 보고합니다(화재·화상 위험)."}],"safety":["팽창·발열 중인 리튬이온 배터리는 열폭주 위험이 있으므로 만지거나 이동하지 말고, 주변 가연물을 치우고 담당자에게 보고합니다.","액식 축전지 누액은 황산이므로 고무장갑·보안경을 착용하고 중화제로 처리합니다."],"videos":["8h_kwTBbHUY","ii7XOXnF9Fc","Vo5SgcfDKtk"],"photo":"05-vrla-battery-bank"},{"id":"bt-7","title":"리튬이온 배터리랙·BMS 상태 점검","lead":"리튬이온(LiFePO4) 배터리랙은 BMS(Battery Management System)가 셀 전압·온도·SOC·SOH와 이상을 감시합니다. BMS 표시·알람·밸런싱과 냉각·소화 설비를 확인합니다.","how":["BMS 표시 또는 상위 모니터에서 SOC(충전 상태)·SOH(건강 상태)·총 전압·전류를 확인합니다.","셀 전압 최대·최소 편차와 셀 온도를 확인하고 알람 이력을 점검합니다.","BMS 통신·경보(과전압·저전압·과온·저온·절연·통신 이상) 유무를 확인합니다.","배터리랙의 냉각(팬·에어컨)과 소화 설비(가스·스프링클러), 환기 상태를 확인합니다.","BMS 펌웨어·이력 백업과 제조사 정기 점검 일정을 확인합니다."],"normal":["SOC·SOH가 정상이고 BMS 알람이 없습니다.","셀 전압 편차·온도가 제조사 기준 안이고 냉각이 정상 동작합니다.","소화·환기 설비가 정상이고 통신·로그에 이상이 없습니다."],"abnormal":[{"s":"BMS 과온·전압 이상 알람","a":"부하·충전을 중지하고 원인 셀·모듈을 확인한 뒤 제조사에 보고합니다."},{"s":"SOH 급감·셀 편차 확대","a":"모듈 교체·밸런싱·정밀 진단을 의뢰합니다."}],"safety":["리튬이온 배터리 화재는 열폭주·재발화 위험이 있으므로 현장 점검자는 접근·해체하지 말고 대피·경보(119)·가능하면 원격 차단 후 소방에 맡깁니다(리튬이온 화재는 다량의 물 냉각이 일반적 — 제조사·소방 지침 확인).","BMS 설정 변경은 제조사 승인 없이 하지 않습니다."],"videos":["TNdowaZWtq0","nQXCGtaB-LQ","mj5VE4B_IBQ"],"photo":"07-li-ion-rack"}]},{"id":"measure","no":"05","title":"측정·진단·안전","icon":"gauge","tagline":"열화상, 절연저항·접지, 방전(용량)시험, 축전지실 환경, 보호구, 정전·바이패스·LOTO","desc":"축전지·UPS의 상태는 눈으로만 판단하기 어렵습니다. 열화상·절연저항·용량 시험 같은 측정으로 확인하고, 축전지실 환경과 보호구·정전 절차를 지켜야 안전하게 점검할 수 있습니다.","items":[{"id":"ms-1","title":"열화상 점검 — 단자·접속부·퓨즈의 과열 찾기","lead":"열화상 카메라로 배터리 단자·접속부·DC 차단기·퓨즈·케이블을 촬영해 다른 상·셀보다 뜨거운 부위를 찾습니다. 접촉 불량과 과부하를 비파괴로 조기에 발견합니다.","how":["같은 부하·같은 조건에서 배터리 단자·부스바·DC 차단기·퓨즈·케이블을 촬영합니다.","3상(또는 셀 간) 온도를 비교해 유난히 뜨거운 부위(예: 주변 대비 수 K~수십 K 높음)를 표시합니다.","과열 부위의 온도·위치·사진을 기록하고 부하 상태를 함께 적습니다.","과열 원인(단자 조임 불량·접촉면 산화·케이블 굵기 부족·과부하)을 확인합니다.","정전 후 접촉부 조임·청소·교체를 실시하고 재촬영으로 개선을 확인합니다."],"normal":["단자·접속부·퓨즈 간 온도 차이가 작고 주변 대비 과열 부위가 없습니다.","이전 촬영 대비 온도 상승 추세가 없습니다.","열화상 기록(일시·위치·온도)이 보관되어 있습니다."],"abnormal":[{"s":"특정 단자만 고온","a":"접촉 불량·조임 부족으로 보고 정전 후 조임·청소·교체합니다."},{"s":"퓨즈·차단기·케이블 과열","a":"과부하·정격 부족·접속 불량을 확인하고 부하 조정·부품 교체를 검토합니다."}],"safety":["열화상 촬영은 캐비닛 문을 연 상태에서 문 밖에서 실시하고, 충전부에 손·카메라를 가까이 대지 않습니다.","과열 부위를 손으로 만져 확인하지 않습니다."],"videos":["3txSLlIc5cY","zppB5QcF33w","v5cNHh2kdRc"],"photo":"10-thermography"},{"id":"ms-2","title":"절연저항·접지 연결 점검","lead":"UPS 출력·DC 모선·정류기반의 절연저항을 측정하고, 캐비닛·축전지 랙·프레임 접지 연결을 확인합니다. 누설·지락 사고와 감전을 막는 기본 점검입니다.","how":["정전·검전·방전 후 메거(절연저항계)로 UPS 출력 회로·DC 모선·정류기반의 절연저항을 측정합니다. 전자회로(제어기판·인버터)와 축전지는 분리하지 않은 채 메거를 대지 말고, 제조사 절차에 따라 분리 가능한 회로만 측정합니다(시험 전자·SPD 분리 등 확인).","측정 전압은 회로 정격에 맞게 선택하고(예: DC 500V·1,000V) 측정값을 이전 값·기준과 비교합니다.","캐비닛·축전지 랙·프레임 접지 도체의 연결 상태와 접지 저항을 확인합니다.","접지단자·접지선의 이완·부식·단선 여부를 확인합니다.","측정 후 잔류전하를 방전하고 정상 복구 상태를 확인합니다."],"normal":["절연저항이 기준 이상이고 이전 측정값 대비 급격한 저하가 없습니다.","접지 연결이 견고하고 접지 저항이 설계 기준 이내입니다.","접지 도체·단자에 부식·이완이 없습니다."],"abnormal":[{"s":"절연저항 저하","a":"습기·오염·케이블 손상·기기 절연 열화 부위를 찾아 보수합니다."},{"s":"접지 이완·단선","a":"감전·노이즈·서지 위험이 있으므로 즉시 복구합니다."}],"safety":["절연저항 측정은 반드시 정전·검전·방전 후 실시하고, 측정 중에는 다른 사람이 접근하지 못하게 합니다.","DC 회로 절연저항 측정은 DC 전용 메거를 사용하고, 커패시터 잔류전하 방전을 확인합니다."],"videos":["d8riAH9IK4s","FW-9K4y3yqs","btYlGDfXTio"],"photo":"04-rectifier-panel"},{"id":"ms-3","title":"방전(용량)시험 — 백업 능력 실측과 교체 판정","lead":"축전지의 실제 용량은 방전시험으로 확인합니다. 부하 방전 또는 용량 테스터로 방전해 정격용량 대비 잔존 용량을 구하고, 80% 미만이면 교체를 검토합니다.","how":["방전 전 축전지를 완충하고 부동충전 상태에서 셀 전압·내부저항을 기록합니다.","부하 방전(또는 용량 테스터)으로 일정 전류(예: 10시간율·3시간율 — 제조사 기준)로 방전하며 셀 전압·시간을 측정합니다.","방전 종지전압(예: 1.6~1.75V/셀)에 도달한 시간으로 잔존 용량(%)을 계산합니다.","잔존 용량이 정격의 80% 미만이거나 셀 간 편차가 크면 열화로 판정하고 교체를 검토합니다.","시험 후 정상 충전(부동·균등)으로 복귀하고 셀 전압·비중이 회복되는지 확인합니다."],"normal":["잔존 용량이 정격의 80% 이상이고 셀 간 편차가 허용 범위 안입니다.","방전 중 셀 전압이 균일하게 내려갑니다.","시험 후 충전으로 전압·비중이 정상 회복됩니다."],"abnormal":[{"s":"잔존 용량 80% 미만","a":"축전지 열화로 보고 뱅크 교체 계획을 세웁니다."},{"s":"방전 중 특정 셀이 먼저 종지전압 도달","a":"해당 셀 열화·내부 단락을 확인하고 교체를 검토합니다."}],"safety":["방전시험은 시스템 부하·UPS 백업에 영향을 줄 수 있으므로 사전에 담당자 승인과 백업 대책을 마련합니다.","방전 중 셀 발열·액면 저하·가스 발생을 감시하고 환기를 유지합니다."],"videos":["pdn9O5ML0TM","aDpYphQGcgY","Jhh9j_yZbVw"],"photo":"05-vrla-battery-bank"},{"id":"ms-4","title":"축전지실 환경 — 온도·환기·수소가스·방폭","lead":"축전지 성능과 수명은 온도에 크게 좌우되고(납축전지 경험칙 — 25℃ 기준 온도 10℃ 상승 시 수명 약 절반), 충전 시 발생하는 수소가스는 환기가 안 되면 폭발 위험이 있습니다.","how":["축전지실 온도를 측정해 관리 범위(예: 20~25℃) 안인지 확인합니다.","환기팬·흡배기구·루버의 동작과 막힘을 확인하고, 배터리실 환기가 상시 또는 충전 시 충분한지 확인합니다.","수소가스 감지기(있는 경우)와 온도 센서·경보 설정값을 확인합니다.","축전지실 내 화기·스파크 금지 표지, 방폭형 조명·스위치 여부, 적치물·누수·습기를 확인합니다.","소화기·소화 설비의 비치·압력·유효기간을 확인합니다."],"normal":["축전지실 온도가 관리 범위 안이고 환기팬이 정상 동작합니다.","수소가스 감지기·경보가 정상이고 화기·스파크 금지 표지가 있습니다.","누수·습기·적치물이 없고 소화 설비가 정상입니다."],"abnormal":[{"s":"실내 온도 상승·환기팬 정지","a":"환기팬·에어컨을 정비하고 충전전류를 조정합니다(온도 보상 확인)."},{"s":"수소가스 경보","a":"즉시 충전을 중지하고 환기한 뒤 화기·스파크를 피하며 담당자에게 보고합니다."}],"safety":["축전지실에서는 정전기·스파크가 발생하는 작업(용접·연마·임의 스위치 조작)을 하지 않습니다.","환기가 불량한 밀폐 공간에서 충전 직후 출입할 때는 가스·산소 농도를 확인합니다."],"videos":["k6bt2F_WwLA","sOPy0MM9aSM","WZiwqhRwUoQ"],"photo":"16-battery-room"},{"id":"ms-5","title":"보호구·안전 수칙 — 전해액·단락·아크 예방","lead":"축전지 작업은 전해액 화상·단락 아크·감전 위험이 함께 있습니다. 절연장갑·보안경·안면보호구, 절연공구, 중화제, 금속 장신구 제거 등 기본 수칙을 지킵니다.","how":["작업 전 절연장갑(내전압 등급 확인)·보안경·안면보호구·절연 앞치마를 착용하고, 시계·반지·목걸이를 제거합니다.","공구 손잡이·노출 금속부에 절연 테이프를 감고, 절연공구를 사용합니다.","전해액 중화제(탄산수소나트륨 수용액)와 세안·세척 설비를 작업장에 준비합니다.","작업 전 축전지·UPS·정류기반의 전원 경로(AC 입력·DC·축전지)를 확인하고 필요한 차단·잠금을 실시합니다.","작업 중 셀 단자 간 단락·공구 추락을 막고, 작업 후 공구·이물을 확인합니다."],"normal":["보호구·절연공구·중화제가 작업장에 준비되어 있습니다.","작업자가 보호구를 착용하고 금속 장신구를 제거했습니다.","작업 전 위험요인·전원 경로를 확인하고 2인 1조로 작업합니다."],"abnormal":[{"s":"보호구 미착용·파손","a":"즉시 작업을 중지하고 정상 보호구를 착용합니다(절연장갑 손상·노후 확인)."},{"s":"전해액 피부·눈 접촉","a":"즉시 다량의 물로 씻고, 눈은 15분 이상 세척 후 의료 도움을 받습니다."}],"safety":["충전 중인 축전지는 수소가 발생합니다. 단자 연결·분리 시 스파크가 나지 않도록 공구를 조심히 다룹니다.","축전지 단자에 금속 밴드·시계가 닿으면 순간 단락으로 심한 화상을 입습니다."],"videos":["t6KUHSM1Gi0","OYte9T_arsE","OStoqFn9RMA"],"photo":"08-hydrometer-electrolyte"},{"id":"ms-6","title":"정전·바이패스·LOTO 작업 절차","lead":"UPS·정류기반·축전지 정비는 부하를 살려 두고 실시하는 바이패스 작업과, 전원을 확실히 차단·잠금(LOTO)하는 작업으로 나뉩니다. 순서를 지키지 않으면 부하 정전·감전·단락 사고가 납니다. 단, 축전지 단자에는 단락접지를 하지 않습니다 — 아크·폭발 위험이 있고, 축전지는 차단기를 열어도 전압이 남아 있는 전원입니다.","how":["작업 전 작업계획·작업허가(PTW)와 부하 담당자 협의, 백업(발전기·임시전원)을 확인합니다.","UPS를 부하에서 분리할 때는 제조사 절차대로 수동 바이패스 투입 → 인버터·정류기 정지 → 출력·배터리 차단기 개방 순으로 실시합니다.","차단 후 LOTO(잠금·꼬리표)를 실시하고, 검전기로 무전압을 확인한 뒤 잔류전하(커패시터·축전지)를 방전합니다. AC 전로는 단락접지를 실시하되, 축전지 단자·DC 모선에는 단락접지를 하지 않고 절연 덮개로 보호합니다.","축전지 뱅크 작업 시 뱅크 차단기·퓨즈를 개방하고, 단자 간 단락 방지를 위해 절연 덮개를 사용합니다. UPS는 입력·바이패스·축전지·출력(역송) 전원 경로를 각각 확인하고, DC 링크는 제조사 대기시간 후 검전합니다.","작업 완료 후 공구 철수 → 잠금 해제 → 순서대로 복전(배터리 → 출력 → 인버터 → 바이패스 해제)하고 전압·상태를 확인합니다."],"normal":["작업 전 절차서·작업허가·LOTO가 실시되고 검전으로 무전압을 확인했습니다.","바이패스·차단 순서가 제조사 매뉴얼과 일치합니다.","복전 후 UPS 정상(인버터) 운전과 부하 전압·주파수가 확인되었습니다."],"abnormal":[{"s":"검전 없이 작업 착수","a":"즉시 작업을 중지하고 검전·방전·LOTO를 다시 실시합니다."},{"s":"바이패스 중 순단·부하 정지","a":"조작 순서·동기 상태를 확인하고 제조사에 보고합니다."},{"s":"축전지 단자에 단락접지·공구 접촉","a":"아크·폭발 위험이 있으므로 즉시 중지하고 절연 덮개·절연공구로 전환합니다."}],"safety":["DC 회로는 차단 후에도 축전지·커패시터에 전압이 남습니다. 검전·방전 없이 손을 대지 않습니다.","LOTO 열쇠·꼬리표는 작업자 본인만 관리하고, 잠금 해제 전 작업자 전원의 철수를 확인합니다."],"videos":["V4yxw6UM-iY","jvVqJVCx2lc","E99bi3xIIYk"],"photo":"13-bypass-switch"}]},{"id":"manage","no":"06","title":"유지관리·교체·기록","icon":"clipboard","tagline":"수명 판정과 교체 시기, 축전지 교체 작업, 정류기반 정비, 예비품, 법정 점검·기록, 사고 예방","desc":"축전지는 쓸수록 열화되고, 교체 시기와 방법을 놓치면 정전 때 백업이 실패합니다. 수명 판정 기준, 교체 작업 순서, 예비품 관리, 법정 점검과 기록을 정리합니다.","items":[{"id":"mg-1","title":"축전지 수명 판정과 교체 시기","lead":"축전지 수명은 사용 연수·용량 시험(80% 기준)·내부저항 추세·외관 상태를 종합해 판정합니다. VRLA는 소형 범용 3~5년(장수명형은 10년급 이상도 있음), 산업용 납축전지는 10~15년, 리튬이온은 8~10년 수준(제조사 기준)이지만 사용 환경(온도)에 따라 크게 달라집니다.","how":["축전지 제작년월·설치일·사용 연수를 확인하고 제조사 설계수명과 비교합니다.","용량(방전)시험 결과가 정격의 80% 미만이면 교체 대상으로 판정합니다.","내부저항이 초기값 대비 20~30% 이상 상승하면 추세를 관찰하고, 1.5~2배 이상이거나 셀 전압 편차가 커지면 교체를 검토합니다.","외관 팽창·누액·단자 부식이 심하거나 과열 이력이 있으면 사용 연수와 무관하게 교체합니다.","교체 시기는 정전 위험·예산·부품 수급을 고려해 계획하고, 전체 뱅크 동시 교체를 원칙으로 합니다."],"normal":["사용 연수가 설계수명 이내이고 용량 80% 이상, 내부저항 추세 안정적입니다.","외관 이상이 없고 셀 전압 편차가 작습니다.","교체 계획(연도·예산)이 수립되어 있습니다."],"abnormal":[{"s":"용량 80% 미만·내부저항 급증","a":"교체 대상으로 분류하고 백업 기간 동안 부하·정전 대책을 강화합니다."},{"s":"일부 셀만 열화","a":"임시로 해당 셀만 교체할 수 있으나 균형을 위해 가능하면 전체 뱅크 교체를 권장합니다."}],"safety":["교체 판정을 위해 방전시험을 할 때는 UPS 백업·부하 영향을 사전에 검토합니다.","열화 축전지는 과열·팽창 위험이 있으므로 발견 즉시 담당자에게 보고합니다."],"videos":["9rOA9BkA1mE","q8NxODc81zk","Vo5SgcfDKtk"],"photo":"09-battery-ir-tester"},{"id":"mg-2","title":"축전지 교체 작업 실무 — 동일 로트·전체 교체·밸런싱","lead":"축전지 교체는 같은 제조사·모델·용량·제조 로트로 뱅크 전체를 교체하는 것이 원칙입니다. 혼용하면 전압 불균형과 조기 열화가 생깁니다.","how":["교체 전 신품 축전지의 모델·용량(Ah)·제조일자(로트)를 확인하고 개방전압·내부저항을 측정합니다.","교체 절차: ① UPS를 바이패스 또는 정지 → ② 뱅크 차단기·퓨즈 개방 → ③ LOTO·검전 → ④ 케이블 분리 → ⑤ 신품 설치·토크 조임 → ⑥ 케이블 연결·극성 확인.","리튬이온 랙 분리·이설 시: 전 랙 BMS·BPU(배터리 보호장치) 차단 확인 → 분리 단자 즉시 절연 → 제조사 지정 SOC까지 방전 → 제조사·전문업체 절차로 실시합니다(충전 상태로 분리 금지).","설치 후 뱅크 전압·극성을 확인하고 충전(부동·균등)을 실시합니다.","충전 후 셀 전압·내부저항을 측정해 편차·이상이 없는지 확인합니다.","교체 일시·제조일자·수량·폐축전지 처리(지정 업체 반출)를 기록합니다."],"normal":["신품 축전지가 동일 모델·용량·제조 로트이고 개방전압·내부저항이 균일합니다.","교체 후 충전이 정상이고 셀 전압·내부저항 편차가 작습니다.","폐축전지가 지정 처리 업체로 반출되고 기록이 남아 있습니다."],"abnormal":[{"s":"제조일자·용량이 다른 축전지 혼용","a":"전압 불균형·조기 열화로 이어지므로 동일 로트로 재교체합니다."},{"s":"극성 반대로 연결","a":"전원 투입 전 즉시 확인해 바로잡습니다(단락·기기 손상 위험)."}],"safety":["축전지 교체는 항상 활선(충전 상태)이므로 절연공구·절연장갑을 착용하고 단자 간 단락을 막습니다.","폐축전지는 황산·납을 포함하므로 지정 폐기물 처리 절차에 따라 반출합니다."],"videos":["tYYGUXvDHfY","FqcnqrFS86s","L5jW5eQh0vk"],"photo":"06-lead-acid-bank"},{"id":"mg-3","title":"정류기반 정비·배터리 교체 시 DC 부하 유지","lead":"정류기반의 축전지·정류기를 정비할 때도 제어전원·계전기·비상조명 같은 DC 부하는 유지되어야 합니다. 임시 충전기·대체 전원과 절차를 준비합니다.","how":["정비 전 DC 부하 목록과 중요도(제어전원·계전기·비상조명·통신)를 확인합니다.","정전이 허용되지 않는 부하는 임시 충전기·예비 축전지·이중화 경로로 전환합니다.","정류기 모듈·축전지 교체 전 DC 차단기·퓨즈·AC 입력 차단기를 개방하고 LOTO를 실시합니다.","정비 후 정류기 출력 전압·전류(부동충전 전압·충전전류 제한)를 설정값에 맞춰 복귀시킵니다.","복귀 후 DC 모선 전압·지락 경보·충전 상태를 확인하고 일지에 기록합니다."],"normal":["정비 중에도 DC 부하 전압이 유지됩니다.","정류기 복귀 후 부동충전 전압·충전전류가 설정값과 일치합니다.","DC 지락·정류기 경보가 없습니다."],"abnormal":[{"s":"정비 중 DC 부하 전압 저하","a":"임시 전원·예비 축전지의 전압·용량을 확인하고 부하를 최소화합니다."},{"s":"복귀 후 충전전류가 비정상","a":"축전지 극성·단자·퓨즈·설정값을 확인합니다."}],"safety":["DC 부하가 살아 있는 상태에서의 작업은 절연공구를 사용하고, 차단기·단자에 접근하지 않습니다.","정류기·축전지·DC 모선은 서로 다른 전원이므로 작업 전 모든 전원 경로를 확인합니다."],"videos":["4EyLqsS85cY","D7FsMLUtdjY","UURF5n_YU50"],"photo":"04-rectifier-panel"},{"id":"mg-4","title":"예비품·부품 관리 — 축전지·퓨즈·팬·필터","lead":"정전·고장 때 바로 대응하려면 동일 규격의 예비 축전지·퓨즈·냉각팬·필터를 확보하고 보관 조건을 지켜야 합니다.","how":["예비 축전지는 현재 사용 중인 것과 같은 모델·용량·로트로 확보하고, 보관 시 정기 충전(예: 6개월~1년 주기, 제조사 기준)을 실시합니다.","예비 DC 퓨즈·차단기는 정격·극성별로 정리하고, 같은 정격인지 교체 전 반드시 확인합니다.","냉각팬·에어필터는 동일 규격을 확보하고 교체 주기를 기록합니다.","예비품 보관 장소의 온도·습기·먼지와 유효기간·제조일자를 관리합니다.","예비품 사용·입고 이력과 재고 수량을 일지에 기록합니다."],"normal":["동일 규격의 예비 축전지·퓨즈·팬·필터가 확보되어 있습니다.","예비 축전지가 정기 충전되어 사용 가능한 상태입니다.","예비품 재고·유효기간·제조일자가 관리되고 있습니다."],"abnormal":[{"s":"예비 축전지 방전·팽창","a":"사용하지 말고 새 예비품으로 교체합니다."},{"s":"예비 퓨즈 정격 불일치","a":"현장 설치 정격표와 대조해 정확한 정격으로 보충합니다."}],"safety":["예비 축전지 보관 중에도 단락·합선이 되지 않도록 단자를 절연 덮개로 보호합니다.","예비품 창고에 화기·스파크 금지 표지를 두고 환기합니다."],"videos":["q8NxODc81zk","dLdD0zr8wuc","5MLsDnd6lBs"],"photo":"05-vrla-battery-bank"},{"id":"mg-5","title":"법정 점검·기록·문서 (정기검사·직무고시)","lead":"전기안전관리법 시행규칙에 따른 정기검사와 전기안전관리자 직무고시 점검 항목을 확인하고, 점검일지·측정 기록·열화상 보고서·교체 이력을 보관합니다.","how":["사업장 수전설비·UPS·축전지 설비가 정기검사 대상인지 주기(2년·3년·4년 이내 — 시행규칙 별표 4)를 확인합니다.","전기안전관리자 직무고시 점검 항목(순시·월간·분기·연간 등) 중 UPS·축전지 관련 항목을 확인하고 실시·기록합니다. UPS는 직무고시 월차 점검 대상이며 별지 제16호 서식의 점검기록표가 있습니다(적용 대상·서식은 최신 고시 원문 확인).","점검일지·측정값(셀 전압·내부저항·절연저항·열화상)·교체 이력·사진을 정리해 보관합니다.","지적사항·이상 징후·조치 결과를 기록하고 담당자에게 보고합니다.","제조사 매뉴얼·설계도서·법규 개정 사항을 최신으로 유지합니다."],"normal":["정기검사 주기와 대상이 확인되어 있고 검사 일정이 계획되어 있습니다.","직무고시 점검 항목이 실시되고 기록·보관되고 있습니다.","이상 징후의 조치 결과가 기록되어 있습니다."],"abnormal":[{"s":"점검 기록 누락·미보관","a":"즉시 보완 기록하고, 재발 방지를 위해 점검표·일지 양식을 정비합니다."},{"s":"정기검사 주기 초과","a":"관할 검사기관에 확인하고 즉시 검사 일정을 잡습니다."}],"safety":["기록을 위해 촬영·측정할 때도 활선부 접근 금지와 보호구 착용을 지킵니다.","법정 점검·검사는 자격을 갖춘 전기안전관리자·검사기관이 실시합니다."],"videos":["P06izrdk_LQ","35hgucji9Qw","Q8bf7GUvXQc"],"photo":"16-battery-room"},{"id":"mg-6","title":"사고 사례와 예방 — 배터리 폭발·화재·열폭주","lead":"축전지 사고는 과충전·과열·접촉 불량·내부 단락·환기 불량에서 시작됩니다. 실제 사고 사례에서 원인과 예방책을 배웁니다.","how":["사고 사례(배터리 폭발·화재·열폭주)의 원인(과충전·노후·충격·접촉 불량·환기 불량)을 확인합니다.","우리 사업장의 충전전압 설정·온도·환기·접속부 상태가 사고 원인과 겹치지 않는지 자체 점검합니다.","열화·팽창·발열·탄 냄새 등 전조 징후를 발견하면 즉시 격리·충전 중지·보고합니다.","화재 시 대응(전원 차단·119 신고·대피·초기 소화는 제조사·소방 지침에 따름)과 소화 설비를 확인합니다.","사고 사례를 점검 교육·일지에 공유하고 예방 점검을 강화합니다."],"normal":["충전전압·온도·환기·접속부가 제조사 기준과 사고 예방 기준 안에 있습니다.","열화·팽창·발열 등 전조 징후가 없습니다.","화재 대응 절차·소화 설비·비상연락망이 정비되어 있습니다."],"abnormal":[{"s":"팽창·발열·탄 냄새","a":"즉시 충전 중지·전원 차단·격리하고 담당자·제조사·119에 보고합니다."},{"s":"과충전·환기 불량 반복","a":"충전전압·온도 보상·환기 설비를 정비하고 재발을 막습니다."}],"safety":["리튬이온 열폭주는 순식간에 번지고 물로 진화가 어려울 수 있으므로 제조사·소방 지침에 따르고 무리하게 접근하지 않습니다.","축전지 화재 시 연기(유독가스)를 흡입하지 않도록 대피하고 119에 신고합니다."],"videos":["Cx79ZzExb90","JRPt95RFUZg","g1wAj8GEKiM"],"photo":"07-li-ion-rack"}]}],"checks":[{"id":"daily","no":"01","title":"일상 점검","sub":"매일 · 교대 시","when":"매일 (교대 시)","note":"LCD·계기 지시값·경보·온도·외관 등 눈으로 확인하는 항목","items":[{"id":"chk-d1","title":"UPS LCD 상태·경보 없음(인버터 정상)","ref":"up-1","hint":"운전 모드 INVERTER, 경보·트립 표시 없음","photo":"03-ups-lcd"},{"id":"chk-d2","title":"UPS 입력·출력 전압·주파수 확인","ref":"up-3","hint":"입력 380V·출력 380/220V, 60Hz 허용 범위","photo":"01-ups-overview"},{"id":"chk-d3","title":"UPS 부하율·상별 전류 확인","ref":"up-3","hint":"부하율 80% 이하, 상별 불평형 없음","photo":"03-ups-lcd"},{"id":"chk-d4","title":"배터리 잔량 100%·충전전류 정상","ref":"rc-2","hint":"LCD 배터리 100%, 부동충전 전압·전류 정상","photo":"04-rectifier-panel"},{"id":"chk-d5","title":"정류기반 DC 전압·전류 지시값 확인","ref":"rc-1","hint":"DC 전압계·전류계 지시값 정상, 고장 램프 없음","photo":"04-rectifier-panel"},{"id":"chk-d6","title":"축전지실 온도·환기·냄새 확인","ref":"ms-4","hint":"20~25℃, 환기팬 동작, 탄 냄새·가스 없음","photo":"16-battery-room"},{"id":"chk-d7","title":"축전지 외관(팽창·누액·단자 백반) 육안 확인","ref":"bt-6","hint":"팽창·균열·누액·백반·변색 없음","photo":"05-vrla-battery-bank"}]},{"id":"weekly","no":"02","title":"주간 점검","sub":"매주","when":"매주","note":"일상 점검에 더해 냉각·단자·충전 모드·알람 이력 확인","items":[{"id":"chk-w1","title":"UPS 내부 발열·이상 소음·냉각팬 동작","ref":"up-6","hint":"팬 고장 경보 없음, 통풍구 막힘 없음","photo":"12-cooling-fan-filter"},{"id":"chk-w2","title":"배터리 단자·접속부 육안(백반·변색·발열)","ref":"bt-5","hint":"백반·녹·변색 없음, 접속부 뜨거움 없음","photo":"14-terminal-corrosion"},{"id":"chk-w3","title":"정류기반 충전 모드·DC 지락 경보 확인","ref":"rc-5","hint":"부동 모드 유지, 지락 경보 없음","photo":"04-rectifier-panel"},{"id":"chk-w4","title":"LCD 알람 이력·배터리 자동시험 결과 확인","ref":"up-1","hint":"최근 알람·자가진단 FAIL 없음","photo":"03-ups-lcd"},{"id":"chk-w5","title":"축전지 뱅크 외관·액면(액식) 확인","ref":"bt-3","hint":"액면 상·하한선 사이, 균열·누액 없음","photo":"06-lead-acid-bank"}]},{"id":"monthly","no":"03","title":"월간 점검","sub":"월 1회","when":"매월","note":"열화상·셀 전압·내부저항·액면·비중 등 월 단위 측정","items":[{"id":"chk-m1","title":"열화상 점검(단자·접속부·DC 퓨즈)","ref":"ms-1","hint":"3상·셀 간 비교, 과열 부위 사진·온도 기록","photo":"10-thermography"},{"id":"chk-m2","title":"셀(블록) 전압 측정·편차 확인","ref":"bt-2","hint":"부동 상태 측정, 평균 대비 편차 기록","photo":"15-cell-voltage"},{"id":"chk-m3","title":"내부저항 측정(또는 분기별)","ref":"bt-4","hint":"초기값·이전값과 비교, 편차 셀 표시","photo":"09-battery-ir-tester"},{"id":"chk-m4","title":"액면·비중 측정(액식 납축전지)","ref":"bt-3","hint":"증류수 보충, 비중 기록","photo":"08-hydrometer-electrolyte"},{"id":"chk-m5","title":"UPS·정류기반 냉각팬·에어필터 청소","ref":"up-6","hint":"필터 먼지 제거, 팬 회전 확인","photo":"12-cooling-fan-filter"},{"id":"chk-m6","title":"축전지실 환기팬·소화 설비·온도 점검","ref":"ms-4","hint":"환기팬 동작, 소화기 압력 정상, 온도 기록","photo":"16-battery-room"}]},{"id":"quarterly","no":"04","title":"분기 점검","sub":"분기 · 정비 기간","when":"분기","note":"정비·시험 기간을 활용한 내부 점검(세부 주기는 직무고시·사업장 계획 확인)","items":[{"id":"chk-q1","title":"내부저항 전수 측정·추세 분석","ref":"bt-4","hint":"셀별 추세, 초기값 대비 증가율 기록","photo":"09-battery-ir-tester"},{"id":"chk-q2","title":"단자 토크·청소·보호 그리스 점검","ref":"bt-5","hint":"규정 토크 조임, 부식 부위 중화·청소","photo":"14-terminal-corrosion"},{"id":"chk-q3","title":"DC 차단기·퓨즈 정격·용단·과열 점검","ref":"rc-6","hint":"DC 전용 정격, 용단·변색 없음","photo":"11-dc-breaker-fuse"},{"id":"chk-q4","title":"DC 지락(절연) 감시 시험·대지 전압 측정","ref":"rc-5","hint":"IMD 시험, +·− 대지 전압 대칭","photo":"04-rectifier-panel"},{"id":"chk-q5","title":"바이패스·자동절체 동작 확인(정비 시)","ref":"up-4","hint":"제조사 절차·정비 기간에 실시, 결과 기록","photo":"13-bypass-switch"},{"id":"chk-q6","title":"리튬이온 BMS 알람·로그·셀 편차 확인","ref":"bt-7","hint":"SOC·SOH·셀 전압·온도, 알람 이력","photo":"07-li-ion-rack"},{"id":"chk-q7","title":"정류기 모듈 고장 표시·예비 모듈 확인","ref":"rc-1","hint":"고장 램프 없음, 예비 모듈 정상","photo":"04-rectifier-panel"}]},{"id":"annual","no":"05","title":"반기·연간 점검","sub":"반기·연간 · 정전 정밀점검","when":"반기·연간","note":"방전(용량)시험, 절연저항·접지, 커패시터·교체 판정, 정기검사","items":[{"id":"chk-a1","title":"방전(용량)시험·잔존 용량 판정","ref":"ms-3","hint":"정격의 80% 미만 시 교체 검토, 시험 전후 셀 전압 기록","photo":"05-vrla-battery-bank"},{"id":"chk-a2","title":"축전지 교체 판정·교체 계획 수립","ref":"mg-1","hint":"용량·내부저항·사용 연수 종합","photo":"09-battery-ir-tester"},{"id":"chk-a3","title":"UPS 내부 청소·DC 링크 커패시터 점검","ref":"up-6","hint":"커패시터 외관·사용 연수(예: 7~10년)","photo":"02-ups-interior"},{"id":"chk-a4","title":"절연저항·접지 점검(정전 시)","ref":"ms-2","hint":"정전·검전·방전 후 측정, 이전값 비교","photo":"11-dc-breaker-fuse"},{"id":"chk-a5","title":"정류기 정밀점검·충전전압 교정","ref":"rc-2","hint":"부동·균등전압, 온도 보상 설정 확인","photo":"04-rectifier-panel"},{"id":"chk-a6","title":"UPS 자동절체·바이패스 동작시험","ref":"up-4","hint":"제조사 절차대로 실시, 기록","photo":"13-bypass-switch"},{"id":"chk-a7","title":"균등충전 후 셀 전압·비중 재점검","ref":"rc-3","hint":"편차 회복 여부 확인","photo":"08-hydrometer-electrolyte"},{"id":"chk-a8","title":"정기검사 수검·지적사항 보완","ref":"mg-5","hint":"정기검사 주기(시행규칙 별표 4), 지적 보완 이력","photo":"16-battery-room"},{"id":"chk-a9","title":"점검일지·측정기록·교체 이력 최신화","ref":"mg-5","hint":"일지·열화상·용량시험·폐축전지 처리 기록","photo":"16-battery-room"}]}],"trouble":[{"id":"tr-1","title":"배터리 전압 저하·백업시간 부족","symptom":"LCD 배터리 잔량이 낮거나, 정전 시 예상 백업시간보다 빨리 부하가 종료됩니다.","urgent":true,"steps":["LCD의 배터리 전압·잔량·부하율과 최근 정전·방전 이력을 확인합니다.","축전지 셀 전압·내부저항을 측정해 편차·열화 셀을 확인합니다.","부동충전 전압·충전전류·정류기 출력이 정상인지 확인합니다.","부하를 줄일 수 있으면 분산·차단해 백업시간을 확보합니다.","용량 시험 결과 80% 미만이거나 열화 셀이 있으면 교체 계획을 세웁니다."],"dont":["배터리 잔량 경보를 끄거나 설정값을 임의로 바꾸지 않습니다.","정전 상태에서 부하를 추가하지 않습니다.","충전 상태에서 셀 단자를 금속 공구로 만지지 않습니다."],"videos":["9rOA9BkA1mE","H_4W0XnidBI","4N5tekJPR4U"]},{"id":"tr-2","title":"UPS 과부하 경보·과부하 전환","symptom":"UPS LCD에 과부하(OVERLOAD) 경보가 뜨고 부하율이 100%에 가깝거나, 과부하로 바이패스로 전환됩니다.","urgent":true,"steps":["LCD의 부하율과 상별 출력 전류를 확인합니다.","최근 부하 증설·대용량 기동·단락 여부를 확인합니다.","과부하 부하를 분산·차단해 부하율을 권장 범위(80% 이하)로 낮춥니다.","바이패스로 전환되었으면 인버터 복귀 절차를 제조사 지침대로 실시합니다.","반복되면 UPS 용량·부하 구성·증설을 검토합니다."],"dont":["과부하 상태에서 UPS 출력 차단기를 임의로 조작하지 않습니다.","알람만 리셋하고 부하는 그대로 두지 않습니다.","경보음이 시끄럽다고 경보 기능을 끄지 않습니다."],"videos":["Y_xPmwGilds","nhTpS5BldLY","lldd3Iz9_HU"]},{"id":"tr-3","title":"UPS 과온 경보·냉각팬 고장","symptom":"UPS 내부 온도가 상승하거나 ‘FAN FAIL·OVER TEMP’ 경보가 발생하고, 캐비닛이 뜨겁습니다.","urgent":true,"steps":["부하율과 실내 온도, 냉각팬 동작·소리를 확인합니다.","에어필터·통풍구 막힘과 주변 적치물을 확인합니다.","부하를 줄일 수 있으면 분산·차단해 발열을 낮춥니다.","고장 팬·막힌 필터를 교체·청소하고, 온도가 계속 오르면 정전·정비를 검토합니다.","원인 조치 후 내부 온도 추세와 경보 해제를 확인합니다."],"dont":["과열 상태에서 캐비닛 문을 열어 손으로 부품을 만지지 않습니다.","경보를 끄기 위해 온도 설정값을 올리지 않습니다.","팬을 임의로 정지시키지 않습니다."],"videos":["OYIDm2cXVqM","Flttx5a5C4Y","8kkaEzBItMI"]},{"id":"tr-4","title":"자동(정적) 바이패스 전환","symptom":"인버터 고장·과부하·과열로 UPS가 바이패스 모드로 자동 전환되고 LCD에 BYPASS가 표시됩니다.","urgent":true,"steps":["LCD에서 바이패스 전환 원인(과부하·과열·인버터 이상)과 부하 상태를 확인합니다.","입력(상용) 전원 전압·주파수가 정상인지 확인합니다.","부하에 순단·이상이 없는지 확인하고 부하 담당자에게 알립니다.","원인을 제거한 뒤 제조사 절차대로 인버터 복귀를 실시합니다.","복귀 후 LCD 상태(INVERTER)와 출력 전압·주파수를 확인합니다."],"dont":["바이패스 상태에서 UPS를 임의로 정지하지 않습니다.","원인 확인 없이 반복적으로 인버터를 투입하지 않습니다.","바이패스 중 부하를 추가하지 않습니다."],"videos":["qOLbHH_Gezs","G5LB3NNSh_A","QA9xr6DDbas"]},{"id":"tr-5","title":"인버터 이상·출력 정지","symptom":"UPS LCD에 인버터 고장·출력 정지 경보가 뜨고, 부하가 정전되거나 바이패스로 전환됩니다.","urgent":true,"steps":["바이패스 전환 여부와 부하 전원 상태를 먼저 확인합니다.","LCD 알람 코드·이력을 기록하고 입력 전원·배터리 전압·DC 링크 상태를 확인합니다.","부하를 최소화하고 중요 부하는 비상전원·이중화 경로로 전환합니다.","제조사 매뉴얼의 복구 절차·리셋 방법을 확인해 실시합니다.","복구되지 않으면 제조사·정비 업체에 점검을 의뢰합니다."],"dont":["인버터 출력 단자·DC 링크를 임의로 만지지 않습니다.","원인 없이 출력 차단기를 반복 투입하지 않습니다.","알람 코드를 지우고 기록을 남기지 않습니다."],"videos":["VSMhtBKY9HM","nhTpS5BldLY","OYIDm2cXVqM"]},{"id":"tr-6","title":"정류기(충전기) 고장·충전 정지","symptom":"정류기반 DC 전압이 내려가고 충전전류가 흐르지 않거나, 정류기 고장 램프·경보가 켜집니다.","urgent":true,"steps":["정류기반 AC 입력 전원과 입력 차단기·퓨즈 상태를 확인합니다.","정류기 모듈 고장 표시·과열·소손 흔적을 확인합니다.","DC 부하 전압과 축전지가 부하를 대신 공급하고 있는지 확인합니다.","예비 정류기 모듈로 전환하거나 제조사 정비를 의뢰합니다.","복구 후 부동충전 전압·충전전류·축전지 상태를 확인합니다."],"dont":["정류기 모듈을 활선 상태에서 분리·교체하지 않습니다.","퓨즈를 임의로 굵은 것으로 바꾸지 않습니다.","충전 정지 상태에서 DC 부하를 추가하지 않습니다."],"videos":["5SRm_L5HNrI","OxxYq_M5VKQ","1-joRvskCbo"]},{"id":"tr-7","title":"DC 지락 경보(절연감시 동작)","symptom":"정류기반 절연감시장치(IMD)·지락계전기에서 지락 경보가 발생합니다.","urgent":false,"steps":["DC 모선 +·− 대지 전압을 측정해 어느 쪽에 지락이 있는지 확인합니다.","분기 DC 차단기를 하나씩 열어 지락 분기를 찾습니다(중요 부하 사전 확인).","지락 부위의 케이블 손상·습기·오염·접촉부 노출을 확인합니다.","지락 부위를 절연·보수하고 절연저항을 재측정합니다.","조치 후 경보를 해제하고 일지에 기록합니다."],"dont":["지락 경보를 무시하고 운전을 계속하지 않습니다.","중요 부하(제어전원·계전기) 분기를 협의 없이 차단하지 않습니다.","절연장갑 없이 DC 선로를 만지지 않습니다."],"videos":["2DYyCa3iKNQ","Ci7RXF6Wu1g","UWed_GxG1PA"]},{"id":"tr-8","title":"DC 퓨즈 용단·차단기 트립","symptom":"DC 분전반의 퓨즈 용단 표시가 뜨고 해당 DC 부하가 동작하지 않거나, DC 차단기가 트립됩니다.","urgent":false,"steps":["트립·용단된 분기의 부하 명칭과 정격을 확인합니다.","부하 측 단락·과부하·기기 고장 여부를 확인합니다.","전원을 차단한 뒤 동일 정격의 DC 전용 퓨즈·차단기로 교체·투입합니다.","복구 후 DC 부하 전압과 동작을 확인합니다.","반복되면 부하·배선·정격을 점검합니다."],"dont":["용단된 퓨즈를 구리선·굵은 퓨즈로 대체하지 않습니다.","AC용 차단기를 DC에 사용하지 않습니다.","원인 확인 없이 차단기를 반복 투입하지 않습니다."],"videos":["uYwlKL4vR2Y","vAvwEw8lIR4","LY0NBwCU-cY"]},{"id":"tr-9","title":"배터리 팽창·발열·누액(열폭주 전조)","symptom":"축전지(특히 VRLA·리튬이온)가 부풀거나 뜨겁고, 누액·탄 냄새·연기가 나거나 경보가 발생합니다.","urgent":true,"steps":["접근하지 말고, 가능하면 원격으로 충전·전원을 차단한 뒤 대피합니다(UPS 바이패스·정류기 정지).","주변 가연물을 치우고 환기하며 119·담당자에게 보고합니다.","팽창·발열 셀을 격리하고 다른 셀의 온도·외관을 확인합니다.","원인(과충전·환기 불량·내부 단락·충격)을 확인합니다.","제조사·정비 업체와 교체·폐기를 진행합니다."],"dont":["팽창·발열 중인 배터리를 만지거나 이동하지 않습니다.","리튬이온 화재는 접근·해체하지 말고 대피·119·원격 차단 후 소방에 맡깁니다(다량의 물 냉각이 일반적 — 제조사·소방 지침 확인).","납축전지 화재·열폭주에는 물을 뿌리지 않습니다(제조사·소방 지침 확인).","경보를 끄고 계속 충전하지 않습니다."],"videos":["Cx79ZzExb90","JRPt95RFUZg","g1wAj8GEKiM"]},{"id":"tr-10","title":"셀 전압 불균형·내부저항 급증(수명 도래)","symptom":"특정 셀 전압이 평균보다 낮거나 내부저항이 초기값 대비 크게 증가합니다.","urgent":false,"steps":["부동충전 상태에서 셀 전압을 다시 측정해 편차를 확인합니다.","균등충전을 실시하고 셀 전압·비중 편차가 회복되는지 확인합니다.","내부저항·용량 시험으로 열화 여부를 판정합니다.","열화 셀이 확인되면 교체 계획을 세우고 백업 대책을 강화합니다.","교체 시 동일 모델·로트로 뱅크 전체 교체를 검토합니다."],"dont":["편차가 큰 상태로 계속 운전하지 않습니다.","제조사 한도를 넘는 균등충전을 반복하지 않습니다.","다른 용량·로트의 축전지를 섞어 교체하지 않습니다."],"videos":["4N5tekJPR4U","hxu7NKOV7lI","lQZkTSBq-tE"]},{"id":"tr-11","title":"단자 접속부 과열·부식","symptom":"배터리 단자·부스바에 백반·녹이 생기고 열화상에서 유난히 뜨겁거나, 단자 전압 강하가 커집니다.","urgent":false,"steps":["열화상으로 과열 부위와 온도를 확인합니다.","부하 전류와 단자 조임 상태를 확인합니다.","전원 차단 후 베이킹소다수로 부식을 중화·청소합니다.","단자를 규정 토크로 다시 조이고 필요하면 케이블·단자를 교체합니다.","재측정으로 온도·전압 강하 개선을 확인합니다."],"dont":["활선 상태에서 금속 브러시로 단자를 긁지 않습니다.","부식 원인을 제거하지 않고 보호 그리스만 바르지 않습니다.","토크 이상으로 과하게 조여 단자를 파손하지 않습니다."],"videos":["Y4rjKqzEMaI","OEJ1jrrjEWI","zppB5QcF33w"]},{"id":"tr-12","title":"UPS 입력 전원 이상(정전·저전압·주파수 변동)","symptom":"UPS 입력 전압·주파수가 허용 범위를 벗어나 배터리 모드로 자주 전환되거나 입력 경보가 발생합니다.","urgent":false,"steps":["입력(상용) 전원 전압·주파수와 한전·변압기 측 상황을 확인합니다.","비상발전기 운전 중이면 발전기 전압·주파수 안정화를 확인합니다.","배터리 모드 전환 빈도와 배터리 잔량·백업시간을 확인합니다.","입력 차단기·퓨즈·접속부 과열·이완을 확인합니다.","입력 이상이 지속되면 담당자·한전·정비 업체에 보고합니다."],"dont":["입력 전원이 불안정한 상태에서 배터리 충전 상태를 방치하지 않습니다.","입력 차단기를 원인 없이 반복 투입하지 않습니다.","발전기·UPS 절체 설정을 임의로 변경하지 않습니다."],"videos":["mdTCyulPLf8","dwYfThacqE0","tEDr3fQwjbQ"]},{"id":"tr-13","title":"축전지실 온도 상승·환기 불량","symptom":"축전지실 온도가 30℃ 이상으로 오르고 환기팬이 멈추거나 습기·가스 냄새가 납니다.","urgent":false,"steps":["실내 온도와 환기팬·에어컨 동작을 확인합니다.","흡배기구·루버 막힘과 적치물을 확인합니다.","환기팬·에어컨을 정비하거나 임시 환기를 실시합니다.","온도 보상 충전전압이 적용되는지 확인합니다.","온도가 내려가지 않으면 충전전류·부하를 조정하고 담당자에게 보고합니다."],"dont":["밀폐된 상태에서 충전을 계속하지 않습니다.","축전지실에서 화기·스파크가 나는 작업을 하지 않습니다.","환기팬 고장을 방치하지 않습니다."],"videos":["k6bt2F_WwLA","sOPy0MM9aSM","WZiwqhRwUoQ"]},{"id":"tr-14","title":"충전전압 이상(과충전·부족충전)","symptom":"정류기·UPS 부동충전 전압이 설정값과 달라 축전지가 과충전(발열·팽창) 또는 부족충전(전압 저하) 상태가 됩니다.","urgent":false,"steps":["정류기·UPS의 부동충전 설정값과 실제 DC 전압을 비교합니다.","온도 보상 센서·설정과 축전지실 온도를 확인합니다.","전압계·전류계 지시값과 실제 측정값을 비교해 계기 고장을 확인합니다.","제조사 기준으로 충전전압을 조정하고 변경 이력을 기록합니다.","조정 후 셀 전압·충전전류·발열 상태를 확인합니다."],"dont":["설정값을 제조사 기준 없이 임의로 바꾸지 않습니다.","과충전 상태에서 축전지를 그대로 두지 않습니다.","전압계 지시값만 믿고 실제 측정을 생략하지 않습니다."],"videos":["G2b8z3iylgg","vsw7MswWtD0","VIWB9Aul0P0"]}],"refs":[{"k":"UPS 부하율(권장)","v":"정격 대비 80% 이하 권장(예: 과부하 내량 110~125% 10분, 150% 1분 — 제조사 기준)","note":"LCD 부하율·상별 전류 기록"},{"k":"UPS 입력 허용 범위","v":"예: 전압 ±15%, 주파수 ±5% (제조사 매뉴얼 기준)","note":"범위 벗어나면 배터리 모드 전환"},{"k":"UPS 출력","v":"380/220V ±1~2%, 60Hz ±0.1% 수준(제조사 기준)","note":"LCD·계측기로 확인"},{"k":"자동(정적) 바이패스 전환","v":"인버터 고장·과부하·과열 시 자동 전환(수 ms 수준 — 제조사 기준), 무순단 전환에는 동기 필요","note":"전환 이력·동기 상태 확인"},{"k":"DC 링크 커패시터 수명","v":"예: 7~10년(제조사 기준)","note":"리플 증가·부풀음 시 조기 교체"},{"k":"부동충전 전압(VRLA)","v":"셀당 2.23~2.30V (12V 블록 13.4~13.8V), 25℃ 기준 — 제조사 기준 우선","note":"액식·플랜트é는 제조사·형식별 상이"},{"k":"균등충전 전압","v":"예: 2.33~2.40V/셀(액식) — VRLA·리튬이온은 제조사 허용 범위 내에서만","note":"과충전·가스·발열 주의"},{"k":"충전전압 온도 보상","v":"예: -3mV/℃/셀 (25℃ 기준, VRLA) — 제조사 기준","note":"온도 센서·설정 확인"},{"k":"방전 종지전압","v":"납축전지 셀당 1.6~1.75V 수준(방전율·제조사 기준 — 장시간 방전은 더 높게)","note":"12V 블록 9.6~10.5V 수준"},{"k":"백업시간 어림 계산","v":"용량(Ah) × DC 전압(V) × 효율(0.85~0.9) ÷ (부하 kW × 1000)","note":"단위 시간(h) · 예: 100Ah×384V×0.9÷(10kW×1000)≈3.46h 이론치 · 실제는 제조사 방전표·노화 반영"},{"k":"셀 전압 편차","v":"예: 2V 셀 ±0.05V, 12V 블록 ±0.2V 수준(제조사 기준)","note":"편차 확대 시 균등충전·열화 확인"},{"k":"내부저항 판정","v":"20~30% 상승부터 주의(추세) · 1.5~2배 증가 또는 셀 간 큰 편차(예: +30~50% 이상) 시 열화 의심","note":"제조사·기준서 기준, 추세 관리"},{"k":"용량 판정","v":"정격용량의 80% 미만이면 교체 검토","note":"방전(용량)시험으로 확인"},{"k":"축전지 설계수명","v":"VRLA 소형 범용 3~5년(장수명형 10년급 별도) · 산업용 납축전지 10~15년 · LiFePO4 8~10년(제조사 기준)","note":"온도·충전 조건에 따라 크게 변동"},{"k":"축전지실 온도","v":"20~25℃ 권장 — 납축전지 경험칙: 25℃ 기준 10℃ 상승 시 수명 약 절반","note":"온도 보상·환기 함께 관리"},{"k":"전해액 비중(액식)","v":"완충 시 명판·제조사 기준값(온도 보정) — 거치형 OPzS 계열 예 1.24 안팎, 형식별 다름","note":"증류수만 보충, 비중계로 측정 · VRLA는 측정 안 함"},{"k":"수소가스","v":"공기 중 폭발하한 약 4% — 충전 시 발생, 환기 필수","note":"화기·스파크 금지"},{"k":"저압 절연저항(기술기준)","v":"SELV·PELV 0.5MΩ(DC 250V) · FELV·500V 이하 1.0MΩ(DC 500V) · 500V 초과 1.0MΩ(DC 1,000V)","note":"전기설비기술기준 제52조·KEC 132 · DC 회로는 DC 메거 사용"},{"k":"DC 차단기·퓨즈","v":"반드시 DC 전용 정격(전압·전류) 사용 — AC용 차단기 사용 금지","note":"극성(+·−) 확인 — 극성 지정 제품은 결선 방향 준수, 예비품 동일 정격"}],"series":[{"no":1,"title":"비상발전기","sub":"점검·시운전·ATS·법정 관리","status":"done","ver":"v1.1.0"},{"no":2,"title":"수변전설비","sub":"특고압·변압기·VCB·MOF·보호계전기·LBS·LA·DS","status":"done","ver":"v1.0.1"},{"no":3,"title":"UPS·정류기반·축전지","sub":"UPS 바이패스·부동충전·내부저항·용량·교체","status":"current","ver":"v1.0.0"},{"no":4,"title":"분전반·MCCB·ELB·차단기","sub":"배선·차단기·누전","status":"planned"},{"no":5,"title":"접지·피뢰·SPD","sub":"접지저항·피뢰시스템·서지","status":"planned"},{"no":6,"title":"역률 개선·진상용 콘덴서","sub":"콘덴서·역률·고조파","status":"planned"},{"no":7,"title":"유도전동기·인버터·펌프/팬","sub":"기동·보호·인버터","status":"planned"},{"no":8,"title":"조명·비상등·유도등","sub":"조도·예비전원·점등","status":"planned"},{"no":9,"title":"절연저항·누설전류·검전기 계측","sub":"메거·클램프·검전기","status":"planned"},{"no":10,"title":"정전 작업·LOTO·PTW","sub":"차단 순서·검전·접지·잠금","status":"planned"},{"no":11,"title":"전력품질·고조파·최대수요","sub":"역률·THD·피크 관리","status":"planned"},{"no":12,"title":"전기안전관리자 법정 점검·서류","sub":"직무고시·정기검사·기록","status":"planned"}],"law":[{"t":"산업안전보건기준에 관한 규칙 제319조 (정전전로에서의 전기작업)","d":"전기작업을 할 때에는 작업 전에 해당 전로의 전원을 차단하고, 전원을 차단한 후에는 잠금장치·꼬리표(표지)를 부착하며, 검전기 등으로 무전압임을 확인한 뒤 잔류전하를 방전하고 단락접지하는 등 필요한 조치를 하여야 합니다. UPS·정류기반·축전지 작업도 이 순서(차단 → 잠금·꼬리표 → 방전 → 검전 → 단락접지)를 따르되, 축전지 단자에는 단락접지를 하지 않습니다(차단기를 열어도 전압이 남는 전원, 아크·폭발 위험). UPS는 입력·바이패스·축전지·출력(역송) 경로를 각각 확인하고 DC 링크는 제조사 대기시간 후 검전합니다."},{"t":"산업안전보건기준에 관한 규칙 제321조 (충전전로에서의 전기작업)","d":"충전전로 인근 작업 시 선간전압별 접근한계거리(예: 22.9kV 90cm — 선간전압 15kV 초과 37kV 이하, 유자격자 기준) 이내로 접근하지 않도록 하고, 절연용 보호구·방호구·활선작업용 기구를 사용합니다. 접근한계거리는 한계선이며 ‘이 거리면 안전하다’는 뜻이 아닙니다."},{"t":"전기설비기술기준 제52조 · KEC 132 (저압 전로의 절연성능)","d":"SELV·PELV 0.5MΩ(DC 250V), FELV·500V 이하 1.0MΩ(DC 500V), 500V 초과 1.0MΩ(DC 1,000V) 이상. SPD가 접속된 경우에는 분리 후 측정하고, 분리가 곤란하면 대체 기준을 확인합니다. DC 회로는 DC 전용 메거로 측정합니다."},{"t":"한국전기설비규정 KEC 142 (접지시스템)","d":"2021년부터 종별접지(1·2·3종)가 폐지되어 계통접지·보호접지·피뢰시스템접지로 구분합니다. 고압·특고압 혼촉방지·방전장치 등 접지저항은 10Ω 이하(원칙), 변압기 중성점 접지는 150/(1선 지락전류)Ω 이하(자동차단 시 300 또는 600 적용 예외)이며, TT 계통은 RA×IΔn ≤ 50V, IT 계통은 RA×Id ≤ 50V로 판정합니다. UPS·축전지 랙·프레임 접지도 설계 기준에 따라 시설합니다."},{"t":"전기안전관리법 · 같은 법 시행규칙 별표 4 (정기검사 대상·시기)","d":"의료기관·공연장·호텔·대규모점포 등에 설치한 고압 이상 수전설비, 전기자동차 충전설비, 선임이 면제된 제조업 등의 수전설비와 75kW 이상 비상용 예비발전설비는 2년마다(2개월 전후), 그 밖의 수전설비는 3년마다(2개월 전후), 공정안전보고서(PSM)·고압가스 안전성향상계획서 제출 사업장은 4년 이내에 정기검사를 받습니다. 신청 기한·구비서류는 관할 검사기관과 사업장 기준을 확인합니다."},{"t":"전기안전관리자의 직무에 관한 고시 (기후에너지환경부고시 제2025-15호)","d":"전기안전관리자는 전기설비를 주기적으로 점검(순시점검 등)하고, 절연저항 측정·접지저항 측정·열화상 점검 등 고시에서 정한 항목을 실시·기록합니다. UPS는 월차 점검 대상으로 별지 제16호 서식의 점검기록표가 있으며, UPS·정류기반·축전지는 제조사 매뉴얼의 유지관리 주기와 함께 고시·사업장 안전관리규정에 따라 점검·기록합니다(적용 대상·서식은 최신 고시 원문 확인)."},{"t":"한국전기설비규정 KEC 245 (UPS 설치 — 리튬·나트륨계 기준)","d":"리튬·나트륨계 축전지를 사용하는 UPS 중 정격 용량이 20kWh를 초과하는 설비는 ESS 수준의 이격·소방·환기 등 설치 조항(KEC 512.1.2, 512.1.3 등)을 따르도록 개정된 것으로 안내되고 있습니다. 기존 시설에는 경과조치가 있을 수 있으므로 적요 대상·적용 시점은 최신 KEC 원문과 전기안전관리자·제조사 확인이 필요합니다."}],"disclaimer":"이 앱의 점검일지는 기기 안에만 저장되므로 앱 삭제·기기 변경 전에 일지 탭에서 JSON으로 내보내 보관하세요. 점검일지는 참고용 기록이며 법정 전기설비 점검기록서·정기검사 서류를 대체하지 않습니다. 이 앱은 전기안전관리법·전기안전관리자의 직무에 관한 고시(기후에너지환경부고시 제2025-15호)·한국전기설비규정(KEC)·전기설비기술기준과 현장 실무 자료를 바탕으로 만든 참고용 점검 도우미입니다. 모든 수치·주기·설정값(충전전압·종지전압·내부저항·용량 기준 등)은 축전지·UPS 제조사 매뉴얼과 설계도서·사업장 안전관리규정이 우선합니다. 실제 점검·조작은 자격을 갖춘 전기안전관리자 지휘 아래 실시하세요.","photos":[{"id":"01-ups-overview","title":"UPS 본체(외관) — 온라인 이중변환 UPS 캐비닛","caption":"전기실에 설치된 대용량 온라인 UPS 캐비닛. 전면 LCD 패널·환기 그릴·문 잠금 상태를 확인하고, 캐비닛 앞 통로에 적치물이 없어야 합니다."},{"id":"02-ups-interior","title":"UPS 내부 — 정류기·인버터 모듈·DC 링크 커패시터","caption":"문을 연 UPS 내부. 방열판(IGBT 정류기·인버터 모듈), DC 링크 커패시터 뱅크, 인덕터 코일, 굵은 DC 전원 케이블과 배터리 차단기를 확인합니다. 활선부에 손이 닿지 않도록 문 밖에서 점검합니다."},{"id":"03-ups-lcd","title":"UPS LCD 패널 — 입력·출력·부하율·배터리 표시","caption":"LCD에 입력 380.5V·출력 380.2V·주파수 60.0Hz·부하율 45%·배터리 100%가 표시되고 초록 상태 LED가 켜져 있습니다. 운전 모드(INVERTER)와 경보 유무를 함께 확인합니다."},{"id":"04-rectifier-panel","title":"정류기반(충전기 판넬) — DC 전압계·전류계·부동/균등 선택","caption":"정류기반 판넬의 DC 전압계(110.4V)·DC 전류계(12.5A), 부동/균등 충전 모드 선택 스위치, 정상·경보 램프, 아래 DC 분기 차단기를 확인합니다."},{"id":"05-vrla-battery-bank","title":"VRLA(AGM) 12V 블록 축전지 뱅크","caption":"랙에 직렬 연결된 12V VRLA 밀폐형 블록 축전지. 번호 표기, 연결 케이블·부스바, 단자 백반·부식, 외관 팽창·누액을 확인합니다."},{"id":"06-lead-acid-bank","title":"산업용 액식 납축전지 뱅크(2V 셀)","caption":"투명 용기의 2V 산업용 납축전지 셀을 직렬로 연결한 뱅크. 액면 상·하한선, 전해액 비중, 셀 번호와 부스바 접속 상태를 확인합니다."},{"id":"07-li-ion-rack","title":"리튬이온(LiFePO4) 배터리랙과 BMS","caption":"통신·데이터센터용 리튬이온 배터리랙. BMS 표시(SOC·SOH·셀 전압·온도)와 알람, 냉각·소화 설비를 확인합니다."},{"id":"08-hydrometer-electrolyte","title":"비중계·전해액 측정 (액식 납축전지)","caption":"고무장갑을 낀 채 유리 비중계로 전해액을 채취해 비중(예: 1.265)을 읽습니다. 증류수와 중화제(탄산수소나트륨)를 함께 준비합니다. VRLA(밀폐형)는 이 작업을 하지 않습니다."},{"id":"09-battery-ir-tester","title":"배터리 내부저항 측정기","caption":"4단자 클램프식 배터리 내부저항 테스터로 12V 블록의 내부저항을 측정합니다(LCD 12.4mΩ). 초기 기준값·이전 측정값과 비교해 열화를 판정합니다."},{"id":"10-thermography","title":"열화상 점검 — 단자·접속부 과열 찾기","caption":"핸드헬드 열화상 카메라로 축전지 단자·접속부를 촬영해 다른 셀보다 뜨거운 부위(빨간색)를 찾습니다. 과열 부위는 정전 후 조임·접촉 상태를 확인합니다."},{"id":"11-dc-breaker-fuse","title":"DC 분전반 — DC 차단기·DC 퓨즈","caption":"DC 전용 차단기(MCCB)와 퓨즈 홀더, DC 전압계가 설치된 DC 분전반. AC용 차단기를 사용하지 말고 정격·극성(+·−)과 용단 표시를 확인합니다."},{"id":"12-cooling-fan-filter","title":"냉각팬·에어필터","caption":"UPS·정류기반의 냉각팬과 먼지 필터. 필터 막힘·팬 고장은 과열 경보의 흔한 원인이므로 청소·교체 주기를 지킵니다."},{"id":"13-bypass-switch","title":"수동(메인터넌스) 바이패스 스위치와 인터록","caption":"UPS·바이패스·오프 위치의 회전 선택 스위치와 키 인터록. 인버터 정상·동기 확인 후 제조사 절차대로 조작하며, 인터록을 무력화하지 않습니다."},{"id":"14-terminal-corrosion","title":"단자 부식(열화) vs 정상 단자","caption":"왼쪽 단자는 백반(황산염)·녹으로 부식된 상태, 오른쪽은 정상 단자입니다. 부식은 접촉 불량과 발열의 원인이므로 전원 차단 후 중화·청소·조임을 실시합니다."},{"id":"15-cell-voltage","title":"셀(블록) 전압 측정 — 멀티미터","caption":"절연장갑을 끼고 멀티미터로 12V 블록의 전압을 측정합니다(LCD 13.52V). 셀 번호와 측정값을 기록해 평균·편차를 계산합니다."},{"id":"16-battery-room","title":"축전지실 환경 — 환기팬·온도·소화","caption":"축전지실 상부의 배기팬·루버와 벽면의 온도·가스 감지기, 경고 표지를 확인합니다. 실내 온도(20~25°C 권장), 환기, 화기·스파크 금지를 점검합니다."}],"diagrams":[{"id":"ups-double-conversion-bypass","kind":"diagram","src":"ups-double-conversion-bypass.png","title":"UPS 이중변환·바이패스 흐름도","caption":"상용전원 → 입력 차단기 → 정류기 → DC 링크(축전지) → 인버터 → 출력 차단기 → 부하의 이중변환 경로와, 인버터 이상·과부하 시 자동 전환되는 정적(자동) 바이패스, 정비 시 부하를 돌리는 수동(메인터넌스) 바이패스 경로를 함께 표시한 도해입니다.","note":"도해 — 표시값·절차는 제조사 매뉴얼과 설계도서·사업장 안전관리규정을 우선합니다."},{"id":"battery-outage-restore","kind":"diagram","src":"battery-outage-restore.png","title":"정전·복전·축전지 방전/복구 흐름도","caption":"① 정상(부동충전) → ② 정전(축전지 방전, 종지전압 도달 시 백업 종료) → ③ 복전(충전전류 제한 → 균등/부동충전 복귀 → 셀 전압·비중 회복) 흐름을 4단계씩 정리한 도해입니다. 백업시간 어림식(용량 × DC 전압 × 효율 ÷ 부하)을 포함합니다.","note":"도해 — 충전전압·종지전압·충전전류 제한값은 축전지 형식과 제조사 매뉴얼을 따릅니다."}]};
+(function(){
+'use strict';
+var DATA = window.__UB_DATA__;
+var YT = DATA.yt || {};
+var K = { hist:'ub.v1.hist', draft:'ub.v1.draft', ui:'ub.v1.ui', insp:'ub.v1.inspector' };
+var app = { tab:'check', cycle:'daily', date:todayStr(), st:null, guideOpen:{}, troubleOpen:{}, logFilter:'', logOpen:{}, query:'', sheetItem:null, photoTarget:null, autoCommitted:{} };
+var photoFallback = {};
+var mem = {};
+
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function readJSON(k,fb){ try{ var s=load(k); return s?JSON.parse(s):fb; }catch(e){ return fb; } }
+function toast(m){ var t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(mem.toastT); mem.toastT=setTimeout(function(){ t.classList.remove('show'); }, 2000); }
+/* 부위 사진 (v1.1) */
+var PHOTO_NOTE='실제 이해를 돕는 예시 이미지 — 현장 제조사 기종에 따라 형상·위치가 다를 수 있습니다.';
+function photoInfo(pid){ var ps=DATA.photos||[]; for(var i=0;i<ps.length;i++){ if(ps[i].id===pid) return ps[i]; } var ds=DATA.diagrams||[]; for(var j=0;j<ds.length;j++){ if(ds[j].id===pid) return ds[j]; } return null; }
+function photoSrc(pid){ var ph=photoInfo(pid); if(ph && ph.src) return ph.src; return 'photos/'+pid+'.jpg'; }
+function photoBlock(pid){ var ph=photoInfo(pid); if(!ph) return ''; return '<button class="gphoto" type="button" data-zphoto="'+esc(pid)+'" aria-label="'+esc(ph.title)+' 크게 보기"><img src="'+esc(photoSrc(pid))+'" alt="'+esc(ph.title)+'" loading="eager" decoding="async"><span class="zoomtag">탭하여 크게 보기 ⤢</span><span class="gph-cap"><span>'+esc(ph.title)+'</span><em>부위 사진</em></span><span class="gph-note">'+esc(PHOTO_NOTE)+'</span></button>'; }
+/* 도해(v1.0.1) — sf-3 정전·복전 절차 흐름도. 부위 사진 24컷에는 세지 않는다. */
+function diagramBlock(did){ var dg=photoInfo(did); if(!dg || dg.kind!=='diagram') return ''; return '<button class="gphoto dgm" type="button" data-zphoto="'+esc(did)+'" aria-label="'+esc(dg.title)+' 크게 보기"><img src="'+esc(photoSrc(did))+'" alt="'+esc(dg.title)+'" loading="eager" decoding="async"><span class="zoomtag">탭하여 크게 보기 ⤢</span><span class="gph-cap"><span>'+esc(dg.title)+'</span><em>도해</em></span><span class="gph-note">'+esc(dg.note||'')+'</span></button>'; }
+function openZoom(pid){ var ph=photoInfo(pid); if(!ph) return; $('#zoom-title').textContent=ph.title; var img=$('#zoom-img'); img.src=photoSrc(pid); img.alt=ph.title; var znote=(ph.kind==='diagram')?(ph.note||''):PHOTO_NOTE; $('#zoom-cap').innerHTML=esc(ph.caption||ph.title)+(znote?'<small>'+esc(znote)+'</small>':''); $('#zoom').hidden=false; document.body.style.overflow='hidden'; }
+function closeZoom(){ $('#zoom').hidden=true; var sh=$('#sheet'); if(sh && sh.hidden) document.body.style.overflow=''; }
+function pad(n){ return (n<10?'0':'')+n; }
+function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function nowISO(){ var d=new Date(); return d.toISOString(); }
+function hhmm(iso){ try{ var d=new Date(iso); return pad(d.getHours())+':'+pad(d.getMinutes()); }catch(e){ return ''; } }
+var DOW=['일','월','화','수','목','금','토'];
+function fmtDate(s){
+  if(!s) return '';
+  var p=String(s).split('-'); if(p.length!==3) return s;
+  var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+  return p[0]+'. '+Number(p[1])+'월 '+Number(p[2])+'일 ('+DOW[d.getDay()]+')';
+}
+function fmtDateTime(iso){
+  try{ var d=new Date(iso); return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }catch(e){ return iso; }
+}
+function ytCard(id){
+  var v=YT[id]; if(!v) return '';
+  return '<a class="yt" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+'" target="_blank" rel="noopener noreferrer">'
+   +'<span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>'
+   +'<span style="min-width:0;flex:1"><b>'+esc(v.title)+'</b><small>'+esc(v.author)+' · '+esc(v.note)+'</small></span>'
+   +'<span class="go">YouTube ↗</span></a>';
+}
+function ytList(ids){
+  if(!ids||!ids.length) return '<div class="hintbox">이 항목에 연결된 영상이 없습니다. 현장 매뉴얼·제조사 자료를 확인하세요.</div>';
+  var h='<div class="yt-list">';
+  ids.forEach(function(id){ h+=ytCard(id); });
+  return h+'</div>';
+}
+function guideItem(id){
+  for(var i=0;i<DATA.groups.length;i++){ var g=DATA.groups[i]; for(var j=0;j<g.items.length;j++){ if(g.items[j].id===id) return {g:g, it:g.items[j], n:j+1}; } }
+  return null;
+}
+
+/* ---------- UI 설정 (테마·큰글씨) ---------- */
+function ui(){ return readJSON(K.ui,{}); }
+function applyUI(){
+  var u=ui();
+  var theme=u.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.setAttribute('data-big', u.big ? '1' : '0');
+  var bb=$('#btnBig'); if(bb){ bb.classList.toggle('on', !!u.big); }
+  var tb=$('#btnTheme');
+  if(tb){ tb.innerHTML = theme==='dark'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.2 8.2 0 1 0 20 14.5Z"/></svg>';
+  }
+  var mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.setAttribute('content', theme==='dark' ? '#090E16' : '#F3F5F9');
+}
+function setUI(patch){ var u=ui(); Object.keys(patch).forEach(function(k){ u[k]=patch[k]; }); store(K.ui, JSON.stringify(u)); applyUI(); }
+
+/* ---------- 사진 저장(IndexedDB, 실패 시 메모리/localStorage) ---------- */
+var idb=null;
+function openDB(){
+  return new Promise(function(res){ if(idb){ res(idb); return; } if(!window.indexedDB){ res(null); return; }
+    try{ var r=indexedDB.open('sv-v1',1); r.onupgradeneeded=function(){ r.result.createObjectStore('photos'); }; r.onsuccess=function(){ idb=r.result; res(idb); }; r.onerror=function(){ res(null); }; }catch(e){ res(null); }
+  });
+}
+function idbPut(id,val){ return openDB().then(function(db){ return new Promise(function(res){ if(!db){ photoFallback[id]=val; try{ localStorage.setItem('ub.v1.photo.'+id,val); }catch(e){} res(true); return; } try{ var tx=db.transaction('photos','readwrite'); tx.objectStore('photos').put(val,id); tx.oncomplete=function(){ res(true); }; tx.onerror=function(){ photoFallback[id]=val; res(true); }; }catch(e){ photoFallback[id]=val; res(true); } }); }); }
+function idbGet(id){ if(photoFallback[id]) return Promise.resolve(photoFallback[id]); if(mem.photos && mem.photos[id]) return Promise.resolve(mem.photos[id]); return openDB().then(function(db){ return new Promise(function(res){ if(!db){ res(load('ub.v1.photo.'+id)); return; } try{ var tx=db.transaction('photos','readonly'); var rq=tx.objectStore('photos').get(id); rq.onsuccess=function(){ res(rq.result||null); }; rq.onerror=function(){ res(load('ub.v1.photo.'+id)); }; }catch(e){ res(load('ub.v1.photo.'+id)); } }); }).then(function(v){ if(v){ mem.photos=mem.photos||{}; mem.photos[id]=v; } return v; }); }
+function idbDel(id){ delete photoFallback[id]; try{ localStorage.removeItem('ub.v1.photo.'+id); }catch(e){} if(mem.photos) delete mem.photos[id]; return openDB().then(function(db){ if(!db) return; try{ var tx=db.transaction('photos','readwrite'); tx.objectStore('photos').delete(id); }catch(e){} }); }
+function idbClear(){ photoFallback={}; mem.photos={}; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('ub.v1.photo.')===0) localStorage.removeItem(k); }); }catch(e){} return openDB().then(function(db){ if(!db) return; try{ var tx=db.transaction('photos','readwrite'); tx.objectStore('photos').clear(); }catch(e){} }); }
+function loadThumbs(root){
+  $$('[data-pid]',root||document).forEach(function(el){
+    var pid=el.getAttribute('data-pid'); if(!pid||el.getAttribute('data-loaded')==='1') return;
+    el.setAttribute('data-loaded','1');
+    idbGet(pid).then(function(src){ if(src){ var img=$('img',el); if(!img){ img=document.createElement('img'); img.alt='현장 사진'; el.insertBefore(img, el.firstChild); } img.src=src; var ph=$('.ph',el); if(ph) ph.style.display='none'; } });
+  });
+}
+function resizePhoto(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=760, w=img.width, h=img.height;
+        if(w>h && w>max){ h=Math.round(h*max/w); w=max; } else if(h>=w && h>max){ w=Math.round(w*max/h); h=max; }
+        var c=document.createElement('canvas'); c.width=w; c.height=h;
+        var ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
+        try{ res(c.toDataURL('image/jpeg',0.62)); }catch(e){ rej(e); }
+      };
+      img.onerror=function(){ rej(new Error('image decode')); };
+      img.src=fr.result;
+    };
+    fr.onerror=function(){ rej(new Error('read')); };
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- 점검 데이터 ---------- */
+function hist(){ var h=readJSON(K.hist,[]); return Array.isArray(h)?h:[]; }
+function saveHist(h){ store(K.hist, JSON.stringify(h)); }
+function findRec(date,cycle){ var h=hist(); for(var i=0;i<h.length;i++){ if(h[i].date===date && h[i].cycle===cycle) return h[i]; } return null; }
+function cycleDef(id){ for(var i=0;i<DATA.checks.length;i++){ if(DATA.checks[i].id===id) return DATA.checks[i]; } return DATA.checks[0]; }
+function drafts(){ var d=readJSON(K.draft,{}); if(!d || typeof d!=='object') d={}; if(d.date!==app.date || !d.byCycle) d={date:app.date, byCycle:{}}; return d; }
+function saveDraft(){ var d=drafts(); d.byCycle[app.cycle]={items:app.st.items}; store(K.draft, JSON.stringify(d)); }
+function blankItems(cycle){ var o={}; cycleDef(cycle).items.forEach(function(it){ o[it.id]={s:'',m:'',v:'',p:null}; }); return o; }
+function loadState(){
+  var cyc=cycleDef(app.cycle);
+  var d=drafts(); var dr=d.byCycle[app.cycle];
+  var rec=findRec(app.date, app.cycle);
+  var items={};
+  cyc.items.forEach(function(it){
+    var base = rec ? rec.items.filter(function(x){ return x.qid===it.id; })[0] : null;
+    var dd = dr && dr.items ? dr.items[it.id] : null;
+    items[it.id] = dd ? {s:dd.s||'', m:dd.m||'', v:dd.v||'', p:dd.p||null} : (base ? {s:base.state||'', m:base.memo||'', v:base.value||'', p:base.photo||null} : {s:'',m:'',v:'',p:null});
+  });
+  app.st={items:items};
+  app.autoCommitted[app.cycle]= !!(rec && rec.done);
+}
+function counts(){
+  var cyc=cycleDef(app.cycle), c={ok:0,bad:0,na:0,ans:0,total:cyc.items.length};
+  cyc.items.forEach(function(it){ var s=app.st.items[it.id]?app.st.items[it.id].s:''; if(s==='ok') c.ok++; else if(s==='bad') c.bad++; else if(s==='na') c.na++; if(s) c.ans++; });
+  return c;
+}
+function buildRecord(done){
+  var cyc=cycleDef(app.cycle), c=counts();
+  var items=cyc.items.map(function(it){ var st=app.st.items[it.id]||{}; return {qid:it.id, title:it.title, state:st.s||'', value:st.v||'', memo:st.m||'', photo:st.p||null}; });
+  return { id: app.date+'|'+app.cycle, date:app.date, cycle:app.cycle, cycleTitle:cyc.title, inspector:(load(K.insp)||'').trim(), savedAt:nowISO(), done:!!done, counts:{ok:c.ok,bad:c.bad,na:c.na,answered:c.ans,total:c.total}, items:items };
+}
+function commit(auto){
+  var c=counts(); var done = c.ans===c.total && c.total>0;
+  var rec=buildRecord(done);
+  var h=hist(); var idx=-1;
+  for(var i=0;i<h.length;i++){ if(h[i].id===rec.id){ idx=i; break; } }
+  if(idx>=0){ rec.savedAt = rec.savedAt; h[idx]=rec; } else { h.unshift(rec); }
+  h.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) || String(b.savedAt).localeCompare(String(a.savedAt)); });
+  if(h.length>3000) h=h.slice(0,3000);
+  saveHist(h);
+  if(auto && done) toast('모든 항목 완료 — 일지에 자동 저장됨');
+  else if(!auto) toast(done ? '일지에 저장됨 (완료)' : '진행 중인 점검을 일지에 저장함');
+  app.st.savedAt=rec.savedAt; app.st.done=done;
+  return rec;
+}
+
+/* ---------- 렌더: 점검 ---------- */
+function statusBadge(){
+  var c=counts();
+  if(!c.ans && !(findRec(app.date,app.cycle))) return '<span class="savebadge idle">아직 입력 없음</span>';
+  if(c.ans===c.total && c.total>0) return '<span class="savebadge">✓ 완료 · 일지 자동 저장</span>';
+  if(app.st.savedAt) return '<span class="savebadge">임시 저장 · '+hhmm(app.st.savedAt)+'</span>';
+  return '<span class="savebadge idle">입력 중</span>';
+}
+function renderCheck(){
+  var v=$('#view-check'); var cyc=cycleDef(app.cycle); var c=counts();
+  var insp=load(K.insp)||'';
+  var rec=findRec(app.date,app.cycle);
+  var html='<div class="wrap">';
+  html+='<div class="datebar"><input type="date" id="chkDate" value="'+esc(app.date)+'" aria-label="점검일"><button class="todaybtn" id="chkToday" type="button">오늘</button></div>';
+  html+='<div class="inspbar"><label for="chkInsp">점검자</label><input id="chkInsp" type="text" inputmode="text" placeholder="이름 (선택)" value="'+esc(insp)+'" maxlength="30"></div>';
+  html+='<div class="chips" id="cycleChips" role="tablist" aria-label="점검 주기">';
+  DATA.checks.forEach(function(cc){
+    var h=hist(); var cnt=0; var done=false;
+    var r=null; for(var i=0;i<h.length;i++){ if(h[i].date===app.date && h[i].cycle===cc.id) r=h[i]; }
+    var note = r ? (r.done ? '완료' : '진행') : (cc.items.length+'항목');
+    html+='<button class="chip'+(cc.id===app.cycle?' on':'')+'" data-cycle="'+cc.id+'" role="tab" aria-selected="'+(cc.id===app.cycle)+'">'+esc(cc.title.replace(' 점검',''))+' <small>'+esc(note)+'</small></button>';
+  });
+  html+='</div>';
+  html+='<div class="card cycle-card">';
+  html+='<div class="row between" style="align-items:flex-start;gap:10px"><div><h3>'+esc(cyc.title)+' <span class="muted" style="font-weight:700;font-size:.78rem">· '+esc(cyc.sub)+'</span></h3><div class="cycle-note">'+esc(cyc.note)+'</div></div></div>';
+  if(cyc.id==='quarterly') html+='<span class="lawtag">⚖ 분기 정비·점검 기간 — 내부저항 전수·단자 토크·DC 차단기·지락감시 확인 (세부 주기는 직무고시·사업장 계획 확인)</span>';
+  if(cyc.id==='annual') html+='<span class="lawtag">⚖ 직무고시 — 절연저항·접지저항 측정, 방전(용량)시험, 정기검사</span>';
+  html+='<div class="prog"><div class="progbar" id="progbar"><i class="p-ok" style="width:'+(c.ok/c.total*100)+'%"></i><i class="p-bad" style="width:'+(c.bad/c.total*100)+'%"></i><i class="p-na" style="width:'+(c.na/c.total*100)+'%"></i></div>';
+  html+='<div class="progmeta"><span id="progtext">완료 '+c.ans+' / '+c.total+' · 정상 '+c.ok+' · 이상 '+c.bad+' · N/A '+c.na+'</span><span id="savebadge">'+statusBadge()+'</span></div></div>';
+  html+='<div class="cycle-actions"><button class="btn primary flex1" id="btnSave" type="button">일지에 저장</button><button class="btn flex1" id="btnReset" type="button">이 점검 비우기</button></div>';
+  html+='</div>';
+  html+='<div id="qlist">';
+  cyc.items.forEach(function(it,i){ html+=qCardHTML(it,i+1); });
+  html+='</div>';
+  html+='<div class="hintbox">입력하는 즉시 임시 저장되고, 모든 항목에 정상·이상·N/A를 고르면 일지에 자동 저장됩니다. 각 항목의 <b>부위 사진</b>을 누르면 무엇을 보는지 사진으로 크게 볼 수 있고, <b>가이드</b>를 누르면 점검 방법·정상 기준·이상 시 조치·영상 링크를 볼 수 있습니다.</div>';
+  html+='</div>';
+  v.innerHTML=html;
+  loadThumbs(v);
+  bindCheck();
+}
+function qCardHTML(it,n){
+  var st=app.st.items[it.id]||{s:'',m:'',p:null};
+  return '<div class="q-item'+(st.m||st.v||st.p?' open':'')+'" data-q="'+it.id+'" data-s="'+esc(st.s)+'">'
+   +'<div class="q-top"><span class="q-num">'+n+'</span><div class="q-title"><b>'+esc(it.title)+'</b><span class="q-hint">'+esc(it.hint||'')+'</span></div><button class="q-glink" type="button" data-guide="'+esc(it.ref)+'">가이드 ›</button></div>'
+   +'<div class="q-body">'
+   + (it.photo && photoInfo(it.photo) ? '<button class="q-photo" type="button" data-zphoto="'+esc(it.photo)+'" aria-label="부위 사진 크게 보기: '+esc(photoInfo(it.photo).title)+'"><img src="'+esc(photoSrc(it.photo))+'" alt="" loading="lazy" decoding="async"><span class="qp-t"><b>부위 사진 보기</b><small>'+esc(photoInfo(it.photo).title)+'</small></span><span class="gi-arrow">›</span></button>' : '')
+   +'<div class="seg" role="group" aria-label="'+esc(it.title)+' 판정">'
+   +'<button class="ok'+(st.s==='ok'?' on':'')+'" type="button" data-st="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>정상</button>'
+   +'<button class="bad'+(st.s==='bad'?' on':'')+'" type="button" data-st="bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v7"/><circle cx="12" cy="17.6" r="1.1" fill="currentColor" stroke="none"/></svg>이상</button>'
+   +'<button class="na'+(st.s==='na'?' on':'')+'" type="button" data-st="na">N/A</button>'
+   +'</div>'
+   +'<div class="badnote"><span>이상 항목 — 원인 확인·조치가 필요합니다.</span><button type="button" data-trouble="1">고장 대응 보기 ›</button></div>'
+   +'<div class="q-tools"><button class="tool q-memo-toggle" type="button" data-open-extra="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h5"/></svg><span class="mtx">'+((st.m||st.v||st.p)?'측정값·메모·사진 · 추가됨':'측정값·메모·사진')+'</span></button></div>'
+   +'<div class="q-extra"><input class="meas" type="text" data-meas="'+it.id+'" inputmode="text" maxlength="60" placeholder="측정값 (예: 380 V · 45 % · 12.4 mΩ · 측정 항목이 아니면 비워 두세요)" value="'+esc(st.v||'')+'"><textarea class="memo" data-memo="'+it.id+'" placeholder="확인 사항·조치 내용·N/A 사유를 적어 두세요">'+esc(st.m||'')+'</textarea>'
+   +'<div class="photo-row"><div class="thumb" data-pid="'+(st.p?esc(st.p):'')+'" data-photobox="'+it.id+'" style="'+(st.p?'':'display:none')+'"><span class="ph">사진</span>'+(st.p?'<button class="x" type="button" data-rmphoto="'+it.id+'" aria-label="사진 삭제">✕</button>':'')+'</div>'
+   +'<button class="tool" type="button" data-photo="'+it.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.6-2.3h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg>'+(st.p?'사진 바꾸기':'사진 촬영·첨부')+'</button></div></div>'
+   +'</div></div>';
+}
+function refreshCard(qid){
+  var card=$('.q-item[data-q="'+qid+'"]'); if(!card) return;
+  var st=app.st.items[qid]||{}; card.setAttribute('data-s', st.s||'');
+  $$('.seg button',card).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-st')===st.s); });
+  var box=$('.thumb',card);
+  if(box){ box.setAttribute('data-pid', st.p||''); box.style.display = st.p?'grid':'none'; box.setAttribute('data-loaded','0');
+    if(st.p){ box.innerHTML='<span class="ph">사진</span><button class="x" type="button" data-rmphoto="'+qid+'" aria-label="사진 삭제">✕</button>'; loadThumbs(card); }
+    else box.innerHTML='<span class="ph">사진</span>';
+  }
+  var pb=$('[data-photo]',card); if(pb) pb.lastChild.textContent = st.p?'사진 바꾸기':'사진 촬영·첨부';
+  var mt=$('.q-memo-toggle',card); var mtx=mt?$('.mtx',mt):null; if(mtx) mtx.textContent = (st.m||st.v||st.p)?'측정값·메모·사진 · 추가됨':'측정값·메모·사진';
+}
+function updateProgress(){
+  var c=counts(); var bar=$('#progbar');
+  if(bar){ $('.p-ok',bar).style.width=(c.ok/c.total*100)+'%'; $('.p-bad',bar).style.width=(c.bad/c.total*100)+'%'; $('.p-na',bar).style.width=(c.na/c.total*100)+'%'; }
+  var pt=$('#progtext'); if(pt) pt.textContent='완료 '+c.ans+' / '+c.total+' · 정상 '+c.ok+' · 이상 '+c.bad+' · N/A '+c.na;
+  var sb=$('#savebadge'); if(sb) sb.innerHTML=statusBadge();
+  $$('#cycleChips .chip').forEach(function(ch){ if(ch.getAttribute('data-cycle')===app.cycle){ var sm=$('small',ch); if(sm) sm.textContent = c.ans===c.total && c.total>0 ? '완료' : c.ans>0 ? '진행' : c.total+'항목'; } });
+}
+function onState(qid,s){
+  var st=app.st.items[qid]; if(!st) return;
+  st.s = (st.s===s) ? '' : s;
+  saveDraft(); refreshCard(qid); updateProgress();
+  var c=counts();
+  if(c.ans===c.total && c.total>0){ commit(true); updateProgress(); }
+  else { var h=hist(); var rec=findRec(app.date,app.cycle); if(rec){ commit(true); updateProgress(); } }
+}
+function bindCheck(){
+  var chips=$('#cycleChips'); if(chips) chips.addEventListener('click', function(e){ var b=e.target.closest('.chip'); if(!b) return; app.cycle=b.getAttribute('data-cycle'); loadState(); renderCheck(); });
+  var d=$('#chkDate'); if(d) d.addEventListener('change', function(){ if(!d.value) return; app.date=d.value; loadState(); renderCheck(); });
+  var td=$('#chkToday'); if(td) td.addEventListener('click', function(){ app.date=todayStr(); loadState(); renderCheck(); });
+  var ins=$('#chkInsp'); if(ins) ins.addEventListener('input', function(){ store(K.insp, ins.value.slice(0,30)); });
+  var sv=$('#btnSave'); if(sv) sv.addEventListener('click', function(){ commit(false); updateProgress(); });
+  var rs=$('#btnReset'); if(rs) rs.addEventListener('click', function(){
+    if(!confirm('오늘('+fmtDate(app.date)+') ‘'+cycleDef(app.cycle).title+'’ 입력과 저장 기록을 지우고 새로 시작할까요?')) return;
+    var h=hist().filter(function(r){ return !(r.date===app.date && r.cycle===app.cycle); }); saveHist(h);
+    var dd=drafts(); delete dd.byCycle[app.cycle]; store(K.draft, JSON.stringify(dd));
+    app.st={items:blankItems(app.cycle)}; if(app.st.items) saveDraft(); renderCheck(); toast('비웠습니다');
+  });
+  var ql=$('#qlist'); if(ql){
+    ql.addEventListener('click', function(e){
+      var t=e.target; var card=t.closest('.q-item'); if(!card) return; var qid=card.getAttribute('data-q');
+      var b=t.closest('[data-st]'); if(b){ onState(qid, b.getAttribute('data-st')); return; }
+      var gl=t.closest('[data-guide]'); if(gl){ openGuide(gl.getAttribute('data-guide')); return; }
+      var zp=t.closest('[data-zphoto]'); if(zp){ openZoom(zp.getAttribute('data-zphoto')); return; }
+      var oe=t.closest('[data-open-extra]'); if(oe){ card.classList.add('open'); var tx=$('textarea',card); if(tx) tx.focus(); return; }
+      var ph=t.closest('[data-photo]'); if(ph){ app.photoTarget=qid; var inp=$('#photoFile'); inp.value=''; inp.click(); return; }
+      var rm=t.closest('[data-rmphoto]'); if(rm){ var st=app.st.items[qid]; if(st && st.p){ idbDel(st.p); st.p=null; saveDraft(); refreshCard(qid); } return; }
+      var tr=t.closest('[data-trouble]'); if(tr){ go('trouble'); return; }
+    });
+    ql.addEventListener('input', function(e){
+      var ta=e.target.closest('[data-memo]'); if(ta){ var qid=ta.getAttribute('data-memo'); if(app.st.items[qid]){ app.st.items[qid].m=ta.value; clearTimeout(mem.draftT); mem.draftT=setTimeout(saveDraft,250); } return; }
+      var mi=e.target.closest('[data-meas]'); if(mi){ var qid2=mi.getAttribute('data-meas'); if(app.st.items[qid2]){ app.st.items[qid2].v=mi.value; clearTimeout(mem.draftT); mem.draftT=setTimeout(saveDraft,250); } }
+    });
+  }
+}
+function onPhotoFile(file){
+  if(!file || !app.photoTarget) return;
+  var qid=app.photoTarget;
+  resizePhoto(file).then(function(dataUrl){
+    var pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    return idbPut(pid, dataUrl).then(function(){
+      var st=app.st.items[qid]; if(!st) return;
+      if(st.p) idbDel(st.p);
+      st.p=pid; saveDraft(); refreshCard(qid);
+      var card=$('.q-item[data-q="'+qid+'"]'); if(card) card.classList.add('open');
+      toast('사진이 첨부되었습니다');
+    });
+  }).catch(function(){ toast('사진을 처리하지 못했습니다'); }).then(function(){ app.photoTarget=null; });
+}
+
+/* ---------- 렌더: 가이드 ---------- */
+function renderGuide(){
+  var v=$('#view-guide');
+  var q=(app.query||'').trim().toLowerCase();
+  var html='<div class="wrap">';
+  html+='<div class="sec-head"><div><h2>점검 방법 백과</h2><div class="sub">부위별 관리 항목 · 점검 방법 · 정상 기준 · 이상 시 조치 · 안전 · 검증된 영상</div></div></div>';
+  html+='<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="guideSearch" type="search" inputmode="search" placeholder="항목·증상·기준 검색 (예: 변압기, 부싱, VCB, 접지)" value="'+esc(app.query||'')+'"></div>';
+  html+='<details class="card refcard"><summary><span style="width:28px;height:28px;border-radius:9px;background:var(--accSoft);display:grid;place-items:center;color:var(--accInk)">≡</span>기준값 빠른표 <span class="muted small" style="font-weight:700">'+DATA.refs.length+'개</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary><table class="reftable"><thead><tr><th>항목</th><th>정상 기준·수치</th></tr></thead><tbody>';
+  DATA.refs.forEach(function(r){ html+='<tr><td>'+esc(r.k)+'</td><td>'+esc(r.v)+'<small>'+esc(r.note)+'</small></td></tr>'; });
+  html+='</tbody></table></details>';
+  html+='<details class="card refcard"><summary><span style="width:28px;height:28px;border-radius:9px;background:var(--warnSoft);display:grid;place-items:center;color:var(--warn)">§</span>법정 기준 요약 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary><div>';
+  DATA.law.forEach(function(l){ html+='<div class="lawitem"><b>'+esc(l.t)+'</b><span>'+esc(l.d)+'</span></div>'; });
+  html+='</div></details>';
+  var total=0, shown=0;
+  DATA.groups.forEach(function(g){
+    var hit=[];
+    g.items.forEach(function(it,j){
+      var hay=(it.title+' '+it.lead+' '+g.title+' '+it.how.join(' ')+' '+it.normal.join(' ')+' '+it.abnormal.map(function(a){return a.s+' '+a.a;}).join(' ')).toLowerCase();
+      if(!q || hay.indexOf(q)>=0) hit.push({it:it,n:j+1});
+    });
+    total+=g.items.length; shown+=hit.length;
+    if(q && !hit.length) return;
+    var open = !!app.guideOpen[g.id] || !!q;
+    html+='<div class="card grp'+(open?' open':'')+'" data-grp="'+g.id+'"><button class="grp-head" type="button" aria-expanded="'+open+'"><span class="grp-no">'+g.no+'</span><span class="grp-t"><b>'+esc(g.title)+'</b><small>'+esc(g.tagline)+'</small></span><span class="grp-cnt">'+hit.length+'</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="grp-items">';
+    hit.forEach(function(h){ html+='<button class="g-item" type="button" data-gitem="'+h.it.id+'"><span class="gi-main"><b>'+esc(h.it.title)+'</b><span>'+esc(h.it.lead)+'</span></span><span class="gi-arrow">›</span></button>'; });
+    html+='</div></div>';
+  });
+  if(q && !shown) html+='<div class="card empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><div>‘'+esc(app.query)+'’ 검색 결과가 없습니다.</div></div>';
+  html+='<div class="hintbox">총 '+DATA.groups.length+'개 분류 · '+total+'개 항목 · 부위 사진 '+((DATA.photos||[]).length)+'컷 · 검증된 한국어 YouTube 영상 '+Object.keys(YT).length+'개(2026-12-26 oEmbed HTTP 200 확인). 사진은 이해를 돕는 예시이며 현장 기종에 따라 형상이 다릅니다. 영상은 YouTube로 연결되며 데이터 통신이 필요하고, 영상 내용보다 이 앱의 기준·본문이 우선합니다.</div>';
+  html+='</div>';
+  v.innerHTML=html;
+  var si=$('#guideSearch'); if(si){ si.addEventListener('input', function(){ app.query=si.value; clearTimeout(mem.qT); mem.qT=setTimeout(function(){ var pos=si.selectionStart; renderGuide(); var s=$('#guideSearch'); if(s){ s.focus(); try{ s.setSelectionRange(pos,pos); }catch(e){} } },220); }); }
+  v.addEventListener('click', function(e){
+    var gh=e.target.closest('.grp-head'); if(gh){ var g=gh.closest('.grp'); var id=g.getAttribute('data-grp'); app.guideOpen[id]=!g.classList.contains('open'); g.classList.toggle('open'); gh.setAttribute('aria-expanded', g.classList.contains('open')); return; }
+    var gi=e.target.closest('[data-gitem]'); if(gi){ openGuide(gi.getAttribute('data-gitem')); return; }
+  });
+}
+function openGuide(id){
+  var o=guideItem(id); if(!o) return;
+  var it=o.it;
+  var h='<div class="d-title">'+esc(it.title)+'</div><div class="d-lead">'+esc(it.lead)+'</div>';
+  h+=photoBlock(it.photo);
+  if(it.diagram) h+=diagramBlock(it.diagram);
+  h+='<div class="d-sec"><h4><i>1</i>관리 항목</h4><div style="font-size:.86rem;line-height:1.6">'+esc(o.g.no+' '+o.g.title)+' — '+esc(it.title)+'</div></div>';
+  h+='<div class="d-sec"><h4><i>2</i>점검 방법 (단계별)</h4><ol class="d-steps">'+it.how.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ol></div>';
+  h+='<div class="d-sec ok"><h4><i>3</i>확인해야 할 정상 기준·수치</h4><ul class="d-list">'+it.normal.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul></div>';
+  h+='<div class="d-sec bad"><h4><i>4</i>이상 시 증상·조치</h4><ul class="d-ab">'+it.abnormal.map(function(a){ return '<li><span class="s">'+esc(a.s)+'</span><span class="a">'+esc(a.a)+'</span></li>'; }).join('')+'</ul></div>';
+  h+='<div class="d-sec warn"><h4><i>5</i>주의·안전 포인트</h4><ul class="d-list warnlist">'+it.safety.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul></div>';
+  h+='<div class="d-sec"><h4><i>6</i>참고 영상 (YouTube)</h4>'+ytList(it.videos)+'</div>';
+  $('#sheet-title').textContent='점검 방법 백과 · '+o.g.no+' '+o.g.title;
+  $('#sheet-body').innerHTML=h;
+  $('#sheet').hidden=false; document.body.style.overflow='hidden';
+  $('#sheet-body').scrollTop=0;
+}
+function closeSheet(){ $('#sheet').hidden=true; document.body.style.overflow=''; }
+$('#sheet-close').addEventListener('click', closeSheet);
+$('#sheet').addEventListener('click', function(e){ if(e.target===$('#sheet')) closeSheet(); });
+$('#sheet-body').addEventListener('click', function(e){ var z=e.target.closest('[data-zphoto]'); if(z){ openZoom(z.getAttribute('data-zphoto')); } });
+$('#zoom-close').addEventListener('click', closeZoom);
+$('#zoom').addEventListener('click', function(e){ if(e.target===$('#zoom')||e.target===$('#zoom-img')||e.target.classList.contains('zoom-bd')) closeZoom(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !$('#zoom').hidden){ closeZoom(); } });
+
+/* ---------- 렌더: 대응 ---------- */
+function renderTrouble(){
+  var v=$('#view-trouble');
+  var html='<div class="wrap">';
+  html+='<div class="sec-head"><div><h2>고장·트립 빠른 대응</h2><div class="sub">증상 → 확인 순서 → 하지 말 것 → 관련 영상</div></div></div>';
+  html+='<div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.8 19.5h18.4L12 3Z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg><span>화재·감전·연료 누출·과열 등 위험이 있으면 먼저 안전한 곳으로 이동하고 전원·연료를 차단한 뒤 119·관리 책임자에게 알리세요. 아래 순서는 원인 확인용 참고이며, 자격자 지휘 아래 실시합니다.</span></div>';
+  DATA.trouble.forEach(function(t,i){
+    var open=!!app.troubleOpen[t.id];
+    html+='<div class="card t-item'+(open?' open':'')+'" data-t="'+t.id+'" data-urgent="'+(t.urgent?1:0)+'">';
+    html+='<button class="t-head" type="button" aria-expanded="'+open+'"><span class="t-ico">'+(t.urgent?'!':'?')+'</span><span class="t-tt"><b>'+esc(t.title)+'</b><small>'+esc(t.symptom)+'</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>';
+    html+='<div class="t-body"><div class="t-label">확인 순서</div><ol class="t-steps">'+t.steps.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ol>';
+    html+='<div class="t-label">하지 말 것</div><ul class="t-dont">'+t.dont.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>';
+    html+='<div class="t-label">관련 영상</div>'+ytList(t.videos)+'</div></div>';
+  });
+  html+='<div class="hintbox">증상이 해소되지 않으면 무리하게 반복 기동하지 말고 정비업체·제조사에 연락하세요. 영상은 YouTube로 연결됩니다.</div>';
+  html+='</div>';
+  v.innerHTML=html;
+  v.addEventListener('click', function(e){ var hd=e.target.closest('.t-head'); if(!hd) return; var it=hd.closest('.t-item'); var id=it.getAttribute('data-t'); app.troubleOpen[id]=!it.classList.contains('open'); it.classList.toggle('open'); hd.setAttribute('aria-expanded', it.classList.contains('open')); });
+}
+
+/* ---------- 렌더: 일지 ---------- */
+function escnl(s){ return esc(s).replace(/\n/g,'<br>'); }
+function logRecords(){
+  var h=hist().slice();
+  if(app.logFilter){ h=h.filter(function(r){ return r.date===app.logFilter; }); }
+  return h;
+}
+function stateDot(s){ return s==='ok'?'<span class="dot ok">✓</span>':s==='bad'?'<span class="dot bad">!</span>':s==='na'?'<span class="dot na">–</span>':'<span class="dot none">·</span>'; }
+function stateName(s){ return s==='ok'?'정상':s==='bad'?'이상':s==='na'?'N/A':'미입력'; }
+function renderLog(){
+  var v=$('#view-log'); var all=hist(); var list=logRecords();
+  var month=todayStr().slice(0,7); var mCount=all.filter(function(r){ return String(r.date).slice(0,7)===month; }).length;
+  var last=all.length?all[0].date:'—';
+  var html='<div class="wrap">';
+  html+='<div class="sec-head"><div><h2>점검일지·백업</h2><div class="sub">기록 열람 · 날짜 필터 · JSON 백업/복원 · 텍스트 요약</div></div></div>';
+  html+='<div class="stats"><div class="card stat"><b>'+all.length+'</b><small>전체 기록</small></div><div class="card stat"><b>'+mCount+'</b><small>이번 달</small></div><div class="card stat"><b style="font-size:.94rem;line-height:1.9">'+esc(last==='—'?'—':fmtDate(last).replace(/^\d+\. /,''))+'</b><small>최근 점검</small></div></div>';
+  html+='<div class="filters"><input type="date" id="logDate" value="'+esc(app.logFilter)+'" aria-label="날짜 필터"><button class="btn" type="button" id="logClear" style="min-height:44px">전체 보기</button></div>';
+  html+='<div class="card pad" style="margin-bottom:10px"><div class="row between" style="margin-bottom:8px"><b style="font-size:.86rem">백업·내보내기</b><span class="muted small">JSON · 텍스트</span></div><div class="io-grid"><button class="btn soft" type="button" id="btnExportJson">JSON 내보내기</button><button class="btn" type="button" id="btnImportJson">JSON 가져오기</button><button class="btn" type="button" id="btnExportText">텍스트 요약</button><button class="btn" type="button" id="btnPrint">인쇄하기</button></div><div class="hintbox" style="margin-top:9px">JSON에는 점검 기록이 담기고 <b>사진은 포함되지 않습니다</b>(사진은 기기 안에만 보관). 기기 분실·브라우저 데이터 삭제에 대비해 정기적으로 JSON을 내보내 보관하세요. 가져오기는 같은 앱의 백업 파일만 인식하며, 같은 날짜·주기 기록은 최신 파일 내용으로 바뀝니다.</div></div>';
+  if(!list.length){
+    html+='<div class="card empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg><div>'+(app.logFilter?esc(fmtDate(app.logFilter))+' 기록이 없습니다.':'아직 저장된 점검 기록이 없습니다.<br>‘점검’ 탭에서 항목을 입력하고 저장해 보세요.')+'</div></div>';
+  }
+  list.forEach(function(r){
+    var open=!!app.logOpen[r.id];
+    var c=r.counts||{};
+    html+='<div class="card logcard" data-rec="'+esc(r.id)+'">';
+    html+='<div class="log-head"><div class="row between" style="align-items:flex-start;gap:8px"><div><div class="log-date">'+esc(fmtDate(r.date))+' · '+esc(r.cycleTitle||r.cycle)+'</div><div class="log-meta"><span class="pill acc">'+(r.done?'완료':'진행 중')+'</span><span class="pill ok">정상 '+(c.ok||0)+'</span><span class="pill bad">이상 '+(c.bad||0)+'</span><span class="pill">N/A '+(c.na||0)+'</span>'+(r.inspector?'<span class="pill">점검자 '+esc(r.inspector)+'</span>':'')+'<span class="pill">저장 '+esc(hhmm(r.savedAt))+'</span></div></div><button class="tool" type="button" data-toggle-rec="'+esc(r.id)+'">'+(open?'접기':'항목 보기')+'</button></div></div>';
+    if(open){
+      html+='<div class="log-items">';
+      (r.items||[]).forEach(function(it){
+        html+='<div class="log-item">'+stateDot(it.state)+'<div class="li-main"><b>'+esc(it.title||it.qid)+' <span class="muted small" style="font-weight:700">· '+stateName(it.state)+'</span></b>'+(it.value?'<span class="li-memo"><b>측정값</b> '+esc(it.value)+'</span>':'')+(it.memo?'<span class="li-memo">'+escnl(it.memo)+'</span>':'')+(it.photo?'<div class="thumb" data-pid="'+esc(it.photo)+'"><span class="ph">사진</span></div>':'')+'</div></div>';
+      });
+      html+='<div class="log-actions"><button class="btn soft" type="button" data-text-rec="'+esc(r.id)+'">이 기록 텍스트 요약</button><button class="btn soft" type="button" data-share-rec="'+esc(r.id)+'">이 기록 공유</button><button class="btn" type="button" data-edit-rec="'+esc(r.id)+'">점검 탭에서 이어 쓰기</button><button class="btn danger" type="button" data-del-rec="'+esc(r.id)+'">삭제</button></div>';
+      html+='</div>';
+    }
+    html+='</div>';
+  });
+  html+='</div>';
+  v.innerHTML=html; loadThumbs(v);
+  $('#logDate').addEventListener('change', function(){ app.logFilter=this.value; renderLog(); });
+  $('#logClear').addEventListener('click', function(){ app.logFilter=''; renderLog(); });
+  $('#btnExportJson').addEventListener('click', function(){ openTextModal('JSON 내보내기 (백업)', JSON.stringify({app:'upsbattery', version:1, exportedAt:nowISO(), history:hist()}, null, 1), 'upsbattery-backup-'+todayStr()+'.json', 'application/json'); });
+  $('#btnExportText').addEventListener('click', function(){ openTextModal('텍스트 요약 내보내기', summaryText(logRecords().length?logRecords():hist()), 'upsbattery-summary-'+todayStr()+'.txt', 'text/plain'); });
+  $('#btnImportJson').addEventListener('click', function(){ var f=$('#importFile'); f.value=''; f.click(); });
+  $('#btnPrint').addEventListener('click', function(){ window.print(); });
+  v.addEventListener('click', function(e){
+    var tg=e.target.closest('[data-toggle-rec]'); if(tg){ var id=tg.getAttribute('data-toggle-rec'); app.logOpen[id]=!app.logOpen[id]; renderLog(); return; }
+    var tx=e.target.closest('[data-text-rec]'); if(tx){ var id2=tx.getAttribute('data-text-rec'); var r=hist().filter(function(x){return x.id===id2;})[0]; if(r) openTextModal('점검일지 요약', summaryText([r]), 'upsbattery-'+r.date+'-'+r.cycle+'.txt', 'text/plain'); return; }
+    var sx=e.target.closest('[data-share-rec]'); if(sx){ var id5=sx.getAttribute('data-share-rec'); var r5=hist().filter(function(x){return x.id===id5;})[0]; if(r5) shareOut('UPS·정류기반·축전지 점검일지', summaryText([r5])); return; }
+    var ed=e.target.closest('[data-edit-rec]'); if(ed){ var id3=ed.getAttribute('data-edit-rec'); var r2=hist().filter(function(x){return x.id===id3;})[0]; if(r2){ app.date=r2.date; app.cycle=r2.cycle; loadState(); go('check'); } return; }
+    var dl=e.target.closest('[data-del-rec]'); if(dl){ var id4=dl.getAttribute('data-del-rec'); if(confirm('이 점검 기록을 삭제할까요? (되돌릴 수 없습니다)')){ saveHist(hist().filter(function(x){ return x.id!==id4; })); renderLog(); toast('기록을 삭제했습니다'); } return; }
+  });
+}
+function summaryText(recs){
+  var out=[]; out.push('[UPS·정류기반·축전지 실무 점검 일지]'); out.push('전기시설관리 실무 시리즈 3호 · v'+DATA.meta.version); out.push('');
+  if(!recs.length){ out.push('저장된 기록이 없습니다.'); return out.join('\n'); }
+  recs.forEach(function(r,ri){
+    var c=r.counts||{};
+    out.push('■ '+fmtDate(r.date)+' · '+(r.cycleTitle||r.cycle)+(r.done?' [완료]':' [진행 중]'));
+    if(r.inspector) out.push('점검자: '+r.inspector);
+    out.push('결과: 정상 '+(c.ok||0)+' · 이상 '+(c.bad||0)+' · N/A '+(c.na||0)+' (입력 '+(c.answered||0)+'/'+(c.total||0)+')');
+    var bad=(r.items||[]).filter(function(i){return i.state==='bad';});
+    if(bad.length){ out.push(''); out.push('  [이상 항목]'); bad.forEach(function(i){ out.push('  - '+i.title+(i.value?' ['+i.value+']':'')+(i.memo?' : '+i.memo.replace(/\n/g,' / '):'')); }); }
+    var okm=(r.items||[]).filter(function(i){return i.state==='ok' && i.memo;});
+    if(okm.length){ out.push(''); out.push('  [정상·메모]'); okm.forEach(function(i){ out.push('  - '+i.title+' : '+i.memo.replace(/\n/g,' / ')); }); }
+    var na=(r.items||[]).filter(function(i){return i.state==='na';});
+    if(na.length){ out.push(''); out.push('  [N/A] '+na.map(function(i){return i.title;}).join(', ')); }
+    out.push(''); out.push('  전체 항목:');
+    (r.items||[]).forEach(function(i,ix){ out.push('  '+(ix+1)+'. ['+stateName(i.state)+'] '+i.title+(i.value?' · 측정값 '+i.value:'')+(i.memo?' — '+i.memo.replace(/\n/g,' / '):'')); });
+    if(ri<recs.length-1){ out.push(''); out.push('----------------------------------------'); out.push(''); }
+  });
+  out.push(''); out.push('※ '+DATA.disclaimer);
+  return out.join('\n');
+}
+$('#importFile').addEventListener('change', function(){
+  var f=this.files && this.files[0]; if(!f) return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      var j=JSON.parse(fr.result);
+      if(!j || j.app!=='upsbattery' || !Array.isArray(j.history)) { toast('이 앱의 JSON 백업 파일이 아닙니다'); return; }
+      var valid=j.history.filter(function(r){ return r && typeof r.date==='string' && typeof r.cycle==='string' && Array.isArray(r.items); });
+      if(!valid.length){ toast('가져올 기록이 없습니다'); return; }
+      if(!confirm('백업 기록 '+valid.length+'건을 가져옵니다. 같은 날짜·주기 기록은 백업 내용으로 바뀝니다. 계속할까요?')) return;
+      var h=hist();
+      valid.forEach(function(r){ var i=-1; for(var k=0;k<h.length;k++){ if(h[k].id===r.id){ i=k; break; } } if(i>=0) h[i]=r; else h.push(r); });
+      h.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) || String(b.savedAt||'').localeCompare(String(a.savedAt||'')); });
+      saveHist(h); renderLog(); toast(valid.length+'건을 가져왔습니다');
+    }catch(e){ toast('JSON을 읽지 못했습니다: '+e.message); }
+  };
+  fr.readAsText(f);
+});
+
+/* ---------- 시스템 공유(안드로이드 Intent.ACTION_SEND) · JSON 백업 저장 ---------- */
+function nativeBridge(){ try{ return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.UpsBatteryBridge) || null; }catch(e){ return null; } }
+function fallbackShare(title, text){
+  if(navigator.share){ navigator.share({title:title, text:text}).then(function(){}, function(err){ if(!err || err.name!=='AbortError'){ toast('공유를 열지 못했습니다. 복사하기를 이용하세요'); } }); }
+  else { toast('이 환경에서는 공유 창을 열 수 없습니다. 복사하기를 이용하세요'); }
+}
+function shareOut(title, text){
+  var br=nativeBridge();
+  if(br && br.shareText){ br.shareText({title:title, text:text}).then(function(){ toast('공유 창을 열었습니다'); }, function(){ fallbackShare(title, text); }); return; }
+  fallbackShare(title, text);
+}
+
+/* ---------- 텍스트 모달 ---------- */
+var tmFile=null, tmType='text/plain';
+function openTextModal(title, text, filename, type){
+  $('#tm-title').textContent=title;
+  tmFile=filename||null; tmType=type||'text/plain';
+  $('#tm-body').innerHTML='<textarea class="textarea-copy" id="tmText" readonly></textarea><div class="io-grid" style="margin-top:10px"><button class="btn primary" type="button" id="tmCopy">복사하기</button><button class="btn soft" type="button" id="tmShare">공유하기</button><button class="btn soft" type="button" id="tmDown">파일로 저장</button></div><div class="hintbox" style="margin-top:9px">안드로이드 앱에서는 ‘공유하기’로 카카오톡·문자·메일 등에 바로 보내고, ‘파일로 저장’으로 다운로드 폴더에 저장합니다. 브라우저에서는 ‘복사하기’ 후 붙여넣거나 ‘파일로 저장’을 쓰세요.</div>';
+  $('#tmText').value=text;
+  $('#textmodal').hidden=false; document.body.style.overflow='hidden';
+  $('#tmCopy').addEventListener('click', function(){
+    var ta=$('#tmText'); ta.focus(); ta.select();
+    var done=function(){ toast('복사했습니다'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(done, function(){ try{ document.execCommand('copy'); done(); }catch(e){ toast('복사가 막혔습니다. 길게 눌러 전체 선택 후 복사하세요'); } }); }
+    else { try{ document.execCommand('copy'); done(); }catch(e){ toast('길게 눌러 전체 선택 후 복사하세요'); } }
+  });
+  $('#tmShare').addEventListener('click', function(){ shareOut(title, $('#tmText').value); });
+  $('#tmDown').addEventListener('click', function(){
+    var br=nativeBridge();
+    if(br && br.saveBackup){
+      br.saveBackup({filename:tmFile||'upsbattery-backup.json', content:$('#tmText').value}).then(function(res){ toast('저장됨: '+(res && res.path ? res.path : (tmFile||'파일'))); }, function(){ toast('저장하지 못했습니다. 공유하기·복사하기를 이용하세요'); });
+      return;
+    }
+    try{
+      var blob=new Blob([$('#tmText').value], {type:tmType});
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=tmFile||'export.txt'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+      toast('저장을 시도했습니다. 안 되면 복사하기를 이용하세요');
+    }catch(e){ toast('저장이 막혔습니다. 복사하기를 이용하세요'); }
+  });
+}
+function closeTextModal(){ $('#textmodal').hidden=true; document.body.style.overflow=''; }
+$('#tm-close').addEventListener('click', closeTextModal);
+$('#textmodal').addEventListener('click', function(e){ if(e.target===$('#textmodal')) closeTextModal(); });
+
+/* ---------- 렌더: 설정 ---------- */
+function renderSettings(){
+  var v=$('#view-settings'); var u=ui();
+  var theme=document.documentElement.getAttribute('data-theme');
+  var html='<div class="wrap">';
+  html+='<div class="sec-head"><div><h2>시리즈 안내·설정</h2><div class="sub">전기시설관리 실무 시리즈 12주제 · 화면 설정 · 앱 정보</div></div></div>';
+  html+='<div class="card pad" style="margin-bottom:10px"><div class="row between" style="margin-bottom:8px"><b style="font-size:.9rem">전기시설관리 실무 시리즈</b><span class="pill acc">3호 제작 완료</span></div><div class="ser-grid">';
+  DATA.series.forEach(function(s){
+    var cur=s.status==='current';
+    html+='<div class="ser'+(cur?' cur':'')+'"><span class="sno">'+pad(s.no)+'</span><span class="st"><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></span><span class="badge">'+(cur?('현재 · '+esc(s.ver||'v1.0.0')):(s.status==='next'?'다음 주제':(s.status==='done'?('완료 · '+esc(s.ver||'v1.0.0')):'예정')))+'</span></div>';
+  });
+  html+='</div><div class="hintbox" style="margin-top:10px">각 주제마다 전용 앱과 실무 책을 한 권씩 만들고, 이 앱은 통합 업데이트됩니다.</div></div>';
+
+  html+='<div class="card" style="margin-bottom:10px;overflow:hidden">';
+  html+='<div class="setrow"><span class="sl"><b>화면 모드</b><small>라이트 / 다크(현장 야간·실내 조명 대응)</small></span><span class="seg2"><button type="button" data-theme-set="light" class="'+(theme==='light'?'on':'')+'">라이트</button><button type="button" data-theme-set="dark" class="'+(theme==='dark'?'on':'')+'">다크</button></span></div>';
+  html+='<div class="setrow"><span class="sl"><b>큰 글씨·한 손 모드</b><small>글씨와 버튼을 키워 장갑 낀 손·야외에서도 쉽게</small></span><button type="button" class="sw'+(u.big?' on':'')+'" id="swBig" role="switch" aria-checked="'+(!!u.big)+'" aria-label="큰 글씨·한 손 모드"></button></div>';
+  html+='<div class="setrow"><span class="sl"><b>기본 점검자 이름</b><small>일지에 자동으로 기록됩니다</small></span><input id="setInsp" type="text" placeholder="이름" maxlength="30" value="'+esc(load(K.insp)||'')+'" style="min-height:42px;width:120px;border:1px solid var(--ln);border-radius:11px;background:var(--sf);padding:0 10px;font-weight:700;text-align:right"></div>';
+  html+='</div>';
+
+  html+='<div class="card pad" style="margin-bottom:10px"><b style="font-size:.88rem">앱 정보</b><div class="about" style="margin-top:6px"><b>UPS·정류기반·축전지 실무 점검</b> v'+DATA.meta.version+' · 전기시설관리 실무 시리즈 3호<br>점검일지는 참고용 기록이며 법정 전기설비 점검기록서·정기검사 서류를 대체하지 않습니다. 기록·사진은 이 기기에만 저장되므로 정기적으로 JSON 백업(사진 제외)을 보관하세요.<br>점검 항목 '+DATA.groups.reduce(function(a,g){return a+g.items.length;},0)+'개 · 주기별 점검표 '+DATA.checks.reduce(function(a,c){return a+c.items.length;},0)+'개 · 고장 대응 '+DATA.trouble.length+'개 · 부위 사진 '+((DATA.photos||[]).length)+'컷 · 검증된 영상 '+Object.keys(YT).length+'개<br>모든 데이터는 이 기기 안에만 저장됩니다(앱 자체 전송 없음). 인터넷 없이 동작하며, 영상 링크를 누를 때만 YouTube로 연결됩니다.</div><div class="row wrapflex" style="margin-top:10px"><a class="tool" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a><button class="tool" type="button" id="btnResetAll" style="color:var(--bad)">저장 데이터 전체 초기화</button></div></div>';
+
+  html+='<div class="card pad"><b style="font-size:.88rem">안내·면책</b><div class="about" style="margin-top:6px">'+esc(DATA.disclaimer)+'</div><div class="about" style="margin-top:8px;color:var(--ink3)">최종 갱신 '+esc(DATA.meta.updated)+' · 전기안전관리자의 직무에 관한 고시(기후에너지환경부고시 제2025-15호)·한국전기설비규정(KEC) 등 최신 기준을 확인하고 사용하세요.</div></div>';
+  html+='</div>';
+  v.innerHTML=html;
+  v.addEventListener('click', function(e){
+    var ts=e.target.closest('[data-theme-set]'); if(ts){ setUI({theme:ts.getAttribute('data-theme-set')}); renderSettings(); return; }
+    if(e.target.closest('#swBig')){ setUI({big: !ui().big}); renderSettings(); return; }
+    if(e.target.closest('#btnResetAll')){
+      if(confirm('점검 기록·임시 저장·사진·설정을 모두 지우고 초기 상태로 되돌릴까요? (되돌릴 수 없습니다)')){
+        try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('ub.v1.')===0) localStorage.removeItem(k); }); }catch(e){}
+        idbClear().then(function(){ location.reload(); });
+      }
+    }
+  });
+  var si=$('#setInsp'); if(si) si.addEventListener('input', function(){ store(K.insp, si.value.slice(0,30)); });
+}
+
+/* ---------- 내비게이션 ---------- */
+function go(tab){
+  app.tab=tab;
+  $$('.view').forEach(function(s){ s.classList.remove('active'); });
+  var el=$('#view-'+tab); if(el) el.classList.add('active');
+  $$('.tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===tab); });
+  if(tab==='check') renderCheck();
+  else if(tab==='guide') renderGuide();
+  else if(tab==='trouble') renderTrouble();
+  else if(tab==='log') renderLog();
+  else if(tab==='settings') renderSettings();
+  window.scrollTo(0,0);
+}
+$$('.tab').forEach(function(b){ b.addEventListener('click', function(){ go(b.getAttribute('data-tab')); }); });
+$('#btnTheme').addEventListener('click', function(){ var cur=document.documentElement.getAttribute('data-theme'); setUI({theme: cur==='dark'?'light':'dark'}); if(app.tab==='settings') renderSettings(); });
+$('#btnBig').addEventListener('click', function(){ setUI({big: !ui().big}); if(app.tab==='settings') renderSettings(); });
+$('#photoFile').addEventListener('change', function(){ var f=this.files && this.files[0]; if(f) onPhotoFile(f); this.value=''; });
+
+/* ---------- 시작 ---------- */
+applyUI();
+loadState();
+go('check');
+if('serviceWorker' in navigator && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) && location.protocol.indexOf('http')===0){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+}
+window.addEventListener('pagehide', function(){ try{ saveDraft(); }catch(e){} });
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden'){ try{ saveDraft(); }catch(e){} } });
+window.__ss = { go:go, state:function(){ return {tab:app.tab, cycle:app.cycle, date:app.date, counts:counts(), hist:hist().length}; }, openGuide:openGuide };
+})();
+</script>
+</body>
+</html>

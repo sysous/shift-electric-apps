@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  release 빌드 매니페스트 오버레이.
+  allowBackup=false: 수변전 점검 기록이 안드로이드 자동 백업(구글 계정)으로 외부에 올라가지 않게 한다.
+  ※ src/debug/AndroidManifest.xml 과 내용이 같다. 한쪽만 고치지 말 것.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        tools:replace="android:allowBackup,android:fullBackupContent" />
+</manifest>

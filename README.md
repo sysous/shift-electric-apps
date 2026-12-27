@@ -198,6 +198,26 @@
 - 검수·검증 기록: `documents/facility-series/02-substation/VERIFICATION.md` · `REVIEWS.md`
 - 원스토어 등록·뮤즈 예약·피클 미니앱 최종 제출은 사용자 최종 허락 대기.
 
+## 2026-12-27 추가 — UPS·정류기반·축전지 실무 점검 v1.0.0 (전기시설관리 실무 시리즈 3호)
+
+- **v1.0.0(versionCode 1)**: 부위 사진 16컷, 도해 2종(`ups-double-conversion-bypass.png` UPS 이중변환·바이패스 흐름도 · `battery-outage-restore.png` 정전·복전·축전지 방전/복구 흐름도), SW 캐시 `upsbattery-v1.0.0`.
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/upsbattery/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/upsbattery-v1.0.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/upsbattery/privacy.html |
+| 웹앱 소스 | `upsbattery/` |
+| 빌드 키트 | `upsbattery-kit/` (Capacitor · 아이콘 · splash · Android 브릿지 `UpsBatteryBridge`) |
+
+- 패키지 `com.parkyunjae.upsbattery`, **v1.0.0(versionCode 1)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서), **`captureInput: false`**(안드로이드 WebView 한글 입력 문제 대응).
+- 5탭: **점검**(일간 7·주간 5·월간 6·분기 7·반기·연간 9 = 34항목, 정상/이상/N/A + 측정값·메모·사진) · **가이드**(6분류 37항목: 계통 이해·방식·용량 / UPS 본체·인버터·바이패스 / 정류기반·DC 전원 계통 / 축전지 뱅크·셀 점검 / 측정·진단·안전 / 유지관리·교체·기록, 부위 사진 16컷 + 도해 2종, 기준값 빠른표 19개, 법정 기준 6개, 용어집) · **대응**(고장 대응 14개) · **일지**(기록·날짜 필터·JSON 백업/복원·텍스트 요약·시스템 공유) · **설정**(시리즈 로드맵 1~12호).
+- **공유·백업**: Android `Intent.ACTION_SEND` 브릿지 `UpsBatteryBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백, `UpsBatteryBridge.saveBackup`(MediaStore Downloads).
+- **검증된 한국어 YouTube 111개**(oEmbed HTTP 200 111/111) → 책 QR 111/111 OpenCV 2중 디코드.
+- 인터넷 없이 동작, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
+- 검수·검증 기록: `documents/facility-series/03-ups-battery/VERIFICATION.md` · `REVIEWS.md`
+- 원스토어 등록·뮤즈 예약·피클 미니앱 최종 제출은 사용자 최종 허락 대기.
+
 ## 폴더
 
 ```
@@ -221,10 +241,12 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ bible-journal/           통독·기도 다이어리 · 만년형 성경일독·기도수첩 (index.html, manifest.json, sw.js, privacy.html, icons/)
 ├─ bible-journal-kit/       통독·기도 다이어리 안드로이드 빌드 키트·검수/홍보 도구
 ├─ substation/              수변전설비 실무 점검 · 전기시설관리 실무 시리즈 2호 (index.html, manifest.json, sw.js, privacy.html, icons/, photos/)
+├─ upsbattery/              UPS·정류기반·축전지 실무 점검 · 전기시설관리 실무 시리즈 3호 (index.html, manifest.json, sw.js, privacy.html, icons/, photos/, 도해 2종)
 ├─ substation-kit/          수변전설비 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · SubstationBridge)
+├─ upsbattery-kit/          UPS·정류기반·축전지 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · UpsBatteryBridge)
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
-├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh · build-bible-journal-apk.sh · build-substation-apk.sh (Actions 가 실행하는 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh · build-bible-journal-apk.sh · build-substation-apk.sh · build-upsbattery-apk.sh (Actions 가 실행하는 빌드)
 ├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서

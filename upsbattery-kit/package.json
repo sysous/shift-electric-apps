@@ -1,0 +1,20 @@
+{
+  "name": "upsbattery-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UPS·정류기반·축전지 실무 점검 — UPS 부하율·바이패스·정류기반 부동충전·축전지 셀 전압·내부저항·비중·열화 점검 항목·고장 대응·점검일지·검증된 YouTube 영상 (전기시설관리 실무 시리즈 3호 · Capacitor 안드로이드 래퍼 · PWA 를 APK로 감싼다)",
+  "scripts": {
+    "www": "rm -rf www && mkdir -p www && cp -R ../upsbattery/. www/",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "apk": "cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
