@@ -772,7 +772,7 @@ def run_flow_tests(browser):
     check(dl.suggested_filename == "pastor-ministry-backup-20270110.json", "백업 파일명 (%s)" % dl.suggested_filename)
     with open(backup_path, encoding="utf-8") as f:
         bk = json.load(f)
-    check(bk.get("app") == "pastor-ministry" and bk.get("appVersion") == "1.0.0", "백업 JSON 메타 (v1.0.0)")
+    check(bk.get("app") == "pastor-ministry" and bk.get("appVersion") == "1.1.0", "백업 JSON 메타 (v1.1.0)")
     d = bk["data"]
     check(len(d["visits"]) == 2 and len(d["disciples"]) == 1 and len(d["groups"]) == 1 and len(d["meetings"]) == 1, "백업에 심방·양육·그룹·모임 포함")
     check(len(d["events"]) == 1 and len(d["prayers"]) == 1 and len(d["todos"]) == 2, "백업에 일정·기도·할 일 포함")
@@ -1012,7 +1012,7 @@ def run_offline_test(browser):
     }""")
     check(cached >= 7, "오프라인 캐시에 핵심 리소스 저장 (%d개)" % cached)
     sw_names = page.evaluate("async () => await caches.keys()")
-    check(any("pastor-ministry-v1.0.0" in k for k in sw_names), "서비스워커 캐시 이름 pastor-ministry-v1.0.0")
+    check(any("pastor-ministry-v1.1.0" in k for k in sw_names), "서비스워커 캐시 이름 pastor-ministry-v1.1.0")
     ctx.set_offline(True)
     page.reload(wait_until="load")
     page.wait_for_timeout(520)

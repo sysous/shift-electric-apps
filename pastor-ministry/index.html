@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#12233d">
-<meta name="description" content="교역자·리더 사역 다이어리 — 심방·양육 기록, 셀·순모임 출석과 나눔, 2027 교회력·연간 사역 일정, 중보기도와 사역 할 일. 홈 화면 위젯과 카카오톡 공유까지. 100% 오프라인, 광고 없음, 기록은 기기 안에만 저장됩니다.">
+<meta name="description" content="교역자·리더 사역 다이어리 — 심방·양육 기록, 셀·순모임 출석과 나눔, 2027 교회력·연간 사역 일정, 중보기도와 사역 할 일. 홈 화면 위젯과 카카오톡 공유까지. 인터넷 연결 없이 쓰는 오프라인 앱, 광고 없음, 기록은 기기 안에만 저장됩니다.">
 <title>사역 다이어리</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -24,6 +24,8 @@
     --shadow:0 20px 42px -32px rgba(22,30,48,.55), 0 1px 0 rgba(255,255,255,.72) inset;
     --nav-bg:rgba(255,251,242,.90);
     --radius:20px;
+    --fs:1;
+    --fs-cal:1;
     --serif:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",Georgia,serif;
     --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,sans-serif;
   }
@@ -55,12 +57,14 @@
       --nav-bg:rgba(13,26,45,.90);
     }
   }
+  :root[data-fs="lg"]{ --fs:1.15; --fs-cal:1.075 }
+  :root[data-fs="xl"]{ --fs:1.3; --fs-cal:1.1 }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0; padding:0}
   html{-webkit-text-size-adjust:100%}
   body{
     background:radial-gradient(120% 52% at 50% -8%, var(--emerald-soft), transparent 58%), var(--paper);
-    color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.6;
+    color:var(--ink); font-family:var(--sans); font-size:calc(15px * var(--fs,1)); line-height:1.6;
     min-height:100vh; -webkit-font-smoothing:antialiased;
     word-break:keep-all; overflow-wrap:anywhere;
   }
@@ -75,13 +79,13 @@
   /* ---------- header ---------- */
   header.top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:2px 0 14px}
   .brand{min-width:0}
-  .brand .eyebrow{font-size:9.5px; letter-spacing:.26em; color:var(--gold); font-weight:800}
-  .brand h1{font-family:var(--serif); font-size:clamp(21px,5.8vw,26px); line-height:1.2; margin:2px 0 0; font-weight:700; letter-spacing:-.02em; white-space:nowrap}
+  .brand .eyebrow{font-size:calc(9.5px * var(--fs,1)); letter-spacing:.26em; color:var(--gold); font-weight:800}
+  .brand h1{font-family:var(--serif); font-size:calc(clamp(21px,5.8vw,26px) * var(--fs,1)); line-height:1.2; margin:2px 0 0; font-weight:700; letter-spacing:-.02em; white-space:nowrap}
   .brand h1 i{font-style:normal; color:var(--gold-2); margin:0 5px; font-size:.7em; vertical-align:.12em}
-  .brand .sub{font-size:11.5px; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand .sub{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .top-right{display:flex; align-items:center; gap:6px; flex:0 0 auto}
-  .icon-btn{display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:13px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); cursor:pointer; box-shadow:var(--shadow); flex:0 0 auto; padding:0; font-size:20px; line-height:1}
-  .icon-btn.sm{width:36px; height:36px; border-radius:12px; font-size:19px}
+  .icon-btn{display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:13px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); cursor:pointer; box-shadow:var(--shadow); flex:0 0 auto; padding:0; font-size:calc(20px * var(--fs,1)); line-height:1}
+  .icon-btn.sm{width:36px; height:36px; border-radius:12px; font-size:calc(19px * var(--fs,1))}
   .icon-btn svg{width:19px; height:19px}
   .icon-btn:active{transform:scale(.96)}
 
@@ -90,21 +94,27 @@
   .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px}
   .card.tight{padding:12px 14px}
   .sh{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
-  .sh h2{font-family:var(--serif); font-size:16.5px; font-weight:700; letter-spacing:-.02em; margin:0; line-height:1.3}
+  .sh h2{font-family:var(--serif); font-size:calc(16.5px * var(--fs,1)); font-weight:700; letter-spacing:-.02em; margin:0; line-height:1.3}
   .sh .link{flex:0 0 auto}
-  .link{border:0; background:none; padding:2px 0; font-size:12px; font-weight:700; color:var(--emerald); cursor:pointer; white-space:nowrap}
+  .link{border:0; background:none; padding:2px 0; font-size:calc(12px * var(--fs,1)); font-weight:700; color:var(--emerald); cursor:pointer; white-space:nowrap}
   .link.danger{color:var(--danger)}
   .muted{color:var(--ink-3)}
-  .empty{color:var(--ink-3); font-size:13px; margin:6px 0 10px; line-height:1.7}
-  .hint{font-size:11.5px; color:var(--ink-3); line-height:1.65; margin:8px 0 0}
-  .savehint{font-size:11px; font-weight:700; color:var(--ink-3); white-space:nowrap}
+  .empty{color:var(--ink-3); font-size:calc(13px * var(--fs,1)); margin:6px 0 10px; line-height:1.7}
+  .hint{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3); line-height:1.65; margin:8px 0 0}
+  .draft-hint{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3); line-height:1.55; margin:10px 0 0}
+  .draft-hint.on{color:var(--emerald); font-weight:700}
+  .draft-bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 10px; padding:11px 13px; border-radius:16px; background:var(--gold-soft); border:1px solid var(--gold-line)}
+  .draft-bar .db-text{flex:1 1 150px; min-width:0; font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--ink); line-height:1.4}
+  .draft-bar .db-text small{display:block; margin-top:2px; font-size:calc(11px * var(--fs,1)); font-weight:600; color:var(--ink-3); line-height:1.45}
+  .draft-bar .db-acts{display:flex; gap:6px; flex:0 0 auto; margin-left:auto}
+  .savehint{font-size:calc(11px * var(--fs,1)); font-weight:700; color:var(--ink-3); white-space:nowrap}
   .savehint.on{color:var(--emerald)}
-  .mini-count{font-size:11.5px; font-weight:700; color:var(--ink-3); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .mini-count{font-size:calc(11.5px * var(--fs,1)); font-weight:700; color:var(--ink-3); white-space:nowrap; font-variant-numeric:tabular-nums}
 
   /* ---------- buttons ---------- */
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 16px; border-radius:14px; font-weight:700; font-size:13.5px; border:1px solid transparent; cursor:pointer; text-decoration:none; letter-spacing:-.01em; line-height:1.2}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 16px; border-radius:14px; font-weight:700; font-size:calc(13.5px * var(--fs,1)); border:1px solid transparent; cursor:pointer; text-decoration:none; letter-spacing:-.01em; line-height:1.2}
   .btn:active{transform:scale(.985)}
-  .btn.sm{min-height:38px; padding:0 13px; font-size:12.5px; border-radius:12px}
+  .btn.sm{min-height:38px; padding:0 13px; font-size:calc(12.5px * var(--fs,1)); border-radius:12px}
   .btn-block{width:100%}
   .btn-primary{background:linear-gradient(180deg,var(--emerald-2),var(--emerald)); color:#fffdf6; box-shadow:0 12px 22px -14px rgba(30,122,94,.8)}
   :root[data-theme="dark"] .btn-primary{color:#06130e}
@@ -115,7 +125,7 @@
   .btn-danger{background:var(--danger); color:#fffdf6}
   .btn-danger-ghost{background:var(--danger-soft); border-color:transparent; color:var(--danger)}
   .btn-col{display:flex; flex-direction:column; gap:8px}
-  .chip-btn{display:inline-flex; align-items:center; gap:5px; min-height:32px; padding:0 11px; border-radius:999px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .chip-btn{display:inline-flex; align-items:center; gap:5px; min-height:36px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); font-size:calc(11.5px * var(--fs,1)); font-weight:700; cursor:pointer; white-space:nowrap}
 
   /* ---------- hero ---------- */
   .hero{position:relative; overflow:hidden; border-radius:24px; padding:20px 18px 18px; color:#f7f1e2;
@@ -124,33 +134,33 @@
     border:1px solid rgba(224,187,110,.30);}
   .hero .orn{position:absolute; right:-30px; top:-34px; width:188px; height:188px; opacity:.20; pointer-events:none}
   .hero-top{display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative}
-  .hero-eyebrow{font-size:10px; letter-spacing:.2em; font-weight:800; color:#d9bb7b}
-  .hero-dday{font-size:10.5px; font-weight:700; color:#f4d9a0; background:rgba(224,187,110,.14); border:1px solid rgba(224,187,110,.36); padding:4px 10px; border-radius:999px; white-space:nowrap}
-  .hero-day{position:relative; margin-top:14px; font-family:var(--serif); font-size:clamp(29px,8.6vw,38px); font-weight:700; line-height:1.15; letter-spacing:-.03em; color:#fbf6e8}
+  .hero-eyebrow{font-size:calc(10px * var(--fs,1)); letter-spacing:.2em; font-weight:800; color:#d9bb7b}
+  .hero-dday{font-size:calc(10.5px * var(--fs,1)); font-weight:700; color:#f4d9a0; background:rgba(224,187,110,.14); border:1px solid rgba(224,187,110,.36); padding:4px 10px; border-radius:999px; white-space:nowrap}
+  .hero-day{position:relative; margin-top:14px; font-family:var(--serif); font-size:calc(clamp(29px,8.6vw,38px) * var(--fs,1)); font-weight:700; line-height:1.15; letter-spacing:-.03em; color:#fbf6e8}
   .hero-day small{font-family:var(--sans); font-size:.42em; font-weight:700; color:#e0c48a; margin-left:8px; letter-spacing:0; vertical-align:.22em}
-  .hero-sub{position:relative; margin-top:5px; font-size:12.5px; color:#c3cfdf; line-height:1.6}
+  .hero-sub{position:relative; margin-top:5px; font-size:calc(12.5px * var(--fs,1)); color:#c3cfdf; line-height:1.6}
   .hero-chips{position:relative; display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
-  .hchip{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.09); color:#f3ead4; border:1px solid rgba(255,255,255,.10)}
+  .hchip{display:inline-flex; align-items:center; gap:6px; font-size:calc(11px * var(--fs,1)); font-weight:700; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.09); color:#f3ead4; border:1px solid rgba(255,255,255,.10)}
   .hchip b{color:#e9c87d; font-weight:800}
   .hero-actions{position:relative; display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
-  .hero-actions .btn{flex:1 1 132px; min-height:43px; font-size:13px; white-space:nowrap; padding:0 10px; gap:5px}
+  .hero-actions .btn{flex:1 1 132px; min-height:43px; font-size:calc(13px * var(--fs,1)); white-space:nowrap; padding:0 10px; gap:5px}
 
   /* ---------- stats ---------- */
   .quad{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
   .quad .mini{padding:10px 4px}
-  .quad .mini b{font-size:17px}
-  .quad .mini span{font-size:10px}
+  .quad .mini b{font-size:calc(17px * var(--fs,1))}
+  .quad .mini span{font-size:calc(10px * var(--fs,1))}
   .mini{border-radius:15px; background:var(--card-2); border:1px solid var(--line-2); padding:11px 9px; text-align:center; min-width:0}
-  .mini b{display:block; font-family:var(--serif); font-size:19px; font-weight:700; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums}
-  .mini span{display:block; font-size:10.5px; font-weight:600; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mini b{display:block; font-family:var(--serif); font-size:calc(19px * var(--fs,1)); font-weight:700; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums}
+  .mini span{display:block; font-size:calc(10.5px * var(--fs,1)); font-weight:600; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .mini.emerald b{color:var(--emerald)} .mini.gold b{color:var(--gold)} .mini.blue b{color:var(--blue)}
 
   /* ---------- fields ---------- */
   .field{display:block; margin-top:10px}
   .field:first-child{margin-top:0}
-  .field>span{display:block; font-size:11.5px; font-weight:700; color:var(--ink-3); letter-spacing:.01em; margin-bottom:5px}
+  .field>span{display:block; font-size:calc(11.5px * var(--fs,1)); font-weight:700; color:var(--ink-3); letter-spacing:.01em; margin-bottom:5px}
   input[type="text"], input[type="date"], input[type="number"], textarea{
-    width:100%; max-width:100%; font-size:14.5px; color:var(--ink); background:var(--card-2);
+    width:100%; max-width:100%; font-size:calc(14.5px * var(--fs,1)); color:var(--ink); background:var(--card-2);
     border:1px solid var(--line); border-radius:13px; padding:11px 12px; outline:none; line-height:1.55;
     transition:border-color .15s, box-shadow .15s; -webkit-appearance:none; appearance:none; display:block;
   }
@@ -161,18 +171,18 @@
   .two{display:grid; grid-template-columns:1fr; gap:0; margin-top:10px}
   @media (min-width:480px){ .two{grid-template-columns:1fr 1fr; gap:0 10px} .two .field{margin-top:0} }
   .field .chips-row{margin-top:2px}
-  .check{display:flex; align-items:center; gap:9px; margin-top:12px; font-size:13px; font-weight:600; color:var(--ink-2); cursor:pointer}
+  .check{display:flex; align-items:center; gap:9px; margin-top:12px; font-size:calc(13px * var(--fs,1)); font-weight:600; color:var(--ink-2); cursor:pointer}
   .check input{width:19px; height:19px; accent-color:var(--emerald); margin:0}
 
   /* ---------- tags & chips ---------- */
-  .tag{display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--card-2); border:1px solid var(--line-2); color:var(--ink-3); white-space:nowrap}
+  .tag{display:inline-flex; align-items:center; gap:4px; font-size:calc(10.5px * var(--fs,1)); font-weight:700; padding:3px 8px; border-radius:999px; background:var(--card-2); border:1px solid var(--line-2); color:var(--ink-3); white-space:nowrap}
   .tag.gold{color:var(--gold); background:var(--gold-soft); border-color:var(--gold-line)}
   .tag.emerald{color:var(--emerald); background:var(--emerald-soft); border-color:var(--emerald-line)}
   .tag.red{color:var(--red); background:rgba(176,58,46,.10); border-color:rgba(176,58,46,.26)}
   .tag.blue{color:var(--blue); background:var(--blue-soft); border-color:rgba(63,116,170,.26)}
   .tag.done{color:var(--emerald); background:var(--emerald-soft); border-color:var(--emerald-line)}
   .chips-row{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; align-items:center}
-  .fchip{border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); border-radius:999px; padding:6px 12px; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .fchip{display:inline-flex; align-items:center; min-height:36px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); border-radius:999px; padding:6px 13px; font-size:calc(11.5px * var(--fs,1)); font-weight:700; cursor:pointer; white-space:nowrap}
   .fchip.on{background:var(--emerald-soft); border-color:var(--emerald-line); color:var(--emerald)}
 
   /* ---------- bars ---------- */
@@ -182,129 +192,129 @@
   /* ---------- view head / seg ---------- */
   .vhead{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
   .vhead .btn{flex:0 0 auto; white-space:nowrap}
-  .vtitle{font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:-.025em; margin:0; line-height:1.25}
-  .vsub{font-size:12px; color:var(--ink-3); margin:4px 0 0; line-height:1.6}
+  .vtitle{font-family:var(--serif); font-size:calc(21px * var(--fs,1)); font-weight:700; letter-spacing:-.025em; margin:0; line-height:1.25}
+  .vsub{font-size:calc(12px * var(--fs,1)); color:var(--ink-3); margin:4px 0 0; line-height:1.6}
   .seg{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; background:var(--card-2); border:1px solid var(--line-2); border-radius:14px; padding:4px}
-  .seg button{border:0; background:none; border-radius:11px; padding:9px 6px; font-size:12.5px; font-weight:700; color:var(--ink-3); cursor:pointer; white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis}
+  .seg button{border:0; background:none; border-radius:11px; padding:9px 6px; font-size:calc(12.5px * var(--fs,1)); font-weight:700; color:var(--ink-3); cursor:pointer; white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis}
   .seg button.on{background:var(--card); color:var(--emerald); box-shadow:0 4px 12px -8px rgba(0,0,0,.35)}
-  .search-wrap input{background:var(--card); border-radius:999px; padding:11px 16px; font-size:13.5px}
+  .search-wrap input{background:var(--card); border-radius:999px; padding:11px 16px; font-size:calc(13.5px * var(--fs,1))}
   .form-card{border-color:var(--emerald-line)}
   .form-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
   .form-actions .btn{flex:1 1 90px}
   .d-actions{display:flex; flex-wrap:wrap; gap:7px; margin-top:8px}
   .d-block{margin-top:12px; padding-top:11px; border-top:1px solid var(--line-2)}
-  .d-block h4{margin:0 0 6px; font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--ink-3)}
-  .d-block p{margin:0; font-size:13px; color:var(--ink-2); line-height:1.6; white-space:pre-wrap}
+  .d-block h4{margin:0 0 6px; font-size:calc(11px * var(--fs,1)); font-weight:800; letter-spacing:.08em; color:var(--ink-3)}
+  .d-block p{margin:0; font-size:calc(13px * var(--fs,1)); color:var(--ink-2); line-height:1.6; white-space:pre-wrap}
   .share-btn svg{width:15px; height:15px; flex:0 0 auto}
 
   /* ---------- lists (event rows) ---------- */
   .ev-list{display:flex; flex-direction:column; gap:0}
-  .ev-row{display:flex; align-items:center; gap:10px; width:100%; border:0; border-bottom:1px solid var(--line-2); background:none; padding:9px 2px; text-align:left; cursor:pointer; font-size:13px; color:var(--ink)}
+  .ev-row{display:flex; align-items:center; gap:10px; width:100%; border:0; border-bottom:1px solid var(--line-2); background:none; padding:9px 2px; text-align:left; cursor:pointer; font-size:calc(13px * var(--fs,1)); color:var(--ink)}
   .ev-row:last-child{border-bottom:0}
   .ev-row.static{cursor:default}
-  .ev-date{flex:0 0 58px; font-size:11.5px; font-weight:700; color:var(--gold); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ev-date{flex:0 0 58px; font-size:calc(11.5px * var(--fs,1)); font-weight:700; color:var(--gold); font-variant-numeric:tabular-nums; white-space:nowrap}
   .ev-date i{font-style:normal; color:var(--ink-3); font-weight:600; margin-left:2px}
   .ev-row.hol .ev-date{color:var(--red)}
   .ev-name{flex:1; min-width:0; font-weight:600; color:var(--ink-2); line-height:1.45}
   .ev-side{flex:0 0 auto; display:flex; align-items:center; gap:6px}
-  .sub-h{margin:14px 0 2px; font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--ink-3)}
+  .sub-h{margin:14px 0 2px; font-size:calc(11px * var(--fs,1)); font-weight:800; letter-spacing:.08em; color:var(--ink-3)}
 
   /* ---------- calendar ---------- */
   .cal-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
   .cal-title{text-align:center; min-width:0; flex:1}
-  .cal-title b{display:block; font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:-.02em; line-height:1.25}
-  .cal-title .eng{display:block; font-size:9px; letter-spacing:.22em; color:var(--gold); font-weight:800; margin-top:1px}
-  .cal-title .tagline{display:block; font-size:10.5px; color:var(--ink-3); margin-top:2px; font-weight:600}
+  .cal-title b{display:block; font-family:var(--serif); font-size:calc(21px * var(--fs,1)); font-weight:700; letter-spacing:-.02em; line-height:1.25}
+  .cal-title .eng{display:block; font-size:calc(9px * var(--fs,1)); letter-spacing:.22em; color:var(--gold); font-weight:800; margin-top:1px}
+  .cal-title .tagline{display:block; font-size:calc(10.5px * var(--fs,1)); color:var(--ink-3); margin-top:2px; font-weight:600}
   .cal-tools{display:flex; justify-content:center; gap:6px; margin-top:9px; flex-wrap:wrap}
   .wdrow, .cal-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px}
   .wdrow{margin-top:11px}
-  .wd{text-align:center; font-size:10.5px; font-weight:700; color:var(--ink-3); padding:4px 0}
+  .wd{text-align:center; font-size:calc(10.5px * var(--fs,1)); font-weight:700; color:var(--ink-3); padding:4px 0}
   .wd.sun{color:var(--red)} .wd.sat{color:var(--blue)}
   .cal-grid{margin-top:3px}
   .day{position:relative; min-width:0; border:1px solid transparent; background:transparent; border-radius:11px; padding:4px 0 4px; min-height:55px; display:flex; flex-direction:column; align-items:center; gap:1px; cursor:pointer; color:var(--ink); font-family:inherit}
-  .day .dn{font-size:12.5px; font-weight:700; font-variant-numeric:tabular-nums; width:25px; height:25px; display:grid; place-items:center; border-radius:999px; line-height:1}
+  .day .dn{font-size:calc(12.5px * var(--fs,1)); font-weight:700; font-variant-numeric:tabular-nums; width:25px; height:25px; display:grid; place-items:center; border-radius:999px; line-height:1}
   .day.sun .dn{color:var(--red)} .day.sat .dn{color:var(--blue)}
   .day.holiday .dn{background:var(--red); color:#fffdf6}
   .day.today .dn{box-shadow:0 0 0 2px var(--gold-2)}
   .day.sel{background:var(--emerald-soft); border-color:var(--emerald-line)}
   .day.out{opacity:.34}
-  .day .dl{font-size:8px; line-height:1.15; font-weight:700; text-align:center; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 1px; letter-spacing:-.02em}
+  .day .dl{font-size:calc(8px * var(--fs-cal,1)); line-height:1.15; font-weight:700; text-align:center; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 1px; letter-spacing:-.02em}
   .day .dl.dl-hol{color:var(--red)} .day .dl.dl-ch{color:var(--gold)}
   .day .dl.none{visibility:hidden}
   .day .dots{display:flex; gap:2px; height:4px; align-items:center}
   .dot{width:4.5px; height:4.5px; border-radius:999px; display:inline-block; flex:0 0 auto}
   .dot.e{background:var(--emerald-2)} .dot.v{background:var(--gold-2)} .dot.f{background:var(--blue)}
-  .legend{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px; font-size:10.5px; font-weight:600; color:var(--ink-3)}
+  .legend{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px; font-size:calc(10.5px * var(--fs,1)); font-weight:600; color:var(--ink-3)}
   .legend span{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
   .legend .lg-gold{color:var(--gold); font-weight:800} .legend .lg-hol{color:var(--red); font-weight:800}
-  .detail .d-title{font-family:var(--serif); font-size:17px; font-weight:700; margin:0; letter-spacing:-.02em}
+  .detail .d-title{font-family:var(--serif); font-size:calc(17px * var(--fs,1)); font-weight:700; margin:0; letter-spacing:-.02em}
   .ev-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
-  .ev-line{display:flex; align-items:flex-start; gap:7px; font-size:12.5px; color:var(--ink-2); margin-top:7px; line-height:1.5; font-weight:600}
+  .ev-line{display:flex; align-items:flex-start; gap:7px; font-size:calc(12.5px * var(--fs,1)); color:var(--ink-2); margin-top:7px; line-height:1.5; font-weight:600}
   .ev-line>span:last-child{flex:1; min-width:0}
   .lists-grid{display:grid; grid-template-columns:1fr; gap:14px}
   @media (min-width:560px){ .lists-grid{grid-template-columns:1fr 1fr} }
   .list-card{padding:14px 16px 8px}
-  .list-card h3{font-family:var(--serif); font-size:14.5px; margin:0 0 4px; font-weight:700}
+  .list-card h3{font-family:var(--serif); font-size:calc(14.5px * var(--fs,1)); margin:0 0 4px; font-weight:700}
 
   /* ---------- visits ---------- */
   .vcard{padding:15px 16px}
   .v-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap}
   .date-chip{display:inline-flex; align-items:baseline; gap:6px}
-  .date-chip b{font-family:var(--serif); font-size:13.5px; font-weight:700; color:var(--gold)}
-  .date-chip i{font-style:normal; font-size:10.5px; font-weight:700; color:var(--ink-3)}
-  .vname{font-family:var(--serif); font-size:18px; font-weight:700; letter-spacing:-.02em; line-height:1.3; margin:0; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
-  .vbody{margin:6px 0 0; font-size:13px; color:var(--ink-2); line-height:1.65; white-space:pre-wrap}
-  .vquote{margin-top:8px; font-size:12.5px; color:var(--ink-2); line-height:1.6; padding:8px 11px; border-left:2px solid var(--gold-2); background:var(--gold-soft); border-radius:0 11px 11px 0; white-space:pre-wrap}
-  .vprayer{margin-top:8px; font-size:12.5px; color:var(--ink-2); line-height:1.6; padding:8px 11px; border:1px solid var(--emerald-line); background:var(--emerald-soft); border-radius:12px; white-space:pre-wrap}
-  .vlabel{display:inline-block; font-size:10px; font-weight:800; color:var(--emerald); letter-spacing:.06em; margin-right:6px}
+  .date-chip b{font-family:var(--serif); font-size:calc(13.5px * var(--fs,1)); font-weight:700; color:var(--gold)}
+  .date-chip i{font-style:normal; font-size:calc(10.5px * var(--fs,1)); font-weight:700; color:var(--ink-3)}
+  .vname{font-family:var(--serif); font-size:calc(18px * var(--fs,1)); font-weight:700; letter-spacing:-.02em; line-height:1.3; margin:0; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .vbody{margin:6px 0 0; font-size:calc(13px * var(--fs,1)); color:var(--ink-2); line-height:1.65; white-space:pre-wrap}
+  .vquote{margin-top:8px; font-size:calc(12.5px * var(--fs,1)); color:var(--ink-2); line-height:1.6; padding:8px 11px; border-left:2px solid var(--gold-2); background:var(--gold-soft); border-radius:0 11px 11px 0; white-space:pre-wrap}
+  .vprayer{margin-top:8px; font-size:calc(12.5px * var(--fs,1)); color:var(--ink-2); line-height:1.6; padding:8px 11px; border:1px solid var(--emerald-line); background:var(--emerald-soft); border-radius:12px; white-space:pre-wrap}
+  .vlabel{display:inline-block; font-size:calc(10px * var(--fs,1)); font-weight:800; color:var(--emerald); letter-spacing:.06em; margin-right:6px}
   .vlabel.gold{color:var(--gold)}
   .card-actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:11px; padding-top:10px; border-top:1px solid var(--line-2)}
-  .follow-badge{display:inline-flex; align-items:center; gap:5px; margin-top:8px; font-size:11px; font-weight:700; color:var(--ink-3)}
-  .form-sub{font-size:11.5px; font-weight:700; color:var(--ink-3); margin:12px 0 4px; letter-spacing:.01em}
+  .follow-badge{display:inline-flex; align-items:center; gap:5px; margin-top:8px; font-size:calc(11px * var(--fs,1)); font-weight:700; color:var(--ink-3)}
+  .form-sub{font-size:calc(11.5px * var(--fs,1)); font-weight:700; color:var(--ink-3); margin:12px 0 4px; letter-spacing:.01em}
 
   /* ---------- growth ---------- */
   .gcard{padding:15px 16px}
   .g-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
-  .gname{font-family:var(--serif); font-size:17px; font-weight:700; letter-spacing:-.02em; line-height:1.3; margin:0}
-  .gcourse{font-size:11.5px; color:var(--ink-3); font-weight:700; margin-top:2px}
-  .g-pct{font-family:var(--serif); font-size:19px; font-weight:700; color:var(--emerald); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .gname{font-family:var(--serif); font-size:calc(17px * var(--fs,1)); font-weight:700; letter-spacing:-.02em; line-height:1.3; margin:0}
+  .gcourse{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3); font-weight:700; margin-top:2px}
+  .g-pct{font-family:var(--serif); font-size:calc(19px * var(--fs,1)); font-weight:700; color:var(--emerald); white-space:nowrap; font-variant-numeric:tabular-nums}
   .g-pct.done{color:var(--gold)}
   .g-steps{display:grid; grid-template-columns:repeat(auto-fill,minmax(42px,1fr)); gap:6px; margin-top:10px}
   .g-step{border:1px solid var(--line); background:var(--card-2); border-radius:11px; padding:6px 2px 5px; cursor:pointer; text-align:center; min-width:0; min-height:44px}
-  .g-step b{display:block; font-size:12px; font-weight:700; color:var(--ink-2); font-variant-numeric:tabular-nums; line-height:1.2}
-  .g-step span{display:block; font-size:8.5px; color:var(--ink-3); font-weight:700; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .g-step b{display:block; font-size:calc(12px * var(--fs,1)); font-weight:700; color:var(--ink-2); font-variant-numeric:tabular-nums; line-height:1.2}
+  .g-step span{display:block; font-size:calc(8.5px * var(--fs,1)); color:var(--ink-3); font-weight:700; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .g-step.on{background:linear-gradient(160deg,var(--emerald-2),var(--emerald)); border-color:transparent}
   .g-step.on b, .g-step.on span{color:#fffdf6}
-  .g-memo{margin-top:9px; font-size:12px; color:var(--ink-3); line-height:1.6; white-space:pre-wrap}
+  .g-memo{margin-top:9px; font-size:calc(12px * var(--fs,1)); color:var(--ink-3); line-height:1.6; white-space:pre-wrap}
 
   /* ---------- cell / groups ---------- */
   .gchips{display:flex; gap:6px; overflow-x:auto; padding:2px 0 4px; -webkit-overflow-scrolling:touch; scrollbar-width:none}
   .gchips::-webkit-scrollbar{display:none}
-  .gchip{flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink-2); border-radius:999px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; max-width:60vw; overflow:hidden; text-overflow:ellipsis}
+  .gchip{flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink-2); border-radius:999px; padding:8px 14px; font-size:calc(12.5px * var(--fs,1)); font-weight:700; cursor:pointer; white-space:nowrap; max-width:60vw; overflow:hidden; text-overflow:ellipsis}
   .gchip.on{background:var(--emerald-soft); border-color:var(--emerald-line); color:var(--emerald)}
   .gchip.add{border-style:dashed; color:var(--ink-3)}
   .memchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
-  .memchip{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--card-2); border:1px solid var(--line-2); border-radius:999px; padding:5px 10px}
-  .memchip button{border:0; background:none; color:var(--ink-3); cursor:pointer; font-size:14px; line-height:1; padding:0 0 0 2px}
+  .memchip{display:inline-flex; align-items:center; gap:5px; font-size:calc(11.5px * var(--fs,1)); font-weight:700; color:var(--ink-2); background:var(--card-2); border:1px solid var(--line-2); border-radius:999px; padding:5px 10px}
+  .memchip button{border:0; background:none; color:var(--ink-3); cursor:pointer; font-size:calc(14px * var(--fs,1)); line-height:1; padding:0 0 0 2px}
   .mem-add{display:flex; gap:7px; margin-top:8px}
   .mem-add input{flex:1}
   .mem-add .btn{flex:0 0 auto}
-  .gmeta{font-size:12px; color:var(--ink-3); font-weight:700; margin-top:3px}
+  .gmeta{font-size:calc(12px * var(--fs,1)); color:var(--ink-3); font-weight:700; margin-top:3px}
   .att-list{display:flex; flex-direction:column; border:1px solid var(--line-2); border-radius:14px; overflow:hidden; background:var(--card-2)}
   .att-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-bottom:1px solid var(--line-2)}
   .att-row:last-child{border-bottom:0}
-  .att-name{font-size:13.5px; font-weight:700; color:var(--ink); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .att-name{font-size:calc(13.5px * var(--fs,1)); font-weight:700; color:var(--ink); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .att-seg{display:flex; gap:4px; flex:0 0 auto}
-  .att-seg button{border:1px solid var(--line); background:var(--card); color:var(--ink-3); border-radius:9px; padding:5px 10px; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .att-seg button{border:1px solid var(--line); background:var(--card); color:var(--ink-3); border-radius:10px; min-height:38px; padding:6px 12px; font-size:calc(11.5px * var(--fs,1)); font-weight:700; cursor:pointer; white-space:nowrap}
   .att-seg button.on.p{background:var(--emerald-soft); border-color:var(--emerald-line); color:var(--emerald)}
   .att-seg button.on.a{background:rgba(176,58,46,.10); border-color:rgba(176,58,46,.28); color:var(--red)}
   .att-note{margin:0 0 8px; width:100%}
   .att-note-wrap{padding:0 10px 8px; border-bottom:1px solid var(--line-2); background:var(--card-2)}
-  .att-count{font-size:11.5px; font-weight:700; color:var(--ink-3); margin-top:6px}
+  .att-count{font-size:calc(11.5px * var(--fs,1)); font-weight:700; color:var(--ink-3); margin-top:6px}
   .mcard{padding:15px 16px}
   .m-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; flex-wrap:wrap}
   .m-stats{display:flex; flex-direction:column; gap:2px; margin-top:8px}
-  .m-stat{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; font-weight:600; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--line-2)}
+  .m-stat{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:calc(12px * var(--fs,1)); font-weight:600; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--line-2)}
   .m-stat:last-child{border-bottom:0}
   .m-stat b{color:var(--ink); font-weight:700}
   .m-stat .warn{color:var(--red); font-weight:800}
@@ -320,11 +330,11 @@
   .pcheck svg{width:13px; height:13px}
   .prayer.answered .pcheck{background:var(--emerald); border-color:var(--emerald)}
   .pbody{flex:1; min-width:0}
-  .pbody p{margin:0; font-size:13.5px; line-height:1.55; color:var(--ink); white-space:pre-wrap}
+  .pbody p{margin:0; font-size:calc(13.5px * var(--fs,1)); line-height:1.55; color:var(--ink); white-space:pre-wrap}
   .prayer.answered .pbody p{color:var(--ink-2)}
-  .pmeta{display:block; font-size:10.5px; color:var(--ink-3); font-weight:600; margin-top:2px}
+  .pmeta{display:block; font-size:calc(10.5px * var(--fs,1)); color:var(--ink-3); font-weight:600; margin-top:2px}
   .prayer.answered .pmeta{color:var(--emerald)}
-  .pdel{border:0; background:none; color:var(--ink-3); font-size:19px; line-height:1; cursor:pointer; padding:2px 4px; flex:0 0 auto}
+  .pdel{border:0; background:none; color:var(--ink-3); font-size:calc(19px * var(--fs,1)); line-height:1; cursor:pointer; padding:2px 4px; flex:0 0 auto}
 
   /* ---------- to-do ---------- */
   .todo-quick{display:flex; gap:7px; margin-bottom:4px}
@@ -337,23 +347,23 @@
   .tcheck svg{width:13px; height:13px}
   .todo-item.done .tcheck{background:var(--emerald); border-color:var(--emerald)}
   .tbody{flex:1; min-width:0}
-  .tbody p{margin:0; font-size:13.5px; line-height:1.5; color:var(--ink); font-weight:600; overflow-wrap:anywhere}
+  .tbody p{margin:0; font-size:calc(13.5px * var(--fs,1)); line-height:1.5; color:var(--ink); font-weight:600; overflow-wrap:anywhere}
   .todo-item.done .tbody p{color:var(--ink-3); text-decoration:line-through; text-decoration-color:var(--line); font-weight:600}
   .tmeta{display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:3px}
-  .tmeta .tag{font-size:10px; padding:2px 7px}
-  .tdate{font-size:10.5px; color:var(--ink-3); font-weight:700}
+  .tmeta .tag{font-size:calc(10px * var(--fs,1)); padding:2px 7px}
+  .tdate{font-size:calc(10.5px * var(--fs,1)); color:var(--ink-3); font-weight:700}
   .tdate.today{color:var(--emerald)}
   .tdate.over{color:var(--red)}
-  .tstar{color:var(--gold); font-weight:800; font-size:12.5px}
+  .tstar{color:var(--gold); font-weight:800; font-size:calc(12.5px * var(--fs,1))}
   .tact{display:flex; gap:2px; flex:0 0 auto}
-  .tact button{border:0; background:none; color:var(--ink-3); font-size:15px; line-height:1; cursor:pointer; padding:4px 5px; border-radius:8px}
-  .todo-empty{color:var(--ink-3); font-size:13px; margin:6px 0 8px; line-height:1.7}
-  .imp-btn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-3); font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .tact button{border:0; background:none; color:var(--ink-3); font-size:calc(15px * var(--fs,1)); line-height:1; cursor:pointer; padding:7px 7px; border-radius:9px}
+  .todo-empty{color:var(--ink-3); font-size:calc(13px * var(--fs,1)); margin:6px 0 8px; line-height:1.7}
+  .imp-btn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-3); font-size:calc(11.5px * var(--fs,1)); font-weight:700; cursor:pointer; white-space:nowrap}
   .imp-btn.on{background:var(--gold-soft); border-color:var(--gold-line); color:var(--gold)}
 
   /* ---------- tabbar ---------- */
   .tabbar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom)); width:min(calc(100% - 20px), 600px); display:grid; grid-template-columns:repeat(6,1fr); gap:2px; background:var(--nav-bg); border:1px solid var(--line); border-radius:22px; padding:6px; box-shadow:0 18px 40px -20px rgba(0,0,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:40}
-  .tab{display:flex; flex-direction:column; align-items:center; gap:2px; border:0; background:none; border-radius:16px; padding:7px 2px 6px; font-size:10px; font-weight:700; color:var(--ink-3); cursor:pointer; letter-spacing:-.01em; min-width:0}
+  .tab{display:flex; flex-direction:column; align-items:center; gap:2px; border:0; background:none; border-radius:16px; padding:7px 2px 6px; font-size:calc(10px * var(--fs,1)); font-weight:700; color:var(--ink-3); cursor:pointer; letter-spacing:-.01em; min-width:0}
   .tab svg{width:21px; height:21px}
   .tab.on{color:var(--emerald); background:var(--emerald-soft)}
   .tab span{white-space:nowrap}
@@ -363,26 +373,26 @@
   .sheet{width:min(100%,600px); max-height:88vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:24px 24px 0 0; padding:16px 16px calc(22px + env(safe-area-inset-bottom)); box-shadow:0 -20px 50px -20px rgba(0,0,0,.5)}
   @media (min-width:640px){ .sheet-back{align-items:center} .sheet{border-radius:24px; padding-bottom:20px} }
   .sheet-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px}
-  .sheet-head h2{font-family:var(--serif); font-size:19px; margin:0; font-weight:700; letter-spacing:-.02em}
+  .sheet-head h2{font-family:var(--serif); font-size:calc(19px * var(--fs,1)); margin:0; font-weight:700; letter-spacing:-.02em}
   .set-block{padding:13px 0; border-top:1px solid var(--line-2)}
   .set-block:first-of-type{border-top:0; padding-top:4px}
-  .set-block h3{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--ink-3); margin:0 0 9px}
-  .confirm-text{font-size:13.5px; color:var(--ink-2); line-height:1.7; margin:8px 0 2px; white-space:pre-wrap}
+  .set-block h3{font-size:calc(11.5px * var(--fs,1)); font-weight:800; letter-spacing:.06em; color:var(--ink-3); margin:0 0 9px}
+  .confirm-text{font-size:calc(13.5px * var(--fs,1)); color:var(--ink-2); line-height:1.7; margin:8px 0 2px; white-space:pre-wrap}
 
   /* ---------- toast ---------- */
-  .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + env(safe-area-inset-bottom)); background:#12233d; color:#f7f1e2; border:1px solid rgba(224,187,110,.36); font-size:12.5px; font-weight:700; padding:10px 16px; border-radius:999px; box-shadow:0 16px 30px -14px rgba(0,0,0,.6); z-index:80; max-width:calc(100% - 32px); text-align:center}
+  .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + env(safe-area-inset-bottom)); background:#12233d; color:#f7f1e2; border:1px solid rgba(224,187,110,.36); font-size:calc(12.5px * var(--fs,1)); font-weight:700; padding:10px 16px; border-radius:999px; box-shadow:0 16px 30px -14px rgba(0,0,0,.6); z-index:80; max-width:calc(100% - 32px); text-align:center}
   @media (max-width:374px){
-    .tab{font-size:9px; padding:7px 1px 6px}
+    .tab{font-size:calc(9px * var(--fs,1)); padding:7px 1px 6px}
     .tab svg{width:20px; height:20px}
     .quad{gap:4px}
-    .quad .mini b{font-size:15.5px}
-    .quad .mini span{font-size:9.5px}
-    .hero-actions .btn{font-size:12px}
+    .quad .mini b{font-size:calc(15.5px * var(--fs,1))}
+    .quad .mini span{font-size:calc(9.5px * var(--fs,1))}
+    .hero-actions .btn{font-size:calc(12px * var(--fs,1))}
   }
   @media (max-width:359px){
-    .day{min-height:51px} .day .dl{font-size:7.5px}
+    .day{min-height:51px} .day .dl{font-size:calc(7.5px * var(--fs-cal,1))}
     .g-steps{grid-template-columns:repeat(auto-fill,minmax(38px,1fr))}
-    .fchip{padding:6px 10px; font-size:11px}
+    .fchip{padding:6px 11px; font-size:calc(11px * var(--fs,1))}
   }
 </style>
 </head>
@@ -440,7 +450,7 @@
 <script>
 (function(){
 'use strict';
-var K = 'pm.', VERSION = '1.0.0';
+var K = 'pm.', VERSION = '1.1.0';
 var VISIT_TYPES = ['병원', '가정', '새가족', '전화', '상담'];
 var VISIT_CLS = {'병원':'red', '가정':'emerald', '새가족':'gold', '전화':'blue', '상담':'gold'};
 var TODO_CATS = ['설교준비', '심방', '행정', '양육', '부서'];
@@ -575,7 +585,7 @@ var ICON = {
 };
 
 /* ────────────────────────── 설정 · 상태 ────────────────────────── */
-var settings = {theme:'auto'};
+var settings = {theme:'auto', fontSize:'md'};
 var state = {
   tab:'today',
   visitQuery:'', visitFilter:'all', visitForm:null, visitOrig:null,
@@ -589,12 +599,21 @@ var state = {
 };
 var pendingConfirm = null, toastTimer = null;
 
-function loadSettings(){ var s = loadJSON('settings', {}); return { theme: (s && (s.theme === 'light' || s.theme === 'dark' || s.theme === 'auto')) ? s.theme : 'auto' }; }
-function saveSettings(){ saveJSON('settings', {theme: settings.theme}); }
+function normSettings(s){
+  s = (s && typeof s === 'object') ? s : {};
+  return {
+    theme: (s.theme === 'light' || s.theme === 'dark' || s.theme === 'auto') ? s.theme : 'auto',
+    fontSize: (s.fontSize === 'lg' || s.fontSize === 'xl') ? s.fontSize : 'md'
+  };
+}
+function loadSettings(){ return normSettings(loadJSON('settings', {})); }
+function saveSettings(){ return saveJSON('settings', {theme: settings.theme, fontSize: settings.fontSize}); }
+function fsLabel(){ return settings.fontSize === 'xl' ? '아주 크게' : settings.fontSize === 'lg' ? '크게' : '보통'; }
 function prefersDark(){ return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
 function effectiveDark(){ return settings.theme === 'dark' || (settings.theme === 'auto' && prefersDark()); }
 function applyTheme(){
   document.documentElement.setAttribute('data-theme', settings.theme);
+  document.documentElement.setAttribute('data-fs', settings.fontSize === 'lg' || settings.fontSize === 'xl' ? settings.fontSize : 'md');
   var btn = $('#themeBtn');
   if (btn) btn.innerHTML = effectiveDark() ? ICON.sun : ICON.moon;
 }
@@ -636,14 +655,28 @@ function filteredVisits(){
   if (q) list = list.filter(function(v){ return [v.name, v.type, v.passage, v.counsel, v.prayer, v.followUp].join(' ').toLowerCase().indexOf(q) >= 0; });
   return list;
 }
+function openVisitBlank(){
+  state.visitForm = blankVisitForm(); state.visitOrig = null;
+  state.tab = 'care'; state.careSeg = 'visit'; renderAll(); window.scrollTo(0, 0);
+}
+function openVisitEdit(v, id){
+  state.visitForm = { name:v.name, type:v.type, date:v.date, passage:v.passage, counsel:v.counsel, prayer:v.prayer, followUp:v.followUp, followDone:v.followDone };
+  state.visitOrig = id; state.tab = 'care'; state.careSeg = 'visit'; renderAll(); window.scrollTo(0, 0);
+}
 function newVisit(){
-  state.visitForm = { name:'', type:'가정', date:todayKey(), passage:'', counsel:'', prayer:'', followUp:'', followDone:false };
-  state.visitOrig = null; state.tab = 'care'; state.careSeg = 'visit'; renderAll(); window.scrollTo(0, 0);
+  if (state.visitForm){ state.tab = 'care'; state.careSeg = 'visit'; renderAll(); window.scrollTo(0, 0); return; } /* 이미 작성 중인 폼으로 이동 */
+  var d = loadDraft('visit');
+  if (d && !d.orig){ resumeDraft('visit'); return; } /* 작성 중이던 새 심방 초안 → 이어쓰기 */
+  if (d && d.orig){ draftConflictThen('visit', openVisitBlank); return; }
+  openVisitBlank();
 }
 function editVisit(id){
   var v = getVisit(id); if (!v) return;
-  state.visitForm = { name:v.name, type:v.type, date:v.date, passage:v.passage, counsel:v.counsel, prayer:v.prayer, followUp:v.followUp, followDone:v.followDone };
-  state.visitOrig = id; state.tab = 'care'; state.careSeg = 'visit'; renderAll(); window.scrollTo(0, 0);
+  if (state.visitForm && state.visitOrig !== id) saveDraftNow('visit');
+  var d = loadDraft('visit');
+  if (d && d.orig === id){ resumeDraft('visit'); return; }
+  if (d){ draftConflictThen('visit', function(){ openVisitEdit(v, id); }); return; }
+  openVisitEdit(v, id);
 }
 function saveVisitForm(){
   var f = state.visitForm; if (!f) return;
@@ -654,15 +687,26 @@ function saveVisitForm(){
   else list.push(rec);
   saveVisits(list);
   var wasEdit = !!state.visitOrig;
-  state.visitForm = null; state.visitOrig = null; renderAll();
+  clearDraft('visit'); state.visitForm = null; state.visitOrig = null; renderAll();
   toast(wasEdit ? '심방 기록을 수정했어요' : '심방 기록을 저장했어요');
 }
-function cancelVisitForm(){ state.visitForm = null; state.visitOrig = null; renderAll(); }
+function cancelVisitForm(){
+  if (!state.visitForm) return;
+  if (draftDirty('visit')){
+    var editing = !!state.visitOrig;
+    confirmSheet(editing ? '심방 기록 수정 취소' : '심방 기록 초안 버리기', editing ? '수정하던 내용을 버릴까요? 임시 저장된 초안도 지워져요.' : '작성하던 내용을 버릴까요? 임시 저장된 초안도 지워져요.', editing ? '수정 내용 버리기' : '초안 버리기', function(){
+      clearDraft('visit'); state.visitForm = null; state.visitOrig = null; renderAll();
+    }, true);
+    return;
+  }
+  clearDraft('visit'); state.visitForm = null; state.visitOrig = null; renderAll();
+}
 function deleteVisitConfirm(id){
   var v = getVisit(id); if (!v) return;
   confirmSheet('심방 기록 삭제', '「' + v.name + ' · ' + v.type + '」 심방 기록을 지울까요? 되돌릴 수 없어요.', '삭제', function(){
     saveVisits(loadVisits().filter(function(x){ return x.id !== id; }));
-    if (state.visitOrig === id){ state.visitForm = null; state.visitOrig = null; }
+    var dr = loadDraft('visit'); if (dr && dr.orig === id) clearDraft('visit');
+    if (state.visitOrig === id){ clearDraft('visit'); state.visitForm = null; state.visitOrig = null; }
     renderAll(); toast('심방 기록을 삭제했어요');
   }, true);
 }
@@ -671,7 +715,11 @@ function toggleFollowDone(id){
   for (var i = 0; i < list.length; i++) if (list[i].id === id) it = list[i];
   if (!it) return;
   it.followDone = !it.followDone; it.updatedAt = Date.now();
-  saveVisits(list); renderTabKeepScroll();
+  saveVisits(list);
+  /* 같은 기록을 수정 중인 폼·초안이 있으면 후속 완료 상태를 함께 맞춰 옛 값으로 덮어쓰지 않게 한다 */
+  if (state.visitForm && state.visitOrig === id){ state.visitForm.followDone = it.followDone; scheduleDraftSave('visit'); }
+  else { var dr = loadDraft('visit'); if (dr && dr.orig === id){ dr.f.followDone = it.followDone; dr.savedAt = Date.now(); saveJSON('visitDraft', dr); } }
+  renderTabKeepScroll();
   toast(it.followDone ? '후속 케어를 완료로 표시했어요' : '후속 케어를 다시 예정으로 되돌렸어요');
 }
 
@@ -700,14 +748,28 @@ function saveDisciples(a){ saveJSON('disciples', a); scheduleWidgetSync(); }
 function getDisciple(id){ return loadDisciples().filter(function(d){ return d.id === id; })[0] || null; }
 function discipleDoneCount(d){ return d.steps.filter(function(s){ return s.done; }).length; }
 function discipleIsDone(d){ return d.total > 0 && discipleDoneCount(d) === d.total; }
-function openGrowthForm(){
-  state.growForm = { name:'', course:'새가족 양육', total:8, start:todayKey(), memo:'' }; state.growOrig = null;
+function openGrowthBlank(){
+  state.growForm = blankGrowthForm(); state.growOrig = null;
   state.tab = 'care'; state.careSeg = 'growth'; renderAll(); window.scrollTo(0, 0);
+}
+function openGrowthEdit(d, id){
+  state.growForm = { name:d.name, course:d.course, total:d.total, start:d.start, memo:d.memo }; state.growOrig = id;
+  state.tab = 'care'; state.careSeg = 'growth'; renderAll(); window.scrollTo(0, 0);
+}
+function openGrowthForm(){
+  if (state.growForm){ state.tab = 'care'; state.careSeg = 'growth'; renderAll(); window.scrollTo(0, 0); return; }
+  var d = loadDraft('growth');
+  if (d && !d.orig){ resumeDraft('growth'); return; }
+  if (d && d.orig){ draftConflictThen('growth', openGrowthBlank); return; }
+  openGrowthBlank();
 }
 function editGrowth(id){
   var d = getDisciple(id); if (!d) return;
-  state.growForm = { name:d.name, course:d.course, total:d.total, start:d.start, memo:d.memo }; state.growOrig = id;
-  state.tab = 'care'; state.careSeg = 'growth'; renderAll(); window.scrollTo(0, 0);
+  if (state.growForm && state.growOrig !== id) saveDraftNow('growth');
+  var dr = loadDraft('growth');
+  if (dr && dr.orig === id){ resumeDraft('growth'); return; }
+  if (dr){ draftConflictThen('growth', function(){ openGrowthEdit(d, id); }); return; }
+  openGrowthEdit(d, id);
 }
 function saveGrowthForm(){
   var f = state.growForm; if (!f) return;
@@ -721,10 +783,20 @@ function saveGrowthForm(){
   else list.push(rec);
   saveDisciples(list);
   var wasEdit = !!state.growOrig;
-  state.growForm = null; state.growOrig = null; renderAll();
+  clearDraft('growth'); state.growForm = null; state.growOrig = null; renderAll();
   toast(wasEdit ? '양육 대상을 수정했어요' : '양육 대상을 추가했어요');
 }
-function cancelGrowthForm(){ state.growForm = null; state.growOrig = null; renderAll(); }
+function cancelGrowthForm(){
+  if (!state.growForm) return;
+  if (draftDirty('growth')){
+    var editing = !!state.growOrig;
+    confirmSheet(editing ? '양육 대상 수정 취소' : '양육 대상 초안 버리기', editing ? '수정하던 내용을 버릴까요? 임시 저장된 초안도 지워져요.' : '작성하던 내용을 버릴까요? 임시 저장된 초안도 지워져요.', editing ? '수정 내용 버리기' : '초안 버리기', function(){
+      clearDraft('growth'); state.growForm = null; state.growOrig = null; renderAll();
+    }, true);
+    return;
+  }
+  clearDraft('growth'); state.growForm = null; state.growOrig = null; renderAll();
+}
 function toggleGrowthStep(id, idx){
   var list = loadDisciples(); var it = null;
   for (var i = 0; i < list.length; i++) if (list[i].id === id) it = list[i];
@@ -738,7 +810,8 @@ function deleteGrowthConfirm(id){
   var d = getDisciple(id); if (!d) return;
   confirmSheet('양육 대상 삭제', '「' + d.name + ' · ' + d.course + '」 양육 진도 기록을 지울까요? 되돌릴 수 없어요.', '삭제', function(){
     saveDisciples(loadDisciples().filter(function(x){ return x.id !== id; }));
-    if (state.growOrig === id){ state.growForm = null; state.growOrig = null; }
+    var dr = loadDraft('growth'); if (dr && dr.orig === id) clearDraft('growth');
+    if (state.growOrig === id){ clearDraft('growth'); state.growForm = null; state.growOrig = null; }
     renderAll(); toast('양육 대상을 삭제했어요');
   }, true);
 }
@@ -993,7 +1066,7 @@ function renderToday(){
   var catChips = TODO_CATS.map(function(c){ return '<button type="button" class="fchip' + (state.todayTodoCat === c ? ' on' : '') + '" data-act="today-todo-cat" data-cat="' + c + '">' + c + '</button>'; }).join('');
   var todoCard = '<section class="card todo-card">' +
     '<div class="sh"><h2>오늘의 사역 할 일</h2><span class="mini-count">' + (todOpen.length ? '남은 ' + todOpen.length + '개' : '모두 완료') + (todDoneToday ? ' · 완료 ' + todDoneToday : '') + '</span></div>' +
-    '<div class="todo-quick"><input type="text" id="todayTodoInput" data-bind="today.todo" value="' + esc(state.todayTodoText) + '" placeholder="오늘 사역 할 일을 한 줄로 적어 보세요" aria-label="오늘 사역 할 일 추가"><button type="button" class="btn btn-primary sm" data-act="today-todo-add">추가</button></div>' +
+    '<div class="todo-quick"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="todayTodoInput" data-bind="today.todo" value="' + esc(state.todayTodoText) + '" placeholder="오늘 사역 할 일을 한 줄로 적어 보세요" aria-label="오늘 사역 할 일 추가"><button type="button" class="btn btn-primary sm" data-act="today-todo-add">추가</button></div>' +
     '<div class="chips-row">' + catChips + '<button type="button" class="imp-btn' + (state.todayTodoImp ? ' on' : '') + '" data-act="today-todo-imp" aria-pressed="' + (state.todayTodoImp ? 'true' : 'false') + '">★ 중요</button></div>' +
     (todOpen.length ? '<div class="todo-list">' + todRows + (todOpen.length > 6 ? '<p class="hint">외 ' + (todOpen.length - 6) + '개 더 있어요.</p>' : '') + '</div>' : '<p class="todo-empty">' + (todDoneToday ? '오늘 할 일을 모두 마쳤어요. 수고하셨어요!' : '오늘 예정된 사역 할 일이 없어요. 위에 적거나 「기도·할일」 탭에서 카테고리·마감일과 함께 정리해 보세요.') + '</p>') +
     '<div class="d-actions"><button type="button" class="btn btn-ghost sm" data-act="tab" data-tab="prayer">할 일 전체 보기</button></div>' +
@@ -1029,7 +1102,7 @@ function renderToday(){
     '<div class="d-actions"><button type="button" class="btn btn-ghost sm" data-act="tab" data-tab="prayer">기도제목 관리</button><button type="button" class="btn btn-ghost sm share-btn" data-act="share-prayer">' + ICON.share + '기도제목 공유</button></div>' +
     '</section>';
 
-  var quickCard = '<section class="card tight"><div class="sh" style="margin-bottom:4px"><h2 style="font-size:14.5px">빠른 공유</h2></div>' +
+  var quickCard = '<section class="card tight"><div class="sh" style="margin-bottom:4px"><h2 style="font-size:calc(14.5px * var(--fs,1))">빠른 공유</h2></div>' +
     '<div class="d-actions" style="margin-top:4px"><button type="button" class="btn btn-ghost sm share-btn" data-act="share-today">' + ICON.share + '오늘의 사역 요약</button><button type="button" class="btn btn-ghost sm share-btn" data-act="share-prayer">' + ICON.share + '중보기도 목록</button></div>' +
     '<p class="hint">카카오톡·문자 등 원하는 앱으로 바로 보낼 수 있어요. 웹에서는 공유가 안 되면 클립보드로 복사됩니다.</p></section>';
 
@@ -1042,16 +1115,18 @@ function sortDisciples(list){
 /* ────────────────────────── 심방 · 양육 화면 ────────────────────────── */
 function renderVisitForm(){
   var f = state.visitForm; var editing = !!state.visitOrig;
+  var dTs = draftHintInit('visit', f);
   var typeChips = VISIT_TYPES.map(function(t){ return '<button type="button" class="fchip' + (f.type === t ? ' on' : '') + '" data-act="visit-type" data-type="' + t + '">' + t + '</button>'; }).join('');
   return '<section class="card form-card" id="visitForm">' +
     '<div class="sh"><h2>' + (editing ? '심방 기록 수정' : '새 심방 기록') + '</h2></div>' +
-    '<label class="field"><span>대상 이름 (성도 · 가정)</span><input type="text" data-bind="vf.name" value="' + esc(f.name) + '" placeholder="예: 김은혜 권사 · 박성호 집사 가정"></label>' +
+    '<label class="field"><span>대상 이름 (성도 · 가정)</span><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-bind="vf.name" value="' + esc(f.name) + '" placeholder="예: 김은혜 권사 · 박성호 집사 가정"></label>' +
     '<div class="field"><span>심방 유형</span><div class="chips-row" style="margin-top:0">' + typeChips + '</div></div>' +
     '<div class="two"><label class="field"><span>심방 날짜</span><input type="date" data-change="vf.date" value="' + esc(f.date) + '"></label><label class="field"><span>후속 방문일 (선택)</span><input type="date" data-change="vf.followUp" value="' + esc(f.followUp) + '"></label></div>' +
-    '<label class="field"><span>본문 · 권면</span><textarea rows="3" data-bind="vf.passage" placeholder="예: 시편 23편 1-3절 — 두려움 가운데도 함께하시는 목자">' + esc(f.passage) + '</textarea></label>' +
-    '<label class="field"><span>나눈 이야기 · 권면</span><textarea rows="3" data-bind="vf.counsel" placeholder="오늘 나눈 이야기와 권면을 적어 두세요">' + esc(f.counsel) + '</textarea></label>' +
-    '<label class="field"><span>기도제목</span><textarea rows="2" data-bind="vf.prayer" placeholder="함께 기도한 제목">' + esc(f.prayer) + '</textarea></label>' +
+    '<label class="field"><span>본문 · 권면</span><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="3" data-bind="vf.passage" placeholder="예: 시편 23편 1-3절 — 두려움 가운데도 함께하시는 목자">' + esc(f.passage) + '</textarea></label>' +
+    '<label class="field"><span>나눈 이야기 · 권면</span><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="3" data-bind="vf.counsel" placeholder="오늘 나눈 이야기와 권면을 적어 두세요">' + esc(f.counsel) + '</textarea></label>' +
+    '<label class="field"><span>기도제목</span><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="2" data-bind="vf.prayer" placeholder="함께 기도한 제목">' + esc(f.prayer) + '</textarea></label>' +
     '<label class="check"><input type="checkbox" data-change="vf.followDone"' + (f.followDone ? ' checked' : '') + '><span>후속 케어를 이미 마쳤어요</span></label>' +
+    '<p class="draft-hint' + (dTs ? ' on' : '') + '" data-draft-hint="visit">' + esc(draftHintText('visit', dTs)) + '</p>' +
     '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="visit-save">저장</button><button type="button" class="btn btn-ghost" data-act="visit-cancel">취소</button>' + (editing ? '<button type="button" class="btn btn-danger-ghost" data-act="visit-del-form">삭제</button>' : '') + '</div></section>';
 }
 function renderVisitList(){
@@ -1074,12 +1149,14 @@ function renderVisitList(){
 }
 function renderGrowthForm(){
   var f = state.growForm; var editing = !!state.growOrig;
+  var dTs = draftHintInit('growth', f);
   return '<section class="card form-card" id="growthForm">' +
     '<div class="sh"><h2>' + (editing ? '양육 대상 수정' : '새 양육 대상') + '</h2></div>' +
-    '<label class="field"><span>이름</span><input type="text" data-bind="gf.name" value="' + esc(f.name) + '" placeholder="예: 이지민 자매"></label>' +
-    '<label class="field"><span>양육 과정</span><input type="text" data-bind="gf.course" value="' + esc(f.course) + '" placeholder="예: 새가족 양육 · 제자훈련 · 리더 양육" list="courseList"><datalist id="courseList">' + GROW_COURSES.map(function(c){ return '<option value="' + c + '"></option>'; }).join('') + '</datalist></label>' +
+    '<label class="field"><span>이름</span><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-bind="gf.name" value="' + esc(f.name) + '" placeholder="예: 이지민 자매"></label>' +
+    '<label class="field"><span>양육 과정</span><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-bind="gf.course" value="' + esc(f.course) + '" placeholder="예: 새가족 양육 · 제자훈련 · 리더 양육" list="courseList"><datalist id="courseList">' + GROW_COURSES.map(function(c){ return '<option value="' + c + '"></option>'; }).join('') + '</datalist></label>' +
     '<div class="two"><label class="field"><span>총 단계 (1~20)</span><input type="number" min="1" max="20" data-change="gf.total" value="' + f.total + '"></label><label class="field"><span>시작일</span><input type="date" data-change="gf.start" value="' + esc(f.start) + '"></label></div>' +
-    '<label class="field"><span>메모 (선택)</span><textarea rows="2" data-bind="gf.memo" placeholder="나눈 주제 · 교재 · 기도제목">' + esc(f.memo) + '</textarea></label>' +
+    '<label class="field"><span>메모 (선택)</span><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="2" data-bind="gf.memo" placeholder="나눈 주제 · 교재 · 기도제목">' + esc(f.memo) + '</textarea></label>' +
+    '<p class="draft-hint' + (dTs ? ' on' : '') + '" data-draft-hint="growth">' + esc(draftHintText('growth', dTs)) + '</p>' +
     '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="growth-save">저장</button><button type="button" class="btn btn-ghost" data-act="growth-cancel">취소</button>' + (editing ? '<button type="button" class="btn btn-danger-ghost" data-act="growth-del-form">삭제</button>' : '') + '</div></section>';
 }
 function renderGrowthList(){
@@ -1126,7 +1203,7 @@ function renderCare(){
   var vFilter = '<div class="chips-row" style="margin-top:2px"><button type="button" class="fchip' + (state.visitFilter === 'all' ? ' on' : '') + '" data-act="visit-filter" data-filter="all">전체</button>' +
     VISIT_TYPES.map(function(t){ return '<button type="button" class="fchip' + (state.visitFilter === t ? ' on' : '') + '" data-act="visit-filter" data-filter="' + t + '">' + t + '</button>'; }).join('') + '</div>';
   return head + seg +
-    (state.visitForm ? renderVisitForm() : '<div class="search-wrap"><input type="text" data-bind="visit.search" value="' + esc(state.visitQuery) + '" placeholder="이름 · 본문 · 권면 · 기도제목으로 찾기" aria-label="심방 검색"></div>') +
+    (state.visitForm ? renderVisitForm() : '<div class="search-wrap"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-bind="visit.search" value="' + esc(state.visitQuery) + '" placeholder="이름 · 본문 · 권면 · 기도제목으로 찾기" aria-label="심방 검색"></div>') +
     vFilter +
     '<div id="visitList" class="stack">' + renderVisitList() + '</div>';
 }
@@ -1138,10 +1215,10 @@ function renderGroupForm(){
   var memChips = f.members.map(function(m){ return '<span class="memchip">' + esc(m.name) + '<button type="button" data-act="group-member-rm" data-mid="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 삭제">×</button></span>'; }).join('');
   return '<section class="card form-card" id="groupForm">' +
     '<div class="sh"><h2>' + (editing ? '그룹 수정' : '새 그룹') + '</h2></div>' +
-    '<label class="field"><span>그룹 이름</span><input type="text" data-bind="group.name" value="' + esc(f.name) + '" placeholder="예: 은혜 목장 · 1셀 · 청년부 순모임"></label>' +
-    '<div class="two"><label class="field"><span>리더 (선택)</span><input type="text" data-bind="group.leader" value="' + esc(f.leader) + '" placeholder="예: 홍길동 목자"></label><label class="field"><span>모임 시간 (선택)</span><input type="text" data-bind="group.meet" value="' + esc(f.meet) + '" placeholder="예: 금 19:30 · 주일 오후"></label></div>' +
+    '<label class="field"><span>그룹 이름</span><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-bind="group.name" value="' + esc(f.name) + '" placeholder="예: 은혜 목장 · 1셀 · 청년부 순모임"></label>' +
+    '<div class="two"><label class="field"><span>리더 (선택)</span><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-bind="group.leader" value="' + esc(f.leader) + '" placeholder="예: 홍길동 목자"></label><label class="field"><span>모임 시간 (선택)</span><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-bind="group.meet" value="' + esc(f.meet) + '" placeholder="예: 금 19:30 · 주일 오후"></label></div>' +
     '<div class="field"><span>구성원 (' + f.members.length + '명)</span>' + (memChips ? '<div class="memchips">' + memChips + '</div>' : '') +
-      '<div class="mem-add"><input type="text" id="groupMemberInput" data-bind="group.newMember" value="' + esc(f.newMember) + '" placeholder="구성원 이름을 한 명씩 추가" aria-label="구성원 이름"><button type="button" class="btn btn-ghost sm" data-act="group-member-add">추가</button></div></div>' +
+      '<div class="mem-add"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="groupMemberInput" data-bind="group.newMember" value="' + esc(f.newMember) + '" placeholder="구성원 이름을 한 명씩 추가" aria-label="구성원 이름"><button type="button" class="btn btn-ghost sm" data-act="group-member-add">추가</button></div></div>' +
     '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="group-save">저장</button><button type="button" class="btn btn-ghost" data-act="group-cancel">취소</button></div></section>';
 }
 function meetingFormMembers(group){
@@ -1151,6 +1228,7 @@ function meetingFormMembers(group){
 }
 function renderMeetingForm(group){
   var f = state.meetingForm; var editing = !!state.meetingOrig;
+  var dTs = draftHintInit('meeting', f);
   var fms = meetingFormMembers(group);
   var presentSet = {}; f.present.forEach(function(x){ presentSet[x] = 1; });
   var rows = '';
@@ -1163,7 +1241,7 @@ function renderMeetingForm(group){
         '<button type="button" class="' + (on ? 'on p' : '') + '" data-act="mf-attend" data-mid="' + esc(mem.id) + '" data-v="1" aria-pressed="' + (on ? 'true' : 'false') + '">출석</button>' +
         '<button type="button" class="' + (!on ? 'on a' : '') + '" data-act="mf-attend" data-mid="' + esc(mem.id) + '" data-v="0" aria-pressed="' + (!on ? 'true' : 'false') + '">결석</button>' +
         '</div></div>';
-      if (!on) rows += '<div class="att-note-wrap"><input type="text" class="att-note" data-bind="mf.note" data-mid="' + esc(mem.id) + '" value="' + esc(f.absentNote[mem.id] || '') + '" placeholder="결석 메모 (예: 여행 · 시험 · 병환)" aria-label="' + esc(mem.name) + ' 결석 메모"></div>';
+      if (!on) rows += '<div class="att-note-wrap"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="att-note" data-bind="mf.note" data-mid="' + esc(mem.id) + '" value="' + esc(f.absentNote[mem.id] || '') + '" placeholder="결석 메모 (예: 여행 · 시험 · 병환)" aria-label="' + esc(mem.name) + ' 결석 메모"></div>';
     });
   }
   var pCount = fms.filter(function(mem){ return !!presentSet[mem.id]; }).length;
@@ -1171,9 +1249,10 @@ function renderMeetingForm(group){
     '<div class="sh"><h2>' + (editing ? '모임 기록 수정' : '모임 기록') + ' · ' + esc(group.name) + '</h2></div>' +
     '<label class="field"><span>모임 날짜</span><input type="date" data-change="mf.date" value="' + esc(f.date) + '"></label>' +
     '<div class="field"><span>출석 체크 (한 줄에 한 사람)</span><div class="att-list" style="margin-top:4px">' + rows + '</div><div class="att-count" data-att-count>출석 ' + pCount + ' / ' + fms.length + '</div></div>' +
-    '<label class="field"><span>나눔 요약</span><textarea rows="3" data-bind="mf.share" placeholder="오늘 나눈 말씀과 이야기를 정리해 두세요">' + esc(f.share) + '</textarea></label>' +
+    '<label class="field"><span>나눔 요약</span><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="3" data-bind="mf.share" placeholder="오늘 나눈 말씀과 이야기를 정리해 두세요">' + esc(f.share) + '</textarea></label>' +
     '<div class="sh" style="margin:12px 0 4px"><span class="form-sub" style="margin:0">기도제목</span><button type="button" class="link" data-act="mf-load-last-prayer">지난 모임 기도제목 불러오기</button></div>' +
-    '<textarea rows="3" data-bind="mf.prayer" aria-label="모임 기도제목" placeholder="함께 나눈 기도제목">' + esc(f.prayer) + '</textarea>' +
+    '<textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="3" data-bind="mf.prayer" aria-label="모임 기도제목" placeholder="함께 나눈 기도제목">' + esc(f.prayer) + '</textarea>' +
+    '<p class="draft-hint' + (dTs ? ' on' : '') + '" data-draft-hint="meeting">' + esc(draftHintText('meeting', dTs)) + '</p>' +
     '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="meeting-save">저장</button><button type="button" class="btn btn-ghost" data-act="meeting-cancel">취소</button>' + (editing ? '<button type="button" class="btn btn-danger-ghost" data-act="meeting-del-form">삭제</button>' : '') + '</div></section>';
 }
 function renderMeetingList(group){
@@ -1225,7 +1304,7 @@ function renderCell(){
       '<div class="d-actions"><button type="button" class="btn btn-primary sm" data-act="meeting-new">+ 이번 모임 기록</button><button type="button" class="btn btn-ghost sm" data-act="group-edit">그룹 수정</button><button type="button" class="btn btn-danger-ghost sm" data-act="group-del" data-id="' + esc(g.id) + '">그룹 삭제</button></div>' +
       '</section>';
     if (state.meetingForm) out += renderMeetingForm(g);
-    out += '<div class="sh" style="margin:4px 2px 0"><h2 style="font-size:15px">모임 기록</h2><span class="mini-count">' + ms.length + '회</span></div>' +
+    out += '<div class="sh" style="margin:4px 2px 0"><h2 style="font-size:calc(15px * var(--fs,1))">모임 기록</h2><span class="mini-count">' + ms.length + '회</span></div>' +
       '<div id="meetingList" class="stack">' + renderMeetingList(g) + '</div>';
   }
   return out;
@@ -1274,19 +1353,19 @@ function renderYear(){
     var dk = state.selDay; var evs = dayEvents(dk);
     var dayEvs = loadEvents().filter(function(e){ return e.date === dk; }).sort(function(a, b){ return (a.createdAt || 0) - (b.createdAt || 0); });
     var evHtml = evs.map(function(ev){ return '<div class="ev-line"><span class="tag ' + ev.cls + '">' + esc(ev.tag) + '</span><span>' + esc(ev.name) + '</span></div>'; }).join('');
-    var dayList = dayEvs.length ? '<div class="ev-list">' + dayEvs.map(function(e){ return '<div class="ev-row static"><span class="ev-name">' + esc(e.title) + ' <span class="tag ' + (EVENT_KIND_CLS[e.kind] || '') + '">' + esc(e.kind) + '</span>' + (e.memo ? '<br><span class="muted" style="font-size:11.5px;font-weight:600">' + esc(e.memo) + '</span>' : '') + '</span><span class="ev-side"><button type="button" class="link danger" data-act="event-del" data-id="' + esc(e.id) + '">삭제</button></span></div>'; }).join('') + '</div>' : '<p class="muted" style="font-size:12.5px;margin:4px 0 6px">이 날 등록된 사역 일정이 없어요.</p>';
+    var dayList = dayEvs.length ? '<div class="ev-list">' + dayEvs.map(function(e){ return '<div class="ev-row static"><span class="ev-name">' + esc(e.title) + ' <span class="tag ' + (EVENT_KIND_CLS[e.kind] || '') + '">' + esc(e.kind) + '</span>' + (e.memo ? '<br><span class="muted" style="font-size:calc(11.5px * var(--fs,1));font-weight:600">' + esc(e.memo) + '</span>' : '') + '</span><span class="ev-side"><button type="button" class="link danger" data-act="event-del" data-id="' + esc(e.id) + '">삭제</button></span></div>'; }).join('') + '</div>' : '<p class="muted" style="font-size:calc(12.5px * var(--fs,1));margin:4px 0 6px">이 날 등록된 사역 일정이 없어요.</p>';
     var kindChips = EVENT_KINDS.map(function(k){ return '<button type="button" class="fchip' + (state.eventKind === k ? ' on' : '') + '" data-act="event-kind" data-kind="' + k + '">' + k + '</button>'; }).join('');
     var dayVisitHtml = '';
     var dayVs = loadVisits().filter(function(v){ return v.date === dk || v.followUp === dk; });
     if (dayVs.length) dayVisitHtml = '<div class="d-block"><h4>이 날 심방 · 후속</h4>' + dayVs.map(function(v){ return '<div class="ev-line"><span class="tag ' + (VISIT_CLS[v.type] || '') + '">' + esc(v.type) + '</span><span>' + esc(v.name) + (v.date === dk ? ' <span class="muted">· 심방</span>' : '') + (v.followUp === dk ? ' <span class="muted">· 후속 방문</span>' : '') + '</span></div>'; }).join('') + '</div>';
     detail = '<section class="card detail" id="dayDetail">' +
       '<div class="sh"><h2 class="d-title">' + esc(prettyDate(dk)) + '</h2><button type="button" class="link" data-act="cal-clear-day">선택 해제</button></div>' +
-      (evHtml || '<p class="muted" style="font-size:12.5px;margin:2px 0">교회력 절기·공휴일이 없는 날이에요.</p>') +
+      (evHtml || '<p class="muted" style="font-size:calc(12.5px * var(--fs,1));margin:2px 0">교회력 절기·공휴일이 없는 날이에요.</p>') +
       dayVisitHtml +
       '<div class="d-block"><h4>사역 일정</h4>' + dayList +
-        '<label class="field" style="margin-top:8px"><span>일정 제목</span><input type="text" id="eventTitle" data-bind="event.title" value="' + esc(state.eventTitle) + '" placeholder="예: 추수감사 주일 · 부서 연합 기도회"></label>' +
+        '<label class="field" style="margin-top:8px"><span>일정 제목</span><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="eventTitle" data-bind="event.title" value="' + esc(state.eventTitle) + '" placeholder="예: 추수감사 주일 · 부서 연합 기도회"></label>' +
         '<div class="chips-row">' + kindChips + '</div>' +
-        '<label class="field"><span>메모 (선택)</span><input type="text" id="eventMemo" data-bind="event.memo" value="' + esc(state.eventMemo) + '" placeholder="시간 · 장소 · 담당"></label>' +
+        '<label class="field"><span>메모 (선택)</span><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="eventMemo" data-bind="event.memo" value="' + esc(state.eventMemo) + '" placeholder="시간 · 장소 · 담당"></label>' +
         '<div class="form-actions"><button type="button" class="btn btn-primary sm" data-act="event-add">이 날 일정 추가</button></div></div>' +
       '</section>';
   }
@@ -1306,7 +1385,7 @@ function renderYear(){
   var allRows = filtered.map(function(e){
     var d = parseDk(e.date); var dd = ddayOf(e.date);
     var past = e.date < tk;
-    return '<div class="ev-row static' + (past ? ' past' : '') + '" data-event-row="' + esc(e.id) + '"><span class="ev-date' + (past ? ' muted' : '') + '">' + (d.getMonth() + 1) + '.' + d.getDate() + ' <i>' + WD_S[d.getDay()] + '</i></span><span class="ev-name">' + esc(e.title) + ' <span class="tag ' + (EVENT_KIND_CLS[e.kind] || '') + '">' + esc(e.kind) + '</span>' + (e.memo ? '<br><span class="muted" style="font-size:11.5px;font-weight:600">' + esc(e.memo) + '</span>' : '') + '</span><span class="ev-side">' + (past ? '' : '<span class="tag ' + (dd.c === 'today' ? 'emerald' : 'gold') + '">' + dd.t + '</span>') + '<button type="button" class="link danger" data-act="event-del" data-id="' + esc(e.id) + '">삭제</button></span></div>';
+    return '<div class="ev-row static' + (past ? ' past' : '') + '" data-event-row="' + esc(e.id) + '"><span class="ev-date' + (past ? ' muted' : '') + '">' + (d.getMonth() + 1) + '.' + d.getDate() + ' <i>' + WD_S[d.getDay()] + '</i></span><span class="ev-name">' + esc(e.title) + ' <span class="tag ' + (EVENT_KIND_CLS[e.kind] || '') + '">' + esc(e.kind) + '</span>' + (e.memo ? '<br><span class="muted" style="font-size:calc(11.5px * var(--fs,1));font-weight:600">' + esc(e.memo) + '</span>' : '') + '</span><span class="ev-side">' + (past ? '' : '<span class="tag ' + (dd.c === 'today' ? 'emerald' : 'gold') + '">' + dd.t + '</span>') + '<button type="button" class="link danger" data-act="event-del" data-id="' + esc(e.id) + '">삭제</button></span></div>';
   }).join('');
   var allCard = '<section class="card"><div class="sh"><h2>연간 사역 일정</h2><span class="mini-count">' + filtered.length + '개</span></div>' + (allRows ? '<div class="ev-list">' + allRows + '</div>' : '<p class="empty" style="margin:2px 0 4px">아직 등록한 사역 일정이 없어요.</p>') + '</section>';
 
@@ -1353,7 +1432,7 @@ function renderPrayer(){
   var head = '<div class="vhead"><div><h2 class="vtitle">기도 · 할 일</h2><p class="vsub">사역 중보기도의 응답을 기록하고, 설교준비·심방·행정·양육·부서 할 일을 정리합니다.</p></div></div>';
   var prayerCard = '<section class="card">' +
     '<div class="sh"><h2>사역 중보기도</h2><span class="mini-count">기도 중 ' + openP + ' · 응답 ' + ansP + '</span></div>' +
-    '<div class="prayer-add"><input type="text" id="prayerInput" data-bind="prayer.text" value="' + esc(state.prayerText) + '" placeholder="함께 기도할 제목을 적어 보세요" aria-label="기도제목 추가"><button type="button" class="btn btn-primary sm" data-act="prayer-add">추가</button></div>' +
+    '<div class="prayer-add"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="prayerInput" data-bind="prayer.text" value="' + esc(state.prayerText) + '" placeholder="함께 기도할 제목을 적어 보세요" aria-label="기도제목 추가"><button type="button" class="btn btn-primary sm" data-act="prayer-add">추가</button></div>' +
     '<div class="chips-row">' + [['open','기도 중 ' + openP], ['answered','응답 ' + ansP], ['all','전체 ' + P.length]].map(function(x){ return '<button type="button" class="fchip' + (state.pFilter === x[0] ? ' on' : '') + '" data-act="prayer-filter" data-filter="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
     '<div class="prayer-list" id="prayerList">' + renderPrayerList() + '</div>' +
     '<div class="d-actions"><button type="button" class="btn btn-ghost sm share-btn" data-act="share-prayer">' + ICON.share + '기도제목 공유하기</button></div>' +
@@ -1361,7 +1440,7 @@ function renderPrayer(){
   var catChips = TODO_CATS.map(function(c){ return '<button type="button" class="fchip' + (state.todoDraft.cat === c ? ' on' : '') + '" data-act="todo-cat" data-cat="' + c + '">' + c + '</button>'; }).join('');
   var todoCard = '<section class="card">' +
     '<div class="sh"><h2>사역 할 일</h2><button type="button" class="link danger" data-act="todo-clear-done">완료 정리</button></div>' +
-    '<div class="todo-quick"><input type="text" id="todoInput" data-bind="todo.draft.text" value="' + esc(state.todoDraft.text) + '" placeholder="사역 할 일을 적어 보세요" aria-label="사역 할 일 추가"><button type="button" class="btn btn-primary sm" data-act="todo-add">추가</button></div>' +
+    '<div class="todo-quick"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="todoInput" data-bind="todo.draft.text" value="' + esc(state.todoDraft.text) + '" placeholder="사역 할 일을 적어 보세요" aria-label="사역 할 일 추가"><button type="button" class="btn btn-primary sm" data-act="todo-add">추가</button></div>' +
     '<div class="chips-row">' + catChips + '<button type="button" class="imp-btn' + (state.todoDraft.imp ? ' on' : '') + '" data-act="todo-imp" aria-pressed="' + (state.todoDraft.imp ? 'true' : 'false') + '">★ 중요</button></div>' +
     '<label class="field"><span>마감일 (선택)</span><input type="date" data-change="todo.draft.due" value="' + esc(state.todoDraft.due) + '"></label>' +
     '<div class="chips-row">' + [['open','할 일 ' + openT], ['done','완료 ' + doneT], ['all','전체 ' + allT.length]].map(function(x){ return '<button type="button" class="fchip' + (tf === x[0] ? ' on' : '') + '" data-act="todo-filter" data-filter="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
@@ -1385,10 +1464,13 @@ function recordStats(){
 }
 function renderSettings(){
   var st = recordStats();
-  var head = '<div class="vhead"><div><h2 class="vtitle">설정 · 백업</h2><p class="vsub">테마, 기록 현황, 홈 화면 위젯, JSON 백업과 복원, 개인정보 안내.</p></div></div>';
+  var head = '<div class="vhead"><div><h2 class="vtitle">설정 · 백업</h2><p class="vsub">테마, 글자 크기, 기록 현황, 홈 화면 위젯, JSON 백업과 복원, 개인정보 안내.</p></div></div>';
   var themeCard = '<section class="card"><div class="sh"><h2>테마</h2><span class="mini-count">' + (settings.theme === 'auto' ? '기기 설정 따름' : settings.theme === 'light' ? '미색 페이퍼' : '딥 네이비') + '</span></div>' +
     '<div class="seg"><button type="button" class="' + (settings.theme === 'auto' ? 'on' : '') + '" data-act="set-theme" data-theme="auto">자동</button><button type="button" class="' + (settings.theme === 'light' ? 'on' : '') + '" data-act="set-theme" data-theme="light">미색 라이트</button><button type="button" class="' + (settings.theme === 'dark' ? 'on' : '') + '" data-act="set-theme" data-theme="dark">딥 네이비</button></div>' +
     '<p class="hint">1호 「교회 다이어리」와 같은 딥 네이비 · 에메랄드 · 앤티크 골드 · 미색 페이퍼 팔레트입니다.</p></section>';
+  var fsCard = '<section class="card"><div class="sh"><h2>글자 크기</h2><span class="mini-count">' + fsLabel() + '</span></div>' +
+    '<div class="seg"><button type="button" class="' + (settings.fontSize === 'md' ? 'on' : '') + '" data-act="set-fs" data-fs="md">보통</button><button type="button" class="' + (settings.fontSize === 'lg' ? 'on' : '') + '" data-act="set-fs" data-fs="lg">크게</button><button type="button" class="' + (settings.fontSize === 'xl' ? 'on' : '') + '" data-act="set-fs" data-fs="xl">아주 크게</button></div>' +
+    '<p class="hint">보통 · 크게(115%) · 아주 크게(130%) — 화면 전체 글자가 함께 커지고, 설정은 이 기기에 저장돼요.</p></section>';
   var statCard = '<section class="card"><div class="sh"><h2>기록 현황</h2><span class="mini-count">모두 이 기기 안에</span></div>' +
     '<div class="quad"><div class="mini emerald"><b>' + st.visits + '</b><span>심방 기록</span></div><div class="mini gold"><b>' + st.dActive + '</b><span>양육 진행</span></div><div class="mini blue"><b>' + st.answered + '/' + st.prayers + '</b><span>기도 응답</span></div><div class="mini"><b style="color:var(--red)">' + st.todoOpen + '</b><span>할 일 남음</span></div></div>' +
     '<p class="hint">양육 수료 ' + st.dDone + '명 · 셀·순모임 ' + st.groups + '그룹 / 모임 기록 ' + st.meetings + '회 · 교회·부서 일정 ' + st.events + '개 · 할 일 ' + st.todos + '개 중 남은 ' + st.todoOpen + '개 · 모든 기록은 이 기기의 저장소에만 보관됩니다.</p></section>';
@@ -1400,12 +1482,12 @@ function renderSettings(){
     '<button type="button" class="btn btn-primary btn-block" data-act="export-json">JSON 파일로 내보내기</button>' +
     '<button type="button" class="btn btn-ghost btn-block" data-act="import-json">JSON 백업 불러오기</button><input type="file" id="importFile" accept="application/json,.json" hidden>' +
     '<button type="button" class="btn btn-ghost btn-block" data-act="copy-summary">전체 사역 요약 텍스트 복사</button></div>' +
-    '<p class="hint">폰을 바꾸거나 앱을 지우기 전에 꼭 내보내 두세요. 불러오기는 지금 기록을 백업 내용으로 바꿉니다. 백업에는 심방·양육·셀 모임·일정·기도·할 일이 모두 들어 있습니다.</p></section>';
+    '<p class="hint">폰을 바꾸거나 앱을 지우기 전에 꼭 내보내 두세요. 불러오기는 지금 기록을 백업 내용으로 바꿉니다. 백업에는 심방·양육·셀 모임·일정·기도·할 일·설정이 모두 들어 있습니다. 작성 중인 초안은 백업에 포함되지 않고, 불러오기 때 지워집니다.</p></section>';
   var infoCard = '<section class="card"><div class="sh"><h2>안내</h2></div><div class="btn-col">' +
     '<a class="btn btn-ghost btn-block" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></div>' +
-    '<p class="hint">사역 다이어리 v' + VERSION + ' · 100% 오프라인 · 광고 없음 · 회원가입 없음 · 서버 전송 없음 · 성경 본문 미수록(장·절 참조만 기록) · 교회 다이어리 패밀리 라인업 2호</p></section>';
+    '<p class="hint">사역 다이어리 v' + VERSION + ' · 인터넷 연결 없이 사용 · 광고 없음 · 회원가입 없음 · 서버 전송 없음 · 성경 본문 미수록(장·절 참조만 기록) · 교회 다이어리 패밀리 라인업 2호</p></section>';
   var resetCard = '<section class="card"><button type="button" class="btn btn-danger-ghost btn-block" data-act="reset-all">모든 기록 지우기</button><p class="hint">심방·양육·셀 모임·사역 일정·기도·할 일 기록을 모두 지웁니다. 2단계 확인을 거치며 되돌릴 수 없어요.</p></section>';
-  return head + themeCard + statCard + widgetCard + backupCard + infoCard + resetCard;
+  return head + themeCard + fsCard + statCard + widgetCard + backupCard + infoCard + resetCard;
 }
 
 /* ────────────────────────── 공유하기 (카카오톡 등) ────────────────────────── */
@@ -1471,17 +1553,204 @@ function buildPrayerShareText(){
   return L.join('\n');
 }
 
+/* ────────────────────────── 검색 디바운스 · 자동 임시 저장(초안) ────────────────────────── */
+var searchTimer = null;
+function scheduleVisitSearch(){
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(function(){ searchTimer = null; renderVisitListRefresh(); }, 140);
+}
+var DRAFT_KEYS = { visit:'visitDraft', growth:'growthDraft', meeting:'meetingDraft' };
+var DRAFT_META = {
+  visit: { form:'visitForm', orig:'visitOrig', label:'심방 기록' },
+  growth: { form:'growForm', orig:'growOrig', label:'양육 대상' },
+  meeting: { form:'meetingForm', orig:'meetingOrig', label:'모임 기록' }
+};
+var DRAFT_KINDS = ['visit', 'growth', 'meeting'];
+var draftTimers = { visit:null, growth:null, meeting:null };
+var draftSince = { visit:0, growth:0, meeting:0 };
+
+function blankVisitForm(){ return { name:'', type:'가정', date:todayKey(), passage:'', counsel:'', prayer:'', followUp:'', followDone:false }; }
+function blankGrowthForm(){ return { name:'', course:'새가족 양육', total:8, start:todayKey(), memo:'' }; }
+function normVisitForm(f){
+  f = f || {};
+  return { name:String(f.name || ''), type: VISIT_TYPES.indexOf(f.type) >= 0 ? f.type : '가정', date: validDate(f.date) ? f.date : todayKey(),
+    passage:String(f.passage || ''), counsel:String(f.counsel || ''), prayer:String(f.prayer || ''), followUp: validDate(f.followUp) ? f.followUp : '', followDone:!!f.followDone };
+}
+function normGrowthForm(f){
+  f = f || {};
+  return { name:String(f.name || ''), course:String(f.course || '새가족 양육'), total: clampInt(f.total || 8, 1, 20), start: validDate(f.start) ? f.start : todayKey(), memo:String(f.memo || '') };
+}
+function normMeetingForm(f){
+  f = f || {};
+  var notes = {};
+  if (f.absentNote && typeof f.absentNote === 'object' && !Array.isArray(f.absentNote)) Object.keys(f.absentNote).forEach(function(k){ if (String(f.absentNote[k] || '').trim()) notes[k] = String(f.absentNote[k]); });
+  return { date: validDate(f.date) ? f.date : todayKey(), present: Array.isArray(f.present) ? f.present.map(String) : [], absentNote: notes, share:String(f.share || ''), prayer:String(f.prayer || '') };
+}
+function sortedIds(a){ return (Array.isArray(a) ? a : []).slice().map(String).sort().join(','); }
+function hasText(s){ return !!String(s == null ? '' : s).trim(); }
+function canonVisitForm(f){
+  f = f || {};
+  return JSON.stringify([String(f.name || '').trim(), f.type || '', f.date || '', String(f.passage || '').trim(), String(f.counsel || '').trim(), String(f.prayer || '').trim(), f.followUp || '', !!f.followDone]);
+}
+function canonGrowthForm(f){
+  f = f || {};
+  return JSON.stringify([String(f.name || '').trim(), String(f.course || '').trim(), clampInt(f.total, 1, 20), f.start || '', String(f.memo || '').trim()]);
+}
+function canonMeetingForm(f){
+  f = f || {};
+  var notes = [];
+  if (f.absentNote && typeof f.absentNote === 'object') Object.keys(f.absentNote).forEach(function(k){ var v = String(f.absentNote[k] || '').trim(); if (v) notes.push([k, v]); });
+  notes.sort(function(a, b){ return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+  return JSON.stringify([f.date || '', sortedIds(f.present), JSON.stringify(notes), String(f.share || '').trim(), String(f.prayer || '').trim()]);
+}
+function blankMeetingForm(groupId){
+  var g = groupId ? getGroup(groupId) : null;
+  return { date:todayKey(), present: g ? g.members.map(function(m){ return m.id; }) : [], absentNote:{}, share:'', prayer:'' };
+}
+function draftDirty(kind){
+  if (kind === 'visit'){
+    var f = state.visitForm; if (!f) return false;
+    if (state.visitOrig){ var v = getVisit(state.visitOrig); return !v || canonVisitForm(f) !== canonVisitForm(v); }
+    return canonVisitForm(f) !== canonVisitForm(blankVisitForm());
+  }
+  if (kind === 'growth'){
+    var f = state.growForm; if (!f) return false;
+    if (state.growOrig){ var d = getDisciple(state.growOrig); return !d || canonGrowthForm(f) !== canonGrowthForm(d); }
+    return canonGrowthForm(f) !== canonGrowthForm(blankGrowthForm());
+  }
+  if (kind === 'meeting'){
+    var f = state.meetingForm; if (!f) return false;
+    if (state.meetingOrig){ var m = getMeeting(state.meetingOrig); return !m || canonMeetingForm(f) !== canonMeetingForm(m); }
+    return canonMeetingForm(f) !== canonMeetingForm(blankMeetingForm(state.groupSel));
+  }
+  return false;
+}
+function draftSnapshot(kind){
+  if (kind === 'visit'){
+    var f = state.visitForm; if (!f) return null;
+    return { orig: state.visitOrig || null, f: normVisitForm(f), savedAt: Date.now() };
+  }
+  if (kind === 'growth'){
+    var f = state.growForm; if (!f) return null;
+    return { orig: state.growOrig || null, f: normGrowthForm(f), savedAt: Date.now() };
+  }
+  if (kind === 'meeting'){
+    var f = state.meetingForm; if (!f) return null;
+    return { orig: state.meetingOrig || null, groupId: state.groupSel || '', f: normMeetingForm(f), savedAt: Date.now() };
+  }
+  return null;
+}
+function loadDraft(kind){
+  var d = loadJSON(DRAFT_KEYS[kind], null);
+  if (!d || typeof d !== 'object' || !d.f || typeof d.f !== 'object') return null;
+  var out = { orig: (typeof d.orig === 'string' && d.orig) ? d.orig : null, savedAt: Number(d.savedAt) || 0, f: null };
+  if (kind === 'visit') out.f = normVisitForm(d.f);
+  else if (kind === 'growth') out.f = normGrowthForm(d.f);
+  else if (kind === 'meeting'){ out.f = normMeetingForm(d.f); out.groupId = String(d.groupId || ''); }
+  return out;
+}
+function cancelDraftTimer(kind){
+  if (draftTimers[kind]){ clearTimeout(draftTimers[kind]); draftTimers[kind] = null; }
+  draftSince[kind] = 0;
+}
+function clearDraft(kind){ cancelDraftTimer(kind); delRaw(DRAFT_KEYS[kind]); }
+function cancelAllDraftTimers(){ DRAFT_KINDS.forEach(cancelDraftTimer); }
+function fmtClock(ts){ var d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function fmtStamp(ts){ var d = new Date(ts); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + fmtClock(ts); }
+function draftHintText(kind, ts){
+  if (ts === -1) return '임시 저장하지 못했어요 — 저장 공간을 확인해 주세요';
+  if (ts) return '임시 저장됨 · ' + fmtClock(ts) + ' · 아직 기록 전이에요. 「저장」을 눌러 주세요';
+  return '작성하는 내용은 이 기기에 임시 저장돼요 · 「저장」을 눌러야 기록에 남아요';
+}
+function paintDraftHint(kind, ts){
+  var el = document.querySelector('[data-draft-hint="' + kind + '"]'); if (!el) return;
+  el.textContent = draftHintText(kind, ts);
+  el.classList.toggle('on', !!ts && ts !== -1);
+}
+function saveDraftNow(kind){
+  cancelDraftTimer(kind);
+  if (!state[DRAFT_META[kind].form]) return false;
+  if (!draftDirty(kind)){ delRaw(DRAFT_KEYS[kind]); return true; }
+  var snap = draftSnapshot(kind); if (!snap) return false;
+  var ok = saveJSON(DRAFT_KEYS[kind], snap);
+  paintDraftHint(kind, ok ? snap.savedAt : -1);
+  return ok;
+}
+function scheduleDraftSave(kind){
+  if (!state[DRAFT_META[kind].form]) return;
+  var now = (window.performance && performance.now) ? performance.now() : Date.now();
+  if (!draftSince[kind]) draftSince[kind] = now;
+  if (draftTimers[kind]) clearTimeout(draftTimers[kind]);
+  var wait = 300, left = 1500 - (now - draftSince[kind]);
+  if (left < wait) wait = Math.max(0, left);
+  draftTimers[kind] = setTimeout(function(){ draftTimers[kind] = null; saveDraftNow(kind); }, wait);
+}
+function flushDrafts(){
+  DRAFT_KINDS.forEach(function(kind){
+    if (state[DRAFT_META[kind].form]) saveDraftNow(kind); /* dirty 아니면 여기서 초안 키를 지운다 */
+    else cancelDraftTimer(kind);
+  });
+}
+function draftConflictThen(kind, fn){
+  confirmSheet('작성 중인 ' + DRAFT_META[kind].label + ' 초안', '아직 저장하지 않은 ' + DRAFT_META[kind].label + ' 초안이 있어요. 초안을 버리고 열까요?', '초안 버리고 열기', function(){ clearDraft(kind); fn(); }, true);
+}
+function discardDraftConfirm(kind){
+  if (!loadDraft(kind)){ renderAll(); return; }
+  confirmSheet(DRAFT_META[kind].label + ' 초안 버리기', '임시 저장된 ' + DRAFT_META[kind].label + ' 초안을 지울까요? 되돌릴 수 없어요.', '초안 버리기', function(){
+    clearDraft(kind); renderAll(); toast('초안을 지웠어요');
+  }, true);
+}
+function resumeDraft(kind){
+  var d = loadDraft(kind); if (!d) return;
+  if (kind === 'visit'){
+    state.visitForm = d.f; state.visitOrig = (d.orig && getVisit(d.orig)) ? d.orig : null;
+    state.tab = 'care'; state.careSeg = 'visit';
+  } else if (kind === 'growth'){
+    state.growForm = d.f; state.growOrig = (d.orig && getDisciple(d.orig)) ? d.orig : null;
+    state.tab = 'care'; state.careSeg = 'growth';
+  } else if (kind === 'meeting'){
+    var g = d.groupId ? getGroup(d.groupId) : null;
+    if (!g){ toast('초안의 셀 그룹을 찾을 수 없어요'); discardDraftConfirm(kind); return; }
+    state.groupSel = g.id;
+    state.meetingForm = d.f; state.meetingOrig = (d.orig && getMeeting(d.orig)) ? d.orig : null;
+    state.groupForm = null; state.groupOrig = null; state.tab = 'cell';
+  }
+  renderAll(); window.scrollTo(0, 0);
+  toast('작성 중이던 초안을 이어서 씁니다');
+}
+function renderDraftBanner(){
+  var out = '';
+  DRAFT_KINDS.forEach(function(kind){
+    if (state[DRAFT_META[kind].form]) return; /* 지금 그 폼을 쓰는 중이면 배너를 띄우지 않음 */
+    var d = loadDraft(kind); if (!d) return;
+    out += '<section class="draft-bar" data-draft-bar="' + kind + '">' +
+      '<div class="db-text">작성 중이던 ' + DRAFT_META[kind].label + ' 초안이 있어요<small>' + (d.savedAt ? fmtStamp(d.savedAt) + ' 임시 저장' : '임시 저장') + ' · 「저장」을 눌러야 기록에 남아요</small></div>' +
+      '<div class="db-acts"><button type="button" class="btn btn-primary sm" data-act="draft-resume" data-kind="' + kind + '">이어쓰기</button>' +
+      '<button type="button" class="btn btn-ghost sm" data-act="draft-discard" data-kind="' + kind + '">버리기</button></div></section>';
+  });
+  return out;
+}
+function draftHintInit(kind, f){
+  var d = loadDraft(kind);
+  if (!d) return 0;
+  var sameOrig = (d.orig || null) === (state[DRAFT_META[kind].orig] || null);
+  if (!sameOrig) return 0;
+  var sameForm = kind === 'visit' ? canonVisitForm(d.f) === canonVisitForm(f) : kind === 'growth' ? canonGrowthForm(d.f) === canonGrowthForm(f) : canonMeetingForm(d.f) === canonMeetingForm(f);
+  return sameForm ? d.savedAt : 0;
+}
+
 /* ────────────────────────── 입력 · 변경 처리 ────────────────────────── */
 function onBindInput(el){
   var bind = el.dataset.bind; if (!bind) return;
-  if (bind.indexOf('vf.') === 0){ if (state.visitForm) state.visitForm[bind.slice(3)] = el.value; }
-  else if (bind === 'visit.search'){ state.visitQuery = el.value; renderVisitListRefresh(); }
-  else if (bind.indexOf('gf.') === 0){ if (state.growForm) state.growForm[bind.slice(3)] = el.value; }
+  if (bind.indexOf('vf.') === 0){ if (state.visitForm){ state.visitForm[bind.slice(3)] = el.value; scheduleDraftSave('visit'); } }
+  else if (bind === 'visit.search'){ state.visitQuery = el.value; scheduleVisitSearch(); }
+  else if (bind.indexOf('gf.') === 0){ if (state.growForm){ state.growForm[bind.slice(3)] = el.value; scheduleDraftSave('growth'); } }
   else if (bind.indexOf('group.') === 0){ if (state.groupForm) state.groupForm[bind.slice(6)] = el.value; }
   else if (bind.indexOf('mf.') === 0){
     if (!state.meetingForm) return;
     if (bind === 'mf.note'){ var mid = el.dataset.mid; if (mid){ if (el.value.trim()) state.meetingForm.absentNote[mid] = el.value; else delete state.meetingForm.absentNote[mid]; } }
     else state.meetingForm[bind.slice(3)] = el.value;
+    scheduleDraftSave('meeting');
   }
   else if (bind === 'event.title'){ state.eventTitle = el.value; }
   else if (bind === 'event.memo'){ state.eventMemo = el.value; }
@@ -1491,12 +1760,12 @@ function onBindInput(el){
 }
 function onChangeEl(el){
   var ch = el.dataset.change;
-  if (ch === 'vf.date'){ if (state.visitForm && validDate(el.value)) state.visitForm.date = el.value; }
-  else if (ch === 'vf.followUp'){ if (state.visitForm) state.visitForm.followUp = validDate(el.value) ? el.value : ''; }
-  else if (ch === 'vf.followDone'){ if (state.visitForm) state.visitForm.followDone = !!el.checked; }
-  else if (ch === 'gf.total'){ if (state.growForm){ state.growForm.total = clampInt(el.value, 1, 20); el.value = state.growForm.total; } }
-  else if (ch === 'gf.start'){ if (state.growForm && validDate(el.value)) state.growForm.start = el.value; }
-  else if (ch === 'mf.date'){ if (state.meetingForm && validDate(el.value)) state.meetingForm.date = el.value; }
+  if (ch === 'vf.date'){ if (state.visitForm && validDate(el.value)){ state.visitForm.date = el.value; scheduleDraftSave('visit'); } }
+  else if (ch === 'vf.followUp'){ if (state.visitForm){ state.visitForm.followUp = validDate(el.value) ? el.value : ''; scheduleDraftSave('visit'); } }
+  else if (ch === 'vf.followDone'){ if (state.visitForm){ state.visitForm.followDone = !!el.checked; scheduleDraftSave('visit'); } }
+  else if (ch === 'gf.total'){ if (state.growForm){ state.growForm.total = clampInt(el.value, 1, 20); el.value = state.growForm.total; scheduleDraftSave('growth'); } }
+  else if (ch === 'gf.start'){ if (state.growForm && validDate(el.value)){ state.growForm.start = el.value; scheduleDraftSave('growth'); } }
+  else if (ch === 'mf.date'){ if (state.meetingForm && validDate(el.value)){ state.meetingForm.date = el.value; scheduleDraftSave('meeting'); } }
   else if (ch === 'todo.draft.due'){ state.todoDraft.due = validDate(el.value) ? el.value : ''; }
 }
 
@@ -1514,11 +1783,11 @@ function handleAct(act, el){
     case 'visit-save': saveVisitForm(); break;
     case 'visit-cancel': cancelVisitForm(); break;
     case 'visit-del-form': if (state.visitOrig) deleteVisitConfirm(state.visitOrig); break;
-    case 'visit-type': { if (state.visitForm){ state.visitForm.type = el.dataset.type; renderTabKeepScroll(); } break; }
+    case 'visit-type': { if (state.visitForm){ state.visitForm.type = el.dataset.type; scheduleDraftSave('visit'); renderTabKeepScroll(); } break; }
     case 'visit-filter': state.visitFilter = el.dataset.filter; renderTabKeepScroll(); break;
     case 'visit-follow-done': toggleFollowDone(el.dataset.id); break;
     case 'share-visit': { var vt = buildVisitShareText(el.dataset.id); if (!vt){ toast('공유할 심방 기록이 없어요'); break; } shareText('심방 기록', vt); break; }
-    case 'care-seg': state.careSeg = el.dataset.seg; if (state.careSeg === 'visit') state.growForm = null; else state.visitForm = null; renderAll(); window.scrollTo(0, 0); break;
+    case 'care-seg': { var nextSeg = el.dataset.seg; if (nextSeg === state.careSeg) break; if (state.visitForm) saveDraftNow('visit'); if (state.growForm) saveDraftNow('growth'); state.careSeg = nextSeg; if (state.careSeg === 'visit') state.growForm = null; else state.visitForm = null; renderAll(); window.scrollTo(0, 0); break; }
 
     case 'new-growth': openGrowthForm(); break;
     case 'growth-edit': editGrowth(el.dataset.id); break;
@@ -1529,9 +1798,9 @@ function handleAct(act, el){
     case 'growth-step': toggleGrowthStep(el.dataset.id, +el.dataset.idx); break;
     case 'growth-filter': state.growFilter = el.dataset.filter; renderTabKeepScroll(); break;
 
-    case 'group-sel': state.groupSel = el.dataset.id; state.meetingForm = null; state.meetingOrig = null; state.groupForm = null; renderAll(); window.scrollTo(0, 0); break;
-    case 'group-new': state.groupForm = { name:'', leader:'', meet:'', members:[], newMember:'' }; state.groupOrig = null; state.meetingForm = null; state.meetingOrig = null; renderTabKeepScroll(); break;
-    case 'group-edit': { var gg = getGroup(state.groupSel); if (!gg) break; state.groupForm = { name:gg.name, leader:gg.leader, meet:gg.meet, members: copyArr(gg.members), newMember:'' }; state.groupOrig = gg.id; state.meetingForm = null; state.meetingOrig = null; renderTabKeepScroll(); break; }
+    case 'group-sel': { if (state.meetingForm) saveDraftNow('meeting'); state.groupSel = el.dataset.id; state.meetingForm = null; state.meetingOrig = null; state.groupForm = null; renderAll(); window.scrollTo(0, 0); break; }
+    case 'group-new': { if (state.meetingForm) saveDraftNow('meeting'); state.groupForm = { name:'', leader:'', meet:'', members:[], newMember:'' }; state.groupOrig = null; state.meetingForm = null; state.meetingOrig = null; renderTabKeepScroll(); break; }
+    case 'group-edit': { var gg = getGroup(state.groupSel); if (!gg) break; if (state.meetingForm) saveDraftNow('meeting'); state.groupForm = { name:gg.name, leader:gg.leader, meet:gg.meet, members: copyArr(gg.members), newMember:'' }; state.groupOrig = gg.id; state.meetingForm = null; state.meetingOrig = null; renderTabKeepScroll(); break; }
     case 'group-cancel': state.groupForm = null; state.groupOrig = null; renderTabKeepScroll(); break;
     case 'group-member-add': addGroupMember(); break;
     case 'group-member-rm': if (state.groupForm){ state.groupForm.members = state.groupForm.members.filter(function(m){ return m.id !== el.dataset.mid; }); renderTabKeepScroll(); } break;
@@ -1543,7 +1812,7 @@ function handleAct(act, el){
     case 'meeting-del': deleteMeetingConfirm(el.dataset.id); break;
     case 'meeting-del-form': if (state.meetingOrig) deleteMeetingConfirm(state.meetingOrig); break;
     case 'meeting-save': saveMeetingForm(); break;
-    case 'meeting-cancel': state.meetingForm = null; state.meetingOrig = null; renderTabKeepScroll(); break;
+    case 'meeting-cancel': cancelMeetingForm(); break;
     case 'mf-attend': toggleMeetingAttend(el.dataset.mid, el.dataset.v === '1'); break;
     case 'mf-load-last-prayer': loadLastPrayer(); break;
     case 'share-meeting': { var mt = buildMeetingShareText(el.dataset.id); if (!mt){ toast('공유할 모임 기록이 없어요'); break; } shareText('셀 모임 나눔', mt); break; }
@@ -1583,6 +1852,9 @@ function handleAct(act, el){
     case 'todo-clear-done': clearDoneTodos(); break;
 
     case 'set-theme': settings.theme = el.dataset.theme; saveSettings(); applyTheme(); renderTabKeepScroll(); break;
+    case 'set-fs': settings.fontSize = (el.dataset.fs === 'lg' || el.dataset.fs === 'xl') ? el.dataset.fs : 'md'; saveSettings(); applyTheme(); renderTabKeepScroll(); toast('글자 크기: ' + fsLabel()); break;
+    case 'draft-resume': resumeDraft(el.dataset.kind); break;
+    case 'draft-discard': discardDraftConfirm(el.dataset.kind); break;
     case 'widget-help': openWidgetHelp(); break;
     case 'widget-sync': { if (!syncWidgetNow(false)) toast('안드로이드 앱에서만 위젯을 새로 고칠 수 있어요. 앱을 열 때마다 자동으로 맞춰집니다.'); break; }
     case 'export-json': exportBackup(); break;
@@ -1613,7 +1885,7 @@ function openTodoEdit(id){
   state.todoEditCat = it.cat;
   var cats = TODO_CATS.map(function(c){ return '<button type="button" class="fchip' + (c === it.cat ? ' on' : '') + '" data-act="todo-edit-cat" data-cat="' + c + '">' + c + '</button>'; }).join('');
   openSheet('<div class="sheet-head"><h2>할 일 수정</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
-    '<label class="field"><span>할 일</span><textarea id="todoEditText" rows="2">' + esc(it.text) + '</textarea></label>' +
+    '<label class="field"><span>할 일</span><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="todoEditText" rows="2">' + esc(it.text) + '</textarea></label>' +
     '<div class="field"><span>카테고리</span><div class="chips-row" id="todoEditCats" style="margin-top:0">' + cats + '</div></div>' +
     '<label class="field"><span>마감일 (비우면 마감 없음)</span><input type="date" id="todoEditDue" value="' + esc(it.due) + '"></label>' +
     '<label class="check"><input type="checkbox" id="todoEditImp"' + (it.imp ? ' checked' : '') + '><span>★ 중요한 할 일</span></label>' +
@@ -1695,30 +1967,46 @@ function deleteGroupConfirm(id){
   confirmSheet('그룹 삭제', '「' + g.name + '」 그룹을 지울까요?' + (n ? '\n이 그룹의 모임 기록 ' + n + '회도 함께 지워지며 되돌릴 수 없어요.' : ''), '삭제', function(){
     saveGroups(loadGroups().filter(function(x){ return x.id !== id; }));
     if (n) saveMeetings(loadMeetings().filter(function(m){ return m.groupId !== id; }));
+    var dr = loadDraft('meeting'); if (dr && dr.groupId === id) clearDraft('meeting');
     state.groupSel = null; state.groupForm = null; state.groupOrig = null; state.meetingForm = null; state.meetingOrig = null;
     renderAll(); toast('그룹을 삭제했어요');
   }, true);
 }
-function newMeeting(){
-  var g = getGroup(state.groupSel); if (!g){ toast('먼저 그룹을 골라 주세요'); return; }
-  if (!g.members.length){ toast('그룹에 구성원을 먼저 추가해 주세요'); return; }
+function openMeetingBlank(g){
   state.meetingForm = { date: todayKey(), present: g.members.map(function(m){ return m.id; }), absentNote:{}, share:'', prayer:'' };
   state.meetingOrig = null; state.groupForm = null; state.groupOrig = null;
   renderAll(); window.scrollTo(0, 0);
 }
-function editMeeting(id){
-  var m = getMeeting(id); if (!m) return;
-  var g = getGroup(m.groupId); if (!g) return;
+function openMeetingEdit(m, g, id){
   var validPresent = m.present.filter(function(pid){ return g.members.some(function(mem){ return mem.id === pid; }); });
   state.meetingForm = { date: m.date, present: validPresent, absentNote: copyArr(m.absentNote || {}), share: m.share, prayer: m.prayer };
   state.meetingOrig = id; state.groupSel = g.id; state.groupForm = null; state.groupOrig = null;
   state.tab = 'cell'; renderAll(); window.scrollTo(0, 0);
+}
+function newMeeting(){
+  var g = getGroup(state.groupSel); if (!g){ toast('먼저 그룹을 골라 주세요'); return; }
+  if (!g.members.length){ toast('그룹에 구성원을 먼저 추가해 주세요'); return; }
+  if (state.meetingForm){ renderAll(); window.scrollTo(0, 0); return; }
+  var d = loadDraft('meeting');
+  if (d && !d.orig && d.groupId === g.id){ resumeDraft('meeting'); return; }
+  if (d){ draftConflictThen('meeting', function(){ openMeetingBlank(g); }); return; }
+  openMeetingBlank(g);
+}
+function editMeeting(id){
+  var m = getMeeting(id); if (!m) return;
+  var g = getGroup(m.groupId); if (!g) return;
+  if (state.meetingForm && state.meetingOrig !== id) saveDraftNow('meeting');
+  var d = loadDraft('meeting');
+  if (d && d.orig === id){ resumeDraft('meeting'); return; }
+  if (d){ draftConflictThen('meeting', function(){ openMeetingEdit(m, g, id); }); return; }
+  openMeetingEdit(m, g, id);
 }
 function toggleMeetingAttend(mid, present){
   if (!state.meetingForm) return;
   var f = state.meetingForm; var idx = f.present.indexOf(mid);
   if (present){ if (idx < 0) f.present.push(mid); }
   else { if (idx >= 0) f.present.splice(idx, 1); }
+  scheduleDraftSave('meeting');
   renderTabKeepScroll();
 }
 function loadLastPrayer(){
@@ -1728,7 +2016,19 @@ function loadLastPrayer(){
   if (!ms.length){ toast('불러올 지난 기도제목이 없어요'); return; }
   state.meetingForm.prayer = ms[0].prayer;
   var ta = $('#meetingForm textarea[data-bind="mf.prayer"]'); if (ta) ta.value = ms[0].prayer;
+  scheduleDraftSave('meeting');
   toast(shortDate(ms[0].date) + ' 모임의 기도제목을 불러왔어요');
+}
+function cancelMeetingForm(){
+  if (!state.meetingForm) return;
+  if (draftDirty('meeting')){
+    var editing = !!state.meetingOrig;
+    confirmSheet(editing ? '모임 기록 수정 취소' : '모임 기록 초안 버리기', editing ? '수정하던 내용을 버릴까요? 임시 저장된 초안도 지워져요.' : '작성하던 내용을 버릴까요? 임시 저장된 초안도 지워져요.', editing ? '수정 내용 버리기' : '초안 버리기', function(){
+      clearDraft('meeting'); state.meetingForm = null; state.meetingOrig = null; renderTabKeepScroll();
+    }, true);
+    return;
+  }
+  clearDraft('meeting'); state.meetingForm = null; state.meetingOrig = null; renderTabKeepScroll();
 }
 function saveMeetingForm(){
   var g = getGroup(state.groupSel); if (!g) return;
@@ -1744,21 +2044,22 @@ function saveMeetingForm(){
   else ms.push(rec);
   saveMeetings(ms);
   var wasEdit = !!state.meetingOrig;
-  state.meetingForm = null; state.meetingOrig = null; renderAll();
+  clearDraft('meeting'); state.meetingForm = null; state.meetingOrig = null; renderAll();
   toast(wasEdit ? '모임 기록을 수정했어요' : '모임 기록을 저장했어요');
 }
 function deleteMeetingConfirm(id){
   var m = getMeeting(id); if (!m) return;
   confirmSheet('모임 기록 삭제', prettyDate(m.date) + ' 모임 기록을 지울까요? 되돌릴 수 없어요.', '삭제', function(){
     saveMeetings(loadMeetings().filter(function(x){ return x.id !== id; }));
-    if (state.meetingOrig === id){ state.meetingForm = null; state.meetingOrig = null; }
+    var dr = loadDraft('meeting'); if (dr && dr.orig === id) clearDraft('meeting');
+    if (state.meetingOrig === id){ clearDraft('meeting'); state.meetingForm = null; state.meetingOrig = null; }
     renderAll(); toast('모임 기록을 삭제했어요');
   }, true);
 }
 
 /* ────────────────────────── 설정 · 백업 동작 ────────────────────────── */
 function buildBackup(){
-  var data = { visits: loadVisits(), disciples: loadDisciples(), groups: loadGroups(), meetings: loadMeetings(), events: loadEvents(), prayers: loadPrayers(), todos: loadTodos(), settings: { theme: settings.theme } };
+  var data = { visits: loadVisits(), disciples: loadDisciples(), groups: loadGroups(), meetings: loadMeetings(), events: loadEvents(), prayers: loadPrayers(), todos: loadTodos(), settings: { theme: settings.theme, fontSize: settings.fontSize } };
   return { app: 'pastor-ministry', appVersion: VERSION, version: 1, exportedAt: new Date().toISOString(), data: data };
 }
 function exportBackup(){
@@ -1805,12 +2106,13 @@ function handleImportFile(input){
 }
 function applyBackup(obj){
   var d = obj.data || {};
+  cancelAllDraftTimers();
   var snap = {}; allStorageKeys().forEach(function(k){ try { snap[k] = localStorage.getItem(k); } catch(e){} });
   var okWrite = true;
   try {
     allStorageKeys().forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
-    if (d.settings && (d.settings.theme === 'light' || d.settings.theme === 'dark' || d.settings.theme === 'auto')) settings.theme = d.settings.theme; else settings.theme = 'auto';
-    if (!saveJSON('settings', { theme: settings.theme })) okWrite = false;
+    var ns = normSettings(d.settings); settings.theme = ns.theme; settings.fontSize = ns.fontSize;
+    if (!saveJSON('settings', { theme: settings.theme, fontSize: settings.fontSize })) okWrite = false;
     var arrs = { visits: d.visits, disciples: d.disciples, groups: d.groups, meetings: d.meetings, events: d.events, prayers: d.prayers, todos: d.todos };
     Object.keys(arrs).forEach(function(k){ if (Array.isArray(arrs[k])){ if (!saveJSON(k, arrs[k].filter(function(x){ return x && typeof x === 'object'; }))) okWrite = false; } });
   } catch(e){ okWrite = false; }
@@ -1829,7 +2131,8 @@ function applyBackup(obj){
 function resetRecords(){
   confirmSheet('모든 기록 지우기 (1/2)', '심방 기록, 양육 진도, 셀·모임 기록, 사역 일정, 중보기도, 할 일을 모두 지웁니다. 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 내보내 주세요.', '다음 단계', function(){
     confirmSheet('모든 기록 지우기 (2/2)', '정말로 모든 사역 기록을 지울까요? 이 작업은 되돌릴 수 없습니다.', '모두 지우기', function(){
-      ['visits', 'disciples', 'groups', 'meetings', 'events', 'prayers', 'todos', 'widgetPayload'].forEach(function(k){ delRaw(k); });
+      cancelAllDraftTimers();
+      ['visits', 'disciples', 'groups', 'meetings', 'events', 'prayers', 'todos', 'widgetPayload', 'visitDraft', 'growthDraft', 'meetingDraft'].forEach(function(k){ delRaw(k); });
       state.visitForm = null; state.visitOrig = null; state.growForm = null; state.growOrig = null; state.groupForm = null; state.groupOrig = null;
       state.meetingForm = null; state.meetingOrig = null; state.groupSel = null; state.selDay = null; state.visitQuery = ''; state.visitFilter = 'all'; state.careSeg = 'visit';
       state.growFilter = 'all'; state.pFilter = 'open'; state.todoFilter = 'open'; state.yearKind = 'all'; state.todoDraft = { text:'', cat:'행정', due:'', imp:false };
@@ -1907,7 +2210,7 @@ function scheduleWidgetSync(){ clearTimeout(widgetTimer); widgetTimer = setTimeo
 function openWidgetHelp(){
   openSheet('<div class="sheet-head"><h2>홈 화면 위젯 놓는 방법</h2><button type="button" class="icon-btn sm" data-act="sheet-close" aria-label="닫기">×</button></div>' +
     '<p class="confirm-text">안드로이드 앱(설치 파일)에서 홈 화면 위젯을 놓을 수 있습니다.</p>' +
-    '<ol style="margin:0 0 12px; padding-left:20px; font-size:13px; line-height:1.9; color:var(--ink-2)"><li>홈 화면의 빈곳을 길게 누릅니다.</li><li><b>위젯</b>을 고르고 목록에서 <b>사역 다이어리</b>를 찾습니다.</li><li><b>사역 다이어리 · 오늘의 사역·심방·할 일</b>(4×2) 또는 <b>사역 다이어리 · 사역 요약</b>(4×1)을 골라 원하는 자리에 놓습니다.</li><li>위젯을 누르면 앱이 열리고, 할 일·심방·기도를 저장할 때마다 위젯이 자동으로 새로 그려집니다.</li></ol>' +
+    '<ol style="margin:0 0 12px; padding-left:20px; font-size:calc(13px * var(--fs,1)); line-height:1.9; color:var(--ink-2)"><li>홈 화면의 빈곳을 길게 누릅니다.</li><li><b>위젯</b>을 고르고 목록에서 <b>사역 다이어리</b>를 찾습니다.</li><li><b>사역 다이어리 · 오늘의 사역·심방·할 일</b>(4×2) 또는 <b>사역 다이어리 · 사역 요약</b>(4×1)을 골라 원하는 자리에 놓습니다.</li><li>위젯을 누르면 앱이 열리고, 할 일·심방·기도를 저장할 때마다 위젯이 자동으로 새로 그려집니다.</li></ol>' +
     '<p class="hint">위젯에는 오늘 날짜·절기, 오늘의 사역 할 일과 남은 개수, 다가오는 심방 D-day, 중보기도·양육 현황이 보입니다. iOS와 웹앱(PWA)에서는 위젯을 지원하지 않습니다.</p>' +
     '<div class="form-actions"><button type="button" class="btn btn-primary" data-act="sheet-close">확인</button></div>');
 }
@@ -1928,7 +2231,7 @@ function renderAll(){
   else if (state.tab === 'year') html = renderYear();
   else if (state.tab === 'prayer') html = renderPrayer();
   else if (state.tab === 'settings') html = renderSettings();
-  view.innerHTML = html; view.setAttribute('data-tab', state.tab);
+  view.innerHTML = renderDraftBanner() + html; view.setAttribute('data-tab', state.tab);
 }
 function switchTab(t){ if (!t) return; state.tab = t; renderAll(); window.scrollTo(0, 0); }
 function renderTabKeepScroll(){ var y = window.scrollY; renderAll(); window.scrollTo(0, y); }
@@ -1939,6 +2242,7 @@ function bindGlobal(){
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape'){ if (!$('#sheetBack').hidden) closeSheet(); }
     if (e.key === 'Enter' && e.target){
+      if (e.isComposing || e.keyCode === 229) return; /* 한글 조합 확정용 Enter는 무시 */
       if (e.target.id === 'prayerInput'){ e.preventDefault(); addPrayerFromInput(); }
       else if (e.target.id === 'todoInput'){ e.preventDefault(); addTodoFromForm(); }
       else if (e.target.id === 'todayTodoInput'){ e.preventDefault(); todayTodoAdd(); }
@@ -1947,6 +2251,9 @@ function bindGlobal(){
     }
   });
   var sb = $('#sheetBack'); sb.addEventListener('click', function(e){ if (e.target === sb) closeSheet(); });
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flushDrafts(); });
+  window.addEventListener('pagehide', flushDrafts);
+  window.addEventListener('blur', flushDrafts);
   if (window.matchMedia){ var mq = window.matchMedia('(prefers-color-scheme: dark)'); var fn = function(){ if (settings.theme === 'auto') applyTheme(); }; if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
 }
 function init(){
