@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#EDF1F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
-<meta name="description" content="전압강하·차단기·전선 허용전류·변압기·역률 개선 콘덴서·접지저항·단락전류에 더해 전선 굵기·배선관(CD/HI) 추천, 절연저항 판정, 부하별 역률 콘덴서, 유도전동기 기동·열동계전기, 분전반 라벨·사진 메모, 수변전·비상발전기 점검 체크리스트까지 KEC·IEC 기준으로 바로 계산하는 현장 전기·안전 계산기. 100% 오프라인.">
+<meta name="description" content="전압강하·차단기·전선·변압기·역률·접지·단락·배선관에 더해 모터 제어반 패키지(EOCR·MC·MCCB·ELB·케이블), 시퀀스 검사·시운전 체크리스트, 3상 불평형률, 전선관 점유율, 보호도체 굵기, KEC 절연저항·접지 빠른 표까지 현장 전기공사에 필요한 계산을 KEC·IEC 기준으로 담은 100% 오프라인 현장 전기·안전 계산기.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
@@ -643,6 +643,21 @@
     .pf-row{grid-template-columns:repeat(2,minmax(0,1fr))}
     .ck-fields{grid-template-columns:minmax(0,1fr)}
   }
+
+  /* ---------- v1.3.0 — 제어반 · 시퀀스 · 현장공구 ---------- */
+  .sq-prog{margin-top:12px}
+  .sq-prog .track{height:9px}
+  .sq-prog .track i{background:var(--accent)}
+  .sq-fail{margin-top:10px; padding:11px 13px; border-radius:14px; border:1px solid var(--line); background:var(--surface-2); font-size:12px; line-height:1.55; color:var(--ink-2)}
+  .sq-fail.has{border-color:color-mix(in srgb,var(--bad) 40%,var(--line)); background:color-mix(in srgb,var(--bad) 6%,var(--surface))}
+  .sq-fail b{color:var(--ink)}
+  .sq-fail.has b{color:var(--bad)}
+  .sq-fail ul{margin:6px 0 0; padding-left:18px}
+  .sq-fail li{margin:2px 0}
+  .sq-note{width:100%; margin-top:8px; border:1px solid var(--line); border-radius:11px; background:var(--surface-2); color:var(--ink); font:600 13.5px var(--sans); padding:9px 11px; min-height:44px; resize:vertical; line-height:1.5}
+  .sq-note:focus{outline:none; border-color:var(--accent); background:var(--surface)}
+  :root[data-big="1"] .sq-note{font-size:16px; min-height:52px}
+  :root[data-big="1"] .sq-fail{font-size:14px}
 </style>
 </head>
 <body>
@@ -655,7 +670,7 @@
       </span>
       <div class="brand-txt">
         <h1>현장 전기·안전 계산기</h1>
-        <p>KEC·IEC 기준 · 100% 오프라인 · v1.2.0</p>
+        <p>KEC·IEC 기준 · 100% 오프라인 · v1.3.0</p>
       </div>
     </div>
     <button class="iconbtn" id="histBtn" aria-label="계산 기록" title="계산 기록">
@@ -677,6 +692,9 @@
     <button class="tab" data-pane="wire" role="tab" aria-selected="false">전선·배관</button>
     <button class="tab" data-pane="ins" role="tab" aria-selected="false">절연·콘덴서</button>
     <button class="tab" data-pane="motor" role="tab" aria-selected="false">전동기</button>
+    <button class="tab" data-pane="mc" role="tab" aria-selected="false">제어반</button>
+    <button class="tab" data-pane="seq" role="tab" aria-selected="false">시퀀스</button>
+    <button class="tab" data-pane="tools" role="tab" aria-selected="false">현장공구</button>
     <button class="tab" data-pane="panel" role="tab" aria-selected="false">분전반</button>
     <button class="tab" data-pane="check" role="tab" aria-selected="false">설비점검</button>
   </nav>
@@ -1375,6 +1393,257 @@
       <div class="video-row" id="m2-videos"></div>
     </section>
 
+    <!-- ================= ⑩ 모터 제어반 패키지 (v1.3.0) ================= -->
+    <section class="pane" id="pane-mc">
+      <div class="card">
+        <div class="card-top">
+          <h2>모터 명판 조건 · 제어반 패키지</h2>
+          <span class="meta">EOCR · MC · MCCB · 케이블</span>
+        </div>
+        <div class="vseg four" data-set="mcV" role="group" aria-label="결선 · 전압">
+          <button class="on" data-val="380">삼상 380V</button>
+          <button data-val="220">삼상 220V</button>
+          <button data-val="440">삼상 440V</button>
+          <button data-val="220s">단상 220V</button>
+        </div>
+        <div class="vseg three" data-set="mcStart" role="group" aria-label="기동 방식">
+          <button class="on" data-val="dol">직입 (DOL)</button>
+          <button data-val="yd">Y-Δ 기동</button>
+          <button data-val="vfd">인버터</button>
+        </div>
+        <div class="vseg" data-set="mcDuty" role="group" aria-label="사용 빈도">
+          <button class="on" data-val="ac3">AC-3 일반 운전</button>
+          <button data-val="ac4">AC-4 인칭·역회전</button>
+        </div>
+        <div class="vseg hide" data-set="mcPos" id="mc-pos-wrap" role="group" aria-label="Y-Δ EOCR 설치 위치">
+          <button class="on" data-val="line">EOCR 선로측(분기점전)</button>
+          <button data-val="delta">EOCR 델타내부(권선측)</button>
+        </div>
+        <div class="vseg" data-set="mcUnit" role="group" aria-label="출력 단위">
+          <button class="on" data-val="kw">출력 kW</button>
+          <button data-val="hp">출력 HP</button>
+        </div>
+        <div class="fields">
+          <label class="field"><span class="fl">모터 출력</span><span class="fv"><input id="mc-p" inputmode="decimal" value="15" autocomplete="off"><em id="mc-punit">kW</em></span></label>
+          <label class="field"><span class="fl">역률 cosφ</span><span class="fv"><input id="mc-pf" inputmode="decimal" value="0.85" autocomplete="off"><em>pf</em></span></label>
+          <label class="field"><span class="fl">효율 η</span><span class="fv"><input id="mc-eff" inputmode="decimal" value="0.90" autocomplete="off"><em>—</em></span></label>
+          <label class="field"><span class="fl">케이블 거리 (선택)</span><span class="fv"><input id="mc-len" inputmode="decimal" value="0" autocomplete="off"><em>m</em></span></label>
+        </div>
+      </div>
+
+      <div class="readout" aria-live="polite">
+        <div class="ro-top">
+          <span class="ro-label">모터 정격전류 (FLC)</span>
+          <span class="ro-mode" id="mc-mode">삼상 380V · 15kW · 직입 · AC-3</span>
+        </div>
+        <div class="ro-val"><span class="num" id="mc-i">0.00</span><span class="unit">A</span></div>
+        <div class="ro-metrics">
+          <div class="met"><span class="mk">입력 전력 (P ÷ η)</span><span class="mv"><b id="mc-pin">—</b> kW</span></div>
+          <div class="met"><span class="mk" id="mc-hp-k">HP 환산</span><span class="mv"><b id="mc-hp">—</b> <span id="mc-hp-u">HP</span></span></div>
+          <div class="met"><span class="mk">표준 4극 근사값 (참고)</span><span class="mv"><b id="mc-ref">—</b></span></div>
+          <div class="met"><span class="mk" id="mc-start-k">기동전류 참고</span><span class="mv"><b id="mc-start">—</b></span></div>
+        </div>
+        <div class="pick">
+          <div class="pick-row"><span class="pk">EOCR 모델<em id="mc-eocr-tag">EOCR-SS</em></span><span class="pv" id="mc-eocr">—</span></div>
+          <div class="pick-row"><span class="pk">EOCR 정정값<em id="mc-eocr-base">FLC 기준</em></span><span class="pv" id="mc-eocr-set">—</span></div>
+          <div class="pick-row"><span class="pk">EOCR D-TIME / O-TIME</span><span class="pv" id="mc-eocr-time">—</span></div>
+          <div class="pick-row"><span class="pk">MC 주접촉기<em id="mc-mc1-tag">AC-3</em></span><span class="pv" id="mc-mc1">—</span></div>
+          <div class="pick-row hide" id="mc-mcd-row"><span class="pk">MC Δ접촉기<em>FLC×0.58</em></span><span class="pv" id="mc-mcd">—</span></div>
+          <div class="pick-row hide" id="mc-mcy-row"><span class="pk">MC Y접촉기<em>FLC×0.33</em></span><span class="pv" id="mc-mcy">—</span></div>
+          <div class="pick-row"><span class="pk">MCCB<em id="mc-mccb-tag">배수 참고</em></span><span class="pv" id="mc-mccb">—</span></div>
+          <div class="pick-row"><span class="pk">ELB 정격 · 감도<em>누전차단기</em></span><span class="pv" id="mc-elb">—</span></div>
+          <div class="pick-row"><span class="pk">분기선 케이블<em>HFIX/CV</em></span><span class="pv" id="mc-cable">—</span></div>
+          <div class="pick-row hide" id="mc-vd-row"><span class="pk">전압강하<em>정상 운전 · 기준 5%</em></span><span class="pv" id="mc-vd">—</span></div>
+        </div>
+        <div class="verdict" id="mc-verdict"><i></i><span>값을 입력하세요</span></div>
+      </div>
+      <p class="hint" id="mc-hint"></p>
+      <div class="actions">
+        <button class="act primary2" id="mc-copy">결과 복사</button>
+        <button class="act" id="mc-fav">★ 즐겨찾기</button>
+      </div>
+      <p class="autosave" id="mc-auto">계산하면 최근 기록에 자동 저장됩니다</p>
+      <details class="basis">
+        <summary>계산식·기준·출처 보기</summary>
+        <div class="bd">
+          <b>정격전류</b> FLC = P_out × 1000 ÷ (k · V · η · cosφ) (삼상 k=√3, 단상 k=1, 1HP=0.746kW). 실제 선정은 <b>모터 명판 전류 우선</b>.<br>
+          <b>EOCR</b> EOCR-SS 전류 설정범위 05형 0.5~6A / 30형 3~30A / 60형 5~60A(SSD 60형은 10~60A), 60A 초과는 05형 + 외부 CT(100/5~400/5A 표준, 500·600/5A는 제조사 확인, 5A 2차) 조합. 정정은 모터 명판 전류의 100~115%(실측 운전전류 기준 110~120% 참고, 과부하 보호 상한 125% 이하). 관통 시 다이얼값 = 전류×횟수. D-TIME은 실측 기동시간 + 1~2초(Y-Δ는 Y-Δ 타이머 + 1~2초), 모르면 임시 10~15초 후 실측 재설정. O-TIME은 0.5~10초(보통 1~5초), 기동 관성은 D-TIME으로 대응. CT 2차 개방 금지·보호용 CT·부담 확인, 인버터 출력측은 인버터 전자써멀 우선. <b>Y-Δ 위치</b>: 선로측(주회로 분기점보다 전원측, MCCB 출력~주접촉기 전)은 선전류 FLC 기준, 델타 내부(권선측, 분기점 이후)는 상전류 FLC/√3 ≈ 0.58FLC 기준.<br>
+          <b>MC(전자접촉기)</b> LS ELECTRIC Metasol MC AC-3 정격(380/440V · 220/240V) 기준(대표 프레임 MC-9b~MC-800a), AC-4(인칭·역회전)는 MC-9b~MC-225a AC-4 정격으로 비교(초과 시 별도 선정). 직입·인버터는 FLC. <b>Y-Δ 표준 결선(주접촉기·Δ 접촉기 모두 델타 내부 경로)은 주·Δ 접촉기 0.58×FLC, Y 접촉기 0.33×FLC</b>입니다. 주접촉기를 선로측에서 선전류를 개폐하는 결선이면 주접촉기만 FLC 기준(여유 선정)으로 올립니다. 표 값이 계산값보다 크면 큰 값 기준. 인버터는 입력측 접촉기로 잦은 기동·정지 금지, 운전 중 출력측 접촉기 개폐 금지, 출력측 진상콘덴서 금지 — 제조사 매뉴얼 우선. 카탈로그 값은 LS ELECTRIC 공개 카탈로그·제품 페이지 기준.<br>
+          <b>MCCB · ELB</b> 일반 열동전자식 MCCB 참고 배수: 직입 2.5~3배, Y-Δ·인버터 1.5~2배(범위 안의 최소 표준 AT 우선). 모터보호용(순시 조정형) 차단기는 더 작게 선정 가능(제조사 표). <b>전동기 회로는 과부하 보호를 EOCR이 담당</b>하므로 일반 배선의 Ib≤In≤Iz와 달리 MCCB 정격이 케이블 허용전류보다 클 수 있습니다 — 대신 EOCR 정정 상한 ≤ 케이블 허용전류(Iz)와 단락 시 케이블 열적강도(I²t ≤ k²S²)를 확인하고, 차단용량 ≥ 단락전류를 확인합니다. 인버터는 인버터 입력전류·제조사 권장표 우선. ELB 정격은 부하전류 이상·상위 MCCB·전선과 협조(표시는 MCCB AT 수준), 감도는 인체감전보호 30mA·0.03초 이하(다습장소 15mA), 지락화재보호 100~300mA 참고 — 모터 기동 누설로 30mA가 오동작할 수 있어 회로 조건에 맞춰 선정.<br>
+          <b>케이블</b> 분기선 허용전류 ≥ FLC×1.25(50A 초과 시 1.1배, 옛 판단기준에서 온 관행값). 표는 KS C IEC 60364-5-52 XLPE 90℃·동·B2 전선관(다심)·30℃·1회로 기준표(Iz = It × kt × kg) — HFIX 단심을 관에 넣는 B1 기준이면 허용전류가 조금 더 큽니다(B2는 보수적). Y-Δ 기동기~전동기 6가닥 배선은 상전류(0.58×FLC) 기준, 한 관에 6가닥이면 집합 감소(2회로 약 0.8) 검토. 전압강하는 정상 운전 기준 저압수전 기타 5%(고압 이상 수전 8%, 인입구부터 누적, KEC 232.3.9) — 기동 시 강하는 별도 검토.<br>
+          <b>참고</b> 표준 4극 근사값은 국내 배전·제조사 자료의 일반 농형 유도전동기 4극 380V 참고표입니다(제조사·효율 등급·극수에 따라 ±10% 내외, 계산값과 효율·역률 가정이 다름). <b>명판 전류 우선 · 현장 설계 최종 확인 필요.</b>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= ⑪ 시퀀스 검사 · 시운전 체크리스트 (v1.3.0) ================= -->
+    <section class="pane" id="pane-seq">
+      <div class="card">
+        <div class="card-top">
+          <h2>시퀀스 검사 · 시운전 체크리스트</h2>
+          <span class="meta" id="sq-meta">제어반 · 모터 기동회로</span>
+        </div>
+        <div class="ck-banner">⚠ <span><b>작업 전 안전조치 필수.</b> 작업계획·책임자 확인 → 전원 차단·개방 확인 → 잠금·표지(LOTO) → 잔류전하 방전 → 검전 → 단락접지 순서로 실시하고 활선 작업은 금지합니다. 메거 측정 전 전자기기 분리·측정 후 방전, 활선 측정·열화상은 보호구(아크 포함)·2인 1조. 제2단계(제어전원 단독)는 <b>주회로 차단기 개방·잠금</b> 상태에서만 실시하세요. 현장 설비 매뉴얼·제조사 기준이 우선입니다.</span></div>
+        <div class="fields ck-fields" style="margin-top:10px">
+          <label class="field"><span class="fl">점검일</span><span class="fv"><input id="sq-date" type="date" autocomplete="off"></span></label>
+          <label class="field"><span class="fl">점검자</span><span class="fv"><input id="sq-who" autocomplete="off" placeholder="이름"></span></label>
+          <label class="field" style="grid-column:1/-1"><span class="fl">대상 · 회로명 (예: 1호 급수펌프 제어반)</span><span class="fv"><input id="sq-target" autocomplete="off" placeholder="예: 1호 급수펌프 제어반 · MCC-2"></span></label>
+        </div>
+        <div class="sq-prog">
+          <div class="track"><i id="sq-bar" style="width:0%"></i></div>
+          <div class="ck-meta-row">
+            <span class="ck-count" id="sq-count"></span>
+          </div>
+        </div>
+        <div class="sq-fail" id="sq-fail"><b>불합격 없음</b></div>
+      </div>
+
+      <div id="sq-body"></div>
+
+      <div class="card">
+        <div class="card-top"><h2>이상 사항 · 조치 메모</h2><span class="meta">보고 문구에 함께 들어갑니다</span></div>
+        <textarea class="ck-textarea" id="sq-memo" placeholder="예: Y-Δ 전환 시 타이머 5초인데 6.5초에 전환됨 → 타이머 접점·설정 재확인"></textarea>
+        <div class="actions">
+          <button class="act primary2" id="sq-copy">결과 복사 (카톡 보고용)</button>
+          <button class="act" id="sq-reset">체크 초기화</button>
+        </div>
+        <p class="autosave" id="sq-auto">체크 상태는 이 기기에 자동 저장됩니다</p>
+      </div>
+
+      <details class="basis">
+        <summary>기준·안내 보기</summary>
+        <div class="bd">
+          <b>참고 기준</b> KEC 132.1(절연저항) · KEC 212.6.3(전동기 과부하보호장치 — 전자접촉기 사용 시 과부하계전기 부착, 단락보호 설정은 기동 돌입전류 고려) · 산업안전보건기준에 관한 규칙 제319조(정전전로에서의 전기작업)·제323조(보호구) · EOCR·MC 제조사 매뉴얼(시험·설정) · 열화상 온도차 참고값(NETA 등).<br>
+          <b>안내</b> 항목·수치는 일반적인 저압 제어반 시운전 참고용입니다. 설계도서·제조사 매뉴얼·사업장 안전규정을 우선하고, 자격을 갖춘 담당자의 지휘 아래 실시하세요. <b>불합격 항목은 조치 후 재시험</b>하고 기록을 남깁니다. 복전 전에는 반드시 단락접지·접지봉 철거, 작업자 이탈, LOTO 해제(잠금 설치자)를 확인합니다.
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= ⑫ 현장공구 — 불평형률 · 전선관 점유율 · 접지선 · KEC 빠른 표 (v1.3.0) ================= -->
+    <section class="pane" id="pane-tools">
+      <div class="card">
+        <div class="card-top">
+          <h2>3상 불평형률 (전류 · 전압)</h2>
+          <span class="meta">NEMA MG 1 · 직무고시 전원품질</span>
+        </div>
+        <div class="vseg" data-set="ubKind" role="group" aria-label="측정 대상">
+          <button class="on" data-val="i">전류 (R·S·T)</button>
+          <button data-val="v">전압 (R·S·T)</button>
+        </div>
+        <div class="fields three">
+          <label class="field"><span class="fl">R상</span><span class="fv"><input id="ub-r" inputmode="decimal" value="52" autocomplete="off"><em class="ub-u">A</em></span></label>
+          <label class="field"><span class="fl">S상</span><span class="fv"><input id="ub-s" inputmode="decimal" value="48" autocomplete="off"><em class="ub-u">A</em></span></label>
+          <label class="field"><span class="fl">T상</span><span class="fv"><input id="ub-t" inputmode="decimal" value="40" autocomplete="off"><em class="ub-u">A</em></span></label>
+        </div>
+        <div class="ro-metrics" style="margin-top:12px">
+          <div class="met"><span class="mk">불평형률 (평균 대비 최대 편차)</span><span class="mv"><b id="ub-pct">—</b> %</span></div>
+          <div class="met"><span class="mk">세 상 평균</span><span class="mv"><b id="ub-avg">—</b></span></div>
+          <div class="met"><span class="mk">최대 편차</span><span class="mv"><b id="ub-dev">—</b></span></div>
+          <div class="met"><span class="mk" id="ub-extra-k">중성선 전류 (추정)</span><span class="mv"><b id="ub-extra">—</b></span></div>
+        </div>
+        <div class="verdict" id="ub-verdict"><i></i><span>값을 입력하세요</span></div>
+        <p class="hint" id="ub-hint"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h2>전선관 점유율 계산 (관 → 전선)</h2>
+          <span class="meta">1/3(33.3%) 권장 · KS C IEC 61200-52</span>
+        </div>
+        <div class="fields">
+          <label class="field"><span class="fl">전선관 종류</span><span class="fv"><select id="tool-ptype"><option value="cd" selected>CD·PF (가요)</option><option value="hi">HI·HI-VE</option><option value="manual">내경 직접 입력</option></select></span></label>
+          <label class="field" id="tool-pnom-field"><span class="fl">관 호칭 (mm)</span><span class="fv"><select id="tool-pnom"></select></span></label>
+          <label class="field hide" id="tool-pid-field"><span class="fl">관 내경 직접 입력</span><span class="fv"><input id="tool-pid" inputmode="decimal" value="22" autocomplete="off"><em>mm</em></span></label>
+          <label class="field"><span class="fl">전선 종류 (피복 외경)</span><span class="fv"><select id="tool-wtype"><option value="hfix" selected>HFIX 단심</option><option value="iv">IV 단심</option><option value="cv1">CV 1심</option><option value="cv2">CV 2심</option><option value="cv3">CV 3심</option><option value="cv4">CV 4심</option><option value="manual">외경 직접</option></select></span></label>
+          <label class="field" id="tool-wsq-field"><span class="fl">전선 굵기</span><span class="fv"><select id="tool-wsq"></select></span></label>
+          <label class="field hide" id="tool-wod-field"><span class="fl">전선 외경 직접 입력</span><span class="fv"><input id="tool-wod" inputmode="decimal" value="4.1" autocomplete="off"><em>mm</em></span></label>
+          <label class="field"><span class="fl">같은 관에 넣는 본 수</span><span class="fv"><input id="tool-wn" inputmode="numeric" value="4" autocomplete="off"><em>본</em></span></label>
+        </div>
+        <div class="ro-metrics" style="margin-top:12px">
+          <div class="met"><span class="mk">사용 점유율</span><span class="mv"><b id="tool-fill">—</b> %</span></div>
+          <div class="met"><span class="mk">관 내부 단면적</span><span class="mv"><b id="tool-pa">—</b> mm²</span></div>
+          <div class="met"><span class="mk">전선 합계 단면적 (피복 포함)</span><span class="mv"><b id="tool-wa">—</b> mm²</span></div>
+          <div class="met"><span class="mk">1/3 허용 단면적</span><span class="mv"><b id="tool-allow">—</b> mm²</span></div>
+        </div>
+        <div class="verdict" id="tool-verdict"><i></i><span>값을 입력하세요</span></div>
+        <p class="hint" id="tool-hint"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h2>보호도체(PE) · 접지도체 최소 굵기</h2>
+          <span class="meta">KEC 142.3.2 / 142.3.1</span>
+        </div>
+        <div class="fields">
+          <label class="field"><span class="fl">상도체 단면적 S (구리)</span><span class="fv"><input id="pe-s" inputmode="decimal" value="16" autocomplete="off"><em>mm²</em></span></label>
+        </div>
+        <div class="ro-metrics" style="margin-top:12px">
+          <div class="met"><span class="mk">보호도체 PE 최소 단면적</span><span class="mv"><b id="pe-out">—</b> mm²</span></div>
+          <div class="met"><span class="mk">접지도체 최소 (저압 구리 / 고압 이상)</span><span class="mv"><b id="pe-gnd">6 / 16</b> mm²</span></div>
+          <div class="met"><span class="mk">별도 배선 PE 최소 (기계적 보호 유/무)</span><span class="mv"><b>2.5 / 4</b> mm²</span></div>
+          <div class="met"><span class="mk">피뢰시스템 접속 시 접지도체</span><span class="mv"><b>16</b> mm² (구리)</span></div>
+        </div>
+        <p class="hint" id="pe-hint"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h2>KEC 절연저항 · 접지 확인 빠른 표</h2><span class="meta">현행 KEC 기준 · 참고용</span></div>
+        <div class="wt-wrap">
+          <div class="wt-scroll" style="max-height:none">
+            <table class="wtable w3">
+              <thead><tr><th>절연저항 (저압 전로)</th><th>DC 시험전압</th><th>기준</th></tr></thead>
+              <tbody>
+                <tr><td>SELV · PELV</td><td>250 V</td><td>0.5 MΩ 이상</td></tr>
+                <tr><td>FELV · 500V 이하</td><td>500 V</td><td>1.0 MΩ 이상</td></tr>
+                <tr><td>500V 초과</td><td>1,000 V</td><td>1.0 MΩ 이상</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="wt-note">KEC 132.1 / 전기설비기술기준 제52조. 측정 전 정전·방전·검전, SPD·전자기기·인버터는 분리(곤란 시 DC 250V, 기준은 그대로 1MΩ).</div>
+        </div>
+        <div class="wt-wrap">
+          <div class="wt-scroll" style="max-height:none">
+            <table class="wtable w3">
+              <thead><tr><th>접지 (KEC 현행)</th><th>기준</th></tr></thead>
+              <tbody>
+                <tr><td>TT 계통</td><td>RA × IΔn ≤ 50V (RA=접지극+보호도체 저항) · 노출도전부 접지극 100Ω 이하 (KEC 211.2.6)</td></tr>
+                <tr><td>TN 계통</td><td>Zs × Ia ≤ U0 — 고장루프 임피던스로 판정, 접지저항 단독 아님 (KEC 211.2.5)</td></tr>
+                <tr><td>IT 계통</td><td>RA × Id ≤ 50V(교류, 직류 120V) · 접지극 100Ω 이하 (KEC 211.2.7)</td></tr>
+                <tr><td>변압기 중성점</td><td>150 ÷ 1선 지락전류 Ω 이하 (자동차단 1~2초: 300/Ig, 1초 이내: 600/Ig) (KEC 142.5)</td></tr>
+                <tr><td>피뢰시스템 접지극</td><td>10 Ω 이하 참고 (KEC 152.3.2 — 현장·시방서 기준 우선)</td></tr>
+                <tr><td>옛 종별 접지 (참고)</td><td>1종 10Ω · 3종 100Ω · 특3종 10Ω — 2021 KEC 시행으로 폐지</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="wt-note">현행 KEC는 종별 고정값 대신 자동차단 조건으로 판정합니다. 2025-12-30 개정으로 TT·IT 노출도전부 접지극 100Ω 상한 신설. TT의 RA는 접지극+보호도체 저항 합, IT의 50V는 교류 기준(직류 120V). 현장·시방서·발주처 기준 우선.</div>
+        </div>
+        <div class="wt-wrap">
+          <div class="wt-scroll" style="max-height:none">
+            <table class="wtable w3">
+              <thead><tr><th>누전차단기 감도</th><th>동작시간</th><th>적용</th></tr></thead>
+              <tbody>
+                <tr><td>15 mA</td><td>0.03초 이하</td><td>욕실 등 다습·고감도 (KEC 234.5)</td></tr>
+                <tr><td>30 mA</td><td>0.03초 이하</td><td>인체감전보호 표준</td></tr>
+                <tr><td>100 ~ 300 mA</td><td>0.1~0.5초 (예)</td><td>설비 지락·지락화재보호 — 협조 설정 예</td></tr>
+                <tr><td>500 mA 이상</td><td>선택차단</td><td>간선 선택차단 — 인체감전보호용 아님</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="wt-note">KEC 211.2.4 · 234.5 · LS ELECTRIC ELB 선정 자료 참고. 100~300mA의 0.1~0.5초는 KEC 일률값이 아니라 협조 설정 예입니다. 모터·인버터 회로는 기동 누설전류로 30mA가 오동작할 수 있어 선로 누설전류(계산·실측)와 보호 목적을 함께 보고 선정 — 현장 확인 필요.</div>
+        </div>
+      </div>
+
+      <details class="basis">
+        <summary>현장공구 기준·출처 보기</summary>
+        <div class="bd">
+          <b>불평형률</b> = max|상 값 − 평균| ÷ 평균 × 100 (NEMA MG 1 전압 불평형 정의). 전압 참고: NEMA MG 1은 1% 초과 시 전동기 감발 권고, 5% 초과 운전 비권장 — 법정 한계는 아니며 국내 관리 참고값. 전류 참고: 전기안전관리자 직무고시 별지 제8호 전원품질 측정기록표 — 30% 이하 적합 / 30% 초과 요주의. 중성선 전류 = √(R²+S²+T²−RS−ST−TR) (같은 역률·120° 위상 가정, 3배수 고조파 미반영).<br>
+          <b>전선관 점유율</b> = 전선 피복 포함 단면적 합 ÷ 관 내부 단면적 × 100. 1/3(33.3%) 이하는 KS C IEC 61200-52 521.6·KEC 해설서 등에 근거한 <b>권장</b>이며 법적 강제가 아닙니다(KEC 232.11은 합성수지관 공사 규정). 옛 내선규정의 같은 굵기 48%·다른 굵기 32%, 미국 NEC의 1본 53%·2본 31%·3본 이상 40%는 국내 기준과 다릅니다. 전선 외경은 KS C 3341(HFIX)·60227 KS IEC 01(IV)·제조사 카탈로그(CV) 기준. CD관은 제조사별 내경 차이가 있을 수 있고 가연성이므로 노출·가연물 장소 사용 제한을 확인하세요.<br>
+          <b>보호도체</b> KEC 142.3.2 표 142.3-1(선도체와 같은 재질): S≤16 → S, 16&lt;S≤35 → 16mm², S&gt;35 → S/2. 접지도체(주접지단자~접지극) 최소: 구리 저압 6mm²·고압 이상 16mm²·철 50mm², 중성점 접지도체 16mm² 이상(7kV 이하 전로 등 조건부 6mm²), 피뢰 접속 시 구리 16mm², 알루미늄 금지 (KEC 142.3.1, 2025-12 개정).<br>
+          <b>현장 설계 최종 확인 필요.</b>
+        </div>
+      </details>
+    </section>
+
     <!-- ================= ⑧ 분전반 라벨·사진 메모 (v1.2.0) ================= -->
     <section class="pane" id="pane-panel">
       <div class="card">
@@ -1461,7 +1730,7 @@
   <p class="note"><b>참고용 계산입니다.</b> 전압강하는 도체 저항(20℃) 기준이라 리액턴스를 생략한 값으로 짧은 배선에서 잘 맞습니다. 허용전류·배선관·절연저항·콘덴서·전동기 값은 KEC·KS C IEC 60364-5-52·제조사 공개 자료 기준이며, 제조사 허용전류표·현장 조건에 따라 달라질 수 있습니다. 설비 점검 항목·수치는 일반 실무 참고용으로 현장 설비 매뉴얼·제조사 기준이 우선입니다. 최종 시공·점검 전에는 KEC·설계도서·제조사 자료로 다시 확인하세요.</p>
   <p class="note">계산과 저장 내역은 <b>이 폰 안에서만</b> 처리됩니다. 인터넷이 끊긴 현장에서도 그대로 열립니다.</p>
   <div class="foot">
-    <span>v1.2.0 · 100% 오프라인</span>
+    <span>v1.3.0 · 100% 오프라인</span>
     <a href="privacy.html">개인정보처리방침</a>
   </div>
 </div>
@@ -1740,7 +2009,7 @@ function bootstrap() {
     brkSys: '3', brkMethod: 'B2', wireMethod: 'B2', wirePh: '3',
     hpDir: 'k2h', kvaDir: 'k2va', gndMode: 'rho', tab: 'drop'
   };
-  var RESULT = { drop: { ok: false }, brk: { ok: false }, tx: { ok: false }, gnd: { ok: false }, wire: { ok: false }, ins: { ok: false }, motor: { ok: false } };
+  var RESULT = { drop: { ok: false }, brk: { ok: false }, tx: { ok: false }, gnd: { ok: false }, wire: { ok: false }, ins: { ok: false }, motor: { ok: false }, mc: { ok: false } };
   var dirty = false;
 
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -2206,6 +2475,7 @@ function bootstrap() {
     renderTxPane();
     renderGndPane();
     if (window.ECV12UI && ECV12UI.renderAllCalcs) ECV12UI.renderAllCalcs();
+    if (window.ECV13UI && ECV13UI.renderAllCalcs) ECV13UI.renderAllCalcs();
     if (dirty) scheduleAuto();
   }
 
@@ -2443,7 +2713,7 @@ function bootstrap() {
     if (v !== null && v !== undefined) { S[k] = v; markRocker(k, v); }
   });
   var savedTab = load('ec.ui.tab');
-  if (savedTab && ['drop','brk','tx','gnd','wire','ins','motor','panel','check'].indexOf(savedTab) >= 0) switchTab(savedTab);
+  if (savedTab && ['drop','brk','tx','gnd','wire','ins','motor','mc','seq','tools','panel','check'].indexOf(savedTab) >= 0) switchTab(savedTab);
   toggleGndMode(); syncVdLabels(); syncUnitLabels('hp'); syncUnitLabels('kva');
   buildChips();
   renderAll();
@@ -3978,6 +4248,745 @@ var CK_DATA = {
     openEditor: openEditor, saveEditor: saveEditor, importPanelsText: importPanelsText, exportPayload: function () { return { panels: PANELS }; },
     loadSession: loadSession, saveInspection: saveInspection, ckReport: ckReport, currentSession: currentSession,
     applyBig: applyBig, renderCheckBody: renderCheckBody, renderCheckHist: renderCheckHist, renderPanelList: renderPanelList
+  };
+})();
+
+</script>
+
+<script>
+/* =====================================================================
+   현장 전기·안전 계산기 v1.3.0 — 추가 모듈
+   ⑩ 모터 제어반 패키지(EOCR·MC·MCCB/ELB·케이블)
+   ⑪ 시퀀스 검사·시운전 체크리스트
+   ⑫ 현장공구(3상 불평형률 · 전선관 점유율 · PE 굵기 · KEC 빠른 표)
+   기준 출처는 각 탭의 「계산식·기준·출처」에 표기. 참고용 · 현장 설계 최종 확인 필요.
+   ===================================================================== */
+var ECV13 = (function () {
+  'use strict';
+
+  /* LS ELECTRIC Metasol MC — AC-3 정격 [명칭, 220/240V A, 220/240V kW, 380/440V A, 380/440V kW] */
+  var MC3 = [
+    ['MC-9b', 11, 2.5, 9, 4], ['MC-12b', 13, 3.5, 12, 5.5], ['MC-18b', 18, 4.5, 18, 7.5], ['MC-22b', 22, 5.5, 22, 11],
+    ['MC-32a', 32, 7.5, 32, 15], ['MC-40a', 40, 11, 40, 18.5], ['MC-50a', 55, 15, 50, 22], ['MC-65a', 65, 18.5, 65, 30],
+    ['MC-75a', 75, 22, 75, 37], ['MC-85a', 85, 25, 85, 45], ['MC-100a', 105, 30, 105, 55], ['MC-130a', 130, 37, 130, 60],
+    ['MC-150a', 150, 45, 150, 75], ['MC-185a', 185, 55, 185, 90], ['MC-225a', 225, 75, 225, 132], ['MC-265a', 265, 80, 265, 147],
+    ['MC-330a', 330, 90, 330, 160], ['MC-400a', 400, 125, 400, 200], ['MC-500a', 500, 147, 500, 265], ['MC-630a', 630, 190, 630, 330],
+    ['MC-800a', 800, 220, 800, 440]
+  ];
+  /* AC-4 정격 [명칭, 220/240V A, 380/440V A] — LS Metasol MC 카탈로그 (MC-9b~MC-225a) */
+  var MC4 = [
+    ['MC-9b', 8, 6], ['MC-12b', 11, 9], ['MC-18b', 16, 11], ['MC-22b', 18, 13], ['MC-32a', 20, 17], ['MC-40a', 25, 24],
+    ['MC-50a', 35, 32], ['MC-65a', 50, 47], ['MC-75a', 55, 52], ['MC-85a', 65, 62], ['MC-100a', 80, 75], ['MC-130a', 93, 90],
+    ['MC-150a', 120, 110], ['MC-185a', 150, 150], ['MC-225a', 180, 180]
+  ];
+  /* 참고용 표준 4극 농형 유도전동기 정격전류 (380V, 일반 효율) — [kW, A] */
+  var STD380 = [[0.4, 1.2], [0.75, 2.1], [1.5, 3.9], [2.2, 5.5], [3.7, 8.8], [5.5, 12.7], [7.5, 16.8], [11, 24.2],
+                [15, 32.5], [18.5, 40], [22, 47], [30, 63], [37, 77], [45, 93], [55, 112], [75, 150], [90, 180],
+                [110, 220], [132, 260]];
+  /* EOCR-SS 전류 설정범위 (EOCR-SS 카탈로그) */
+  var EOCR = { '05': [0.5, 6], '30': [3, 30], '60': [5, 60] };
+  var CT_LIST = [100, 150, 200, 300, 400, 500, 600];   /* 05형 + 외부 CT (2차 5A) */
+
+  function isPos(n) { return typeof n === 'number' && isFinite(n) && n > 0; }
+  function nextUp(list, v) { for (var i = 0; i < list.length; i++) if (list[i] >= v - 1e-9) return list[i]; return null; }
+  function round(n, d) { var p = Math.pow(10, d || 0); return Math.round(n * p) / p; }
+
+  function stdRef(kw, V) {
+    if (!isPos(kw) || !isPos(V)) return null;
+    var best = null, bd = Infinity;
+    for (var i = 0; i < STD380.length; i++) {
+      var d = Math.abs(STD380[i][0] - kw);
+      if (d < bd) { bd = d; best = STD380[i]; }
+    }
+    if (!best) return null;
+    return { kw: best[0], flc: best[1] * 380 / V, exact: bd < 0.01 };
+  }
+
+  function pickMC(req, V, ac4) {
+    if (!isPos(req)) return null;
+    var low = V <= 240;
+    if (ac4) {
+      for (var i = 0; i < MC4.length; i++) {
+        var a4 = MC4[i][low ? 1 : 2];
+        if (a4 >= req - 1e-9) return { name: MC4[i][0], a: a4, kw: null };
+      }
+      return null;
+    }
+    for (var j = 0; j < MC3.length; j++) {
+      var a3 = MC3[j][low ? 1 : 3];
+      if (a3 >= req - 1e-9) return { name: MC3[j][0], a: a3, kw: MC3[j][low ? 2 : 4] };
+    }
+    return null;
+  }
+
+  function pickEocr(basis) {
+    var hi = basis * 1.15;
+    if (basis < 0.5) {
+      var loops = Math.ceil(0.5 / basis);
+      if (loops <= 5) {
+        return { label: 'EOCR-SS05 · ' + loops + '회 관통 (' + round(0.5 / loops, 2) + '~' + round(6 / loops, 2) + 'A)',
+                 min: 0.5 / loops, max: 6 / loops, loops: loops, ct: 0 };
+      }
+      return { label: '범위 미달 · 별도 검토', min: 0, max: 0, loops: 0, ct: 0, none: true };
+    }
+    if (hi <= EOCR['05'][1] && basis >= EOCR['05'][0]) return { label: 'EOCR-SS05 (0.5~6A)', min: 0.5, max: 6, ct: 0 };
+    if (hi <= EOCR['30'][1] && basis >= EOCR['30'][0]) return { label: 'EOCR-SS30 (3~30A)', min: 3, max: 30, ct: 0 };
+    if (hi <= EOCR['60'][1] && basis >= EOCR['60'][0]) return { label: 'EOCR-SS60 (5~60A)', min: 5, max: 60, ct: 0 };
+    for (var i = 0; i < CT_LIST.length; i++) {
+      var ct = CT_LIST[i], mn = 0.5 * ct / 5, mx = 6 * ct / 5;
+      if (basis >= mn && hi <= mx) {
+        return { label: 'EOCR-SS05 + 외부 CT ' + ct + '/5A (' + round(mn, 1) + '~' + round(mx, 1) + 'A)',
+                 min: mn, max: mx, ct: ct };
+      }
+    }
+    return { label: 'CT 범위 초과 · 별도 선정', min: 0, max: 0, ct: 0, none: true };
+  }
+
+  /* ⑩ 모터 제어반 패키지 */
+  function calcPanel(o) {
+    var out = { ok: false };
+    var sys = (o.sys === '1' || o.sys === 1) ? 1 : 3, V = +o.V, p = +o.p, pf = +o.pf, eff = +o.eff;
+    var start = (o.start === 'yd' || o.start === 'vfd') ? o.start : 'dol';
+    var duty = o.duty === 'ac4' ? 'ac4' : 'ac3';
+    var pos = o.pos === 'delta' ? 'delta' : 'line';
+    var len = +o.len;
+    if (!(isPos(V) && isPos(p) && isPos(pf) && pf <= 1 && isPos(eff) && eff <= 1.2)) return out;
+    var kw = o.unit === 'hp' ? p * 0.746 : p;
+    var hp = kw / 0.746;
+    var k = sys === 1 ? 1 : Math.sqrt(3);
+    var flc = kw * 1000 / (k * V * eff * pf);
+
+    out.ok = true; out.sys = sys; out.V = V; out.kw = kw; out.hp = hp; out.flc = flc; out.pin = kw / eff;
+    out.start = start; out.duty = duty; out.pos = pos;
+    out.startI = start === 'dol' ? [flc * 6, flc * 8] : (start === 'yd' ? [flc * 2, flc * 8 / 3] : [flc * 1.0, flc * 1.5]);
+    out.ref = sys === 3 ? stdRef(kw, V) : null;
+
+    /* EOCR */
+    var deltaPos = (start === 'yd' && pos === 'delta');
+    var basis = deltaPos ? flc / Math.sqrt(3) : flc;
+    out.eocrBasis = basis;
+    out.eocrBaseLabel = deltaPos ? '델타 내부 FLC/√3' : (start === 'yd' ? '선로측 FLC' : 'FLC 기준');
+    out.eocrRange = pickEocr(basis);
+    out.eocrLow = basis * 1.0; out.eocrHigh = basis * 1.15;
+    if (out.eocrRange.ct) {
+      out.eocrDialLow = out.eocrLow * 5 / out.eocrRange.ct;
+      out.eocrDialHigh = out.eocrHigh * 5 / out.eocrRange.ct;
+    }
+    out.dtime = start === 'yd' ? 'Y-Δ 타이머 + 1~2초' : '실측 기동시간 + 1~2초 (모르면 임시 10~15초, 실측 후 재설정)';
+    out.dtimeShort = start === 'yd' ? '타이머+2s' : '실측+2s(임시 10~15s)';
+    out.otime = '0.5~10초 (보통 1~5초) — 기동 관성은 D-TIME으로 대응';
+    out.otimeShort = '0.5~10s';
+
+    /* MC */
+    var ac4 = duty === 'ac4';
+    if (start === 'yd') {
+      /* 표준(Y-Δ 델타 내부 경로)에서는 주접촉기도 상전류 0.58×FLC. 선로측 선전류 개폐 결선은 FLC(여유 선정) */
+      out.mcMain = pickMC(flc * 0.58, V, ac4);
+      out.mcMainLine = pickMC(flc, V, ac4);
+      out.mcDelta = pickMC(flc * 0.58, V, ac4);
+      out.mcStar = pickMC(flc * 0.33, V, ac4);
+    } else {
+      out.mcMain = pickMC(flc, V, ac4);
+    }
+
+    /* MCCB */
+    var mult = start === 'dol' ? [2.5, 3] : [1.5, 2];
+    out.mccbMult = mult;
+    out.mccbLo = flc * mult[0]; out.mccbHi = flc * mult[1];
+    var atLo = nextUp(EC.AT_LIST, out.mccbLo);
+    out.mccbAt = (atLo && atLo <= out.mccbHi + 1e-9) ? atLo : nextUp(EC.AT_LIST, out.mccbHi);
+    out.mccbAf = out.mccbAt ? nextUp([30, 50, 100, 125, 225, 250, 400, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200], out.mccbAt) : null;
+    out.elb = out.mccbAt;
+
+    /* 케이블 (B2 전선관 · XLPE 90℃ · 30℃ · 1회로) */
+    var phases = sys === 1 ? 2 : 3;
+    out.cableNeed = flc * (flc > 50 ? 1.1 : 1.25);
+    out.cableSq = null; out.cableIz = null; out.cableIt = null;
+    for (var i = 0; i < EC.SQ_LIST.length; i++) {
+      var it = EC.ampAt('B2', phases, i);
+      if (it >= out.cableNeed - 1e-9) { out.cableSq = EC.SQ_LIST[i]; out.cableIt = it; out.cableIz = it; break; }
+    }
+    if (isPos(len) && out.cableSq) {
+      var kv = sys === 1 ? 2 : Math.sqrt(3);   /* 단상 2선식 전압강하 계수 2, 삼상 3선식 √3 */
+      var e = kv * EC.RHO.cu * (len / 1000) * flc / out.cableSq;
+      out.vdE = e; out.vdPct = e / V * 100; out.vdOk = out.vdPct <= 5 + 1e-9; out.len = len;
+    }
+    return out;
+  }
+
+  /* ⑫-1 3상 불평형률 */
+  function calcUnbalance(o) {
+    var out = { ok: false };
+    var kind = o.kind === 'v' ? 'v' : 'i';
+    var a = +o.a, b = +o.b, c = +o.c;
+    if (!(isPos(a) && isPos(b) && isPos(c))) return out;
+    var avg = (a + b + c) / 3;
+    var vals = [a, b, c], names = ['R', 'S', 'T'];
+    var dev = 0, hi = 0, lo = 0;
+    for (var i = 0; i < 3; i++) {
+      var dd = Math.abs(vals[i] - avg);
+      if (dd > dev) dev = dd;
+      if (vals[i] > vals[hi]) hi = i;
+      if (vals[i] < vals[lo]) lo = i;
+    }
+    var pct = dev / avg * 100;
+    out.ok = true; out.kind = kind; out.avg = avg; out.dev = dev; out.pct = pct;
+    out.hiName = names[hi]; out.loName = names[lo];
+    if (kind === 'i') {
+      out.neutral = Math.sqrt(Math.max(0, a * a + b * b + c * c - a * b - b * c - c * a));
+      if (pct <= 30) { out.cls = 'ok'; out.text = '적합 · 30% 이하 (수전·배전 설비 점검 기준)'; }
+      else { out.cls = 'warn'; out.text = '요주의 · 30% 초과 (상별 부하 배분·접속 점검 — 모터 판정용 아님)'; }
+    } else {
+      if (pct <= 1) { out.cls = 'ok'; out.text = '양호 · 1% 이하 (NEMA MG 1 감발 불필요)'; }
+      else if (pct <= 2) { out.cls = 'warn'; out.text = '주의 · 1% 초과 (NEMA MG 1 전동기 감발 권고)'; }
+      else if (pct <= 5) { out.cls = 'bad'; out.text = '경고 · 2% 초과 (전동기 감발·운전 검토)'; }
+      else { out.cls = 'bad'; out.text = '위험 · 5% 초과 (NEMA MG 1 운전 비권장)'; }
+    }
+    return out;
+  }
+
+  /* ⑫-2 전선관 점유율 (관 → 전선) */
+  function calcConduitFill(o) {
+    var out = { ok: false };
+    var id = +o.id, od = +o.od, n = Math.round(+o.n), limit = o.limit === undefined ? 100 / 3 : +o.limit;
+    if (!(isPos(id) && isPos(od) && n >= 1)) return out;
+    var pipeArea = Math.PI / 4 * id * id;
+    var wireArea = Math.PI / 4 * od * od;
+    var total = wireArea * n;
+    var pct = total / pipeArea * 100;
+    var necLimit = n === 1 ? 53 : (n === 2 ? 31 : 40);
+    out.ok = true; out.id = id; out.od = od; out.n = n;
+    out.pipeArea = pipeArea; out.wireArea = wireArea; out.total = total;
+    out.limit = limit; out.allow = pipeArea * limit / 100; out.pct = pct;
+    out.pass = pct <= limit + 1e-9;
+    out.necLimit = necLimit; out.necPass = pct <= necLimit + 1e-9;
+    return out;
+  }
+
+  /* ⑫-3 보호도체 PE 최소 단면적 (KEC 142.3.2 표 142.3-1, 선도체와 같은 재질) */
+  function calcPE(S) {
+    var s = +S;
+    if (!isPos(s)) return null;
+    if (s <= 16) return s;
+    if (s <= 35) return 16;
+    return s / 2;
+  }
+
+  /* ⑪ 시퀀스 검사·시운전 체크리스트 데이터 */
+  var SEQ_DATA = [
+    { no: '①', title: '전원 투입 전 (정전 상태)', items: [
+      ['sq-p1-1', '작업 전 안전조치', '작업계획·책임자 확인 → 전원 차단·개방 확인 → 잠금·표지(LOTO) → 잔류전하 방전 → 검전 → 단락접지 순서(산안규칙 제319조). 활선 부근 작업 금지.'],
+      ['sq-p1-2', '도면·회로 대조', '단선도·제어회로도와 실제 배선 번호·점퍼·단자대 라벨이 일치하는지 확인.'],
+      ['sq-p1-3', '배선·압착 상태', '압착 단자·슬리브 규격 적정, 풀림·심선 돌출·피복 손상 없음, 전선 여유 확인.'],
+      ['sq-p1-4', '단자 조임·토크마킹', '제조사 권장 토크로 조임 후 토크마크(페인트 마킹) 표시. 풀림·과조임 없음.'],
+      ['sq-p1-5', '절연저항 측정', '주회로·제어회로 각각 메거 측정(500V 이하 1.0MΩ 이상, DC 500V — KEC 132.1). 전자기기(EOCR·PLC·인버터) 회로는 분리 또는 DC 250V, 측정 후 방전.'],
+      ['sq-p1-6', '접지 연속성', '제어반 외함·모터 프레임 접지선 연결과 접지도체 단면적 확인, 접지 연속성(저항) 측정·기록.'],
+      ['sq-p1-7', '도통·단락 확인', '전원 차단 상태에서 부저·멀티미터로 각 회로 도통 및 선간·대지 단락 없음 확인(제어전원 선 우선).'],
+      ['sq-p1-8', '보호기기 정격·설정', 'EOCR 정정 전류·D-TIME·O-TIME, 타이머, MCCB 정격·순시 설정, 퓨즈 정격이 설계·명판과 일치.'],
+      ['sq-p1-9', '코일·기기 정격 전압', 'MC 코일·타이머·표시등 전압(AC 220/110V, DC 24V)과 제어전원 일치, EOCR 조작전원 정격 확인.'],
+      ['sq-p1-10', '상순·결선·기계 확인', '모터 6단자(U1,V1,W1,U2,V2,W2) 결선(Y/Δ)과 명판 결선 일치, 전원 상순 확인. 회전부 커버·인터록·비상정지 확인.']
+    ]},
+    { no: '②', title: '제어전원 단독 투입 (주회로 차단)', items: [
+      ['sq-p2-1', '투입 전 확인', '주회로 MCCB 개방·잠금, 원격·자동 기동신호 차단, 제어 퓨즈·조작전원 정격 확인 후 제어전원만 투입.'],
+      ['sq-p2-2', '전원 표시·전압', '제어전원 표시등 점등, 제어 전압 측정(AC 220/110V·DC 24V), R/S/T 표시등 확인.'],
+      ['sq-p2-3', '자기유지 (Start/Stop)', 'Start 버튼 순간 누름 → MC 자기유지, Stop 버튼 → 해제. 기동·정지 표시 정상.'],
+      ['sq-p2-4', '인터록 (정·역)', '정·역 접촉기 동시 투입 불가, 전기적·기계적 인터록 동작 확인.'],
+      ['sq-p2-5', 'Y-Δ 시퀀스', 'Y 접촉기 투입 → 타이머 경과 후 Y 개방 → Δ 투입. Y·Δ 동시 투입 없음(인터록·전환 지연).'],
+      ['sq-p2-6', '타이머·보조릴레이', 'Y-Δ 타이머 설정시간과 실제 전환 시간 일치, 보조릴레이·접점 동작 정상.'],
+      ['sq-p2-7', 'EOCR 테스트 트립', '모터 정지 상태에서 TEST(또는 시험) → D-TIME+O-TIME 후 트립, MC 차단·경보·복귀(리셋) 확인.'],
+      ['sq-p2-8', '보조접점·램프·경보·비상정지', '운전·정지·고장·트립 표시등, 보조접점(인터록·원격 신호), 비상정지(E-STOP) 실동작·복귀 시 자동 재기동 방지 확인.'],
+      ['sq-p2-9', '상순·회전방향', '상순계로 정상 상순 확인. 가능하면 커플링 분리·무부하 상태에서 모터 단자를 분리해 회전방향(펌프·팬) 일치 확인.']
+    ]},
+    { no: '③', title: '주회로 투입 · 무부하 시운전', items: [
+      ['sq-p3-1', '투입 전 최종 확인', '작업자 이탈·공구 정리, 단락접지·접지봉 철거, LOTO 해제(잠금 설치자), 주변 인원 이탈·커버 확인 후 MCCB 투입.'],
+      ['sq-p3-2', '대기 전류', '무부하 대기 전류(제어전원·표시등·히터 등) 확인, 이상 전류·냄새 없음.'],
+      ['sq-p3-3', '기동 시퀀스', 'Start 조작 → 설정 D-TIME 안에 트립 없이 기동, 기동시간 측정·기록.'],
+      ['sq-p3-4', '기동전류 측정', '클램프로 기동전류 측정: 직입 6~8배 / Y-Δ 1/3 / 인버터 1~1.5배 참고와 비교.'],
+      ['sq-p3-5', '무부하 전류·3상 불평형', '3상 전류 측정·기록, 불평형률은 앱 「현장공구」 불평형률 계산기로 확인.'],
+      ['sq-p3-6', '회전방향', '모터 회전방향이 펌프·팬·기계 요구 방향과 일치, 상순 정상(가능하면 커플링 분리 상태에서 확인).'],
+      ['sq-p3-7', '이상 소음·진동·냄새', '베어링·팬·접촉기 이상음, 진동, 발열·연기·타는 냄새 없음.'],
+      ['sq-p3-8', '접촉기·계전기 상태', 'MC 헌팅·채터링 없음, 타이머 전환 정상, EOCR 표시 상태 정상, 접점 발열 없음.'],
+      ['sq-p3-9', '계기·표시', '전압계·전류계·역률계 지시값과 제어반 표시등·경보 없음 확인.']
+    ]},
+    { no: '④', title: '부하 시운전 · 마감', items: [
+      ['sq-p4-1', '부하 연결·기동 순서', '밸브·댐퍼 등 부하측 조건 확인 후 투입. 부하 투입·차단 순서 준수.'],
+      ['sq-p4-2', '정격 부하 전류', '부하 운전 중 3상 전류 측정, 명판 FLC 이하인지 확인하고 불평형률 기록.'],
+      ['sq-p4-3', '모터 단자 전압·전압강하', '운전 중 단자 전압과 전압강하 확인(정상 운전 5% 이내 기준 — KEC 232.3.9 기타).'],
+      ['sq-p4-4', '열화상·단자 온도', '보호구(아크 포함)·2인 1조로 접속부·단자·차단기 온도 측정. 참고: 유사 부품 간 4~15℃ 점검 필요, 15℃ 초과·주위 대비 40℃ 초과 시 즉시 조치.'],
+      ['sq-p4-5', 'EOCR 정정 재확인', '실제 부하 전류 기준 재확인(명판 전류의 100~115%, 실측 운전전류의 110~120% 참고, 125% 이하). D-TIME 재확인.'],
+      ['sq-p4-6', '역률·전력', '역률(pf) 확인, 낮으면 콘덴서 검토(앱 변압기·역률 / 절연·콘덴서 탭).'],
+      ['sq-p4-7', '라벨·도면 마감', '회로 번호·명칭 라벨, 경고 표지, 단선도·정정표 갱신, 시험 기록 보관.'],
+      ['sq-p4-8', '안전 마감', '공구·잔재 정리, 커버·문 잠금, 제어 모드(AUTO 등) 원위치 복귀, 중요부하 사전 통보·감시반 원상복구 확인.'],
+      ['sq-p4-9', '인수·보고', '합격·불합격 항목과 조치 결과를 정리해 보고. 불합격 항목은 조치 후 재시험.']
+    ]}
+  ];
+
+  return {
+    MC3: MC3, MC4: MC4, STD380: STD380, EOCR: EOCR, CT_LIST: CT_LIST, SEQ_DATA: SEQ_DATA,
+    stdRef: stdRef, pickMC: pickMC, pickEocr: pickEocr,
+    calcPanel: calcPanel, calcUnbalance: calcUnbalance, calcConduitFill: calcConduitFill, calcPE: calcPE
+  };
+})();
+if (typeof window !== 'undefined') window.ECV13 = ECV13;
+
+/* =====================================================================
+   v1.3.0 UI — 제어반 패키지 · 시퀀스 검사 · 현장공구
+   ===================================================================== */
+(function () {
+  'use strict';
+  var __ec = window.__ec || null;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return __ec && __ec.esc ? __ec.esc(s) : String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function toast(m) { if (__ec && __ec.toast) __ec.toast(m); }
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function numOf(id) {
+    var el = document.getElementById(id); if (!el) return NaN;
+    var s = String(el.value).replace(',', '.').trim(); if (s === '') return NaN;
+    var v = Number(s); return isFinite(v) ? v : NaN;
+  }
+  function setText(id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }
+  function trimNum(n, d) {
+    if (typeof n !== 'number' || !isFinite(n)) return '—';
+    var s = n.toFixed(d === undefined ? 2 : d);
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+  function fixed(n, d) { return (typeof n === 'number' && isFinite(n)) ? n.toFixed(d === undefined ? 2 : d) : '—'; }
+  function verdict(id, cls, text) {
+    var el = document.getElementById(id); if (!el) return;
+    el.className = 'verdict' + (cls ? ' ' + cls : '');
+    var sp = el.querySelector('span'); if (sp) sp.textContent = text;
+  }
+  function V() { return (window.ECV12UI && ECV12UI.V) || {}; }
+
+  /* =====================================================================
+     ⑩ 모터 제어반 패키지
+     ===================================================================== */
+  var LAST = { mc: null };
+  function mcTxt(mc) {
+    if (!mc) return '범위 초과 · 별도 선정';
+    return mc.name + ' (' + trimNum(mc.a) + 'A' + (mc.kw ? ' · ' + trimNum(mc.kw) + 'kW' : '') + ')';
+  }
+  function renderPanel() {
+    var vv = V();
+    var vk = vv.mcV || '380', sys = vk === '220s' ? '1' : '3';
+    var Vv = vk === '220s' ? 220 : parseFloat(vk);
+    var start = vv.mcStart || 'dol', duty = vv.mcDuty || 'ac3', pos = vv.mcPos || 'line', unit = vv.mcUnit || 'kw';
+    var p = numOf('mc-p'), pf = numOf('mc-pf'), eff = numOf('mc-eff'), len = numOf('mc-len');
+    var r = ECV13.calcPanel({ sys: sys, V: Vv, unit: unit, p: p, pf: pf, eff: eff, start: start, duty: duty, pos: pos, len: len });
+
+    var vLbl = vk === '220s' ? '단상 220V' : (sys === '3' ? '삼상 ' + vk + 'V' : '');
+    var sLbl = start === 'yd' ? 'Y-Δ' : (start === 'vfd' ? '인버터' : '직입 DOL');
+    var dLbl = duty === 'ac4' ? 'AC-4' : 'AC-3';
+    setText('mc-punit', unit === 'hp' ? 'HP' : 'kW');
+    setText('mc-mode', vLbl + ' · ' + (isFinite(p) ? trimNum(p) : '—') + (unit === 'hp' ? 'HP' : 'kW') + ' · ' + sLbl + ' · ' + dLbl);
+    var yd = start === 'yd';
+    var posWrap = document.getElementById('mc-pos-wrap');
+    if (posWrap) posWrap.classList.toggle('hide', !yd);
+    var dRow = document.getElementById('mc-mcd-row'), yRow = document.getElementById('mc-mcy-row');
+    if (dRow) dRow.classList.toggle('hide', !yd);
+    if (yRow) yRow.classList.toggle('hide', !yd);
+    var vdRow = document.getElementById('mc-vd-row');
+
+    if (!r.ok) {
+      setText('mc-i', '0.00'); setText('mc-pin', '—'); setText('mc-hp', '—'); setText('mc-hp-u', 'HP'); setText('mc-hp-k', 'HP 환산'); setText('mc-ref', '—'); setText('mc-start', '—'); setText('mc-start-k', '기동전류 참고');
+      ['mc-eocr','mc-eocr-set','mc-eocr-time','mc-mc1','mc-mcd','mc-mcy','mc-mccb','mc-elb','mc-cable','mc-vd'].forEach(function (id) { setText(id, '—'); });
+      verdict('mc-verdict', '', '출력·전압·역률(0~1)·효율을 입력하세요');
+      setText('mc-hint', '모터 출력(kW/HP)·역률·효율(0~1)을 확인해 주세요. 1HP = 0.746kW.');
+      LAST.mc = null; if (__ec && __ec.setResult) __ec.setResult('mc', { ok: false });
+      return;
+    }
+    setText('mc-i', fixed(r.flc, 2));
+    setText('mc-pin', fixed(r.pin, 2));
+    setText('mc-hp-k', unit === 'hp' ? '출력 kW 환산' : 'HP 환산');
+    setText('mc-hp', unit === 'hp' ? fixed(r.kw, 2) : fixed(r.hp, 2));
+    setText('mc-hp-u', unit === 'hp' ? 'kW' : 'HP');
+    setText('mc-ref', r.ref ? ('≈ ' + fixed(r.ref.flc, 1) + ' A · ' + trimNum(r.ref.kw) + 'kW') : '단상 — 참고표 없음');
+    var stTxt = start === 'dol' ? 'DOL 6~8×' : (start === 'yd' ? 'Y-Δ 1/3' : 'VFD 1~1.5×');
+    setText('mc-start-k', '기동전류 참고 (' + stTxt + ')');
+    setText('mc-start', fixed(r.startI[0], 1) + '~' + fixed(r.startI[1], 1) + ' A');
+
+    setText('mc-eocr', r.eocrRange.label);
+    setText('mc-eocr-base', r.eocrBaseLabel);
+    var setTxt = fixed(r.eocrLow, 1) + '~' + fixed(r.eocrHigh, 1) + ' A';
+    if (r.eocrRange.ct) setTxt += ' (2차 ' + fixed(r.eocrDialLow, 2) + '~' + fixed(r.eocrDialHigh, 2) + ' A)';
+    else if (r.eocrRange.loops) setTxt += ' (다이얼 ' + fixed(r.eocrLow * r.eocrRange.loops, 1) + '~' + fixed(r.eocrHigh * r.eocrRange.loops, 1) + ' A = 전류×' + r.eocrRange.loops + ')';
+    setText('mc-eocr-set', setTxt);
+    setText('mc-eocr-time', 'D ' + r.dtimeShort + ' · O ' + r.otimeShort);
+
+    setText('mc-mc1-tag', dLbl + (yd ? '·0.58FLC' : ' · FLC'));
+    setText('mc-mc1', mcTxt(r.mcMain));
+    setText('mc-mcd', mcTxt(r.mcDelta));
+    setText('mc-mcy', mcTxt(r.mcStar));
+
+    if (r.mccbAt) {
+      setText('mc-mccb', r.mccbAt + ' AT · ' + (r.mccbAf || r.mccbAt) + ' AF');
+      setText('mc-mccb-tag', trimNum(r.mccbMult[0]) + '~' + trimNum(r.mccbMult[1]) + '×');
+      var elbTxt = r.elb + ' A · ' + (start === 'vfd' ? 'Type B 권장 · ' : '') + '30mA / 300mA';
+      setText('mc-elb', elbTxt);
+    } else {
+      setText('mc-mccb', '범위 초과 · 별도 설계'); setText('mc-mccb-tag', '—'); setText('mc-elb', '—');
+    }
+    if (r.cableSq) setText('mc-cable', r.cableSq + ' mm² · Iz ' + trimNum(r.cableIz, 1) + ' A');
+    else setText('mc-cable', '표 범위 초과 · 병렬 검토');
+
+    if (r.vdPct !== undefined) {
+      if (vdRow) vdRow.classList.remove('hide');
+      setText('mc-vd', fixed(r.vdPct, 2) + '% · ' + (r.vdOk ? '적합' : '부적합'));
+      var vdEl = document.getElementById('mc-vd'); if (vdEl) vdEl.className = 'pv ' + (r.vdOk ? 'ok' : 'bad');
+    } else {
+      if (vdRow) vdRow.classList.add('hide');
+      setText('mc-vd', '—');
+    }
+
+    var ecrShort = r.eocrRange.ct ? ('CT ' + r.eocrRange.ct + '/5') : (r.eocrRange.label.indexOf('관통') >= 0 ? 'SS05 관통' : r.eocrRange.label.replace('EOCR-', '').replace(/ \(.*/, ''));
+    var coordOk = !r.cableSq || (r.eocrHigh <= r.cableIz + 1e-9);
+    var inRange = !!(r.mccbAt && r.mcMain && r.cableSq);
+    var ok = inRange && coordOk;
+    verdict('mc-verdict', ok ? 'ok' : 'warn', (ok ? '계산 완료 · ' : (inRange ? '확인 필요 · EOCR 정정>케이블 Iz · ' : '일부 범위 초과 · ')) +
+      ecrShort + ' · ' + (r.mcMain ? r.mcMain.name : 'MC —') + ' · ' + (r.mccbAt ? r.mccbAt + 'AT' : '—') + ' · ' + (r.cableSq ? r.cableSq + 'mm²' : '케이블 초과'));
+
+    var hint = 'FLC = ' + trimNum(r.kw, 2) + 'kW × 1000 ÷ (' + (r.sys === 3 ? '√3' : '1') + ' × ' + trimNum(r.V) + ' × η ' + trimNum(eff, 2) + ' × pf ' + trimNum(pf, 2) + ') = <b>' + fixed(r.flc, 2) + ' A</b>. ';
+    hint += 'EOCR ' + esc(r.eocrRange.label) + ' · 정정 <b>' + setTxt + '</b> (' + esc(r.eocrBaseLabel) + ', 명판 전류의 100~115% · 실측 운전전류 110~120% 참고 · 125% 이하). ';
+    if (yd) hint += 'Y-Δ: 주·Δ 접촉기 0.58×FLC = ' + fixed(r.flc * 0.58, 1) + 'A → ' + (r.mcMain ? r.mcMain.name : '—') + ' · Y 접촉기 0.33×FLC = ' + fixed(r.flc * 0.33, 1) + 'A → ' + (r.mcStar ? r.mcStar.name : '—') + '. 주접촉기를 선로측(선전류 개폐)에 두는 결선은 FLC 기준 → ' + (r.mcMainLine ? r.mcMainLine.name : '—') + '(여유 선정). ';
+    if (duty === 'ac4') hint += 'AC-4(인칭·역회전)는 접촉기 수명·열 부담이 커 AC-4 정격으로 선정하고 한 프레임 상향 검토. ';
+    if (start === 'vfd') hint += '인버터: 입력측 접촉기로 잦은 기동·정지 금지, 운전 중 출력측 접촉기 개폐 금지, 출력측 진상콘덴서 금지. ';
+    hint += 'MCCB ' + trimNum(r.mccbMult[0]) + '~' + trimNum(r.mccbMult[1]) + '배 = ' + fixed(r.mccbLo, 1) + '~' + fixed(r.mccbHi, 1) + 'A → <b>' + (r.mccbAt ? r.mccbAt + ' AT(' + (r.mccbAf || r.mccbAt) + 'AF)' : '범위 초과') + '</b>. ';
+    hint += '전동기 회로는 과부하 보호를 EOCR이 맡으므로 MCCB 정격이 전선 허용전류보다 클 수 있습니다(일반 배선 Ib≤In≤Iz와 다름) — EOCR 정정 상한 ' + fixed(r.eocrHigh, 1) + 'A ≤ 케이블 Iz ' + (r.cableSq ? trimNum(r.cableIz, 1) + 'A ' + (coordOk ? '확인' : '초과·확인 필요') : '—') + '와 케이블 단락 열적강도(I²t ≤ k²S²) 확인. ';
+    if (start === 'vfd') hint += '인버터 MCCB는 인버터 입력전류·제조사 권장표 우선. ';
+    hint += '케이블 필요 허용전류 ' + fixed(r.cableNeed, 1) + 'A(FLC×' + (r.flc > 50 ? '1.1' : '1.25') + ', 옛 판단기준 유래·관행) → <b>' + (r.cableSq ? r.cableSq + 'mm² (B2·XLPE 90℃·30℃·1회로 — 단심 관 배선 B1이면 더 큼)' : '범위 초과') + '</b>. ';
+    if (r.vdPct !== undefined) hint += '길이 ' + trimNum(len) + 'm 정상 운전 전압강하 <b>' + fixed(r.vdPct, 2) + '%</b>(저압수전 기타 5% · 고압 이상 수전 8%, 인입구부터 누적) → ' + (r.vdOk ? '적합' : '부적합 — 굵기 상향 또는 전압강하 탭 확인') + '. ';
+    hint += '명판 전류 우선(표준 근사값이 계산값보다 크면 큰 값 기준) · 단락전류 ≤ 차단용량 확인 · 현장 설계 최종 확인 필요.';
+    $('#mc-hint').innerHTML = hint;
+
+    var lines = [];
+    lines.push('[모터 제어반 패키지] ' + vLbl + ' · ' + trimNum(r.kw, 2) + 'kW (' + fixed(r.hp, 2) + 'HP) · ' + sLbl + ' · ' + dLbl);
+    lines.push('정격전류(FLC): ' + fixed(r.flc, 2) + ' A' + (r.ref ? (' (표준 4극 근사 ' + fixed(r.ref.flc, 1) + 'A)') : ''));
+    lines.push('기동전류 참고: ' + fixed(r.startI[0], 1) + '~' + fixed(r.startI[1], 1) + ' A');
+    lines.push('EOCR: ' + r.eocrRange.label + ' / 정정 ' + setTxt + ' (' + r.eocrBaseLabel + ', 명판 전류의 100~115%)');
+    lines.push('EOCR 시간: D-TIME ' + r.dtime + ' / O-TIME ' + r.otime);
+    if (yd) {
+      lines.push('MC 주접촉기(0.58FLC): ' + mcTxt(r.mcMain) + ' / 선로측 FLC 결선이면: ' + mcTxt(r.mcMainLine) + ' (여유 선정)');
+      lines.push('MC Δ접촉기(0.58FLC): ' + mcTxt(r.mcDelta));
+      lines.push('MC Y접촉기(0.33FLC): ' + mcTxt(r.mcStar));
+    } else lines.push('MC: ' + mcTxt(r.mcMain));
+    lines.push('MCCB: ' + (r.mccbAt ? (r.mccbAt + ' AT · ' + r.mccbAf + ' AF (' + trimNum(r.mccbMult[0]) + '~' + trimNum(r.mccbMult[1]) + '× FLC = ' + fixed(r.mccbLo, 1) + '~' + fixed(r.mccbHi, 1) + 'A)') : '범위 초과'));
+    lines.push('ELB: ' + (r.elb ? (r.elb + ' A · ' + (start === 'vfd' ? 'Type B 권장 · ' : '') + '30mA(감전보호) / 100~300mA(지락화재보호)') : '—'));
+    lines.push('케이블: ' + (r.cableSq ? (r.cableSq + ' mm² · Iz ' + trimNum(r.cableIz, 1) + ' A (B2·XLPE 90℃·30℃·1회로, 필요 ' + fixed(r.cableNeed, 1) + ' A)') : '240mm² 초과 — 병렬·별도 설계'));
+    lines.push('전동기 회로 협조: EOCR 정정 상한 ' + fixed(r.eocrHigh, 1) + ' A ' + (coordOk ? '≤' : '>') + ' 케이블 Iz ' + (r.cableSq ? trimNum(r.cableIz, 1) + ' A ' + (coordOk ? '확인' : '→ 확인 필요') : '—') + ' · 케이블 I²t 확인');
+    if (r.vdPct !== undefined) lines.push('전압강하(' + trimNum(len) + 'm): ' + fixed(r.vdPct, 2) + '% → ' + (r.vdOk ? '적합' : '부적합(저압수전 기타 5% · 고압 이상 수전 8%)'));
+    lines.push('참고: LS Metasol MC 카탈로그 · EOCR-SS 카탈로그 · KEC 212.6.3/232.3.9 · 명판 우선 · 현장 설계 최종 확인 필요');
+    lines.push('— 현장 전기·안전 계산기');
+    LAST.mc = { ok: true, title: '제어반 · ' + vLbl + ' ' + trimNum(r.kw, 2) + 'kW · ' + sLbl + ' · ' + fixed(r.flc, 2) + 'A', detail: 'EOCR ' + ecrShort + ' · MC ' + (r.mcMain ? r.mcMain.name : '—') + ' · MCCB ' + (r.mccbAt ? r.mccbAt + 'AT' : '—') + ' · ' + (r.cableSq ? r.cableSq + 'mm²' : '—'), text: lines.join('\n') };
+    if (__ec && __ec.setResult) __ec.setResult('mc', LAST.mc);
+  }
+
+  /* =====================================================================
+     ⑫ 현장공구 — 불평형률 · 전선관 점유율 · PE
+     ===================================================================== */
+  function renderUnbalance() {
+    var kind = V().ubKind === 'v' ? 'v' : 'i';
+    var a = numOf('ub-r'), b = numOf('ub-s'), c = numOf('ub-t');
+    var unit = kind === 'v' ? 'V' : 'A';
+    $$('.ub-u').forEach(function (el) { el.textContent = unit; });
+    var r = ECV13.calcUnbalance({ kind: kind, a: a, b: b, c: c });
+    if (!r.ok) {
+      ['ub-pct','ub-avg','ub-dev','ub-extra'].forEach(function (id) { setText(id, '—'); });
+      setText('ub-extra-k', kind === 'v' ? '최대 상 / 최소 상' : '중성선 전류 (추정)');
+      verdict('ub-verdict', '', 'R·S·T 세 상 값을 모두 입력하세요');
+      setText('ub-hint', '세 상 값을 같은 시간대에 측정한 실효값으로 넣으세요.');
+      return;
+    }
+    setText('ub-pct', fixed(r.pct, 2));
+    setText('ub-avg', fixed(r.avg, 2) + ' ' + unit);
+    setText('ub-dev', fixed(r.dev, 2) + ' ' + unit);
+    if (kind === 'i') {
+      setText('ub-extra-k', '중성선 전류 (추정)');
+      setText('ub-extra', fixed(r.neutral, 2) + ' A');
+    } else {
+      setText('ub-extra-k', '최대 상 / 최소 상');
+      setText('ub-extra', r.hiName + ' / ' + r.loName);
+    }
+    verdict('ub-verdict', r.cls, r.text);
+    var basis = kind === 'i' ? '전류 불평형 참고: 전기안전관리자 직무고시 별지 제8호 전원품질 측정기록표 30% 이하 적합 / 30% 초과 요주의 — 수전·배전 설비 점검 기준이며 <b>모터 상 불평형 판정에는 쓰지 마세요</b>(전동기는 전압 불평형 1% 기준). 중성선 전류는 같은 역률·120° 위상 가정(3배수 고조파 미반영).'
+      : '전압 불평형 참고: NEMA MG 1 — 1% 초과 시 전동기 감발 권고, 5% 초과 운전 비권장(법정 한계 아님 · NEMA 참고값).';
+    $('#ub-hint').innerHTML = '불평형률 = 최대 편차 ' + fixed(r.dev, 2) + ' ' + unit + ' ÷ 평균 ' + fixed(r.avg, 2) + ' ' + unit + ' × 100 = <b>' + fixed(r.pct, 2) + '%</b>. ' + basis;
+  }
+
+  function fillSelect(sel, pairs, saved) {
+    if (!sel) return;
+    sel.innerHTML = pairs.map(function (p) { return '<option value="' + esc(p[0]) + '">' + esc(p[1]) + '</option>'; }).join('');
+    if (saved && pairs.some(function (p) { return p[0] === saved; })) sel.value = saved;
+  }
+  function populatePnom() {
+    var ptype = ($('#tool-ptype') || {}).value || 'cd';
+    var sel = $('#tool-pnom'); if (!sel) return;
+    var list = ptype === 'hi' ? ECV12.HI : ECV12.CD;
+    if (ptype === 'manual') { fillSelect(sel, [['', '—']]); return; }
+    var pairs = list.map(function (x) { return [x[0] + '|' + x[1], x[0] + ' mm (내경 ' + x[1] + ')']; });
+    var cur = load('ec.in.tool-pnom') || '';
+    fillSelect(sel, pairs, cur);
+    if (!pairs.some(function (p) { return p[0] === cur; })) sel.value = ptype === 'hi' ? '22|22' : '16|16';
+  }
+  function populateSq() {
+    var sel = $('#tool-wsq'); if (!sel) return;
+    if (!sel.options.length) {
+      sel.innerHTML = ECV12.SQ.map(function (q) { return '<option value="' + q + '">' + q + ' mm²</option>'; }).join('');
+      var sv = load('ec.in.tool-wsq');
+      if (sv && ECV12.SQ.indexOf(+sv) >= 0) sel.value = sv; else sel.value = '2.5';
+    }
+  }
+  function renderConduitTool() {
+    var ptype = ($('#tool-ptype') || {}).value || 'cd';
+    var wtype = ($('#tool-wtype') || {}).value || 'hfix';
+    var pnomF = $('#tool-pnom-field'), pidF = $('#tool-pid-field'), wsqF = $('#tool-wsq-field'), wodF = $('#tool-wod-field');
+    if (pnomF) pnomF.classList.toggle('hide', ptype === 'manual');
+    if (pidF) pidF.classList.toggle('hide', ptype !== 'manual');
+    if (wsqF) wsqF.classList.toggle('hide', wtype === 'manual');
+    if (wodF) wodF.classList.toggle('hide', wtype !== 'manual');
+
+    var id;
+    if (ptype === 'manual') id = numOf('tool-pid');
+    else {
+      var pv = ($('#tool-pnom') || {}).value || '';
+      var parts = pv.split('|');
+      id = parts.length > 1 ? +parts[1] : NaN;
+    }
+    var wsq = numOf('tool-wsq');
+    var od = wtype === 'manual' ? numOf('tool-wod') : ECV12.odFor(wtype, wsq);
+    var n = Math.round(numOf('tool-wn'));
+    var r = ECV13.calcConduitFill({ id: id, od: od, n: n, limit: 100 / 3 });
+
+    if (!r.ok) {
+      ['tool-fill','tool-pa','tool-wa','tool-allow'].forEach(function (x) { setText(x, '—'); });
+      verdict('tool-verdict', '', '관 내경·전선 외경·본 수를 확인하세요');
+      setText('tool-hint', '관 종류·호칭, 전선 종류·굵기, 같은 관에 넣는 본 수(접지선 포함)를 입력하세요.');
+      return;
+    }
+    setText('tool-fill', fixed(r.pct, 1));
+    setText('tool-pa', fixed(r.pipeArea, 1));
+    setText('tool-wa', fixed(r.total, 1));
+    setText('tool-allow', fixed(r.allow, 1));
+    if (r.pass) verdict('tool-verdict', 'ok', '적합 · 1/3(33.3%) 권장 이내 (여유 ' + fixed(33.333 - r.pct, 1) + '%p)');
+    else verdict('tool-verdict', 'bad', '초과 · 1/3 권장보다 ' + fixed(r.pct - 33.333, 1) + '%p 큼 — 관 호칭 상향·본 수 축소');
+
+    var cc = ECV12.calcConduit({ ctype: wtype, sq: wsq, n: r.n, fill: 100 / 3, od: od });
+    var minTxt = cc.ok ? ('최소 CD ' + (cc.cd ? cc.cd.nom + ' mm' : '표 범위 초과') + ' / HI ' + (cc.hi ? cc.hi.nom + ' mm' : '표 범위 초과')) : '—';
+    var wname = wtype === 'manual' ? '직접 외경' : ECV12.TYPE_NAME[wtype];
+    $('#tool-hint').innerHTML = '점유율 = ' + wname + ' 외경 ' + fixed(r.od, 2) + ' mm × ' + r.n + '본 = ' + fixed(r.total, 1) + ' mm² ÷ 관 내부 ' + fixed(r.pipeArea, 1) + ' mm² × 100 = <b>' + fixed(r.pct, 1) + '%</b> (허용 ' + fixed(r.allow, 1) + ' mm²). 1/3(33.3%) 권장(KS C IEC 61200-52 521.6 · KEC 해설서 — 법적 강제 아님) 기준 ' + minTxt + '. ' +
+      '참고 NEC(1본 53%·2본 31%·3본 이상 40%)는 국내 기준과 다름 — 이 관은 NEC 기준 ' + (r.necPass ? '이내' : '초과') + ' (' + r.necLimit + '%). 현장 설계 최종 확인 필요.';
+  }
+
+  function renderPE() {
+    var s = numOf('pe-s');
+    var pe = ECV13.calcPE(s);
+    setText('pe-out', pe === null ? '—' : trimNum(pe));
+    if (pe === null) { setText('pe-hint', '상도체 단면적 S(mm²)를 입력하세요.'); return; }
+    $('#pe-hint').innerHTML = '상도체 S = <b>' + trimNum(s) + ' mm²</b> → 보호도체 PE 최소 <b>' + trimNum(pe) + ' mm²</b> (KEC 142.3.2 표 142.3-1, 선도체와 같은 재질: S≤16 → S, 16&lt;S≤35 → 16, S&gt;35 → S/2). 별도 배선 PE는 기계적 보호 시 2.5mm²·보호 없으면 4mm² 이상. 접지도체 최소: 구리 저압 6mm²·고압 이상 16mm², 철 50mm², 중성점 접지도체 16mm² 이상(7kV 이하 전로·조건부 6mm²), 피뢰 접속 시 구리 16mm², 알루미늄 금지(KEC 142.3.1).';
+  }
+
+  /* =====================================================================
+     ⑪ 시퀀스 검사·시운전 체크리스트
+     ===================================================================== */
+  var SQ_KEY = 'ec.seq.v1';
+  var SQ = { st: {}, notes: {}, date: '', who: '', target: '', memo: '' };
+  function sqItems() {
+    var out = [];
+    ECV13.SEQ_DATA.forEach(function (ph) {
+      ph.items.forEach(function (it) { out.push({ id: it[0], title: it[1], how: it[2], no: ph.no, phase: ph.title }); });
+    });
+    return out;
+  }
+  function sqCounts() {
+    var list = sqItems(), c = { ok: 0, bad: 0, na: 0, none: 0, total: list.length, done: 0, pct: 0 };
+    list.forEach(function (x) {
+      var v = SQ.st[x.id] || '';
+      if (v === 'ok') c.ok++; else if (v === 'bad') c.bad++; else if (v === 'na') c.na++; else c.none++;
+    });
+    c.done = c.ok + c.bad + c.na;
+    c.pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+    return c;
+  }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function renderSeqBody() {
+    var host = document.getElementById('sq-body'); if (!host) return;
+    var html = '';
+    ECV13.SEQ_DATA.forEach(function (ph) {
+      html += '<div class="ck-group"><div class="ck-group-h"><span class="ck-cycle">' + ph.no + '</span>' + esc(ph.title) + '</div>';
+      ph.items.forEach(function (it) {
+        var v = SQ.st[it[0]] || '';
+        html += '<div class="ck-item ' + (v === 'ok' ? 'ok' : v === 'bad' ? 'bad' : '') + '" data-id="' + it[0] + '">' +
+          '<div class="ck-title">' + esc(it[1]) + '</div>' +
+          '<div class="ck-how">' + esc(it[2]) + '</div>' +
+          '<div class="ck-btns" role="group" aria-label="' + esc(it[1]) + ' 판정">' +
+          '<button type="button" data-st="ok" class="' + (v === 'ok' ? 'on' : '') + '" aria-pressed="' + (v === 'ok') + '">합격</button>' +
+          '<button type="button" data-st="bad" class="' + (v === 'bad' ? 'on' : '') + '" aria-pressed="' + (v === 'bad') + '">불합격</button>' +
+          '<button type="button" data-st="na" class="' + (v === 'na' ? 'on' : '') + '" aria-pressed="' + (v === 'na') + '">해당없음</button>' +
+          '</div>' +
+          '<textarea class="sq-note' + (v === 'bad' ? '' : ' hide') + '" data-note="' + it[0] + '" placeholder="불합격 내용·조치 메모" aria-label="' + esc(it[1]) + ' 메모">' + esc(SQ.notes[it[0]] || '') + '</textarea>' +
+          '</div>';
+      });
+      html += '</div>';
+    });
+    host.innerHTML = html;
+  }
+  function sqReport() {
+    var c = sqCounts(), list = sqItems();
+    var lines = ['[시퀀스 검사·시운전] ' + (SQ.target || '제어반')];
+    lines.push('일자: ' + (SQ.date || '—') + (SQ.who ? ' · 점검자: ' + SQ.who : ''));
+    lines.push('진행 ' + c.done + '/' + c.total + ' (' + c.pct + '%) · 합격 ' + c.ok + ' · 불합격 ' + c.bad + ' · 해당없음 ' + c.na + ' · 미확인 ' + c.none);
+    if (c.bad) {
+      lines.push('■ 불합격 항목 (' + c.bad + ')');
+      list.forEach(function (x) {
+        if (SQ.st[x.id] === 'bad') lines.push('- [' + x.no + ' ' + x.phase + '] ' + x.title + (SQ.notes[x.id] ? ' — ' + SQ.notes[x.id] : ''));
+      });
+    } else if (c.done > 0) lines.push('■ 불합격 항목 없음');
+    if (c.none) lines.push('미확인 ' + c.none + '개 항목은 아직 체크하지 않았습니다.');
+    if (SQ.memo) { lines.push('■ 메모'); lines.push(SQ.memo); }
+    lines.push('※ 정전·검전·방전·단락접지 확인, 현장 설비 매뉴얼·제조사 기준 우선');
+    lines.push('— 현장 전기·안전 계산기 · 시퀀스 검사');
+    return lines.join('\n');
+  }
+  function updateSeqSummary() {
+    var c = sqCounts(), list = sqItems();
+    var cnt = document.getElementById('sq-count');
+    if (cnt) cnt.innerHTML = '<b class="ok">합격 ' + c.ok + '</b> · <b class="bad">불합격 ' + c.bad + '</b> · 해당없음 ' + c.na + ' · 미확인 ' + c.none + ' / 총 ' + c.total;
+    var bar = document.getElementById('sq-bar'); if (bar) bar.style.width = c.pct + '%';
+    setText('sq-meta', '제어반 · 총 ' + c.total + '항목 · 진행 ' + c.pct + '%');
+    var box = document.getElementById('sq-fail');
+    if (box) {
+      if (c.bad) {
+        box.classList.add('has');
+        var h = '<b>불합격 항목 (' + c.bad + ')</b><ul>';
+        list.forEach(function (x) {
+          if (SQ.st[x.id] === 'bad') h += '<li>' + x.no + ' ' + esc(x.title) + (SQ.notes[x.id] ? ' — ' + esc(SQ.notes[x.id]) : '') + '</li>';
+        });
+        box.innerHTML = h + '</ul>';
+      } else {
+        box.classList.remove('has');
+        box.innerHTML = c.done ? '<b>불합격 없음</b>' : '<b>아직 체크한 항목이 없습니다</b> — 각 항목을 합격·불합격·해당없음으로 표시하세요.';
+      }
+    }
+  }
+  function seqTime() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function saveSeqDraft() {
+    SQ.date = ($('#sq-date') || {}).value || '';
+    SQ.who = ($('#sq-who') || {}).value || '';
+    SQ.target = ($('#sq-target') || {}).value || '';
+    SQ.memo = ($('#sq-memo') || {}).value || '';
+    store(SQ_KEY, JSON.stringify({ st: SQ.st, notes: SQ.notes, date: SQ.date, who: SQ.who, target: SQ.target, memo: SQ.memo }));
+    setText('sq-auto', '자동 저장됨 · ' + seqTime());
+  }
+  function loadSeqDraft() {
+    var d = null; try { d = JSON.parse(load(SQ_KEY) || 'null'); } catch (e) { d = null; }
+    if (d && typeof d === 'object') {
+      SQ.st = d.st && typeof d.st === 'object' ? d.st : {};
+      SQ.notes = d.notes && typeof d.notes === 'object' ? d.notes : {};
+      SQ.date = d.date || ''; SQ.who = d.who || ''; SQ.target = d.target || ''; SQ.memo = d.memo || '';
+    }
+    var de = $('#sq-date'); if (de && !de.value) de.value = SQ.date || todayStr();
+    if ($('#sq-who')) $('#sq-who').value = SQ.who;
+    if ($('#sq-target')) $('#sq-target').value = SQ.target;
+    if ($('#sq-memo')) $('#sq-memo').value = SQ.memo;
+    SQ.date = de ? de.value : '';
+  }
+  function bindSeqEvents() {
+    var body = document.getElementById('sq-body');
+    if (body) {
+      body.addEventListener('click', function (ev) {
+        var b = ev.target.closest ? ev.target.closest('.ck-btns button') : null;
+        if (!b) return;
+        var item = b.closest('.ck-item'), id = item.getAttribute('data-id');
+        var cur = SQ.st[id] || '', v = b.getAttribute('data-st');
+        if (cur === v) delete SQ.st[id]; else SQ.st[id] = v;
+        var nv = SQ.st[id] || '';
+        $$('.ck-btns button', item).forEach(function (x) {
+          var on = x.getAttribute('data-st') === nv;
+          x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        item.classList.toggle('ok', nv === 'ok'); item.classList.toggle('bad', nv === 'bad');
+        var note = item.querySelector('.sq-note'); if (note) note.classList.toggle('hide', nv !== 'bad');
+        updateSeqSummary(); saveSeqDraft();
+      });
+      body.addEventListener('input', function (ev) {
+        var t = ev.target;
+        if (t && t.classList && t.classList.contains('sq-note')) {
+          SQ.notes[t.getAttribute('data-note')] = t.value;
+          updateSeqSummary(); saveSeqDraft();
+        }
+      });
+    }
+    ['sq-date', 'sq-who', 'sq-target', 'sq-memo'].forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return;
+      el.addEventListener('input', function () { saveSeqDraft(); });
+      el.addEventListener('change', function () { saveSeqDraft(); });
+    });
+    var cp = document.getElementById('sq-copy');
+    if (cp) cp.addEventListener('click', function () {
+      if (__ec && __ec.copyText) __ec.copyText(sqReport());
+    });
+    var rs = document.getElementById('sq-reset');
+    if (rs) rs.addEventListener('click', function () {
+      if (rs.getAttribute('data-armed') !== '1') {
+        rs.setAttribute('data-armed', '1'); rs.textContent = '한 번 더 누르면 초기화';
+        setTimeout(function () { if (rs) { rs.removeAttribute('data-armed'); rs.textContent = '체크 초기화'; } }, 3000);
+        return;
+      }
+      rs.removeAttribute('data-armed'); rs.textContent = '체크 초기화';
+      SQ.st = {}; SQ.notes = {}; SQ.memo = '';
+      if ($('#sq-memo')) $('#sq-memo').value = '';
+      renderSeqBody(); updateSeqSummary(); saveSeqDraft();
+      toast('시퀀스 체크를 초기화했습니다');
+    });
+  }
+
+  /* =====================================================================
+     이벤트 · 초기화
+     ===================================================================== */
+  function renderAllCalcs() { renderPanel(); renderUnbalance(); renderConduitTool(); renderPE(); }
+
+  function bindInputs() {
+    var ids = ['mc-p', 'mc-pf', 'mc-eff', 'mc-len', 'ub-r', 'ub-s', 'ub-t',
+               'tool-ptype', 'tool-pnom', 'tool-pid', 'tool-wtype', 'tool-wsq', 'tool-wod', 'tool-wn', 'pe-s'];
+    ids.forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return;
+      el.addEventListener('input', function () { if (__ec && __ec.markDirty) __ec.markDirty(); });
+      el.addEventListener('change', function () {
+        if (id === 'tool-ptype') populatePnom();
+        if (__ec && __ec.markDirty) __ec.markDirty();
+      });
+    });
+    var cp = document.getElementById('mc-copy');
+    if (cp) cp.addEventListener('click', function () {
+      if (!LAST.mc || !LAST.mc.ok) { toast('계산값을 먼저 확인해 주세요'); return; }
+      if (__ec && __ec.copyText) __ec.copyText(LAST.mc.text);
+    });
+    var fv = document.getElementById('mc-fav');
+    if (fv) fv.addEventListener('click', function () {
+      if (!LAST.mc || !LAST.mc.ok) { toast('계산값을 먼저 확인해 주세요'); return; }
+      if (__ec && __ec.pushHistory) __ec.pushHistory('mc', true);
+      toast('★ 즐겨찾기에 저장했어요');
+    });
+  }
+
+  function init() {
+    populatePnom(); populateSq();
+    bindInputs();
+    loadSeqDraft(); bindSeqEvents(); renderSeqBody(); updateSeqSummary();
+    renderAllCalcs();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  window.ECV13UI = {
+    LAST: LAST, SQ: SQ, renderAllCalcs: renderAllCalcs,
+    renderPanel: renderPanel, renderUnbalance: renderUnbalance, renderConduitTool: renderConduitTool, renderPE: renderPE,
+    seqReport: sqReport, sqCounts: sqCounts, renderSeqBody: renderSeqBody, updateSeqSummary: updateSeqSummary,
+    saveSeqDraft: saveSeqDraft
   };
 })();
 
