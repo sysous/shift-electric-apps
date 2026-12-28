@@ -78,6 +78,22 @@
 - UI: 슬레이트·엠버 현장 테마, 라이트/고대비 다크, 44px+ 터치, **한 손 큰 버튼 모드**(하단 고정 탭바).
 - 검수: `documents/app-upgrades/electric-calc-v1.2.0/` (독립 검수 ①~⑤ + Claude 교차검수).
 
+## 2026-12-28 추가 — 현장 전기·안전 계산기 v1.3.0
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/electric-calc/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/electric-calc-v1.3.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/electric-calc/privacy.html |
+| 웹앱 소스 | `electric-calc/` |
+| 빌드 키트 | `electric-calc-kit/` (Capacitor · 아이콘 · splash) |
+| 업그레이드 문서·검수 | `documents/app-upgrades/electric-calc-v1.3.0/` |
+
+- 패키지 `com.parkyunjae.electriccalc`, **v1.3.0(versionCode 4)** — v1.2.0 기록·키 100% 호환, 원스토어 `OA01015359` 업데이트 검증요청.
+- 신규 3탭: **제어반**(모터 FLC → EOCR 모델·정정·D/O-TIME → MC 주·Δ·Y → MCCB → ELB → 케이블 → 전압강하) · **시퀀스**(시운전 체크리스트 37항목·4단계, 불합격 메모·결과 복사·자동 저장) · **현장공구**(3상 불평형률, 전선관 점유율, 보호도체 PE, KEC 절연저항·접지·ELB 빠른 표).
+- Android 한글 입력 개선(`captureInput: false`) · `sw.js` 캐시 `electric-calc-v1.3.0` · 360px 점검일·점검자 1열 전체 폭(달력 아이콘 겹침 수정).
+- APK: 4,290,336 B · SHA-256 `74089748fdd40d7743a5c7f0ca3f729a5dbe0d19fe87cf61c0a3fd861fcc18d7` · 동일 서명 인증서 `3F:F3:CC:67:…:91:14` · GitHub Actions run 52200242336.
+
 ## 2026-12-20 추가 — 말씀 암송·QT 노트 v1.1.0
 
 | 무엇 | 주소/경로 |
