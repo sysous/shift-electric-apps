@@ -80,7 +80,7 @@ if [ -d "$KIT/android-overlay/app/src/debug" ]; then
   cp -R "$KIT/android-overlay/app/src/debug/." "$KIT/android/app/src/debug/"
 fi
 ls "$KIT/android/app/src/main/res/mipmap-xxxhdpi/"
-ls "$KIT/android/app/src/main/java/com/parkyunjae/panel-breaker/"
+ls "$KIT/android/app/src/main/java/com/parkyunjae/panelbreaker/"
 
 echo "== 앱 표시 이름 확인"
 if [ -f "$KIT/android/app/src/main/res/values/strings.xml" ]; then

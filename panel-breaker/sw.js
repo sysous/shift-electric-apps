@@ -2,34 +2,34 @@
    처음 한 번 열어 두면 이후에는 인터넷이 없어도 앱이 켜집니다. */
 var VERSION = 'panel-breaker-v1.0.0';
 var CORE = [
-  './'
-  './index.html'
-  './manifest.json'
-  './privacy.html'
-  './icons/icon-192.png'
-  './icons/icon-512.png'
-  './icons/icon-maskable-192.png'
-  './icons/icon-maskable-512.png'
-  './icons/apple-touch-icon.png'
-  './photos/01-panel-overview.jpg'
-  './photos/02-panel-interior.jpg'
-  './photos/03-main-mccb.jpg'
-  './photos/04-mccb-nameplate.jpg'
-  './photos/05-elb.jpg'
-  './photos/06-rcbo-mcb.jpg'
-  './photos/07-busbar.jpg'
-  './photos/08-door-bonding.jpg'
-  './photos/09-n-pe-bar.jpg'
-  './photos/10-terminal-lug.jpg'
-  './photos/11-leakage-clamp.jpg'
-  './photos/12-insulation-tester.jpg'
-  './photos/13-thermography.jpg'
-  './photos/14-warning-label.jpg'
-  './photos/15-breaker-trip.jpg'
-  './photos/16-overheat-damage.jpg'
-  './panel-distribution-singleline.png'
-  './breaker-trip-diagnosis.png'
-  './shutdown-restore-sequence.png'
+  './',
+  './index.html',
+  './manifest.json',
+  './privacy.html',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './photos/01-panel-overview.jpg',
+  './photos/02-panel-interior.jpg',
+  './photos/03-main-mccb.jpg',
+  './photos/04-mccb-nameplate.jpg',
+  './photos/05-elb.jpg',
+  './photos/06-rcbo-mcb.jpg',
+  './photos/07-busbar.jpg',
+  './photos/08-door-bonding.jpg',
+  './photos/09-n-pe-bar.jpg',
+  './photos/10-terminal-lug.jpg',
+  './photos/11-leakage-clamp.jpg',
+  './photos/12-insulation-tester.jpg',
+  './photos/13-thermography.jpg',
+  './photos/14-warning-label.jpg',
+  './photos/15-breaker-trip.jpg',
+  './photos/16-overheat-damage.jpg',
+  './panel-distribution-singleline.png',
+  './breaker-trip-diagnosis.png',
+  './shutdown-restore-sequence.png',
 ];
 
 self.addEventListener('install', function (event) {

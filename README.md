@@ -244,7 +244,7 @@
 | 빌드 키트 | `panel-breaker-kit/` (Capacitor · 아이콘 · splash · Android 브릿지 `PanelBreakerBridge`) |
 
 - 패키지 `com.parkyunjae.panelbreaker`, **v1.0.0(versionCode 1)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서), **`captureInput: false`**.
-- 5탭: **점검**(일간 7·주간 5·월간 6·분기 7·반기·연간 9 = 34항목, 정상/이상/N/A + 측정값·메모·사진) · **가이드**(6분류 38항목: 분전반 계통 이해·차단기 종류 / 분전반 외함·부스바·중성선·접지·배선 / 차단기 본체 / 누전·절연·접지·열화상 측정 / 안전·정전·복전·LOTO / 법정 점검·기록·유지관리, 부위 사진 16컷 + 도해 3종, 기준값 빠른표 19개, 법정 기준 7개) · **대응**(고장 대응 14개) · **일지**(기록·날짜 필터·JSON 백업/복원·텍스트 요약·시스템 공유) · **설정**(시리즈 로드맵 1~12호).
+- 5탭: **점검**(일간 7·주간 5·월간 6·분기 7·반기·연간 9 = 34항목, 정상/이상/N/A + 측정값·메모·사진) · **가이드**(6분류 39항목: 분전반 계통 이해·차단기 종류 / 분전반 외함·부스바·중성선·접지·배선 / 차단기 본체 / 누전·절연·접지·열화상 측정 / 안전·정전·복전·LOTO / 법정 점검·기록·유지관리, 부위 사진 16컷 + 도해 3종, 기준값 빠른표 19개, 법정 기준 7개) · **대응**(고장 대응 14개) · **일지**(기록·날짜 필터·JSON 백업/복원·텍스트 요약·시스템 공유) · **설정**(시리즈 로드맵 1~12호).
 - **공유·백업**: Android `Intent.ACTION_SEND` 브릿지 `PanelBreakerBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백, `PanelBreakerBridge.saveBackup`(MediaStore Downloads).
 - 인터넷 없이 동작, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
 - 검수·검증 기록: `documents/facility-series/04-panel-breaker/VERIFICATION.md` · `REVIEWS.md`
