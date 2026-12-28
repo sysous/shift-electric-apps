@@ -152,7 +152,7 @@ body.sheet-open #app,body.sheet-open .tabbar{visibility:hidden}
 <input type="file" id="reCamInput" accept="image/*" capture="environment" hidden>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>(function(){'use strict';var K='wt.', VERSION='2.1.11';
+<script>(function(){'use strict';var K='wt.', VERSION='2.1.12';
 var MODES={
 church:{id:'church',label:'교회',leaderLabel:'인도',leaderMeta:'인도 ',leaderShare:'인도: ',kinds:['주일 1부','주일 2부','수요 예배','금요 기도회','특별 집회','청년부 예배'],defaultKind:'주일 2부',types:['찬양','기도','봉독','봉헌','말씀','축도','광고','기타'],defaultType:'기도',songType:'찬양',countWord:'찬양',kindLabel:'예배 구분',nextWord:'예배',itemAddLabel:'＋ 기도·말씀 등 추가',itemTitlePlaceholder:'예: 대표 기도',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 송년 감사예배'},
 band:{id:'band',label:'일반 밴드',leaderLabel:'리더',leaderMeta:'리더 ',leaderShare:'리더: ',kinds:['합주','공연','버스킹','정기 연주','기타'],defaultKind:'합주',types:['곡','멘트','휴식','튜닝','공지','기타'],defaultType:'멘트',songType:'곡',countWord:'곡',kindLabel:'구분',nextWord:'일정',itemAddLabel:'＋ 멘트·휴식 등 추가',itemTitlePlaceholder:'예: 오프닝 멘트',itemNotePlaceholder:'예: 인트로 여유 있게',titlePlaceholder:'예: 가을 정기 공연'}
@@ -1694,7 +1694,7 @@ function loadTeam(){
   if(!t||typeof t!=='object'||!t.teamId||!t.uid)return null;
   return {teamId:String(t.teamId),code:String(t.code||'').toUpperCase(),name:String(t.name||''),role:t.role==='owner'?'owner':'member',uid:String(t.uid),displayName:String(t.displayName||'').slice(0,20),joinedAt:t.joinedAt||Date.now(),notify:{inapp:!(t.notify&&t.notify.inapp===false)},cloud:t.cloud==='custom'?'custom':'default',projectId:String(t.projectId||'')};
 }
-function saveTeam(t){ var prevId=team&&team.teamId; team=t; if(t)saveJSON('team',t); else { try{localStorage.removeItem(K+'team');}catch(e){} } if(!t||(prevId&&t.teamId&&prevId!==t.teamId))clearAllTombstones(); updateTeamRefreshBtn(); updateTabDot(); }
+function saveTeam(t){ var prevId=team&&team.teamId; team=t; if(t)saveJSON('team',t); else { try{localStorage.removeItem(K+'team');}catch(e){} } if(!t||(prevId&&t.teamId&&prevId!==t.teamId)){clearAllTombstones(); resetRemoteCreatedBy();} updateTeamRefreshBtn(); updateTabDot(); }
 function myTeamName(){ return (team&&team.displayName)||''; }
 function isTeamLeader(){ return !!(team&&team.role==='owner'); }
 function teamReady(){ return !!(team&&CLOUD.adapter&&CLOUD.status==='ready'); }
@@ -1772,6 +1772,8 @@ function dropRemoteCreatedBy(col,id){
   var m=teamRuntime.remoteCreatedBy&&teamRuntime.remoteCreatedBy[col];
   if(m&&Object.prototype.hasOwnProperty.call(m,id))delete m[id];
 }
+/* v2.1.12 — I2: 팀을 바꾸거나 나갈 때 이전 팀의 createdBy 기억을 지운다(새 팀 create 규칙 거부 방지) */
+function resetRemoteCreatedBy(){ if(typeof teamRuntime!=='undefined'&&teamRuntime)teamRuntime.remoteCreatedBy={services:{},songs:{},notices:{}}; }
 /* v2.1.6 — stampLocalChanges 내용 비교용: 기록에 시각이 없어도 normRemote 기본값(Date.now)에 흔들리지 않게 고정값으로 채워 비교한다 */
 function syncCompareKey(col,rec){
   var c={}; if(rec&&typeof rec==='object')Object.keys(rec).forEach(function(k){ c[k]=rec[k]; });
@@ -2063,7 +2065,7 @@ function pushTeamDiff(col,priorityIds,isContinue){
       if(err&&err.message==='timeout')timeoutCount++;
       CLOUD.lastError='push';
       notePushErr(err);
-      if(col==='notices')teamRuntime.noticesBlocked=true;
+      if(col==='notices'&&pushErrCode(err)==='permission-denied')teamRuntime.noticesBlocked=true;
       refreshTeamUI();
     }).then(function(){
       teamRuntime.pushInflight[col]=Math.max(0,(teamRuntime.pushInflight[col]||0)-1);
@@ -2096,87 +2098,191 @@ function waitTeamInitial(ms){
     })();
   });
 }
+var UPLOAD_CONCURRENCY=5;
+/* v2.1.12 — 올리기 결과를 성공·건너뜀·실패로 나눠 보여 준다 (I3: 실패해도 'N건 올렸어요'로 표시하지 않는다) */
+function uploadResultText(res){
+  if(res==null)return '';
+  if(typeof res==='number')return res>0?('내 기록 '+res+'건을 팀에 올렸어요'):'';
+  var p=[];
+  if(res.ok)p.push(res.ok+'건 올림');
+  if(res.skipped)p.push(res.skipped+'건 건너뜀');
+  if(res.failed)p.push(res.failed+'건 실패');
+  if(!p.length)return '올릴 내 기록이 없어요';
+  return '내 기록 '+p.join(' · ');
+}
 function uploadLocalToTeam(){
-  if(!teamReady())return Promise.resolve(0);
-  var jobs=[], n=0, now=Date.now(), teamId=team.teamId, uid=team.uid, myName=clipPushStr(myTeamName(),20);
+  if(!teamReady())return Promise.resolve({ok:0,skipped:0,failed:0});
+  var now=Date.now(), teamId=team.teamId, uid=team.uid, myName=clipPushStr(myTeamName(),20);
   var hasGetDoc=typeof CLOUD.adapter.getDoc==='function';
-  /* v2.1.11 — Firestore 규칙은 수정(update) 시 createdBy 가 기존 문서와 같아야 하고,
-     scoreSheets 는 version 이 기존 version+1 이어야 통과한다.
-     getDoc 으로 서버 문서를 먼저 읽어 새 문서(create)와 기존 문서(update)를 나눈다. */
+  var stats={ok:0,skipped:0,failed:0};
+  var tasks=[], seq=0;
+  /* v2.1.12 — C3: getDoc 의 'error/timeout' 과 'not_found' 를 구분한다.
+     정상 응답 null 일 때만 문서 없음(missing)이고, 오류는 error 로 돌려 create 경로로 넘어가지 않는다. */
   function serverDoc(col,id){
-    if(!hasGetDoc)return Promise.resolve(null);
-    return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.getDoc(teamId,col,id); }),PUSH_TIMEOUT_MS).then(function(d){ return (d&&typeof d==='object')?d:null; },function(){ return null; });
+    if(!hasGetDoc)return Promise.resolve({status:'missing'});
+    return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.getDoc(teamId,col,id); }),PUSH_TIMEOUT_MS).then(function(d){
+      return (d&&typeof d==='object')?{status:'exists',data:d}:{status:'missing'};
+    },function(err){ return {status:'error',err:err}; });
   }
-  var colLists={services:getServices(),songs:getSongs()};
+  /* v2.1.12 — C2: 완료 시점의 최신 로컬 목록을 다시 읽어 해당 id 의 메타 필드만 갱신한다.
+     시작 시점의 스냅샷 배열로 saveJSON 하지 않으므로 그사이 원격 병합·사용자 편집·삭제가 유실되지 않는다. */
+  function patchLocal(col,id,fn){
+    var list=colList(col); var hit=false;
+    for(var i=0;i<list.length;i++){ if(list[i]&&list[i].id===id){ fn(list[i]); hit=true; break; } }
+    if(hit)saveJSON(col,list);
+    return hit;
+  }
+  function findLocal(col,id){
+    var list=colList(col);
+    for(var i=0;i<list.length;i++){ if(list[i]&&list[i].id===id)return list[i]; }
+    return null;
+  }
+  /* v2.1.12 — C3: 일괄 올리기 중 악보 생성이 실패하면 local-pending(pendingTeam)으로 남겨
+     flushPendingSheets → uploadSheetToTeam 경로가 나중에 재시도하게 한다. */
+  function markSheetPending(id,r,ts){
+    var pr={songId:id,title:String(r.title||'').slice(0,200),dataUrl:r.dataUrl,mime:(r.mime==='image/webp'?'image/webp':'image/jpeg'),width:Math.min(6000,Math.max(1,toInt(r.width,0)||1)),height:Math.min(6000,Math.max(1,toInt(r.height,0)||1)),
+      version:Math.max(1,toInt(r.version,0)||1),updatedBy:uid,updatedByName:myName,updatedAt:ts,
+      createdBy:(r.createdBy&&r.createdBy!==uid)?r.createdBy:uid,createdByName:r.createdByName||myName,createdAt:toInt(r.createdAt,0)||ts,scope:'local-pending',pendingTeam:true,at:ts};
+    putSheetLocal(pr);
+  }
   ['services','songs'].forEach(function(col){
-    var list=colLists[col];
-    list.forEach(function(rec){
-      var ts=now+(n++);
-      jobs.push(serverDoc(col,rec.id).then(function(server){
-        if(server){
-          /* 기존 문서 — 만든 사람(createdBy)을 그대로 보존해야 규칙을 통과한다 */
-          rec.createdBy=String(server.createdBy||uid);
-          rec.createdByName=clipPushStr(server.createdByName||rec.createdByName||myName,20);
-          rec.createdAt=toInt(server.createdAt,toInt(rec.createdAt,0)||ts)||ts;
-          setRemoteCreatedBy(col,rec.id,rec.createdBy);
-        }else{
+    colList(col).forEach(function(rec0){
+      if(!rec0||!rec0.id)return;
+      var id=rec0.id, ts=now+(seq++);
+      tasks.push(function(){
+        return serverDoc(col,id).then(function(sr){
+          if(sr.status==='error'){ stats.failed++; notePushErr(sr.err); return; }
+          if(sr.status==='exists'){
+            /* v2.1.12 — C1: 서버에 이미 있는 문서는 덮어쓰지 않고 건너뛴다(서버 데이터 유지 · 서버 내용 수신은 스냅샷 병합이 맡는다) */
+            stats.skipped++;
+            if(sr.data&&sr.data.createdBy!=null)setRemoteCreatedBy(col,id,String(sr.data.createdBy));
+            return;
+          }
+          /* 서버에 없는 문서만 생성한다 */
+          var cur=findLocal(col,id); if(!cur)return; /* 그사이 삭제됨 */
+          var rec=Object.assign({},cur);
           rec.createdBy=uid; rec.createdByName=myName;
           if(!rec.createdAt)rec.createdAt=ts;
-        }
-        rec.updatedBy=uid; rec.updatedByName=myName; rec.updatedAt=ts;
-        return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(teamId,col,rec.id,stripForPush(col,rec)); }),PUSH_TIMEOUT_MS).then(function(){
-          teamRuntime.synced[col][rec.id]=syncHash(col,rec);
-          teamRuntime.lastSyncAt=Date.now();
-        },function(err){ notePushErr(err); });
-      }));
+          rec.updatedBy=uid; rec.updatedByName=myName; rec.updatedAt=ts;
+          teamRuntime.pendingPush[col+'/'+id]=Date.now();
+          return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(teamId,col,id,stripForPush(col,rec)); }),PUSH_TIMEOUT_MS).then(function(){
+            delete teamRuntime.pendingPush[col+'/'+id];
+            stats.ok++;
+            teamRuntime.synced[col][rec.id]=syncHash(col,rec);
+            setRemoteCreatedBy(col,id,uid);
+            teamRuntime.lastSyncAt=Date.now(); clearPushErr();
+            patchLocal(col,id,function(it){
+              it.createdBy=uid; it.createdByName=myName;
+              if(!it.createdAt)it.createdAt=ts;
+              it.updatedBy=uid; it.updatedByName=myName;
+              it.updatedAt=Math.max(toInt(it.updatedAt,0),ts);
+            });
+            refreshTeamUI();
+          },function(err){
+            delete teamRuntime.pendingPush[col+'/'+id];
+            stats.failed++; notePushErr(err); refreshTeamUI();
+          });
+        });
+      });
     });
-    saveJSON(col,list);
   });
-  var nl=null;
   if(!teamRuntime.noticesBlocked){
-    nl=getNotices();
-    nl.forEach(function(rec){
-      var ts=now+(n++);
-      jobs.push(serverDoc('notices',rec.id).then(function(server){
-        if(server){
-          rec.createdBy=String(server.createdBy||uid);
-          rec.createdByName=clipPushStr(server.createdByName||rec.createdByName||myName,20);
-          if(toInt(server.createdAtMs,0))rec.createdAtMs=toInt(server.createdAtMs,0);
-          setRemoteCreatedBy('notices',rec.id,rec.createdBy);
-        }else{
+    colList('notices').forEach(function(rec0){
+      if(!rec0||!rec0.id)return;
+      var id=rec0.id, ts=now+(seq++);
+      tasks.push(function(){
+        return serverDoc('notices',id).then(function(sr){
+          if(sr.status==='error'){ stats.failed++; notePushErr(sr.err); return; }
+          if(sr.status==='exists'){
+            stats.skipped++;
+            if(sr.data&&sr.data.createdBy!=null)setRemoteCreatedBy('notices',id,String(sr.data.createdBy));
+            return;
+          }
+          var cur=findLocal('notices',id); if(!cur)return;
+          var rec=Object.assign({},cur);
           rec.createdBy=uid; rec.createdByName=myName;
-        }
-        rec.updatedBy=uid; rec.updatedByName=myName; rec.updatedAtMs=ts;
-        if(!rec.createdAtMs)rec.createdAtMs=Date.parse(rec.createdAt)||ts;
-        return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(teamId,'notices',rec.id,stripForPush('notices',rec)); }),PUSH_TIMEOUT_MS).then(function(){
-          teamRuntime.synced.notices[rec.id]=syncHash('notices',rec);
-          teamRuntime.lastSyncAt=Date.now();
-        },function(err){ teamRuntime.noticesBlocked=true; notePushErr(err); });
-      }));
+          rec.updatedBy=uid; rec.updatedByName=myName;
+          rec.updatedAtMs=Math.max(ts,toInt(rec.updatedAtMs,0));
+          if(!rec.createdAtMs)rec.createdAtMs=Date.parse(rec.createdAt)||ts;
+          teamRuntime.pendingPush['notices/'+id]=Date.now();
+          return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(teamId,'notices',id,stripForPush('notices',rec)); }),PUSH_TIMEOUT_MS).then(function(){
+            delete teamRuntime.pendingPush['notices/'+id];
+            stats.ok++;
+            teamRuntime.synced.notices[rec.id]=syncHash('notices',rec);
+            setRemoteCreatedBy('notices',id,uid);
+            teamRuntime.lastSyncAt=Date.now(); clearPushErr();
+            patchLocal('notices',id,function(it){
+              it.createdBy=uid; it.createdByName=myName;
+              it.updatedBy=uid; it.updatedByName=myName;
+              it.updatedAtMs=Math.max(toInt(it.updatedAtMs,0),rec.updatedAtMs);
+              if(!it.createdAtMs)it.createdAtMs=rec.createdAtMs;
+            });
+            refreshTeamUI();
+          },function(err){
+            delete teamRuntime.pendingPush['notices/'+id];
+            stats.failed++; notePushErr(err);
+            if(pushErrCode(err)==='permission-denied')teamRuntime.noticesBlocked=true;
+            refreshTeamUI();
+          });
+        });
+      });
     });
-    saveJSON('notices',nl);
   }
   var sh=mergedSheets();
   Object.keys(sh).forEach(function(id){
-    var r=sh[id]; if(!r||!r.dataUrl)return;
-    var ts=now+(n++);
-    jobs.push(serverDoc('scoreSheets',id).then(function(server){
-      var sv=(server&&typeof server==='object')?server:null;
-      /* 기존 악보가 있으면 version = 기존+1 · createdBy 보존 (update 규칙). 없으면 version 1 · 내가 만든 사람 (create 규칙) */
-      var tver=sv?(toInt(sv.version,0)+1):1;
-      var createdBy=sv?String(sv.createdBy||uid):uid;
-      var createdByName=sv?clipPushStr(sv.createdByName||myName,20):myName;
-      var createdAt=sv?(toInt(sv.createdAt,0)||ts):ts;
-      var doc={songId:id,title:String(r.title||'').slice(0,200),dataUrl:r.dataUrl,mime:(r.mime==='image/webp'?'image/webp':'image/jpeg'),width:Math.min(6000,Math.max(1,toInt(r.width,0)||1)),height:Math.min(6000,Math.max(1,toInt(r.height,0)||1)),version:tver,updatedBy:uid,updatedByName:myName,updatedAt:ts,createdBy:createdBy,createdByName:createdByName,createdAt:createdAt};
-      return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(teamId,'scoreSheets',id,doc); }),PUSH_TIMEOUT_MS).then(function(){
-        var m=sheetMetaAll();
-        if(m[id]){ m[id].scope='team'; m[id].version=tver; m[id].createdBy=createdBy; m[id].createdByName=createdByName; m[id].updatedBy=uid; m[id].updatedByName=myName; m[id].updatedAt=ts; m[id].at=ts; m[id].pendingTeam=false; saveJSON('sheetsMeta',m); }
-        teamRuntime.lastSyncAt=Date.now();
-      },function(err){ notePushErr(err); });
-    }));
+    var r0=sh[id]; if(!r0||!r0.dataUrl)return;
+    var ts=now+(seq++);
+    tasks.push(function(){
+      return serverDoc('scoreSheets',id).then(function(sr){
+        if(sr.status==='error'){ stats.failed++; notePushErr(sr.err); return; }
+        if(sr.status==='exists'){
+          /* v2.1.12 — C1: 서버에 이미 있는 악보는 version+1 로 덮어쓰지 않고 건너뛴다 */
+          stats.skipped++;
+          return;
+        }
+        var r=mergedSheets()[id]; if(!r||!r.dataUrl){ stats.failed++; return; }
+        /* 서버에 없는 악보만 version 1 · createdBy=내 uid 로 생성한다 */
+        var doc={songId:id,title:String(r.title||'').slice(0,200),dataUrl:r.dataUrl,mime:(r.mime==='image/webp'?'image/webp':'image/jpeg'),width:Math.min(6000,Math.max(1,toInt(r.width,0)||1)),height:Math.min(6000,Math.max(1,toInt(r.height,0)||1)),version:1,updatedBy:uid,updatedByName:myName,updatedAt:ts,createdBy:uid,createdByName:myName,createdAt:ts};
+        teamRuntime.pendingPush['scoreSheets/'+id]=Date.now();
+        return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(teamId,'scoreSheets',id,doc); }),PUSH_TIMEOUT_MS).then(function(){
+          delete teamRuntime.pendingPush['scoreSheets/'+id];
+          stats.ok++;
+          teamRuntime.lastSyncAt=Date.now(); clearPushErr();
+          var m=sheetMetaAll();
+          if(m[id]){ m[id].scope='team'; m[id].version=1; m[id].createdBy=uid; m[id].createdByName=myName; m[id].updatedBy=uid; m[id].updatedByName=myName; m[id].updatedAt=Math.max(toInt(m[id].updatedAt,0),ts); m[id].at=Math.max(toInt(m[id].at,0),ts); m[id].pendingTeam=false; saveJSON('sheetsMeta',m); }
+          refreshTeamUI();
+        },function(err){
+          delete teamRuntime.pendingPush['scoreSheets/'+id];
+          stats.failed++; notePushErr(err);
+          try{ markSheetPending(id,r,ts); }catch(e){}
+          refreshTeamUI();
+        });
+      });
+    });
   });
-  /* getDoc 뒤에 정해진 createdBy·updatedAt 을 로컬 저장값에도 남긴다 */
-  return Promise.all(jobs).then(function(){ saveJSON('services',colLists.services); saveJSON('songs',colLists.songs); if(nl)saveJSON('notices',nl); return n; });
+  /* 동시 5건까지만(큐 대기 중인 요청에 8초 타이머가 먼저 흐르지 않게 — 작업 시작 시점부터 타이머) */
+  return new Promise(function(resolve){
+    if(!tasks.length)return resolve(stats);
+    var idx=0, active=0, finished=0;
+    function finish(){
+      /* 그사이 사용자 편집·원격 변경으로 남은 차이는 평소 diff 동기화로 이어 보낸다 */
+      try{pushTeamDiff('songs');pushTeamDiff('services');pushTeamDiff('notices');}catch(e){}
+      resolve(stats);
+    }
+    function next(){
+      while(active<UPLOAD_CONCURRENCY&&idx<tasks.length){
+        active++;
+        Promise.resolve().then(tasks[idx++]).then(function(){
+          active--; finished++;
+          if(finished>=tasks.length)finish(); else next();
+        },function(err){
+          active--; finished++; stats.failed++; notePushErr(err);
+          if(finished>=tasks.length)finish(); else next();
+        });
+      }
+    }
+    next();
+  });
 }
 function refreshUIFromRemote(){
   updateTabDot();
@@ -2315,6 +2421,7 @@ function stopTeamSync(){
   teamRuntime.synced={services:{},songs:{},notices:{}};
   teamRuntime.initialDone={services:false,songs:false,notices:false};
   teamRuntime.lastSyncAt=0; teamRuntime.pendingPush={}; teamRuntime.closing=false; teamRuntime.noticesBlocked=false; teamRuntime.sheetUploading=false; if(teamRuntime.sheetRetryT){clearTimeout(teamRuntime.sheetRetryT);teamRuntime.sheetRetryT=null;}
+  resetRemoteCreatedBy(); teamRuntime.lastErrCode='';
   teamRuntime.pushInflight={services:0,songs:0,notices:0}; teamRuntime.pushSkip={services:{},songs:{},notices:{}}; teamRuntime.pushPriority={};
   seenSheetNotifIds={};
   ['services','songs','notices'].forEach(function(c){ clearTimeout(teamRuntime.pushTimers[c]); clearTimeout(teamRuntime.pushNextT[c]); });
@@ -2764,8 +2871,8 @@ function submitTeamCreate(){
       var projectId=(kind==='custom'&&customCloudCfg)?customCloudCfg.firebaseConfig.projectId:'';
       var t={teamId:r.teamId,code:r.code,name:name,role:'owner',uid:CLOUD.uid,displayName:nick,joinedAt:Date.now(),notify:{inapp:true},cloud:kind,projectId:projectId};
       saveTeam(t); setRaw('lastNick',nick); startTeamSync();
-      var upP=upload?uploadLocalToTeam():Promise.resolve(0);
-      return upP.then(function(n){ state.teamBusy=false; openTeamCodeSheet(true,n); render(); });
+      var upP=upload?uploadLocalToTeam():Promise.resolve(null);
+      return upP.then(function(res){ state.teamBusy=false; openTeamCodeSheet(true,res); render(); });
     }).catch(function(){ state.teamBusy=false; teamBusyBtn('team-create-submit',false,'팀 만들기'); toast('팀을 만들지 못했어요 — 인터넷 연결을 확인해 주세요'); });
   },function(){ state.teamBusy=false; teamBusyBtn('team-create-submit',false,'팀 만들기'); toast('팀을 만들지 못했어요 — 인터넷 연결을 확인해 주세요'); });
 }
@@ -2774,7 +2881,8 @@ function openTeamCodeSheet(isNew,uploaded){
   var customNote=team.cloud==='custom'
     ?'<p class="small muted" style="margin:8px 0 0">이 팀은 <b>교회 전용 클라우드(내 Firebase)</b>를 사용해요. 팀원은 리더가 보낸 Firebase 설정과 초대코드를 넣어 합류해요. <button class="linkbtn" data-act="cf-share-config">설정 JSON 공유</button></p>'
     :'';
-  var html='<p class="small muted" style="margin:0 0 4px"><b>'+esc(team.name)+'</b> 팀원에게 아래 6자리 초대코드를 알려 주세요.'+(uploaded?' 내 기록 '+uploaded+'건을 팀에 올렸어요.':'')+'</p>'+
+  var upTxt=uploadResultText(uploaded);
+  var html='<p class="small muted" style="margin:0 0 4px"><b>'+esc(team.name)+'</b> 팀원에게 아래 6자리 초대코드를 알려 주세요.'+(upTxt?' '+upTxt+'.':'')+'</p>'+
     '<div class="team-code-row" style="justify-content:center;padding:14px 0"><span class="team-code">초대코드 <b style="font-size:calc(30px*var(--fs,1))">'+esc(team.code)+'</b></span></div>'+
     '<div class="btnrow"><button class="btn soft" data-act="team-copy-code">코드 복사</button><button class="btn primary" data-act="team-share-code">💬 카톡·문자로 보내기</button></div>'+
     '<p class="small muted" style="margin:8px 0 0">팀원은 앱 → 설정(⚙) → 팀 연결 → 「초대코드로 합류」에서 코드를 입력하면 돼요.</p>'+customNote+
@@ -2813,7 +2921,7 @@ function submitTeamJoin(){
         var t={teamId:inv.teamId,code:code,name:(td&&td.name)||inv.name||'우리 팀',role:(td&&td.ownerUid===CLOUD.uid)?'owner':'member',uid:CLOUD.uid,displayName:nick,joinedAt:Date.now(),notify:{inapp:true},cloud:kind,projectId:projectId};
         saveTeam(t); setRaw('lastNick',nick); startTeamSync();
         return waitTeamInitial(5000).then(function(){ if(!upload)return 0; return uploadLocalToTeam(); });
-      }); }).then(function(n){ state.teamBusy=false; sheetClose(); render(); toast(team.name+' 팀에 합류했어요'+(n?' — 내 기록 '+n+'건도 올렸어요':'')); })
+      }); }).then(function(res){ state.teamBusy=false; sheetClose(); render(); var upTxt=uploadResultText(res); toast(team.name+' 팀에 합류했어요'+(upTxt?' — '+upTxt:'')); })
       .catch(function(err){ state.teamBusy=false; teamBusyBtn('team-join-submit',false,'합류하기'); if(err&&err.message==='notfound')toast('초대코드를 찾을 수 없어요 — 코드를 다시 확인해 주세요'); else toast('합류하지 못했어요 — 인터넷 연결을 확인해 주세요'); });
   },function(){ state.teamBusy=false; teamBusyBtn('team-join-submit',false,'합류하기'); toast('Firebase 연결이 준비되지 않았어요 — 인터넷 연결을 확인해 주세요'); });
 }
@@ -4488,7 +4596,7 @@ registerServiceWorker();
 })();
 /* 디버그·검증용 노출 (읽기 전용) */
 /* 디버그·검증용 노출 (읽기 전용) */
-window.WT={state:state,songs:getSongs,services:getServices,sheets:getSheets,notifs:getNotifs,notices:getNotices,settings:getSettings,openViewer:openViewer,closeViewer:closeViewer,sv:sv,guessFromName:guessFromName,serviceText:serviceText,VERSION:VERSION,sheetImg:function(id){return sheetImgCache[id]||'';},team:function(){return team;},cloud:CLOUD,teamRuntime:teamRuntime,commitSheet:commitSheet,modeCfg:modeCfg,curMode:curMode,pedalStep:pedalStep,runOcr:function(url){return runSheetOcr(url);},filenameGarbage:filenameGarbage,isSafeSheetUrl:isSafeSheetUrl,normKeyText:normKeyText,pushTeamDiff:pushTeamDiff,uploadLocalToTeam:uploadLocalToTeam,pushLockActive:pushLockActive,withTimeout:withTimeout,flushPendingSheets:flushPendingSheets,handleTeamClosedByRemote:handleTeamClosedByRemote,saveTeam:saveTeam,isKakaoInApp:isKakaoInApp,kakaoExternalUrl:kakaoExternalUrl,parseFirebaseConfigText:parseFirebaseConfigText,validateFirebaseConfig:validateFirebaseConfig,getCustomCloudConfig:getCustomCloudConfig,saveCustomCloudConfig:saveCustomCloudConfig,clearCustomCloudConfig:clearCustomCloudConfig,buildTeamInviteText:buildTeamInviteText,buildCustomCloudShareText:buildCustomCloudShareText,ensureCloudReady:ensureCloudReady,openNewTeamFlow:openNewTeamFlow,openTeamCreateGuardSheet:openTeamCreateGuardSheet,openFirebaseWizardSheet:openFirebaseWizardSheet,openGoogleDriveGuideSheet:openGoogleDriveGuideSheet,disconnectCustomCloudConfirm:disconnectCustomCloudConfirm,cloudKind:function(){return CLOUD.kind;},customCloudAppName:CUSTOM_APP_NAME,operatorProjectId:OPERATOR_PROJECT_ID,firestoreRulesText:FIRESTORE_RULES_TEXT,syncOnWake:syncOnWake,refreshTeamNow:refreshTeamNow,resyncTeamLight:resyncTeamLight,refreshTeamUI:refreshTeamUI,lastSungOf:lastSungOf,normTitleForDup:normTitleForDup,dupTitleGroups:dupTitleGroups,openDupSheet:openDupSheet,openReuploadPicker:openReuploadPicker,scrollSnapshot:scrollSnapshot,scrollRestore:scrollRestore,safeYoutubeUrl:safeYoutubeUrl,stripForPush:stripForPush};
+window.WT={state:state,songs:getSongs,services:getServices,sheets:getSheets,notifs:getNotifs,notices:getNotices,settings:getSettings,openViewer:openViewer,closeViewer:closeViewer,sv:sv,guessFromName:guessFromName,serviceText:serviceText,VERSION:VERSION,sheetImg:function(id){return sheetImgCache[id]||'';},team:function(){return team;},cloud:CLOUD,teamRuntime:teamRuntime,commitSheet:commitSheet,modeCfg:modeCfg,curMode:curMode,pedalStep:pedalStep,runOcr:function(url){return runSheetOcr(url);},filenameGarbage:filenameGarbage,isSafeSheetUrl:isSafeSheetUrl,normKeyText:normKeyText,pushTeamDiff:pushTeamDiff,uploadLocalToTeam:uploadLocalToTeam,uploadResultText:uploadResultText,pushLockActive:pushLockActive,withTimeout:withTimeout,flushPendingSheets:flushPendingSheets,handleTeamClosedByRemote:handleTeamClosedByRemote,saveTeam:saveTeam,isKakaoInApp:isKakaoInApp,kakaoExternalUrl:kakaoExternalUrl,parseFirebaseConfigText:parseFirebaseConfigText,validateFirebaseConfig:validateFirebaseConfig,getCustomCloudConfig:getCustomCloudConfig,saveCustomCloudConfig:saveCustomCloudConfig,clearCustomCloudConfig:clearCustomCloudConfig,buildTeamInviteText:buildTeamInviteText,buildCustomCloudShareText:buildCustomCloudShareText,ensureCloudReady:ensureCloudReady,openNewTeamFlow:openNewTeamFlow,openTeamCreateGuardSheet:openTeamCreateGuardSheet,openFirebaseWizardSheet:openFirebaseWizardSheet,openGoogleDriveGuideSheet:openGoogleDriveGuideSheet,disconnectCustomCloudConfirm:disconnectCustomCloudConfirm,cloudKind:function(){return CLOUD.kind;},customCloudAppName:CUSTOM_APP_NAME,operatorProjectId:OPERATOR_PROJECT_ID,firestoreRulesText:FIRESTORE_RULES_TEXT,syncOnWake:syncOnWake,refreshTeamNow:refreshTeamNow,resyncTeamLight:resyncTeamLight,refreshTeamUI:refreshTeamUI,lastSungOf:lastSungOf,normTitleForDup:normTitleForDup,dupTitleGroups:dupTitleGroups,openDupSheet:openDupSheet,openReuploadPicker:openReuploadPicker,scrollSnapshot:scrollSnapshot,scrollRestore:scrollRestore,safeYoutubeUrl:safeYoutubeUrl,stripForPush:stripForPush};
 })();
 </script>
 </body>
