@@ -1,0 +1,20 @@
+{
+  "name": "panel-breaker-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "분전반·MCCB·ELB·차단기 실무 점검 — 분전반 외함·부스바·접지, MCCB·ELB·RCBO·MCB 차단기, 누설전류·절연저항·접지저항·열화상, 트립 진단, 정전·복전, 점검일지·검증된 YouTube 영상 (전기시설관리 실무 시리즈 4호 · Capacitor 안드로이드 래퍼 · PWA 를 APK로 감싼다)",
+  "scripts": {
+    "www": "rm -rf www && mkdir -p www && cp -R ../panel-breaker/. www/",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "apk": "cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>분전반·MCCB·ELB·차단기 실무 점검 — 전기시설관리 실무 시리즈 4호</title>
+<meta name="description" content="분전반·차단기(MCCB·ELB·RCBO·MCB) 점검 항목·점검 방법·정상 기준·이상 시 조치·안전 포인트와 검증된 한국어 YouTube 영상을 한 곳에. 일간·주간·월간·분기·연간 점검표, 트립 진단, 점검일지·백업까지 인터넷 없이 쓰는 현장 점검 앱.">
+<meta name="theme-color" content="#0B1017">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#F3F5F9; --sf:#FFFFFF; --sf2:#F8FAFC; --ink:#0E1726; --ink2:#46536A; --ink3:#7A879B;
+  --ln:#E1E7F0; --ln2:#EDF1F6;
+  --acc:#A85C00; --acc2:#8A4A00; --accSoft:#FFF1D6; --accInk:#8A4700;
+  --ok:#0B8F63; --okSoft:#E4F6EE; --bad:#D92424; --badSoft:#FDECEC; --na:#5F6F85; --naSoft:#ECF0F6;
+  --warn:#B45309; --warnSoft:#FFF3DE; --warnLn:#F3D8A8;
+  --r:16px; --r2:12px; --sh:0 12px 28px -22px rgba(14,23,38,.45);
+  --sans:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --tabh:66px;
+}
+:root[data-theme="dark"]{
+  --bg:#090E16; --sf:#111925; --sf2:#0D141E; --ink:#EEF3FA; --ink2:#A6B3C6; --ink3:#7C8BA1;
+  --ln:#223047; --ln2:#1A2638;
+  --acc:#F2A93B; --acc2:#FFC15E; --accSoft:#33260E; --accInk:#FFC46B;
+  --ok:#3DD79E; --okSoft:#0D2A21; --bad:#FF7C7C; --badSoft:#33161A; --na:#93A2B6; --naSoft:#1A2433;
+  --warn:#FFB84D; --warnSoft:#33270E; --warnLn:#5A4420;
+  --sh:0 12px 28px -20px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+html[data-big="1"]{font-size:18px}
+html,body{margin:0; padding:0}
+body{background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:.95rem; line-height:1.55; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere; min-height:100vh; padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 16px)}
+button{font:inherit; color:inherit; cursor:pointer}
+input,textarea,select{font:inherit; color:inherit}
+a{color:var(--acc)}
+:focus-visible{outline:2.5px solid var(--acc); outline-offset:2px; border-radius:8px}
+.wrap{max-width:760px; margin:0 auto; padding:0 14px}
+
+/* 헤더 */
+header.top{position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--ln2)}
+.topin{max-width:760px; margin:0 auto; display:flex; align-items:center; gap:10px; padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top))}
+.brand{display:flex; align-items:center; gap:10px; min-width:0; flex:1}
+.logo{width:40px; height:40px; border-radius:12px; background:linear-gradient(150deg,#2B4464,#0C1A2E); display:grid; place-items:center; color:#F7B23B; flex:none; box-shadow:0 8px 18px -10px rgba(12,26,46,.75)}
+.logo svg{width:24px; height:24px}
+.brand b{display:block; font-size:1.02rem; letter-spacing:-.03em; font-weight:800; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand small{display:block; font-size:.7rem; color:var(--ink3); font-weight:700; letter-spacing:.01em}
+.topbtns{display:flex; gap:6px; flex:none}
+.iconbtn{width:44px; height:44px; border-radius:13px; border:1px solid var(--ln); background:var(--sf); display:grid; place-items:center; font-weight:800; font-size:.86rem; color:var(--ink2)}
+.iconbtn.on{border-color:var(--acc); background:var(--accSoft); color:var(--accInk)}
+.iconbtn svg{width:20px; height:20px}
+
+/* 화면 */
+.view{display:none; padding:14px 0 8px}
+.view.active{display:block; animation:fade .18s ease}
+@keyframes fade{from{opacity:.4; transform:translateY(3px)} to{opacity:1; transform:none}}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin:4px 0 10px}
+.sec-head h2{margin:0; font-size:1.22rem; letter-spacing:-.04em; font-weight:800}
+.sec-head .sub{font-size:.76rem; color:var(--ink3); font-weight:700; margin-top:2px}
+.card{background:var(--sf); border:1px solid var(--ln); border-radius:var(--r); box-shadow:var(--sh)}
+.pad{padding:14px}
+.muted{color:var(--ink3)}
+.small{font-size:.78rem}
+.row{display:flex; align-items:center; gap:8px}
+.between{justify-content:space-between}
+.wrapflex{flex-wrap:wrap}
+
+/* 칩 */
+.chips{display:flex; gap:7px; overflow-x:auto; padding:2px 2px 8px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none; min-height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--ln); background:var(--sf); color:var(--ink2); font-weight:700; font-size:.84rem; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:6px}
+.chip small{font-size:.68rem; font-weight:800; color:var(--ink3); background:var(--naSoft); padding:2px 6px; border-radius:999px}
+.chip.on{background:var(--acc); border-color:var(--acc); color:#fff}
+.chip.on small{background:rgba(255,255,255,.22); color:#fff}
+html[data-theme="dark"] .chip.on{color:#07101E}
+
+/* 점검 카드 */
+.cycle-card{padding:14px 14px 12px; margin-bottom:10px}
+.cycle-card h3{margin:0; font-size:1.06rem; letter-spacing:-.03em; font-weight:800}
+.cycle-note{font-size:.8rem; color:var(--ink2); margin-top:4px}
+.lawtag{display:inline-flex; align-items:center; gap:5px; margin-top:8px; font-size:.72rem; font-weight:800; color:var(--warn); background:var(--warnSoft); border:1px solid var(--warnLn); padding:4px 9px; border-radius:999px}
+.prog{margin-top:12px}
+.progbar{height:10px; border-radius:999px; background:var(--naSoft); overflow:hidden; display:flex}
+.progbar i{display:block; height:100%}
+.progbar .p-ok{background:var(--ok)} .progbar .p-bad{background:var(--bad)} .progbar .p-na{background:var(--na)}
+.progmeta{display:flex; justify-content:space-between; align-items:center; margin-top:7px; font-size:.78rem; color:var(--ink2); font-weight:700; flex-wrap:wrap; gap:6px; row-gap:6px}
+.savebadge{display:inline-flex; align-items:center; gap:5px; font-size:.72rem; font-weight:800; color:var(--ok); background:var(--okSoft); padding:3px 8px; border-radius:999px}
+.savebadge.idle{color:var(--ink3); background:var(--naSoft)}
+.savebadge.warn{color:var(--warn); background:var(--warnSoft)}
+.datebar{display:flex; gap:8px; align-items:center; margin-bottom:10px}
+.datebar input[type=date]{flex:1; min-width:0; min-height:44px; border:1px solid var(--ln); border-radius:12px; background:var(--sf); padding:0 12px; font-weight:700}
+.datebar .todaybtn{min-height:44px; padding:0 12px; border-radius:12px; border:1px solid var(--ln); background:var(--sf); font-weight:800; font-size:.8rem; color:var(--ink2)}
+.inspbar{display:flex; gap:8px; align-items:center; margin-bottom:10px}
+.inspbar label{font-size:.76rem; font-weight:800; color:var(--ink3); flex:none}
+.inspbar input{flex:1; min-width:0; width:100%; min-height:44px; border:1px solid var(--ln); border-radius:12px; background:var(--sf); padding:0 12px; font-weight:700}
+
+.q-item{background:var(--sf); border:1px solid var(--ln); border-radius:var(--r); margin-bottom:9px; overflow:hidden; transition:border-color .15s}
+.q-item[data-s="ok"]{border-color:color-mix(in srgb, var(--ok) 45%, var(--ln))}
+.q-item[data-s="bad"]{border-color:color-mix(in srgb, var(--bad) 55%, var(--ln)); box-shadow:0 0 0 1px color-mix(in srgb, var(--bad) 35%, transparent)}
+.q-item[data-s="na"]{opacity:.92}
+.q-top{display:flex; gap:8px; align-items:flex-start; padding:13px 13px 4px}
+.q-num{flex:none; width:26px; height:26px; border-radius:9px; background:var(--accSoft); color:var(--accInk); font-size:.72rem; font-weight:800; display:grid; place-items:center; margin-top:1px}
+.q-title{flex:1; min-width:0}
+.q-title b{display:block; font-size:.94rem; letter-spacing:-.02em; font-weight:800; line-height:1.4}
+.q-hint{display:block; font-size:.76rem; color:var(--ink3); margin-top:2px}
+.q-glink{flex:none; white-space:nowrap; text-decoration:none; min-height:36px; padding:0 9px; border-radius:10px; border:1px solid var(--ln); background:var(--sf2); font-size:.72rem; font-weight:800; color:var(--accInk); display:inline-flex; align-items:center; gap:2px}
+.q-body{padding:6px 13px 12px 47px}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+.seg button{min-height:46px; border-radius:12px; border:1.5px solid var(--ln); background:var(--sf2); font-weight:800; font-size:.86rem; color:var(--ink2); display:flex; align-items:center; justify-content:center; gap:5px}
+.seg button svg{width:17px; height:17px}
+.seg button.ok.on{background:var(--okSoft); border-color:var(--ok); color:var(--ok)}
+.seg button.bad.on{background:var(--badSoft); border-color:var(--bad); color:var(--bad)}
+.seg button.na.on{background:var(--naSoft); border-color:var(--na); color:var(--na)}
+.q-tools{display:flex; gap:6px; margin-top:8px; align-items:center; flex-wrap:wrap}
+.tool{min-height:40px; white-space:nowrap; text-decoration:none; padding:0 11px; border-radius:11px; border:1px solid var(--ln); background:var(--sf); font-size:.76rem; font-weight:800; color:var(--ink2); display:inline-flex; align-items:center; gap:6px}
+.tool svg{width:16px; height:16px}
+.tool.on{border-color:var(--acc); color:var(--accInk); background:var(--accSoft)}
+.q-extra{display:none; margin-top:9px}
+.q-item.open .q-extra{display:block}
+.q-item.open .q-memo-toggle{display:none}
+.meas{width:100%; min-height:44px; border:1px solid var(--ln); border-radius:12px; background:var(--sf2); padding:0 11px; font-size:.86rem; margin-bottom:7px; font-weight:600}
+.memo{width:100%; min-height:74px; border:1px solid var(--ln); border-radius:12px; background:var(--sf2); padding:10px 11px; resize:vertical; font-size:.86rem; line-height:1.5}
+.photo-row{display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap}
+.thumb{position:relative; width:68px; height:68px; border-radius:12px; overflow:hidden; border:1px solid var(--ln); background:var(--naSoft); display:grid; place-items:center; font-size:.66rem; color:var(--ink3); font-weight:700}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.thumb .x{position:absolute; top:2px; right:2px; width:24px; height:24px; border-radius:999px; border:0; background:rgba(0,0,0,.65); color:#fff; font-size:.8rem; line-height:1; display:grid; place-items:center}
+.badnote{display:none; margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--badSoft); color:var(--bad); font-size:.76rem; font-weight:800; align-items:center; justify-content:space-between; gap:8px}
+.q-item[data-s="bad"] .badnote{display:flex}
+.badnote button{white-space:nowrap; flex:none; border:1px solid currentColor; background:transparent; color:inherit; border-radius:9px; min-height:34px; padding:0 10px; font-weight:800; font-size:.74rem}
+.cycle-actions{display:flex; gap:8px; margin-top:10px}
+.btn{min-height:48px; white-space:nowrap; text-decoration:none; border-radius:13px; border:1px solid var(--ln); background:var(--sf); padding:0 16px; font-weight:800; font-size:.88rem; display:inline-flex; align-items:center; justify-content:center; gap:7px; color:var(--ink)}
+.btn.primary{background:var(--acc); border-color:var(--acc); color:#fff}
+html[data-theme="dark"] .btn.primary{color:#06101F}
+.btn.soft{background:var(--accSoft); border-color:transparent; color:var(--accInk)}
+.btn.danger{color:var(--bad); border-color:color-mix(in srgb, var(--bad) 40%, var(--ln))}
+.btn.block{width:100%}
+.btn.flex1{flex:1}
+.btn svg{width:18px; height:18px}
+.hintbox{margin-top:10px; padding:10px 12px; border-radius:12px; background:var(--sf2); border:1px dashed var(--ln); color:var(--ink2); font-size:.78rem; line-height:1.55}
+
+/* 가이드 */
+.search{position:relative; margin-bottom:10px}
+.search input{width:100%; min-height:48px; border-radius:14px; border:1px solid var(--ln); background:var(--sf); padding:0 14px 0 42px; font-weight:700}
+.search svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--ink3)}
+.grp{margin-bottom:10px; overflow:hidden}
+.grp-head{width:100%; display:flex; align-items:center; gap:11px; padding:13px 13px; border:0; background:transparent; text-align:left}
+.grp-no{flex:none; width:38px; height:38px; border-radius:12px; background:var(--accSoft); color:var(--accInk); font-weight:900; font-size:.82rem; display:grid; place-items:center}
+.grp-t{flex:1; min-width:0}
+.grp-t b{display:block; font-size:.98rem; font-weight:800; letter-spacing:-.025em}
+.grp-t small{display:block; font-size:.74rem; color:var(--ink3); font-weight:600; margin-top:1px}
+.grp-cnt{font-size:.7rem; font-weight:800; color:var(--ink3); background:var(--naSoft); border-radius:999px; padding:3px 8px}
+.grp-head .chev{width:18px; height:18px; color:var(--ink3); transition:transform .18s}
+.grp.open .chev{transform:rotate(180deg)}
+.grp-items{display:none; border-top:1px solid var(--ln2); padding:6px 8px 8px}
+.grp.open .grp-items{display:block}
+.g-item{display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:0; background:transparent; padding:11px 8px; border-radius:12px}
+.g-item:hover{background:var(--sf2)}
+.g-item .gi-main{flex:1; min-width:0}
+.g-item b{display:block; font-size:.88rem; font-weight:800; letter-spacing:-.015em; line-height:1.4}
+.g-item span{display:block; font-size:.75rem; color:var(--ink3); margin-top:2px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical}
+.g-item .gi-arrow{color:var(--ink3); font-size:1rem; flex:none}
+.refcard{margin-bottom:10px}
+.refcard summary{list-style:none; display:flex; align-items:center; gap:9px; padding:13px 14px; font-weight:800; font-size:.9rem; cursor:pointer}
+.refcard summary::-webkit-details-marker{display:none}
+.refcard summary .chev{margin-left:auto; width:18px; height:18px; color:var(--ink3)}
+.reftable{width:100%; border-collapse:collapse; font-size:.78rem}
+.reftable th{text-align:left; padding:8px 10px; color:var(--ink3); font-size:.7rem; letter-spacing:.02em; border-top:1px solid var(--ln2); border-bottom:1px solid var(--ln2); background:var(--sf2)}
+.reftable td{padding:9px 10px; border-bottom:1px solid var(--ln2); vertical-align:top; line-height:1.5}
+.reftable td:first-child{font-weight:800; white-space:nowrap; color:var(--ink)}
+.reftable td small{display:block; color:var(--ink3); font-size:.68rem; margin-top:2px}
+.reftable tr:last-child td{border-bottom:0}
+.lawitem{padding:11px 14px; border-bottom:1px solid var(--ln2)}
+.lawitem:last-child{border-bottom:0}
+.lawitem b{display:block; font-size:.83rem; font-weight:800; line-height:1.45}
+.lawitem span{display:block; font-size:.77rem; color:var(--ink2); margin-top:3px; line-height:1.55}
+
+/* 대응 */
+.alert{border-radius:var(--r); padding:12px 14px; background:var(--warnSoft); border:1px solid var(--warnLn); color:var(--warn); font-size:.8rem; font-weight:700; margin-bottom:10px; display:flex; gap:9px; align-items:flex-start}
+.alert svg{width:18px; height:18px; flex:none; margin-top:1px}
+.t-item{margin-bottom:9px; overflow:hidden}
+.t-head{width:100%; display:flex; gap:10px; align-items:flex-start; text-align:left; border:0; background:transparent; padding:13px}
+.t-ico{flex:none; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--badSoft); color:var(--bad); font-weight:900; font-size:.78rem}
+.t-item[data-urgent="0"] .t-ico{background:var(--warnSoft); color:var(--warn)}
+.t-tt{flex:1; min-width:0}
+.t-tt b{display:block; font-size:.92rem; font-weight:800; letter-spacing:-.02em; line-height:1.4}
+.t-tt small{display:block; font-size:.76rem; color:var(--ink3); margin-top:2px; line-height:1.45}
+.t-head .chev{width:18px; height:18px; color:var(--ink3); margin-top:4px; transition:transform .18s; flex:none}
+.t-item.open .t-head .chev{transform:rotate(180deg)}
+.t-body{display:none; padding:0 13px 14px; border-top:1px solid var(--ln2)}
+.t-item.open .t-body{display:block}
+.t-label{font-size:.72rem; font-weight:900; letter-spacing:.06em; color:var(--ink3); margin:12px 0 5px}
+.t-steps{margin:0; padding:0; list-style:none; counter-reset:st}
+.t-steps li{counter-increment:st; position:relative; padding:0 0 8px 32px; font-size:.86rem; line-height:1.55}
+.t-steps li::before{content:counter(st); position:absolute; left:0; top:1px; width:22px; height:22px; border-radius:8px; background:var(--accSoft); color:var(--accInk); font-size:.7rem; font-weight:900; display:grid; place-items:center}
+.t-dont{margin:0; padding:0; list-style:none}
+.t-dont li{position:relative; padding:0 0 6px 22px; font-size:.82rem; color:var(--bad); line-height:1.5; font-weight:600}
+.t-dont li::before{content:"✕"; position:absolute; left:2px; top:0; font-size:.72rem; font-weight:900}
+
+/* 영상 링크 */
+.yt-list{display:flex; flex-direction:column; gap:7px}
+.yt{display:flex; gap:10px; align-items:center; padding:10px 11px; border-radius:12px; border:1px solid var(--ln); background:var(--sf2); text-decoration:none; color:inherit}
+.yt .play{flex:none; width:38px; height:30px; border-radius:8px; background:#FF0033; color:#fff; display:grid; place-items:center}
+.yt .play svg{width:16px; height:16px}
+.yt b{display:block; font-size:.8rem; font-weight:800; line-height:1.35; letter-spacing:-.01em}
+.yt small{display:block; font-size:.7rem; color:var(--ink3); margin-top:2px}
+.yt .go{margin-left:auto; flex:none; font-size:.7rem; font-weight:800; color:var(--accInk); white-space:nowrap}
+
+/* 일지 */
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px}
+.stat{padding:12px 10px; text-align:center}
+.stat b{display:block; font-size:1.25rem; font-weight:900; letter-spacing:-.03em}
+.stat small{display:block; font-size:.7rem; color:var(--ink3); font-weight:800; margin-top:1px}
+.logcard{margin-bottom:10px; overflow:hidden}
+.log-head{padding:13px 14px}
+.log-date{font-size:.96rem; font-weight:800; letter-spacing:-.02em}
+.log-meta{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px}
+.pill{font-size:.7rem; font-weight:800; padding:3px 8px; border-radius:999px; background:var(--naSoft); color:var(--ink2)}
+.pill.ok{background:var(--okSoft); color:var(--ok)}
+.pill.bad{background:var(--badSoft); color:var(--bad)}
+.pill.acc{background:var(--accSoft); color:var(--accInk)}
+.log-items{border-top:1px solid var(--ln2); padding:4px 14px 12px}
+.log-item{display:flex; gap:9px; padding:8px 0; border-bottom:1px solid var(--ln2); align-items:flex-start}
+.log-item:last-child{border-bottom:0}
+.dot{flex:none; width:22px; height:22px; border-radius:7px; display:grid; place-items:center; font-size:.68rem; font-weight:900; margin-top:1px}
+.dot.ok{background:var(--okSoft); color:var(--ok)} .dot.bad{background:var(--badSoft); color:var(--bad)} .dot.na{background:var(--naSoft); color:var(--na)} .dot.none{background:var(--naSoft); color:var(--ink3)}
+.log-item .li-main{flex:1; min-width:0}
+.log-item b{display:block; font-size:.82rem; font-weight:800; line-height:1.4}
+.log-item .li-memo{display:block; font-size:.78rem; color:var(--ink2); margin-top:2px; white-space:pre-wrap}
+.log-item .thumb{margin-top:6px; width:62px; height:62px}
+.log-actions{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+.empty{padding:28px 16px; text-align:center; color:var(--ink3); font-size:.84rem; line-height:1.6}
+.empty svg{width:34px; height:34px; opacity:.5; margin-bottom:6px}
+.io-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px}
+.io-grid .btn{min-height:46px; font-size:.82rem; padding:0 8px}
+.filters{display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap}
+.filters input[type=date]{flex:1; min-height:44px; border:1px solid var(--ln); border-radius:12px; background:var(--sf); padding:0 12px; font-weight:700; min-width:150px}
+
+/* 설정 */
+.ser-grid{display:grid; gap:7px}
+.ser{display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:12px; border:1px solid var(--ln); background:var(--sf2)}
+.ser.cur{border-color:var(--acc); background:var(--accSoft)}
+.ser .sno{flex:none; width:28px; height:28px; border-radius:9px; background:var(--sf); border:1px solid var(--ln); display:grid; place-items:center; font-size:.7rem; font-weight:900; color:var(--ink2)}
+.ser.cur .sno{background:var(--acc); border-color:var(--acc); color:#fff}
+.ser .st{flex:1; min-width:0}
+.ser b{display:block; font-size:.85rem; font-weight:800; letter-spacing:-.015em}
+.ser small{display:block; font-size:.7rem; color:var(--ink3); margin-top:1px}
+.ser .badge{flex:none; font-size:.66rem; font-weight:900; padding:3px 7px; border-radius:999px; background:var(--naSoft); color:var(--ink3)}
+.ser.cur .badge{background:var(--acc); color:#fff}
+.setrow{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border-bottom:1px solid var(--ln2)}
+.setrow:last-child{border-bottom:0}
+.setrow .sl b{display:block; font-size:.86rem; font-weight:800}
+.setrow .sl small{display:block; font-size:.73rem; color:var(--ink3); margin-top:1px}
+.seg2{display:inline-flex; border:1px solid var(--ln); border-radius:11px; overflow:hidden; flex:none}
+.seg2 button{min-height:40px; padding:0 12px; border:0; background:var(--sf); font-weight:800; font-size:.78rem; color:var(--ink2)}
+.seg2 button.on{background:var(--acc); color:#fff}
+html[data-theme="dark"] .seg2 button.on{color:#06101F}
+.sw{width:54px; height:32px; border-radius:999px; border:1px solid var(--ln); background:var(--naSoft); position:relative; flex:none}
+.sw::after{content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:999px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.25); transition:transform .16s}
+.sw.on{background:var(--acc); border-color:var(--acc)}
+.sw.on::after{transform:translateX(22px)}
+.about{font-size:.78rem; color:var(--ink2); line-height:1.65}
+.about b{color:var(--ink)}
+
+/* 부위 사진 (v1.1) */
+.q-photo{width:100%; display:flex; align-items:center; gap:9px; margin:0 0 8px; padding:5px 10px 5px 5px; border-radius:12px; border:1px solid var(--ln); background:var(--sf2); text-align:left}
+.q-photo img{flex:none; width:72px; height:50px; object-fit:cover; border-radius:8px; display:block; background:var(--naSoft)}
+.q-photo .qp-t{flex:1; min-width:0}
+.q-photo b{display:block; font-size:.76rem; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.3}
+.q-photo small{display:block; font-size:.67rem; color:var(--ink3); font-weight:700; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.q-photo .gi-arrow{flex:none; color:var(--ink3); font-size:1rem}
+.gphoto{display:block; width:100%; margin:12px 0 0; padding:0; border:1px solid var(--ln); border-radius:var(--r); background:var(--sf); overflow:hidden; text-align:left; position:relative}
+.gphoto img{display:block; width:100%; height:auto; max-height:270px; object-fit:cover; background:var(--naSoft)}
+.gphoto .zoomtag{position:absolute; right:10px; top:10px; background:rgba(8,14,24,.72); color:#fff; font-size:.66rem; font-weight:800; border-radius:999px; padding:4px 9px; pointer-events:none}
+.gphoto .gph-cap{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px 6px; font-size:.76rem; font-weight:800; color:var(--ink); line-height:1.4}
+.gphoto .gph-cap em{flex:none; font-style:normal; font-size:.66rem; font-weight:800; color:var(--accInk); background:var(--accSoft); border-radius:999px; padding:3px 8px}
+.gphoto .gph-note{display:block; padding:0 12px 10px; font-size:.67rem; color:var(--ink3); font-weight:600; line-height:1.45}
+.gphoto.dgm img{max-height:none; height:auto; object-fit:contain; background:#fff}
+.zoom{position:fixed; inset:0; z-index:70; background:#05090F; display:flex; flex-direction:column}
+.zoom[hidden]{display:none}
+.zoom-in{display:flex; flex-direction:column; width:100%; height:100%; max-width:900px; margin:0 auto}
+.zoom-hd{display:flex; align-items:center; gap:10px; padding:12px 14px; padding-top:calc(12px + env(safe-area-inset-top)); color:#fff; flex:none}
+.zoom-hd b{flex:1; font-size:.9rem; font-weight:800; line-height:1.35; letter-spacing:-.01em}
+.zoom-hd .x{width:44px; height:44px; border-radius:13px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.1); color:#fff; display:grid; place-items:center; font-size:1rem}
+.zoom-bd{flex:1; min-height:0; overflow:auto; padding:0 12px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; justify-content:center; align-items:center}
+.zoom-bd img{max-width:100%; height:auto; border-radius:12px; display:block; background:#0b1017}
+.zoom-cap{color:#D3DEEC; font-size:.78rem; font-weight:700; line-height:1.5; text-align:center; padding:10px 4px 0}
+.zoom-cap small{display:block; color:#8FA0BA; font-size:.68rem; font-weight:600; margin-top:4px}
+
+/* 시트·모달 */
+.sheet{position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; justify-content:flex-end; background:rgba(6,12,22,.55); backdrop-filter:blur(2px)}
+.sheet[hidden]{display:none}
+.sheet-in{background:var(--bg); border-radius:22px 22px 0 0; max-height:94vh; height:94vh; display:flex; flex-direction:column; width:100%; max-width:760px; margin:0 auto; overflow:hidden; box-shadow:0 -18px 50px rgba(0,0,0,.35)}
+.sheet-hd{display:flex; align-items:center; gap:10px; padding:12px 14px; padding-top:calc(12px + env(safe-area-inset-top)); border-bottom:1px solid var(--ln2); background:var(--bg); flex:none}
+.sheet-hd b{flex:1; font-size:.95rem; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+.sheet-hd .x{width:44px; height:44px; border-radius:13px; border:1px solid var(--ln); background:var(--sf); display:grid; place-items:center; font-size:1rem; color:var(--ink2)}
+.sheet-bd{overflow-y:auto; padding:14px 14px calc(20px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling:touch}
+.d-title{font-size:1.16rem; font-weight:900; letter-spacing:-.035em; line-height:1.35; margin:0 0 4px}
+.d-lead{font-size:.86rem; color:var(--ink2); line-height:1.6}
+.d-sec{margin-top:14px; background:var(--sf); border:1px solid var(--ln); border-radius:var(--r); padding:13px}
+.d-sec h4{margin:0 0 8px; font-size:.78rem; font-weight:900; letter-spacing:.05em; color:var(--accInk); display:flex; align-items:center; gap:6px}
+.d-sec h4 i{font-style:normal; width:20px; height:20px; border-radius:7px; background:var(--accSoft); display:grid; place-items:center; font-size:.68rem}
+.d-sec.warn h4{color:var(--warn)} .d-sec.warn h4 i{background:var(--warnSoft)}
+.d-sec.ok h4{color:var(--ok)} .d-sec.ok h4 i{background:var(--okSoft)}
+.d-sec.bad h4{color:var(--bad)} .d-sec.bad h4 i{background:var(--badSoft)}
+.d-steps{margin:0; padding:0; list-style:none; counter-reset:ds}
+.d-steps li{counter-increment:ds; position:relative; padding:0 0 8px 30px; font-size:.86rem; line-height:1.6}
+.d-steps li:last-child{padding-bottom:0}
+.d-steps li::before{content:counter(ds); position:absolute; left:0; top:2px; width:21px; height:21px; border-radius:7px; background:var(--accSoft); color:var(--accInk); font-size:.68rem; font-weight:900; display:grid; place-items:center}
+.d-list{margin:0; padding:0; list-style:none}
+.d-list li{position:relative; padding:0 0 7px 19px; font-size:.85rem; line-height:1.6}
+.d-list li:last-child{padding-bottom:0}
+.d-list li::before{content:""; position:absolute; left:4px; top:.62em; width:6px; height:6px; border-radius:2px; background:var(--ok)}
+.d-list.warnlist li::before{background:var(--warn)}
+.d-ab{margin:0; padding:0; list-style:none}
+.d-ab li{padding:0 0 9px}
+.d-ab li:last-child{padding-bottom:0}
+.d-ab .s{display:block; font-size:.84rem; font-weight:800; color:var(--bad); line-height:1.5}
+.d-ab .a{display:block; font-size:.84rem; line-height:1.6; margin-top:2px; color:var(--ink)}
+.d-ab .a::before{content:"→ "; color:var(--ink3); font-weight:800}
+.textarea-copy{width:100%; min-height:46vh; border:1px solid var(--ln); border-radius:12px; padding:10px 11px; background:var(--sf2); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.72rem; line-height:1.55; white-space:pre; overflow:auto}
+
+/* 탭바 */
+nav.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:40; background:color-mix(in srgb, var(--sf) 92%, transparent); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-top:1px solid var(--ln); padding-bottom:env(safe-area-inset-bottom)}
+.tabin{max-width:760px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); height:var(--tabh)}
+.tab{border:0; background:transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:.66rem; font-weight:800; color:var(--ink3); letter-spacing:-.01em; padding:0; min-height:100%}
+.tab svg{width:22px; height:22px}
+.tab.on{color:var(--acc)}
+.tab.on .tico{background:var(--accSoft); color:var(--accInk)}
+.tico{width:42px; height:26px; border-radius:999px; display:grid; place-items:center; transition:background .15s}
+html[data-big="1"] .tab{font-size:.6rem}
+html[data-big="1"] .seg button{font-size:.8rem}
+
+/* 토스트 */
+#toast{position:fixed; left:50%; bottom:calc(var(--tabh) + 20px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); z-index:80; background:#0E1726; color:#fff; padding:10px 15px; border-radius:999px; font-size:.8rem; font-weight:800; opacity:0; pointer-events:none; transition:all .2s; max-width:88vw; text-align:center}
+#toast.show{opacity:1; transform:translate(-50%, 0)}
+:root[data-theme="dark"] #toast{background:#EEF3FA; color:#0E1726}
+
+@media (max-width:360px){
+  .wrap{padding:0 10px}
+  .q-body{padding-left:13px}
+  .q-num{display:none}
+  .stats{gap:6px}
+  .stat b{font-size:1.1rem}
+  html[data-big="1"] .brand small{display:none}
+}
+@media print{
+  header.top, nav.tabbar, .topbtns, .chips, .q-glink, .q-tools, .cycle-actions, #toast, .sheet{display:none !important}
+  body{background:#fff; padding:0}
+  .view{display:block !important}
+  .card,.q-item{box-shadow:none; break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.2 4.8 13.1h6.1l-1.1 8.7 8.6-11.1h-6.2l1-8.5Z" fill="currentColor"/></svg></span>
+      <div><b>분전반·MCCB·ELB·차단기 실무 점검</b><small>전기시설관리 실무 시리즈 · 4호</small></div>
+    </div>
+    <div class="topbtns">
+      <button class="iconbtn" id="btnBig" type="button" aria-label="큰 글씨·한 손 모드" title="큰 글씨·한 손 모드">가+</button>
+      <button class="iconbtn" id="btnTheme" type="button" aria-label="라이트·다크 전환" title="라이트·다크 전환"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section id="view-check" class="view active" aria-label="오늘·주기별 점검"></section>
+  <section id="view-guide" class="view" aria-label="점검 방법 백과"></section>
+  <section id="view-trouble" class="view" aria-label="고장·트립 빠른 대응"></section>
+  <section id="view-log" class="view" aria-label="점검일지·백업"></section>
+  <section id="view-settings" class="view" aria-label="시리즈 안내·설정"></section>
+</main>
+
+<nav class="tabbar" aria-label="주요 메뉴">
+  <div class="tabin">
+    <button class="tab on" data-tab="check" type="button"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17.5" rx="3.2"/><path d="m8 12 2.6 2.6L16 9"/></svg></span>점검</button>
+    <button class="tab" data-tab="guide" type="button"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8 7.5h8M8 11h5"/></svg></span>가이드</button>
+    <button class="tab" data-tab="trouble" type="button"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 19.5h18.4L12 3Z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg></span>대응</button>
+    <button class="tab" data-tab="log" type="button"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5 4Z"/><path d="M8 3v3M16 3v3M7.5 11h9M7.5 15h6"/></svg></span>일지</button>
+    <button class="tab" data-tab="settings" type="button"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l1.8-1.4-1.8-3.1-2.1.8a7 7 0 0 0-2-1.2L14.5 3.5h-5l-.3 2.4a7 7 0 0 0-2 1.2l-2.1-.8L3.3 9.4 5.1 10.8A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-1.8 1.4 1.8 3.1 2.1-.8c.6.5 1.3.9 2 1.2l.3 2.4h5l.3-2.4c.7-.3 1.4-.7 2-1.2l2.1.8 1.8-3.1-1.8-1.4c.1-.4.1-.8.1-1.2Z"/></svg></span>설정</button>
+  </div>
+</nav>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
+  <div class="sheet-in">
+    <div class="sheet-hd"><b id="sheet-title"></b><button class="x" id="sheet-close" type="button" aria-label="닫기">✕</button></div>
+    <div class="sheet-bd" id="sheet-body"></div>
+  </div>
+</div>
+
+<div class="sheet" id="textmodal" hidden role="dialog" aria-modal="true">
+  <div class="sheet-in" style="height:auto; max-height:92vh">
+    <div class="sheet-hd"><b id="tm-title"></b><button class="x" id="tm-close" type="button" aria-label="닫기">✕</button></div>
+    <div class="sheet-bd" id="tm-body"></div>
+  </div>
+</div>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="부위 사진 크게 보기">
+  <div class="zoom-in">
+    <div class="zoom-hd"><b id="zoom-title"></b><button class="x" id="zoom-close" type="button" aria-label="닫기">✕</button></div>
+    <div class="zoom-bd"><img id="zoom-img" alt=""><div class="zoom-cap" id="zoom-cap"></div></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="photoFile" accept="image/*" capture="environment" hidden>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+window.__PB_DATA__ = {"meta":{"app":"panelbreaker","title":"분전반·MCCB·ELB·차단기 실무 점검 가이드","series":"전기시설관리 실무 시리즈","vol":"4호","version":"1.0.0","updated":"2026-12-28"},"yt":{"jScepckDZoc":{"title":"분전반 점검법(전기실무)","author":"김정곤 TV ","url":"https://www.youtube.com/watch?v=jScepckDZoc","note":"분전반 점검법 — 기초"},"xZq1V6gLw1U":{"title":"분전반 점검하고 전기화재 예방하기","author":"하은전기공사","url":"https://www.youtube.com/watch?v=xZq1V6gLw1U","note":"분전반 점검과 화재 예방"},"805AcRa4AVU":{"title":"분전반 점검 중 발견한 2가지 문제 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=805AcRa4AVU","note":"분전반 점검 중 발견한 문제"},"XOj4RgB-WQk":{"title":"[전기_112] 분전반 점검 | 초보 전기기술자가 절대 하면 안 되는 최악의 청소 습관과 안전 수칙","author":"KOREANWINE","url":"https://www.youtube.com/watch?v=XOj4RgB-WQk","note":"분전반 청소·안전수칙"},"a4ImvFnQpQc":{"title":"장마철 화재 대비! 사무실 분전반 5분 점검으로 예방하기","author":"하은전기공사","url":"https://www.youtube.com/watch?v=a4ImvFnQpQc","note":"장마철 분전반 5분 점검"},"YlXYWqBoDIg":{"title":"가정용 분전반 조립 누전차단기 점검 교환(세대분전반)(분전반상식)","author":"볼트메이커","url":"https://www.youtube.com/watch?v=YlXYWqBoDIg","note":"가정용 분전반 ELB 점검·교체"},"IVfKkKMQhD4":{"title":"[건설안전 기본지침] 16. 분전반","author":"산업현장 안전보건","url":"https://www.youtube.com/watch?v=IVfKkKMQhD4","note":"건설현장 분전반 지침"},"frSg1_kX1mc":{"title":"[자막]분전함 내부에는 무엇이 있을까?","author":"Elec 3D","url":"https://www.youtube.com/watch?v=frSg1_kX1mc","note":"분전함 내부 구조"},"kF2VLpc1U6s":{"title":"14화 세대내점검 직무고시(1)","author":"효성전기","url":"https://www.youtube.com/watch?v=kF2VLpc1U6s","note":"세대 분전반 직무고시 점검"},"_Gp_jcQTX0s":{"title":"세대 분전반에서 중성선을 찾는 방법과 누전 여부 점검하는 방법 (동영상 설명란을 꼭 읽어주세요) #세대분전반 #중성선 #중성선찾는방법 #누전점검 #누전체크 #우드러버","author":"우드러버 701","url":"https://www.youtube.com/watch?v=_Gp_jcQTX0s","note":"중성선 찾기·누전 점검"},"t3Sgwwe49cQ":{"title":"누전이 없는데 차단기가 떨어진다? 누전·감전·누설전류 설명 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=t3Sgwwe49cQ","note":"누전 없이 차단기가 떨어지는 이유"},"mtWaqzp0kl8":{"title":"[건설안전] 10. 분전반 사용 시 주의사항","author":"산업현장 안전보건","url":"https://www.youtube.com/watch?v=mtWaqzp0kl8","note":"분전반 사용 시 주의사항"},"CoDqZsDnU-w":{"title":"분전반의 구조와 전기 분배 원리｜배전반 차이부터 차단기·부스바까지","author":"시설연구소","url":"https://www.youtube.com/watch?v=CoDqZsDnU-w","note":"분전반 구조와 전기 분배 원리"},"r26qGzoPsLM":{"title":"#전기분전함배선정리 전기분전함 배선정리","author":"낭만 - Rangmantic","url":"https://www.youtube.com/watch?v=r26qGzoPsLM","note":"분전함 배선 정리"},"z2eixU0Wjio":{"title":"[전기기사] 단답암기신공_분전반 설치 시공 지침","author":"전기Lab","url":"https://www.youtube.com/watch?v=z2eixU0Wjio","note":"분전반 설치 시공 지침"},"LogHdm5Wj2E":{"title":"전기실무 - 분전반의 구조와 명칭 (차단기의 용도)","author":"장현호(전기실무)","url":"https://www.youtube.com/watch?v=LogHdm5Wj2E","note":"분전반 구조·명칭·차단기 용도"},"KikkZPkABXM":{"title":"[전기_24] 초보 전기기술자가 꼭 알아야 할 배전반 vs 분전반 차이!","author":"KOREANWINE","url":"https://www.youtube.com/watch?v=KikkZPkABXM","note":"배전반 vs 분전반 차이"},"l1dDVcGlyqY":{"title":"(전기공사)주택 개보수 공사 분전반 결선 영상입니다","author":"양군입니다","url":"https://www.youtube.com/watch?v=l1dDVcGlyqY","note":"주택 분전반 결선 사례"},"XwqwPXXRdUk":{"title":"분전반 vs 제어반, 뭐가 다를까? 건물 전기의 흐름으로 한 번에 정리","author":"시설연구소","url":"https://www.youtube.com/watch?v=XwqwPXXRdUk","note":"분전반 vs 제어반 차이"},"uJIKVTyXMBU":{"title":"배전반과 분전반 구분 하기(전기실무)","author":"김정곤 TV ","url":"https://www.youtube.com/watch?v=uJIKVTyXMBU","note":"배전반과 분전반 구분"},"cdK2RImzw3A":{"title":"주택 분전반 차단기 교체 사례: 활선 작업 현장 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=cdK2RImzw3A","note":"분전반 차단기 교체(활선 사례)"},"Nm03EsnCpCk":{"title":"[아마추어] 세대분전반 조립 / 차단기교체","author":"아마추어 라이프 - Amateur Life","url":"https://www.youtube.com/watch?v=Nm03EsnCpCk","note":"세대분전반 조립·차단기 교체"},"xvXJnTANEUg":{"title":"공장 분전반 전기 누전차단기 교체하는 방법","author":"하은전기공사","url":"https://www.youtube.com/watch?v=xvXJnTANEUg","note":"공장 분전반 누전차단기 교체"},"5YZp3v1ISy8":{"title":"차단기 제발 이건 알고 교체하세요","author":"백만볼트샵","url":"https://www.youtube.com/watch?v=5YZp3v1ISy8","note":"차단기 교체 전 알아둘 것"},"FHjThcZLlI4":{"title":"주택용 분전반 5회로, 차단기 교체 작업","author":"전기김박사","url":"https://www.youtube.com/watch?v=FHjThcZLlI4","note":"주택용 분전반 5회로 교체"},"zS-H7D9aFLo":{"title":"전기 차단기 떨어진다고 무조건 한전증설 한다면 당신은 이시대 진정한 혹우","author":"폴라베어 전실장","url":"https://www.youtube.com/watch?v=zS-H7D9aFLo","note":"차단기 트립 ≠ 무조건 증설"},"lXVqY8B1JA4":{"title":"분전반의 구성요소와 차단기의 용도(누전차단기와 배선차단기)","author":"하은전기공사","url":"https://www.youtube.com/watch?v=lXVqY8B1JA4","note":"분전반 구성요소와 차단기 용도"},"_poFSnrzXIA":{"title":"전기 분전반 기본 구조와 접지선로 알아보기 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=_poFSnrzXIA","note":"분전반 구조와 접지선로"},"PIkVa_oTLiA":{"title":"전기분전함(분전반)의 내부 구조 알아보기","author":"하은전기공사","url":"https://www.youtube.com/watch?v=PIkVa_oTLiA","note":"분전반 내부 구조"},"PWhSoQYIp5c":{"title":"분전반결선도그리기","author":"제이유전기","url":"https://www.youtube.com/watch?v=PWhSoQYIp5c","note":"분전반 결선도 그리기"},"9MPUcOJlib8":{"title":"전기주임 분전반 결선도","author":"전기안전관리자(전기과장)","url":"https://www.youtube.com/watch?v=9MPUcOJlib8","note":"분전반 결선도 작성"},"ghfWccM0BLk":{"title":"[전내쉽지 1-4] 분전반 결선도","author":"이영이엔씨","url":"https://www.youtube.com/watch?v=ghfWccM0BLk","note":"분전반 결선도 해설"},"Uo6SaslG9Pk":{"title":"전기도면 앱: 분전반만 배치하면 단선결선도, 차단기 라벨, 고객용 PDF가 자동으로","author":"AmbarStudios","url":"https://www.youtube.com/watch?v=Uo6SaslG9Pk","note":"전기도면·차단기 라벨 자동화 앱"},"Zq8jpC4DyEg":{"title":"배선차단기? 누전차단기? 차이점과 기능 완벽 이해하기!","author":"전기공구 숏저씨","url":"https://www.youtube.com/watch?v=Zq8jpC4DyEg","note":"배선차단기 vs 누전차단기 차이"},"IGyOkCBlZ3s":{"title":"20A 차단기를 30A로 바꿔도 될까? 전기기사 현장 기준으로 쉽게 설명","author":"전기공조 현장노트","url":"https://www.youtube.com/watch?v=IGyOkCBlZ3s","note":"20A 차단기를 30A로 바꿔도 될까"},"TSQZqYY_Mrk":{"title":"[⚡EP38] 누전 차단기와 배선 차단기의 차이점과 역할 |차단기 종류|누전 차단기|배선 차단기|","author":"비츠온TV","url":"https://www.youtube.com/watch?v=TSQZqYY_Mrk","note":"누전·배선차단기 역할 비교"},"9uPGNhl3GNA":{"title":"전기실무 - 차단기 명판 읽는 법 (MCCB + ELB)","author":"장현호(전기실무)","url":"https://www.youtube.com/watch?v=9uPGNhl3GNA","note":"차단기 명판 읽는 법(MCCB·ELB)"},"vFj3vGIjzzM":{"title":"차단기/누전차단기/배선용차단기/주택용배선차단기/주택용누전차단기/산업용배선차단기/산업용누전차단기","author":"안키세상","url":"https://www.youtube.com/watch?v=vFj3vGIjzzM","note":"차단기 종류 총정리"},"fhehRZHsqXk":{"title":"(실무과정) 차단기(MCCB) 선정 방법과 이해(AF,AT)","author":"건전모임TV","url":"https://www.youtube.com/watch?v=fhehRZHsqXk","note":"MCCB 선정과 AF·AT 이해"},"6neHpmXdIgA":{"title":"배선용차단기(MCCB) 내부구조 및 동작원리 트립원리","author":"오빤전기쟁이","url":"https://www.youtube.com/watch?v=6neHpmXdIgA","note":"MCCB 내부구조·트립 원리"},"uGxuBzPAwxE":{"title":"[전기_29] 배선용차단기(MCCB) 초보 기술자 완벽 실무 가이드_KEC규정 기반 전선 선정 및 보호협조 시각화 지침서!","author":"KOREANWINE","url":"https://www.youtube.com/watch?v=uGxuBzPAwxE","note":"MCCB 실무·전선 선정·보호협조"},"Q98njs7gJ7s":{"title":"(주)대륙(DACO) A/S 가이드 | MCCB 결상 시 점검 및 교체 방법(DACO Service Guide | MCCB Phase Loss Check & Replacement)","author":"Daeryuk Co., Ltd.","url":"https://www.youtube.com/watch?v=Q98njs7gJ7s","note":"MCCB 결상 점검·교체(DACO)"},"94RF7mX_SIk":{"title":"(전기공사) 배선용차단기MCCB 250AF 교체","author":"오빤전기쟁이","url":"https://www.youtube.com/watch?v=94RF7mX_SIk","note":"MCCB 250AF 교체"},"8L5EZkQKMps":{"title":"고장난 차단기 안전하게 교체하기(전기실무)","author":"김정곤 TV ","url":"https://www.youtube.com/watch?v=8L5EZkQKMps","note":"고장난 차단기 안전 교체"},"8agMOcmC8GI":{"title":"배선용차단기 그냥 두면 폭탄 됩니다⚠️교체 기준 총정리","author":"파파츠 PAPARTS","url":"https://www.youtube.com/watch?v=8agMOcmC8GI","note":"배선용차단기 교체 기준"},"EtPy0gF-goA":{"title":"누전차단기 아무렇게나 교체하면 진짜 불나요. [배선용 차단기 누전 차단기 명칭과 차이점 알아보기]","author":"백만볼트샵","url":"https://www.youtube.com/watch?v=EtPy0gF-goA","note":"누전차단기 교체 시 주의"},"etxv9bhg5E4":{"title":"'차단기'가 계속 떨어진다!? 점검하는 순서와 방법을 알려드립니다!!","author":"철물박사 TV","url":"https://www.youtube.com/watch?v=etxv9bhg5E4","note":"차단기 계속 떨어질 때 점검 순서"},"67ZFaVvoKTg":{"title":"누전차단기 고장 확인법. 차단기 내려감.","author":"돈키호테","url":"https://www.youtube.com/watch?v=67ZFaVvoKTg","note":"누전차단기 고장 확인법"},"WYP3Sdvqu88":{"title":"누전차단기 점검방법","author":"한국전력 남서울본부","url":"https://www.youtube.com/watch?v=WYP3Sdvqu88","note":"누전차단기 점검 방법"},"ET7l0mAtr-Q":{"title":"부하측 차단기 단락 발생: 긴급점검 서비스 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=ET7l0mAtr-Q","note":"부하측 단락 긴급점검"},"sTjTR7vrmLo":{"title":"차단기가 떨어졌을때, 누전인지 불량인지 확인하는 방법","author":"폴라베어 전실장","url":"https://www.youtube.com/watch?v=sTjTR7vrmLo","note":"트립이 누전인지 불량인지 확인"},"il7mv7AmGDo":{"title":"차단기설명서 누전테스트 버튼 사용법","author":"sunny lee","url":"https://www.youtube.com/watch?v=il7mv7AmGDo","note":"누전 테스트 버튼 사용법"},"RM_s25iEK9M":{"title":"차단기 테스트버튼 사용방법!!(차단기트립버튼의기능)","author":"TV MC잡부","url":"https://www.youtube.com/watch?v=RM_s25iEK9M","note":"차단기 테스트 버튼 기능"},"yWQ7HzmDs5w":{"title":"전기 안 들어올 때 90%는 이겁니다. 전기기사 안 부르고 해결하는 방법","author":"이티이 전기해결소","url":"https://www.youtube.com/watch?v=yWQ7HzmDs5w","note":"전기 안 들어올 때 점검"},"HS36pB1lWhs":{"title":"가정집에서 누전차단기가 내려갈 때 간단하게 조치하는 방법","author":"하은전기공사","url":"https://www.youtube.com/watch?v=HS36pB1lWhs","note":"누전차단기 내려갈 때 조치"},"e2z2UQTh2S0":{"title":"전기실무 - 차단기의 이해 (누전차단기 구조 및 사용시 주의사항) - 자막을 꼭  참고해주세요","author":"장현호(전기실무)","url":"https://www.youtube.com/watch?v=e2z2UQTh2S0","note":"누전차단기 구조·주의사항"},"US8lysXjB9U":{"title":"전기실무 - 차단기의 이해 (배선용차단기 구조 및 사용시 주의사항) - 자막을 꼭 참고해주세요","author":"장현호(전기실무)","url":"https://www.youtube.com/watch?v=US8lysXjB9U","note":"배선용차단기 구조·주의사항"},"kG4wSHSQgHs":{"title":"배선용차단기(MCCB)의 동작원리","author":"김정곤 TV ","url":"https://www.youtube.com/watch?v=kG4wSHSQgHs","note":"MCCB 동작 원리"},"uMfPGEljs2o":{"title":"배선용차단기 제대로알기-[기초편]","author":"전병칠","url":"https://www.youtube.com/watch?v=uMfPGEljs2o","note":"배선용차단기 기초"},"Ex93eyffe2w":{"title":"차단기 용량 설정 제대로 하는 법! 초보자도 쉽게 따라하는 팁","author":"전기가게 _분전반 제작의 모든 것","url":"https://www.youtube.com/watch?v=Ex93eyffe2w","note":"차단기 용량 설정법"},"6DwQq8z8lgY":{"title":"차단기 명판 읽는법/차단기 용량 선정 (Breaker Terms Organization / Select Breaker Capacity )전기실무 #차단기 명칭","author":"찌릿전기 electrics","url":"https://www.youtube.com/watch?v=6DwQq8z8lgY","note":"차단기 명판·용량 선정"},"vgYptrgIIqY":{"title":"차단기선정 및 전선굵기 선정 엄청 쉽네요(전기실무) It's really easy to choose the thickness of the wires.","author":"찌릿전기 electrics","url":"https://www.youtube.com/watch?v=vgYptrgIIqY","note":"차단기·전선 굵기 선정"},"a_Tmu1f8dBg":{"title":"메인 차단기 50A에 분기 합계 140A, 괜찮을까? | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=a_Tmu1f8dBg","note":"메인 50A에 분기 합계 140A"},"5DCpgp-xts0":{"title":"누전으로 차단기가 떨어질 때, 선을 바꾸면 안 떨어지는 이유 #누전차단기 #누전차단기안떨어짐 #전기안전 #시설관리 #전기기사 #누전 #감전위험 #전기화재 #건물관리 #배선","author":"나이스한씨","url":"https://www.youtube.com/watch?v=5DCpgp-xts0","note":"누전 트립 — 선 바꾸면 안 되는 이유"},"g8Jj9s1JA-s":{"title":"[128]과부하도 아니고 절연저항도 좋은데 누전차단기가 떨어지는 이유","author":"티비마이","url":"https://www.youtube.com/watch?v=g8Jj9s1JA-s","note":"과부하·절연 양호인데 ELB 트립"},"L1EzqUXAVUE":{"title":"\"메거 하나 못 다루냐\" 소리 이제 그만 듣겠습니다 | 절연저항 측정 10분 완성#메거테스터기 #절연저항측정 #시설관리입문","author":"나이스한씨","url":"https://www.youtube.com/watch?v=L1EzqUXAVUE","note":"절연저항(메거) 측정 10분"},"twA7U86ekiU":{"title":"접지·비접지 선로에서 누전차단기 동작 시험과 이론 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=twA7U86ekiU","note":"접지·비접지 누전차단기 동작"},"d0__T1eLy20":{"title":"버스의 이해 (feat. 부스바)","author":"Lucky7","url":"https://www.youtube.com/watch?v=d0__T1eLy20","note":"부스바의 이해"},"rxihGsAARzQ":{"title":"동부스바 (Copper bus-bar ) 허용 전류 ( 1.5T ~ 3T 테스트) / 각형 배터리 동부스바 작업시 참고","author":"진반장","url":"https://www.youtube.com/watch?v=rxihGsAARzQ","note":"동부스바 허용전류 시험"},"FSgDHmaJpkY":{"title":"접지 연결과 감전 위험: 접지 개념 설명 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=FSgDHmaJpkY","note":"접지 연결과 감전 위험"},"ecpZbibCX0Y":{"title":"중성점 N상을 접지로 쓰면 어떤 문제가 생길까? | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=ecpZbibCX0Y","note":"N상을 접지로 쓰면 생기는 문제"},"c9kvaIs6tAU":{"title":"[접지] 도대체 왜 해야하는 것이고, 어떻게 하는건지 보여드립니다","author":"폴라베어 전실장","url":"https://www.youtube.com/watch?v=c9kvaIs6tAU","note":"접지가 왜 필요한가"},"nmtSctKrfNI":{"title":"전기 분전반 접지 연결 과정 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=nmtSctKrfNI","note":"분전반 접지 연결 과정"},"5dUHRYsQ16Q":{"title":"접지 없는 건물에 독립접지봉 설치 시 감전 예방이 될까? | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=5dUHRYsQ16Q","note":"독립접지봉과 감전 예방"},"DuV_Wru-C8k":{"title":"#도어접지선#분전반 안전#","author":"서진테크","url":"https://www.youtube.com/watch?v=DuV_Wru-C8k","note":"도어 접지선의 중요성"},"wN-BPAcHNF8":{"title":"전기과장 분전반 내부 접지단자 끼리 등전위 접지.","author":"전기안전관리자(전기과장)","url":"https://www.youtube.com/watch?v=wN-BPAcHNF8","note":"분전반 내부 등전위 접지"},"OvRC2rHiDQ8":{"title":"누설전류 측정과 판단: 전기 점검 현장 실무 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=OvRC2rHiDQ8","note":"누설전류 측정과 판단"},"afsrTUDGbZ0":{"title":"정전 없이 누전 찾기! 누설전류 측정 방법과 Io·Igr 차이, 전기설비 점검 실무","author":"김세용 발송배전","url":"https://www.youtube.com/watch?v=afsrTUDGbZ0","note":"누설전류 측정·Io·Igr 차이"},"8glgtIOqPco":{"title":"저항성 누설전류 측정과 활선 절연상태 점검 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=8glgtIOqPco","note":"저항성 누설전류·활선 절연"},"uSBNqIHOnMg":{"title":"[전기실무 27편] 누전을 찾으라니까 부하 전류를 잡고 있네 클램프 미터의 완벽한 사용법과 자기장의 마법","author":"하루하루설계","url":"https://www.youtube.com/watch?v=uSBNqIHOnMg","note":"클램프 미터 사용법"},"PWTtNqhlVjg":{"title":"누전 찾기 실무: 누설전류계와 절연저항계(메거) 활용 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=PWTtNqhlVjg","note":"누설전류계·메거로 누전 찾기"},"FqTB-GffG54":{"title":"누설전류 허용기준","author":"전기알자","url":"https://www.youtube.com/watch?v=FqTB-GffG54","note":"누설전류 허용기준"},"d8riAH9IK4s":{"title":"절연저항측정의 올바른 방법","author":"전기알자","url":"https://www.youtube.com/watch?v=d8riAH9IK4s","note":"절연저항 측정 방법"},"btYlGDfXTio":{"title":"[접지저항 3부] 접지저항 측정 방법 실무 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=btYlGDfXTio","note":"접지저항 측정 방법"},"goL8XHZJjPo":{"title":"접지저항 측정 (HIOKI 3151), 접지란, 접지저항의 법적기준을 알 수 있다","author":"GOOD 시설관리","url":"https://www.youtube.com/watch?v=goL8XHZJjPo","note":"접지저항 측정·법적 기준"},"zppB5QcF33w":{"title":"열화상카메라사용하여 전기설비점검해보니 #전기기사 #열화상카메라 #직무고시","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=zppB5QcF33w","note":"열화상 카메라 전기설비 점검"},"Wtx4hAhJE7U":{"title":"전기실 열화상 카메라 촬영 점검해보니 쉽지 않네요 #시설관리 #전기점검 #열화상카메라","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=Wtx4hAhJE7U","note":"전기실 열화상 촬영 점검"},"Izh60PB9W4k":{"title":"(전기안전관리) 열화상 측정, 열화상 3상 비교법, 전기안전관리자 직무고시, 열화상 카메라","author":"오빤전기쟁이","url":"https://www.youtube.com/watch?v=Izh60PB9W4k","note":"열화상 3상 비교법(직무고시)"},"v5cNHh2kdRc":{"title":"전기안전관리자 현장실물  변전실 수배전반 열화상측정, 육안검사 등","author":"오빤전기쟁이","url":"https://www.youtube.com/watch?v=v5cNHh2kdRc","note":"변전실 열화상·육안검사"},"M3lN6c_ZCso":{"title":"검전기 기초 사용법📚 전기 실무를 준비한다면 꼭 봐야 할 영상!","author":"gojib고집","url":"https://www.youtube.com/watch?v=M3lN6c_ZCso","note":"검전기 기초 사용법"},"01_1-IJpLo0":{"title":"[직무고시] 전기설비 점검 항목 및 기준 완벽 정리 | (주)한국전기시스템","author":"최이사의 [안전,관리] 솔루션","url":"https://www.youtube.com/watch?v=01_1-IJpLo0","note":"직무고시 점검 항목·기준"},"PRfPDC96RF8":{"title":"누전차단기에 부하불평형이 과도하게 생기면 트립되는 이유. 고조파와 zct 오작동","author":"인포센스TV","url":"https://www.youtube.com/watch?v=PRfPDC96RF8","note":"불평형·고조파와 ZCT 오작동"},"YiUi3agtJ1k":{"title":"전선 꼬아 잇기, 과열·화재 위험이 있을까? | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=YiUi3agtJ1k","note":"전선 꼬아 잇기 과열 위험"},"byl3fMECvMY":{"title":"[전기기사 실기 치트키] 5장_PART 1 | 차단기(정격전류, 정격차단전류, AT, AF) 한번에 정리하세요.","author":"전기치트키","url":"https://www.youtube.com/watch?v=byl3fMECvMY","note":"차단기 정격·AT·AF 정리"},"iLj8eUuXunw":{"title":"차단기 용량 선정 기준 3분 정리 | 부하전류 계산·AF/AT·단락용량(kA)·전선 매칭","author":"백면서생","url":"https://www.youtube.com/watch?v=iLj8eUuXunw","note":"차단기 용량 선정 3분 정리"},"Rl19K22xo1w":{"title":"분전반 메인 차단기 AT·AF와 용량 설계·설치 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=Rl19K22xo1w","note":"분전반 메인 AT·AF 설계"},"9Q3R9PKya98":{"title":"차단기 완전정복 – AF·AT부터 차단용량·누전차단기·단로기까지 한 번에","author":"찌릿스쿨 : 전기 미스터리","url":"https://www.youtube.com/watch?v=9Q3R9PKya98","note":"AF·AT·차단용량 완전정복"},"R4u30wISJzQ":{"title":"수변전설비 정전 매뉴얼, 정전작업순서, 정전작업, 정전순서, 정전방법, 정전작업 절차, 방전작업, 책임분계점 개폐, 부스바 볼팅, 수변전설비 정전순서, 정전절차","author":"오빤전기쟁이","url":"https://www.youtube.com/watch?v=R4u30wISJzQ","note":"수변전설비 정전 매뉴얼"},"G1y0asHHopA":{"title":"[기술공유] 수변전설비 계획 정전.복전 순서","author":"신전기기술","url":"https://www.youtube.com/watch?v=G1y0asHHopA","note":"계획 정전·복전 순서"},"V4yxw6UM-iY":{"title":"(전기안전관리) 정전작업 차단기 순서(저압 차단기 - 기중차단기ACB - 고압차단기 VCB)","author":"오빤전기쟁이","url":"https://www.youtube.com/watch?v=V4yxw6UM-iY","note":"정전작업 차단기 순서"},"XSAEV8-LLCQ":{"title":"[기술공유]정기검사때 실시하는 정전, 복전순서","author":"신전기기술","url":"https://www.youtube.com/watch?v=XSAEV8-LLCQ","note":"정기검사 정전·복전 순서"},"kTfmEtv6Qpo":{"title":"정전작업 순서 방법","author":"B TS ♡ 아트","url":"https://www.youtube.com/watch?v=kTfmEtv6Qpo","note":"정전작업 순서 방법"},"KO0HgwUYj5Y":{"title":"[전기_44] 계획정전시 정·복전 표준작업절차서[MOP] 완벽 마스터!","author":"KOREANWINE","url":"https://www.youtube.com/watch?v=KO0HgwUYj5Y","note":"계획정전 표준작업절차서(MOP)"},"j_NoHBKh3Ic":{"title":"이 영상 하나로, 당신은 정전에 대해 웬만한 현직 전기과장들보다 더 잘 알게 됩니다","author":"시설연구소","url":"https://www.youtube.com/watch?v=j_NoHBKh3Ic","note":"정전 절차 총정리"},"ul_VQxdYrQc":{"title":"정전 후 복전 작업: 수전설비 관리 요령 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=ul_VQxdYrQc","note":"정전 후 복전 작업"},"lTeMgskLaZk":{"title":"업무용 빌딩 정전·복전 훈련 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=lTeMgskLaZk","note":"빌딩 정전·복전 훈련"},"ZKRpkysimyc":{"title":"[2017 특별 안전보건 교육] 전기 활선 및 정전 작업","author":"안전보건공단","url":"https://www.youtube.com/watch?v=ZKRpkysimyc","note":"활선·정전 작업 안전교육"},"EnPx_EK8lYQ":{"title":"전기 활선 및 정전작업 유해·위험요인 및 안전대책","author":"안전보건공단","url":"https://www.youtube.com/watch?v=EnPx_EK8lYQ","note":"활선·정전작업 위험요인"},"KpVrns-A960":{"title":"분전함에 붙이는 경고 표지!! 전기위험 라벨, 아무거나 붙일까?","author":"IVISION","url":"https://www.youtube.com/watch?v=KpVrns-A960","note":"분전함 경고표지 라벨"},"F3aVrvgwtq8":{"title":"[광주소방] 분전반 화재현장 1인칭 시점","author":"멋쟁이 소방관","url":"https://www.youtube.com/watch?v=F3aVrvgwtq8","note":"분전반 화재 현장 1인칭"},"4vnGiuDLac4":{"title":"[영상] 식당 화재 직전 배전반 불꽃이 '번쩍' / YTN","author":" YTN","url":"https://www.youtube.com/watch?v=4vnGiuDLac4","note":"배전반 불꽃·화재 사례"},"xOzBQDU6Akc":{"title":"배·분전반 소화용구 '화재 예방 효자' (2023.08.12/뉴스데스크/대전MBC)","author":"MBCNEWS","url":"https://www.youtube.com/watch?v=xOzBQDU6Akc","note":"배전반 소화용구"},"qc3bt8bqe5A":{"title":"볼트 하나가 공장을 태우기까지｜배전반 화재, 불나기 전에 막는 법","author":"태정시스템","url":"https://www.youtube.com/watch?v=qc3bt8bqe5A","note":"배전반 화재 예방"},"NZ7eLQNr3Jo":{"title":"차단기 접점이 열렸는데 왜 전류가 계속 흐를까? | 아크와 차단의 원리","author":"알고 보니 과학","url":"https://www.youtube.com/watch?v=NZ7eLQNr3Jo","note":"아크와 차단의 원리"},"4b02g82viHY":{"title":"불평형으로 발생할 수 있는 문제","author":"오빤전기쟁이","url":"https://www.youtube.com/watch?v=4b02g82viHY","note":"불평형으로 생기는 문제"},"3uyaHuDDwkc":{"title":"[064]중성선에 흐르는 전류(feat.불평형)","author":"티비마이","url":"https://www.youtube.com/watch?v=3uyaHuDDwkc","note":"중성선에 흐르는 전류"},"AILVTvtYEww":{"title":"달라지는 전기안전관리법  전기설비 안전점검 정비 지침 안내","author":"아재이슨","url":"https://www.youtube.com/watch?v=AILVTvtYEww","note":"전기안전관리법 점검 지침"},"0qhAt-uyg7E":{"title":"전기안전관리자 현자에서 하는일, 점검하고 일지작성, 전등교체, 누전원인파악 및 임시조치","author":"오빤전기쟁이","url":"https://www.youtube.com/watch?v=0qhAt-uyg7E","note":"전기안전관리자 일상 점검·일지"},"jOKOQjizxDA":{"title":"모든 전기쟁이들의 기본 10번째 : 차단기 AF/AT에 대한 실무 해설","author":"최상균기술사","url":"https://www.youtube.com/watch?v=jOKOQjizxDA","note":"차단기 AF/AT 실무 해설"},"zWXdUecy-e0":{"title":"누전차단기 명판 어떻게 읽어야 할까요?","author":"전기는빠지직(송건웅)","url":"https://www.youtube.com/watch?v=zWXdUecy-e0","note":"누전차단기 명판 읽기"},"_CMoq8A4fKE":{"title":"전기작업 안전수칙","author":"T-B-O-H 안전교육 동영상 모음","url":"https://www.youtube.com/watch?v=_CMoq8A4fKE","note":"전기작업 안전수칙"},"t6KUHSM1Gi0":{"title":"[전기실무] 전기작업시 꼭 지켜야 할 안전수칙.","author":"전기기술인","url":"https://www.youtube.com/watch?v=t6KUHSM1Gi0","note":"전기작업시 지켜야 할 안전수칙"},"E99bi3xIIYk":{"title":"인버터 판넬 LOTO(잠금장치) 실시방법","author":"안전튜브[Safety Engineer]","url":"https://www.youtube.com/watch?v=E99bi3xIIYk","note":"판넬 LOTO(잠금장치) 실시"},"8RA13oKi2nI":{"title":"잠금장치 동영상 Circuit Breaker 127V 600V 받침대","author":"dongkyu sun","url":"https://www.youtube.com/watch?v=8RA13oKi2nI","note":"차단기 잠금장치 사용"},"we3wBpbBt8c":{"title":"LS ELECTRIC 35편 국문 Susol MCCB 잠금잠치 설치 매뉴얼","author":"LS ELECTRIC Global","url":"https://www.youtube.com/watch?v=we3wBpbBt8c","note":"Susol MCCB 잠금장치 설치"},"cZfzt1D4jFY":{"title":"(차단기 실무) 아직도 도면에 \"ELB\"라고 적으시나요?(주택용, 산업용, RCD, RCBO, CBR 완벽 정리)","author":"기영도 TV","url":"https://www.youtube.com/watch?v=cZfzt1D4jFY","note":"ELB·RCD·RCBO 명칭 정리"},"URsWY0v_1dg":{"title":"실전 전기도면 해석 방법. 초보자 눈높이 강좌 EP2 [픽써엘]","author":"Fixer L.","url":"https://www.youtube.com/watch?v=URsWY0v_1dg","note":"실전 전기도면 해석 입문"},"7GBZ6UlTifE":{"title":"전기도면파악  입문 초보용 결선까지 꿀팁영상!!","author":"볼트메이커","url":"https://www.youtube.com/watch?v=7GBZ6UlTifE","note":"전기도면 파악·결선 팁"},"ZgzeabPIx48":{"title":"절연저항 측정 3분 정리 | 메거 시험전압과 판정 기준","author":"백면서생","url":"https://www.youtube.com/watch?v=ZgzeabPIx48","note":"절연저항 시험전압·판정 기준"},"WIEQx3mOS4U":{"title":"(전기안전관리) 분전반 점검하기, 사용전압측정, 절연저항측정, 부스바 볼팅작업 등","author":"오빤전기쟁이","url":"https://www.youtube.com/watch?v=WIEQx3mOS4U","note":"분전반 점검·절연저항·부스바 볼팅"},"7579m5EAY4g":{"title":"전기 감전사고 예방 및 행동요령","author":"행정안전부 안전한TV","url":"https://www.youtube.com/watch?v=7579m5EAY4g","note":"감전사고 예방 행동요령"},"A6QzstyNuO0":{"title":"분전반 화재 원인?","author":"전기박사(김종선 기술사) 땡추","url":"https://www.youtube.com/watch?v=A6QzstyNuO0","note":"분전반 화재 원인"},"Q8bf7GUvXQc":{"title":"전기안전관리 일지와 필요한 서류 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=Q8bf7GUvXQc","note":"전기안전관리 일지·서류"},"OBtTeS4W0i4":{"title":"전기안관리 직무, 전압점검(변압기 탭조정), 전류점검, 전압전류 점검일지 작성시 주의사항","author":"오빤전기쟁이","url":"https://www.youtube.com/watch?v=OBtTeS4W0i4","note":"전압·전류 점검과 일지 작성"},"gxZ1rYzZPLY":{"title":"전기안전관리 점검 서식 배포와 작성 설명 | 이디라티비","author":"이디라 TV (EDR TV)","url":"https://www.youtube.com/watch?v=gxZ1rYzZPLY","note":"전기안전관리 점검 서식"},"SfXF958apDE":{"title":"왜 우리교회 차단기는 새벽마다 떨어질까? - SI(Super Immune) 누전단기를 써보세요.","author":"코드맨TV","url":"https://www.youtube.com/watch?v=SfXF958apDE","note":"새벽마다 떨어지는 누전차단기"},"WIPmcFWbHgg":{"title":"계전기 트립 원인 4가지 | 차단기가 떨어졌을 때 리셋 전에 꼭 확인할 것","author":"파워트립","url":"https://www.youtube.com/watch?v=WIPmcFWbHgg","note":"계전기 트립 원인 4가지"}},"groups":[{"id":"overview","no":"01","title":"분전반 계통 이해·차단기 종류","icon":"bolt","tagline":"분전반 계통·단선결선도, 배전반·분전반·제어반 차이, 차단기 종류(MCCB·ELB·RCBO·MCB), 명판 읽기, 표지·회로 명칭표, 설치 환경, 의료장소(의료 IT 계통)","desc":"점검을 시작하기 전에 내 사업장의 분전반이 어떤 계통(수전 → 변압기 → 배전반 → 분전반 → 분기회로)으로 이어지고, 각 차단기가 어떤 종류(MCCB·ELB·RCBO·MCB·ACB)이며 명판에 적힌 정격이 무엇을 뜻하는지 먼저 확정합니다. 계통과 차단기 종류를 모르면 어느 차단기를 먼저 열고, 트립 원인을 어디서 찾아야 하는지 판단할 수 없습니다.","items":[{"id":"ov-1","title":"분전반 계통 구성과 단선결선도(수전 → 변압기 → 배전반 → 분전반 → 부하)","lead":"수전설비 → 변압기 → 저압 주배전반(ACB·MCCB) → 간선 → 분전반 주차단기 → 부스바 → 분기 차단기 → 부하로 이어지는 한 줄의 전기 흐름을 단선결선도로 따라갑니다. 중성선(N)과 보호도체(PE)가 어디서 나뉘는지도 함께 확인합니다.","how":["단선결선도(설계도면)를 펼쳐 ‘수전 → 변압기 → 배전반 → 분전반 → 분기회로 → 부하’ 순서를 현장 표지와 하나씩 대조합니다.","분전반의 주차단기(메인 MCCB 또는 MCCB·ELB 조합) 위치와 정격, 분기 차단기의 수·번호를 도면과 맞춥니다.","중성선 바(N)와 접지 바(PE)가 분리되어 있는지, 접지 바가 외함·접지계통에 연결되어 있는지 확인합니다.","이 분전반이 공급하는 주요 부하(조명·콘센트·동력·비상부하·의료 기기 등)를 회로 명칭표에서 확인합니다.","계통 변경(증설·이설·차단기 교체)이 있었다면 도면과 표지에 반영됐는지 확인합니다."],"normal":["단선결선도·표지·차단기 명칭이 현장 설비와 모두 일치합니다.","중성선 바와 접지 바가 분리되어 있고, 접지 바가 보호도체로 외함·접지계통에 연결되어 있습니다.","분전반 주차단기 정격이 상위 차단기·간선 허용전류와 보호협조를 이루고 있습니다."],"abnormal":[{"s":"도면·표지가 현장과 다름","a":"설계도서·시공 자료로 확인한 뒤 표지를 최신으로 정비하고 담당자에게 보고합니다."},{"s":"중성선과 접지가 한 바에 섞여 있음","a":"누전차단기 오동작·감전 위험이 있으므로 전기안전관리자에게 즉시 보고하고 분리 시공을 의뢰합니다."}],"safety":["도면만으로는 활선 여부를 알 수 없습니다. 분전반 문을 열고 내부를 확인·조작하기 전에는 반드시 정전·검전 상태를 확인합니다.","분전반 내부는 220/380V 활선부가 노출되어 있습니다. 절연장갑·방호구를 갖추고 1인 작업을 피합니다."],"videos":["CoDqZsDnU-w","LogHdm5Wj2E","PWhSoQYIp5c"],"photo":"01-panel-overview","diagram":"panel-distribution-singleline"},{"id":"ov-2","title":"배전반·분전반·제어반·MCC 차이와 분전반 종류","lead":"배전반·분전반·제어반·전동기제어반(MCC)은 이름이 비슷하지만 역할이 다릅니다. 분전반은 간선에서 받은 전기를 분기회로로 나누어 각 부하에 공급하는 반이며, 안에 설치된 차단기·부스바·배선 구조로 종류를 구분합니다.","how":["이 설비가 배전반(수전·변압기 직후 간선 배분)·분전반(분기회로 배분)·제어반(시퀀스 제어)·MCC(전동기 기동·보호) 중 어디에 해당하는지 명판·도면으로 확인합니다.","설치 형태(노출형·매립형), 외함 형식(개폐형·폐쇄형·방수방진형 IP 등급), 재질·도장 상태를 확인합니다.","옥내용인지 옥외용인지, 습기·분진·부식성 가스가 있는 장소인지 확인합니다.","분전반 내부에 예비 분기 공간이 남아 있는지, 여유율이 적정한지 확인합니다.","같은 건물 안에 같은 명칭의 분전반이 둘 이상이면 번호·위치 표기를 확인합니다."],"normal":["설비 명칭·번호가 도면과 일치하고 용도(조명·동력·전열 등)가 표기되어 있습니다.","설치 장소에 맞는 외함(옥내/옥외, 방수방진)이 적용되어 있습니다.","예비 분기 공간이 확보되어 임의 증설로 차단기를 추가하지 않아도 됩니다."],"abnormal":[{"s":"옥외·습한 곳에 옥내용 분전반 설치","a":"누수·결로로 절연저하·화재 위험이 있으므로 방수형 외함 교체 또는 방수 대책을 검토합니다."},{"s":"명칭이 같거나 없는 분전반","a":"도면 확인 후 번호·명칭 표지를 부착해 오조작을 막습니다."}],"safety":["분전반 종류·외함 확인도 문을 여는 작업이면 절연장갑·방호구를 갖추고 2인 1조로 실시합니다.","외함에 손상·녹·변형이 있으면 방수방진 성능이 떨어진 상태이므로 감전 위험을 먼저 알립니다."],"videos":["KikkZPkABXM","XwqwPXXRdUk","uJIKVTyXMBU"],"photo":"01-panel-overview"},{"id":"ov-3","title":"차단기 종류 구분 — MCCB·ELB·RCBO·MCB·ACB·아크차단기","lead":"차단기는 보호하는 대상이 다릅니다. MCCB(배선용차단기)는 과부하·단락을, ELB(누전차단기)는 누전(지락)·과부하를, RCBO(누전겸용 소형차단기)는 누전과 과전류를 함께, MCB(소형차단기)는 과부하·단락을, AFCI(아크차단기)는 아크 불꽃을 잡습니다.","how":["분전반 안 각 차단기의 전면 표기와 몸체를 보고 MCCB·ELB·RCBO·MCB·ACB 중 어느 종류인지 구분합니다.","ELB·RCBO에는 테스트 버튼(T)·누전 표시창(적색)·정격감도전류(예: 30mA) 표기가 있는지 확인합니다.","MCCB는 크기(프레임 AF)와 손잡이, MCB·RCBO는 DIN 레일 결합형 소형 차단기입니다.","전동기·대용량 부하 분기에 전자식 차단기(ELR·OCR 포함)가 있는지 확인합니다.","전기화재 보호를 위해 아크차단기(AFCI) 적용 대상 회로가 있는지 검토합니다."],"normal":["회로 성격에 맞는 차단기가 설치되어 있습니다(컴퓨터·콘센트·이동기기 분기는 누전차단기/RCBO).","모든 차단기에 종류·정격이 표기되어 있고 표지(회로 명칭)와 일치합니다.","임의로 다른 종류(예: ELB 대신 MCCB)로 바꾼 흔적이 없습니다."],"abnormal":[{"s":"누전차단기로 바꿔야 할 회로에 MCCB만 설치","a":"감전·화재 위험이 있으므로 전기안전관리자에게 보고하고 ELB·RCBO 설치를 검토합니다."},{"s":"차단기 종류·정격 표기가 지워짐","a":"명판·납품 자료로 확인해 표기를 복구하고 표지에 정격을 적습니다."}],"safety":["차단기 종류를 확인하려고 차단기를 임의로 조작·분리하지 않습니다. 조작은 정전 계획과 책임자 지시에 따릅니다.","ELB·RCBO의 테스트 버튼은 부하가 걸린 상태에서 누르면 해당 회로가 차단되므로, 영향 범위를 확인한 뒤 누릅니다."],"videos":["Zq8jpC4DyEg","TSQZqYY_Mrk","cZfzt1D4jFY"],"photo":"06-rcbo-mcb"},{"id":"ov-4","title":"차단기 명판·정격 읽기 — AF·AT·극수·차단용량·정격전압","lead":"MCCB 명판의 ‘50AF 30AT 3P 2.5kA 460V’는 각각 프레임 용량(AF)·트립 정격전류(AT)·극수·정격차단용량·정격전압을 뜻합니다. ELB 명판에는 정격전류·정격감도전류(예: 30mA)·동작시간(0.03초)이 함께 적혀 있습니다.","how":["MCCB: AF(프레임 용량, 예 50AF) ≥ AT(트립 정격전류, 예 30AT)인지, AT가 부하 전류에 맞는지 읽습니다.","극수(1P·2P·3P·4P)가 회로 방식(단상 2선·3상 3선·3상 4선)과 맞는지 확인합니다.","정격차단용량(kA, 예 2.5·5·10·25·35kA)이 설치 지점의 예상 단락전류보다 큰지 확인합니다.","ELB: 정격전류(예 30A), 정격감도전류(예 30mA), 정격동작시간(0.03초), 전류동작형 표기를 읽습니다.","MCB: 정격전류(예 C20·B16)와 차단 특성(B·C·D 커브), 정격차단용량을 확인합니다."],"normal":["차단기 AT·정격전류가 부하 전류와 전선 허용전류 이하로 적절히 선정되어 있습니다.","ELB 정격감도전류 30mA 이하·동작시간 0.03초 이하(인체감전보호용)가 적용되어 있습니다.","명판 표기가 읽을 수 있고, 표지에 적힌 차단기 정격과 일치합니다."],"abnormal":[{"s":"AT가 부하·전선 허용전류보다 큼","a":"과부하 시 전선이 보호되지 않아 과열·화재 위험이 있으므로 적정 정격으로 교체를 검토합니다."},{"s":"차단용량(kA)이 예상 단락전류보다 작음","a":"단락 시 차단기가 파열될 수 있으므로 전기안전관리자와 차단용량 검토·교체를 상의합니다."}],"safety":["명판 확인은 차단기 전면에서 눈으로 읽는 것으로 충분합니다. 손으로 만지거나 분해하지 않습니다.","분전반 내부 촬영·근접 확인 시 절연장갑을 착용하고 활선부에 몸이나 공구가 닿지 않게 합니다."],"videos":["9uPGNhl3GNA","6DwQq8z8lgY","zWXdUecy-e0"],"photo":"04-mccb-nameplate"},{"id":"ov-5","title":"분전반 명판·경고표지·회로 명칭표(부하 명칭) 확인","lead":"분전반 도어 안쪽의 회로 명칭표와 감전 경고표지는 정전·복전·차단기 조작 때 가장 먼저 보는 안내판입니다. 표지와 실제 부하·차단기 번호가 일치하지 않으면 남의 회로를 차단하거나 잘못된 차단기에 손이 가게 됩니다.","how":["도어 안쪽 회로 명칭표에서 차단기 번호·회로명·정격·부하(예: 2층 상담실 조명, CT실 콘센트)를 실제 차단기와 대조합니다.","감전 경고표지(위험·고전압), 관리 책임자·비상연락처 표기가 훼손 없이 붙어 있는지 확인합니다.","회로 변경·증설 후 표지가 갱신됐는지 확인합니다.","여러 분전반에 같은 회로명이 있지 않은지(예: 1호·2호 분전반) 확인합니다.","표지가 낡았거나 떨어졌으면 새 라벨로 교체할 목록을 만듭니다."],"normal":["회로 명칭표의 번호·부하명이 실제 차단기·부하와 일치합니다.","감전 경고표지와 비상연락처가 붙어 있고 읽을 수 있습니다.","예비 분기가 명확히 ‘예비’로 표기되어 있습니다."],"abnormal":[{"s":"표지와 실제 부하가 다름","a":"조작 시 오차단·감전 위험이 있으므로 도면·추적 조사로 확인 후 표지를 즉시 정비합니다."},{"s":"경고표지·비상연락처 없음","a":"감전·화재 시 대응이 늦어지므로 경고표지·연락처 스티커를 부착합니다."}],"safety":["표지 정비는 문을 연 상태에서 하는 작업이므로 절연장갑을 착용하고 활선부에 손이 닿지 않게 합니다.","표지를 바꿀 때는 실제 차단기·부하를 확인한 뒤 변경하며, 임의 추정으로 표기하지 않습니다."],"videos":["jScepckDZoc","lXVqY8B1JA4","KpVrns-A960"],"photo":"14-warning-label"},{"id":"ov-6","title":"분전반 설치 환경 — 조작 공간·여유율·방수방진·주위 온도","lead":"분전반 앞 조작 공간이 적치물로 막히면 비상시 차단기 조작이 늦어집니다. 주위 온도·습기·분진·부식성 가스와 외함 등급(IP)도 차단기 수명과 오동작에 영향을 줍니다.","how":["분전반 앞에 적치물·장애물이 없고, 문을 열어 조작할 공간이 확보되어 있는지 확인합니다.","분전반 주위 온도(권장 40℃ 이하, 제조사 기준)와 직사광선·열원 근접 여부를 확인합니다.","습기·누수·결로·분진·부식성 가스가 없는지, 옥외·습한 곳이면 방수방진형(IP) 외함인지 확인합니다.","분전반 상부에 누수·배관이 지나지 않는지, 통풍·환기가 되는지 확인합니다.","분전반 잠금장치가 관리되고 일반인이 임의로 열 수 없는지 확인합니다."],"normal":["분전반 앞 조작 공간이 비어 있고 접근이 자유롭습니다.","주위 온도가 제조사 허용 범위 안이고 누수·결로·부식성 가스가 없습니다.","외함 잠금장치가 정상이며 관계자 외에는 열 수 없습니다."],"abnormal":[{"s":"분전반 앞 적치물·협소한 공간","a":"비상시 조작 지연·감전 위험이 있으므로 즉시 적치물을 치우고 접근 공간을 확보합니다."},{"s":"천장 누수·결로·분진","a":"누수 원인 보수, 방수 덮개·외함 등급 상향, 청소 계획을 세웁니다."}],"safety":["분전반 앞에서 물걸레질·분사 청소를 하지 않습니다. 물이 들어가면 절연파괴·화재 위험이 있습니다.","분전반 주위에서 인화물질·종이상자·플라스틱을 쌓지 않습니다(화재 확산 위험)."],"videos":["z2eixU0Wjio","IVfKkKMQhD4","mtWaqzp0kl8"],"photo":"01-panel-overview"},{"id":"ov-7","title":"의료장소 분전반 — 의료 IT 계통·절연감시·누전차단기(KEC 242.10)","lead":"수술실·중환자실·응급실 등 의료장소(메디컬 그룹 1·2)의 분전반은 일반 분전반과 다르게 설계됩니다. 그룹 1은 TN 계통에 정격감도전류 30mA를 넘지 않는 누전차단기(A형·B형 등)를 추가하고, 그룹 2는 누전 시 전원 자동 차단(정전)을 피하기 위해 의료 IT 계통으로 공급하며 절연변환기·절연감시장치(IMD)로 절연 상태를 감시합니다.","how":["도면과 표지로 이 분전반이 일반 분전반인지, 의료장소(그룹 1·2) 분전반인지 확인합니다 — 수술실·중환자실·응급실·혈액투석실 등.","그룹 1 의료장소 분전반: TN 계통에 누전차단기(정격감도전류 30mA 이하, A형 또는 B형 등)가 설치되어 있고 월 1회 동작 시험을 하는지 확인합니다.","그룹 2(의료 IT 계통): 절연변환기·절연감시장치(IMD)의 상태 표시·경보 이력·접속 상태를 확인하고, 모니터링 값과 설정을 살펴봅니다.","의료 IT 계통 절연감시 경보가 울리면 ① 부서(수술실·중환자실)에 알리고 ② 부하 순차 분리·절연저항 측정으로 해당 회로를 찾아 조치합니다(자격자 지휘).","수술·검사·중환자 치료 중에는 임의로 차단기를 내리거나 ELB 테스트를 하지 않습니다 — 미리 부서와 협의하고 시간을 정합니다."],"normal":["그룹 1: 누전차단기 정격감도전류 30mA 이하·정격동작시간 0.03초 이하(A형·B형 등), 월 1회 시험 기록이 있습니다.","그룹 2(의료 IT): 절연감시장치 경보 없음, 절연저항 추세 정상, 절연변환기 과열·이상 소음이 없습니다.","의료장소 분전반·계통 구분·회로 명칭표가 도면과 일치합니다."],"abnormal":[{"s":"그룹 1에 일반용 누전차단기·감도 미달 ELB 설치","a":"의료장소 기준(30mA 이하, A형·B형 등)에 맞는 형식인지 확인하고 교체를 검토합니다."},{"s":"의료 IT 계통 절연감시 경보","a":"부서에 알리고 회로별 분리·절연저항 측정으로 원인 회로를 찾아 조치합니다. 경보를 끄고 방치하지 않습니다."}],"safety":["수술실·중환자실·응급실은 생명유지 기기가 연결되어 있습니다. 차단기 조작·ELB 시험·정전 작업 전에 반드시 해당 부서와 협의하고, 발전기·UPS 역송전 가능성도 확인합니다.","의료장소 분전반은 자격자·전기안전관리자 지휘 아래에서만 조작하며, 의료기기 제조사·부서 절차를 함께 확인합니다."],"videos":["FqTB-GffG54","WYP3Sdvqu88"]}]},{"id":"panel","no":"02","title":"분전반 외함·부스바·중성선·접지·배선","icon":"panel","tagline":"외함·도어·잠금, 도어 접지(본딩), 주간선·부스바 토크, 중성선(N) 바·접지(PE) 바, 단자대 압착, 청소·여유율, 경고표지·배선번호","desc":"차단기 자체보다 사고의 절반은 외함·접속부에서 생깁니다. 도어 접지선이 끊어지면 도어가 활선이 될 수 있고, 부스바·단자 볼트가 풀리면 접촉저항이 커져 탄 흔적과 화재로 이어집니다. 중성선(N)과 접지(PE)의 분리, 단자 압착 상태, 배선 정리와 표지를 차례로 점검합니다.","items":[{"id":"pn-1","title":"분전반 외함·도어·잠금·힌지 상태","lead":"외함의 손상·녹·변형, 도어 개폐와 잠금장치, 힌지·패킹 상태는 분전반을 안전하게 열고 닫기 위한 첫 번째 조건입니다. 도어가 들뜨거나 잠기지 않으면 먼지·습기·이물이 들어갑니다.","how":["외함에 손상·녹·변형·도장 벗겨짐이 없는지 확인합니다.","도어를 열고 닫아 힌지·잠금장치(쿼터턴·핸들·열쇠)가 정상 작동하는지 봅니다.","도어와 외함 사이 패킹·방진 스트립이 뜯기지 않았는지 확인합니다.","분전반 명판·번호·관리 책임자 표기가 붙어 있는지 확인합니다.","벽면 고정(앙카·브래킷)이 느슨하지 않은지 손으로 가볍게 확인합니다."],"normal":["외함·도어에 손상·녹·변형이 없고 잠금장치·힌지가 정상 작동합니다.","패킹·방진 스트립이 온전하고 도어가 헐겁지 않게 닫힙니다.","외함·도어·잠금장치에 녹·부식이 없습니다."],"abnormal":[{"s":"도어 잠금 불량·힌지 파손","a":"도어가 활선부에 닿거나 이물이 들어갈 수 있으므로 수리·교체를 요청합니다."},{"s":"외함 녹·부식·변형","a":"방수방진 성능 저하·접지 불량 위험이 있으므로 도장 보수·교체를 검토합니다."}],"safety":["도어를 열기 전에 손에 물기·땀이 없는지, 절연장갑을 착용했는지 확인합니다.","도어가 낙하·이탈하지 않도록 힌지 상태를 먼저 확인한 뒤 천천히 엽니다."],"videos":["PIkVa_oTLiA","frSg1_kX1mc","xZq1V6gLw1U"],"photo":"01-panel-overview"},{"id":"pn-2","title":"도어 접지(본딩)와 외함 접지 — 녹황 접지선·링단자·별와셔","lead":"분전반 도어 안쪽에는 외함과 도어를 전기적으로 잇는 도어 접지본딩 선(녹황색 연선)이 있어야 합니다. 이 선이 끊기거나 느슨하면 내부 배선이 도어와 닿을 때 도어가 감전 전위(활선)가 될 수 있습니다.","how":["도어 안쪽과 외함 사이에 녹황색 접지선(도어 본딩)이 연결되어 있는지 확인합니다.","양 끝 링단자 압착 상태와 별와셔·볼트 조임을 확인합니다(헐거움·부식·단선).","외함 접지단자(PE)에 보호도체가 확실히 접속되어 있는지 확인합니다.","접지도체에 손상·열화·단선이 없는지 확인합니다.","도어를 열고 닫을 때 접지선에 무리한 장력·꺾임이 가지 않는지 확인합니다."],"normal":["도어 접지본딩 선이 양 끝 단단히 결속되어 있고 단선·부식이 없습니다.","외함 접지단자에 보호도체가 확실히 연결되어 있습니다.","도어 개폐 시 접지선이 장력을 받거나 눌리지 않습니다."],"abnormal":[{"s":"도어 접지선 없음·단선","a":"도어가 활선이 될 수 있으므로 즉시 접지본딩 선을 시공합니다(녹황 연선·링단자·별와셔)."},{"s":"접지단자 풀림·부식","a":"접촉저항 증가로 감전·오작동 위험이 있으므로 정전 후 청소·조임을 실시합니다."}],"safety":["도어 접지선 점검은 외함이 활선 상태일 수 있으므로 절연장갑을 착용하고 활선부에 손이 닿지 않게 합니다.","접지선을 풀거나 조이는 작업은 해당 분전반을 정전·검전한 뒤 실시합니다."],"videos":["DuV_Wru-C8k","_poFSnrzXIA","wN-BPAcHNF8"],"photo":"08-door-bonding"},{"id":"pn-3","title":"주간선·부스바와 볼트 조임(토크) — 변색·발열·풀림","lead":"주차단기에서 분기 차단기로 전기를 나눠 주는 부스바(동바)와 볼트 접속부는 접촉저항이 커지면 바로 열이 납니다. 변색·탄 흔적·볼트 풀림·지지대 이완은 화재의 전형적인 전조입니다.","how":["부스바에 변색(갈색·검정)·탄 흔적·녹·산화가 없는지 확인합니다.","부스바 볼트에 토크 마크(페인트 표시)가 어긋나거나 풀린 흔적이 없는지 봅니다.","부스바 지지 애자·스탠드오프가 갈라지거나 느슨하지 않은지 확인합니다.","상 표시(R·S·T·N 또는 색상)와 이격 거리, 절연 튜브·커버가 온전한지 확인합니다.","정전 정비 시 규정 토크로 볼트를 조이고 반드시 토크 마크를 다시 칠합니다."],"normal":["부스바에 변색·탄 흔적이 없고 볼트 토크 마크가 정상 위치에 있습니다.","부스바 지지대가 견고하고 상 간 이격·절연 커버가 확보되어 있습니다.","부스바와 케이블 러그 접속부에 발열·부식이 없습니다."],"abnormal":[{"s":"부스바 변색·탄 흔적·볼트 풀림","a":"접촉저항 증가로 화재 직전 상태일 수 있으므로 즉시 부하를 분산·차단하고 정전 후 조임·교체를 실시합니다."},{"s":"지지 애자 균열·이완","a":"상 간 접촉·단락 위험이 있으므로 정전 후 교체·보강합니다."}],"safety":["부스바는 정전 후에도 잔류전하·역송전 가능성이 있으므로 검전·방전 후 절연공구로 작업합니다.","활선 상태에서 부스바를 만지지 않습니다. 열화상·육안 점검은 문 밖에서 실시합니다."],"videos":["d0__T1eLy20","WIEQx3mOS4U","rxihGsAARzQ"],"photo":"07-busbar"},{"id":"pn-4","title":"중성선(N) 바와 접지(PE) 바 — 분리·혼접 금지·1단자 1전선","lead":"분전반 하단의 중성선 바(N, 은색·파란 선)와 접지 바(PE, 녹황 선)는 반드시 분리되어 있어야 합니다. N과 PE를 한 바에 섞거나 1단자에 2선을 물리면 누전차단기 오동작·전류 분담 불량·감전 위험이 생깁니다.","how":["중성선 바(N)와 접지 바(PE)가 각각 따로 있고 서로 연결(본딩)되지 않았는지 확인합니다.","N 바에는 흰색·파란색 중성선만, PE 바에는 녹황색 보호도체만 결속되어 있는지 확인합니다.","1단자에 1전선(1선 1압착) 원칙을 지키는지, 볼트 조임·부식이 없는지 확인합니다.","N 바·PE 바의 표기와 접지 바의 외함·접지계통 연결을 확인합니다.","예비 단자·여분 구멍에 전선이 느슨하게 물려 있지 않은지 확인합니다."],"normal":["N 바와 PE 바가 완전히 분리되어 있고 보호도체만 PE 바에 연결되어 있습니다.","단자마다 1전선이 확실히 조여 있고 부식·변색이 없습니다.","N 바·PE 바 표기가 되어 있고 유지관리 기록이 있습니다."],"abnormal":[{"s":"N과 PE를 한 바에 결선","a":"누전차단기 오동작·감전 위험이 있으므로 전기안전관리자에게 보고하고 분리 시공을 의뢰합니다."},{"s":"1단자 2선 결선·느슨한 조임","a":"과열·접촉불량의 원인이므로 정전 후 단자를 추가·재압착합니다."}],"safety":["중성선(N)도 부하 불평형 시 전압이 걸립니다. 절연장갑 없이 만지지 않습니다.","N·PE 바 조임은 해당 분전반을 정전·검전한 뒤 절연공구로 실시합니다."],"videos":["_Gp_jcQTX0s","ecpZbibCX0Y","nmtSctKrfNI"],"photo":"09-n-pe-bar"},{"id":"pn-5","title":"단자대·압착 단자(Y러그)·배선 정리 — 피복 손상·이완","lead":"차단기 단자에 전선을 물리는 압착 단자(링형·Y형)와 피복 상태, 배선 정리는 과열과 합선을 막는 기본입니다. 피복이 벗겨지거나 압착이 헐거우면 접촉저항이 커져 단자 부분이 검게 탑니다.","how":["차단기 단자·단자대의 압착 단자(링·Y러그)가 눌려 헐거움이 없는지 확인합니다.","전선 피복이 차단기 단자 밖으로 벗겨져 나오거나(피복 벗김 과다) 갈라지지 않았는지 확인합니다.","열수축 튜브·절연 캡이 압착부를 덮고 있는지 확인합니다.","배선이 덕트·타이로 정돈되어 있고 문 개폐 시 눌리거나 끼지 않는지 확인합니다.","여분 전선 끝이 활선부에 닿지 않게 절연 처리되어 있는지 확인합니다."],"normal":["압착 단자가 확실히 압착되어 있고 피복 손상·절연 노출이 없습니다.","배선이 정돈되어 있고 도어 개폐 시 눌림·장력이 없습니다.","여분 전선·예비 선 끝이 절연 처리되어 있습니다."],"abnormal":[{"s":"압착 단자 헐거움·피복 갈라짐","a":"접촉저항 증가로 과열·합선 위험이 있으므로 정전 후 재압착·교체합니다."},{"s":"배선이 도어에 눌리거나 덕트 밖으로 흘러나옴","a":"도어 개폐 시 피복 손상·합선 위험이 있으므로 배선을 정리·고정합니다."}],"safety":["단자 조임 작업은 반드시 차단기 OFF·검전 확인 후 실시하고, 절연공구를 사용합니다.","나사·와셔 같은 금속 부품을 분전반 안에 떨어뜨리지 않도록 자석 트레이·천을 깔고 작업합니다."],"videos":["r26qGzoPsLM","l1dDVcGlyqY","YiUi3agtJ1k"],"photo":"10-terminal-lug"},{"id":"pn-6","title":"외함 내부 청소·이물·차단기 여유율","lead":"분전반 내부의 먼지·금속 분진·거미줄·이물은 절연을 해치고 통풍을 막습니다. 차단기와 배선이 빼곡히 채워진 분전반(점유율 과다)은 열이 빠지지 않아 수명이 짧아집니다.","how":["외함 내부에 먼지·금속 분진·이물·벌레 흔적이 없는지 확인합니다.","차단기·배선이 과도하게 빽빽하지 않은지(예비 공간·장착 여유) 확인합니다.","차단기 주위에 열을 막는 덮개·테이프·이물이 없는지 확인합니다.","청소는 정전·검전 후 건식(진공 청소기·부드러운 브러시·압축공기 저압)으로 실시합니다.","청소 후 차단기 주위에 남은 이물이 없는지 다시 확인합니다."],"normal":["외함 내부가 건조하고 먼지·이물이 없습니다.","차단기·배선 배열이 정돈되어 있고 통풍·여유 공간이 확보되어 있습니다.","청소 후 절연 저하·과열 흔적이 없습니다."],"abnormal":[{"s":"금속 분진·이물 다량","a":"합선·절연파괴 위험이 있으므로 정전 후 청소하고 유입 원인을 차단합니다."},{"s":"차단기 밀집·발열","a":"과열로 차단기 수명이 짧아지므로 부하 분산·분전반 증설을 검토합니다."}],"safety":["활선 상태에서 물·슬세제·금속 솔로 청소하지 않습니다(감전·합선 위험).","청소 전 차단기 OFF·검전·방전을 확인하고, 압축공기는 저압으로 멀리서 사용합니다."],"videos":["XOj4RgB-WQk","a4ImvFnQpQc","805AcRa4AVU"],"photo":"02-panel-interior"},{"id":"pn-7","title":"경고표지·회로 명칭표·배선 번호 최신화","lead":"분전반 도어의 감전 경고표지와 회로 명칭표, 전선·단자의 번호 표기는 조작자와 작업자를 지키는 표지판입니다. 증설·이설 후 표기가 낡으면 사고 시 오조작의 원인이 됩니다.","how":["감전 경고표지(위험·고전압)·관리 책임자·비상연락처 표기가 있는지 확인합니다.","회로 명칭표(차단기 번호·부하명·정격)가 실제와 일치하는지 확인합니다.","전선·단자에 배선 번호(회로 번호)가 붙어 있는지, 떨어지지 않았는지 확인합니다.","분전반 도면·결선도를 최신 상태로 보관·비치했는지 확인합니다.","표지가 손상됐으면 새 라벨로 교체하고 교체 이력을 남깁니다."],"normal":["경고표지·회로 명칭표·배선 번호가 모두 붙어 있고 실제와 일치합니다.","최신 도면·결선도가 분전반 또는 관리실에 보관되어 있습니다.","증설·이설 후 표지가 갱신되어 있습니다."],"abnormal":[{"s":"표지·번호 누락·불일치","a":"오조작·오차단 위험이 있으므로 도면·실측으로 확인해 표지를 정비합니다."},{"s":"도면 구버전","a":"회로 변경 이력을 반영해 도면을 갱신하고 담당자에게 보고합니다."}],"safety":["표지 부착은 문을 연 상태에서 하므로 절연장갑을 착용하고 활선부에 손이 닿지 않게 합니다.","배선 번호·회로명은 추정으로 적지 말고 도면·실측으로 확인한 값만 적습니다."],"videos":["KpVrns-A960","ghfWccM0BLk","9MPUcOJlib8"],"photo":"14-warning-label"}]},{"id":"breaker","no":"03","title":"차단기 본체 — MCCB·ELB·RCBO·MCB·전자식","icon":"breaker","tagline":"MCCB 본체·트립 표시, ELB 테스트 버튼, RCBO·MCB·DIN 레일, 정격·차단용량·트립특성, 전자식 차단기 설정, LOTO 잠금, 노후·증설 관리","desc":"차단기 본체는 ‘켜짐/꺼짐/트립’ 상태를 정확히 읽고, 내부·단자에 과열 흔적이 없는지 보며, 정격과 부하가 맞는지 확인하는 세 가지가 핵심입니다. ELB는 테스트 버튼으로 동작을 확인하고, 차단기마다 잠금장치(LOTO)를 걸 수 있는 구조인지도 확인합니다.","items":[{"id":"br-1","title":"MCCB(배선용차단기) 본체·손잡이·트립 표시","lead":"배선용차단기(MCCB)는 과부하·단락 시 자동으로 트립(개방)됩니다. 손잡이 위치(ON/OFF/TRIP)와 트립 표시창, 본체 변색·균열·탄 흔적, 단자 과열 여부를 확인합니다.","how":["손잡이가 ON(위)·OFF(아래)·TRIP(중간) 중 어디에 있는지, 트립 표시(적색 플래그 등)가 나와 있는지 확인합니다.","본체에 변색·균열·탄 흔적·녹아내림이 없는지 확인합니다.","단자부 전선 피복·압착부에 변색·과열 흔적이 없는지 확인합니다.","손잡이 조작감(뻑뻑함·헐거움)과 ON/OFF 표시가 선명한지 확인합니다.","트립된 차단기가 있으면 원인을 확인하기 전에 임의로 재투입하지 않습니다."],"normal":["손잡이가 ON 위치에 있고 트립 표시가 나와 있지 않습니다.","본체·단자에 변색·탄 흔적·균열이 없습니다.","조작감이 정상이고 ON/OFF 표시가 명확합니다."],"abnormal":[{"s":"본체 변색·탄 흔적·녹아내림","a":"차단기 내부 손상·과열 상태이므로 즉시 해당 회로를 차단하고 교체를 검토합니다."},{"s":"트립 표시가 나와 있음","a":"과부하·단락·누전 원인을 확인한 뒤 원인 조치 후 재투입합니다."}],"safety":["차단기 전면은 활선에 가깝습니다. 문을 열고 손으로 만지지 말고 눈으로 확인합니다.","트립된 차단기를 재투입할 때는 반드시 원인 확인 후, 주위 사람이 없는 상태에서 투입합니다."],"videos":["6neHpmXdIgA","US8lysXjB9U","kG4wSHSQgHs"],"photo":"15-breaker-trip","diagram":"breaker-trip-diagnosis"},{"id":"br-2","title":"ELB(누전차단기) 본체·테스트 버튼·표시창","lead":"누전차단기(ELB)는 누전(지락)을 감지해 차단하는 장치로, 테스트 버튼(T)을 누르면 실제 누전과 유사한 전류를 흘려 동작을 확인할 수 있습니다. 표시창(적색)이 뜨면 누전으로 트립된 상태입니다.","how":["ELB 몸체의 정격전류·정격감도전류(예 30mA)·동작시간(0.03초) 표기를 확인합니다.","테스트 버튼(T)이 있고 눌렀을 때 정상적으로 트립(손잡이 내려감·표시창 적색)하는지 확인합니다.","트립 후 손잡이를 복귀(리셋)하고 다시 ON으로 올려 정상 투입되는지 확인합니다.","본체·단자에 변색·탄 흔적·균열이 없는지 확인합니다.","ELB 부하측 중성선이 접지(PE)와 어디선가 연결되어 있지 않은지 확인합니다."],"normal":["테스트 버튼으로 정상 트립되고 리셋·재투입이 정상입니다.","표시창에 트립 표시가 없고 손잡이가 ON 위치에 있습니다.","본체·단자에 과열 흔적이 없고 표기가 읽힙니다."],"abnormal":[{"s":"테스트 버튼을 눌러도 안 떨어짐","a":"ELB 고장이므로 즉시 교체 대상 목록에 올리고 전기안전관리자에게 보고합니다."},{"s":"트립 표시창이 자주 뜸","a":"누전 원인을 찾아 조치해야 하므로 임의로 올리지 말고 절연저항·누설전류 측정으로 원인을 추적합니다."}],"safety":["테스트 버튼은 해당 회로를 실제로 차단하므로 컴퓨터·의료기기·생산설비가 정지해도 되는 시간에 누릅니다.","ELB 본체·단자는 활선이므로 문을 연 상태에서 손으로 만지거나 분해하지 않습니다."],"videos":["e2z2UQTh2S0","WYP3Sdvqu88","RM_s25iEK9M"],"photo":"05-elb"},{"id":"br-3","title":"RCBO·MCB(소형차단기)와 DIN 레일 결합 상태","lead":"소형차단기(RCBO·MCB)는 DIN 레일에 걸어 사용하는 분기 차단기입니다. 레일 결합이 느슨하거나 다른 제조사·정격을 섞어 쓰면 접촉불량·오작동이 생깁니다.","how":["RCBO·MCB가 DIN 레일에 단단히 결합되어 있고 좌우로 흔들리지 않는지 확인합니다.","RCBO에는 누전 표시·테스트 버튼이, MCB에는 정격전류·커브(B·C·D) 표기가 있는지 확인합니다.","차단기 극수(1P·2P·3P·4P·1P+N)가 회로와 맞는지 확인합니다.","상·하단 결선에 전선이 확실히 물려 있고 피복 손상이 없는지 확인합니다.","예비 분기·빈 슬롯에 커버(블랭크)가 끼워져 있는지 확인합니다."],"normal":["소형차단기가 레일에 단단히 결합되어 있고 흔들림이 없습니다.","정격·커브 표기가 읽히고 회로 보호에 맞게 선정되어 있습니다.","빈 슬롯에 블랭크 커버가 설치되어 있습니다."],"abnormal":[{"s":"차단기 흔들림·레일 결합 불량","a":"접촉불량·오작동의 원인이므로 정전 후 레일·차단기를 점검·교체합니다."},{"s":"빈 슬롯 노출(블랭크 없음)","a":"이물·손가락 접촉 위험이 있으므로 절연 블랭크 커버를 설치합니다."}],"safety":["소형차단기를 빼거나 끼우는 작업은 반드시 분전반 정전·검전 후 실시합니다.","차단기 상·하단 단자는 활선이므로 절연공구 없이 만지지 않습니다."],"videos":["5YZp3v1ISy8","vFj3vGIjzzM","uMfPGEljs2o"],"photo":"06-rcbo-mcb"},{"id":"br-4","title":"차단기 정격·극수·차단용량·트립특성 적정성 확인","lead":"차단기 정격전류(AT)는 부하 전류보다 크고 전선 허용전류보다 작아야 하며, 정격차단용량(kA)은 설치 지점의 단락전류보다 커야 합니다. 트립 특성(MCB B·C·D 커브, MCCB 전자식 설정)도 부하 성격에 맞아야 합니다.","how":["부하 전류(정격·실측)와 차단기 AT(정격전류), 전선 허용전류를 비교합니다(AT ≤ 전선 허용전류).","정격차단용량(kA)이 배전반·수전설비의 예상 단락전류 이상인지 확인합니다.","MCB는 부하 성격에 따라 B(3~5In)·C(5~10In)·D(10~20In) 커브가 적절한지 확인합니다.","MCCB 특성(열동전자식·전자식)과 부하(전동기 기동 전류 등)에 맞는지 확인합니다.","상위 차단기·간선 보호와 보호협조(선택 차단)가 이루어지는지 검토합니다."],"normal":["차단기 정격전류가 부하 전류와 전선 허용전류 사이에서 적정하게 선정되어 있습니다.","차단용량(kA)이 예상 단락전류 이상입니다.","부하 성격에 맞는 트립 특성이 적용되어 있습니다."],"abnormal":[{"s":"차단기 정격전류 > 전선 허용전류","a":"과부하 시 전선이 보호되지 않아 과열·화재 위험이 있으므로 차단기 정격을 낮추거나 전선을 굵게 교체합니다."},{"s":"차단용량 부족","a":"단락 시 차단기가 파열될 위험이 있으므로 차단기 교체·단락전류 검토를 의뢰합니다."}],"safety":["정격·차단용량 검토는 설계·시공 자료와 실측으로 확인하며, 추정만으로 차단기를 바꾸지 않습니다.","차단기 교체·증설은 전기안전관리자 지휘 아래 정전·검전 후 실시합니다."],"videos":["fhehRZHsqXk","uGxuBzPAwxE","byl3fMECvMY"],"photo":"04-mccb-nameplate"},{"id":"br-5","title":"전자식 차단기(전자 트립 유닛·ELR) 설정과 실제 부하","lead":"대용량 MCCB·ACB는 전자식 트립 유닛(OCR·ELR)으로 동작 전류·시간을 설정합니다. 설정값이 실제 부하 전류·전선 허용전류와 맞지 않으면 과다 트립 또는 보호 실패가 생기고, 임의로 바꾸면 안 됩니다.","how":["전자식 트립 유닛의 장한시(LT)·단한시(ST)·순시(INST)·지락(ELR/G) 설정값을 기록합니다.","설정값이 부하 전류·전선 허용전류·상위 차단기와 보호협조를 이루는지 설계도서와 대조합니다.","설정 스위치·다이얼에 봉인·표시가 있고 임의 변경 흔적이 없는지 확인합니다.","트립 이력·표시(LED·플래그)와 최근 부하 변동(증설·기동)을 확인합니다.","확인 결과를 점검일지에 기록합니다(설정값 변경은 설계·담당자 승인 후)."],"normal":["설정값이 설계도서·보호협조와 일치하고 봉인·표시가 유지되어 있습니다.","트립 표시·이력이 없고 부하 전류가 설정 범위 안에 있습니다.","설정값이 점검일지에 기록되어 있습니다."],"abnormal":[{"s":"설정값이 설계와 다름·변경 흔적","a":"보호 실패·과다 트립으로 이어지므로 담당자에게 보고하고 설계 기준으로 복구합니다."},{"s":"부하 증설 후 트립 반복","a":"부하·전선·차단기 설정을 다시 검토하고 증설 계획에 맞게 조정합니다."}],"safety":["트립 유닛 설정 변경은 반드시 담당자 승인과 정전 후 실시합니다.","전자식 차단기 내부에도 활선부가 있으므로 커버를 열지 말고 표시창·표기만 확인합니다."],"videos":["jOKOQjizxDA","Rl19K22xo1w","9Q3R9PKya98"],"photo":"03-main-mccb"},{"id":"br-6","title":"차단기 조작·인터록·잠금장치(LOTO) — 부하 차단 후 투입","lead":"차단기 조작은 순서가 생명입니다. 투입 전 부하 차단 상태를 확인하고, 정전 작업 시에는 차단기에 잠금장치(패드락)와 꼬리표를 걸어 재투입을 막습니다. 인터록을 무력화하면 대형 사고로 이어집니다.","how":["차단기 조작 전 어떤 부하가 걸려 있는지, 정전 범위·영향을 확인합니다.","투입 시에는 큰 부하(전동기·에어컨 등)를 끄고 메인 → 분기 순으로 차단, 복전 시 분기 → 메인 순서를 따릅니다.","정전 작업 시 차단기에 LOTO(잠금장치·꼬리표)를 부착하고 열쇠는 작업자 본인이 보관합니다.","인터록(기계적·전기적)이 임의로 해제·우회되어 있지 않은지 확인합니다.","차단기 조작 후 ON/OFF 상태와 부하 전압·전류를 확인합니다."],"normal":["차단기 조작 순서가 사업장 절차서·안전관리규정에 맞게 이뤄집니다.","정전 작업 시 잠금장치·꼬리표가 부착되고 인터록이 정상 작동합니다.","조작 후 지시 상태가 명확하고 부하 전압·전류가 정상입니다."],"abnormal":[{"s":"인터록 무력화·잠금장치 임의 해제","a":"감전·설비 손상 위험이 있으므로 즉시 작업을 멈추고 담당자에게 보고합니다."},{"s":"투입 시 큰 부하가 걸린 상태","a":"돌입전류·아크 위험이 있으므로 부하를 내린 후 투입합니다."}],"safety":["차단기 투입 전 모든 작업자 철수·공구 회수·접지 해제를 확인합니다.","차단기 투입 시 가능하면 얼굴·몸을 차단기 정면에서 벗어나 옆으로 두고 조작합니다."],"videos":["we3wBpbBt8c","8RA13oKi2nI","E99bi3xIIYk"],"photo":"03-main-mccb"},{"id":"br-7","title":"노후·예비 차단기·임의 증설 관리 — 20A를 30A로 바꾸면?","lead":"차단기는 소모품입니다. 동작 횟수·사용 연수·과열 이력이 있으면 열화되어 정상 전류에서도 트립되거나 반대로 동작하지 않을 수 있습니다. 트립이 반복된다고 차단기 용량만 키우면 전선이 보호되지 않아 화재로 이어집니다.","how":["차단기 제작년월·설치 연수·동작 이력을 확인하고 제조사 권장 수명(예 10~15년, 동작 횟수)을 참고합니다.","같은 정격에서 트립이 반복되는 차단기가 열화인지, 부하·전선 문제인지 구분합니다.","임의로 큰 정격(20A→30A)으로 바꾼 차단기가 없는지, 전선 굵기와 맞는지 확인합니다.","예비 차단기(ELB·MCCB·MCB)와 퓨즈를 상비하고 정격·제조사를 기록합니다.","노후 차단기 교체 계획과 예산을 수립합니다."],"normal":["차단기 사용 연수가 제조사 권장 수명 이내이고 동작에 이상이 없습니다.","모든 차단기 정격이 전선·부하에 맞고 임의 증설·정격 변경이 없습니다.","예비 차단기가 같은 정격·제조사로 상비되어 있습니다."],"abnormal":[{"s":"트립 반복을 차단기 용량 증대로 해결","a":"전선 과열·화재로 이어지므로 즉시 원래 정격으로 되돌리고 원인을 조사합니다."},{"s":"노후 차단기 다수","a":"오동작·보호 실패 위험이 있으므로 연차 교체 계획을 세웁니다."}],"safety":["차단기 교체는 반드시 정전·검전 후 실시하며, 활선 상태에서 교체하지 않습니다.","교체 시 원래 정격·극수·차단용량·종류(ELB/RCBO)를 확인해 같은 규격으로 설치합니다."],"videos":["IGyOkCBlZ3s","8agMOcmC8GI","EtPy0gF-goA"],"photo":"16-overheat-damage"}]},{"id":"measure","no":"04","title":"누전·절연·접지·열화상 측정","icon":"gauge","tagline":"누설전류 클램프계, 절연저항(메거)·접지저항, ELB 동작 시험, 전압·전류·불평형, 열화상 점검","desc":"눈으로 보는 점검에 더해 수치로 확인하는 단계입니다. 누설전류 클램프계로 새는 전류를 찾고, 절연저항계(메거)로 절연 상태를, 접지저항계로 접지 성능을, 열화상 카메라로 보이지 않는 과열을 찾습니다. 측정값은 절대값보다 이전 회차와의 추세·상 간 비교가 중요합니다.","items":[{"id":"ms-1","title":"누설전류 클램프계 측정 — 분기별·합성 누설전류","lead":"누설전류계(리크 클램프미터)는 도체를 한꺼번에 감싸 들어간 전류와 돌아온 전류의 차이(누설전류)를 측정합니다. 정전 없이 활선 상태에서 누전지점과 절연 열화를 찾는 대표적인 방법입니다.","how":["누설전류계의 영점(제로)·필터(주파수 선택)를 확인하고 도체를 한 가닥만 감싸지 않도록 합니다.","분전반 총 누설전류는 주차단기 부하측의 상·중성선을 모두 감싸(합성) 측정합니다.","누전 의심 분기는 분기 차단기 부하측의 상·중성선을 함께 감싸 측정하고 값을 기록합니다.","측정값을 이전 회차·다른 분기와 비교하고, 큰 분기는 부하를 하나씩 끄며 원인을 좁힙니다.","저항성 누설전류계·누전경보기가 있으면 함께 기록합니다."],"normal":["총 누설전류가 이전 측정값과 큰 차이가 없고, 전선로 기준(최대공급전류의 1/2,000 — 전기설비기술기준 제27조③)을 참고해 판단합니다.","분기별 누설전류가 ELB 정격감도전류(예 30mA)의 절반(15mA) 미만입니다.","저항성 누설전류가 작고 상 간 편차가 크지 않습니다."],"abnormal":[{"s":"분기 누설전류가 15mA 이상·증가 추세","a":"절연 열화·습기·누전 가능성이 있으므로 절연저항 측정으로 원인 회로·기기를 추적합니다."},{"s":"총 누설전류가 계속 증가","a":"전체 절연 상태가 나빠지는 추세이므로 부하 점검·메거 측정 계획을 세웁니다."}],"safety":["누설전류계는 활선 측정 기기입니다. 절연장갑을 착용하고 클램프 조(Jaw)를 도체에 대고 깊숙이 손을 넣지 않습니다.","분전반 내부에서 측정 시 활선부와 거리를 두고, 측정기 리드선이 다른 단자에 닿지 않게 합니다."],"videos":["OvRC2rHiDQ8","afsrTUDGbZ0","uSBNqIHOnMg"],"photo":"11-leakage-clamp"},{"id":"ms-2","title":"절연저항 측정(메거) — 차단기 OFF·부하 분리·SPD 분리","lead":"절연저항계(메거)는 전원을 차단한 회로에 직류 시험전압(500V 등)을 걸어 전선·기기 절연의 건전성을 MΩ으로 측정합니다. 측정 전 차단기 OFF·부하 분리·방전이 반드시 필요합니다.","how":["해당 회로를 차단기 OFF로 열고, 부하(기기·콘센트에 꽂힌 기기)를 분리하거나 분리할 수 없는 기기는 접속 전에 측정합니다.","SPD(서지보호기)·전자기기는 측정 시 손상될 수 있으므로 분리합니다(불가하면 250V로 낮춰 측정).","시험전압(500V 이하 회로 DC 500V, 500V 초과 DC 1,000V, SELV/PELV DC 250V)을 확인하고 측정합니다.","전선 상호간(L-N)과 전로-대지간(L-E)을 각각 측정해 값을 기록합니다.","측정 후 메거에 남은 전하를 방전하고 리드를 분리합니다."],"normal":["SELV·PELV 0.5MΩ 이상, FELV·500V 이하 1.0MΩ 이상, 500V 초과 1.0MΩ 이상입니다.","이전 회차 측정값과 비교해 급격한 저하가 없습니다.","저압전선로(옥내 포함)의 누설전류가 최대공급전류의 1/2,000을 넘지 않습니다 — 분기회로 건전성 판정은 절연저항 기준을 우선합니다."],"abnormal":[{"s":"절연저항 기준값 미달","a":"절연 열화·습기·피복 손상이므로 해당 회로·기기를 찾아 분리 보수·교체합니다."},{"s":"측정값이 이전보다 크게 낮아짐","a":"장마·결로·누수·기기 고장 가능성이 있으므로 원인을 추적합니다."}],"safety":["메거 측정 전 반드시 전원 차단·검전·방전을 확인하고, 살아 있는 회로에 메거를 연결하지 않습니다.","측정 중에는 리드선·회로를 만지지 않고, 측정 후 남은 전하를 방전합니다."],"videos":["d8riAH9IK4s","L1EzqUXAVUE","ZgzeabPIx48"],"photo":"12-insulation-tester"},{"id":"ms-3","title":"접지저항 측정과 등전위 본딩·보호도체 연속성 확인","lead":"접지저항은 고장 시 외함에 걸리는 전압을 낮추고 차단기를 확실히 동작시키는 기준입니다. 접지저항계로 대지 저항을 측정하고, 외함·도어·전선관의 보호도체 연속성과 등전위 본딩 상태를 확인합니다.","how":["접지저항계(3단자·클램프식)와 보조 접지극(E·P·C) 또는 클램프를 사용해 접지극 저항을 측정합니다.","접지단자함·외함 접지단자에서 측정값을 기록하고 이전 회차와 비교합니다.","외함–도어–전선관 사이 보호도체 연속성(저항 수 mΩ~Ω 수준)을 확인합니다.","TT 계통이면 RA×IΔn ≤ 50V(KEC 211.2.6)를 주 기준으로 확인합니다 — 접지극 100Ω 이하(구 판단기준 값)는 사용하지 않습니다.","측정 결과를 접지 계통도·점검일지에 기록합니다."],"normal":["접지저항이 설계·KEC 142 기준 이내이고 이전 측정값과 큰 차이가 없습니다.","보호도체 연속성(외함·도어·전선관)이 확보되어 있고 본딩이 견고합니다.","접지단자·본딩 접속부에 부식·이완이 없습니다."],"abnormal":[{"s":"접지저항 상승·기준 초과","a":"접지극 부식·탈락·토양 건조 등으로 접지 저하 시 감전 위험이 커지므로 보조 접지극·본딩 보강을 검토합니다."},{"s":"보호도체 단선·이완","a":"외함 전위 상승 위험이 있으므로 즉시 복구합니다."}],"safety":["접지저항 측정은 보조 접지극을 박을 때 지하 매설물(관로·케이블) 접촉에 주의합니다.","접지단자·본딩 조임은 정전·검전 후 실시하고, 활선 상태에서 접지선을 분리하지 않습니다."],"videos":["btYlGDfXTio","goL8XHZJjPo","FSgDHmaJpkY"],"photo":"09-n-pe-bar"},{"id":"ms-4","title":"ELB 동작 시험 — 테스트 버튼과 감도·동작시간 확인","lead":"누전차단기는 시설 후에도 동작 성능이 유지되어야 합니다. 테스트 버튼으로 월 1회 이상 동작을 확인하고, 정밀 점검 시에는 누전차단기 시험기(RCD 테스터)로 감도전류·동작시간을 측정합니다.","how":["테스트 버튼(T)을 눌러 차단기가 즉시 트립되는지 확인하고, 리셋 후 ON으로 복귀합니다.","RCD 테스터로 정격감도전류(예 30mA)에서 동작하는지, 동작시간이 0.03초 이내인지 측정합니다.","트립 표시창·손잡이 상태가 정상인지 확인하고 시험 결과를 기록합니다.","시험 후 부하에 문제가 없는지(재투입 후 전압·전류) 확인합니다.","테스트 시험도 정기 점검표(월간)에 포함해 이력을 남깁니다."],"normal":["테스트 버튼으로 정상 트립되고 동작시간이 0.03초 이내입니다.","정격감도전류(30mA 이하)에서 동작합니다.","시험 후 리셋·재투입이 정상입니다."],"abnormal":[{"s":"테스트 버튼 무동작","a":"ELB 내부 고장이므로 즉시 교체하고 해당 회로를 안전 조치합니다."},{"s":"동작시간 지연·감도 이상","a":"감전 보호 성능이 떨어진 상태이므로 교체·제조사 점검을 의뢰합니다."}],"safety":["ELB 시험은 해당 회로를 실제로 차단하므로 영향 설비(의료·서버·생산설비)를 확인한 뒤 실시합니다.","시험은 분전반 앞에서 실시하고 활선부에 손이 닿지 않게 합니다."],"videos":["twA7U86ekiU","il7mv7AmGDo","67ZFaVvoKTg"],"photo":"05-elb"},{"id":"ms-5","title":"전압·전류·불평형 측정 — 상별 전류와 중성선 전류","lead":"각 상의 전압·전류와 불평형은 차단기 트립·과열·중성선 과전류의 흔한 원인입니다. 계기(전압계·전류계) 지시값과 클램프미터 측정값을 비교해 상 간 편차를 확인합니다.","how":["계기(전압계·전류계·전력계) 지시값과 클램프미터 측정값을 읽어 기록합니다.","상별(R·S·T) 전류와 중성선(N) 전류를 측정해 불평형 정도를 계산합니다(최대−최소 ÷ 평균 × 100).","선간전압·대지전압을 측정해 정격(예 220/380V)과 허용 범위 안인지 확인합니다.","부하 변동(점심·야간·기동 시)이 큰 회로를 파악합니다.","부하 배분이 한 상에 쏠려 있으면 분기 회로를 재배치할 계획을 세웁니다."],"normal":["상 전압·선간전압이 정격 대비 허용 범위 안입니다(예 220V/380V ±).","상 불평형률이 3% 이내이고 중성선 전류가 작습니다.","차단기 정격전류 대비 부하 전류가 여유 있게(예 80% 이하) 유지됩니다."],"abnormal":[{"s":"상 불평형 3% 초과·중성선 전류 큼","a":"과열·트립·기기 고장의 원인이므로 분기 부하를 상 간에 재배분합니다."},{"s":"부하 전류가 차단기 정격에 근접","a":"과부하 트립 위험이므로 부하 분산·증설을 검토합니다."}],"safety":["전압·전류 측정은 활선 작업입니다. 절연장갑·절연공구를 사용하고 2인 1조로 실시합니다.","클램프미터·리드선이 다른 활선부에 닿지 않게 주의하고, 측정기 등급(CAT)을 확인합니다."],"videos":["4b02g82viHY","3uyaHuDDwkc","OBtTeS4W0i4"],"photo":"02-panel-interior"},{"id":"ms-6","title":"열화상 점검(단자·차단기·부스바) — 3상 비교법·온도패턴법","lead":"열화상 카메라는 눈에 보이지 않는 접촉부 과열을 찾아냅니다. 전기안전관리 직무고시 별지 제7호 서식에 따라 3상 비교법(온도차 5℃ 이하 정상, 5℃ 초과 10℃ 미만 요주의, 10℃ 이상 이상)과 온도패턴법으로 판정합니다.","how":["부하가 걸린 상태에서 분전반·차단기·부스바·단자를 촬영합니다(문을 연 경우 안전거리 유지).","같은 부위의 3상(또는 상·중성선) 온도를 측정해 최고·최저 차이(ΔT)를 계산합니다.","온도패턴법 기준(예 MCCB 단자 60℃ 이상, 케이블 IV 60℃·HIV 75℃·CV 90℃ 이상)과 비교합니다.","과열 부위는 실화상·열화상 사진과 온도를 기록합니다.","ΔT 10℃ 이상·절대온도 초과 부위는 부하를 줄이고 정전 후 조임·교체 조치를 합니다."],"normal":["3상 온도차 5℃ 이하이고 절대온도가 기준 이하입니다.","차단기·부스바·단자에 국부적 과열(빨간 점)이 없습니다.","이전 열화상 결과와 비교해 새로 뜨거워진 부위가 없습니다."],"abnormal":[{"s":"온도차 10℃ 이상·절대온도 초과","a":"접촉 불량·과부하·단자 풀림이므로 즉시 조치 계획을 세우고 재촬영으로 확인합니다."},{"s":"한 상만 뜨거움","a":"부하 불평형 또는 해당 상 단자 문제이므로 단자 조임·부하 배분을 확인합니다."}],"safety":["열화상 카메라는 절연·비접촉으로 촬영하되 문을 열 때는 절연장갑·안면 보호구를 갖추고 안전거리를 지킵니다.","반사(유리·금속 광택)와 낮은 방사율(에미율)은 온도 오차를 만들므로 보정·각도를 고려합니다."],"videos":["Izh60PB9W4k","zppB5QcF33w","v5cNHh2kdRc"],"photo":"13-thermography"}]},{"id":"safety","no":"05","title":"안전 — 정전·복전·LOTO·활선","icon":"shield","tagline":"정전 작업 순서(산안규칙 제319조), 복전 순서, 활선 근접·절연보호구, 감전·아크 예방, 정전 계획·사전 통보, 화재 대응","desc":"분전반 작업은 정전 작업이 원칙입니다. 산업안전보건기준에 관한 규칙 제319조의 6단계(전원 확인 → 차단·단로기 개방 → 잠금장치·꼬리표 → 잔류전하 방전 → 검전 → 단락접지)와 복전 4단계를 순서대로 지키고, 활선 근접 작업 시에는 접근한계거리와 절연보호구를 지킵니다.","items":[{"id":"sf-1","title":"정전 작업 순서 — 산업안전보건기준에 관한 규칙 제319조 6단계","lead":"정전 작업은 ① 모든 전원을 도면·배선도로 확인 ② 전원 차단 후 단로기 개방·확인 ③ 잠금장치·꼬리표(LOTO) 부착 ④ 잔류전하 방전 ⑤ 검전기로 검전 ⑥ 필요 시 단락접지 순서로 진행합니다.","how":["① 관련 도면·배선도로 작업 대상에 공급되는 모든 전원(상용·예비·UPS·발전기·역송전)을 확인합니다.","② 차단기·단로기를 열고 개방 상태를 확인합니다(저압 분기 차단기 → 메인 순으로 차단).","③ 차단장치·단로기에 잠금장치(LOTO)와 꼬리표를 부착하고 열쇠는 작업자가 보관합니다.","④ 축전기·콘덴서·인버터 등 잔류전하가 있는 곳은 완전히 방전합니다.","⑤ 검전기를 사용 전후로 정상 작동 확인한 뒤 작업 대상의 무전압을 확인합니다.","⑥ 다른 충전부 접촉·유도·역송전 우려가 있으면 충분한 용량의 단락접지기구로 접지합니다."],"normal":["작업계획·정전 범위·감시자가 정해져 있고 작업허가(PTW)가 발행되었습니다.","6단계가 순서대로 이행되고 각 단계가 확인·기록되었습니다.","검전기·절연공구·보호구가 점검 상태이고 사용 전후 시험되었습니다."],"abnormal":[{"s":"검전 없이 접촉","a":"작업을 즉시 중지하고 검전기로 무전압을 확인한 뒤 진행합니다."},{"s":"표지·잠금장치 없이 차단","a":"다른 사람이 재투입할 수 있으므로 작업을 멈추고 LOTO를 실시합니다."}],"safety":["전원 차단은 ‘스위치를 내렸다’는 기억이 아니라 검전기로 무전압을 확인하는 것이 증명입니다.","잠금장치·꼬리표는 설치한 작업자 본인이 설치·철거합니다. 다른 사람이 대신 철거하지 않습니다."],"videos":["R4u30wISJzQ","V4yxw6UM-iY","kTfmEtv6Qpo"],"photo":"03-main-mccb","diagram":"shutdown-restore-sequence"},{"id":"sf-2","title":"복전 순서와 작업자 철수 확인 — 산안규칙 제319조 제3항","lead":"복전 전에는 ① 작업기구·단락접지기구 제거와 안전 통전 확인 ② 모든 작업자 철수 확인 ③ 잠금장치·꼬리표는 설치 근로자가 직접 철거 ④ 이상 유무 확인 후 전원 투입의 순서를 지킵니다.","how":["작업기구·공구·단락접지기구를 모두 제거하고 전기기기등이 안전하게 통전될 수 있는지 확인합니다.","모든 작업자가 작업이 완료된 전기기기에서 떨어져 있는지 인원 점검합니다.","잠금장치와 꼬리표는 설치한 근로자가 직접 철거합니다.","복전은 분기 차단기 → 주차단기(메인) 순으로 투입하고, 큰 부하(전동기 등)는 내린 상태에서 투입합니다.","투입 후 전압·전류·설비 동작·이상음 유무를 확인합니다."],"normal":["작업자 철수·공구 회수·접지 해제가 확인되었습니다.","복전 순서가 사업장 절차서와 일치하고 투입 후 전압·전류가 정상입니다.","복전 이력이 점검일지에 기록되어 있습니다."],"abnormal":[{"s":"작업자 확인 없이 투입","a":"감전 사망 사고의 전형적인 원인이므로 즉시 투입을 중지하고 인원·공구를 확인합니다."},{"s":"투입 직후 트립·이상음","a":"다시 투입하지 말고 원인을 확인한 뒤 조치합니다."}],"safety":["복전 전에는 반드시 큰 소리로 ‘투입합니다’라고 알리고 주변을 확인합니다.","투입 시에는 차단기 정면에 서지 말고 가능하면 몸을 옆으로 두고 조작합니다(아크 화상 예방)."],"videos":["G1y0asHHopA","ul_VQxdYrQc","XSAEV8-LLCQ"],"photo":"03-main-mccb"},{"id":"sf-3","title":"활선 근접 작업·절연보호구 — 접근한계거리와 2인 1조","lead":"정전이 어려운 경우에도 활선부에 접근할 때는 접근한계거리와 절연보호구 규칙을 지켜야 합니다. 저압이라도 절연장갑·절연매트·절연공구가 없으면 감전·아크 화상 위험이 큽니다.","how":["작업 전 활선부와의 거리와 접근한계거리(예: 22.9kV 90cm — 유자격자 기준)를 확인합니다.","절연장갑(사용 전 공기 시험)·절연매트·절연공구·안면 보호구를 착용합니다.","1인 작업을 피하고 2인 1조(작업자·감시자)로 실시합니다.","활선부 노출을 줄이기 위해 절연 커버·절연 테이프·절연 장갑을 사용합니다.","작업 후 보호구 손상·오염 여부를 확인하고 보관합니다."],"normal":["절연보호구가 정상이고 작업자·감시자 2인 1조가 이루어졌습니다.","활선부와의 거리가 접근한계거리 밖이고 절연 커버가 설치되어 있습니다.","작업 전 위험요인·작업순서 briefing(TBM)이 실시되었습니다."],"abnormal":[{"s":"맨손·1인 활선 작업","a":"즉시 작업을 중지하고 절연보호구·감시자를 갖춥니다."},{"s":"절연장갑 손상·사용 기한 경과","a":"교체 전까지 사용하지 않습니다(정기 절연내력 시험 확인)."}],"safety":["절연장갑은 사용 전 공기를 넣어 핀홀·손상이 없는지 반드시 확인합니다.","활선 작업 중에는 금속 시계·반지·목걸이를 제거하고 헐렁한 옷을 삼갑니다."],"videos":["ZKRpkysimyc","EnPx_EK8lYQ","_CMoq8A4fKE"],"photo":"02-panel-interior"},{"id":"sf-4","title":"감전·아크 플래시 예방 — 차단기 투입 자세와 검전기 사용","lead":"저압 분전반 사고의 대부분은 단락·아크와 감전입니다. 차단기를 투입할 때 몸을 정면에 두지 않고, 작업 전 검전기로 무전압을 확인하며, 금속 공구·물기·땀을 통제합니다.","how":["차단기 투입 시 얼굴·가슴을 차단기 정면에서 옆으로 돌리고 한 손으로 조작합니다.","전압이 있는지 확인할 때는 검전기(비접촉·접촉식)로 확인하고 사용 전후 정상 작동을 시험합니다.","분전반 주위에 물·습기·금속 분진이 없는지 확인합니다.","절연공구·절연장갑·절연매트를 사용하고 공구에 절연 테이프를 감습니다.","감전 사고 시 즉시 전원을 차단하고 119에 신고·심폐소생술을 실시합니다."],"normal":["검전기 사용 전후 시험과 투입 자세·보호구가 지켜지고 있습니다.","분전반 주위에 물기·금속 분진이 없습니다.","차단기·분전반에 아크·탄 흔적이 없습니다."],"abnormal":[{"s":"차단기 투입 시 큰 불꽃·폭음","a":"차단기 내부 손상·단락 상태이므로 재투입하지 말고 정전 후 점검·교체합니다."},{"s":"외함에서 찌릿함·검전반응","a":"접지 불량·누전이므로 접근을 금지하고 전원 차단 후 점검합니다."}],"safety":["감전된 사람을 맨손으로 만지지 않습니다. 전원을 차단하거나 절연물로 분리한 뒤 구조합니다.","물기가 있는 손으로 분전반·차단기를 만지지 않습니다."],"videos":["t6KUHSM1Gi0","7579m5EAY4g","M3lN6c_ZCso"],"photo":"02-panel-interior"},{"id":"sf-5","title":"정전 계획·사전 통보·비상전원(생명유지장치·서버·냉장)","lead":"분전반 정전은 건물 전체에 파급됩니다. 계획정전은 작업 범위·시간·영향 부하를 정하고 사전에 통보하며, 생명유지장치·서버·냉장·보안 설비는 대체 전원을 준비합니다.","how":["정전 범위(차단기·분전반·층·구역)와 소요 시간을 정하고 표준작업절차서(MOP)를 작성합니다.","영향 받는 부하(생명유지장치·의료기기·서버·냉장·보안·엘리베이터)를 목록으로 정리합니다.","사전에 사용자·부서에 정전 시간을 통보하고, 비상전원(발전기·UPS·이동식 전원)을 준비합니다.","정전 순서: 부하측 분기 차단기 → 메인 차단기 순으로 차단하고, 복전 시에는 반대 순서로 투입합니다.","정전·복전 후 주요 설비 동작 상태를 확인하고 기록합니다."],"normal":["정전 계획서·절차서(MOP)가 있고 사전 통보가 완료되었습니다.","영향 부하 목록과 비상전원 준비가 확인되었습니다.","정전·복전 순서가 절차서대로 이행되고 기록되었습니다."],"abnormal":[{"s":"사전 통보 없는 정전","a":"의료·생산 설비 사고로 이어지므로 작업을 멈추고 통보·협의를 거칩니다."},{"s":"비상전원 미확인","a":"생명유지장치 등 중요한 부하부터 비상전원을 확인합니다."}],"safety":["생명유지장치 등 전원 차단이 사고 위험을 높이는 설비는 차단 예외 대상인지 먼저 확인합니다(산안규칙 제319조 제1항 단서).","정전 중 분전반에 작업 표지(‘작업 중 통전 금지’)를 걸어 오투입을 막습니다."],"videos":["KO0HgwUYj5Y","lTeMgskLaZk","j_NoHBKh3Ic"],"photo":"14-warning-label"},{"id":"sf-6","title":"분전반 화재·연기·아크 발생 시 대응 — 전원 차단·119·재투입 금지","lead":"분전반에서 연기·탄 냄새·스파크가 보이면 먼저 사람을 대피시키고, 안전하게 전원을 차단한 뒤 119에 신고합니다. 물을 뿌리거나 전원을 다시 넣는 것은 금지입니다.","how":["이상 징후(연기·탄 냄새·타는 소리·스파크)를 발견하면 주변 사람을 대피시키고 큰 소리로 알립니다.","가능하고 안전하면 상위 차단기(배전반·메인 차단기)를 차단합니다. 위험하면 무리하지 않고 대피합니다.","119에 신고하고 건물 관리 책임자·전기안전관리자에게 연락합니다.","초기 화재는 CO₂ 소화기 등 전기용 소화기로 진압하되, 감전·연기 위험이 있으면 대피를 우선합니다.","화재 진압 후에도 재투입하지 말고 원인 조사·정밀 점검 후 전기안전관리자 판단으로 복전합니다."],"normal":["분전반 주위에 전기용(CO₂) 소화기가 비치되어 있고 사용법을 알고 있습니다.","비상연락처·대피 경로가 표기되어 있습니다.","탄 냄새·변색·아크 흔적이 없습니다."],"abnormal":[{"s":"연기·탄 냄새 감지","a":"즉시 대피·전원 차단·119 신고 후 원인 조사를 합니다."},{"s":"화재 후 전원 재투입 시도","a":"내부 손상으로 재발화·폭발 위험이 있으므로 절대 재투입하지 않습니다."}],"safety":["물은 전기 화재에 감전 위험이 있으므로 뿌리지 않습니다(전원 차단이 확인되지 않은 경우 특히 금기).","연기 흡입·감전 위험이 있으므로 가까이 접근하지 말고 안전거리를 지킵니다."],"videos":["xOzBQDU6Akc","F3aVrvgwtq8","qc3bt8bqe5A"],"photo":"16-overheat-damage"}]},{"id":"manage","no":"06","title":"법정 점검·기록·유지관리","icon":"clipboard","tagline":"직무고시·정기검사, 점검표·일지·기록, 보호협조·차단기 선정, 교체·증설 절차, 예비품·자재, 도면·교육·연락망","desc":"분전반 점검을 ‘한 번의 행사’가 아니라 ‘이어지는 기록’으로 만듭니다. 전기안전관리자의 직무에 관한 고시·전기설비기술기준·정기검사 주기를 확인하고, 점검일지·측정값·교체 이력을 남기며, 차단기 선정·교체·증설은 보호협조와 정전 계획 안에서 합니다.","items":[{"id":"mg-1","title":"법정 점검 주기와 전기안전관리자 직무(직무고시·정기검사)","lead":"전기안전관리자는 전기안전관리법·직무고시에 따라 일상점검·정기점검·정밀(연차)점검을 하고 기록을 보존합니다. 저압 설비도 절연저항·누설전류·접지저항·열화상 등 항목별 점검 주기가 정해져 있습니다.","how":["월차: 외관 점검·부하 측정·열화상(필요 시) 등을 실시하고 기록합니다.","분기·반기·연차: 절연저항·누설전류·접지저항 측정, 차단기 동작시험 등 주기를 확인합니다.","전기설비 정기검사 대상·시기(3년·2년 등)를 확인하고 수검 준비를 합니다.","점검 결과·지적사항·보완 이력을 기록·보관합니다.","매년 안전관리규정과 점검 계획을 갱신합니다."],"normal":["연간 점검 계획과 항목별 주기가 수립되어 있고 이행 기록이 있습니다.","정기검사 수검과 지적사항 보완이 완료되었습니다.","점검 기록이 정해진 기간(예 4년) 보존되어 있습니다."],"abnormal":[{"s":"점검 주기 누락·기록 없음","a":"법정 점검 미이행·사고 시 책임 문제로 이어지므로 즉시 계획을 세워 이행합니다."},{"s":"지적사항 미보완","a":"재검사·사고 위험이 있으므로 보완 계획과 완료일을 기록합니다."}],"safety":["직무고시 점검도 안전조치(정전·검전·보호구)를 갖춘 뒤 실시합니다.","점검 항목은 사업장 설비 특성·고시 원문(최신 개정)을 확인해 적용합니다."],"videos":["01_1-IJpLo0","kF2VLpc1U6s","AILVTvtYEww"],"photo":"14-warning-label"},{"id":"mg-2","title":"점검표·점검일지·측정기록 보관 — 사진·백업","lead":"점검의 가치는 기록으로 남습니다. 일자·점검자·항목·측정값·조치 내용을 남기고, 사진과 측정 기록을 백업해 이전 회차와 비교할 수 있어야 합니다.","how":["일상점검·주간점검·월간점검·분기점검·연간점검 결과를 점검표에 기록합니다.","측정값(절연저항·접지저항·누설전류·열화상 온도·부하 전류)은 숫자로 기록합니다.","이상 부위·조치 내용·완료일을 같은 일지에 이어 적습니다.","사진·측정기록·점검일지를 정기적으로 백업(JSON·PDF·출력)합니다.","앱·기기 저장 기록은 참고용이며 법정 점검기록서·정기검사 서류를 대체하지 않습니다."],"normal":["점검표·일지가 최근 회차까지 빠짐없이 기록되어 있습니다.","이상 부위 조치 이력과 사진이 남아 있습니다.","백업본이 별도 저장소에 보관되어 있습니다."],"abnormal":[{"s":"기록 누락·측정값 없음","a":"이전 회차와 비교할 수 없으므로 즉시 기록·보완합니다."},{"s":"앱·기기만 저장","a":"기기 분실·앱 삭제 시 사라지므로 JSON 백업을 보관합니다."}],"safety":["점검 기록에는 개인정보·민감 정보를 불필요하게 적지 않습니다.","위험 부위(과열·누전)는 기록과 함께 즉시 보고합니다."],"videos":["Q8bf7GUvXQc","gxZ1rYzZPLY","0qhAt-uyg7E"],"photo":"14-warning-label"},{"id":"mg-3","title":"보호협조와 차단기 선정 — 부하·전선 허용전류·AT·AF","lead":"차단기 선정은 ‘부하 전류 ≤ 차단기 정격전류 ≤ 전선 허용전류’의 관계와 상위·하위 차단기 간 보호협조(선택 차단)로 결정됩니다. 이 관계가 어긋나면 과부하 보호가 무력화되거나 잦은 트립이 생깁니다.","how":["부하 전류(정격·실측)와 전선 굵기·허용전류(포설 방식 포함)를 확인합니다.","차단기 정격전류(AT)가 부하 전류보다 크고 전선 허용전류 이하인지 비교합니다.","차단기 프레임(AF)·차단용량(kA)이 단락전류와 배전 계통에 적합한지 확인합니다.","상위 차단기와 정격·시간 협조(선택 차단)가 되는지 검토합니다.","부하 증설 시 전선·차단기·분전반 용량을 함께 검토합니다."],"normal":["차단기 정격전류·차단용량·전선 허용전류가 보호협조 관계를 만족합니다.","부하 증설 후에도 보호협조가 유지되고 있습니다.","선정 근거(부하 계산·도면)가 기록되어 있습니다."],"abnormal":[{"s":"차단기 정격 > 전선 허용전류","a":"전선 과열·화재 위험이 있으므로 차단기 정격을 낮추거나 전선을 굵게 교체합니다."},{"s":"상위·하위 차단기 동시 트립","a":"보호협조가 안 맞으므로 정격·특성 선정을 재검토합니다."}],"safety":["차단기 선정 변경은 설계·전기안전관리자 검토를 거쳐 실시합니다.","차단기 교체·증설 작업은 정전·검전·LOTO 후에 실시합니다."],"videos":["vgYptrgIIqY","Ex93eyffe2w","iLj8eUuXunw"],"photo":"04-mccb-nameplate"},{"id":"mg-4","title":"차단기 교체·증설 절차와 정전 계획","lead":"차단기 교체·증설은 단순히 차단기를 바꾸는 일이 아니라 부하·전선·보호협조·정전 계획을 함께 검토하는 작업입니다. 활선 상태에서의 교체는 금지입니다.","how":["증설·교체 요청의 부하 용량·상(단상/3상)·사용 시간을 확인하고 전선·차단기·분전반 여유를 검토합니다.","교체할 차단기의 정격·극수·차단용량·종류(ELB/RCBO)와 제조사·규격을 확인합니다.","정전 범위·시간을 정하고 사용자 통보·비상전원·작업허가(PTW)를 준비합니다.","정전 → 검전 → LOTO → 교체 → 단자 조임(토크) → 절연저항·동작 시험 → 복전 순으로 실시합니다.","교체 후 부하 전압·전류·동작 상태와 표지(회로 명칭표)를 갱신하고 기록합니다."],"normal":["교체·증설 전 검토(부하·전선·차단기)와 작업허가가 완료되었습니다.","정전·검전·LOTO 절차를 지켜 작업했고 시험 후 복전했습니다.","교체 이력·표지·도면이 갱신되었습니다."],"abnormal":[{"s":"활선 상태에서 차단기 교체","a":"감전·아크 화상 위험이 매우 크므로 즉시 중지하고 정전 계획을 세웁니다."},{"s":"증설 후 차단기·전선 불일치","a":"과열·화재 위험이 있으므로 용량·전선을 다시 검토·보완합니다."}],"safety":["차단기 교체는 정전 작업입니다. 활선 교체는 위험이 크므로 원칙적으로 하지 않습니다.","새 차단기 설치 후 반드시 절연저항·동작 시험을 하고 표지·토크 마크를 확인합니다."],"videos":["cdK2RImzw3A","8L5EZkQKMps","xvXJnTANEUg"],"photo":"03-main-mccb"},{"id":"mg-5","title":"예비품·소모품·표지 자재 관리 — 차단기·퓨즈·라벨·잠금장치","lead":"사고·트립 시 바로 교체할 수 있도록 같은 정격의 예비 차단기와 퓨즈, 표지 라벨, 잠금장치(LOTO)를 상비합니다. 예비품 정격이 다르면 현장에서 임의로 다른 차단기를 쓰게 됩니다.","how":["예비 차단기(ELB·RCBO·MCCB·MCB)를 주요 정격별로 상비하고 정격·제조사·수량을 목록화합니다.","퓨즈·표지 라벨·절연 테이프·열수축 튜브·잠금장치(LOTO)·꼬리표를 상비합니다.","예비품 보관함을 건조한 곳에 두고 습기·손상·정격 혼동이 없게 정리합니다.","예비품 사용 이력과 재고를 정기적으로 확인·보충합니다.","예비 차단기 설치 전 절연저항·정격을 확인합니다."],"normal":["주요 정격별 예비 차단기·퓨즈가 상비되어 있고 정격 표기가 명확합니다.","LOTO 장비·표지 자재가 정리되어 있습니다.","예비품 재고·사용 이력이 기록되어 있습니다."],"abnormal":[{"s":"예비 차단기 없음·정격 혼재","a":"현장 임의 대체·오설치 위험이 있으므로 정격별로 보충·정리합니다."},{"s":"LOTO 장비 부족","a":"정전 작업 시 잠금장치를 걸 수 없으므로 즉시 확보합니다."}],"safety":["예비 차단기도 정격·차단용량·종류를 확인하고 설치합니다.","예비품 보관 장소에 습기·분진이 들어가지 않게 합니다."],"videos":["FHjThcZLlI4","YlXYWqBoDIg","Nm03EsnCpCk"],"photo":"06-rcbo-mcb"},{"id":"mg-6","title":"도면·회로표 최신화와 교육·비상연락망","lead":"분전반의 도면·회로 명칭표·배선 번호는 유지관리와 비상 대응의 기준입니다. 새로 들어온 작업자·관리자도 읽을 수 있도록 표지·도면을 최신화하고, 정전·화재 시 연락할 비상연락망을 게시합니다.","how":["최신 단선결선도·결선도·회로 명칭표를 분전반 또는 관리실에 비치합니다.","회로 변경·증설 시 도면·표지·배선 번호를 즉시 갱신합니다.","분전반에 관리 책임자·비상연락처·정전 문의처를 표기합니다.","작업자에게 분전반 위치·차단기 조작·정전 절차·화재 대응 교육을 정기적으로 실시합니다.","도면·표지의 개정 이력(날짜·내용·담당자)을 남깁니다."],"normal":["도면·회로 명칭표가 최신이고 현장과 일치합니다.","비상연락처·책임자 표기가 붙어 있습니다.","정기 안전교육·TBM 기록이 남아 있습니다."],"abnormal":[{"s":"도면 구버전·표지 훼손","a":"오조작·대응 지연의 원인이므로 갱신·교체합니다."},{"s":"비상연락처 없음","a":"화재·정전 시 대응이 늦어지므로 연락처 표를 부착합니다."}],"safety":["도면·표지 확인만으로 활선 여부를 판단하지 않습니다. 작업 전 검전이 우선입니다.","교육·훈련은 실제 설비 위치·조작 방법과 함께 실시합니다."],"videos":["Uo6SaslG9Pk","7GBZ6UlTifE","URsWY0v_1dg"],"photo":"14-warning-label"}]}],"checks":[{"id":"daily","no":"01","title":"일상 점검","sub":"매일 · 교대 시","when":"매일 (교대 시)","note":"외함·도어·차단기 상태·계기 지시값·냄새·소리 등 눈으로 확인하는 항목","items":[{"id":"chk-d1","title":"분전반 외함·도어 잠금·외관 이상 없음","ref":"pn-1","hint":"손상·녹·변형 없음, 도어 잠김, 주위 적치물 없음","photo":"01-panel-overview"},{"id":"chk-d2","title":"차단기 ON/OFF 상태·트립 표시 없음","ref":"br-1","hint":"손잡이 ON, 트립 표시창·플래그 없음","photo":"15-breaker-trip"},{"id":"chk-d3","title":"ELB 누전차단기 표시창·트립 없음","ref":"br-2","hint":"표시창 정상, 손잡이 ON","photo":"05-elb"},{"id":"chk-d4","title":"계기(전압계·전류계) 지시값 정상","ref":"ms-5","hint":"전압 220/380V, 전류 정격 이내","photo":"02-panel-interior"},{"id":"chk-d5","title":"이상 소음·탄 냄새·변색 없음","ref":"br-1","hint":"윙윙·지지직 소리, 타는 냄새, 변색 없음","photo":"15-breaker-trip"},{"id":"chk-d6","title":"분전반 주위 적치물·장애물 없음","ref":"ov-6","hint":"앞 조작 공간 확보, 물·인화물질 없음","photo":"01-panel-overview"},{"id":"chk-d7","title":"외함·차단기 표면 과열 없음","ref":"ms-6","hint":"손등으로 가볍게 확인(화상 주의), 뜨거움 없음","photo":"13-thermography"}]},{"id":"weekly","no":"02","title":"주간 점검","sub":"매주","when":"매주","note":"상별 부하 전류·내부 육안·ELB 테스트·접지·표지 확인","items":[{"id":"chk-w1","title":"부하 전류 상별·중성선 전류 측정","ref":"ms-5","hint":"상 불평형 3% 이내, 차단기 정격 이내","photo":"02-panel-interior"},{"id":"chk-w2","title":"외함 내부 육안 점검(변색·탄 흔적·이물)","ref":"pn-6","hint":"변색·탄 흔적·분진 없음","photo":"02-panel-interior"},{"id":"chk-w3","title":"ELB 테스트 버튼 동작 확인","ref":"ms-4","hint":"테스트 시 정상 트립, 리셋·재투입 정상","photo":"05-elb"},{"id":"chk-w4","title":"도어 접지·외함 접지 접속 상태","ref":"pn-2","hint":"녹황 접지선·링단자 견고, 단선 없음","photo":"08-door-bonding"},{"id":"chk-w5","title":"회로 명칭표·경고표지 정상","ref":"pn-7","hint":"표지 훼손 없음, 실제 부하와 일치","photo":"14-warning-label"}]},{"id":"monthly","no":"03","title":"월간 점검","sub":"월 1회","when":"매월","note":"차단기 외관·누설전류·열화상·볼트 조임·배선·전압 불평형 등 월 단위 점검","items":[{"id":"chk-m1","title":"MCCB·ELB 외관·단자 과열·변색 점검","ref":"br-1","hint":"본체·단자 변색·탄 흔적 없음","photo":"15-breaker-trip"},{"id":"chk-m2","title":"누설전류 측정(분기별·합성)","ref":"ms-1","hint":"분기 15mA 미만(ELB 정감도의 1/2), 총 누설은 추세·전선로 기준(1/2,000) 참고","photo":"11-leakage-clamp"},{"id":"chk-m3","title":"열화상 점검(부하 상태)","ref":"ms-6","hint":"3상 온도차 5℃ 이하, 10℃ 이상 이상","photo":"13-thermography"},{"id":"chk-m4","title":"부스바·단자 볼트 토크 점검","ref":"pn-3","hint":"토크 마크 정상, 풀림·변색 없음","photo":"07-busbar"},{"id":"chk-m5","title":"배선·단자 압착 상태 점검","ref":"pn-5","hint":"압착 견고, 피복 손상·이완 없음","photo":"10-terminal-lug"},{"id":"chk-m6","title":"전압·불평형률 측정","ref":"ms-5","hint":"전압 허용 범위, 불평형률 3% 이내","photo":"02-panel-interior"}]},{"id":"quarterly","no":"04","title":"분기 점검","sub":"분기 · 정전 정비","when":"분기","note":"정전·정비 기간을 활용한 절연저항·접지저항·ELB 동작시험 등","items":[{"id":"chk-q1","title":"절연저항 측정(정전 후·부하 분리)","ref":"ms-2","hint":"1.0MΩ 이상, 이전값 대비 저하 없음","photo":"12-insulation-tester"},{"id":"chk-q2","title":"접지저항 측정·등전위 본딩 확인","ref":"ms-3","hint":"기준 이내, 보호도체 연속성 확인","photo":"09-n-pe-bar"},{"id":"chk-q3","title":"ELB 동작 시험(감도전류·동작시간)","ref":"ms-4","hint":"30mA 이하·0.03초 이내","photo":"05-elb"},{"id":"chk-q4","title":"차단기 정격·차단용량 적정성 확인","ref":"br-4","hint":"AT ≤ 전선 허용전류, kA ≥ 단락전류","photo":"04-mccb-nameplate"},{"id":"chk-q5","title":"내부 청소·이물 제거","ref":"pn-6","hint":"정전 후 건식 청소, 먼지·분진 제거","photo":"02-panel-interior"},{"id":"chk-q6","title":"중성선(N)·접지(PE) 바 접속 상태","ref":"pn-4","hint":"N·PE 분리, 1단자 1전선, 조임 양호","photo":"09-n-pe-bar"},{"id":"chk-q7","title":"전자식 차단기·ELR 설정 확인","ref":"br-5","hint":"설정값 설계 일치, 봉인 유지","photo":"03-main-mccb"}]},{"id":"annual","no":"05","title":"반기·연간 점검","sub":"반기·연간 · 정기검사","when":"반기·연간","note":"노후 차단기·외함·접지 연간 점검, 열화상 정밀, 정기검사 수검","items":[{"id":"chk-a1","title":"차단기 전체 점검·노후 차단기 교체 검토","ref":"br-7","hint":"사용 연수·동작 이력, 교체 계획","photo":"16-overheat-damage"},{"id":"chk-a2","title":"부스바·케이블·단자 교체 검토","ref":"pn-3","hint":"변색·부식·토크 이력 종합","photo":"07-busbar"},{"id":"chk-a3","title":"분전반 도장·방청·외함 손상 보수","ref":"pn-1","hint":"녹·부식·패킹 파손 보수","photo":"01-panel-overview"},{"id":"chk-a4","title":"접지 시스템 연간 점검","ref":"ms-3","hint":"접지극·본딩·접지단자 연간 점검","photo":"09-n-pe-bar"},{"id":"chk-a5","title":"열화상 정밀 점검·이력 분석","ref":"ms-6","hint":"별지 제7호 서식, 추세 비교","photo":"13-thermography"},{"id":"chk-a6","title":"차단기 교체·정비 계획 수립","ref":"mg-4","hint":"예산·정전 계획·교체 우선순위","photo":"03-main-mccb"},{"id":"chk-a7","title":"법정 정기검사 수검·지적사항 보완","ref":"mg-1","hint":"정기검사 주기, 지적 보완 이력","photo":"14-warning-label"},{"id":"chk-a8","title":"도면·회로 명칭표·배선 번호 최신화","ref":"pn-7","hint":"도면·표지 실제 일치","photo":"14-warning-label"},{"id":"chk-a9","title":"점검일지·측정기록·교체 이력 최신화","ref":"mg-2","hint":"일지·열화상·측정·교체 기록","photo":"14-warning-label"}]}],"trouble":[{"id":"tr-1","title":"ELB(누전차단기)가 자꾸 떨어질 때 — 누전 원인 찾기","symptom":"특정 회로의 누전차단기가 반복적으로 트립되고 표시창(적색)이 나타납니다.","urgent":true,"steps":["트립된 ELB의 표시창(적색)·손잡이 상태를 확인하고 회로명을 기록합니다.","해당 회로의 부하를 모두 빼고 ELB를 올려 트립 여부를 확인합니다(무부하 트립이면 ELB 고장·배선 누전).","부하를 하나씩 꽂아 트립을 일으키는 기기·분기를 찾습니다.","누설전류계로 분기 누설전류를 측정하고, 절연저항계(메거)로 절연저항을 확인합니다.","원인(기기 고장·습기·피복 손상·접지 연결)을 조치한 뒤 재투입합니다."],"dont":["원인 확인 없이 반복해서 재투입하지 않습니다.","더 큰 정격·다른 종류의 차단기로 바꾸지 않습니다.","ELB를 떼고 배선용차단기로 대체하지 않습니다."],"videos":["t3Sgwwe49cQ","etxv9bhg5E4","sTjTR7vrmLo"]},{"id":"tr-2","title":"MCCB 과부하 트립 — 부하 전류가 정격을 넘었을 때","symptom":"큰 부하를 켜거나 여러 기기를 동시에 쓰면 메인·분기 차단기가 수 분에서 수십 분 뒤 트립됩니다.","urgent":false,"steps":["트립 전 사용한 부하와 시간대를 확인하고 클램프미터로 상별 전류를 측정합니다.","차단기 정격(AT) 대비 부하 전류가 100%를 넘는지 확인합니다.","부하를 분산(다른 분기·다른 상으로)하거나 동시 사용을 줄입니다.","전선 허용전류·차단기 정격·부하 용량을 확인해 선정이 적정한지 검토합니다.","반복되면 분전반 증설·용량 증설을 검토합니다(임의 정격 증대 금지)."],"dont":["차단기 정격을 무조건 큰 것으로 바꾸지 않습니다(전선 보호 무력화).","트립을 무시하고 반복 투입하지 않습니다.","전선 허용전류를 확인하지 않고 차단기만 키우지 않습니다."],"videos":["zS-H7D9aFLo","a_Tmu1f8dBg","g8Jj9s1JA-s"]},{"id":"tr-3","title":"단락·합선 트립 — 투입 즉시 떨어지는 경우","symptom":"차단기를 올리자마자 큰 소리·불꽃과 함께 즉시 트립됩니다.","urgent":true,"steps":["재투입하지 말고 해당 회로의 전원을 차단한 상태를 유지합니다.","해당 분기 부하를 모두 분리하고 절연저항을 측정합니다.","배선 피복 손상·젖은 부위·기기 내부 단락·단자 접촉 불량을 찾습니다.","원인을 제거하고 절연저항이 회복된 것을 확인한 뒤 투입합니다.","차단기 본체 변색·탄 흔적이 있으면 차단기를 교체합니다."],"dont":["투입 즉시 떨어지는데 여러 번 다시 올리지 않습니다(차단기 파열·아크 화상).","단락 원인을 찾지 않고 차단기만 교체하지 않습니다.","활선 상태에서 배선을 만지지 않습니다."],"videos":["ET7l0mAtr-Q","Q98njs7gJ7s","NZ7eLQNr3Jo"]},{"id":"tr-4","title":"차단기 트립 후 재투입 절차 — 원인 확인이 먼저","symptom":"차단기가 떨어졌는데 원인이 누전인지 과부하인지 단락인지 알 수 없습니다.","urgent":false,"steps":["트립된 차단기의 표시(트립 플래그·표시창)와 종류(ELB/MCCB)를 확인합니다.","부하를 끄고 차단기를 한 번만 투입해 상태를 확인합니다.","다시 떨어지면 원인(누전·단락)을 찾을 때까지 투입하지 않습니다.","올라가면 부하를 하나씩 켜며 트립 시점의 기기를 찾습니다.","원인·조치 내용을 점검일지에 기록합니다."],"dont":["트립을 ‘일시적’이라 보고 반복 투입하지 않습니다.","표시창·트립 원인을 확인하지 않고 넘어가지 않습니다.","트립 원인을 모르는 채 응급조치만 하고 끝내지 않습니다."],"videos":["WIPmcFWbHgg","67ZFaVvoKTg","HS36pB1lWhs"]},{"id":"tr-5","title":"ELB 테스트 버튼을 눌러도 안 떨어짐 — 누전차단기 고장","symptom":"ELB 테스트 버튼(T)을 눌러도 차단기가 트립되지 않습니다.","urgent":true,"steps":["차단기에 전원이 들어오고 손잡이가 ON인지 확인합니다.","테스트 버튼을 다시 한 번 확실히 눌러 확인합니다(일부 제품은 누른 상태 유지).","그래도 동작하지 않으면 ELB 고장으로 판단합니다.","교체 전까지 해당 회로의 감전 보호가 되지 않으므로 전기안전관리자에게 즉시 보고합니다.","같은 정격·종류(30mA·0.03초)의 ELB로 교체하고 교체 후 테스트를 실시합니다."],"dont":["테스트 버튼이 안 눌린다고 그냥 쓰지 않습니다.","다른 정격·제조사의 ELB로 임의 교체하지 않습니다.","활선 상태에서 ELB를 교체하지 않습니다."],"videos":["RM_s25iEK9M","il7mv7AmGDo","67ZFaVvoKTg"]},{"id":"tr-6","title":"누전 없이 ELB가 오작동할 때 — 습기·노이즈·용량성 누설","symptom":"누전이 없는데 ELB가 떨어지거나 비 오는 날·야간에만 트립됩니다.","urgent":false,"steps":["비·결로·습기 시기에 트립이 늘면 절연저항·누설전류를 측정합니다.","인버터·모터·LED·스위칭 전원 등 노이즈 발생 부하와 같은 회로인지 확인합니다.","용량성(고조파) 누설전류가 큰지 저항성 누설전류계로 구분합니다.","부하 불평형·중성선 과전류·ZCT 오작동 가능성을 확인합니다.","ELB 종류를 고주파 대응형·고감도형 등으로 교체 검토합니다(전기안전관리자 판단)."],"dont":["오작동이라며 ELB를 임의로 제거하지 않습니다.","고조파 필터·노이즈 대책 없이 차단기 정격만 키우지 않습니다.","습기 원인을 방치하지 않습니다."],"videos":["PRfPDC96RF8","SfXF958apDE","5DCpgp-xts0"]},{"id":"tr-7","title":"차단기 과열·변색·탄 냄새 — 접촉 불량과 화재 전조","symptom":"차단기·단자 주변이 뜨겁고 변색·탄 냄새·녹아내림이 보입니다.","urgent":true,"steps":["해당 회로의 부하를 줄이거나 차단하고 주변 인화물질을 치웁니다.","열화상 카메라로 과열 부위와 온도를 확인·기록합니다.","과열 부위의 차단기·단자·전선 피복 손상 여부를 확인합니다.","원인(볼트 풀림·압착 불량·과부하·차단기 열화)을 조치하고 손상 부품을 교체합니다.","정전 후 조임(토크)·절연저항 확인 후 복전하고 추적 점검합니다."],"dont":["탄 냄새가 나는데 계속 사용하지 않습니다.","변색된 차단기를 그대로 두지 않습니다.","과열 원인을 확인하지 않고 차단기만 교체하지 않습니다."],"videos":["qc3bt8bqe5A","A6QzstyNuO0","YiUi3agtJ1k"]},{"id":"tr-8","title":"차단기 투입 불가·손잡이가 고정될 때","symptom":"차단기 손잡이를 올려도 내려가거나 고정되어 투입되지 않습니다.","urgent":false,"steps":["트립 상태(중간 위치)이면 손잡이를 완전히 OFF로 내렸다가 다시 올립니다.","잠금장치(LOTO)·인터록·키 록이 걸려 있는지 확인합니다.","차단기 결상·내부 손상(탄 흔적·소리) 여부를 확인합니다.","반복 투입 불가·손상이면 차단기를 교체합니다.","교체 후 절연저항·동작 시험을 실시합니다."],"dont":["억지로 손잡이를 밀어 넣지 않습니다.","잠금장치·인터록을 무리하게 풀지 않습니다.","활선 상태에서 차단기를 분리하지 않습니다."],"videos":["Q98njs7gJ7s","8L5EZkQKMps","cdK2RImzw3A"]},{"id":"tr-9","title":"차단기는 ON인데 전원이 안 들어올 때 — 결상·단선 확인","symptom":"차단기는 올라가 있는데 콘센트·조명·기기에 전원이 들어오지 않습니다.","urgent":false,"steps":["차단기 ON 상태와 해당 부하의 전압을 측정합니다.","결상(한 상만 전압 없음)·단선·접촉 불량을 확인합니다.","전등·콘센트 등 소형 부하의 배선 접속·전구 불량을 먼저 확인합니다.","차단기 단자 풀림·압착 불량·차단기 내부 고장(결상)을 점검합니다.","차단기 결상이면 같은 정격으로 교체합니다."],"dont":["전압을 확인하지 않고 배선을 만지지 않습니다.","차단기만 보고 배선·기기 문제를 배제하지 않습니다.","결상 상태에서 큰 부하(모터)를 계속 돌리지 않습니다."],"videos":["yWQ7HzmDs5w","Q98njs7gJ7s","94RF7mX_SIk"]},{"id":"tr-10","title":"누설전류 과다·누전경보기 작동","symptom":"누전경보기가 울리거나 누설전류 측정값이 계속 높게 나옵니다.","urgent":false,"steps":["누설전류계로 총 누설전류와 분기별 누설전류를 측정합니다.","누설전류가 큰 분기를 찾아 부하를 하나씩 분리해 원인 기기를 좁힙니다.","절연저항 측정으로 열화·습기·피복 손상 부위를 확인합니다.","원인 기기·배선을 보수·교체하고 누설전류가 감소했는지 재측정합니다.","누전경보기·저항성 누설전류계 측정값을 기록·추적합니다.","의료장소(수술실·중환자실 등)의료 IT 계통이면 부서에 먼저 알리고, 절연감시장치 경보 회로를 부하 분리·절연저항 측정으로 추적합니다."],"dont":["누전경보기·절연감시 경보를 끄거나 무시하지 않습니다.","누설전류가 큰데 ELB를 떼지 않습니다.","수술·치료 중인 의료장소 차단기를 부서 협의 없이 내리지 않습니다."],"videos":["FqTB-GffG54","8glgtIOqPco","PWTtNqhlVjg"]},{"id":"tr-11","title":"접지 불량·외함에서 찌릿함 — 감전 위험","symptom":"분전반 외함·기기 표면을 만지면 찌릿하거나 검전기에 반응합니다.","urgent":true,"steps":["접근을 금지하고 해당 분전반·기기의 전원을 차단합니다.","접지단자·도어 접지선·보호도체의 단선·풀림·부식을 확인합니다.","접지저항을 측정하고 보호도체 연속성을 확인합니다.","누전·절연저항 저하 부위를 찾아 조치합니다.","접지 보강·본딩 후 재측정으로 정상 확인합니다."],"dont":["찌릿함을 ‘정전기’라며 넘기지 않습니다.","접지선을 임의로 분리·생략하지 않습니다.","맨손으로 외함을 만져 확인하지 않습니다."],"videos":["FSgDHmaJpkY","5dUHRYsQ16Q","c9kvaIs6tAU"]},{"id":"tr-12","title":"부스바·단자 발열 — 열화상 이상(ΔT 10℃ 이상)","symptom":"열화상 점검에서 부스바·단자·차단기 접속부가 다른 상보다 10℃ 이상 뜨겁게 나타납니다.","urgent":true,"steps":["해당 부위의 부하를 줄이고 열화상·실화상 사진과 온도를 기록합니다.","부하 상태에서 3상 비교법으로 ΔT를 재확인합니다.","정전 후 볼트 토크·압착·부식·전선 피복 상태를 점검합니다.","규정 토크로 재조임하고 손상 부품을 교체합니다.","복전 후 부하 상태에서 열화상으로 재확인합니다."],"dont":["뜨거운 부위를 맨손으로 만지지 않습니다.","토크 마크 없이 볼트를 조이지 않습니다.","ΔT 이상을 기록만 하고 방치하지 않습니다."],"videos":["Izh60PB9W4k","Wtx4hAhJE7U","A6QzstyNuO0"]},{"id":"tr-13","title":"부하 증설 후 차단기 용량 부족·잦은 트립","symptom":"기기를 추가한 뒤 차단기가 자주 떨어지거나 전선·단자가 뜨거워집니다.","urgent":false,"steps":["추가된 부하 용량(정격 전류)과 기존 부하를 합산합니다.","차단기 정격(AT)과 전선 허용전류·포설 방식을 확인합니다.","전선 허용전류를 넘으면 차단기 정격 증대가 아니라 전선 굵기·회로 분리를 검토합니다.","분전반 용량·상 불평형·상위 차단기 보호협조를 확인합니다.","증설 계획에 맞는 정전 계획과 시공을 세웁니다."],"dont":["차단기 정격만 큰 것으로 바꾸지 않습니다.","전선을 바꾸지 않고 차단기만 키우지 않습니다.","여러 기기를 한 콘센트·한 분기에 문어발로 연결하지 않습니다."],"videos":["IGyOkCBlZ3s","a_Tmu1f8dBg","zS-H7D9aFLo"]},{"id":"tr-14","title":"분전반 화재·연기·아크 발생 시 — 대피·차단·119","symptom":"분전반에서 연기·탄 냄새·스파크·불꽃이 발생합니다.","urgent":true,"steps":["주변 사람을 대피시키고 큰 소리로 알립니다.","안전하게 할 수 있으면 상위 차단기(메인)를 차단합니다. 위험하면 무리하지 않습니다.","119에 신고하고 건물 관리자·전기안전관리자에게 연락합니다.","초기 화재는 전기용(CO₂) 소화기로 진압하되 연기·감전 위험이 있으면 대피를 우선합니다.","진압 후에도 재투입하지 말고 원인 조사·정밀 점검 후 복전합니다."],"dont":["물을 뿌리지 않습니다(감전 위험).","화재 후 차단기를 다시 올리지 않습니다.","연기 속으로 들어가 차단기를 조작하지 않습니다."],"videos":["F3aVrvgwtq8","xOzBQDU6Akc","4vnGiuDLac4"]}],"refs":[{"k":"MCCB 정격 표기(AF·AT)","v":"예 50AF 30AT — AF(프레임 용량) ≥ AT(트립 정격전류). 차단기 정격전류는 AT 기준","note":"부하 전류 ≤ AT ≤ 전선 허용전류 · 과부하 보호 I2 ≤ 1.45×Iz · 전동기 회로는 별도 검토"},{"k":"차단기 극수","v":"1P·2P·3P·4P — 단상 2선 2P·3P(2극), 3상 3선 3P, 3상 4선 4P","note":"회로 방식·중성선 개폐 여부 확인"},{"k":"정격차단용량","v":"MCCB 예 2.5·5·10·25·35kA — 설치 지점 예상 단락전류 이상이어야 함","note":"단락전류 계산·제조사 자료 참조"},{"k":"ELB 정격감도전류","v":"인체감전보호용 30mA 이하(인체가 물에 젖은 상태로 쓰는 장소 — 욕실·화장실 콘센트 등 — 는 15mA 이하) · 누전경보·선택차단용 100~500mA 등","note":"KEC 234.5 · 의료장소 그룹 1은 30mA 이하 A형·B형 등"},{"k":"ELB 정격동작시간","v":"인체감전보호용 0.03초 이하(전류동작형, 산안규칙 제304조)","note":"30mA 이하와 0.03초 이하 두 조건 모두 · 정격전부하전류 50A 이상 기기는 200mA·0.1초 예외 가능(제304조 단서 원문 확인)"},{"k":"ELB 설치 대상(KEC 211.2.4)","v":"금속제 외함 50V 초과 저압 기계기구(촉접 우려), 주택 인입구 등, 400V 초과 저압전로 등(발전소·변전소 및 이에 준하는 곳 제외)","note":"예외 9가지 있음 — KEC 211.2.4 원문 확인"},{"k":"추가 보호용 누전차단기","v":"KEC 211.6.1 — 정격감도전류 30mA 이하, 단독 보호대책 아님(기본·고장보호에 추가)","note":"일반인 사용 20A 이하 콘센트 등"},{"k":"저압 절연저항 기준","v":"SELV·PELV 0.5MΩ(DC 250V) · FELV·500V 이하 1.0MΩ(DC 500V) · 500V 초과 1.0MΩ(DC 1,000V)","note":"전기설비기술기준 제52조 · SPD 분리 후 측정"},{"k":"누설전류 허용(저압전선로)","v":"저압전선로의 누설전류 ≤ 최대 공급전류의 1/2,000(전기설비기술기준 제27조③ — 전선로 규정)","note":"분전반 분기 판정은 절연저항 기준 우선 · 활선 누설전류는 추세·ELB 정격감도전류 1/2 이하 참고"},{"k":"접지시스템(KEC 142)","v":"계통·보호·피뢰 접지로 구분, 종별접지 폐지(2021~). TT 계통은 RA×IΔn ≤ 50V(KEC 211.2.6)","note":"접지극 100Ω 이하(구 판단기준 값)는 쓰지 않음 — 설계·KEC 142 원문 확인"},{"k":"열화상 3상 비교법","v":"온도차 5℃ 이하 정상 · 5℃ 초과 10℃ 미만 요주의 · 10℃ 이상 이상","note":"전기안전관리자 직무고시 별지 제7호 서식"},{"k":"열화상 온도패턴법","v":"MCCB 단자 60℃ 이상 · 전력퓨즈 접속부 75℃ 이상 · 케이블 IV 60℃·HIV 75℃·CV 90℃ 이상 이상","note":"기준은 예시 — 고시·사업장 기준 확인"},{"k":"상 전압 불평형률","v":"(최대−최소) ÷ 평균 × 100 — 3% 이내 권장(전동기·변압기 과열 원인)","note":"중성선 전류·부하 배분 함께 확인"},{"k":"허용 전압강하","v":"KEC 232.3.9 — 저압 수전: 조명 3%·기타 5%, 고압·특고압 수전: 조명 6%·기타 8% 이내","note":"수전 방식·용도 기준 — 부하 말단 전압 측정"},{"k":"ELB 월 1회 시험","v":"테스트 버튼으로 월 1회 이상 동작 확인(전기설비기준 및 점검요령·제조사 권장)","note":"점검일지 기록"},{"k":"차단기 교체 시기","v":"제조사 권장 수명·동작 횟수, 점검 지침의 ‘제조일로부터 15년 초과 부적합’ 기준, 과열·트립 반복·탄 흔적 시 즉시 교체 검토","note":"동일 정격·종류로 교체 — 기준은 사업장 점검 지침 확인"},{"k":"MCB 트립 특성(커브)","v":"B 커브 3~5In · C 커브 5~10In · D 커브 10~20In (순시 동작 배수, 제조사 기준)","note":"전동기 기동·돌입전류 고려"},{"k":"정전 작업 6단계","v":"① 전원 확인 ② 차단·단로기 개방 ③ 잠금장치·꼬리표 ④ 잔류전하 방전 ⑤ 검전 ⑥ 단락접지","note":"산업안전보건기준에 관한 규칙 제319조"},{"k":"복전 4단계","v":"① 작업기구·접지 제거·통전 확인 ② 작업자 철수 확인 ③ 잠금장치·꼬리표 철거 ④ 이상 확인 후 투입","note":"산업안전보건기준에 관한 규칙 제319조 제3항"}],"series":[{"no":1,"title":"비상발전기","sub":"점검·시운전·ATS·법정 관리","status":"done","ver":"v1.1.0"},{"no":2,"title":"수변전설비","sub":"특고압·변압기·VCB·MOF·보호계전기·LBS·LA·DS","status":"done","ver":"v1.0.1"},{"no":3,"title":"UPS·정류기반·축전지","sub":"UPS 바이패스·부동충전·내부저항·용량·교체","status":"done","ver":"v1.0.0"},{"no":4,"title":"분전반·MCCB·ELB·차단기","sub":"분전반·차단기·누전·절연·정전","status":"current","ver":"v1.0.0"},{"no":5,"title":"접지·피뢰·SPD","sub":"접지저항·피뢰시스템·서지","status":"planned"},{"no":6,"title":"역률 개선·진상용 콘덴서","sub":"콘덴서·역률·고조파","status":"planned"},{"no":7,"title":"유도전동기·인버터·펌프/팬","sub":"기동·보호·인버터","status":"planned"},{"no":8,"title":"조명·비상등·유도등","sub":"조도·예비전원·점등","status":"planned"},{"no":9,"title":"절연저항·누설전류·검전기 계측","sub":"메거·클램프·검전기","status":"planned"},{"no":10,"title":"정전 작업·LOTO·PTW","sub":"차단 순서·검전·접지·잠금","status":"planned"},{"no":11,"title":"전력품질·고조파·최대수요","sub":"역률·THD·피크 관리","status":"planned"},{"no":12,"title":"전기안전관리자 법정 점검·서류","sub":"직무고시·정기검사·기록","status":"planned"}],"law":[{"t":"산업안전보건기준에 관한 규칙 제319조 (정전전로에서의 전기작업)","d":"전기작업 전 해당 전로를 차단하고, ① 모든 전원을 도면·배선도로 확인 ② 전원 차단 후 단로기 개방·확인 ③ 잠금장치·꼬리표 부착 ④ 잔류전하 방전 ⑤ 검전기로 검전 ⑥ 필요 시 단락접지의 6단계를 따릅니다. 비상용 예비전원(발전기·UPS)이 있는 건물(병원 등)은 역송전·교류·직류 양방향 전원 가능성을 ① 전원 확인과 ⑥ 단락접지에 반영합니다. 복전 시에는 작업기구·단락접지기구 제거와 통전 확인, 모든 작업자 철수 확인, 잠금장치·꼬리표는 설치한 근로자가 직접 철거, 이상 유무 확인 후 전원 투입을 지킵니다."},{"t":"산업안전보건기준에 관한 규칙 제321조 (충전전로에서의 전기작업)","d":"충전전로를 취급하거나 그 인근에서 작업하는 경우 전로 차단 등 제319조의 조치를 하고, 절연용 보호구·방호구·활선작업용 기구를 사용하며, 접근한계거리(예: 22.9kV 90cm — 유자격자 기준) 이내로 접근하지 않도록 합니다. 접근한계거리는 한계선이며 ‘이 거리면 안전하다’는 뜻이 아닙니다."},{"t":"전기설비기술기준 제52조 · KEC 132 (저압전로의 절연성능)","d":"SELV·PELV 0.5MΩ(DC 250V), FELV·500V 이하 1.0MΩ(DC 500V), 500V 초과 1.0MΩ(DC 1,000V) 이상. SPD·측정에 영향을 주는 기기는 분리 후 측정하고, 분리가 어려우면 시험전압을 250V DC로 낮춰 측정하되 절연저항은 1MΩ 이상이어야 합니다. 전기설비기술기준 제27조③은 저압전선로의 누설전류가 최대 공급전류의 1/2,000을 넘지 않도록 규정합니다(전선로 기준 — 분전반 분기 판정은 절연저항 기준을 우선)."},{"t":"한국전기설비규정 KEC 211.2.4 · 211.6.1 (누전차단기의 시설·추가 보호)","d":"금속제 외함을 가지는 사용전압 50V 초과 저압 기계기구(사람이 쉽게 접촉할 우려), 주택 인입구 등, 400V 초과 저압전로 등(발전소·변전소 및 이에 준하는 곳 제외)에 누전차단기를 시설합니다(예외 9가지). 추가적 보호는 정격감도전류 30mA 이하의 누전차단기로 하며 단독 보호대책으로 인정하지 않습니다. 인체감전보호용은 정격감도전류 30mA 이하·동작시간 0.03초 이하 전류동작형(산안규칙 제304조 — 정격전부하전류 50A 이상 기기는 200mA·0.1초 예외 가능, 단서 원문 확인), 인체가 물에 젖은 상태로 사용하는 장소(욕실·화장실 콘센트 등)는 15mA 이하(KEC 234.5)입니다. TT 계통은 RA×IΔn ≤ 50V(KEC 211.2.6)가 주 기준입니다. 의료장소는 KEC 242.10에 따라 그룹 1은 TN 계통에 30mA 이하 누전차단기(A형·B형 등), 그룹 2는 의료 IT 계통·절연감시를 적용합니다."},{"t":"한국전기설비규정 KEC 142 (접지시스템)","d":"2021년부터 종별접지(1·2·3종)가 폐지되어 계통접지·보호접지·피뢰시스템접지로 구분합니다. 보호도체·등전위본딩으로 외함·도어·전선관을 연결하고, 접지저항·보연속성은 설계도서와 KEC 142 원문을 확인합니다. KEC 211.2.6의 TT 계통 조건(RA×IΔn ≤ 50V)과 함께 적용합니다 — 접지극 100Ω 이하는 구 판단기준 값이므로 사용하지 않습니다."},{"t":"전기안전관리법 · 같은 법 시행규칙 별표 4 (정기검사 대상·시기)","d":"의료기관·공연장·호텔·대규모점포 등 고압 이상 수전설비, 전기자동차 충전설비, 선임이 면제된 제조업 등의 수전설비와 75kW 이상 비상용 예비발전설비는 2년마다(2개월 전후), 그 밖의 수전설비는 3년마다(2개월 전후), 공정안전보고서(PSM) 등 제출 사업장은 4년 이내에 정기검사를 받습니다. 신청 기한·구비서류는 관할 검사기관과 사업장 기준을 확인합니다."},{"t":"전기안전관리자의 직무에 관한 고시 (기후에너지환경부고시 제2025-15호)","d":"전기안전관리자는 일상점검·정기점검·정밀(연차)점검을 실시하고 점검자·일시·설비명·측정값·결과를 기록해 4년간 보존합니다. 저압 전기설비의 절연저항·누설전류·접지저항 측정, 적외선 열화상 측정(별지 제7호 서식: 3상 비교법 5℃ 이하 정상·5℃ 초과 10℃ 미만 요주의·10℃ 이상 이상) 등을 계획에 따라 실시합니다. 실제 적용 대상·주기·서식은 최신 고시 원문을 확인합니다."}],"disclaimer":"이 앱의 점검일지는 기기 안에만 저장되므로 앱 삭제·기기 변경 전에 일지 탭에서 JSON으로 내보내 보관하세요. 점검일지는 참고용 기록이며 법정 전기설비 점검기록서·정기검사 서류를 대체하지 않습니다. 이 앱은 전기안전관리법·전기안전관리자의 직무에 관한 고시(기후에너지환경부고시 제2025-15호)·한국전기설비규정(KEC)·전기설비기술기준·산업안전보건기준에 관한 규칙과 현장 실무 자료를 바탕으로 만든 참고용 점검 도우미입니다. 모든 수치·주기·설정값(차단기 정격·차단용량·ELB 감도전류·열화상 판정 등)은 제조사 매뉴얼과 설계도서·사업장 안전관리규정이 우선합니다. 실제 점검·조작은 자격을 갖춘 전기안전관리자 지휘 아래 실시하세요.","photos":[{"id":"01-panel-overview","title":"분전반 외함(외관) — 도어 닫힘 상태와 경고표지","caption":"전기실 벽면에 설치된 분전반 외함. 도어 잠금 상태, 경고표지·표지 훼손, 주위 적치물과 조작 공간을 확인합니다."},{"id":"02-panel-interior","title":"분전반 내부 — 분기 차단기·부스바·배선 덕트","caption":"문을 연 분전반 내부. DIN 레일에 걸린 분기 차단기 행, 상단의 3상 4선 부스바, 배선 덕트로 정리된 전선, 하단의 중성선·접지 바를 확인합니다."},{"id":"03-main-mccb","title":"주차단기(메인 MCCB) — 3상 4선 배선용차단기","caption":"분전반 상단의 주차단기(MCCB). 손잡이 위치(ON/OFF/TRIP), 본체 변색·탄 흔적, 단자부 부스바 연결 상태를 확인합니다."},{"id":"04-mccb-nameplate","title":"MCCB 명판·정격 표기 — 50AF 30AT 3P 2.5kA","caption":"배선용차단기 전면 명판. 50AF(프레임)·30AT(트립정격)·3P(극수)·2.5kA(정격차단용량)·460V(정격전압)를 읽고 부하·전선 허용전류와 맞는지 확인합니다."},{"id":"05-elb","title":"누전차단기(ELB) — 테스트 버튼과 정격감도전류 표기","caption":"테스트 버튼(T)이 달린 누전차단기. 정격전류·정격감도전류(예 30mA)·동작시간(0.03초) 표기를 확인하고 테스트 버튼으로 동작을 확인합니다."},{"id":"06-rcbo-mcb","title":"RCBO(누전겸용)와 MCB(소형차단기) — DIN 레일 결합","caption":"DIN 레일에 나란히 결합된 RCBO(테스트 버튼·정격 표기)와 MCB(정격전류·커브 표기). 레일 결합 상태와 정격 표기, 빈 슬롯 블랭크를 확인합니다."},{"id":"07-busbar","title":"주간선·부스바 — 3상 4선 동바와 볼트 접속부","caption":"상(R·S·T)과 중성선(N)이 색상으로 구분된 부스바. 변색·탄 흔적, 볼트 조임(토크 마크), 지지대·절연 상태를 확인합니다."},{"id":"08-door-bonding","title":"도어 접지(본딩) — 녹황 접지선과 링단자","caption":"분전반 도어와 외함을 잇는 녹황색 접지본딩 선. 양 끝 링단자·별와셔·볼트 조임 상태와 단선·부식 여부를 확인합니다."},{"id":"09-n-pe-bar","title":"중성선(N) 바와 접지(PE) 바 — 분리와 1단자 1전선","caption":"하단의 중성선 바(N, 파란·흰색 선)와 접지 바(PE, 녹황 선). 두 바가 분리되어 있고 1단자에 1전선만 결속되어 있는지 확인합니다."},{"id":"10-terminal-lug","title":"단자대·압착 단자(Y러그) — 열수축 튜브와 토크 마크","caption":"차단기 단자에 압착된 링형 단자(Y러그). 압착 상태, 열수축 튜브, 토크 마크(페인트 표시), 피복 손상 여부를 확인합니다."},{"id":"11-leakage-clamp","title":"누설전류 클램프계 — 누설전류 측정(활선)","caption":"누설전류계(리크 클램프미터)로 분기 도체를 함께 감싸 누설전류(mA)를 측정합니다. 절연장갑을 착용하고 분기별로 측정해 기록합니다."},{"id":"12-insulation-tester","title":"절연저항계(메거) — 절연저항 측정","caption":"절연저항계로 회로의 절연저항(MΩ)을 측정합니다. 측정 전 차단기 OFF·부하 분리·SPD 분리·방전을 반드시 확인합니다."},{"id":"13-thermography","title":"열화상 점검 — 단자·차단기 과열점 찾기","caption":"열화상 카메라로 분전반 차단기·단자를 촬영합니다. 다른 상보다 뜨거운 부위(빨간·노란색)를 찾아 3상 온도차(ΔT)와 절대온도를 기록합니다."},{"id":"14-warning-label","title":"경고표지·회로 명칭표 — 감전 경고와 차단기 부하명","caption":"분전반 도어 안쪽의 회로 명칭표(차단기 번호·부하명·정격)와 감전 경고표지. 실제 차단기·부하와 일치하는지 확인합니다."},{"id":"15-breaker-trip","title":"트립된 차단기 — 트립 표시와 중간 위치 손잡이","caption":"트립 표시(빨간 플래그)가 나온 배선용차단기. 트립 상태에서는 원인을 확인하기 전에 재투입하지 않습니다."},{"id":"16-overheat-damage","title":"단자 과열·탄 흔적(열화 예) — 정상 단자와 비교","caption":"과열로 피복이 검게 변하고 단자 주변이 녹아내린 상태(왼쪽)와 정상 단자(오른쪽). 접촉 불량·풀림·과부하가 원인이며 즉시 조치·교체 대상입니다."}],"diagrams":[{"id":"panel-distribution-singleline","kind":"diagram","src":"panel-distribution-singleline.png","title":"분전반 계통·구성 단선도","caption":"수전설비 → 변압기 → 저압 주배전반(ACB·MCCB) → 간선 → 분전반 주차단기 → 부스바 → 분기 차단기(MCB·ELB·RCBO) → 부하로 이어지는 흐름과, 중성선(N) 바·접지(PE) 바가 분리되어 외함·접지계통에 연결되는 구성을 함께 표시한 단선도(도해)입니다.","note":"도해 — 표시값·절차는 설계도서와 사업장 안전관리규정을 우선합니다."},{"id":"breaker-trip-diagnosis","kind":"diagram","src":"breaker-trip-diagnosis.png","title":"차단기 트립 진단 흐름도","caption":"차단기가 떨어졌을 때 ① 종류(ELB·MCCB·RCBO)와 표시 확인 → ② 부하 분리 후 1회 투입 → ③ ELB 트립이면 누전(누설전류·절연저항), MCCB 트립이면 과부하·단락 확인 → ④ 원인 조치 후 재투입 순으로 좁혀 가는 진단 흐름입니다.","note":"도해 — 반복 투입 금지, 원인 확인 전 재투입 금지."},{"id":"shutdown-restore-sequence","kind":"diagram","src":"shutdown-restore-sequence.png","title":"정전·복전 순서도(산안규칙 제319조)","caption":"정전 6단계(① 전원 확인 ② 차단·단로기 개방 ③ 잠금장치·꼬리표 ④ 잔류전하 방전 ⑤ 검전 ⑥ 단락접지)와 복전 4단계(① 작업기구·접지 제거·통전 확인 ② 작업자 철수 확인 ③ 잠금장치·꼬리표 철거 ④ 이상 확인 후 투입)를 흐름으로 정리한 도해입니다.","note":"도해 — 산업안전보건기준에 관한 규칙 제319조."}]};
+(function(){
+'use strict';
+var DATA = window.__PB_DATA__;
+var YT = DATA.yt || {};
+var K = { hist:'pb.v1.hist', draft:'pb.v1.draft', ui:'pb.v1.ui', insp:'pb.v1.inspector' };
+var app = { tab:'check', cycle:'daily', date:todayStr(), st:null, guideOpen:{}, troubleOpen:{}, logFilter:'', logOpen:{}, query:'', sheetItem:null, photoTarget:null, autoCommitted:{} };
+var photoFallback = {};
+var mem = {};
+
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function readJSON(k,fb){ try{ var s=load(k); return s?JSON.parse(s):fb; }catch(e){ return fb; } }
+function toast(m){ var t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(mem.toastT); mem.toastT=setTimeout(function(){ t.classList.remove('show'); }, 2000); }
+/* 부위 사진 (v1.1) */
+var PHOTO_NOTE='실제 이해를 돕는 예시 이미지 — 현장 제조사 기종에 따라 형상·위치가 다를 수 있습니다.';
+function photoInfo(pid){ var ps=DATA.photos||[]; for(var i=0;i<ps.length;i++){ if(ps[i].id===pid) return ps[i]; } var ds=DATA.diagrams||[]; for(var j=0;j<ds.length;j++){ if(ds[j].id===pid) return ds[j]; } return null; }
+function photoSrc(pid){ var ph=photoInfo(pid); if(ph && ph.src) return ph.src; return 'photos/'+pid+'.jpg'; }
+function photoBlock(pid){ var ph=photoInfo(pid); if(!ph) return ''; return '<button class="gphoto" type="button" data-zphoto="'+esc(pid)+'" aria-label="'+esc(ph.title)+' 크게 보기"><img src="'+esc(photoSrc(pid))+'" alt="'+esc(ph.title)+'" loading="eager" decoding="async"><span class="zoomtag">탭하여 크게 보기 ⤢</span><span class="gph-cap"><span>'+esc(ph.title)+'</span><em>부위 사진</em></span><span class="gph-note">'+esc(PHOTO_NOTE)+'</span></button>'; }
+/* 도해(v1.0.1) — sf-3 정전·복전 절차 흐름도. 부위 사진 24컷에는 세지 않는다. */
+function diagramBlock(did){ var dg=photoInfo(did); if(!dg || dg.kind!=='diagram') return ''; return '<button class="gphoto dgm" type="button" data-zphoto="'+esc(did)+'" aria-label="'+esc(dg.title)+' 크게 보기"><img src="'+esc(photoSrc(did))+'" alt="'+esc(dg.title)+'" loading="eager" decoding="async"><span class="zoomtag">탭하여 크게 보기 ⤢</span><span class="gph-cap"><span>'+esc(dg.title)+'</span><em>도해</em></span><span class="gph-note">'+esc(dg.note||'')+'</span></button>'; }
+function openZoom(pid){ var ph=photoInfo(pid); if(!ph) return; $('#zoom-title').textContent=ph.title; var img=$('#zoom-img'); img.src=photoSrc(pid); img.alt=ph.title; var znote=(ph.kind==='diagram')?(ph.note||''):PHOTO_NOTE; $('#zoom-cap').innerHTML=esc(ph.caption||ph.title)+(znote?'<small>'+esc(znote)+'</small>':''); $('#zoom').hidden=false; document.body.style.overflow='hidden'; }
+function closeZoom(){ $('#zoom').hidden=true; var sh=$('#sheet'); if(sh && sh.hidden) document.body.style.overflow=''; }
+function pad(n){ return (n<10?'0':'')+n; }
+function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function nowISO(){ var d=new Date(); return d.toISOString(); }
+function hhmm(iso){ try{ var d=new Date(iso); return pad(d.getHours())+':'+pad(d.getMinutes()); }catch(e){ return ''; } }
+var DOW=['일','월','화','수','목','금','토'];
+function fmtDate(s){
+  if(!s) return '';
+  var p=String(s).split('-'); if(p.length!==3) return s;
+  var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+  return p[0]+'. '+Number(p[1])+'월 '+Number(p[2])+'일 ('+DOW[d.getDay()]+')';
+}
+function fmtDateTime(iso){
+  try{ var d=new Date(iso); return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }catch(e){ return iso; }
+}
+function ytCard(id){
+  var v=YT[id]; if(!v) return '';
+  return '<a class="yt" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+'" target="_blank" rel="noopener noreferrer">'
+   +'<span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>'
+   +'<span style="min-width:0;flex:1"><b>'+esc(v.title)+'</b><small>'+esc(v.author)+' · '+esc(v.note)+'</small></span>'
+   +'<span class="go">YouTube ↗</span></a>';
+}
+function ytList(ids){
+  if(!ids||!ids.length) return '<div class="hintbox">이 항목에 연결된 영상이 없습니다. 현장 매뉴얼·제조사 자료를 확인하세요.</div>';
+  var h='<div class="yt-list">';
+  ids.forEach(function(id){ h+=ytCard(id); });
+  return h+'</div>';
+}
+function guideItem(id){
+  for(var i=0;i<DATA.groups.length;i++){ var g=DATA.groups[i]; for(var j=0;j<g.items.length;j++){ if(g.items[j].id===id) return {g:g, it:g.items[j], n:j+1}; } }
+  return null;
+}
+
+/* ---------- UI 설정 (테마·큰글씨) ---------- */
+function ui(){ return readJSON(K.ui,{}); }
+function applyUI(){
+  var u=ui();
+  var theme=u.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.setAttribute('data-big', u.big ? '1' : '0');
+  var bb=$('#btnBig'); if(bb){ bb.classList.toggle('on', !!u.big); }
+  var tb=$('#btnTheme');
+  if(tb){ tb.innerHTML = theme==='dark'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.2 8.2 0 1 0 20 14.5Z"/></svg>';
+  }
+  var mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.setAttribute('content', theme==='dark' ? '#090E16' : '#F3F5F9');
+}
+function setUI(patch){ var u=ui(); Object.keys(patch).forEach(function(k){ u[k]=patch[k]; }); store(K.ui, JSON.stringify(u)); applyUI(); }
+
+/* ---------- 사진 저장(IndexedDB, 실패 시 메모리/localStorage) ---------- */
+var idb=null;
+function openDB(){
+  return new Promise(function(res){ if(idb){ res(idb); return; } if(!window.indexedDB){ res(null); return; }
+    try{ var r=indexedDB.open('sv-v1',1); r.onupgradeneeded=function(){ r.result.createObjectStore('photos'); }; r.onsuccess=function(){ idb=r.result; res(idb); }; r.onerror=function(){ res(null); }; }catch(e){ res(null); }
+  });
+}
+function idbPut(id,val){ return openDB().then(function(db){ return new Promise(function(res){ if(!db){ photoFallback[id]=val; try{ localStorage.setItem('pb.v1.photo.'+id,val); }catch(e){} res(true); return; } try{ var tx=db.transaction('photos','readwrite'); tx.objectStore('photos').put(val,id); tx.oncomplete=function(){ res(true); }; tx.onerror=function(){ photoFallback[id]=val; res(true); }; }catch(e){ photoFallback[id]=val; res(true); } }); }); }
+function idbGet(id){ if(photoFallback[id]) return Promise.resolve(photoFallback[id]); if(mem.photos && mem.photos[id]) return Promise.resolve(mem.photos[id]); return openDB().then(function(db){ return new Promise(function(res){ if(!db){ res(load('pb.v1.photo.'+id)); return; } try{ var tx=db.transaction('photos','readonly'); var rq=tx.objectStore('photos').get(id); rq.onsuccess=function(){ res(rq.result||null); }; rq.onerror=function(){ res(load('pb.v1.photo.'+id)); }; }catch(e){ res(load('pb.v1.photo.'+id)); } }); }).then(function(v){ if(v){ mem.photos=mem.photos||{}; mem.photos[id]=v; } return v; }); }
+function idbDel(id){ delete photoFallback[id]; try{ localStorage.removeItem('pb.v1.photo.'+id); }catch(e){} if(mem.photos) delete mem.photos[id]; return openDB().then(function(db){ if(!db) return; try{ var tx=db.transaction('photos','readwrite'); tx.objectStore('photos').delete(id); }catch(e){} }); }
+function idbClear(){ photoFallback={}; mem.photos={}; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('pb.v1.photo.')===0) localStorage.removeItem(k); }); }catch(e){} return openDB().then(function(db){ if(!db) return; try{ var tx=db.transaction('photos','readwrite'); tx.objectStore('photos').clear(); }catch(e){} }); }
+function loadThumbs(root){
+  $$('[data-pid]',root||document).forEach(function(el){
+    var pid=el.getAttribute('data-pid'); if(!pid||el.getAttribute('data-loaded')==='1') return;
+    el.setAttribute('data-loaded','1');
+    idbGet(pid).then(function(src){ if(src){ var img=$('img',el); if(!img){ img=document.createElement('img'); img.alt='현장 사진'; el.insertBefore(img, el.firstChild); } img.src=src; var ph=$('.ph',el); if(ph) ph.style.display='none'; } });
+  });
+}
+function resizePhoto(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=760, w=img.width, h=img.height;
+        if(w>h && w>max){ h=Math.round(h*max/w); w=max; } else if(h>=w && h>max){ w=Math.round(w*max/h); h=max; }
+        var c=document.createElement('canvas'); c.width=w; c.height=h;
+        var ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
+        try{ res(c.toDataURL('image/jpeg',0.62)); }catch(e){ rej(e); }
+      };
+      img.onerror=function(){ rej(new Error('image decode')); };
+      img.src=fr.result;
+    };
+    fr.onerror=function(){ rej(new Error('read')); };
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- 점검 데이터 ---------- */
+function hist(){ var h=readJSON(K.hist,[]); return Array.isArray(h)?h:[]; }
+function saveHist(h){ store(K.hist, JSON.stringify(h)); }
+function findRec(date,cycle){ var h=hist(); for(var i=0;i<h.length;i++){ if(h[i].date===date && h[i].cycle===cycle) return h[i]; } return null; }
+function cycleDef(id){ for(var i=0;i<DATA.checks.length;i++){ if(DATA.checks[i].id===id) return DATA.checks[i]; } return DATA.checks[0]; }
+function drafts(){ var d=readJSON(K.draft,{}); if(!d || typeof d!=='object') d={}; if(d.date!==app.date || !d.byCycle) d={date:app.date, byCycle:{}}; return d; }
+function saveDraft(){ var d=drafts(); d.byCycle[app.cycle]={items:app.st.items}; store(K.draft, JSON.stringify(d)); }
+function blankItems(cycle){ var o={}; cycleDef(cycle).items.forEach(function(it){ o[it.id]={s:'',m:'',v:'',p:null}; }); return o; }
+function loadState(){
+  var cyc=cycleDef(app.cycle);
+  var d=drafts(); var dr=d.byCycle[app.cycle];
+  var rec=findRec(app.date, app.cycle);
+  var items={};
+  cyc.items.forEach(function(it){
+    var base = rec ? rec.items.filter(function(x){ return x.qid===it.id; })[0] : null;
+    var dd = dr && dr.items ? dr.items[it.id] : null;
+    items[it.id] = dd ? {s:dd.s||'', m:dd.m||'', v:dd.v||'', p:dd.p||null} : (base ? {s:base.state||'', m:base.memo||'', v:base.value||'', p:base.photo||null} : {s:'',m:'',v:'',p:null});
+  });
+  app.st={items:items};
+  app.autoCommitted[app.cycle]= !!(rec && rec.done);
+}
+function counts(){
+  var cyc=cycleDef(app.cycle), c={ok:0,bad:0,na:0,ans:0,total:cyc.items.length};
+  cyc.items.forEach(function(it){ var s=app.st.items[it.id]?app.st.items[it.id].s:''; if(s==='ok') c.ok++; else if(s==='bad') c.bad++; else if(s==='na') c.na++; if(s) c.ans++; });
+  return c;
+}
+function buildRecord(done){
+  var cyc=cycleDef(app.cycle), c=counts();
+  var items=cyc.items.map(function(it){ var st=app.st.items[it.id]||{}; return {qid:it.id, title:it.title, state:st.s||'', value:st.v||'', memo:st.m||'', photo:st.p||null}; });
+  return { id: app.date+'|'+app.cycle, date:app.date, cycle:app.cycle, cycleTitle:cyc.title, inspector:(load(K.insp)||'').trim(), savedAt:nowISO(), done:!!done, counts:{ok:c.ok,bad:c.bad,na:c.na,answered:c.ans,total:c.total}, items:items };
+}
+function commit(auto){
+  var c=counts(); var done = c.ans===c.total && c.total>0;
+  var rec=buildRecord(done);
+  var h=hist(); var idx=-1;
+  for(var i=0;i<h.length;i++){ if(h[i].id===rec.id){ idx=i; break; } }
+  if(idx>=0){ rec.savedAt = rec.savedAt; h[idx]=rec; } else { h.unshift(rec); }
+  h.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) || String(b.savedAt).localeCompare(String(a.savedAt)); });
+  if(h.length>3000) h=h.slice(0,3000);
+  saveHist(h);
+  if(auto && done) toast('모든 항목 완료 — 일지에 자동 저장됨');
+  else if(!auto) toast(done ? '일지에 저장됨 (완료)' : '진행 중인 점검을 일지에 저장함');
+  app.st.savedAt=rec.savedAt; app.st.done=done;
+  return rec;
+}
+
+/* ---------- 렌더: 점검 ---------- */
+function statusBadge(){
+  var c=counts();
+  if(!c.ans && !(findRec(app.date,app.cycle))) return '<span class="savebadge idle">아직 입력 없음</span>';
+  if(c.ans===c.total && c.total>0) return '<span class="savebadge">✓ 완료 · 일지 자동 저장</span>';
+  if(app.st.savedAt) return '<span class="savebadge">임시 저장 · '+hhmm(app.st.savedAt)+'</span>';
+  return '<span class="savebadge idle">입력 중</span>';
+}
+function renderCheck(){
+  var v=$('#view-check'); var cyc=cycleDef(app.cycle); var c=counts();
+  var insp=load(K.insp)||'';
+  var rec=findRec(app.date,app.cycle);
+  var html='<div class="wrap">';
+  html+='<div class="datebar"><input type="date" id="chkDate" value="'+esc(app.date)+'" aria-label="점검일"><button class="todaybtn" id="chkToday" type="button">오늘</button></div>';
+  html+='<div class="inspbar"><label for="chkInsp">점검자</label><input id="chkInsp" type="text" inputmode="text" placeholder="이름 (선택)" value="'+esc(insp)+'" maxlength="30"></div>';
+  html+='<div class="chips" id="cycleChips" role="tablist" aria-label="점검 주기">';
+  DATA.checks.forEach(function(cc){
+    var h=hist(); var cnt=0; var done=false;
+    var r=null; for(var i=0;i<h.length;i++){ if(h[i].date===app.date && h[i].cycle===cc.id) r=h[i]; }
+    var note = r ? (r.done ? '완료' : '진행') : (cc.items.length+'항목');
+    html+='<button class="chip'+(cc.id===app.cycle?' on':'')+'" data-cycle="'+cc.id+'" role="tab" aria-selected="'+(cc.id===app.cycle)+'">'+esc(cc.title.replace(' 점검',''))+' <small>'+esc(note)+'</small></button>';
+  });
+  html+='</div>';
+  html+='<div class="card cycle-card">';
+  html+='<div class="row between" style="align-items:flex-start;gap:10px"><div><h3>'+esc(cyc.title)+' <span class="muted" style="font-weight:700;font-size:.78rem">· '+esc(cyc.sub)+'</span></h3><div class="cycle-note">'+esc(cyc.note)+'</div></div></div>';
+  if(cyc.id==='quarterly') html+='<span class="lawtag">⚖ 분기 정비·점검 — 절연저항·접지저항·ELB 동작시험·단자 토크·청소 확인 (세부 주기는 직무고시·사업장 계획 확인)</span>';
+  if(cyc.id==='annual') html+='<span class="lawtag">⚖ 직무고시 — 절연저항·접지저항·열화상, 차단기 교체 검토, 정기검사</span>';
+  html+='<div class="prog"><div class="progbar" id="progbar"><i class="p-ok" style="width:'+(c.ok/c.total*100)+'%"></i><i class="p-bad" style="width:'+(c.bad/c.total*100)+'%"></i><i class="p-na" style="width:'+(c.na/c.total*100)+'%"></i></div>';
+  html+='<div class="progmeta"><span id="progtext">완료 '+c.ans+' / '+c.total+' · 정상 '+c.ok+' · 이상 '+c.bad+' · N/A '+c.na+'</span><span id="savebadge">'+statusBadge()+'</span></div></div>';
+  html+='<div class="cycle-actions"><button class="btn primary flex1" id="btnSave" type="button">일지에 저장</button><button class="btn flex1" id="btnReset" type="button">이 점검 비우기</button></div>';
+  html+='</div>';
+  html+='<div id="qlist">';
+  cyc.items.forEach(function(it,i){ html+=qCardHTML(it,i+1); });
+  html+='</div>';
+  html+='<div class="hintbox">입력하는 즉시 임시 저장되고, 모든 항목에 정상·이상·N/A를 고르면 일지에 자동 저장됩니다. 각 항목의 <b>부위 사진</b>을 누르면 무엇을 보는지 사진으로 크게 볼 수 있고, <b>가이드</b>를 누르면 점검 방법·정상 기준·이상 시 조치·영상 링크를 볼 수 있습니다.</div>';
+  html+='</div>';
+  v.innerHTML=html;
+  loadThumbs(v);
+  bindCheck();
+}
+function qCardHTML(it,n){
+  var st=app.st.items[it.id]||{s:'',m:'',p:null};
+  return '<div class="q-item'+(st.m||st.v||st.p?' open':'')+'" data-q="'+it.id+'" data-s="'+esc(st.s)+'">'
+   +'<div class="q-top"><span class="q-num">'+n+'</span><div class="q-title"><b>'+esc(it.title)+'</b><span class="q-hint">'+esc(it.hint||'')+'</span></div><button class="q-glink" type="button" data-guide="'+esc(it.ref)+'">가이드 ›</button></div>'
+   +'<div class="q-body">'
+   + (it.photo && photoInfo(it.photo) ? '<button class="q-photo" type="button" data-zphoto="'+esc(it.photo)+'" aria-label="부위 사진 크게 보기: '+esc(photoInfo(it.photo).title)+'"><img src="'+esc(photoSrc(it.photo))+'" alt="" loading="lazy" decoding="async"><span class="qp-t"><b>부위 사진 보기</b><small>'+esc(photoInfo(it.photo).title)+'</small></span><span class="gi-arrow">›</span></button>' : '')
+   +'<div class="seg" role="group" aria-label="'+esc(it.title)+' 판정">'
+   +'<button class="ok'+(st.s==='ok'?' on':'')+'" type="button" data-st="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>정상</button>'
+   +'<button class="bad'+(st.s==='bad'?' on':'')+'" type="button" data-st="bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v7"/><circle cx="12" cy="17.6" r="1.1" fill="currentColor" stroke="none"/></svg>이상</button>'
+   +'<button class="na'+(st.s==='na'?' on':'')+'" type="button" data-st="na">N/A</button>'
+   +'</div>'
+   +'<div class="badnote"><span>이상 항목 — 원인 확인·조치가 필요합니다.</span><button type="button" data-trouble="1">고장 대응 보기 ›</button></div>'
+   +'<div class="q-tools"><button class="tool q-memo-toggle" type="button" data-open-extra="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h5"/></svg><span class="mtx">'+((st.m||st.v||st.p)?'측정값·메모·사진 · 추가됨':'측정값·메모·사진')+'</span></button></div>'
+   +'<div class="q-extra"><input class="meas" type="text" data-meas="'+it.id+'" inputmode="text" maxlength="60" placeholder="측정값 (예: 220 V · 15 mA · 1.2 MΩ · 측정 항목이 아니면 비워 두세요)" value="'+esc(st.v||'')+'"><textarea class="memo" data-memo="'+it.id+'" placeholder="확인 사항·조치 내용·N/A 사유를 적어 두세요">'+esc(st.m||'')+'</textarea>'
+   +'<div class="photo-row"><div class="thumb" data-pid="'+(st.p?esc(st.p):'')+'" data-photobox="'+it.id+'" style="'+(st.p?'':'display:none')+'"><span class="ph">사진</span>'+(st.p?'<button class="x" type="button" data-rmphoto="'+it.id+'" aria-label="사진 삭제">✕</button>':'')+'</div>'
+   +'<button class="tool" type="button" data-photo="'+it.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.6-2.3h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg>'+(st.p?'사진 바꾸기':'사진 촬영·첨부')+'</button></div></div>'
+   +'</div></div>';
+}
+function refreshCard(qid){
+  var card=$('.q-item[data-q="'+qid+'"]'); if(!card) return;
+  var st=app.st.items[qid]||{}; card.setAttribute('data-s', st.s||'');
+  $$('.seg button',card).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-st')===st.s); });
+  var box=$('.thumb',card);
+  if(box){ box.setAttribute('data-pid', st.p||''); box.style.display = st.p?'grid':'none'; box.setAttribute('data-loaded','0');
+    if(st.p){ box.innerHTML='<span class="ph">사진</span><button class="x" type="button" data-rmphoto="'+qid+'" aria-label="사진 삭제">✕</button>'; loadThumbs(card); }
+    else box.innerHTML='<span class="ph">사진</span>';
+  }
+  var pb=$('[data-photo]',card); if(pb) pb.lastChild.textContent = st.p?'사진 바꾸기':'사진 촬영·첨부';
+  var mt=$('.q-memo-toggle',card); var mtx=mt?$('.mtx',mt):null; if(mtx) mtx.textContent = (st.m||st.v||st.p)?'측정값·메모·사진 · 추가됨':'측정값·메모·사진';
+}
+function updateProgress(){
+  var c=counts(); var bar=$('#progbar');
+  if(bar){ $('.p-ok',bar).style.width=(c.ok/c.total*100)+'%'; $('.p-bad',bar).style.width=(c.bad/c.total*100)+'%'; $('.p-na',bar).style.width=(c.na/c.total*100)+'%'; }
+  var pt=$('#progtext'); if(pt) pt.textContent='완료 '+c.ans+' / '+c.total+' · 정상 '+c.ok+' · 이상 '+c.bad+' · N/A '+c.na;
+  var sb=$('#savebadge'); if(sb) sb.innerHTML=statusBadge();
+  $$('#cycleChips .chip').forEach(function(ch){ if(ch.getAttribute('data-cycle')===app.cycle){ var sm=$('small',ch); if(sm) sm.textContent = c.ans===c.total && c.total>0 ? '완료' : c.ans>0 ? '진행' : c.total+'항목'; } });
+}
+function onState(qid,s){
+  var st=app.st.items[qid]; if(!st) return;
+  st.s = (st.s===s) ? '' : s;
+  saveDraft(); refreshCard(qid); updateProgress();
+  var c=counts();
+  if(c.ans===c.total && c.total>0){ commit(true); updateProgress(); }
+  else { var h=hist(); var rec=findRec(app.date,app.cycle); if(rec){ commit(true); updateProgress(); } }
+}
+function bindCheck(){
+  var chips=$('#cycleChips'); if(chips) chips.addEventListener('click', function(e){ var b=e.target.closest('.chip'); if(!b) return; app.cycle=b.getAttribute('data-cycle'); loadState(); renderCheck(); });
+  var d=$('#chkDate'); if(d) d.addEventListener('change', function(){ if(!d.value) return; app.date=d.value; loadState(); renderCheck(); });
+  var td=$('#chkToday'); if(td) td.addEventListener('click', function(){ app.date=todayStr(); loadState(); renderCheck(); });
+  var ins=$('#chkInsp'); if(ins) ins.addEventListener('input', function(){ store(K.insp, ins.value.slice(0,30)); });
+  var sv=$('#btnSave'); if(sv) sv.addEventListener('click', function(){ commit(false); updateProgress(); });
+  var rs=$('#btnReset'); if(rs) rs.addEventListener('click', function(){
+    if(!confirm('오늘('+fmtDate(app.date)+') ‘'+cycleDef(app.cycle).title+'’ 입력과 저장 기록을 지우고 새로 시작할까요?')) return;
+    var h=hist().filter(function(r){ return !(r.date===app.date && r.cycle===app.cycle); }); saveHist(h);
+    var dd=drafts(); delete dd.byCycle[app.cycle]; store(K.draft, JSON.stringify(dd));
+    app.st={items:blankItems(app.cycle)}; if(app.st.items) saveDraft(); renderCheck(); toast('비웠습니다');
+  });
+  var ql=$('#qlist'); if(ql){
+    ql.addEventListener('click', function(e){
+      var t=e.target; var card=t.closest('.q-item'); if(!card) return; var qid=card.getAttribute('data-q');
+      var b=t.closest('[data-st]'); if(b){ onState(qid, b.getAttribute('data-st')); return; }
+      var gl=t.closest('[data-guide]'); if(gl){ openGuide(gl.getAttribute('data-guide')); return; }
+      var zp=t.closest('[data-zphoto]'); if(zp){ openZoom(zp.getAttribute('data-zphoto')); return; }
+      var oe=t.closest('[data-open-extra]'); if(oe){ card.classList.add('open'); var tx=$('textarea',card); if(tx) tx.focus(); return; }
+      var ph=t.closest('[data-photo]'); if(ph){ app.photoTarget=qid; var inp=$('#photoFile'); inp.value=''; inp.click(); return; }
+      var rm=t.closest('[data-rmphoto]'); if(rm){ var st=app.st.items[qid]; if(st && st.p){ idbDel(st.p); st.p=null; saveDraft(); refreshCard(qid); } return; }
+      var tr=t.closest('[data-trouble]'); if(tr){ go('trouble'); return; }
+    });
+    ql.addEventListener('input', function(e){
+      var ta=e.target.closest('[data-memo]'); if(ta){ var qid=ta.getAttribute('data-memo'); if(app.st.items[qid]){ app.st.items[qid].m=ta.value; clearTimeout(mem.draftT); mem.draftT=setTimeout(saveDraft,250); } return; }
+      var mi=e.target.closest('[data-meas]'); if(mi){ var qid2=mi.getAttribute('data-meas'); if(app.st.items[qid2]){ app.st.items[qid2].v=mi.value; clearTimeout(mem.draftT); mem.draftT=setTimeout(saveDraft,250); } }
+    });
+  }
+}
+function onPhotoFile(file){
+  if(!file || !app.photoTarget) return;
+  var qid=app.photoTarget;
+  resizePhoto(file).then(function(dataUrl){
+    var pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    return idbPut(pid, dataUrl).then(function(){
+      var st=app.st.items[qid]; if(!st) return;
+      if(st.p) idbDel(st.p);
+      st.p=pid; saveDraft(); refreshCard(qid);
+      var card=$('.q-item[data-q="'+qid+'"]'); if(card) card.classList.add('open');
+      toast('사진이 첨부되었습니다');
+    });
+  }).catch(function(){ toast('사진을 처리하지 못했습니다'); }).then(function(){ app.photoTarget=null; });
+}
+
+/* ---------- 렌더: 가이드 ---------- */
+function renderGuide(){
+  var v=$('#view-guide');
+  var q=(app.query||'').trim().toLowerCase();
+  var html='<div class="wrap">';
+  html+='<div class="sec-head"><div><h2>점검 방법 백과</h2><div class="sub">부위별 관리 항목 · 점검 방법 · 정상 기준 · 이상 시 조치 · 안전 · 검증된 영상</div></div></div>';
+  html+='<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="guideSearch" type="search" inputmode="search" placeholder="항목·증상·기준 검색 (예: 분전반, 차단기, 누전, 절연)" value="'+esc(app.query||'')+'"></div>';
+  html+='<details class="card refcard"><summary><span style="width:28px;height:28px;border-radius:9px;background:var(--accSoft);display:grid;place-items:center;color:var(--accInk)">≡</span>기준값 빠른표 <span class="muted small" style="font-weight:700">'+DATA.refs.length+'개</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary><table class="reftable"><thead><tr><th>항목</th><th>정상 기준·수치</th></tr></thead><tbody>';
+  DATA.refs.forEach(function(r){ html+='<tr><td>'+esc(r.k)+'</td><td>'+esc(r.v)+'<small>'+esc(r.note)+'</small></td></tr>'; });
+  html+='</tbody></table></details>';
+  html+='<details class="card refcard"><summary><span style="width:28px;height:28px;border-radius:9px;background:var(--warnSoft);display:grid;place-items:center;color:var(--warn)">§</span>법정 기준 요약 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary><div>';
+  DATA.law.forEach(function(l){ html+='<div class="lawitem"><b>'+esc(l.t)+'</b><span>'+esc(l.d)+'</span></div>'; });
+  html+='</div></details>';
+  var total=0, shown=0;
+  DATA.groups.forEach(function(g){
+    var hit=[];
+    g.items.forEach(function(it,j){
+      var hay=(it.title+' '+it.lead+' '+g.title+' '+it.how.join(' ')+' '+it.normal.join(' ')+' '+it.abnormal.map(function(a){return a.s+' '+a.a;}).join(' ')).toLowerCase();
+      if(!q || hay.indexOf(q)>=0) hit.push({it:it,n:j+1});
+    });
+    total+=g.items.length; shown+=hit.length;
+    if(q && !hit.length) return;
+    var open = !!app.guideOpen[g.id] || !!q;
+    html+='<div class="card grp'+(open?' open':'')+'" data-grp="'+g.id+'"><button class="grp-head" type="button" aria-expanded="'+open+'"><span class="grp-no">'+g.no+'</span><span class="grp-t"><b>'+esc(g.title)+'</b><small>'+esc(g.tagline)+'</small></span><span class="grp-cnt">'+hit.length+'</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="grp-items">';
+    hit.forEach(function(h){ html+='<button class="g-item" type="button" data-gitem="'+h.it.id+'"><span class="gi-main"><b>'+esc(h.it.title)+'</b><span>'+esc(h.it.lead)+'</span></span><span class="gi-arrow">›</span></button>'; });
+    html+='</div></div>';
+  });
+  if(q && !shown) html+='<div class="card empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><div>‘'+esc(app.query)+'’ 검색 결과가 없습니다.</div></div>';
+  html+='<div class="hintbox">총 '+DATA.groups.length+'개 분류 · '+total+'개 항목 · 부위 사진 '+((DATA.photos||[]).length)+'컷 · 검증된 한국어 YouTube 영상 '+Object.keys(YT).length+'개(2026-12-26 oEmbed HTTP 200 확인). 사진은 이해를 돕는 예시이며 현장 기종에 따라 형상이 다릅니다. 영상은 YouTube로 연결되며 데이터 통신이 필요하고, 영상 내용보다 이 앱의 기준·본문이 우선합니다.</div>';
+  html+='</div>';
+  v.innerHTML=html;
+  var si=$('#guideSearch'); if(si){ si.addEventListener('input', function(){ app.query=si.value; clearTimeout(mem.qT); mem.qT=setTimeout(function(){ var pos=si.selectionStart; renderGuide(); var s=$('#guideSearch'); if(s){ s.focus(); try{ s.setSelectionRange(pos,pos); }catch(e){} } },220); }); }
+  v.addEventListener('click', function(e){
+    var gh=e.target.closest('.grp-head'); if(gh){ var g=gh.closest('.grp'); var id=g.getAttribute('data-grp'); app.guideOpen[id]=!g.classList.contains('open'); g.classList.toggle('open'); gh.setAttribute('aria-expanded', g.classList.contains('open')); return; }
+    var gi=e.target.closest('[data-gitem]'); if(gi){ openGuide(gi.getAttribute('data-gitem')); return; }
+  });
+}
+function openGuide(id){
+  var o=guideItem(id); if(!o) return;
+  var it=o.it;
+  var h='<div class="d-title">'+esc(it.title)+'</div><div class="d-lead">'+esc(it.lead)+'</div>';
+  h+=photoBlock(it.photo);
+  if(it.diagram) h+=diagramBlock(it.diagram);
+  h+='<div class="d-sec"><h4><i>1</i>관리 항목</h4><div style="font-size:.86rem;line-height:1.6">'+esc(o.g.no+' '+o.g.title)+' — '+esc(it.title)+'</div></div>';
+  h+='<div class="d-sec"><h4><i>2</i>점검 방법 (단계별)</h4><ol class="d-steps">'+it.how.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ol></div>';
+  h+='<div class="d-sec ok"><h4><i>3</i>확인해야 할 정상 기준·수치</h4><ul class="d-list">'+it.normal.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul></div>';
+  h+='<div class="d-sec bad"><h4><i>4</i>이상 시 증상·조치</h4><ul class="d-ab">'+it.abnormal.map(function(a){ return '<li><span class="s">'+esc(a.s)+'</span><span class="a">'+esc(a.a)+'</span></li>'; }).join('')+'</ul></div>';
+  h+='<div class="d-sec warn"><h4><i>5</i>주의·안전 포인트</h4><ul class="d-list warnlist">'+it.safety.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul></div>';
+  h+='<div class="d-sec"><h4><i>6</i>참고 영상 (YouTube)</h4>'+ytList(it.videos)+'</div>';
+  $('#sheet-title').textContent='점검 방법 백과 · '+o.g.no+' '+o.g.title;
+  $('#sheet-body').innerHTML=h;
+  $('#sheet').hidden=false; document.body.style.overflow='hidden';
+  $('#sheet-body').scrollTop=0;
+}
+function closeSheet(){ $('#sheet').hidden=true; document.body.style.overflow=''; }
+$('#sheet-close').addEventListener('click', closeSheet);
+$('#sheet').addEventListener('click', function(e){ if(e.target===$('#sheet')) closeSheet(); });
+$('#sheet-body').addEventListener('click', function(e){ var z=e.target.closest('[data-zphoto]'); if(z){ openZoom(z.getAttribute('data-zphoto')); } });
+$('#zoom-close').addEventListener('click', closeZoom);
+$('#zoom').addEventListener('click', function(e){ if(e.target===$('#zoom')||e.target===$('#zoom-img')||e.target.classList.contains('zoom-bd')) closeZoom(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !$('#zoom').hidden){ closeZoom(); } });
+
+/* ---------- 렌더: 대응 ---------- */
+function renderTrouble(){
+  var v=$('#view-trouble');
+  var html='<div class="wrap">';
+  html+='<div class="sec-head"><div><h2>고장·트립 빠른 대응</h2><div class="sub">증상 → 확인 순서 → 하지 말 것 → 관련 영상</div></div></div>';
+  html+='<div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.8 19.5h18.4L12 3Z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg><span>화재·감전·연료 누출·과열 등 위험이 있으면 먼저 안전한 곳으로 이동하고 전원·연료를 차단한 뒤 119·관리 책임자에게 알리세요. 아래 순서는 원인 확인용 참고이며, 자격자 지휘 아래 실시합니다.</span></div>';
+  DATA.trouble.forEach(function(t,i){
+    var open=!!app.troubleOpen[t.id];
+    html+='<div class="card t-item'+(open?' open':'')+'" data-t="'+t.id+'" data-urgent="'+(t.urgent?1:0)+'">';
+    html+='<button class="t-head" type="button" aria-expanded="'+open+'"><span class="t-ico">'+(t.urgent?'!':'?')+'</span><span class="t-tt"><b>'+esc(t.title)+'</b><small>'+esc(t.symptom)+'</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>';
+    html+='<div class="t-body"><div class="t-label">확인 순서</div><ol class="t-steps">'+t.steps.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ol>';
+    html+='<div class="t-label">하지 말 것</div><ul class="t-dont">'+t.dont.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>';
+    html+='<div class="t-label">관련 영상</div>'+ytList(t.videos)+'</div></div>';
+  });
+  html+='<div class="hintbox">증상이 해소되지 않으면 무리하게 반복 기동하지 말고 정비업체·제조사에 연락하세요. 영상은 YouTube로 연결됩니다.</div>';
+  html+='</div>';
+  v.innerHTML=html;
+  v.addEventListener('click', function(e){ var hd=e.target.closest('.t-head'); if(!hd) return; var it=hd.closest('.t-item'); var id=it.getAttribute('data-t'); app.troubleOpen[id]=!it.classList.contains('open'); it.classList.toggle('open'); hd.setAttribute('aria-expanded', it.classList.contains('open')); });
+}
+
+/* ---------- 렌더: 일지 ---------- */
+function escnl(s){ return esc(s).replace(/\n/g,'<br>'); }
+function logRecords(){
+  var h=hist().slice();
+  if(app.logFilter){ h=h.filter(function(r){ return r.date===app.logFilter; }); }
+  return h;
+}
+function stateDot(s){ return s==='ok'?'<span class="dot ok">✓</span>':s==='bad'?'<span class="dot bad">!</span>':s==='na'?'<span class="dot na">–</span>':'<span class="dot none">·</span>'; }
+function stateName(s){ return s==='ok'?'정상':s==='bad'?'이상':s==='na'?'N/A':'미입력'; }
+function renderLog(){
+  var v=$('#view-log'); var all=hist(); var list=logRecords();
+  var month=todayStr().slice(0,7); var mCount=all.filter(function(r){ return String(r.date).slice(0,7)===month; }).length;
+  var last=all.length?all[0].date:'—';
+  var html='<div class="wrap">';
+  html+='<div class="sec-head"><div><h2>점검일지·백업</h2><div class="sub">기록 열람 · 날짜 필터 · JSON 백업/복원 · 텍스트 요약</div></div></div>';
+  html+='<div class="stats"><div class="card stat"><b>'+all.length+'</b><small>전체 기록</small></div><div class="card stat"><b>'+mCount+'</b><small>이번 달</small></div><div class="card stat"><b style="font-size:.94rem;line-height:1.9">'+esc(last==='—'?'—':fmtDate(last).replace(/^\d+\. /,''))+'</b><small>최근 점검</small></div></div>';
+  html+='<div class="filters"><input type="date" id="logDate" value="'+esc(app.logFilter)+'" aria-label="날짜 필터"><button class="btn" type="button" id="logClear" style="min-height:44px">전체 보기</button></div>';
+  html+='<div class="card pad" style="margin-bottom:10px"><div class="row between" style="margin-bottom:8px"><b style="font-size:.86rem">백업·내보내기</b><span class="muted small">JSON · 텍스트</span></div><div class="io-grid"><button class="btn soft" type="button" id="btnExportJson">JSON 내보내기</button><button class="btn" type="button" id="btnImportJson">JSON 가져오기</button><button class="btn" type="button" id="btnExportText">텍스트 요약</button><button class="btn" type="button" id="btnPrint">인쇄하기</button></div><div class="hintbox" style="margin-top:9px">JSON에는 점검 기록이 담기고 <b>사진은 포함되지 않습니다</b>(사진은 기기 안에만 보관). 기기 분실·브라우저 데이터 삭제에 대비해 정기적으로 JSON을 내보내 보관하세요. 가져오기는 같은 앱의 백업 파일만 인식하며, 같은 날짜·주기 기록은 최신 파일 내용으로 바뀝니다.</div></div>';
+  if(!list.length){
+    html+='<div class="card empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg><div>'+(app.logFilter?esc(fmtDate(app.logFilter))+' 기록이 없습니다.':'아직 저장된 점검 기록이 없습니다.<br>‘점검’ 탭에서 항목을 입력하고 저장해 보세요.')+'</div></div>';
+  }
+  list.forEach(function(r){
+    var open=!!app.logOpen[r.id];
+    var c=r.counts||{};
+    html+='<div class="card logcard" data-rec="'+esc(r.id)+'">';
+    html+='<div class="log-head"><div class="row between" style="align-items:flex-start;gap:8px"><div><div class="log-date">'+esc(fmtDate(r.date))+' · '+esc(r.cycleTitle||r.cycle)+'</div><div class="log-meta"><span class="pill acc">'+(r.done?'완료':'진행 중')+'</span><span class="pill ok">정상 '+(c.ok||0)+'</span><span class="pill bad">이상 '+(c.bad||0)+'</span><span class="pill">N/A '+(c.na||0)+'</span>'+(r.inspector?'<span class="pill">점검자 '+esc(r.inspector)+'</span>':'')+'<span class="pill">저장 '+esc(hhmm(r.savedAt))+'</span></div></div><button class="tool" type="button" data-toggle-rec="'+esc(r.id)+'">'+(open?'접기':'항목 보기')+'</button></div></div>';
+    if(open){
+      html+='<div class="log-items">';
+      (r.items||[]).forEach(function(it){
+        html+='<div class="log-item">'+stateDot(it.state)+'<div class="li-main"><b>'+esc(it.title||it.qid)+' <span class="muted small" style="font-weight:700">· '+stateName(it.state)+'</span></b>'+(it.value?'<span class="li-memo"><b>측정값</b> '+esc(it.value)+'</span>':'')+(it.memo?'<span class="li-memo">'+escnl(it.memo)+'</span>':'')+(it.photo?'<div class="thumb" data-pid="'+esc(it.photo)+'"><span class="ph">사진</span></div>':'')+'</div></div>';
+      });
+      html+='<div class="log-actions"><button class="btn soft" type="button" data-text-rec="'+esc(r.id)+'">이 기록 텍스트 요약</button><button class="btn soft" type="button" data-share-rec="'+esc(r.id)+'">이 기록 공유</button><button class="btn" type="button" data-edit-rec="'+esc(r.id)+'">점검 탭에서 이어 쓰기</button><button class="btn danger" type="button" data-del-rec="'+esc(r.id)+'">삭제</button></div>';
+      html+='</div>';
+    }
+    html+='</div>';
+  });
+  html+='</div>';
+  v.innerHTML=html; loadThumbs(v);
+  $('#logDate').addEventListener('change', function(){ app.logFilter=this.value; renderLog(); });
+  $('#logClear').addEventListener('click', function(){ app.logFilter=''; renderLog(); });
+  $('#btnExportJson').addEventListener('click', function(){ openTextModal('JSON 내보내기 (백업)', JSON.stringify({app:'panelbreaker', version:1, exportedAt:nowISO(), history:hist()}, null, 1), 'panelbreaker-backup-'+todayStr()+'.json', 'application/json'); });
+  $('#btnExportText').addEventListener('click', function(){ openTextModal('텍스트 요약 내보내기', summaryText(logRecords().length?logRecords():hist()), 'panelbreaker-summary-'+todayStr()+'.txt', 'text/plain'); });
+  $('#btnImportJson').addEventListener('click', function(){ var f=$('#importFile'); f.value=''; f.click(); });
+  $('#btnPrint').addEventListener('click', function(){ window.print(); });
+  v.addEventListener('click', function(e){
+    var tg=e.target.closest('[data-toggle-rec]'); if(tg){ var id=tg.getAttribute('data-toggle-rec'); app.logOpen[id]=!app.logOpen[id]; renderLog(); return; }
+    var tx=e.target.closest('[data-text-rec]'); if(tx){ var id2=tx.getAttribute('data-text-rec'); var r=hist().filter(function(x){return x.id===id2;})[0]; if(r) openTextModal('점검일지 요약', summaryText([r]), 'panelbreaker-'+r.date+'-'+r.cycle+'.txt', 'text/plain'); return; }
+    var sx=e.target.closest('[data-share-rec]'); if(sx){ var id5=sx.getAttribute('data-share-rec'); var r5=hist().filter(function(x){return x.id===id5;})[0]; if(r5) shareOut('분전반·차단기 점검일지', summaryText([r5])); return; }
+    var ed=e.target.closest('[data-edit-rec]'); if(ed){ var id3=ed.getAttribute('data-edit-rec'); var r2=hist().filter(function(x){return x.id===id3;})[0]; if(r2){ app.date=r2.date; app.cycle=r2.cycle; loadState(); go('check'); } return; }
+    var dl=e.target.closest('[data-del-rec]'); if(dl){ var id4=dl.getAttribute('data-del-rec'); if(confirm('이 점검 기록을 삭제할까요? (되돌릴 수 없습니다)')){ saveHist(hist().filter(function(x){ return x.id!==id4; })); renderLog(); toast('기록을 삭제했습니다'); } return; }
+  });
+}
+function summaryText(recs){
+  var out=[]; out.push('[분전반·MCCB·ELB·차단기 실무 점검 일지]'); out.push('전기시설관리 실무 시리즈 4호 · v'+DATA.meta.version); out.push('');
+  if(!recs.length){ out.push('저장된 기록이 없습니다.'); return out.join('\n'); }
+  recs.forEach(function(r,ri){
+    var c=r.counts||{};
+    out.push('■ '+fmtDate(r.date)+' · '+(r.cycleTitle||r.cycle)+(r.done?' [완료]':' [진행 중]'));
+    if(r.inspector) out.push('점검자: '+r.inspector);
+    out.push('결과: 정상 '+(c.ok||0)+' · 이상 '+(c.bad||0)+' · N/A '+(c.na||0)+' (입력 '+(c.answered||0)+'/'+(c.total||0)+')');
+    var bad=(r.items||[]).filter(function(i){return i.state==='bad';});
+    if(bad.length){ out.push(''); out.push('  [이상 항목]'); bad.forEach(function(i){ out.push('  - '+i.title+(i.value?' ['+i.value+']':'')+(i.memo?' : '+i.memo.replace(/\n/g,' / '):'')); }); }
+    var okm=(r.items||[]).filter(function(i){return i.state==='ok' && i.memo;});
+    if(okm.length){ out.push(''); out.push('  [정상·메모]'); okm.forEach(function(i){ out.push('  - '+i.title+' : '+i.memo.replace(/\n/g,' / ')); }); }
+    var na=(r.items||[]).filter(function(i){return i.state==='na';});
+    if(na.length){ out.push(''); out.push('  [N/A] '+na.map(function(i){return i.title;}).join(', ')); }
+    out.push(''); out.push('  전체 항목:');
+    (r.items||[]).forEach(function(i,ix){ out.push('  '+(ix+1)+'. ['+stateName(i.state)+'] '+i.title+(i.value?' · 측정값 '+i.value:'')+(i.memo?' — '+i.memo.replace(/\n/g,' / '):'')); });
+    if(ri<recs.length-1){ out.push(''); out.push('----------------------------------------'); out.push(''); }
+  });
+  out.push(''); out.push('※ '+DATA.disclaimer);
+  return out.join('\n');
+}
+$('#importFile').addEventListener('change', function(){
+  var f=this.files && this.files[0]; if(!f) return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      var j=JSON.parse(fr.result);
+      if(!j || j.app!=='panelbreaker' || !Array.isArray(j.history)) { toast('이 앱의 JSON 백업 파일이 아닙니다'); return; }
+      var valid=j.history.filter(function(r){ return r && typeof r.date==='string' && typeof r.cycle==='string' && Array.isArray(r.items); });
+      if(!valid.length){ toast('가져올 기록이 없습니다'); return; }
+      if(!confirm('백업 기록 '+valid.length+'건을 가져옵니다. 같은 날짜·주기 기록은 백업 내용으로 바뀝니다. 계속할까요?')) return;
+      var h=hist();
+      valid.forEach(function(r){ var i=-1; for(var k=0;k<h.length;k++){ if(h[k].id===r.id){ i=k; break; } } if(i>=0) h[i]=r; else h.push(r); });
+      h.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) || String(b.savedAt||'').localeCompare(String(a.savedAt||'')); });
+      saveHist(h); renderLog(); toast(valid.length+'건을 가져왔습니다');
+    }catch(e){ toast('JSON을 읽지 못했습니다: '+e.message); }
+  };
+  fr.readAsText(f);
+});
+
+/* ---------- 시스템 공유(안드로이드 Intent.ACTION_SEND) · JSON 백업 저장 ---------- */
+function nativeBridge(){ try{ return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PanelBreakerBridge) || null; }catch(e){ return null; } }
+function fallbackShare(title, text){
+  if(navigator.share){ navigator.share({title:title, text:text}).then(function(){}, function(err){ if(!err || err.name!=='AbortError'){ toast('공유를 열지 못했습니다. 복사하기를 이용하세요'); } }); }
+  else { toast('이 환경에서는 공유 창을 열 수 없습니다. 복사하기를 이용하세요'); }
+}
+function shareOut(title, text){
+  var br=nativeBridge();
+  if(br && br.shareText){ br.shareText({title:title, text:text}).then(function(){ toast('공유 창을 열었습니다'); }, function(){ fallbackShare(title, text); }); return; }
+  fallbackShare(title, text);
+}
+
+/* ---------- 텍스트 모달 ---------- */
+var tmFile=null, tmType='text/plain';
+function openTextModal(title, text, filename, type){
+  $('#tm-title').textContent=title;
+  tmFile=filename||null; tmType=type||'text/plain';
+  $('#tm-body').innerHTML='<textarea class="textarea-copy" id="tmText" readonly></textarea><div class="io-grid" style="margin-top:10px"><button class="btn primary" type="button" id="tmCopy">복사하기</button><button class="btn soft" type="button" id="tmShare">공유하기</button><button class="btn soft" type="button" id="tmDown">파일로 저장</button></div><div class="hintbox" style="margin-top:9px">안드로이드 앱에서는 ‘공유하기’로 카카오톡·문자·메일 등에 바로 보내고, ‘파일로 저장’으로 다운로드 폴더에 저장합니다. 브라우저에서는 ‘복사하기’ 후 붙여넣거나 ‘파일로 저장’을 쓰세요.</div>';
+  $('#tmText').value=text;
+  $('#textmodal').hidden=false; document.body.style.overflow='hidden';
+  $('#tmCopy').addEventListener('click', function(){
+    var ta=$('#tmText'); ta.focus(); ta.select();
+    var done=function(){ toast('복사했습니다'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(done, function(){ try{ document.execCommand('copy'); done(); }catch(e){ toast('복사가 막혔습니다. 길게 눌러 전체 선택 후 복사하세요'); } }); }
+    else { try{ document.execCommand('copy'); done(); }catch(e){ toast('길게 눌러 전체 선택 후 복사하세요'); } }
+  });
+  $('#tmShare').addEventListener('click', function(){ shareOut(title, $('#tmText').value); });
+  $('#tmDown').addEventListener('click', function(){
+    var br=nativeBridge();
+    if(br && br.saveBackup){
+      br.saveBackup({filename:tmFile||'panelbreaker-backup.json', content:$('#tmText').value}).then(function(res){ toast('저장됨: '+(res && res.path ? res.path : (tmFile||'파일'))); }, function(){ toast('저장하지 못했습니다. 공유하기·복사하기를 이용하세요'); });
+      return;
+    }
+    try{
+      var blob=new Blob([$('#tmText').value], {type:tmType});
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=tmFile||'export.txt'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+      toast('저장을 시도했습니다. 안 되면 복사하기를 이용하세요');
+    }catch(e){ toast('저장이 막혔습니다. 복사하기를 이용하세요'); }
+  });
+}
+function closeTextModal(){ $('#textmodal').hidden=true; document.body.style.overflow=''; }
+$('#tm-close').addEventListener('click', closeTextModal);
+$('#textmodal').addEventListener('click', function(e){ if(e.target===$('#textmodal')) closeTextModal(); });
+
+/* ---------- 렌더: 설정 ---------- */
+function renderSettings(){
+  var v=$('#view-settings'); var u=ui();
+  var theme=document.documentElement.getAttribute('data-theme');
+  var html='<div class="wrap">';
+  html+='<div class="sec-head"><div><h2>시리즈 안내·설정</h2><div class="sub">전기시설관리 실무 시리즈 12주제 · 화면 설정 · 앱 정보</div></div></div>';
+  html+='<div class="card pad" style="margin-bottom:10px"><div class="row between" style="margin-bottom:8px"><b style="font-size:.9rem">전기시설관리 실무 시리즈</b><span class="pill acc">3호 제작 완료</span></div><div class="ser-grid">';
+  DATA.series.forEach(function(s){
+    var cur=s.status==='current';
+    html+='<div class="ser'+(cur?' cur':'')+'"><span class="sno">'+pad(s.no)+'</span><span class="st"><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></span><span class="badge">'+(cur?('현재 · '+esc(s.ver||'v1.0.0')):(s.status==='next'?'다음 주제':(s.status==='done'?('완료 · '+esc(s.ver||'v1.0.0')):'예정')))+'</span></div>';
+  });
+  html+='</div><div class="hintbox" style="margin-top:10px">각 주제마다 전용 앱과 실무 책을 한 권씩 만들고, 이 앱은 통합 업데이트됩니다.</div></div>';
+
+  html+='<div class="card" style="margin-bottom:10px;overflow:hidden">';
+  html+='<div class="setrow"><span class="sl"><b>화면 모드</b><small>라이트 / 다크(현장 야간·실내 조명 대응)</small></span><span class="seg2"><button type="button" data-theme-set="light" class="'+(theme==='light'?'on':'')+'">라이트</button><button type="button" data-theme-set="dark" class="'+(theme==='dark'?'on':'')+'">다크</button></span></div>';
+  html+='<div class="setrow"><span class="sl"><b>큰 글씨·한 손 모드</b><small>글씨와 버튼을 키워 장갑 낀 손·야외에서도 쉽게</small></span><button type="button" class="sw'+(u.big?' on':'')+'" id="swBig" role="switch" aria-checked="'+(!!u.big)+'" aria-label="큰 글씨·한 손 모드"></button></div>';
+  html+='<div class="setrow"><span class="sl"><b>기본 점검자 이름</b><small>일지에 자동으로 기록됩니다</small></span><input id="setInsp" type="text" placeholder="이름" maxlength="30" value="'+esc(load(K.insp)||'')+'" style="min-height:42px;width:120px;border:1px solid var(--ln);border-radius:11px;background:var(--sf);padding:0 10px;font-weight:700;text-align:right"></div>';
+  html+='</div>';
+
+  html+='<div class="card pad" style="margin-bottom:10px"><b style="font-size:.88rem">앱 정보</b><div class="about" style="margin-top:6px"><b>분전반·MCCB·ELB·차단기 실무 점검</b> v'+DATA.meta.version+' · 전기시설관리 실무 시리즈 4호<br>점검일지는 참고용 기록이며 법정 전기설비 점검기록서·정기검사 서류를 대체하지 않습니다. 기록·사진은 이 기기에만 저장되므로 정기적으로 JSON 백업(사진 제외)을 보관하세요.<br>점검 항목 '+DATA.groups.reduce(function(a,g){return a+g.items.length;},0)+'개 · 주기별 점검표 '+DATA.checks.reduce(function(a,c){return a+c.items.length;},0)+'개 · 고장 대응 '+DATA.trouble.length+'개 · 부위 사진 '+((DATA.photos||[]).length)+'컷 · 검증된 영상 '+Object.keys(YT).length+'개<br>모든 데이터는 이 기기 안에만 저장됩니다(앱 자체 전송 없음). 인터넷 없이 동작하며, 영상 링크를 누를 때만 YouTube로 연결됩니다.</div><div class="row wrapflex" style="margin-top:10px"><a class="tool" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a><button class="tool" type="button" id="btnResetAll" style="color:var(--bad)">저장 데이터 전체 초기화</button></div></div>';
+
+  html+='<div class="card pad"><b style="font-size:.88rem">안내·면책</b><div class="about" style="margin-top:6px">'+esc(DATA.disclaimer)+'</div><div class="about" style="margin-top:8px;color:var(--ink3)">최종 갱신 '+esc(DATA.meta.updated)+' · 전기안전관리자의 직무에 관한 고시(기후에너지환경부고시 제2025-15호)·한국전기설비규정(KEC) 등 최신 기준을 확인하고 사용하세요.</div></div>';
+  html+='</div>';
+  v.innerHTML=html;
+  v.addEventListener('click', function(e){
+    var ts=e.target.closest('[data-theme-set]'); if(ts){ setUI({theme:ts.getAttribute('data-theme-set')}); renderSettings(); return; }
+    if(e.target.closest('#swBig')){ setUI({big: !ui().big}); renderSettings(); return; }
+    if(e.target.closest('#btnResetAll')){
+      if(confirm('점검 기록·임시 저장·사진·설정을 모두 지우고 초기 상태로 되돌릴까요? (되돌릴 수 없습니다)')){
+        try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('pb.v1.')===0) localStorage.removeItem(k); }); }catch(e){}
+        idbClear().then(function(){ location.reload(); });
+      }
+    }
+  });
+  var si=$('#setInsp'); if(si) si.addEventListener('input', function(){ store(K.insp, si.value.slice(0,30)); });
+}
+
+/* ---------- 내비게이션 ---------- */
+function go(tab){
+  app.tab=tab;
+  $$('.view').forEach(function(s){ s.classList.remove('active'); });
+  var el=$('#view-'+tab); if(el) el.classList.add('active');
+  $$('.tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===tab); });
+  if(tab==='check') renderCheck();
+  else if(tab==='guide') renderGuide();
+  else if(tab==='trouble') renderTrouble();
+  else if(tab==='log') renderLog();
+  else if(tab==='settings') renderSettings();
+  window.scrollTo(0,0);
+}
+$$('.tab').forEach(function(b){ b.addEventListener('click', function(){ go(b.getAttribute('data-tab')); }); });
+$('#btnTheme').addEventListener('click', function(){ var cur=document.documentElement.getAttribute('data-theme'); setUI({theme: cur==='dark'?'light':'dark'}); if(app.tab==='settings') renderSettings(); });
+$('#btnBig').addEventListener('click', function(){ setUI({big: !ui().big}); if(app.tab==='settings') renderSettings(); });
+$('#photoFile').addEventListener('change', function(){ var f=this.files && this.files[0]; if(f) onPhotoFile(f); this.value=''; });
+
+/* ---------- 시작 ---------- */
+applyUI();
+loadState();
+go('check');
+if('serviceWorker' in navigator && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) && location.protocol.indexOf('http')===0){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+}
+window.addEventListener('pagehide', function(){ try{ saveDraft(); }catch(e){} });
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden'){ try{ saveDraft(); }catch(e){} } });
+window.__ss = { go:go, state:function(){ return {tab:app.tab, cycle:app.cycle, date:app.date, counts:counts(), hist:hist().length}; }, openGuide:openGuide };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "name": "분전반·MCCB·ELB·차단기 실무 점검",
+  "short_name": "분전반·차단기 점검",
+  "description": "분전반 외함·부스바·접지, MCCB·ELB·RCBO·MCB 차단기, 누설전류·절연저항·접지저항·열화상 점검 항목·점검 방법·정상 기준·이상 시 조치·안전 포인트와 검증된 한국어 YouTube 영상을 한 곳에. 일간·주간·월간·분기·연간 점검표, 트립 진단, 점검일지·백업까지 인터넷 없이 쓰는 현장 점검 앱. 전기시설관리 실무 시리즈 4호.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#F3F5F9",
+  "theme_color": "#0C1A2E",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ KIT="$ROOT/playstore-launch-kit"
 #   bible-journal           → 통독·기도 다이어리 (교회 다이어리 패밀리 5호 · 만년형 성경일독·기도수첩)
 #   substation              → 수변전설비 실무 점검 (전기시설관리 실무 시리즈 2호)
 #   upsbattery              → UPS·정류기반·축전지 실무 점검 (전기시설관리 실무 시리즈 3호)
+#   panelbreaker            → 분전반·MCCB·ELB·차단기 실무 점검 (전기시설관리 실무 시리즈 4호)
 TARGET="$(tr -d '[:space:]' < "$ROOT/.artifact-target" 2>/dev/null || true)"
 TARGET="${TARGET:-shift-calendar}"
 echo "== 빌드 대상: $TARGET"
@@ -57,6 +58,10 @@ fi
 
 if [ "$TARGET" = "upsbattery" ]; then
   exec bash "$ROOT/scripts/build-upsbattery-apk.sh"
+fi
+
+if [ "$TARGET" = "panelbreaker" ]; then
+  exec bash "$ROOT/scripts/build-panel-breaker-apk.sh"
 fi
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
