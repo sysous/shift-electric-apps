@@ -641,6 +641,11 @@
     .tab{font-size:12px; padding:0 11px}
     .vseg button{font-size:11.5px}
     .pf-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
+  /* v1.3.0 — 좁은 화면(≤389px)에서는 점검일·점검자 2열이 좁아 날짜 텍스트가 달력 아이콘과 겹치므로 1열 전체 폭으로 배치
+     (360px 실측: 2열이면 date 입력 117.5px < '12/28/2026' 100px + 달력 아이콘 → 겹침, 1열이면 278px) */
+  @media (max-width:389px){
     .ck-fields{grid-template-columns:minmax(0,1fr)}
   }
 
