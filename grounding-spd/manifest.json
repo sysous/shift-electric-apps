@@ -1,0 +1,49 @@
+{
+  "name": "접지·피뢰·SPD 실무 점검",
+  "short_name": "접지·피뢰·SPD 점검",
+  "description": "접지 계통·등전위본딩·접지저항 측정, 피뢰설비(수뢰부·인하도선·접지극·피뢰기), 서지보호장치(SPD) 선정·설치·점검 항목·점검 방법·정상 기준·이상 시 조치·안전 포인트와 검증된 한국어 YouTube 영상을 한 곳에. 일간·주간·월간·분기·연간 점검표, 접지저항 판정, 점검일지·백업까지 인터넷 없이 쓰는 현장 점검 앱. 전기시설관리 실무 시리즈 5호.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#F3F5F9",
+  "theme_color": "#0C1A2E",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "grounding-spd-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "접지·피뢰·SPD 실무 점검 — 접지 계통·등전위본딩·접지저항 측정, 피뢰설비(수뢰부·인하도선·접지극·피뢰기), 서지보호장치(SPD) 선정·설치·점검, 주기별 점검표·일지 (전기시설관리 실무 시리즈 5호 · Capacitor 안드로이드 래퍼 · PWA 를 APK로 감싼다)",
+  "scripts": {
+    "www": "rm -rf www && mkdir -p www && cp -R ../grounding-spd/. www/",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "apk": "cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

@@ -278,13 +278,31 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ upsbattery-kit/          UPS·정류기반·축전지 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · UpsBatteryBridge)
 ├─ panel-breaker/           분전반·MCCB·ELB·차단기 실무 점검 · 전기시설관리 실무 시리즈 4호 (index.html, manifest.json, sw.js, privacy.html, icons/, photos/, 도해 3종)
 ├─ panel-breaker-kit/       분전반·MCCB·ELB·차단기 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · PanelBreakerBridge)
+├─ grounding-spd/           접지·피뢰·SPD 실무 점검 · 전기시설관리 실무 시리즈 5호 (index.html, manifest.json, sw.js, privacy.html, icons/, photos/, 도해 4종)
+├─ grounding-spd-kit/       접지·피뢰·SPD 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · GroundingSpdBridge)
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
-├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh · build-bible-journal-apk.sh · build-substation-apk.sh · build-upsbattery-apk.sh · build-panel-breaker-apk.sh (Actions 가 실행하는 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh · build-bible-journal-apk.sh · build-substation-apk.sh · build-upsbattery-apk.sh · build-panel-breaker-apk.sh · build-grounding-spd-apk.sh (Actions 가 실행하는 빌드)
 ├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서
 ```
+
+## 2026-12-29 추가 — 접지·피뢰·SPD 실무 점검 v1.0.0 (전기시설관리 실무 시리즈 5호)
+
+- **v1.0.0(versionCode 1)**: 부위 사진 16컷, 도해 4종(`grounding-system-singleline.png` 접지시스템 구성·계통 단선도 · `grounding-resistance-3pole.png` 3극법 전위강하법 측정 배치도 · `lightning-protection-system.png` 피뢰시스템 구성·보호범위 · `spd-installation-levels.png` SPD 타입 1·2·3 설치 위치와 보호협조), SW 캐시 `grounding-spd-v1.0.0`. (로컬 브랜치 `grounding-spd-v1.0.0-local` — 아직 push 전)
+
+| 무엇 | 주소/경로 |
+|---|---|
+| 웹앱 소스(PWA) | `grounding-spd/` |
+| 빌드 키트 | `grounding-spd-kit/` (Capacitor · 아이콘 · splash · Android 브릿지 `GroundingSpdBridge`) |
+
+- 패키지 `com.parkyunjae.groundingspd`, **v1.0.0(versionCode 1)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서), **`captureInput: false`**.
+- 5탭: **점검**(일간 7·주간 5·월간 6·분기 7·반기·연간 9 = 34항목, 정상/이상/N/A + 측정값·메모·사진) · **가이드**(6분류 40항목: 접지 기초·목적·구분·계통 / 접지극·접지도체·등전위본딩 시공 / 접지저항 측정·판정 / 피뢰설비 — 수뢰부·인하도선·접지극·피뢰기 / SPD(서지보호장치) — 선정·설치·점검 / 안전·법정 점검·기록 관리, 부위 사진 16컷 + 도해 4종, 기준값 빠른표 22개, 법정 기준 7개) · **대응**(고장 대응 14개) · **일지**(기록·날짜 필터·JSON 백업/복원·텍스트 요약·시스템 공유) · **설정**(시리즈 로드맵 1~12호).
+- **공유·백업**: Android `Intent.ACTION_SEND` 브릿지 `GroundingSpdBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백, `GroundingSpdBridge.saveBackup`(MediaStore Downloads).
+- 인터넷 없이 동작, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
+- 검수·검증 기록: `documents/facility-series/05-grounding-spd/VERIFICATION.md` · `REVIEWS.md`
+- 원스토어 등록·뮤즈 예약·피클 미니앱 최종 제출은 사용자 최종 허락 대기.
 
 ## 공통 원칙
 

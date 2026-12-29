@@ -22,6 +22,7 @@ KIT="$ROOT/playstore-launch-kit"
 #   substation              → 수변전설비 실무 점검 (전기시설관리 실무 시리즈 2호)
 #   upsbattery              → UPS·정류기반·축전지 실무 점검 (전기시설관리 실무 시리즈 3호)
 #   panelbreaker            → 분전반·MCCB·ELB·차단기 실무 점검 (전기시설관리 실무 시리즈 4호)
+#   groundingspd            → 접지·피뢰·SPD 실무 점검 (전기시설관리 실무 시리즈 5호)
 TARGET="$(tr -d '[:space:]' < "$ROOT/.artifact-target" 2>/dev/null || true)"
 TARGET="${TARGET:-shift-calendar}"
 echo "== 빌드 대상: $TARGET"
@@ -62,6 +63,10 @@ fi
 
 if [ "$TARGET" = "panelbreaker" ]; then
   exec bash "$ROOT/scripts/build-panel-breaker-apk.sh"
+fi
+
+if [ "$TARGET" = "groundingspd" ]; then
+  exec bash "$ROOT/scripts/build-grounding-spd-apk.sh"
 fi
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
