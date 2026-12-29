@@ -212,7 +212,7 @@
 - **공유·백업**: Android `Intent.ACTION_SEND` 브릿지 `SubstationBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백, `SubstationBridge.saveBackup`(MediaStore Downloads).
 - 100% 오프라인, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
 - 검수·검증 기록: `documents/facility-series/02-substation/VERIFICATION.md` · `REVIEWS.md`
-- 원스토어 등록·뮤즈 예약·피클 미니앱 최종 제출은 사용자 최종 허락 대기.
+- 원스토어 신규 등록·검증요청 접수 완료(2026-12-29 12:05 KST · AID `OA01016441`) · 뮤즈 `@haruapplab` 홍보 전달은 주간 한도 초기화(12-29 23:44) 이후 · 피클 미니앱 스토어 최종 제출은 사용자 확인 대기.
 
 ## 2026-12-27 추가 — UPS·정류기반·축전지 실무 점검 v1.0.0 (전기시설관리 실무 시리즈 3호)
 
@@ -232,7 +232,7 @@
 - **검증된 한국어 YouTube 111개**(oEmbed HTTP 200 111/111) → 책 QR 111/111 OpenCV 2중 디코드.
 - 인터넷 없이 동작, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
 - 검수·검증 기록: `documents/facility-series/03-ups-battery/VERIFICATION.md` · `REVIEWS.md`
-- 원스토어 등록·뮤즈 예약·피클 미니앱 최종 제출은 사용자 최종 허락 대기.
+- 원스토어 신규 등록·검증요청 접수 완료(2026-12-29 12:05 KST · AID `OA01016441`) · 뮤즈 `@haruapplab` 홍보 전달은 주간 한도 초기화(12-29 23:44) 이후 · 피클 미니앱 스토어 최종 제출은 사용자 확인 대기.
 
 ## 2026-12-28 추가 — 분전반·MCCB·ELB·차단기 실무 점검 v1.0.0 (전기시설관리 실무 시리즈 4호)
 
@@ -248,7 +248,7 @@
 - **공유·백업**: Android `Intent.ACTION_SEND` 브릿지 `PanelBreakerBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백, `PanelBreakerBridge.saveBackup`(MediaStore Downloads).
 - 인터넷 없이 동작, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
 - 검수·검증 기록: `documents/facility-series/04-panel-breaker/VERIFICATION.md` · `REVIEWS.md`
-- 원스토어 등록·뮤즈 예약·피클 미니앱 최종 제출은 사용자 최종 허락 대기.
+- 원스토어 신규 등록·검증요청 접수 완료(2026-12-29 12:05 KST · AID `OA01016441`) · 뮤즈 `@haruapplab` 홍보 전달은 주간 한도 초기화(12-29 23:44) 이후 · 피클 미니앱 스토어 최종 제출은 사용자 확인 대기.
 
 ## 폴더
 
@@ -290,10 +290,13 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 
 ## 2026-12-29 추가 — 접지·피뢰·SPD 실무 점검 v1.0.0 (전기시설관리 실무 시리즈 5호)
 
-- **v1.0.0(versionCode 1)**: 부위 사진 16컷, 도해 4종(`grounding-system-singleline.png` 접지시스템 구성·계통 단선도 · `grounding-resistance-3pole.png` 3극법 전위강하법 측정 배치도 · `lightning-protection-system.png` 피뢰시스템 구성·보호범위 · `spd-installation-levels.png` SPD 타입 1·2·3 설치 위치와 보호협조), SW 캐시 `grounding-spd-v1.0.0`. (로컬 브랜치 `grounding-spd-v1.0.0-local` — 아직 push 전)
+- **v1.0.0(versionCode 1)**: 부위 사진 16컷, 도해 4종(`grounding-system-singleline.png` 접지시스템 구성·계통 단선도 · `grounding-resistance-3pole.png` 3극법 전위강하법 측정 배치도 · `lightning-protection-system.png` 피뢰시스템 구성·보호범위 · `spd-installation-levels.png` SPD 타입 1·2·3 설치 위치와 보호협조), SW 캐시 `grounding-spd-v1.0.0`. (2026-12-29 main 배포 완료 · APK `downloads/grounding-spd-v1.0.0.apk` · 원스토어 AID `OA01016441` 검증요청 접수)
 
 | 무엇 | 주소/경로 |
 |---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/grounding-spd/ |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/grounding-spd-v1.0.0.apk |
+| 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/grounding-spd/privacy.html |
 | 웹앱 소스(PWA) | `grounding-spd/` |
 | 빌드 키트 | `grounding-spd-kit/` (Capacitor · 아이콘 · splash · Android 브릿지 `GroundingSpdBridge`) |
 
@@ -302,7 +305,7 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 - **공유·백업**: Android `Intent.ACTION_SEND` 브릿지 `GroundingSpdBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백, `GroundingSpdBridge.saveBackup`(MediaStore Downloads).
 - 인터넷 없이 동작, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
 - 검수·검증 기록: `documents/facility-series/05-grounding-spd/VERIFICATION.md` · `REVIEWS.md`
-- 원스토어 등록·뮤즈 예약·피클 미니앱 최종 제출은 사용자 최종 허락 대기.
+- 원스토어 신규 등록·검증요청 접수 완료(2026-12-29 12:05 KST · AID `OA01016441`) · 뮤즈 `@haruapplab` 홍보 전달은 주간 한도 초기화(12-29 23:44) 이후 · 피클 미니앱 스토어 최종 제출은 사용자 확인 대기.
 
 ## 공통 원칙
 
