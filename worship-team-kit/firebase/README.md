@@ -51,7 +51,8 @@
 ## v2.1.13 초안 추가 규칙 (팀 공용 필기 `teamAnnotations` · **로컬 초안 · 게시 안 함**)
 
 - `teams/{teamId}/teamAnnotations/{songId}` — 곡당 1문서(문서 ID = songId). 앱의 「팀 동기화」 버튼을 눌렀을 때만 읽고 쓴다(실시간 구독 없음).
-  - 허용 필드 9개: `songId, strokes, version, updatedBy, updatedByName, updatedAt, createdBy, createdByName, createdAt`
+  - 허용 필드 10개: `songId, strokes, sheetRef, version, updatedBy, updatedByName, updatedAt, createdBy, createdAt` (+ `createdByName`) — `sheetRef` = 업로드 당시 악보 version:updatedAt 문자열(≤80자), 악보가 교체되면 앱이 「⚠ 이전 악보 기준」 표시
+- update 시 `createdBy` · `createdAt` · `version == resource.version + 1` 유지 검증
   - `strokes` = 정규화(0..1) 획 좌표 JSON 문자열, 2자 이상 ~ **200,000자 이하**(용량 폭주 방지)
   - create: `version == 1` · `createdBy == auth.uid` · `updatedBy == auth.uid` / update: `createdBy` 유지 · `version == resource.version + 1` / delete: 팀원 누구나
 - **배포 전 규칙 반영 필요**: 현재 운영자 서버(`worship-team-diary`) 라이브 규칙에는 이 컬렉션이 없다. 게시 전까지 팀 필기 올리기는 `permission-denied` 로 거부되며, 앱은 「팀 서버 규칙이 아직 새 버전이 아닐 수 있어요」 안내를 보여 준다.

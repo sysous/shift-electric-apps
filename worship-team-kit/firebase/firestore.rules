@@ -213,7 +213,7 @@ service cloud.firestore {
     //   1곡당 1문서(문서 ID = songId). 획은 정규화(0..1) 좌표 JSON 문자열 ≤ 200,000자.
     //   앱은 「팀 동기화」 버튼을 눌렀을 때만 읽고 쓴다(자동 실시간 동기화 없음).
     function teamAnnotationFields() {
-      return ['songId', 'strokes', 'version', 'updatedBy', 'updatedByName', 'updatedAt', 'createdBy', 'createdByName', 'createdAt'];
+      return ['songId', 'strokes', 'sheetRef', 'version', 'updatedBy', 'updatedByName', 'updatedAt', 'createdBy', 'createdByName', 'createdAt'];
     }
     function validTeamAnnotation(songId) {
       return request.resource.data.keys().hasOnly(teamAnnotationFields())
@@ -224,6 +224,7 @@ service cloud.firestore {
         && request.resource.data.strokes is string
         && request.resource.data.strokes.size() >= 2
         && request.resource.data.strokes.size() <= 200000
+        && maxLen(request.resource.data.sheetRef, 80)
         && request.resource.data.version is int && request.resource.data.version >= 1
         && request.resource.data.updatedAt is number
         && request.resource.data.createdAt is number;
@@ -237,6 +238,7 @@ service cloud.firestore {
       allow update: if isMember(teamId)
         && validTeamAnnotation(songId)
         && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.version == resource.data.version + 1;
       allow delete: if isMember(teamId);
     }

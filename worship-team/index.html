@@ -147,6 +147,13 @@ body.sheet-open #app,body.sheet-open .tabbar{visibility:hidden}
 .ink-sync-msg.ok{color:var(--teal)}
 .ink-sync-msg.err{color:var(--red)}
 .ink-sync-del{min-height:44px!important;padding:0 14px!important;font-size:calc(12.5px*var(--fs,1))!important}
+.ink-xprev{position:fixed;inset:0;z-index:92;background:rgba(8,9,16,.96);color:#fff;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+.ink-xprev-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ink-xprev-h b{font-size:calc(15px*var(--fs,1))}
+.ink-xprev-x{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#fff;color:#161826;font-weight:800;cursor:pointer;font-size:calc(13px*var(--fs,1))}
+.ink-xprev-t{margin:8px 0;font-size:calc(12.5px*var(--fs,1));line-height:1.55;color:rgba(255,255,255,.92)}
+.ink-xprev-b{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.ink-xprev-b img{max-width:100%;max-height:100%;object-fit:contain;display:block;background:#fff;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 </style>
 </head>
 <body>
@@ -1609,7 +1616,7 @@ function putSheetLocal(rec){
   return sheetIdbPut(Object.assign({},c,{dataUrl:rec.dataUrl})).then(function(){return rec;},function(){return rec;});
 }
 function removeSheetLocal(id){
-  try{ if(typeof inkForget==='function')inkForget(id); }catch(e){}
+  /* v2.1.13 — 남의 삭제(원격)로까지 내 필기를 지우지 않는다. 내가 악보를 삭제할 때(deleteSheetRec)만 정리 */
   delete sheetImgCache[id];
   var meta=sheetMetaAll(); delete meta[id]; saveJSON('sheetsMeta',meta);
   return sheetIdbDel(id);
@@ -1735,6 +1742,7 @@ function flushPendingSheets(){
 }
 function deleteSheetRec(songId){
   var prev=sheetRecOf(songId);
+  try{ if(typeof inkForget==='function')inkForget(songId); }catch(e){}
   var p=removeSheetLocal(songId);
   if(team){
     addTombstone('scoreSheets',songId);saveTombstones();
@@ -2633,7 +2641,7 @@ function shareText(title,text){
 }
 
 /* ── v2.1.0 · 내 무료 Firebase(교회 전용 클라우드) 설정 검증·저장 ─────────── */
-var FIRESTORE_RULES_TEXT = "rules_version = '2';\n\n// ─────────────────────────────────────────────────────────────\n// 콘티 다이어리 v2.0.1 · Firestore 보안 규칙 (Spark 무료 요금제)\n//\n// 원칙\n//  1. 로그인한(익명 포함) 사용자만 접근한다.  `allow read, write: if true` 같은 전체 공개 규칙 없음.\n//  2. 초대코드(inviteCodes/{code})로 합류해 members/{uid} 문서가 있는 사람만 팀 데이터를 읽고 쓴다.\n//  3. 팀원 누구나 콘티(services)·곡(songs)를 만들고·고치고·지울 수 있다.\n//     (콘티를 돌아가면서 만들고, 삭제도 팀원 누구나 가능 — 단, 앱에서 확인 다이얼로그를 거친다)\n//  4. 팀 설정(팀 이름·초대코드 재발급·팀 해산·팀원 내보내기)은 리더(ownerUid)만 할 수 있다.\n//  5. 모든 쓰기는 보낸 사람 uid(updatedBy)와 작성자(createdBy)를 검증하고, 문자열·개수 상한으로 악용을 막는다.\n// ─────────────────────────────────────────────────────────────\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function signedIn() {\n      return request.auth != null;\n    }\n    function teamRef(teamId) {\n      return /databases/$(database)/documents/teams/$(teamId);\n    }\n    function memberRef(teamId, uid) {\n      return /databases/$(database)/documents/teams/$(teamId)/members/$(uid);\n    }\n    function teamExists(teamId) {\n      return exists(teamRef(teamId));\n    }\n    function teamData(teamId) {\n      return get(teamRef(teamId)).data;\n    }\n    function isMember(teamId) {\n      return signedIn() && teamExists(teamId) && exists(memberRef(teamId, request.auth.uid));\n    }\n    function isOwner(teamId) {\n      return signedIn() && teamExists(teamId) && teamData(teamId).ownerUid == request.auth.uid;\n    }\n    function validCode(code) {\n      return code is string && code.matches('^[A-Z0-9]{6}$');\n    }\n    function validName(s) {\n      return s is string && s.size() >= 1 && s.size() <= 20;\n    }\n    function validTeamName(s) {\n      return s is string && s.size() >= 1 && s.size() <= 30;\n    }\n    function maxLen(v, n) {\n      return v is string && v.size() <= n;\n    }\n    function teamFields() {\n      return ['app', 'v', 'name', 'ownerUid', 'code', 'createdAt', 'updatedAt', 'closing'];\n    }\n    function memberFields() {\n      return ['uid', 'name', 'role', 'joinedAt', 'viaCode'];\n    }\n\n    // ── 초대코드 → 팀 ID 안내표 ────────────────────────────────\n    // 로그인한 사용자는 6자리 코드 한 건만 조회할 수 있다(합류용). 목록 조회는 막는다.\n    match /inviteCodes/{code} {\n      allow get: if signedIn();\n      allow list: if false;\n      allow create: if signedIn()\n        && validCode(code)\n        && request.resource.data.keys().hasOnly(['teamId', 'name', 'ownerUid', 'createdAt'])\n        && request.resource.data.ownerUid == request.auth.uid\n        && request.resource.data.teamId is string\n        && maxLen(request.resource.data.name, 30)\n        && teamExists(request.resource.data.teamId)\n        && teamData(request.resource.data.teamId).ownerUid == request.auth.uid\n        && teamData(request.resource.data.teamId).code == code;\n      allow update: if false;\n      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;\n    }\n\n    // ── 팀 문서 ────────────────────────────────────────────────\n    match /teams/{teamId} {\n      allow get: if isMember(teamId);\n      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;\n      allow create: if signedIn()\n        && request.resource.data.keys().hasOnly(teamFields())\n        && request.resource.data.ownerUid == request.auth.uid\n        && validTeamName(request.resource.data.name)\n        && validCode(request.resource.data.code);\n      allow update: if isOwner(teamId)\n        && request.resource.data.keys().hasOnly(teamFields())\n        && request.resource.data.ownerUid == resource.data.ownerUid\n        && validTeamName(request.resource.data.name)\n        && validCode(request.resource.data.code)\n        && request.resource.data.get('closing', false) is bool;\n      allow delete: if isOwner(teamId);\n    }\n\n    // ── 팀원 ───────────────────────────────────────────────────\n    // 본인만 만들 수 있고, 리더(owner)는 팀의 ownerUid, 팀원(member)은 현재 초대코드가 맞아야 한다.\n    // 닉네임 변경은 본인만, 내보내기는 리더만, 나가기는 본인만 할 수 있다.\n    match /teams/{teamId}/members/{memberUid} {\n      allow read: if isMember(teamId);\n      allow create: if signedIn() && request.auth.uid == memberUid\n        && request.resource.data.keys().hasOnly(memberFields())\n        && request.resource.data.uid == memberUid\n        && validName(request.resource.data.name)\n        && (\n             (request.resource.data.role == 'owner' && teamData(teamId).ownerUid == request.auth.uid)\n          || (request.resource.data.role == 'member' && teamData(teamId).code == request.resource.data.viaCode)\n        );\n      allow update: if signedIn() && request.auth.uid == memberUid\n        && request.resource.data.keys().hasOnly(memberFields())\n        && request.resource.data.uid == resource.data.uid\n        && request.resource.data.role == resource.data.role\n        && request.resource.data.joinedAt == resource.data.joinedAt\n        && validName(request.resource.data.name);\n      allow delete: if isOwner(teamId) || (signedIn() && request.auth.uid == memberUid);\n    }\n\n    // ── 콘티(예배 일정) — 팀원 누구나 생성·수정·삭제 ─────────────\n    match /teams/{teamId}/services/{docId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.leader, 60)\n        && maxLen(request.resource.data.notes, 2000)\n        && request.resource.data.items is list\n        && request.resource.data.items.size() <= 100;\n      allow update: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.leader, 60)\n        && maxLen(request.resource.data.notes, 2000)\n        && request.resource.data.items is list\n        && request.resource.data.items.size() <= 100;\n      allow delete: if isMember(teamId);\n    }\n\n    // ── 곡 라이브러리 — 팀원 누구나 생성·수정·삭제 ───────────────\n    match /teams/{teamId}/songs/{docId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.artist, 120)\n        && maxLen(request.resource.data.chords, 8000)\n        && maxLen(request.resource.data.memo, 2000)\n        && maxLen(request.resource.data.link, 500);\n      allow update: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.artist, 120)\n        && maxLen(request.resource.data.chords, 8000)\n        && maxLen(request.resource.data.memo, 2000)\n        && maxLen(request.resource.data.link, 500);\n      allow delete: if isMember(teamId);\n    }\n\n    // ── 팀 공유 악보(수정본) — 팀원 누구나 읽기·올리기·교체·삭제 (v1.2.0) ──\n    //   1곡당 1장(문서 ID = songId). 압축 JPEG/WebP base64 ≤ 900,000자(≈675KB)로 1MiB 문서 한도 안에 둔다.\n    function scoreSheetFields() {\n      return ['songId', 'title', 'dataUrl', 'mime', 'width', 'height', 'version', 'updatedBy', 'updatedByName', 'updatedAt', 'createdBy', 'createdByName', 'createdAt'];\n    }\n    function validScoreSheet(songId) {\n      return request.resource.data.keys().hasOnly(scoreSheetFields())\n        && request.resource.data.songId == songId\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && maxLen(request.resource.data.createdByName, 20)\n        && request.resource.data.dataUrl is string\n        && request.resource.data.dataUrl.size() <= 900000\n        && request.resource.data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')\n        && request.resource.data.mime in ['image/jpeg', 'image/webp']\n        && request.resource.data.width is int && request.resource.data.width > 0 && request.resource.data.width <= 6000\n        && request.resource.data.height is int && request.resource.data.height > 0 && request.resource.data.height <= 6000\n        && request.resource.data.version is int && request.resource.data.version >= 1\n        && request.resource.data.updatedAt is number\n        && request.resource.data.createdAt is number;\n    }\n    match /teams/{teamId}/scoreSheets/{songId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && validScoreSheet(songId)\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.version == 1;\n      allow update: if isMember(teamId)\n        && validScoreSheet(songId)\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.version == resource.data.version + 1;\n      allow delete: if isMember(teamId);\n    }\n    // ── 팀 공용 필기(teamAnnotations) — v2.1.13 · 팀원 누구나 읽기·올리기·비우기 ──\n    //   1곡당 1문서(문서 ID = songId). 획은 정규화(0..1) 좌표 JSON 문자열 ≤ 200,000자.\n    //   앱은 「팀 동기화」 버튼을 눌렀을 때만 읽고 쓴다(자동 실시간 동기화 없음).\n    function teamAnnotationFields() {\n      return ['songId', 'strokes', 'version', 'updatedBy', 'updatedByName', 'updatedAt', 'createdBy', 'createdByName', 'createdAt'];\n    }\n    function validTeamAnnotation(songId) {\n      return request.resource.data.keys().hasOnly(teamAnnotationFields())\n        && request.resource.data.songId == songId\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.updatedByName, 20)\n        && maxLen(request.resource.data.createdByName, 20)\n        && request.resource.data.strokes is string\n        && request.resource.data.strokes.size() >= 2\n        && request.resource.data.strokes.size() <= 200000\n        && request.resource.data.version is int && request.resource.data.version >= 1\n        && request.resource.data.updatedAt is number\n        && request.resource.data.createdAt is number;\n    }\n    match /teams/{teamId}/teamAnnotations/{songId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && validTeamAnnotation(songId)\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.version == 1;\n      allow update: if isMember(teamId)\n        && validTeamAnnotation(songId)\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.version == resource.data.version + 1;\n      allow delete: if isMember(teamId);\n    }\n\n    // ── 악보 수정 알림 — 팀원이 악보를 올리면 팀원 모두에게 보일 알림 문서 (v1.2.0) ──\n    function notificationFields() {\n      return ['id', 'kind', 'songId', 'songTitle', 'version', 'actorUid', 'actorName', 'createdAt'];\n    }\n    match /teams/{teamId}/notifications/{notifId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.keys().hasOnly(notificationFields())\n        && request.resource.data.id == notifId\n        && request.resource.data.kind == 'sheet'\n        && request.resource.data.actorUid == request.auth.uid\n        && maxLen(request.resource.data.songId, 120)\n        && maxLen(request.resource.data.songTitle, 200)\n        && request.resource.data.version is int && request.resource.data.version >= 1\n        && maxLen(request.resource.data.actorName, 20)\n        && request.resource.data.createdAt is number;\n      allow update: if false;\n      allow delete: if isMember(teamId) && (resource.data.actorUid == request.auth.uid || isOwner(teamId));\n    }\n\n    // ── 공지(notices) — v2.0.0 · 팀원 누구나 올리기·수정·삭제 ─────\n    //    이 규칙을 배포(firebase deploy --only firestore:rules)하면 앱 「공지」 탭이 팀원끼리 실시간 공유된다.\n    //    규칙이 아직 배포되지 않았으면 앱은 403 없이 조용히 기기 저장으로 동작한다.\n    function noticeFields() {\n      return ['id', 'title', 'body', 'author', 'pinned', 'createdAt', 'updatedAt', 'createdBy', 'createdByName', 'updatedBy', 'updatedByName', 'updatedAtMs', 'createdAtMs'];\n    }\n    match /teams/{teamId}/notices/{noticeId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.keys().hasOnly(noticeFields())\n        && request.resource.data.id == noticeId\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.title, 80) && request.resource.data.title.size() >= 1\n        && maxLen(request.resource.data.body, 2000)\n        && maxLen(request.resource.data.author, 20)\n        && maxLen(request.resource.data.createdAt, 40) && maxLen(request.resource.data.updatedAt, 40)\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.pinned is bool\n        && request.resource.data.updatedAtMs is number\n        && request.resource.data.createdAtMs is number;\n      allow update: if isMember(teamId)\n        && request.resource.data.keys().hasOnly(noticeFields())\n        && request.resource.data.id == noticeId\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.title, 80) && request.resource.data.title.size() >= 1\n        && maxLen(request.resource.data.body, 2000)\n        && maxLen(request.resource.data.author, 20)\n        && maxLen(request.resource.data.createdAt, 40) && maxLen(request.resource.data.updatedAt, 40)\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.pinned is bool\n        && request.resource.data.updatedAtMs is number\n        && request.resource.data.createdAtMs is number;\n      allow delete: if isMember(teamId);\n    }\n\n\n    // ── (향후 Blaze + FCM 푸시 확장용) 기기 푸시 토큰 ─────────────\n    // Spark 무료 모드에서는 쓰지 않는다. 앱은 본인 토큰만 쓰고, 팀원은 읽을 수 있다.\n    match /teams/{teamId}/tokens/{memberUid} {\n      allow read: if isMember(teamId);\n      allow create, update: if signedIn() && request.auth.uid == memberUid\n        && exists(memberRef(teamId, memberUid))\n        && request.resource.data.token is string\n        && request.resource.data.token.size() >= 16\n        && request.resource.data.token.size() <= 4096;\n      allow delete: if (signedIn() && request.auth.uid == memberUid) || isOwner(teamId);\n    }\n\n    // 그 밖의 모든 경로는 차단\n    match /{document=**} {\n      allow read, write: if false;\n    }\n  }\n}\n";
+var FIRESTORE_RULES_TEXT = "rules_version = '2';\n\n// ─────────────────────────────────────────────────────────────\n// 콘티 다이어리 v2.0.1 · Firestore 보안 규칙 (Spark 무료 요금제)\n//\n// 원칙\n//  1. 로그인한(익명 포함) 사용자만 접근한다.  `allow read, write: if true` 같은 전체 공개 규칙 없음.\n//  2. 초대코드(inviteCodes/{code})로 합류해 members/{uid} 문서가 있는 사람만 팀 데이터를 읽고 쓴다.\n//  3. 팀원 누구나 콘티(services)·곡(songs)를 만들고·고치고·지울 수 있다.\n//     (콘티를 돌아가면서 만들고, 삭제도 팀원 누구나 가능 — 단, 앱에서 확인 다이얼로그를 거친다)\n//  4. 팀 설정(팀 이름·초대코드 재발급·팀 해산·팀원 내보내기)은 리더(ownerUid)만 할 수 있다.\n//  5. 모든 쓰기는 보낸 사람 uid(updatedBy)와 작성자(createdBy)를 검증하고, 문자열·개수 상한으로 악용을 막는다.\n// ─────────────────────────────────────────────────────────────\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function signedIn() {\n      return request.auth != null;\n    }\n    function teamRef(teamId) {\n      return /databases/$(database)/documents/teams/$(teamId);\n    }\n    function memberRef(teamId, uid) {\n      return /databases/$(database)/documents/teams/$(teamId)/members/$(uid);\n    }\n    function teamExists(teamId) {\n      return exists(teamRef(teamId));\n    }\n    function teamData(teamId) {\n      return get(teamRef(teamId)).data;\n    }\n    function isMember(teamId) {\n      return signedIn() && teamExists(teamId) && exists(memberRef(teamId, request.auth.uid));\n    }\n    function isOwner(teamId) {\n      return signedIn() && teamExists(teamId) && teamData(teamId).ownerUid == request.auth.uid;\n    }\n    function validCode(code) {\n      return code is string && code.matches('^[A-Z0-9]{6}$');\n    }\n    function validName(s) {\n      return s is string && s.size() >= 1 && s.size() <= 20;\n    }\n    function validTeamName(s) {\n      return s is string && s.size() >= 1 && s.size() <= 30;\n    }\n    function maxLen(v, n) {\n      return v is string && v.size() <= n;\n    }\n    function teamFields() {\n      return ['app', 'v', 'name', 'ownerUid', 'code', 'createdAt', 'updatedAt', 'closing'];\n    }\n    function memberFields() {\n      return ['uid', 'name', 'role', 'joinedAt', 'viaCode'];\n    }\n\n    // ── 초대코드 → 팀 ID 안내표 ────────────────────────────────\n    // 로그인한 사용자는 6자리 코드 한 건만 조회할 수 있다(합류용). 목록 조회는 막는다.\n    match /inviteCodes/{code} {\n      allow get: if signedIn();\n      allow list: if false;\n      allow create: if signedIn()\n        && validCode(code)\n        && request.resource.data.keys().hasOnly(['teamId', 'name', 'ownerUid', 'createdAt'])\n        && request.resource.data.ownerUid == request.auth.uid\n        && request.resource.data.teamId is string\n        && maxLen(request.resource.data.name, 30)\n        && teamExists(request.resource.data.teamId)\n        && teamData(request.resource.data.teamId).ownerUid == request.auth.uid\n        && teamData(request.resource.data.teamId).code == code;\n      allow update: if false;\n      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;\n    }\n\n    // ── 팀 문서 ────────────────────────────────────────────────\n    match /teams/{teamId} {\n      allow get: if isMember(teamId);\n      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;\n      allow create: if signedIn()\n        && request.resource.data.keys().hasOnly(teamFields())\n        && request.resource.data.ownerUid == request.auth.uid\n        && validTeamName(request.resource.data.name)\n        && validCode(request.resource.data.code);\n      allow update: if isOwner(teamId)\n        && request.resource.data.keys().hasOnly(teamFields())\n        && request.resource.data.ownerUid == resource.data.ownerUid\n        && validTeamName(request.resource.data.name)\n        && validCode(request.resource.data.code)\n        && request.resource.data.get('closing', false) is bool;\n      allow delete: if isOwner(teamId);\n    }\n\n    // ── 팀원 ───────────────────────────────────────────────────\n    // 본인만 만들 수 있고, 리더(owner)는 팀의 ownerUid, 팀원(member)은 현재 초대코드가 맞아야 한다.\n    // 닉네임 변경은 본인만, 내보내기는 리더만, 나가기는 본인만 할 수 있다.\n    match /teams/{teamId}/members/{memberUid} {\n      allow read: if isMember(teamId);\n      allow create: if signedIn() && request.auth.uid == memberUid\n        && request.resource.data.keys().hasOnly(memberFields())\n        && request.resource.data.uid == memberUid\n        && validName(request.resource.data.name)\n        && (\n             (request.resource.data.role == 'owner' && teamData(teamId).ownerUid == request.auth.uid)\n          || (request.resource.data.role == 'member' && teamData(teamId).code == request.resource.data.viaCode)\n        );\n      allow update: if signedIn() && request.auth.uid == memberUid\n        && request.resource.data.keys().hasOnly(memberFields())\n        && request.resource.data.uid == resource.data.uid\n        && request.resource.data.role == resource.data.role\n        && request.resource.data.joinedAt == resource.data.joinedAt\n        && validName(request.resource.data.name);\n      allow delete: if isOwner(teamId) || (signedIn() && request.auth.uid == memberUid);\n    }\n\n    // ── 콘티(예배 일정) — 팀원 누구나 생성·수정·삭제 ─────────────\n    match /teams/{teamId}/services/{docId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.leader, 60)\n        && maxLen(request.resource.data.notes, 2000)\n        && request.resource.data.items is list\n        && request.resource.data.items.size() <= 100;\n      allow update: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.leader, 60)\n        && maxLen(request.resource.data.notes, 2000)\n        && request.resource.data.items is list\n        && request.resource.data.items.size() <= 100;\n      allow delete: if isMember(teamId);\n    }\n\n    // ── 곡 라이브러리 — 팀원 누구나 생성·수정·삭제 ───────────────\n    match /teams/{teamId}/songs/{docId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.artist, 120)\n        && maxLen(request.resource.data.chords, 8000)\n        && maxLen(request.resource.data.memo, 2000)\n        && maxLen(request.resource.data.link, 500);\n      allow update: if isMember(teamId)\n        && request.resource.data.id == docId\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.updatedAt is number\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.artist, 120)\n        && maxLen(request.resource.data.chords, 8000)\n        && maxLen(request.resource.data.memo, 2000)\n        && maxLen(request.resource.data.link, 500);\n      allow delete: if isMember(teamId);\n    }\n\n    // ── 팀 공유 악보(수정본) — 팀원 누구나 읽기·올리기·교체·삭제 (v1.2.0) ──\n    //   1곡당 1장(문서 ID = songId). 압축 JPEG/WebP base64 ≤ 900,000자(≈675KB)로 1MiB 문서 한도 안에 둔다.\n    function scoreSheetFields() {\n      return ['songId', 'title', 'dataUrl', 'mime', 'width', 'height', 'version', 'updatedBy', 'updatedByName', 'updatedAt', 'createdBy', 'createdByName', 'createdAt'];\n    }\n    function validScoreSheet(songId) {\n      return request.resource.data.keys().hasOnly(scoreSheetFields())\n        && request.resource.data.songId == songId\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.title, 200)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && maxLen(request.resource.data.createdByName, 20)\n        && request.resource.data.dataUrl is string\n        && request.resource.data.dataUrl.size() <= 900000\n        && request.resource.data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')\n        && request.resource.data.mime in ['image/jpeg', 'image/webp']\n        && request.resource.data.width is int && request.resource.data.width > 0 && request.resource.data.width <= 6000\n        && request.resource.data.height is int && request.resource.data.height > 0 && request.resource.data.height <= 6000\n        && request.resource.data.version is int && request.resource.data.version >= 1\n        && request.resource.data.updatedAt is number\n        && request.resource.data.createdAt is number;\n    }\n    match /teams/{teamId}/scoreSheets/{songId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && validScoreSheet(songId)\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.version == 1;\n      allow update: if isMember(teamId)\n        && validScoreSheet(songId)\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.version == resource.data.version + 1;\n      allow delete: if isMember(teamId);\n    }\n    // ── 팀 공용 필기(teamAnnotations) — v2.1.13 · 팀원 누구나 읽기·올리기·비우기 ──\n    //   1곡당 1문서(문서 ID = songId). 획은 정규화(0..1) 좌표 JSON 문자열 ≤ 200,000자.\n    //   앱은 「팀 동기화」 버튼을 눌렀을 때만 읽고 쓴다(자동 실시간 동기화 없음).\n    function teamAnnotationFields() {\n      return ['songId', 'strokes', 'sheetRef', 'version', 'updatedBy', 'updatedByName', 'updatedAt', 'createdBy', 'createdByName', 'createdAt'];\n    }\n    function validTeamAnnotation(songId) {\n      return request.resource.data.keys().hasOnly(teamAnnotationFields())\n        && request.resource.data.songId == songId\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.updatedByName, 20)\n        && maxLen(request.resource.data.createdByName, 20)\n        && request.resource.data.strokes is string\n        && request.resource.data.strokes.size() >= 2\n        && request.resource.data.strokes.size() <= 200000\n        && maxLen(request.resource.data.sheetRef, 80)\n        && request.resource.data.version is int && request.resource.data.version >= 1\n        && request.resource.data.updatedAt is number\n        && request.resource.data.createdAt is number;\n    }\n    match /teams/{teamId}/teamAnnotations/{songId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && validTeamAnnotation(songId)\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.version == 1;\n      allow update: if isMember(teamId)\n        && validTeamAnnotation(songId)\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.createdAt == resource.data.createdAt\n        && request.resource.data.version == resource.data.version + 1;\n      allow delete: if isMember(teamId);\n    }\n\n    // ── 악보 수정 알림 — 팀원이 악보를 올리면 팀원 모두에게 보일 알림 문서 (v1.2.0) ──\n    function notificationFields() {\n      return ['id', 'kind', 'songId', 'songTitle', 'version', 'actorUid', 'actorName', 'createdAt'];\n    }\n    match /teams/{teamId}/notifications/{notifId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.keys().hasOnly(notificationFields())\n        && request.resource.data.id == notifId\n        && request.resource.data.kind == 'sheet'\n        && request.resource.data.actorUid == request.auth.uid\n        && maxLen(request.resource.data.songId, 120)\n        && maxLen(request.resource.data.songTitle, 200)\n        && request.resource.data.version is int && request.resource.data.version >= 1\n        && maxLen(request.resource.data.actorName, 20)\n        && request.resource.data.createdAt is number;\n      allow update: if false;\n      allow delete: if isMember(teamId) && (resource.data.actorUid == request.auth.uid || isOwner(teamId));\n    }\n\n    // ── 공지(notices) — v2.0.0 · 팀원 누구나 올리기·수정·삭제 ─────\n    //    이 규칙을 배포(firebase deploy --only firestore:rules)하면 앱 「공지」 탭이 팀원끼리 실시간 공유된다.\n    //    규칙이 아직 배포되지 않았으면 앱은 403 없이 조용히 기기 저장으로 동작한다.\n    function noticeFields() {\n      return ['id', 'title', 'body', 'author', 'pinned', 'createdAt', 'updatedAt', 'createdBy', 'createdByName', 'updatedBy', 'updatedByName', 'updatedAtMs', 'createdAtMs'];\n    }\n    match /teams/{teamId}/notices/{noticeId} {\n      allow read: if isMember(teamId);\n      allow create: if isMember(teamId)\n        && request.resource.data.keys().hasOnly(noticeFields())\n        && request.resource.data.id == noticeId\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.title, 80) && request.resource.data.title.size() >= 1\n        && maxLen(request.resource.data.body, 2000)\n        && maxLen(request.resource.data.author, 20)\n        && maxLen(request.resource.data.createdAt, 40) && maxLen(request.resource.data.updatedAt, 40)\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.pinned is bool\n        && request.resource.data.updatedAtMs is number\n        && request.resource.data.createdAtMs is number;\n      allow update: if isMember(teamId)\n        && request.resource.data.keys().hasOnly(noticeFields())\n        && request.resource.data.id == noticeId\n        && request.resource.data.createdBy == resource.data.createdBy\n        && request.resource.data.updatedBy == request.auth.uid\n        && maxLen(request.resource.data.title, 80) && request.resource.data.title.size() >= 1\n        && maxLen(request.resource.data.body, 2000)\n        && maxLen(request.resource.data.author, 20)\n        && maxLen(request.resource.data.createdAt, 40) && maxLen(request.resource.data.updatedAt, 40)\n        && maxLen(request.resource.data.createdByName, 20)\n        && maxLen(request.resource.data.updatedByName, 20)\n        && request.resource.data.pinned is bool\n        && request.resource.data.updatedAtMs is number\n        && request.resource.data.createdAtMs is number;\n      allow delete: if isMember(teamId);\n    }\n\n\n    // ── (향후 Blaze + FCM 푸시 확장용) 기기 푸시 토큰 ─────────────\n    // Spark 무료 모드에서는 쓰지 않는다. 앱은 본인 토큰만 쓰고, 팀원은 읽을 수 있다.\n    match /teams/{teamId}/tokens/{memberUid} {\n      allow read: if isMember(teamId);\n      allow create, update: if signedIn() && request.auth.uid == memberUid\n        && exists(memberRef(teamId, memberUid))\n        && request.resource.data.token is string\n        && request.resource.data.token.size() >= 16\n        && request.resource.data.token.size() <= 4096;\n      allow delete: if (signedIn() && request.auth.uid == memberUid) || isOwner(teamId);\n    }\n\n    // 그 밖의 모든 경로는 차단\n    match /{document=**} {\n      allow read, write: if false;\n    }\n  }\n}\n";
 var CUSTOM_CFG_FIELDS=['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId','measurementId'];
 function fbCfgErr(code,message){ return {ok:false,error:code,message:message}; }
 function cleanStr(v,max){ return String(v==null?'':v).trim().slice(0,max); }
@@ -4655,36 +4663,38 @@ function parseSheetFields(ocr, fileName){
 var INK_PEN_PALETTE=[{c:'#111827',n:'검정'},{c:'#dc2626',n:'빨강'},{c:'#2563eb',n:'파랑'}];
 var INK_HL_PALETTE=[{c:'#facc15',n:'노랑',a:0.38},{c:'#f472b6',n:'분홍',a:0.38},{c:'#34d399',n:'민트',a:0.38}];
 var INK_WIDTHS=[{n:'가늘게',w:0.005},{n:'보통',w:0.008},{n:'굵게',w:0.011}];
-var INK_HL_WIDTH=0.03, INK_UNDO_MAX=40, INK_MAX_STROKES=500, INK_MAX_PTS=6000;
+var INK_HL_WIDTH=0.03, INK_UNDO_MAX=40, INK_MAX_STROKES=3000, INK_MAX_PTS=8000, INK_MAX_TOTAL_PTS=80000, INK_CV_MAX_SIDE=2560;
 var INK_STORE_PREFIX='ink.', INK_TEAM_PREFIX='teamInk.', INK_SYNC_MAX_CHARS=200000, INK_TEAM_COL='teamAnnotations';
 var inkTeamShow=(getRaw('inkTeamShow')!=='0');
 var ink={songId:'',strokes:[],updatedAt:0,undo:[],redo:[],tool:'pen',penColor:'#111827',penW:0.008,hlColor:'#facc15',
-  penOnly:!!loadJSON('inkPenOnly',false),team:null,saveErr:'',savedAt:0,statusMsg:'',statusErr:false};
-var inkPtr=null, inkStatusT=null;
+  penOnly:!!loadJSON('inkPenOnly',false),team:null,saveErr:'',savedAt:0,statusMsg:'',statusErr:false,personalRef:'',inkRefWarn:false};
+var inkPtr=null, inkStatusT=null, inkMemFallback={}, inkXprevUrl=null;
 
 /* ── 정규화 획 검증·직렬화 (로컬 저장값·팀 서버값 모두 이 함수를 통과) ── */
 function inkR4(v){ return Math.round(v*10000)/10000; }
 function inkHlAlpha(c){ for(var i=0;i<INK_HL_PALETTE.length;i++){ if(INK_HL_PALETTE[i].c===c)return INK_HL_PALETTE[i].a||0.38; } return 0.38; }
-function inkSanitizeStrokes(arr){
-  if(!Array.isArray(arr))return [];
-  var out=[];
-  for(var i=0;i<arr.length&&out.length<INK_MAX_STROKES;i++){
-    var s=arr[i]; if(!s||typeof s!=='object')continue;
+function inkSanitizeStrokes(arr,stats){
+  if(!Array.isArray(arr)){ if(stats)stats.dropped=(stats.dropped||0)+1; return []; }
+  var out=[], total=0;
+  for(var i=0;i<arr.length;i++){
+    if(out.length>=INK_MAX_STROKES){ if(stats)stats.dropped=(stats.dropped||0)+1; break; }
+    var s=arr[i]; if(!s||typeof s!=='object'){ if(stats)stats.dropped=(stats.dropped||0)+1; continue; }
     var k=(s.k==='h')?'h':(s.k==='p'?'p':'');
-    if(!k)continue;
+    if(!k){ if(stats)stats.dropped=(stats.dropped||0)+1; continue; }
     var c=(typeof s.c==='string'&&/^#[0-9a-fA-F]{6}$/.test(s.c))?s.c:'#111827';
     var w=Number(s.w); if(!isFinite(w))w=0.008; w=Math.max(0.002,Math.min(0.08,w)); w=inkR4(w);
     var src=(s.p&&typeof s.p.length==='number')?s.p:null;
-    if(!src||src.length<2||src.length%2!==0||src.length>INK_MAX_PTS*2)continue;
+    if(!src||src.length<2||src.length%2!==0||src.length>INK_MAX_PTS*2){ if(stats)stats.dropped=(stats.dropped||0)+1; continue; }
+    if(total+src.length/2>INK_MAX_TOTAL_PTS){ if(stats)stats.dropped=(stats.dropped||0)+1; break; }
     var p=[], bad=false;
     for(var j=0;j<src.length;j++){
       var v=Number(src[j]); if(!isFinite(v)){bad=true;break;}
       p.push(inkR4(Math.max(0,Math.min(1,v))));
     }
-    if(bad)continue;
+    if(bad){ if(stats)stats.dropped=(stats.dropped||0)+1; continue; }
     var st={k:k,c:c,w:w,p:p};
     if(k==='h'){ var o=Number(s.o); if(!isFinite(o)||o<=0)o=inkHlAlpha(c); st.o=inkR4(Math.max(0.05,Math.min(1,o))); }
-    out.push(st);
+    out.push(st); total+=p.length/2;
   }
   return out;
 }
@@ -4696,17 +4706,23 @@ function inkParseStrokesStr(str){
 function inkCountFromDoc(d){ try{ return inkParseStrokesStr(d&&d.strokes).length; }catch(e){ return 0; } }
 
 /* ── 내 필기 저장 (기기 전용 · localStorage wt.ink.<songId>) ── */
+function inkSheetRef(songId){
+  var r=songId?sheetRecOf(songId):null; if(!r)return '';
+  return String(toInt(r.version,0)||0)+':'+String(toInt(r.updatedAt||r.at,0)||0);
+}
 function inkLoadPersonal(songId){
-  if(!songId)return {s:[],u:0};
+  if(!songId)return {s:[],u:0,ref:''};
+  if(inkMemFallback[songId])return {s:inkMemFallback[songId].s.slice(),u:inkMemFallback[songId].u,ref:inkMemFallback[songId].ref||''};
   var o=loadJSON(INK_STORE_PREFIX+songId,null);
-  if(!o||typeof o!=='object'||!Array.isArray(o.s))return {s:[],u:0};
-  return {s:inkSanitizeStrokes(o.s),u:toInt(o.u,0)};
+  if(!o||typeof o!=='object'||!Array.isArray(o.s))return {s:[],u:0,ref:''};
+  return {s:inkSanitizeStrokes(o.s),u:toInt(o.u,0),ref:String(o.ref||'').slice(0,80)};
 }
 function inkSavePersonal(){
   if(!ink.songId)return false;
-  var rec={v:1,s:ink.strokes,u:ink.updatedAt};
-  try{ localStorage.setItem(K+INK_STORE_PREFIX+ink.songId,JSON.stringify(rec)); ink.saveErr=''; ink.savedAt=ink.updatedAt; return true; }
-  catch(e){ ink.saveErr='full'; return false; }
+  var ref=inkSheetRef(ink.songId);
+  var rec={v:1,s:ink.strokes,u:ink.updatedAt,ref:ref};
+  try{ localStorage.setItem(K+INK_STORE_PREFIX+ink.songId,JSON.stringify(rec)); ink.saveErr=''; ink.savedAt=ink.updatedAt; delete inkMemFallback[ink.songId]; return true; }
+  catch(e){ ink.saveErr='full'; inkMemFallback[ink.songId]={s:ink.strokes.slice(),u:ink.updatedAt,ref:ref}; return false; }
 }
 function inkPersist(){
   ink.updatedAt=Date.now();
@@ -4715,9 +4731,10 @@ function inkPersist(){
 }
 function inkForget(songId){
   if(!songId)return;
+  delete inkMemFallback[songId];
   try{ localStorage.removeItem(K+INK_STORE_PREFIX+songId); }catch(e){}
   try{ localStorage.removeItem(K+INK_TEAM_PREFIX+songId); }catch(e){}
-  if(ink.songId===songId){ ink.strokes=[]; ink.undo=[]; ink.redo=[]; ink.updatedAt=0; ink.team=null; inkRender(); inkUpdateUI(); }
+  if(ink.songId===songId){ ink.strokes=[]; ink.undo=[]; ink.redo=[]; ink.updatedAt=0; ink.team=null; ink.inkRefWarn=false; inkRender(); inkUpdateUI(); }
 }
 function clearAllInk(){
   try{
@@ -4736,11 +4753,15 @@ function inkLoadTeam(songId){
   if(String(o.teamId||'')!==String(team.teamId))return null;
   var s=inkSanitizeStrokes(o.s);
   if(!s.length)return null;
-  return {s:s,u:toInt(o.u,0),by:String(o.by||'').slice(0,20),version:toInt(o.version,1)||1};
+  return {s:s,u:toInt(o.u,0),by:String(o.by||'').slice(0,20),version:toInt(o.version,1)||1,ref:String(o.ref||'').slice(0,80)};
 }
 function inkTeamStore(songId,rec){
-  try{ localStorage.setItem(K+INK_TEAM_PREFIX+songId,JSON.stringify({teamId:rec.teamId,s:rec.s,u:rec.u,by:rec.by,version:rec.version})); return true; }
+  try{ localStorage.setItem(K+INK_TEAM_PREFIX+songId,JSON.stringify({teamId:rec.teamId,s:rec.s,u:rec.u,by:rec.by,version:rec.version,ref:rec.ref||''})); return true; }
   catch(e){ return false; }
+}
+function inkTeamRefMismatch(ref){
+  var cur=inkSheetRef(ink.songId);
+  return !!(ref&&cur&&String(ref)!==cur);
 }
 function inkTeamClear(songId){
   try{ localStorage.removeItem(K+INK_TEAM_PREFIX+songId); }catch(e){}
@@ -4803,6 +4824,7 @@ function inkLayout(){
   cv.style.height=ir.height+'px';
   var dpr=Math.min(2,window.devicePixelRatio||1);
   var bw=Math.max(2,Math.round(ir.width*dpr)), bh=Math.max(2,Math.round(ir.height*dpr));
+  var ms=Math.max(bw,bh); if(ms>INK_CV_MAX_SIDE){ var ck=INK_CV_MAX_SIDE/ms; bw=Math.max(2,Math.round(bw*ck)); bh=Math.max(2,Math.round(bh*ck)); }
   if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; }
   inkRender(); /* 팀 필기 보기/숨기기·동기화·곡 전환 즉시 반영 */
   inkUpdateButtons();
@@ -4842,7 +4864,10 @@ function inkEraseAt(nx,ny,r){
 /* ── 포인터(그리기·지우개·펜 전용 손가락 넘기기) ── */
 function inkOnDown(ev){
   if(!sv.open||!sv.inkMode)return;
-  if(inkPtr)return;
+  if(inkPtr){
+    if(ev.pointerType==='pen'&&inkPtr.kind==='nav'){ inkPtr=null; } /* 손바닥이 먼저 닿았어도 펜이 오면 펜으로 그린다 */
+    else return;
+  }
   var cv=document.getElementById('inkCv'); if(!cv||cv.hidden)return;
   if(ink.penOnly&&ev.pointerType!=='pen'){
     /* 펜 전용 모드: 손가락은 그리지 않고 넘기기(확대 중이면 이동)만 */
@@ -4917,11 +4942,23 @@ function inkBind(){
 }
 
 /* ── 모드 전환 ── */
+function inkCommitActive(){
+  /* 곡이 넘어가거나 뷰어가 닫히기 전에, 긋던 획·지우던 결과를 지금 곡에 마저 저장한다 */
+  if(!inkPtr)return;
+  var ptr=inkPtr; inkPtr=null;
+  if(ptr.kind==='draw'){ inkPersist(); }
+  else if(ptr.kind==='erase'&&ptr.changed){
+    ink.undo.push(ptr.snap); if(ink.undo.length>INK_UNDO_MAX)ink.undo.shift();
+    ink.redo=[]; inkPersist();
+  }
+}
 function inkSetSong(songId){
+  inkCommitActive(); /* 이전 곡의 진행 중이던 획을 먼저 저장(다음 곡 undo·updatedAt 오염 방지) */
   ink.songId=songId||'';
-  inkPtr=null;
   var p=inkLoadPersonal(ink.songId);
   ink.strokes=p.s; ink.updatedAt=p.u; ink.undo=[]; ink.redo=[];
+  var curRef=inkSheetRef(ink.songId);
+  ink.personalRef=p.ref||''; ink.inkRefWarn=!!(p.ref&&curRef&&p.ref!==curRef);
   ink.team=inkLoadTeam(ink.songId);
   ink.saveErr=''; ink.savedAt=0; ink.statusMsg=''; ink.statusErr=false;
   var cv=document.getElementById('inkCv'); if(cv){ cv.hidden=true; inkClearCanvas(); }
@@ -4929,12 +4966,14 @@ function inkSetSong(songId){
 }
 function inkOnRenderStart(){ var it=svCur(); inkSetSong(it?it.songId:''); }
 function inkCloseCleanup(){
+  inkCommitActive();
   sv.inkMode=false; inkPtr=null;
+  inkClosePreview();
   var box=document.getElementById('sheetViewer'); if(box)box.classList.remove('ink');
   var bar=document.getElementById('inkBar'); if(bar)bar.hidden=true;
   var cv=document.getElementById('inkCv'); if(cv){ cv.hidden=true; inkClearCanvas(); }
   var bd=document.getElementById('inkTeamBadge'); if(bd)bd.hidden=true;
-  ink.songId=''; ink.strokes=[]; ink.undo=[]; ink.redo=[]; ink.team=null;
+  ink.songId=''; ink.strokes=[]; ink.undo=[]; ink.redo=[]; ink.team=null; ink.inkRefWarn=false;
 }
 function inkEnter(){
   if(!sv.open||sv.inkMode)return;
@@ -4998,6 +5037,7 @@ function inkUpdateStatus(){
   var t='', err=false;
   if(ink.saveErr==='full'){ t='⚠ 기기 저장 공간이 부족해 저장하지 못했어요'; err=true; }
   else if(ink.statusMsg){ t=ink.statusMsg; err=ink.statusErr; }
+  else if(ink.inkRefWarn){ t='⚠ 악보가 바뀌어 예전 필기 위치가 안 맞을 수 있어요'; }
   else if(ink.penOnly){ t='✋ 펜 전용 — 전용 펜으로만 그려요 · 손가락은 넘기기'; }
   else if(ink.updatedAt){ t='💾 이 기기에만 저장됨 ('+inkFmtTime(ink.savedAt||ink.updatedAt)+')'; }
   else { t='💾 이 기기에만 저장돼요'; }
@@ -5034,7 +5074,7 @@ function inkUpdateTeamBadge(){
   var bd=document.getElementById('inkTeamBadge'); if(!bd)return;
   if(sv.open&&inkTeamShow&&ink.team&&ink.team.s&&ink.team.s.length){
     bd.hidden=false;
-    bd.textContent='👥 팀 필기 · '+(ink.team.by||'팀원');
+    bd.textContent='👥 팀 필기 · '+(ink.team.by||'팀원')+(inkTeamRefMismatch(ink.team.ref)?' · ⚠ 악보 바뀜':'');
     bd.title='팀 공용 필기('+ink.team.s.length+'획) — 보기 전용';
   } else bd.hidden=true;
 }
@@ -5124,6 +5164,24 @@ function inkDownloadBlob(blob,fname){
     }catch(e){ reject(e); }
   });
 }
+function inkIsNative(){ try{ return !!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform()); }catch(e){ return false; } }
+function inkExportPreview(blob,fname){
+  try{
+    inkClosePreview();
+    inkXprevUrl=URL.createObjectURL(blob);
+    var d=document.createElement('div'); d.id='inkXprev'; d.className='ink-xprev';
+    d.innerHTML='<div class="ink-xprev-h"><b>이미지로 내보내기</b><button type="button" class="ink-xprev-x" data-ink="xprev-close">닫기</button></div>'+
+      '<p class="ink-xprev-t">아래 이미지를 <b>길게 눌러</b> 저장하거나 공유해 주세요. ('+esc(fname)+')</p>'+
+      '<div class="ink-xprev-b"><img id="inkXprevImg" alt="내보낼 악보 이미지"></div>';
+    document.body.appendChild(d);
+    var im=document.getElementById('inkXprevImg'); if(im)im.src=inkXprevUrl;
+    return true;
+  }catch(e){ return false; }
+}
+function inkClosePreview(){
+  try{ var d=document.getElementById('inkXprev'); if(d)d.parentNode.removeChild(d); }catch(e){}
+  if(inkXprevUrl){ try{URL.revokeObjectURL(inkXprevUrl);}catch(e){} inkXprevUrl=null; }
+}
 function inkExport(){
   if(inkExport._busy)return;
   inkExport._busy=true;
@@ -5138,14 +5196,18 @@ function inkExport(){
     if(canShare){
       return navigator.share({files:[file],title:title+'-필기'}).then(function(){ return 'share'; },function(err){
         if(err&&err.name==='AbortError')return 'cancelled';
+        if(inkIsNative()){ return inkExportPreview(out.blob,fname)?'preview':inkDownloadBlob(out.blob,fname).then(function(){ return 'download'; }); }
         return inkDownloadBlob(out.blob,fname).then(function(){ return 'download'; });
       });
     }
+    /* APK(Capacitor WebView)에서는 blob 다운로드가 막히는 경우가 있어 미리보기 → 길게 눌러 저장 안내 */
+    if(inkIsNative()){ return inkExportPreview(out.blob,fname)?'preview':'download'; }
     return inkDownloadBlob(out.blob,fname).then(function(){ return 'download'; });
   }).then(function(method){
     inkExport._busy=false; if(btn)btn.disabled=false;
     if(method==='share'){ inkSetStatus('이미지를 공유했어요'); toast('이미지로 내보냈어요'); }
     else if(method==='cancelled'){ inkSetStatus('내보내기를 취소했어요'); }
+    else if(method==='preview'){ inkSetStatus('이미지를 만들었어요 — 길게 눌러 저장해 주세요'); toast('이미지를 준비했어요'); }
     else { inkSetStatus('이미지로 내보냈어요'); toast('이미지로 저장했어요 (PNG)'); }
     inkUpdateButtons();
   },function(err){
@@ -5171,41 +5233,63 @@ function inkServerDoc(songId){
 }
 function inkTeamPull(songId){
   if(!teamReady())return Promise.resolve({ok:false,reason:'no-team'});
+  var teamId=team.teamId;
   return inkServerDoc(songId).then(function(sr){
     if(sr.status==='error')return {ok:false,reason:'error',code:sr.code||''};
-    if(sr.status==='missing'){ inkTeamClear(songId); return {ok:false,reason:'missing'}; }
+    if(sr.status==='missing'){ if(team&&team.teamId===teamId)inkTeamClear(songId); return {ok:false,reason:'missing'}; }
     var doc=sr.data||{};
     var strokes=inkParseStrokesStr(doc.strokes);
     if(!strokes.length)return {ok:false,reason:'invalid'};
-    var u=toInt(doc.updatedAt,0), ver=toInt(doc.version,1)||1, by=String(doc.updatedByName||'').slice(0,20);
+    var u=toInt(doc.updatedAt,0), ver=toInt(doc.version,1)||1, by=String(doc.updatedByName||'').slice(0,20), ref=String(doc.sheetRef||'').slice(0,80);
     var cur=inkLoadTeam(songId);
-    if(cur&&toInt(cur.u,0)===u&&toInt(cur.version,0)===ver)return {ok:true,unchanged:true,count:strokes.length,by:by,u:u,version:ver};
-    inkTeamStore(songId,{teamId:team.teamId,s:strokes,u:u,by:by,version:ver});
-    return {ok:true,unchanged:false,count:strokes.length,by:by,u:u,version:ver};
+    if(cur&&toInt(cur.u,0)===u&&toInt(cur.version,0)===ver)return {ok:true,unchanged:true,count:strokes.length,by:by,u:u,version:ver,ref:ref};
+    inkTeamStore(songId,{teamId:teamId,s:strokes,u:u,by:by,version:ver,ref:ref});
+    return {ok:true,unchanged:false,count:strokes.length,by:by,u:u,version:ver,ref:ref};
   });
 }
-/* 실제 올리기 — 서버 문서를 다시 읽어 version+1 · createdBy 보존 · 오류는 덮어쓰지 않는다 */
-function inkTeamPushNow(songId,force){
+/* 실제 올리기 — 버튼 누른 순간의 스냅샷(sid·팀·획·시각)만 사용한다.
+   곡이 넘어가도 다른 곡 문서/캐시를 건드리지 않고, version+1 · createdBy/createdAt 보존 · 오류는 덮어쓰지 않는다 */
+function inkTeamIsNewer(sdoc,sid){
+  if(!sdoc)return false;
+  var cur=inkLoadTeam(sid);
+  if(cur)return (toInt(sdoc.version,0)||1)>toInt(cur.version,0); /* 이 기기에 불러온 팀 필기보다 서버가 새 버전 */
+  return true; /* 이 기기에 불러온 적 없는 팀 필기 → 덮어쓰기 전 경고 */
+}
+function inkTeamPushNow(songId,force,snap,seenVersion){
   if(!teamReady())return Promise.resolve({ok:false,reason:'no-team'});
-  var json=inkSerializeStrokes(ink.strokes);
+  if(!snap||typeof snap!=='object'||snap.sid!==songId){
+    snap={sid:songId,teamId:team?team.teamId:'',strokes:JSON.parse(JSON.stringify(ink.strokes)),u:ink.updatedAt,ref:inkSheetRef(songId)};
+  }
+  if(!snap.teamId||!team||snap.teamId!==team.teamId)return Promise.resolve({ok:false,reason:'team-changed'});
+  var stats={dropped:0};
+  var clean=inkSanitizeStrokes(snap.strokes,stats);
+  var json=JSON.stringify(clean);
   if(json.length<=2)return Promise.resolve({ok:false,reason:'empty'});
-  if(json.length>INK_SYNC_MAX_CHARS)return Promise.resolve({ok:false,reason:'too-large',size:json.length});
+  if(stats.dropped>0||json.length>INK_SYNC_MAX_CHARS)return Promise.resolve({ok:false,reason:'too-large',size:json.length});
   if(!CLOUD.adapter||typeof CLOUD.adapter.putDoc!=='function')return Promise.resolve({ok:false,reason:'no-adapter'});
+  var teamId=snap.teamId, n=clean.length;
   return inkServerDoc(songId).then(function(sr){
     if(sr.status==='error')return {ok:false,reason:'error',code:sr.code||''};
     var exists=(sr.status==='exists'), sdoc=exists?(sr.data||{}):null;
-    if(exists&&!force&&toInt(sdoc.updatedAt,0)>toInt(ink.updatedAt,0))return {ok:false,reason:'newer',server:{u:toInt(sdoc.updatedAt,0),by:String(sdoc.updatedByName||''),version:toInt(sdoc.version,0)}};
+    var sver=exists?(toInt(sdoc.version,0)||1):0;
+    if(seenVersion!=null){
+      if(sver!==seenVersion)return {ok:false,reason:'changed'}; /* 확인창을 보는 사이 다른 팀원이 바꿨다 → force 여도 중단 */
+    } else if(exists&&!force&&toInt(sdoc.updatedAt,0)>toInt(snap.u,0)){
+      return {ok:false,reason:'newer'};
+    }
     var now=Date.now(), uid=team.uid, nm=clipPushStr(myTeamName()||'나',20);
-    var ver=exists?(toInt(sdoc.version,0)+1):1;
-    var doc={songId:songId,strokes:json,version:ver,updatedBy:uid,updatedByName:nm,updatedAt:now,
-      createdBy:exists?String(sdoc.createdBy||uid):uid,createdByName:exists?String(sdoc.createdByName||nm):nm,createdAt:exists?(toInt(sdoc.createdAt,0)||now):now};
-    return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(team.teamId,INK_TEAM_COL,songId,doc); }),PUSH_TIMEOUT_MS).then(function(){
-      inkTeamStore(songId,{teamId:team.teamId,s:inkSanitizeStrokes(ink.strokes),u:now,by:nm,version:ver});
-      if(ink.songId===songId)ink.team=inkLoadTeam(songId);
-      inkUpdateUI(); inkLayout();
-      return {ok:true,version:ver,count:ink.strokes.length,u:now};
+    var ver=exists?(sver+1):1;
+    var ref=clipPushStr(snap.ref||'',80);
+    var doc={songId:songId,strokes:json,sheetRef:ref,version:ver,updatedBy:uid,updatedByName:nm,updatedAt:now,
+      createdBy:exists?String(sdoc.createdBy||uid):uid,createdByName:exists?String(sdoc.createdByName||nm):nm,
+      createdAt:exists?(toInt(sdoc.createdAt,0)||now):now};
+    return withTimeout(Promise.resolve().then(function(){ return CLOUD.adapter.putDoc(teamId,INK_TEAM_COL,songId,doc); }),PUSH_TIMEOUT_MS).then(function(){
+      inkTeamStore(songId,{teamId:teamId,s:clean,u:now,by:nm,version:ver,ref:ref});
+      if(ink.songId===songId&&team&&team.teamId===teamId){ ink.team=inkLoadTeam(songId); inkUpdateUI(); inkLayout(); }
+      return {ok:true,version:ver,count:n,u:now};
     },function(err){
-      return {ok:false,reason:'error',code:pushErrCode(err),denied:(pushErrCode(err)==='permission-denied')};
+      var code=pushErrCode(err);
+      return {ok:false,reason:'error',code:code,denied:(code==='permission-denied'),timeout:(code==='timeout')};
     });
   });
 }
@@ -5220,7 +5304,9 @@ function inkPeekText(sr){
   if(sr.status==='error')return {t:'서버 상태를 확인하지 못했어요 — 인터넷 연결을 확인한 뒤 다시 시도해 주세요'+(sr.code?' ('+sr.code+')':''),c:'err'};
   if(sr.status==='missing')return {t:'서버에 올라온 팀 필기가 아직 없어요 — 내 필기를 올려 보세요',c:''};
   var d=sr.data||{};
-  return {t:'서버 팀 필기: '+(d.updatedByName||'팀원')+' · '+inkFmtTime(toInt(d.updatedAt,0))+' · '+inkCountFromDoc(d)+'획 (v'+(toInt(d.version,0)||1)+')',c:'ok'};
+  var t='서버 팀 필기: '+(d.updatedByName||'팀원')+' · '+inkFmtTime(toInt(d.updatedAt,0))+' · '+inkCountFromDoc(d)+'획 (v'+(toInt(d.version,0)||1)+')';
+  if(inkTeamRefMismatch(String(d.sheetRef||'')))t+=' · ⚠ 이전 악보 기준';
+  return {t:t,c:'ok'};
 }
 function inkUpdateServerInfo(sr){
   var el=document.getElementById('inkSyncServerInfo'); if(!el)return;
@@ -5259,45 +5345,55 @@ function inkTeamDoPull(){
     else if(r.reason==='missing'){ inkSyncMsg('아직 팀에 올라온 필기가 없어요 — 내 필기를 올려 보세요',''); }
     else if(r.reason==='invalid'){ inkSyncMsg('팀 필기 내용을 읽지 못했어요 — 다시 올려 주세요','err'); }
     else if(r.reason==='no-team'){ inkSyncMsg('팀 연결이 필요해요 — 설정 → 팀 연결 후 다시 시도해 주세요','err'); }
+    else if(r.code==='timeout'){ inkSyncMsg('응답이 늦어요 — 인터넷 연결을 확인한 뒤 다시 시도해 주세요 (timeout)','err'); }
     else { inkSyncMsg('불러오지 못했어요 — 인터넷 연결을 확인해 주세요'+(r.code?' ('+r.code+')':''),'err'); }
-    inkAfterTeamChange();
-    if(teamReady())inkServerDoc(sid).then(function(sr){ if(sv.open)inkUpdateServerInfo(sr); });
+    if(ink.songId===sid){
+      inkAfterTeamChange();
+      if(teamReady())inkServerDoc(sid).then(function(sr){ if(sv.open&&ink.songId===sid)inkUpdateServerInfo(sr); });
+    }
   });
 }
 function inkTeamDoPush(){
   var it=svCur(); if(!it)return;
   var sid=it.songId;
   if(!teamReady()){ inkSyncMsg('팀 연결이 필요해요 — 설정 → 팀 연결 후 다시 시도해 주세요','err'); return; }
-  if(!ink.strokes.length){ inkSyncMsg('올릴 내 필기가 없어요 — 먼저 악보에 필기를 해 주세요',''); return; }
-  var json=inkSerializeStrokes(ink.strokes);
-  if(json.length>INK_SYNC_MAX_CHARS){ inkSyncMsg('필기가 너무 많아요 ('+json.length.toLocaleString()+'자 / 최대 '+INK_SYNC_MAX_CHARS.toLocaleString()+'자) — 일부를 지우고 다시 시도해 주세요','err'); return; }
+  if(!ink.strokes.length){ inkSyncMsg('올릴 내 필기가 없어요 — 악보에 필기를 하거나, 팀 필기를 지우려면 아래 「팀 필기 비우기」를 눌러 주세요',''); return; }
+  /* 버튼 누른 순간의 곡·획·시각을 통째로 복사해 둔다(확인창·getDoc 대기 중 곡이 넘어가도 섞이지 않게) */
+  var snap={sid:sid,teamId:team.teamId,strokes:JSON.parse(JSON.stringify(ink.strokes)),u:ink.updatedAt,ref:inkSheetRef(sid)};
+  var stats={dropped:0}; var clean=inkSanitizeStrokes(snap.strokes,stats); var json=JSON.stringify(clean);
+  if(stats.dropped>0||json.length>INK_SYNC_MAX_CHARS){ inkSyncMsg('필기가 너무 많아요 ('+json.length.toLocaleString()+'자 / 최대 '+INK_SYNC_MAX_CHARS.toLocaleString()+'자) — 일부를 지우고 다시 시도해 주세요','err'); return; }
   inkSyncBusy(true); inkSyncMsg('팀 필기 상태를 확인하는 중…','');
   inkServerDoc(sid).then(function(sr){
     inkSyncBusy(false);
-    if(sr.status==='error'){ inkSyncMsg('팀 필기 상태를 확인하지 못했어요 — 인터넷 연결을 확인해 주세요'+(sr.code?' ('+sr.code+')':''),'err'); inkUpdateServerInfo(sr); return; }
+    if(sr.status==='error'){ inkSyncMsg('팀 필기 상태를 확인하지 못했어요 — 인터넷 연결을 확인해 주세요'+(sr.code?' ('+sr.code+')':''),'err'); if(sv.open&&ink.songId===sid)inkUpdateServerInfo(sr); return; }
     var exists=(sr.status==='exists'), sdoc=exists?(sr.data||{}):null;
+    var seenVersion=exists?(toInt(sdoc.version,0)||1):0;
     var sU=exists?toInt(sdoc.updatedAt,0):0;
-    var newer=exists&&sU>toInt(ink.updatedAt,0);
+    var newer=exists&&inkTeamIsNewer(sdoc,sid);
     var info=exists?((sdoc.updatedByName||'팀원')+' · '+inkFmtTime(sU)+' · '+inkCountFromDoc(sdoc)+'획'):'아직 없음';
     if(newer){
-      askConfirm('팀 필기 덮어쓰기','팀 필기가 더 최근이에요 ('+info+'). 지금 올리면 그 필기를 덮어써요. 그래도 올릴까요?','그래도 올리기',function(){ inkTeamPushRun(sid,true); });
+      askConfirm('팀 필기 덮어쓰기','팀 필기가 이미 있어요 ('+info+'). 지금 올리면 그 필기를 덮어써요. 그래도 올릴까요?','그래도 올리기',function(){ inkTeamPushRun(snap,true,seenVersion); });
     } else {
-      askConfirm('팀 필기로 올리기','내 필기 '+ink.strokes.length+'획을 팀 전체 필기로 올릴까요? 팀원 모두가 이 필기를 보게 돼요.'+(exists?' (지금 팀 필기: '+info+')':''),'올리기',function(){ inkTeamPushRun(sid,false); });
+      askConfirm('팀 필기로 올리기','내 필기 '+snap.strokes.length+'획을 팀 전체 필기로 올릴까요? 팀원 모두가 이 필기를 보게 돼요.'+(exists?' (지금 팀 필기: '+info+')':''),'올리기',function(){ inkTeamPushRun(snap,false,seenVersion); });
     }
   });
 }
-function inkTeamPushRun(sid,force){
+function inkTeamPushRun(snap,force,seenVersion){
+  var sid=snap.sid;
   inkSyncBusy(true); inkSyncMsg('팀 필기로 올리는 중…','');
-  inkTeamPushNow(sid,force).then(function(r){
+  inkTeamPushNow(sid,force,snap,seenVersion).then(function(r){
     inkSyncBusy(false);
     if(r.ok){ inkSyncMsg('팀 필기로 올렸어요 ('+r.count+'획 · v'+r.version+' · '+inkFmtTime(r.u)+')','ok'); toast('팀 필기로 올렸어요'); }
+    else if(r.reason==='changed'){ inkSyncMsg('그사이 팀원이 팀 필기를 올렸어요 — 다시 불러온 뒤 올려 주세요','err'); }
     else if(r.reason==='newer'){ inkSyncMsg('그사이 팀 필기가 더 최신으로 바뀌었어요 — 다시 확인한 뒤 올려 주세요','err'); }
+    else if(r.reason==='team-changed'){ inkSyncMsg('팀 연결이 바뀌어 올리지 않았어요 — 다시 시도해 주세요','err'); }
     else if(r.reason==='too-large'){ inkSyncMsg('필기가 너무 많아요 ('+r.size.toLocaleString()+'자 / 최대 '+INK_SYNC_MAX_CHARS.toLocaleString()+'자) — 일부를 지우고 다시 시도해 주세요','err'); }
-    else if(r.reason==='empty'){ inkSyncMsg('올릴 내 필기가 없어요 — 먼저 악보에 필기를 해 주세요',''); }
+    else if(r.reason==='empty'){ inkSyncMsg('올릴 내 필기가 없어요 — 악보에 필기를 하거나, 팀 필기를 지우려면 「팀 필기 비우기」를 눌러 주세요',''); }
     else if(r.reason==='no-team'){ inkSyncMsg('팀 연결이 필요해요 — 설정 → 팀 연결 후 다시 시도해 주세요','err'); }
+    else if(r.timeout){ inkSyncMsg('응답이 늦어요 — 실제로는 이미 올라갔을 수 있어요. 팀 동기화를 다시 열어 서버 상태를 확인해 주세요','err'); }
     else if(r.denied){ inkSyncMsg('올리지 못했어요 — 그사이 다른 팀원이 올렸거나 팀 서버 규칙이 아직 새 버전이 아닐 수 있어요 (permission-denied)','err'); }
     else { inkSyncMsg('팀 필기로 올리지 못했어요 — 인터넷 연결을 확인해 주세요'+(r.code?' ('+r.code+')':''),'err'); }
-    if(teamReady())inkServerDoc(sid).then(function(sr){ if(sv.open)inkUpdateServerInfo(sr); });
+    if(teamReady()&&sv.open&&ink.songId===sid&&inkTeamSyncSheetOn())inkServerDoc(sid).then(function(sr){ if(sv.open&&ink.songId===sid)inkUpdateServerInfo(sr); });
   });
 }
 function inkTeamDoDelete(){
@@ -5354,6 +5450,7 @@ document.addEventListener('click',function(ev){
     return;
   }
   if(a==='team-sync'){ inkTeamSyncOpen(); return; }
+  if(a==='xprev-close'){ inkClosePreview(); return; }
 });
 function inkState(){
   return {mode:!!sv.inkMode,songId:ink.songId,tool:ink.tool,penColor:ink.penColor,penW:ink.penW,hlColor:ink.hlColor,
