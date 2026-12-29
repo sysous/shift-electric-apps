@@ -46,3 +46,14 @@
   - 앱 내장 `FIRESTORE_RULES_TEXT`(다른 교회가 자기 Firebase에 붙여넣는 규칙)는 **create 허용을 유지**한다 — 다른 교회는 자기 Firebase에서 팀을 만들어야 하므로 이 파일만 바꾼다.
 - **게시 필수(승인 후)**: Firebase 콘솔 → `worship-team-diary` → Firestore → 규칙 탭에 `firestore.rules` 전문을 붙여넣고 「게시」. 게시 전에는 앱 UI 차단(관리자 접힘 옵션 제거)만 적용된 상태다.
 - 로컬 검증: `documents/app-upgrades/conti-diary-v2.1.2/test-firestore-rules-local.py` → **75/75 PASS** (운영자 규칙 파일을 실제로 읽어 `teams` create 거부, 기존 팀 read/update/delete·members·services·songs·scoreSheets·notices 정상, 변경 전 규칙 대조·앱 내장 규칙 create 허용 대조). 실서버 게시 후에는 기존 `test-firestore-rules.py` 를 그대로 다시 실행해 확인한다.
+
+
+## v2.1.13 초안 추가 규칙 (팀 공용 필기 `teamAnnotations` · **로컬 초안 · 게시 안 함**)
+
+- `teams/{teamId}/teamAnnotations/{songId}` — 곡당 1문서(문서 ID = songId). 앱의 「팀 동기화」 버튼을 눌렀을 때만 읽고 쓴다(실시간 구독 없음).
+  - 허용 필드 9개: `songId, strokes, version, updatedBy, updatedByName, updatedAt, createdBy, createdByName, createdAt`
+  - `strokes` = 정규화(0..1) 획 좌표 JSON 문자열, 2자 이상 ~ **200,000자 이하**(용량 폭주 방지)
+  - create: `version == 1` · `createdBy == auth.uid` · `updatedBy == auth.uid` / update: `createdBy` 유지 · `version == resource.version + 1` / delete: 팀원 누구나
+- **배포 전 규칙 반영 필요**: 현재 운영자 서버(`worship-team-diary`) 라이브 규칙에는 이 컬렉션이 없다. 게시 전까지 팀 필기 올리기는 `permission-denied` 로 거부되며, 앱은 「팀 서버 규칙이 아직 새 버전이 아닐 수 있어요」 안내를 보여 준다.
+- 앱 내장 `FIRESTORE_RULES_TEXT`(다른 교회가 자기 Firebase에 붙여넣는 규칙)에도 같은 블록을 넣어 두었다.
+- 실서버 게시는 사용자 승인 전까지 하지 않는다. 로컬 초안 검증은 `documents/app-upgrades/worship-team-cycle-2026-12-29/v2.1.13/evidence/` 참고.
