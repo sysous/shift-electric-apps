@@ -280,7 +280,7 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ panel-breaker-kit/       분전반·MCCB·ELB·차단기 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · PanelBreakerBridge)
 ├─ grounding-spd/           접지·피뢰·SPD 실무 점검 · 전기시설관리 실무 시리즈 5호 (index.html, manifest.json, sw.js, privacy.html, icons/, photos/, 도해 4종)
 ├─ grounding-spd-kit/       접지·피뢰·SPD 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · GroundingSpdBridge)
-├─ power-factor/           역률 개선·진상용 콘덴서 실무 점검 · 전기시설관리 실무 시리즈 6호 (index.html, manifest.json, sw.js, privacy.html, icons/, photos/, 도해 4종) — 2026-12-30 로컬 준비 완료(배포·원스토어 승인 대기)
+├─ power-factor/           역률 개선·진상용 콘덴서 실무 점검 · 전기시설관리 실무 시리즈 6호 (index.html, manifest.json, sw.js, privacy.html, icons/, photos/, 도해 4종) — 2026-12-30 웹앱·APK 배포, 원스토어 검증요청 접수(AID OA01016599)
 ├─ power-factor-kit/       역률 개선·진상용 콘덴서 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · PowerFactorBridge)
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
@@ -333,9 +333,9 @@ python3 playstore-launch-kit/tools/render-assets.py
 
 ---
 
-## 전기시설관리 실무 시리즈 6호 — 역률 개선·진상용 콘덴서 실무 점검 (2026-12-30 로컬 준비 완료 · 배포 승인 대기)
+## 전기시설관리 실무 시리즈 6호 — 역률 개선·진상용 콘덴서 실무 점검 (2026-12-30 배포·원스토어 검증요청 접수)
 
-- **상태**: 로컬 브랜치 `power-factor-v1.0.0-local` · worktree `/workspace/work/power-factor-v100-wt` — **main push·APK 배포·원스토어 접수·뮤즈 게시 안 함(사용자 승인 대기)**.
+- **상태**: 2026-12-30 `main` push·GitHub Pages 배포·APK 배포 완료. 원스토어 **AID `OA01016599`(`0001016599`) 검증요청 접수(2026. 12. 30. 오후 2:35:46 KST) · 검증요청/등록중**(승인 전 `onesto.re` 링크 안내 금지) · IARC 3+ · 무료 · 즉시 적용. 뮤즈 게시는 안 함.
 - **v1.0.0(versionCode 1)**: 부위 사진 16컷, 도해 4종(`power-factor-triangle.png` 전력삼각형과 역률 개선 원리 · `capacitor-bank-singleline.png` 콘덴서 뱅크 구성·결선 단선도 · `series-reactor-harmonic.png` 직렬리액터 리액턴스비와 공진 차수 · `capacitor-safety-discharge.png` 정전·방전·검전·단락접지 절차), 현장 계산기 4종(필요 kvar · 직렬리액터 6%/13% · 정전용량/정격전류 · 역률 요금 가감), SW 캐시 `power-factor-v1.0.0`.
 - 콘텐츠: 가이드 40항목(6분류) · 주기별 점검표 34 · 고장·이상 대응 14 · 기준값 24 · 법정 기준 7 · 용어 39 · 검증 영상 162(앱 정적 링크 99).
 - 책 원고: `documents/facility-series/06-power-factor-capacitor/역률_개선_진상용_콘덴서_실무점검가이드_원고_v1.0.pdf` (A4 69쪽 · QR 162).
@@ -343,8 +343,9 @@ python3 playstore-launch-kit/tools/render-assets.py
 
 | 항목 | 내용 |
 |---|---|
-| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/power-factor/ (배포 승인 후) |
-| APK(예정) | `downloads/power-factor-v1.0.0.apk` (승인 후 `bash scripts/build-apk.sh powerfactor`) |
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/power-factor/ |
+| APK | https://sysous.github.io/shift-electric-apps/downloads/power-factor-v1.0.0.apk · `downloads/power-factor-v1.0.0.apk` · 6,685,372B · SHA-256 `db33d3ccf86841fff7547f5aa5607485c09a028a00b369761e6edf45dafea6b3` · versionCode 1 / 1.0.0 · captureInput:false |
+| 원스토어 | AID `OA01016599` (`0001016599`) · 검증요청/등록중 · IARC 3+ · 무료 · 즉시 적용 · 2026-12-30 14:35:46 KST 접수 |
 | 개인정보처리방침 | `power-factor/privacy.html` |
 | 웹앱 소스(PWA) | `power-factor/` |
 | 빌드 키트 | `power-factor-kit/` (Capacitor · 아이콘 · splash · Android 브릿지 `PowerFactorBridge`) |
