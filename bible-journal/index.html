@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f3ec">
-<meta name="description" content="통독·기도 다이어리 — 성경 66권 1,189장 만년형 통독표, 중보기도와 응답 기록, 진도 통계. 100% 오프라인, 광고 없음, 기록은 이 기기 안에만 저장됩니다.">
+<meta name="description" content="통독·기도 다이어리 — 성경 66권 1,189장 만년형 통독표, 중보기도와 응답 기록, 진도 통계, 글자 크기 3단계. 인터넷 연결 없이 사용하는 오프라인 앱, 광고 없음, 기록은 이 기기 안에만 저장됩니다.">
 <title>통독·기도 다이어리</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -23,6 +23,7 @@
     --shadow:0 18px 40px -30px rgba(23,34,58,.42), 0 1px 0 rgba(255,255,255,.7) inset;
     --nav-bg:rgba(255,255,255,.93);
     --radius:22px;
+    --fs:1; --fs-h:1;
     --sans:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,"Segoe UI",sans-serif;
   }
   :root[data-theme="dark"]{
@@ -51,12 +52,14 @@
       --nav-bg:rgba(20,27,44,.93);
     }
   }
+  :root[data-fs="lg"]{ --fs:1.15; --fs-h:1.06 }
+  :root[data-fs="xl"]{ --fs:1.3; --fs-h:1.12 }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0; padding:0}
   html{-webkit-text-size-adjust:100%}
   body{
     background:radial-gradient(120% 56% at 50% -8%, rgba(214,160,62,.15), transparent 60%), var(--paper);
-    color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.6;
+    color:var(--ink); font-family:var(--sans); font-size:calc(15px * var(--fs,1)); line-height:1.6;
     min-height:100vh; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
   }
   button{font-family:inherit; color:inherit}
@@ -69,10 +72,10 @@
   /* header */
   header.top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:2px 0 14px}
   .brand{min-width:0}
-  .brand h1{font-size:clamp(20px,5.6vw,24px); line-height:1.2; margin:0; font-weight:800; letter-spacing:-.035em; white-space:nowrap}
-  .brand .sub{font-size:12px; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand h1{font-size:calc(clamp(20px,5.6vw,24px) * var(--fs-h,1)); line-height:1.2; margin:0; font-weight:800; letter-spacing:-.035em; white-space:nowrap}
+  .brand .sub{font-size:calc(12px * var(--fs,1)); color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .top-right{display:flex; align-items:center; gap:6px; flex:0 0 auto}
-  .icon-btn{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); cursor:pointer; box-shadow:var(--shadow); flex:0 0 auto; padding:0; font-size:20px; line-height:1}
+  .icon-btn{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); cursor:pointer; box-shadow:var(--shadow); flex:0 0 auto; padding:0; font-size:calc(20px * var(--fs,1)); line-height:1}
   .icon-btn svg{width:20px; height:20px}
   .icon-btn:active{transform:scale(.96)}
 
@@ -80,19 +83,25 @@
   .stack{display:flex; flex-direction:column; gap:14px}
   .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px}
   .sh{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
-  .sh h2{font-size:16.5px; font-weight:800; letter-spacing:-.025em; margin:0; line-height:1.3}
-  .link{border:0; background:none; padding:6px 0; font-size:13px; font-weight:700; color:var(--brand); cursor:pointer; white-space:nowrap; min-height:40px; display:inline-flex; align-items:center}
+  .sh h2{font-size:calc(16.5px * var(--fs,1)); font-weight:800; letter-spacing:-.025em; margin:0; line-height:1.3}
+  .link{border:0; background:none; padding:6px 4px; font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--brand); cursor:pointer; white-space:nowrap; min-height:44px; min-width:44px; justify-content:center; display:inline-flex; align-items:center}
   .link.danger{color:var(--coral)}
   .muted{color:var(--ink-3)}
-  .empty{color:var(--ink-3); font-size:13.5px; margin:4px 0 6px; line-height:1.7}
-  .hint{font-size:12px; color:var(--ink-3); line-height:1.65; margin:8px 0 0}
-  .mini-count{font-size:12px; font-weight:700; color:var(--ink-3); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .empty{color:var(--ink-3); font-size:calc(13.5px * var(--fs,1)); margin:4px 0 6px; line-height:1.7}
+  .hint{font-size:calc(12px * var(--fs,1)); color:var(--ink-3); line-height:1.65; margin:8px 0 0}
+  .draft-hint{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3); line-height:1.55; margin:10px 0 0}
+  .draft-hint.on{color:var(--brand); font-weight:700}
+  .draft-bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 10px; padding:11px 13px; border-radius:16px; background:var(--gold-soft); border:1px solid var(--gold-line)}
+  .draft-bar .db-text{flex:1 1 150px; min-width:0; font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--ink); line-height:1.4}
+  .draft-bar .db-text small{display:block; margin-top:2px; font-size:calc(11px * var(--fs,1)); font-weight:600; color:var(--ink-3); line-height:1.45}
+  .draft-bar .db-acts{display:flex; gap:6px; flex:0 0 auto; margin-left:auto}
+  .mini-count{font-size:calc(12px * var(--fs,1)); font-weight:700; color:var(--ink-3); white-space:nowrap; font-variant-numeric:tabular-nums}
 
   /* buttons */
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 16px; border-radius:15px; font-weight:700; font-size:14px; border:1px solid transparent; cursor:pointer; text-decoration:none; letter-spacing:-.01em; line-height:1.2}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 16px; border-radius:15px; font-weight:700; font-size:calc(14px * var(--fs,1)); border:1px solid transparent; cursor:pointer; text-decoration:none; letter-spacing:-.01em; line-height:1.2}
   .btn svg{width:18px; height:18px; flex:0 0 auto}
   .btn:active{transform:scale(.985)}
-  .btn.sm{min-height:40px; padding:0 13px; font-size:13px; border-radius:13px}
+  .btn.sm{min-height:40px; padding:0 13px; font-size:calc(13px * var(--fs,1)); border-radius:13px}
   .btn-block{width:100%}
   .btn-primary{background:linear-gradient(180deg,var(--brand-2),var(--brand)); color:#ffffff; box-shadow:0 12px 22px -14px rgba(45,74,124,.75)}
   :root[data-theme="dark"] .btn-primary{color:#0a1324}
@@ -104,7 +113,7 @@
   .btn-danger-ghost{background:var(--coral-soft); border-color:transparent; color:var(--coral)}
   .btn-row{display:flex; flex-wrap:wrap; gap:8px}
   .btn-row .btn{flex:1 1 auto}
-  .chip-btn{display:inline-flex; align-items:center; gap:5px; min-height:40px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .chip-btn{display:inline-flex; align-items:center; gap:5px; min-height:40px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); font-size:calc(12.5px * var(--fs,1)); font-weight:700; cursor:pointer; white-space:nowrap}
   .chip-btn.on{background:var(--brand-soft); border-color:var(--brand-line); color:var(--brand)}
   .chips{display:flex; gap:7px; overflow-x:auto; padding:2px 2px 6px; margin:0 -2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
   .chips::-webkit-scrollbar{display:none}
@@ -114,31 +123,31 @@
   .hero{position:relative; overflow:hidden; border-radius:26px; padding:20px 18px 18px; background:linear-gradient(140deg,var(--hero-a),var(--hero-b)); border:1px solid var(--line); box-shadow:var(--shadow)}
   .hero .blob{position:absolute; right:-46px; top:-58px; width:196px; height:196px; border-radius:50%; background:radial-gradient(circle at 35% 35%, rgba(214,160,62,.42), rgba(214,160,62,0) 68%); pointer-events:none}
   .hero .blob2{position:absolute; left:-40px; bottom:-70px; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle at 50% 50%, rgba(63,102,164,.28), rgba(63,102,164,0) 68%); pointer-events:none}
-  .hero-top{display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative}
-  .hero-tag{font-size:12px; font-weight:700; color:var(--hero-ink-2); background:var(--hero-chip); border:1px solid var(--hero-chip-line); padding:5px 11px; border-radius:999px; white-space:nowrap}
-  .hero-dday{font-size:12px; font-weight:800; color:var(--gold); background:var(--gold-soft); border:1px solid var(--gold-line); padding:5px 11px; border-radius:999px; white-space:nowrap}
-  .hero-day{position:relative; margin-top:14px; font-size:clamp(28px,8.2vw,36px); font-weight:800; line-height:1.16; letter-spacing:-.04em; color:var(--hero-ink)}
+  .hero-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 8px; position:relative}
+  .hero-tag{font-size:calc(12px * var(--fs,1)); font-weight:700; color:var(--hero-ink-2); background:var(--hero-chip); border:1px solid var(--hero-chip-line); padding:5px 11px; border-radius:999px; white-space:nowrap}
+  .hero-dday{font-size:calc(12px * var(--fs,1)); font-weight:800; color:var(--gold); background:var(--gold-soft); border:1px solid var(--gold-line); padding:5px 11px; border-radius:999px; white-space:nowrap}
+  .hero-day{position:relative; margin-top:14px; font-size:calc(clamp(28px,8.2vw,36px) * var(--fs,1)); font-weight:800; line-height:1.16; letter-spacing:-.04em; color:var(--hero-ink)}
   .hero-day small{font-size:.42em; font-weight:700; color:var(--hero-ink-2); margin-left:8px; letter-spacing:0; vertical-align:.22em}
-  .hero-sub{position:relative; margin-top:4px; font-size:13px; color:var(--hero-ink-2); line-height:1.6}
+  .hero-sub{position:relative; margin-top:4px; font-size:calc(13px * var(--fs,1)); color:var(--hero-ink-2); line-height:1.6}
   .hero-chips{position:relative; display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
-  .hchip{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:6px 11px; border-radius:999px; background:var(--hero-chip); color:var(--hero-ink); border:1px solid var(--hero-chip-line)}
+  .hchip{display:inline-flex; align-items:center; gap:5px; font-size:calc(12px * var(--fs,1)); font-weight:700; padding:6px 11px; border-radius:999px; background:var(--hero-chip); color:var(--hero-ink); border:1px solid var(--hero-chip-line)}
   .hchip b{color:var(--gold)}
   .hero-actions{position:relative; display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
-  .hero-actions .btn{flex:1 1 128px; min-height:46px; font-size:13.5px; white-space:nowrap; padding:0 10px; gap:5px}
+  .hero-actions .btn{flex:1 1 128px; min-height:46px; font-size:calc(13.5px * var(--fs,1)); white-space:nowrap; padding:0 10px; gap:5px}
 
   /* bento */
   .bento{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
   .mini{border-radius:17px; background:var(--card); border:1px solid var(--line); padding:12px 6px; text-align:center; min-width:0; box-shadow:var(--shadow)}
-  .mini b{display:block; font-size:20px; font-weight:800; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.03em}
-  .mini span{display:block; font-size:11px; font-weight:600; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mini b{display:block; font-size:calc(20px * var(--fs,1)); font-weight:800; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.03em}
+  .mini span{display:block; font-size:calc(11px * var(--fs,1)); font-weight:600; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .mini.brand b{color:var(--brand)} .mini.gold b{color:var(--gold)} .mini.sky b{color:var(--sky)} .mini.coral b{color:var(--coral)}
 
   /* fields */
   .field{display:block; margin-top:12px}
   .field:first-child{margin-top:0}
-  .field>span{display:block; font-size:12px; font-weight:700; color:var(--ink-3); margin-bottom:6px}
+  .field>span{display:block; font-size:calc(12px * var(--fs,1)); font-weight:700; color:var(--ink-3); margin-bottom:6px}
   input[type="text"], input[type="date"], input[type="number"], input[type="search"], textarea, select{
-    width:100%; max-width:100%; font-size:15px; color:var(--ink); background:var(--card-2);
+    width:100%; max-width:100%; font-size:calc(15px * var(--fs,1)); color:var(--ink); background:var(--card-2);
     border:1px solid var(--line); border-radius:14px; padding:11px 13px; outline:none; line-height:1.55; min-height:46px;
     transition:border-color .15s, box-shadow .15s; -webkit-appearance:none; appearance:none; display:block;
   }
@@ -150,13 +159,13 @@
   @media (max-width:359px){ .row2{grid-template-columns:1fr} }
 
   /* segmented */
-  .seg{display:inline-flex; gap:4px; padding:4px; background:var(--card-2); border:1px solid var(--line-2); border-radius:15px; max-width:100%}
-  .seg button{min-height:40px; padding:0 13px; border:0; border-radius:11px; background:transparent; color:var(--ink-2); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .seg{display:inline-flex; flex-wrap:wrap; gap:4px; padding:4px; background:var(--card-2); border:1px solid var(--line-2); border-radius:15px; max-width:100%}
+  .seg button{min-height:44px; padding:0 13px; border:0; border-radius:11px; background:transparent; color:var(--ink-2); font-size:calc(12.5px * var(--fs,1)); font-weight:700; cursor:pointer; white-space:nowrap}
   .seg button.on{background:var(--card); color:var(--brand); box-shadow:0 6px 14px -10px rgba(0,0,0,.4)}
 
   /* tabbar */
   .tabbar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom)); width:min(calc(100% - 20px), 620px); display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--nav-bg); border:1px solid var(--line); border-radius:24px; padding:6px; box-shadow:0 18px 40px -20px rgba(0,0,0,.5); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:40}
-  .tab{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:56px; border:0; background:transparent; border-radius:18px; color:var(--ink-3); font-size:11px; font-weight:700; cursor:pointer; padding:4px 0}
+  .tab{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:56px; border:0; background:transparent; border-radius:18px; color:var(--ink-3); font-size:calc(11px * var(--fs,1)); font-weight:700; cursor:pointer; padding:4px 0}
   .tab svg{width:22px; height:22px}
   .tab.on{color:var(--brand); background:var(--brand-soft)}
   .tab:active{transform:scale(.97)}
@@ -172,10 +181,10 @@
   .item{border-radius:18px; border:1px solid var(--line-2); background:var(--card-2); padding:13px 14px}
   .item + .item{margin-top:10px}
   .item-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
-  .item-title{font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.4; margin:0}
-  .item-sub{font-size:12px; color:var(--ink-3); margin-top:2px; line-height:1.55}
-  .item-body{font-size:13.5px; color:var(--ink-2); margin-top:8px; white-space:pre-line; line-height:1.65}
-  .pill{display:inline-flex; align-items:center; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap; background:var(--brand-soft); color:var(--brand); border:1px solid var(--brand-line)}
+  .item-title{font-size:calc(15px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; line-height:1.4; margin:0}
+  .item-sub{font-size:calc(12px * var(--fs,1)); color:var(--ink-3); margin-top:2px; line-height:1.55}
+  .item-body{font-size:calc(13.5px * var(--fs,1)); color:var(--ink-2); margin-top:8px; white-space:pre-line; line-height:1.65}
+  .pill{display:inline-flex; align-items:center; font-size:calc(11px * var(--fs,1)); font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap; background:var(--brand-soft); color:var(--brand); border:1px solid var(--brand-line)}
   .pill.gold{background:var(--gold-soft); color:var(--gold); border-color:var(--gold-line)}
   .pill.coral{background:var(--coral-soft); color:var(--coral); border-color:var(--coral-line)}
   .pill.sky{background:var(--sky-soft); color:var(--sky); border-color:transparent}
@@ -184,22 +193,22 @@
   /* plan */
   .book-row{display:flex; align-items:center; gap:10px; width:100%; text-align:left; min-height:52px; padding:8px 10px; border:1px solid var(--line-2); background:var(--card-2); border-radius:15px; cursor:pointer; margin-top:8px}
   .book-row:first-child{margin-top:0}
-  .book-abbr{flex:0 0 auto; width:42px; height:42px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; letter-spacing:-.02em; color:var(--brand); background:var(--brand-soft); border:1px solid var(--brand-line)}
+  .book-abbr{flex:0 0 auto; width:42px; height:42px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; font-size:calc(12px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; color:var(--brand); background:var(--brand-soft); border:1px solid var(--brand-line)}
   .book-row.done .book-abbr{background:var(--brand); border-color:var(--brand); color:#fff}
   :root[data-theme="dark"] .book-row.done .book-abbr{color:#0a1324}
   @media (prefers-color-scheme:dark){ :root[data-theme="auto"] .book-row.done .book-abbr{color:#0a1324} }
   .book-main{flex:1 1 auto; min-width:0}
-  .book-name{display:flex; align-items:center; justify-content:space-between; gap:8px}
-  .book-name b{font-size:14.5px; font-weight:800; letter-spacing:-.02em}
-  .book-name span{font-size:12px; color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .book-name{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2px 8px}
+  .book-name b{font-size:calc(14.5px * var(--fs,1)); font-weight:800; letter-spacing:-.02em}
+  .book-name span{font-size:calc(12px * var(--fs,1)); color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap}
   .book-row.done .book-name b{color:var(--ink-3)}
 
   /* chapter grid */
   .chap-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
-  .chap-head b{font-size:18px; font-weight:800; letter-spacing:-.025em}
-  .chap-head span{font-size:12.5px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .chap-head b{font-size:calc(18px * var(--fs,1)); font-weight:800; letter-spacing:-.025em}
+  .chap-head span{font-size:calc(12.5px * var(--fs,1)); color:var(--ink-3); font-variant-numeric:tabular-nums}
   .chap-grid{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px; margin-top:12px}
-  .chap{min-height:46px; border-radius:13px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); font-size:14px; font-weight:800; cursor:pointer; font-variant-numeric:tabular-nums; padding:0}
+  .chap{min-height:46px; border-radius:13px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); font-size:calc(14px * var(--fs,1)); font-weight:800; cursor:pointer; font-variant-numeric:tabular-nums; padding:0}
   .chap.on{background:var(--brand); border-color:var(--brand); color:#ffffff}
   :root[data-theme="dark"] .chap.on{color:#0a1324}
   @media (prefers-color-scheme:dark){ :root[data-theme="auto"] .chap.on{color:#0a1324} }
@@ -214,26 +223,26 @@
   :root[data-theme="dark"] .tchap .ck-box.on{color:#0a1324}
   @media (prefers-color-scheme:dark){ :root[data-theme="auto"] .tchap .ck-box.on{color:#0a1324} }
   .tchap .tc-main{flex:1 1 auto; min-width:0}
-  .tchap .tc-name{font-size:14.5px; font-weight:800; letter-spacing:-.02em}
-  .tchap .tc-sub{font-size:11.5px; color:var(--ink-3); margin-top:1px}
+  .tchap .tc-name{font-size:calc(14.5px * var(--fs,1)); font-weight:800; letter-spacing:-.02em}
+  .tchap .tc-sub{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3); margin-top:1px}
   .tchap.done .tc-name{color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:1.5px}
-  .tchap .tc-num{flex:0 0 auto; font-size:12px; font-weight:800; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .tchap .tc-num{flex:0 0 auto; font-size:calc(12px * var(--fs,1)); font-weight:800; color:var(--ink-3); font-variant-numeric:tabular-nums}
 
   /* prayers */
   .prayer{padding:13px 0; border-top:1px solid var(--line-2)}
   .prayer:first-child{border-top:0}
   .prayer-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
-  .prayer-who{font-size:13px; font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; gap:7px; flex-wrap:wrap; min-width:0}
-  .prayer-title{font-size:15px; font-weight:800; letter-spacing:-.02em; margin-top:6px; line-height:1.45}
-  .prayer-text{font-size:13.5px; color:var(--ink-2); margin-top:4px; line-height:1.65; white-space:pre-line}
+  .prayer-who{font-size:calc(13px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; gap:7px; flex-wrap:wrap; min-width:0}
+  .prayer-title{font-size:calc(15px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; margin-top:6px; line-height:1.45}
+  .prayer-text{font-size:calc(13.5px * var(--fs,1)); color:var(--ink-2); margin-top:4px; line-height:1.65; white-space:pre-line}
   .prayer.done .prayer-title{color:var(--ink-2)}
-  .prayer-meta{font-size:11.5px; color:var(--ink-3); margin-top:5px}
+  .prayer-meta{font-size:calc(11.5px * var(--fs,1)); color:var(--ink-3); margin-top:5px}
   .prayer-actions{display:flex; flex-wrap:wrap; gap:13px; align-items:center; margin-top:8px}
-  .prayer-thanks{margin-top:8px; border-radius:13px; background:var(--gold-soft); border:1px solid var(--gold-line); padding:9px 12px; font-size:13px; color:var(--ink-2); line-height:1.6; white-space:pre-line}
-  .prayer-thanks b{color:var(--gold); font-size:11.5px; display:block; margin-bottom:2px; letter-spacing:.02em}
+  .prayer-thanks{margin-top:8px; border-radius:13px; background:var(--gold-soft); border:1px solid var(--gold-line); padding:9px 12px; font-size:calc(13px * var(--fs,1)); color:var(--ink-2); line-height:1.6; white-space:pre-line}
+  .prayer-thanks b{color:var(--gold); font-size:calc(11.5px * var(--fs,1)); display:block; margin-bottom:2px; letter-spacing:.02em}
 
   /* stats */
-  .stat-line{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13.5px; font-weight:700}
+  .stat-line{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:calc(13.5px * var(--fs,1)); font-weight:700}
   .stat-line + .bar{margin-top:6px}
   .stat-block + .stat-block{margin-top:14px}
   .chart{display:flex; align-items:flex-end; gap:6px; height:112px; margin-top:6px}
@@ -241,28 +250,34 @@
   .chart .barv{width:100%; max-width:34px; border-radius:7px 7px 4px 4px; background:var(--brand-soft); border:1px solid var(--brand-line); min-height:4px}
   .chart .barv.has{background:linear-gradient(180deg,var(--brand-2),var(--brand)); border-color:transparent}
   .chart .barv.today{background:linear-gradient(180deg,#e8bb66,var(--gold-2)); border-color:transparent}
-  .chart .cnum{font-size:10.5px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
-  .chart .clab{font-size:10.5px; font-weight:700; color:var(--ink-3); white-space:nowrap}
+  .chart .cnum{font-size:calc(10.5px * var(--fs,1)); font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .chart .clab{font-size:calc(10.5px * var(--fs,1)); font-weight:700; color:var(--ink-3); white-space:nowrap}
 
   /* settings */
   .set-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; border-top:1px solid var(--line-2)}
   .set-row:first-child{border-top:0}
-  .set-row .lbl{font-size:14px; font-weight:700}
-  .set-row .desc{font-size:12px; color:var(--ink-3); margin-top:2px; line-height:1.55}
-  .about{font-size:12.5px; color:var(--ink-3); line-height:1.75}
+  .set-row .lbl{font-size:calc(14px * var(--fs,1)); font-weight:700}
+  .set-row .desc{font-size:calc(12px * var(--fs,1)); color:var(--ink-3); margin-top:2px; line-height:1.55}
+  .about{font-size:calc(12.5px * var(--fs,1)); color:var(--ink-3); line-height:1.75}
 
   /* sheet + toast */
   .sheet-back{position:fixed; inset:0; background:rgba(8,14,28,.5); display:flex; align-items:flex-end; justify-content:center; z-index:60; padding:0}
   .sheet{width:100%; max-width:680px; max-height:88vh; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--card); border-radius:26px 26px 0 0; border:1px solid var(--line); border-bottom:0; padding:16px 16px calc(20px + env(safe-area-inset-bottom)); box-shadow:0 -20px 50px -20px rgba(0,0,0,.4)}
   .sheet-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
-  .sheet-head h3{font-size:17px; font-weight:800; letter-spacing:-.025em; margin:0}
-  .sheet-body{font-size:13.5px; color:var(--ink-2); line-height:1.7; white-space:pre-line}
+  .sheet-head h3{font-size:calc(17px * var(--fs,1)); font-weight:800; letter-spacing:-.025em; margin:0}
+  .sheet-body{font-size:calc(13.5px * var(--fs,1)); color:var(--ink-2); line-height:1.7; white-space:pre-line}
   .sheet-actions{display:flex; gap:8px; margin-top:14px}
   .sheet-actions .btn{flex:1 1 0}
-  .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(92px + env(safe-area-inset-bottom)); background:#17223a; color:#f4f1e8; font-size:13px; font-weight:700; padding:10px 16px; border-radius:999px; z-index:80; box-shadow:0 14px 30px -14px rgba(0,0,0,.6); max-width:calc(100% - 40px); text-align:center}
+  .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(92px + env(safe-area-inset-bottom)); background:#17223a; color:#f4f1e8; font-size:calc(13px * var(--fs,1)); font-weight:700; padding:10px 16px; border-radius:999px; z-index:80; box-shadow:0 14px 30px -14px rgba(0,0,0,.6); max-width:calc(100% - 40px); text-align:center}
   :root[data-theme="dark"] .toast{background:#eef1f8; color:#131c30}
   @media (prefers-color-scheme:dark){ :root[data-theme="auto"] .toast{background:#eef1f8; color:#131c30} }
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  /* 좁은 화면 · 아주 크게: 숫자 타일과 날짜 줄이 넘치지 않게 */
+  @media (max-width:479px){
+    :root[data-fs="xl"] .row2{grid-template-columns:1fr}
+    :root[data-fs="xl"] .mini b{font-size:calc(17px * var(--fs,1))}
+    :root[data-fs="lg"] .mini span, :root[data-fs="xl"] .mini span{white-space:normal; overflow:visible; text-overflow:clip; line-height:1.3}
+  }
   @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important} }
 </style>
 </head>
@@ -311,7 +326,10 @@
 <script>
 (function(){
 'use strict';
-var K = 'bj.', VERSION = '1.0.0', APP_ID = 'bible-journal';
+var K = 'bj.', VERSION = '1.1.0', APP_ID = 'bible-journal';
+var DRAFT_KEY = 'draft.prayer';
+var draftTimer = null, draftSince = 0;
+var searchTimers = {};
 var MAX_BACKUP = 3 * 1024 * 1024;
 var WD = ['주일','월요일','화요일','수요일','목요일','금요일','토요일'];
 var CATS = ['가족','교회','이웃','선교','나라','나 자신','기타'];
@@ -375,6 +393,17 @@ function safeId(v){ var x = String(v == null ? '' : v); if (x === '__proto__' ||
 function isObj(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
 function bookLabel(b, c){ return BOOKS[b].name + ' ' + c + '장'; }
 function escRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function isComposingEv(ev){ try { return !!(ev && (ev.isComposing || ev.keyCode === 229)); } catch(e){ return false; } }
+/* 렌더 뒤 모든 텍스트 입력칸·여러 줄 칸에 IME 속성 부여 (삼성 키보드 한글 조합 안정화) */
+function hardenInputs(root){
+  if (!root) return;
+  $$('input[type="text"], input[type="search"], input:not([type]), textarea', root).forEach(function(el){
+    el.setAttribute('autocomplete', 'off');
+    el.setAttribute('autocorrect', 'off');
+    el.setAttribute('autocapitalize', 'off');
+    el.setAttribute('spellcheck', 'false');
+  });
+}
 
 var ICON = {
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6L6 18M18 6l1.6-1.6"/></svg>',
@@ -384,31 +413,35 @@ var ICON = {
 };
 
 /* ───────────────── 설정 · 상태 ───────────────── */
-var settings = { theme: 'auto', goal: 4, activeRoundId: '' };
+var settings = { theme: 'auto', goal: 4, activeRoundId: '', fontSize: 'md' };
 var state = {
   tab: 'today',
   planFilter: 'all', planUnread: false, planQuery: '',
   bookOpen: null,
   prayerView: 'pray', prayerFilter: 'all', prayerCat: 'all', prayerQuery: '',
-  prayerForm: null, prayerOrig: null,
+  prayerForm: null, prayerOrig: null, prayerFid: null, prayerBase: null,
   sheet: null, pendingConfirm: null, lastSavedAt: 0
 };
 var toastTimer = null;
 
+function normFontSize(v){ return (v === 'lg' || v === 'xl') ? v : 'md'; }
+function fsLabel(){ return settings.fontSize === 'lg' ? '크게' : settings.fontSize === 'xl' ? '아주 크게' : '보통'; }
 function normGoal(v){ var n = Math.round(+v); if (!isFinite(n)) return 4; return Math.max(1, Math.min(50, n)); }
 function loadSettings(){
   var s = loadJSON('settings', {});
   return {
     theme: (s && (s.theme === 'light' || s.theme === 'dark' || s.theme === 'auto')) ? s.theme : 'auto',
     goal: normGoal(s && s.goal != null ? s.goal : 4),
-    activeRoundId: safeId(s && s.activeRoundId) || ''
+    activeRoundId: safeId(s && s.activeRoundId) || '',
+    fontSize: normFontSize(s && s.fontSize)
   };
 }
-function saveSettings(){ saveJSON('settings', { theme: settings.theme, goal: settings.goal, activeRoundId: settings.activeRoundId }); }
+function saveSettings(){ saveJSON('settings', { theme: settings.theme, goal: settings.goal, activeRoundId: settings.activeRoundId, fontSize: normFontSize(settings.fontSize) }); }
 function prefersDark(){ return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
 function effectiveDark(){ return settings.theme === 'dark' || (settings.theme === 'auto' && prefersDark()); }
 function applyTheme(){
   document.documentElement.setAttribute('data-theme', settings.theme);
+  document.documentElement.setAttribute('data-fs', normFontSize(settings.fontSize));
   var btn = $('#themeBtn');
   if (btn) btn.innerHTML = effectiveDark() ? ICON.sun : ICON.moon;
   var meta = document.querySelector('meta[name="theme-color"]');
@@ -585,6 +618,140 @@ function prayerCounts(list){
   return c;
 }
 
+/* ───────────────── 기도 제목 자동 임시 저장(초안) ───────────────── */
+function blankPrayerForm(){
+  return { id: '', title: '', who: '', cat: '가족', memo: '', startedAt: todayKey(), status: 'open', answeredAt: '', thanks: '' };
+}
+function formCat(v){ return CATS.indexOf(v) >= 0 ? v : '가족'; }
+function normPrayerDraft(f){
+  f = f || {};
+  return {
+    id: safeId(f.id) || '',
+    title: String(f.title == null ? '' : f.title).slice(0, 80),
+    who: String(f.who == null ? '' : f.who).slice(0, 30),
+    cat: formCat(f.cat),
+    memo: String(f.memo == null ? '' : f.memo).slice(0, 600),
+    startedAt: validDate(f.startedAt) ? f.startedAt : '',
+    status: (f.status === 'answered' || f.status === 'hold' || f.status === 'open') ? f.status : 'open',
+    answeredAt: validDate(f.answeredAt) ? f.answeredAt : '',
+    thanks: String(f.thanks == null ? '' : f.thanks).slice(0, 600)
+  };
+}
+function canonPrayerForm(f){
+  f = f || {};
+  return JSON.stringify([
+    oneLine(f.title, 80), oneLine(f.who, 30), formCat(f.cat),
+    cleanStr(f.memo, 600), validDate(f.startedAt) ? f.startedAt : '', String(f.status || 'open'),
+    validDate(f.answeredAt) ? f.answeredAt : '', cleanStr(f.thanks, 600)
+  ]);
+}
+function prayerFormOpen(){ return !!state.prayerForm; }
+function prayerFormValues(){
+  if (state.prayerForm && $('#prayerForm')) return readPrayerDraft();
+  return state.prayerForm || null;
+}
+function origIdOf(){
+  var o = state.prayerOrig;
+  if (o && o.id) return o.id;
+  return (state.prayerForm && state.prayerForm.id) ? state.prayerForm.id : null;
+}
+function draftDirty(){
+  if (!prayerFormOpen()) return false;
+  var f = prayerFormValues(); if (!f) return false;
+  var p = state.prayerOrig ? getPrayer(state.prayerOrig.id) : null;
+  if (p) return canonPrayerForm(f) !== canonPrayerForm({ title: p.title, who: p.who, cat: p.cat, memo: p.memo, startedAt: p.startedAt, status: p.status, answeredAt: p.answeredAt, thanks: p.thanks });
+  return canonPrayerForm(f) !== canonPrayerForm(state.prayerBase || blankPrayerForm());
+}
+function draftSnapshot(){
+  if (!prayerFormOpen()) return null;
+  var f = prayerFormValues(); if (!f) return null;
+  return { orig: origIdOf(), fid: state.prayerFid || null, f: normPrayerDraft(f), base: state.prayerBase ? normPrayerDraft(state.prayerBase) : null, savedAt: Date.now() };
+}
+function loadDraft(){
+  var raw = getRaw(DRAFT_KEY);
+  if (raw == null) return null;
+  var d = loadJSON(DRAFT_KEY, null);
+  if (!d || typeof d !== 'object' || !d.f || typeof d.f !== 'object'){
+    try { if (raw && !getRaw('corrupt.' + DRAFT_KEY)) setRaw('corrupt.' + DRAFT_KEY, raw); } catch(_){}
+    return null;
+  }
+  var ts = Number(d.savedAt); if (!isFinite(ts) || ts <= 0 || ts > 4102444800000) ts = 0; /* 2100년 이후·비정상 → 0 */
+  var base = (d.base && typeof d.base === 'object' && !Array.isArray(d.base)) ? normPrayerDraft(d.base) : null;
+  return { orig: (typeof d.orig === 'string' && d.orig) ? d.orig : null, fid: (typeof d.fid === 'string' && d.fid) ? d.fid : null, savedAt: ts, f: normPrayerDraft(d.f), base: base };
+}
+function cancelDraftTimer(){ if (draftTimer){ clearTimeout(draftTimer); draftTimer = null; } draftSince = 0; }
+function clearDraft(){ cancelDraftTimer(); delRaw(DRAFT_KEY); }
+function fmtClock(ts){ var d = new Date(ts); return isNaN(d.getTime()) ? '' : pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function fmtStamp(ts){ var d = new Date(ts); return isNaN(d.getTime()) ? '임시 저장' : (d.getMonth() + 1) + '/' + d.getDate() + ' ' + fmtClock(ts); }
+function draftHintText(ts){
+  if (ts === -1) return '임시 저장하지 못했어요 — 저장 공간을 확인해 주세요';
+  if (ts) return '임시 저장됨 · ' + fmtClock(ts) + ' · 아직 기록 전이에요. 「저장」을 눌러 주세요';
+  return '작성하는 내용은 이 기기에 임시 저장돼요 · 「저장」을 눌러야 기도수첩에 남아요';
+}
+function paintDraftHint(ts){
+  var el = document.querySelector('[data-draft-hint="prayer"]'); if (!el) return;
+  el.textContent = draftHintText(ts);
+  el.classList.toggle('on', !!ts && ts !== -1);
+}
+function saveDraftNow(){
+  cancelDraftTimer();
+  if (!prayerFormOpen()) return false;
+  if (!draftDirty()){
+    var prev = loadDraft();
+    if (!prev || !prev.fid || prev.fid === state.prayerFid) delRaw(DRAFT_KEY);
+    return true;
+  }
+  var snap = draftSnapshot(); if (!snap) return false;
+  var ok = saveJSON(DRAFT_KEY, snap);
+  paintDraftHint(ok ? snap.savedAt : -1);
+  return ok;
+}
+function scheduleDraftSave(){
+  if (!prayerFormOpen()) return;
+  var now = (window.performance && performance.now) ? performance.now() : Date.now();
+  if (!draftSince) draftSince = now;
+  if (draftTimer) clearTimeout(draftTimer);
+  var wait = 300, left = 1500 - (now - draftSince);
+  if (left < wait) wait = Math.max(0, left);
+  draftTimer = setTimeout(function(){ draftTimer = null; saveDraftNow(); }, wait);
+}
+function flushDraft(){
+  if (prayerFormOpen()) saveDraftNow();
+  else cancelDraftTimer();
+}
+function draftConflictThen(fn){
+  confirmSheet('작성 중인 기도 제목 초안', '아직 저장하지 않은 기도 제목 초안이 있어요. 초안을 버리고 열까요?', '초안 버리고 열기', function(){ clearDraft(); closeSheet(); fn(); }, true);
+}
+function discardDraftConfirm(){
+  if (!loadDraft()){ renderAll(); return; }
+  confirmSheet('기도 제목 초안 버리기', '임시 저장된 기도 제목 초안을 지울까요? 되돌릴 수 없어요.', '초안 버리기', function(){
+    clearDraft(); closeSheet(); renderAll(); toast('초안을 지웠어요');
+  }, true);
+}
+function resumeDraft(){
+  var d = loadDraft(); if (!d){ renderAll(); return; }
+  var orig = (d.orig && getPrayer(d.orig)) ? getPrayer(d.orig) : null;
+  state.tab = 'prayers'; state.prayerView = 'pray';
+  state.prayerForm = d.f; state.prayerFid = d.fid || uid('f');
+  state.prayerOrig = orig; state.prayerBase = orig ? null : (d.base || blankPrayerForm());
+  if (orig && !d.f.id) state.prayerForm.id = orig.id;
+  renderAll(); window.scrollTo(0, 0);
+  toast('작성 중이던 초안을 이어서 씁니다');
+}
+function renderDraftBanner(){
+  if (prayerFormOpen()) return '';
+  var d = loadDraft(); if (!d) return '';
+  return '<section class="draft-bar" data-draft-bar="prayer">' +
+    '<div class="db-text">작성 중이던 기도 제목 초안이 있어요<small>' + (d.savedAt ? fmtStamp(d.savedAt) + ' 임시 저장' : '임시 저장') + ' · 「저장」을 눌러야 기록에 남아요</small></div>' +
+    '<div class="db-acts"><button type="button" class="btn btn-primary sm" data-act="draft-resume">이어쓰기</button>' +
+    '<button type="button" class="btn btn-ghost sm" data-act="draft-discard">버리기</button></div></section>';
+}
+function draftHintInit(f){
+  var d = loadDraft(); if (!d) return 0;
+  if ((d.orig || null) !== origIdOf()) return 0;
+  return canonPrayerForm(f) === canonPrayerForm(d.f) ? d.savedAt : 0;
+}
+
 /* ───────────────── 예시 데이터 ───────────────── */
 function buildSample(){
   var tk = todayKey();
@@ -622,7 +789,8 @@ function seedSample(){
   settings.activeRoundId = s.rounds[0].id; saveSettings();
   state.bookOpen = null; state.planFilter = 'all'; state.planQuery = ''; state.planUnread = false;
   state.prayerView = 'pray'; state.prayerFilter = 'all'; state.prayerCat = 'all'; state.prayerQuery = '';
-  state.prayerForm = null; state.prayerOrig = null;
+  state.prayerForm = null; state.prayerOrig = null; state.prayerFid = null; state.prayerBase = null;
+  clearDraft(); clearSearchTimers();
   return true;
 }
 function isEmptyApp(){
@@ -661,6 +829,7 @@ function renderSheet(){
       '<button type="button" class="btn ' + (s.danger ? 'btn-danger' : 'btn-primary') + '" data-act="confirm-ok">' + esc(s.okLabel || '확인') + '</button></div>';
   }
   el.innerHTML = h;
+  hardenInputs(el);
 }
 function bookSheetHtml(b){
   var r = activeRound(), bk = BOOKS[b];
@@ -849,12 +1018,13 @@ function applyBackup(b){
   var snap = snapshotAll();
   try {
     var st0 = (isObj(d.settings) ? d.settings : {});
-    var st = { theme: (st0.theme === 'light' || st0.theme === 'dark' || st0.theme === 'auto') ? st0.theme : 'auto', goal: normGoal(st0.goal != null ? st0.goal : 4), activeRoundId: rounds[rounds.length - 1].id };
+    var st = { theme: (st0.theme === 'light' || st0.theme === 'dark' || st0.theme === 'auto') ? st0.theme : 'auto', goal: normGoal(st0.goal != null ? st0.goal : 4), activeRoundId: rounds[rounds.length - 1].id, fontSize: normFontSize(st0.fontSize) };
     var okAll = saveRounds(rounds) && savePrayers(prayers) && saveJSON('settings', st);
     if (!okAll) throw new Error('save failed');
     settings = loadSettings();
-    state.bookOpen = null; state.prayerForm = null; state.prayerOrig = null;
+    state.bookOpen = null; state.prayerForm = null; state.prayerOrig = null; state.prayerFid = null; state.prayerBase = null;
     state.planQuery = ''; state.prayerQuery = '';
+    clearDraft(); clearSearchTimers();
     return { ok: true, summary: summarizeBackup(b) };
   } catch(e){
     restoreSnapshot(snap);
@@ -885,12 +1055,13 @@ function requestImport(file){
 function resetAll(){
   confirmSheet('모든 기록을 지울까요?', '통독 기록과 기도수첩이 이 기기에서 모두 지워집니다. 되돌릴 수 없어요.', '지우기 전에 한 번 더 묻기', function(){
     confirmSheet('정말로 지울까요?', '이번에는 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 내보내 두세요.', '모두 지우기', function(){
-      ['rounds', 'prayers'].forEach(function(k){ delRaw(k); });
+      ['rounds', 'prayers', 'corrupt.rounds', 'corrupt.prayers', 'corrupt.draft.prayer'].forEach(function(k){ delRaw(k); });
       settings.activeRoundId = '';
       saveSettings();
-      state.bookOpen = null; state.prayerForm = null; state.prayerOrig = null;
+      state.bookOpen = null; state.prayerForm = null; state.prayerOrig = null; state.prayerFid = null; state.prayerBase = null;
       state.planQuery = ''; state.planFilter = 'all'; state.planUnread = false;
       state.prayerQuery = ''; state.prayerFilter = 'all'; state.prayerCat = 'all'; state.prayerView = 'pray';
+      clearDraft(); clearSearchTimers();
       ensureRounds();
       closeSheet(); toast('모든 기록을 지웠어요'); renderAll();
     }, true);
@@ -1005,7 +1176,7 @@ function renderPlan(){
     '<p class="hint">구약 ' + tr.ot + ' / ' + OT_TOTAL + '장 · 신약 ' + tr.nt + ' / ' + NT_TOTAL + '장 · 시작 ' + dotDate(r.startedAt) + '</p></section>';
 
   /* 검색 · 필터 */
-  html += '<section class="card tight"><input type="search" id="planSearch" value="' + esc(state.planQuery) + '" placeholder="책 이름 검색 (예: 시편, 요한)" aria-label="책 이름 검색" autocomplete="off">' +
+  html += '<section class="card tight"><input type="search" id="planSearch" value="' + esc(state.planQuery) + '" placeholder="책 이름 검색 (예: 시편, 요한)" aria-label="책 이름 검색" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' +
     '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px">' +
     '<div class="seg" role="group" aria-label="구약 신약 선택">' +
       [['all','전체'],['ot','구약'],['nt','신약']].map(function(f){ return '<button type="button" class="' + (state.planFilter === f[0] ? 'on' : '') + '" data-act="plan-filter" data-f="' + f[0] + '" aria-pressed="' + (state.planFilter === f[0] ? 'true' : 'false') + '">' + f[1] + '</button>'; }).join('') +
@@ -1013,6 +1184,11 @@ function renderPlan(){
     '<button type="button" class="chip-btn' + (state.planUnread ? ' on' : '') + '" data-act="plan-unread" aria-pressed="' + (state.planUnread ? 'true' : 'false') + '">안 읽은 책만</button>' +
     '</div></section>';
 
+  html += '<div id="planResults">' + planResultsHtml(r) + '</div>';
+  return html;
+}
+/* 검색 이벽은 이 함수만 다시 그린다 — 입력칸 DOM 을 건드리지 않아 한글 조합이 끊기지 않는다 */
+function planResultsHtml(r){
   var q = state.planQuery.trim().toLowerCase();
   function matched(b){
     var bk = BOOKS[b];
@@ -1022,7 +1198,7 @@ function renderPlan(){
     if (q && bk.name.toLowerCase().indexOf(q) < 0 && bk.abbr.toLowerCase().indexOf(q) < 0) return false;
     return true;
   }
-  var shown = 0;
+  var html = '', shown = 0;
   ['ot', 'nt'].forEach(function(test){
     var ids = [];
     for (var b = 0; b < BOOKS.length; b++){ if ((test === 'ot') === BOOKS[b].ot && matched(b)) ids.push(b); }
@@ -1065,6 +1241,7 @@ function prayerCardHtml(p){
 function prayerFormHtml(){
   var f = state.prayerForm; if (!f) return '';
   var editing = !!f.id;
+  var dTs = draftHintInit(f);
   var html = '<section class="card" id="prayerForm"><div class="sh"><h2>' + (editing ? '기도 제목 수정' : '새 기도 제목') + '</h2></div>' +
     '<label class="field"><span>기도 제목</span><input type="text" id="pfTitle" maxlength="80" value="' + esc(f.title) + '" placeholder="예: 아내의 건강을 위해"></label>' +
     '<div class="row2" style="margin-top:12px">' +
@@ -1080,7 +1257,8 @@ function prayerFormHtml(){
     html += '<label class="field"><span>응답일</span><input type="date" id="pfAnsweredAt" value="' + esc(f.answeredAt || todayKey()) + '"></label>' +
       '<label class="field"><span>감사 메모</span><textarea id="pfThanks" maxlength="600" placeholder="어떻게 응답하셨는지 감사를 적어 두세요">' + esc(f.thanks) + '</textarea></label>';
   }
-  html += '<div class="btn-row" style="margin-top:14px"><button type="button" class="btn btn-primary" data-act="prayer-save">저장</button>' +
+  html += '<p class="draft-hint' + (dTs ? ' on' : '') + '" data-draft-hint="prayer">' + esc(draftHintText(dTs)) + '</p>' +
+    '<div class="btn-row" style="margin-top:14px"><button type="button" class="btn btn-primary" data-act="prayer-save">저장</button>' +
     '<button type="button" class="btn btn-ghost" data-act="prayer-cancel">취소</button></div></section>';
   return html;
 }
@@ -1092,7 +1270,7 @@ function renderPrayers(){
     '<button type="button" class="' + (state.prayerView === 'answered' ? 'on' : '') + '" data-act="prayer-view" data-v="answered" aria-pressed="' + (state.prayerView === 'answered' ? 'true' : 'false') + '">응답 기록 ' + pc.answered + '</button>' +
     '</div>' +
     '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn btn-primary sm" data-act="prayer-new">+ 기도 쓰기</button></div>' +
-    '<input type="search" id="prayerSearch" value="' + esc(state.prayerQuery) + '" placeholder="기도 제목 · 대상 검색" aria-label="기도 검색" autocomplete="off" style="margin-top:10px">' +
+    '<input type="search" id="prayerSearch" value="' + esc(state.prayerQuery) + '" placeholder="기도 제목 · 대상 검색" aria-label="기도 검색" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="margin-top:10px">' +
     '</section>';
 
   if (state.prayerForm) html += prayerFormHtml();
@@ -1106,6 +1284,11 @@ function renderPrayers(){
     return '<button type="button" class="chip-btn' + (state.prayerCat === f[0] ? ' on' : '') + '" data-act="prayer-cat" data-c="' + esc(f[0]) + '" aria-pressed="' + (state.prayerCat === f[0] ? 'true' : 'false') + '">' + esc(f[1]) + '</button>';
   }).join('') + '</div>';
 
+  html += '<div id="prayerResults">' + prayerResultsHtml(list) + '</div>';
+  return html;
+}
+/* 검색 이벽은 이 함수만 다시 그린다 — 입력칸 DOM 을 건드리지 않아 한글 조합이 끊기지 않는다 */
+function prayerResultsHtml(list){
   var q = state.prayerQuery.trim().toLowerCase();
   var shown = list.filter(function(p){
     if (state.prayerCat !== 'all' && p.cat !== state.prayerCat) return false;
@@ -1114,7 +1297,7 @@ function renderPrayers(){
     if (state.prayerFilter !== 'all' && p.status !== state.prayerFilter) return false;
     return true;
   });
-
+  var html = '';
   if (state.prayerView === 'answered'){
     shown = shown.slice().sort(function(a, b){ return (b.answeredAt || '').localeCompare(a.answeredAt || ''); });
     html += '<section class="card"><div class="sh"><h2>응답 기록</h2><span class="mini-count">' + shown.length + '건</span></div>';
@@ -1148,15 +1331,16 @@ function savePrayerForm(){
   if (f.status === 'answered' && !validDate(f.answeredAt)) f.answeredAt = todayKey();
   if (f.status === 'answered' && validDate(f.startedAt) && f.answeredAt < f.startedAt) f.answeredAt = todayKey();
   var all = loadPrayers();
+  if (f.id && !all.some(function(p){ return p.id === f.id; })) f.id = ''; /* 수정하던 글이 지워졌으면 새 글로 저장 */
   if (f.id){
     all = all.map(function(p){ return p.id === f.id ? normPrayer({ id: p.id, who: f.who, cat: f.cat, title: f.title, memo: f.memo, startedAt: f.startedAt, status: f.status, answeredAt: f.answeredAt, thanks: f.thanks, createdAt: p.createdAt }) : p; });
-    toast('기도 제목을 저장했어요');
   } else {
     all.push(normPrayer({ id: uid('p'), who: f.who, cat: f.cat, title: f.title, memo: f.memo, startedAt: f.startedAt, status: f.status, answeredAt: f.answeredAt, thanks: f.thanks, createdAt: Date.now() }));
-    toast(f.status === 'answered' ? '응답 기록에 남겼어요' : '기도 제목을 적었어요');
   }
-  savePrayers(all.filter(Boolean));
-  state.prayerForm = null; state.prayerOrig = null;
+  if (!savePrayers(all.filter(Boolean))){ toast('저장하지 못했어요 — 저장 공간을 확인해 주세요'); return; }
+  toast(f.id ? '기도 제목을 저장했어요' : (f.status === 'answered' ? '응답 기록에 남겼어요' : '기도 제목을 적었어요'));
+  clearDraft();
+  state.prayerForm = null; state.prayerOrig = null; state.prayerFid = null; state.prayerBase = null;
   renderAll();
 }
 
@@ -1171,7 +1355,7 @@ function renderStats(){
   var html = '';
 
   html += '<section class="card"><div class="sh"><h2>' + esc(roundName(r.no)) + ' 전체 진도</h2><span class="mini-count">' + gi.pct + '%</span></div>' +
-    '<div style="font-size:30px; font-weight:800; letter-spacing:-.04em; font-variant-numeric:tabular-nums">' + gi.done.toLocaleString() + ' <span style="font-size:15px; color:var(--ink-3); font-weight:700">/ ' + TOTAL.toLocaleString() + '장</span></div>' +
+    '<div style="font-size:calc(30px * var(--fs,1)); font-weight:800; letter-spacing:-.04em; font-variant-numeric:tabular-nums">' + gi.done.toLocaleString() + ' <span style="font-size:calc(15px * var(--fs,1)); color:var(--ink-3); font-weight:700">/ ' + TOTAL.toLocaleString() + '장</span></div>' +
     '<div class="bar"><i style="width:' + gi.pct + '%"></i></div>' +
     '<div class="stat-block" style="margin-top:14px"><div class="stat-line"><span>구약</span><span class="pct-num">' + tr.ot + ' / ' + OT_TOTAL + '장 · ' + pct(tr.ot, OT_TOTAL) + '%</span></div><div class="bar thin"><i style="width:' + pct(tr.ot, OT_TOTAL) + '%"></i></div></div>' +
     '<div class="stat-block"><div class="stat-line"><span>신약</span><span class="pct-num">' + tr.nt + ' / ' + NT_TOTAL + '장 · ' + pct(tr.nt, NT_TOTAL) + '%</span></div><div class="bar thin gold"><i style="width:' + pct(tr.nt, NT_TOTAL) + '%"></i></div></div></section>';
@@ -1243,7 +1427,13 @@ function renderSettings(){
     '<div class="seg" role="group" aria-label="테마 선택">' +
       [['auto','기기 설정에 맞춤'],['light','라이트'],['dark','다크']].map(function(t){ return '<button type="button" class="' + (settings.theme === t[0] ? 'on' : '') + '" data-act="set-theme" data-v="' + t[0] + '" aria-pressed="' + (settings.theme === t[0] ? 'true' : 'false') + '">' + t[1] + '</button>'; }).join('') +
     '</div>' +
-    '<p class="hint">라이트는 따뜻한 종이 톤, 다크는 눈이 편한 짙은 남색 톤이에요.</p></section>';
+    '<p class="hint">라이트는 따뜻한 종이 톤, 다크는 눈이 편한 짙은 남색 톤이에요.</p></section>' +
+
+    '<section class="card"><div class="sh"><h2>글자 크기</h2></div>' +
+    '<div class="seg" role="group" aria-label="글자 크기 선택">' +
+      [['md','보통'],['lg','크게'],['xl','아주 크게']].map(function(t){ return '<button type="button" class="' + (normFontSize(settings.fontSize) === t[0] ? 'on' : '') + '" data-act="set-fontsize" data-v="' + t[0] + '" aria-pressed="' + (normFontSize(settings.fontSize) === t[0] ? 'true' : 'false') + '">' + t[1] + '</button>'; }).join('') +
+    '</div>' +
+    '<p class="hint">지금: ' + esc(fsLabel()) + ' · 화면의 글자와 입력칸이 함께 커져요. 앱을 다시 열어도 그대로 유지돼요.</p></section>';
 
   html += '<section class="card"><div class="sh"><h2>회독 관리</h2><span class="mini-count">' + rounds.length + '회독</span></div>';
   rounds.slice().sort(function(a, b){ return a.no - b.no; }).forEach(function(x){
@@ -1283,7 +1473,7 @@ function renderSettings(){
   html += '<section class="card"><div class="sh"><h2>안내</h2></div>' +
     '<div class="set-row"><div><div class="lbl">개인정보처리방침</div><div class="desc">수집하는 정보가 없다는 내용을 확인할 수 있어요.</div></div><a class="btn btn-ghost sm" href="privacy.html" target="_blank" rel="noopener">보기</a></div>' +
     '<div class="set-row"><div><div class="lbl">앱 정보</div><div class="desc">통독·기도 다이어리 v' + VERSION + ' · 교회 다이어리 패밀리 5호</div></div></div>' +
-    '<p class="about" style="margin-top:8px">100% 오프라인 · 광고 없음 · 회원가입 없음 · 분석 도구 없음 · 성경 본문은 수록하지 않고 책 이름과 장 수만 담았어요.</p></section>';
+    '<p class="about" style="margin-top:8px">인터넷 연결 없이 사용 · 광고 없음 · 회원가입 없음 · 분석 도구 없음 · 성경 본문은 수록하지 않고 책 이름과 장 수만 담았어요.</p></section>';
 
   html += '<section class="card"><div class="sh"><h2>기록 지우기</h2></div>' +
     '<p class="empty">모든 통독 · 기도 기록을 지우면 되돌릴 수 없어요. 먼저 JSON 백업을 내보내 두는 것을 권해요.</p>' +
@@ -1295,19 +1485,22 @@ function renderSettings(){
 function renderAll(){
   applyTheme();
   var v = $('#view'); if (!v) return;
-  var subs = { today: '매일의 말씀과 기도', plan: '66권 1,189장 통독표', prayers: '중보기도와 응답 기록', stats: '진도와 읽기 목표', settings: '테마 · 회독 · 백업 · 안내' };
+  var subs = { today: '매일의 말씀과 기도', plan: '66권 1,189장 통독표', prayers: '중보기도와 응답 기록', stats: '진도와 읽기 목표', settings: '테마 · 글자 크기 · 백업 · 안내' };
   var sub = $('#hdrSub'); if (sub) sub.textContent = subs[state.tab] || '매일의 말씀과 기도';
-  var html = '';
-  if (state.tab === 'today') html = renderToday();
-  else if (state.tab === 'plan') html = renderPlan();
-  else if (state.tab === 'prayers') html = renderPrayers();
-  else if (state.tab === 'stats') html = renderStats();
-  else if (state.tab === 'settings') html = renderSettings();
+  var html = renderDraftBanner();
+  if (state.tab === 'today') html += renderToday();
+  else if (state.tab === 'plan') html += renderPlan();
+  else if (state.tab === 'prayers') html += renderPrayers();
+  else if (state.tab === 'stats') html += renderStats();
+  else if (state.tab === 'settings') html += renderSettings();
   v.innerHTML = html;
+  hardenInputs(v);
   $$('.tab').forEach(function(t){ var on = t.getAttribute('data-tab') === state.tab; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
   if (state.sheet) renderSheet();
 }
 function setTab(tab){
+  flushDraft();
+  clearSearchTimers();
   state.tab = tab;
   if (tab !== 'plan') state.bookOpen = null;
   window.scrollTo(0, 0);
@@ -1316,15 +1509,75 @@ function setTab(tab){
 window.__bjOpenTab = function(tab){ if (tab){ state.tab = tab; renderAll(); } };
 
 /* ───────────────── 이벤트 처리 ───────────────── */
-function rerenderKeepFocus(sel){
-  var el = $(sel), pos = null;
-  try { pos = el ? el.selectionStart : null; } catch(e){}
-  renderAll();
-  var el2 = $(sel);
-  if (el2){
-    el2.focus();
-    if (pos != null){ try { el2.setSelectionRange(pos, pos); } catch(e){} }
+function renderSearchResults(id){
+  var box = $(id === 'planSearch' ? '#planResults' : '#prayerResults');
+  if (!box) return;
+  box.innerHTML = id === 'planSearch' ? planResultsHtml(activeRound()) : prayerResultsHtml(loadPrayers());
+}
+/* 검색어는 140ms 디바운스 후 결과 목록만 다시 그린다 (입력칸 자체는 그대로 두어 한글 조합이 끊기지 않는다) */
+function scheduleSearchRender(id){
+  if (searchTimers[id]) clearTimeout(searchTimers[id]);
+  searchTimers[id] = setTimeout(function(){ searchTimers[id] = null; renderSearchResults(id); }, 140);
+}
+function clearSearchTimers(){
+  Object.keys(searchTimers).forEach(function(k){ if (searchTimers[k]){ clearTimeout(searchTimers[k]); searchTimers[k] = null; } });
+}
+
+/* ───────────────── 기도 제목 폼 열기 · 닫기 (초안 보호) ───────────────── */
+function openPrayerBlank(){
+  state.prayerBase = blankPrayerForm();
+  state.prayerForm = blankPrayerForm();
+  state.prayerOrig = null; state.prayerFid = uid('f');
+  state.tab = 'prayers'; state.prayerView = 'pray'; state.prayerFilter = 'all';
+  renderAll(); window.scrollTo(0, 0);
+  var pt = $('#pfTitle'); if (pt) pt.focus();
+}
+function newPrayer(){
+  if (state.prayerForm){
+    if (!origIdOf()){ /* 이미 새 기도 폼을 쓰는 중 */ state.tab = 'prayers'; state.prayerView = 'pray'; renderAll(); window.scrollTo(0, 0); return; }
+    /* 기존 기도 수정 폼이 열려 있음 */
+    if (!draftDirty()){ openPrayerBlank(); return; }
+    confirmSheet('새 기도 제목 쓰기', '지금 수정하던 내용을 버리고 새 기도 제목을 쓸까요? 임시 저장된 초안도 지워져요.', '새 기도 쓰기', function(){
+      clearDraft(); closeSheet(); openPrayerBlank();
+    }, true);
+    return;
   }
+  var d = loadDraft();
+  if (d && !d.orig){ resumeDraft(); return; }
+  if (d && d.orig){ draftConflictThen(openPrayerBlank); return; }
+  openPrayerBlank();
+}
+function openPrayerEdit(pe){
+  state.prayerOrig = pe; state.prayerBase = null; state.prayerFid = uid('f');
+  state.prayerForm = { id: pe.id, title: pe.title, who: pe.who, cat: pe.cat, memo: pe.memo, startedAt: pe.startedAt, status: pe.status, answeredAt: pe.answeredAt || '', thanks: pe.thanks || '' };
+  state.tab = 'prayers'; renderAll(); window.scrollTo(0, 0);
+  var pt2 = $('#pfTitle'); if (pt2) pt2.focus();
+}
+function editPrayer(id){
+  var pe = getPrayer(id); if (!pe) return;
+  if (state.prayerForm && origIdOf() === id){ state.tab = 'prayers'; renderAll(); window.scrollTo(0, 0); return; }
+  if (state.prayerForm && !saveDraftNow()){
+    /* 저장 공간 부족 등으로 초안을 남기지 못한 채 다른 기도로 넘어가면 지금 내용이 사라진다 — 한 번 더 확인 */
+    confirmSheet('임시 저장하지 못했어요', '쓰던 기도 제목을 이 기기에 임시 저장하지 못했어요(저장 공간 부족). 그래도 다른 기도를 열면 쓰던 내용이 사라져요.', '그래도 열기', function(){
+      closeSheet(); openPrayerEdit(pe);
+    }, true);
+    return;
+  }
+  var d = loadDraft();
+  if (d && d.orig === id){ resumeDraft(); return; }
+  if (d){ draftConflictThen(function(){ openPrayerEdit(pe); }); return; }
+  openPrayerEdit(pe);
+}
+function cancelPrayerForm(){
+  if (!state.prayerForm) return;
+  if (draftDirty()){
+    var editing = !!state.prayerOrig;
+    confirmSheet(editing ? '기도 제목 수정 취소' : '기도 제목 초안 버리기', editing ? '수정하던 내용을 버릴까요? 임시 저장된 초안도 지워져요.' : '작성하던 내용을 버릴까요? 임시 저장된 초안도 지워져요.', editing ? '수정 내용 버리기' : '초안 버리기', function(){
+      clearDraft(); closeSheet(); state.prayerForm = null; state.prayerOrig = null; state.prayerFid = null; state.prayerBase = null; renderAll();
+    }, true);
+    return;
+  }
+  clearDraft(); state.prayerForm = null; state.prayerOrig = null; state.prayerFid = null; state.prayerBase = null; renderAll();
 }
 function startNewRound(){
   var rounds = ensureRounds();
@@ -1352,9 +1605,11 @@ document.addEventListener('click', function(ev){
     return;
   }
   var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+  clearSearchTimers();
   if (act === 'tab'){ setTab(el.getAttribute('data-tab')); return; }
   if (act === 'theme'){ cycleTheme(); return; }
   if (act === 'set-theme'){ var v = el.getAttribute('data-v'); if (v === 'auto' || v === 'light' || v === 'dark'){ settings.theme = v; saveSettings(); applyTheme(); renderAll(); toast(v === 'auto' ? '테마: 기기 설정에 맞춤' : v === 'light' ? '테마: 라이트' : '테마: 다크'); } return; }
+  if (act === 'set-fontsize'){ var fv = el.getAttribute('data-v'); if (fv === 'md' || fv === 'lg' || fv === 'xl'){ settings.fontSize = fv; saveSettings(); applyTheme(); renderAll(); toast('글자 크기: ' + fsLabel()); } return; }
   if (act === 'sheet-close'){ closeSheet(); return; }
   if (act === 'confirm-ok'){ var fn = state.pendingConfirm; if (typeof fn === 'function'){ var keep = fn; state.pendingConfirm = null; state.sheet = null; try { keep(); } catch(e){ toast('처리 중 문제가 생겼어요'); } } else { closeSheet(); } return; }
 
@@ -1414,42 +1669,42 @@ document.addEventListener('click', function(ev){
   }
 
   /* 기도수첩 */
-  if (act === 'prayer-new'){
-    state.prayerForm = { id: '', title: '', who: '', cat: '가족', memo: '', startedAt: todayKey(), status: 'open', answeredAt: '', thanks: '' };
-    state.prayerOrig = null; state.tab = 'prayers'; state.prayerView = 'pray'; state.prayerFilter = 'all';
-    renderAll(); window.scrollTo(0, 0);
-    var pt = $('#pfTitle'); if (pt) pt.focus();
-    return;
-  }
-  if (act === 'prayer-edit'){
-    var pe = getPrayer(id); if (!pe) return;
-    state.prayerOrig = pe; state.prayerForm = { id: pe.id, title: pe.title, who: pe.who, cat: pe.cat, memo: pe.memo, startedAt: pe.startedAt, status: pe.status, answeredAt: pe.answeredAt || '', thanks: pe.thanks || '' };
-    state.tab = 'prayers'; renderAll(); window.scrollTo(0, 0);
-    var pt2 = $('#pfTitle'); if (pt2) pt2.focus();
-    return;
-  }
-  if (act === 'prayer-cancel'){ state.prayerForm = null; state.prayerOrig = null; renderAll(); return; }
+  if (act === 'draft-resume'){ resumeDraft(); return; }
+  if (act === 'draft-discard'){ discardDraftConfirm(); return; }
+  if (act === 'prayer-new'){ newPrayer(); return; }
+  if (act === 'prayer-edit'){ editPrayer(id); return; }
+  if (act === 'prayer-cancel'){ cancelPrayerForm(); return; }
   if (act === 'prayer-save'){ savePrayerForm(); return; }
   if (act === 'pf-status'){
     var d0 = readPrayerDraft(); if (!d0) return;
     d0.status = el.getAttribute('data-s') || 'open';
     if (d0.status === 'answered' && !validDate(d0.answeredAt)) d0.answeredAt = todayKey();
+    scheduleDraftSave();
     renderAll(); return;
   }
   if (act === 'prayer-status'){
     var sp = getPrayer(id); if (!sp) return;
     var ns = el.getAttribute('data-s') === 'answered' ? 'answered' : 'open';
+    var npAns = ns === 'answered' ? (sp.answeredAt || todayKey()) : sp.answeredAt;
     var allp = loadPrayers().map(function(p){
       if (p.id !== id) return p;
-      return normPrayer({ id: p.id, who: p.who, cat: p.cat, title: p.title, memo: p.memo, startedAt: p.startedAt, status: ns, answeredAt: ns === 'answered' ? (p.answeredAt || todayKey()) : p.answeredAt, thanks: p.thanks, createdAt: p.createdAt });
+      return normPrayer({ id: p.id, who: p.who, cat: p.cat, title: p.title, memo: p.memo, startedAt: p.startedAt, status: ns, answeredAt: npAns, thanks: p.thanks, createdAt: p.createdAt });
     });
     savePrayers(allp.filter(Boolean));
+    /* 폼을 쓰는 중이거나 초안이 있으면 상태만 맞춰 둔다 (적어 둔 내용은 그대로) */
+    if (state.prayerForm && origIdOf() === id){ state.prayerForm.status = ns; state.prayerForm.answeredAt = npAns; scheduleDraftSave(); }
+    else { var sd = loadDraft(); if (sd && sd.orig === id){ sd.f.status = ns; sd.f.answeredAt = npAns; saveJSON(DRAFT_KEY, sd); } }
     toast(ns === 'answered' ? '응답을 함께 기뻐해요 — 감사 메모도 남겨 보세요' : '다시 기도 중으로 바꿨어요');
     renderAll(); return;
   }
   if (act === 'prayer-del'){
     var pd = getPrayer(id); if (!pd) return;
-    confirmSheet('기도 제목을 지울까요?', (pd.who ? pd.who + ' — ' : '') + '「' + pd.title.slice(0, 60) + '」', '삭제', function(){ savePrayers(loadPrayers().filter(function(p){ return p.id !== id; })); state.prayerForm = null; closeSheet(); toast('기도 제목을 지웠어요'); renderAll(); }, true);
+    confirmSheet('기도 제목을 지울까요?', (pd.who ? pd.who + ' — ' : '') + '「' + pd.title.slice(0, 60) + '」', '삭제', function(){
+      savePrayers(loadPrayers().filter(function(p){ return p.id !== id; }));
+      var dd = loadDraft(); if (dd && dd.orig === id) clearDraft();
+      if (state.prayerOrig && state.prayerOrig.id === id){ clearDraft(); state.prayerForm = null; state.prayerOrig = null; state.prayerFid = null; state.prayerBase = null; }
+      closeSheet(); toast('기도 제목을 지웠어요'); renderAll();
+    }, true);
     return;
   }
   if (act === 'prayer-share'){
@@ -1495,13 +1750,16 @@ document.addEventListener('click', function(ev){
 
 document.addEventListener('input', function(ev){
   var t = ev.target; if (!t || !t.id) return;
-  if (t.id === 'planSearch'){ state.planQuery = t.value; rerenderKeepFocus('#planSearch'); return; }
-  if (t.id === 'prayerSearch'){ state.prayerQuery = t.value; rerenderKeepFocus('#prayerSearch'); return; }
+  if (t.id === 'planSearch'){ state.planQuery = t.value; scheduleSearchRender('planSearch'); return; }
+  if (t.id === 'prayerSearch'){ state.prayerQuery = t.value; scheduleSearchRender('prayerSearch'); return; }
   if (state.prayerForm){
-    if (t.id === 'pfTitle') state.prayerForm.title = t.value;
-    else if (t.id === 'pfWho') state.prayerForm.who = t.value;
-    else if (t.id === 'pfMemo') state.prayerForm.memo = t.value;
-    else if (t.id === 'pfThanks') state.prayerForm.thanks = t.value;
+    if (t.id === 'pfTitle'){ state.prayerForm.title = t.value; scheduleDraftSave(); }
+    else if (t.id === 'pfWho'){ state.prayerForm.who = t.value; scheduleDraftSave(); }
+    else if (t.id === 'pfMemo'){ state.prayerForm.memo = t.value; scheduleDraftSave(); }
+    else if (t.id === 'pfThanks'){ state.prayerForm.thanks = t.value; scheduleDraftSave(); }
+    else if (t.id === 'pfCat'){ state.prayerForm.cat = t.value; scheduleDraftSave(); }
+    else if (t.id === 'pfStarted'){ state.prayerForm.startedAt = t.value; scheduleDraftSave(); }
+    else if (t.id === 'pfAnsweredAt'){ state.prayerForm.answeredAt = t.value; scheduleDraftSave(); }
   }
 }, false);
 
@@ -1510,14 +1768,15 @@ document.addEventListener('change', function(ev){
   if (!t || !t.getAttribute) return;
   if (t.id === 'importFile'){ if (t.files && t.files[0]) requestImport(t.files[0]); return; }
   if (state.prayerForm){
-    if (t.id === 'pfCat') state.prayerForm.cat = t.value;
-    else if (t.id === 'pfStarted') state.prayerForm.startedAt = t.value;
-    else if (t.id === 'pfAnsweredAt') state.prayerForm.answeredAt = t.value;
+    if (t.id === 'pfCat'){ state.prayerForm.cat = t.value; scheduleDraftSave(); }
+    else if (t.id === 'pfStarted'){ state.prayerForm.startedAt = t.value; scheduleDraftSave(); }
+    else if (t.id === 'pfAnsweredAt'){ state.prayerForm.answeredAt = t.value; scheduleDraftSave(); }
   }
 }, false);
 
 document.addEventListener('keydown', function(ev){
-  if (ev.key === 'Escape' && state.sheet){ closeSheet(); }
+  if (ev.key === 'Escape' && state.sheet){ closeSheet(); return; }
+  if (isComposingEv(ev)) return; /* 한글 조합 중에는 Enter 처리하지 않는다 */
   if (ev.key === 'Enter' && ev.target && ev.target.id === 'pfTitle'){ ev.preventDefault(); savePrayerForm(); }
   if (ev.key === 'Enter' && ev.target && ev.target.id === 'goalInput'){ ev.preventDefault(); var gb = document.querySelector('[data-act="goal-save"]'); if (gb) gb.click(); }
 }, false);
@@ -1528,14 +1787,16 @@ if ('serviceWorker' in navigator && !isNative()){
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
 
-/* 앱을 오래 열어 둔 채 날짜가 바뀌면 화면을 새로 그림 */
+/* 앱을 오래 열어 둔 채 날짜가 바뀌면 화면을 새로 그리고, 화면을 벗어나기 전에는 초안을 저장 */
 var _lastTk = todayKey();
 document.addEventListener('visibilitychange', function(){
-  if (document.visibilityState !== 'visible') return;
+  if (document.visibilityState === 'hidden'){ flushDraft(); return; }
   var tk = todayKey();
   if (tk === _lastTk) return;
   _lastTk = tk; renderAll();
 });
+window.addEventListener('pagehide', flushDraft);
+window.addEventListener('blur', flushDraft);
 
 window.__BJ = { books: BOOKS, total: TOTAL, otTotal: OT_TOTAL, ntTotal: NT_TOTAL, appId: APP_ID, version: VERSION, todayKey: todayKey };
 
