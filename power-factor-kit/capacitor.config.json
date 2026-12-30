@@ -1,0 +1,16 @@
+{
+  "appId": "com.parkyunjae.powerfactor",
+  "appName": "역률 개선·진상용 콘덴서 실무 점검",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "loggingBehavior": "none",
+  "backgroundColor": "#0C1A2E",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

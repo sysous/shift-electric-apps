@@ -280,9 +280,11 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 ├─ panel-breaker-kit/       분전반·MCCB·ELB·차단기 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · PanelBreakerBridge)
 ├─ grounding-spd/           접지·피뢰·SPD 실무 점검 · 전기시설관리 실무 시리즈 5호 (index.html, manifest.json, sw.js, privacy.html, icons/, photos/, 도해 4종)
 ├─ grounding-spd-kit/       접지·피뢰·SPD 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · GroundingSpdBridge)
+├─ power-factor/           역률 개선·진상용 콘덴서 실무 점검 · 전기시설관리 실무 시리즈 6호 (index.html, manifest.json, sw.js, privacy.html, icons/, photos/, 도해 4종) — 2026-12-30 로컬 준비 완료(배포·원스토어 승인 대기)
+├─ power-factor-kit/       역률 개선·진상용 콘덴서 실무 점검 안드로이드 빌드 키트 (Capacitor · 아이콘 · splash · PowerFactorBridge)
 ├─ playstore-launch-kit/    안드로이드 .apk/.aab 빌드 + 스토어 등록 준비물
 ├─ onestore-launch-kit/     **원스토어 출시 준비물** (문구·이미지·서명된 APK·가입 안내)
-├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh · build-bible-journal-apk.sh · build-substation-apk.sh · build-upsbattery-apk.sh · build-panel-breaker-apk.sh · build-grounding-spd-apk.sh (Actions 가 실행하는 빌드)
+├─ scripts/                 build-apk.sh · build-aab.sh · build-electric-apk.sh · build-bible-apk.sh · build-church-apk.sh · build-pastor-apk.sh · build-worship-apk.sh · build-nextgen-apk.sh · build-bible-journal-apk.sh · build-substation-apk.sh · build-upsbattery-apk.sh · build-panel-breaker-apk.sh · build-grounding-spd-apk.sh · build-power-factor-apk.sh (Actions 가 실행하는 빌드)
 ├─ .github/workflows/       build-apk.yml (APK 자동 빌드 · 원본은 playstore-launch-kit/github-workflow/)
 ├─ .nojekyll                GitHub Pages 가 파일을 그대로 서빙하도록
 └─ README.md                이 문서
@@ -327,3 +329,23 @@ apps/                       ← 이 폴더 전체가 저장소 루트
 pip install playwright pillow && playwright install chromium
 python3 playstore-launch-kit/tools/render-assets.py
 ```
+
+
+---
+
+## 전기시설관리 실무 시리즈 6호 — 역률 개선·진상용 콘덴서 실무 점검 (2026-12-30 로컬 준비 완료 · 배포 승인 대기)
+
+- **상태**: 로컬 브랜치 `power-factor-v1.0.0-local` · worktree `/workspace/work/power-factor-v100-wt` — **main push·APK 배포·원스토어 접수·뮤즈 게시 안 함(사용자 승인 대기)**.
+- **v1.0.0(versionCode 1)**: 부위 사진 16컷, 도해 4종(`power-factor-triangle.png` 전력삼각형과 역률 개선 원리 · `capacitor-bank-singleline.png` 콘덴서 뱅크 구성·결선 단선도 · `series-reactor-harmonic.png` 직렬리액터 리액턴스비와 공진 차수 · `capacitor-safety-discharge.png` 정전·방전·검전·단락접지 절차), 현장 계산기 4종(필요 kvar · 직렬리액터 6%/13% · 정전용량/정격전류 · 역률 요금 가감), SW 캐시 `power-factor-v1.0.0`.
+- 콘텐츠: 가이드 40항목(6분류) · 주기별 점검표 34 · 고장·이상 대응 14 · 기준값 24 · 법정 기준 7 · 용어 39 · 검증 영상 162(앱 정적 링크 99).
+- 책 원고: `documents/facility-series/06-power-factor-capacitor/역률_개선_진상용_콘덴서_실무점검가이드_원고_v1.0.pdf` (A4 69쪽 · QR 162).
+- 피클 미니앱: `mini-apps/power-factor/` · 미니앱 ID `d218f912-d0ce-45e5-9480-19415815035e` · 스토어 초안만 저장(최종 제출 안 함).
+
+| 항목 | 내용 |
+|---|---|
+| 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/power-factor/ (배포 승인 후) |
+| APK(예정) | `downloads/power-factor-v1.0.0.apk` (승인 후 `bash scripts/build-apk.sh powerfactor`) |
+| 개인정보처리방침 | `power-factor/privacy.html` |
+| 웹앱 소스(PWA) | `power-factor/` |
+| 빌드 키트 | `power-factor-kit/` (Capacitor · 아이콘 · splash · Android 브릿지 `PowerFactorBridge`) |
+| 검수·검증 기록 | `documents/facility-series/06-power-factor-capacitor/VERIFICATION.md` · `REVIEWS.md` |
