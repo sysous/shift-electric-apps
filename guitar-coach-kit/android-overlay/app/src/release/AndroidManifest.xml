@@ -3,6 +3,8 @@
   release 빌드 매니페스트 오버레이 — 기타 연습 코치 (Capacitor WebView).
   - RECORD_AUDIO / MODIFY_AUDIO_SETTINGS: 코치 탭의 getUserMedia(마이크 음정·박자)용.
     권한은 앱을 열 때가 아니라 '마이크 켜고 시작'을 누를 때 런타임으로 요청한다(Capacitor BridgeWebChromeClient).
+  - CAMERA: 촬영 탭의 동영상 촬영 모드 getUserMedia({video,audio})용. '카메라 켜기'를 누를 때 런타임 요청.
+  - 카메라·마이크 특성은 required=false (없는 기기에서도 설치 가능).
   - allowBackup=false: 연습 기록·녹음 임시 파일이 안드로이드 자동 백업(구글 계정)으로 나가지 않게 한다.
   ※ src/debug 와 src/release 내용이 같다. 한쪽만 고치지 말 것.
 -->
@@ -10,7 +12,10 @@
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <application
         android:allowBackup="false"
         android:fullBackupContent="false"

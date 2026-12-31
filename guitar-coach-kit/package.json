@@ -1,8 +1,8 @@
 {
   "name": "guitar-coach-app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "기타 연습 코치 — 오늘의 연습 루틴·유튜브 백킹트랙·메트로놈·마이크 실시간 음정/박자·연습 리포트 (Capacitor 안드로이드 래퍼 · 테스트 APK)",
+  "description": "기타 연습 코치 — 크로메틱 동영상 강의·패턴별 연습법·메트로놈/드럼·마이크 실시간 음정/박자·동영상 촬영 모드·연습 리포트 (Capacitor 안드로이드 래퍼 · 테스트 APK)",
   "scripts": {
     "www": "rm -rf www && mkdir -p www && cp -R ../guitar-coach/. www/",
     "android:add": "npx cap add android",

@@ -12,8 +12,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/guitar-coach-kit"
 SIGN_KIT="$ROOT/playstore-launch-kit"
 APP_NAME="기타 연습 코치"
-VERSION_NAME="1.0.0"
-VERSION_CODE="1"
+VERSION_NAME="1.1.0"
+VERSION_CODE="2"
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
 if [ -d /usr/lib/jvm ]; then
@@ -87,6 +87,7 @@ fi
 
 echo "== 권한·captureInput 확인 (빌드 전 점검)"
 grep -q "android.permission.RECORD_AUDIO" "$KIT/android/app/src/release/AndroidManifest.xml" && grep -q "android.permission.RECORD_AUDIO" "$KIT/android/app/src/debug/AndroidManifest.xml" && echo "RECORD_AUDIO OK (release+debug 오버레이)" || { echo "RECORD_AUDIO 권한 누락"; exit 1; }
+grep -q "android.permission.CAMERA" "$KIT/android/app/src/release/AndroidManifest.xml" && grep -q "android.permission.CAMERA" "$KIT/android/app/src/debug/AndroidManifest.xml" && echo "CAMERA OK (release+debug 오버레이)" || { echo "CAMERA 권한 누락"; exit 1; }
 grep -q '"captureInput": false' "$KIT/android/app/src/main/assets/capacitor.config.json" && echo "captureInput:false OK" || { echo "captureInput:false 누락"; exit 1; }
 
 echo "== 릴리스 APK 빌드 (assembleRelease · debuggable=false)"
