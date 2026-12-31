@@ -1,7 +1,7 @@
 /* 기타 연습 코치 · 서비스 워커 (v1.0.0)
    처음 한 번 열어 두면 이후에는 인터넷이 없어도 앱이 켜집니다.
    (유튜브 백킹트랙 재생에만 인터넷이 필요합니다.) */
-var VERSION = 'guitar-coach-v1.0.0';
+var VERSION = 'guitar-coach-v1.0.0-r2';
 var CORE = [
   './',
   './index.html',
@@ -25,8 +25,12 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
+      /* 같은 주소(GitHub Pages 등)에 사는 다른 앱의 캐시는 건드리지 않고
+         이 앱의 옛 캐시('guitar-coach-' 로 시작하는 것)만 지웁니다. */
       return Promise.all(keys.map(function (k) {
-        return k === VERSION ? null : caches.delete(k);
+        if (k === VERSION) return null;
+        if (k.indexOf('guitar-coach-') !== 0) return null;
+        return caches.delete(k);
       }));
     }).then(function () { return self.clients.claim(); })
   );

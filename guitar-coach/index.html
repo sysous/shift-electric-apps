@@ -39,7 +39,7 @@ input,select,textarea{font-family:inherit}
 h2,h3,p{margin:0}
 .hidden,[hidden]{display:none !important}
 .muted{color:var(--ink3)}
-.small{font-size:12.5px}
+.small{font-size:13.5px}
 
 /* ── header ── */
 .top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
@@ -47,9 +47,9 @@ h2,h3,p{margin:0}
 .logo{width:40px; height:40px; border-radius:13px; display:grid; place-items:center; flex:none;
   background:linear-gradient(150deg,#f7b455 0%,#b96e1d 100%); color:#221405; box-shadow:0 6px 16px rgba(242,163,60,.22)}
 .brand h1{font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.2}
-.brand p{font-size:12px; color:var(--ink3); font-weight:600; margin-top:1px}
-.timer-chip{display:flex; align-items:center; gap:7px; height:36px; padding:0 13px; border-radius:999px;
-  background:var(--surface); border:1px solid var(--line); color:var(--ink2); font-size:13.5px; font-weight:700; font-variant-numeric:tabular-nums}
+.brand p{font-size:13px; color:var(--ink3); font-weight:600; margin-top:1px}
+.timer-chip{display:flex; align-items:center; gap:7px; height:44px; padding:0 13px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--line); color:var(--ink2); font-size:14px; font-weight:700; font-variant-numeric:tabular-nums}
 .timer-chip .dot{width:7px; height:7px; border-radius:50%; background:var(--ink3); flex:none}
 .timer-chip.running{border-color:rgba(242,163,60,.55); color:var(--accent2)}
 .timer-chip.running .dot{background:var(--accent); animation:pulse 1.2s infinite}
@@ -61,29 +61,29 @@ main{padding:4px 16px 8px}
 
 /* ── sections / cards ── */
 .sec-title{display:flex; align-items:center; justify-content:space-between; gap:8px;
-  font-size:12.5px; font-weight:800; letter-spacing:.05em; color:var(--ink3); margin:22px 4px 8px}
+  font-size:13.5px; font-weight:800; letter-spacing:.05em; color:var(--ink3); margin:22px 4px 8px}
 .card{background:linear-gradient(180deg,#261c15 0%,#1f1711 100%); border:1px solid var(--line); border-radius:var(--r); padding:16px; margin-bottom:14px}
 .card-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
 .card-head h3{font-size:15px; font-weight:800}
-.pill{display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; font-size:11.5px; font-weight:800;
+.pill{display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:999px; font-size:12.5px; font-weight:800;
   background:var(--surface2); color:var(--ink2); border:1px solid var(--line2); white-space:nowrap}
 .pill.accent{background:rgba(242,163,60,.16); color:var(--accent2); border-color:rgba(242,163,60,.45)}
 .pill.soon{background:rgba(134,184,232,.13); color:var(--blue); border-color:rgba(134,184,232,.4)}
-.link-btn{background:none; border:none; color:var(--accent); font-size:13px; font-weight:700; padding:6px 4px}
+.link-btn{background:none; border:none; color:var(--accent); font-size:14px; font-weight:700; padding:0 6px; min-height:44px; display:inline-flex; align-items:center}
 .divider{height:1px; background:var(--line); margin:12px 0}
 
 /* ── chips ── */
 .chips{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 8px; margin:0 -2px; scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none; height:38px; padding:0 15px; border-radius:999px; border:1px solid var(--line2); background:var(--surface);
-  color:var(--ink2); font-size:13.5px; font-weight:700; white-space:nowrap; transition:background .15s,color .15s}
+.chip{flex:none; height:44px; padding:0 15px; border-radius:999px; border:1px solid var(--line2); background:var(--surface);
+  color:var(--ink2); font-size:14px; font-weight:700; white-space:nowrap; transition:background .15s,color .15s}
 .chip.active{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:800}
 
 /* ── routine card ── */
 .routine-name{font-size:20px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
 .meta-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
-.meta{display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:8px; background:var(--surface2);
-  border:1px solid var(--line); color:var(--ink2); font-size:12px; font-weight:700}
+.meta{display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:8px; background:var(--surface2);
+  border:1px solid var(--line); color:var(--ink2); font-size:12.5px; font-weight:700}
 .meta b{color:var(--accent2); margin-left:4px}
 .routine-desc{margin-top:11px; font-size:14px; color:var(--ink2); line-height:1.6}
 .steps{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:7px}
@@ -96,8 +96,8 @@ main{padding:4px 16px 8px}
 .steps input:checked + .box svg{opacity:1}
 .steps input:checked ~ .lbl{color:var(--ink3); text-decoration:line-through}
 .pattern-code{margin-top:11px; display:block; padding:9px 11px; border-radius:10px; background:#17110c; border:1px solid var(--line);
-  color:var(--accent2); font-size:12.5px; font-weight:700; letter-spacing:.06em; font-family:ui-monospace,Menlo,Consolas,monospace}
-.relative-line{margin-top:10px; font-size:12.5px; color:var(--ink3)}
+  color:var(--accent2); font-size:13px; font-weight:700; letter-spacing:.06em; font-family:ui-monospace,Menlo,Consolas,monospace}
+.relative-line{margin-top:10px; font-size:13.5px; color:var(--ink3)}
 .routine-foot{display:flex; justify-content:flex-end; margin-top:6px}
 
 /* ── forms ── */
@@ -110,11 +110,11 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 textarea{resize:vertical; min-height:76px; line-height:1.55}
 .field{margin-bottom:10px}
-.field label{display:block; font-size:12px; font-weight:700; color:var(--ink3); margin-bottom:5px}
+.field label{display:block; font-size:13px; font-weight:700; color:var(--ink3); margin-bottom:5px}
 .field-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .form-card{border-color:rgba(242,163,60,.4)}
 .form-title{font-size:15px; font-weight:800; margin-bottom:10px}
-.error{font-size:12.5px; color:var(--bad); margin-top:7px}
+.error{font-size:13px; color:var(--bad); margin-top:7px}
 
 /* ── buttons ── */
 .btn{min-height:46px; padding:0 16px; border-radius:14px; border:1px solid var(--line2); background:var(--surface2);
@@ -124,7 +124,7 @@ textarea{resize:vertical; min-height:76px; line-height:1.55}
 .btn.primary{background:linear-gradient(180deg,#f8b355 0%,#e0912a 100%); color:var(--accent-ink); border-color:#f2a33c;
   box-shadow:0 6px 18px rgba(242,163,60,.2)}
 .btn.ghost{background:transparent}
-.btn.small{min-height:36px; padding:0 12px; font-size:13px; border-radius:11px}
+.btn.small{min-height:44px; padding:0 14px; font-size:14px; border-radius:11px}
 .btn.big{width:100%; min-height:52px; font-size:16px; border-radius:16px}
 .btn.danger{color:var(--bad); border-color:#5a332a}
 .btn.danger-solid{background:#7b3a2c; border-color:#a2503f; color:#ffe9e2}
@@ -142,12 +142,12 @@ textarea{resize:vertical; min-height:76px; line-height:1.55}
 .player-empty svg{opacity:.55}
 .player-meta{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px; font-size:13px; color:var(--ink2); min-height:20px}
 .player-meta b{font-weight:700; color:var(--ink)}
-.player-meta a{color:var(--accent); font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap}
+.player-meta a{color:var(--accent); font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; display:inline-flex; align-items:center; min-height:44px}
 .paste-row{display:flex; gap:8px; margin-top:11px}
-.paste-row input{flex:1; min-width:0; font-size:15px; padding:10px 12px}
+.paste-row input{flex:1; min-width:0; font-size:16px; padding:10px 12px}
 .paste-row .btn{flex:none}
 .track-head{display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
-.track-head span{font-size:12.5px; font-weight:700; color:var(--ink3)}
+.track-head span{font-size:13.5px; font-weight:700; color:var(--ink3)}
 .track-list{display:flex; flex-direction:column; gap:6px; margin-top:6px}
 .track-row{display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:9px 10px; border-radius:12px;
   border:1px solid transparent; background:transparent; color:var(--ink)}
@@ -157,14 +157,14 @@ textarea{resize:vertical; min-height:76px; line-height:1.55}
   background:var(--surface2); border:1px solid var(--line2); color:var(--accent2)}
 .track-row.playing .play-dot{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
 .track-info{display:flex; flex-direction:column; min-width:0}
-.track-info b{font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.track-info small{font-size:11.5px; color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.track-info b{font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.track-info small{font-size:12.5px; color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 
 /* ── metronome ── */
 .bpm-row{display:flex; align-items:center; justify-content:center; gap:20px; margin-top:2px}
 .bpm-display{display:flex; flex-direction:column; align-items:center; min-width:96px}
 .bpm-display span{font-size:46px; font-weight:800; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--accent2)}
-.bpm-display small{font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--ink3); margin-top:4px}
+.bpm-display small{font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--ink3); margin-top:4px}
 input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:28px; background:transparent; margin-top:6px}
 input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:999px; background:var(--line2)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--accent);
@@ -173,10 +173,15 @@ input[type=range]::-moz-range-track{height:6px; border-radius:999px; background:
 input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--accent); border:3px solid #2a1d12}
 .seg-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px}
 .seg{display:flex; background:#18120d; border:1px solid var(--line); border-radius:12px; padding:3px; gap:2px}
-.seg button{border:none; background:transparent; color:var(--ink3); font-size:13px; font-weight:700; height:34px; padding:0 15px; border-radius:9px}
+.seg button{border:none; background:transparent; color:var(--ink3); font-size:14px; font-weight:700; height:44px; padding:0 12px; border-radius:9px}
+.timing-tools{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; flex-wrap:wrap}
+.timing-tools .seg{flex:none}
+.target-row{display:flex; align-items:center; gap:8px; margin-top:10px}
+.target-row label{font-size:13px; font-weight:700; color:var(--ink3); white-space:nowrap}
+.target-row select{flex:1; min-width:0; font-size:15px; padding:9px 30px 9px 11px}
 .seg button.active{background:var(--surface2); color:var(--accent2); box-shadow:inset 0 0 0 1px rgba(242,163,60,.35)}
 .pattern-row{display:flex; align-items:center; gap:9px; margin-top:12px; font-size:13px; font-weight:700; color:var(--ink2)}
-.pattern-row em{font-style:normal; font-weight:600; color:var(--ink3); margin-left:4px; font-size:12px}
+.pattern-row em{font-style:normal; font-weight:600; color:var(--ink3); margin-left:4px; font-size:12.5px}
 .switch{position:relative; width:44px; height:26px; flex:none; display:inline-block}
 .switch input{position:absolute; opacity:0; width:0; height:0}
 .switch span{position:absolute; inset:0; border-radius:999px; background:#18120d; border:1px solid var(--line2); transition:all .15s}
@@ -186,14 +191,14 @@ input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; 
 .metro-visual{margin:16px 0 14px; min-height:64px}
 .grid16{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
 .beat{display:grid; grid-template-columns:repeat(4,1fr); gap:3px; padding:3px; border-radius:10px; background:rgba(255,255,255,.025); box-shadow:inset 0 0 0 1px rgba(255,255,255,.045)}
-.cell{height:32px; border-radius:8px; display:grid; place-items:center; font-size:12px; font-weight:800; border:1px solid var(--line);
+.cell{height:32px; border-radius:8px; display:grid; place-items:center; font-size:13px; font-weight:800; border:1px solid var(--line);
   background:#18120d; color:var(--ink3); transition:transform .08s, background .08s, color .08s}
 .cell.o{background:rgba(242,163,60,.14); border-color:rgba(242,163,60,.4); color:var(--accent2)}
-.cell.x{background:#1a130e; color:#6f5f4e}
+.cell.x{background:#1a130e; color:#a3907a}
 .cell.on{transform:translateY(-3px); box-shadow:0 0 0 2px var(--accent2), 0 4px 10px rgba(0,0,0,.4)}
 .cell.o.on{background:var(--accent); color:var(--accent-ink)}
 .cell.x.on{background:#6a5644; color:#fff}
-.grid-legend{display:flex; gap:12px; margin-top:7px; font-size:11.5px; color:var(--ink3); font-weight:600}
+.grid-legend{display:flex; gap:12px; margin-top:7px; font-size:12.5px; color:var(--ink3); font-weight:600}
 .grid-legend .beat-nums{margin-left:auto}
 .beat-dots{display:flex; justify-content:center; gap:12px}
 .beat-dot{width:40px; height:40px; border-radius:50%; border:1.5px solid var(--line2); background:#18120d; color:var(--ink3);
@@ -201,53 +206,54 @@ input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; 
 .beat-dot.accent-pos{border-color:rgba(242,163,60,.5); color:var(--accent2)}
 .beat-dot.group-gap{margin-left:16px}
 .beat-dot.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); transform:scale(1.08)}
-.metro-hint{margin-top:10px; font-size:11.5px; color:var(--ink3); text-align:center}
+.metro-hint{margin-top:10px; font-size:12.5px; color:var(--ink3); text-align:center}
 
 /* ── timer ── */
 .timer-display{font-size:52px; font-weight:800; text-align:center; letter-spacing:.01em; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--ink)}
-.timer-sub{text-align:center; font-size:12.5px; color:var(--ink3); margin-top:4px; min-height:19px}
+.timer-sub{text-align:center; font-size:13.5px; color:var(--ink3); margin-top:4px; min-height:19px}
 
 /* ── coach ── */
 .lesson-card{display:flex; gap:11px; align-items:flex-start; border-color:rgba(242,163,60,.3)}
 .lesson-card .ico{width:34px; height:34px; border-radius:11px; background:rgba(242,163,60,.15); color:var(--accent2); display:grid; place-items:center; flex:none; margin-top:1px}
-.lesson-card h3{font-size:12.5px; color:var(--ink3); font-weight:800; letter-spacing:.04em; margin-bottom:4px}
+.lesson-card h3{font-size:13.5px; color:var(--ink3); font-weight:800; letter-spacing:.04em; margin-bottom:4px}
 .lesson-card p{font-size:14px; color:var(--ink); line-height:1.55}
 .scale-head h2{font-size:15px; font-weight:800}
 .select-row{display:grid; grid-template-columns:1fr 1.25fr; gap:8px; margin-top:11px}
-.select-row label{display:block; font-size:11.5px; font-weight:700; color:var(--ink3); margin-bottom:4px}
+.select-row label{display:block; font-size:12.5px; font-weight:700; color:var(--ink3); margin-bottom:4px}
 .select-row select{font-size:15px; padding:9px 30px 9px 11px}
 .scale-notes{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
 .note-chip{display:flex; align-items:baseline; gap:3px; height:34px; padding:0 11px; border-radius:10px; background:var(--surface2); border:1px solid var(--line2); align-items:center}
 .note-chip b{font-size:15px; font-weight:800}
-.note-chip i{font-style:normal; font-size:11px; color:var(--ink3); font-weight:700}
+.note-chip i{font-style:normal; font-size:12px; color:var(--ink3); font-weight:700}
 .note-chip.root{background:rgba(242,163,60,.16); border-color:rgba(242,163,60,.55)}
 .note-chip.root b{color:var(--accent2)}
 .note-chip.root i{color:var(--accent2)}
-.relative-line{margin-top:11px; font-size:12.5px; color:var(--ink3); line-height:1.5}
+.relative-line{margin-top:11px; font-size:13.5px; color:var(--ink3); line-height:1.5}
 details.fret-card{padding:0}
 details.fret-card summary{list-style:none; cursor:pointer; padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
   font-size:14px; font-weight:800; color:var(--ink)}
 details.fret-card summary::-webkit-details-marker{display:none}
 details.fret-card summary::after{content:"+"; color:var(--accent); font-size:18px; font-weight:600; line-height:1}
 details.fret-card[open] summary::after{content:"–"}
-.fret-wrap{padding:0 10px 12px}
-.fret-svg{width:100%; height:auto; display:block}
-.fret-legend{display:flex; gap:14px; padding:0 8px 4px; font-size:11.5px; color:var(--ink3)}
+.fret-wrap{padding:0 10px 12px; overflow-x:auto; -webkit-overflow-scrolling:touch}
+.fret-svg{width:100%; min-width:560px; height:auto; display:block}
+.fret-legend{display:flex; gap:14px; padding:0 8px 4px; font-size:12.5px; color:var(--ink3)}
+.fret-scroll-hint{margin-left:auto; color:var(--accent2); font-weight:700}
 .fret-legend b{color:var(--accent2)}
 
 .mic-gate{text-align:center; padding:8px 2px 4px}
-.mic-gate p{font-size:13px; color:var(--ink2); line-height:1.6; margin:0 auto 12px; max-width:300px}
+.mic-gate p{font-size:14px; color:var(--ink2); line-height:1.6; margin:0 auto 12px; max-width:300px}
 .mic-badge{width:58px; height:58px; border-radius:50%; margin:2px auto 12px; display:grid; place-items:center;
   background:rgba(242,163,60,.14); border:1px solid rgba(242,163,60,.4); color:var(--accent2)}
 .tuner-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:2px}
-.tuner-top span{font-size:12px; color:var(--ink3); font-weight:700}
+.tuner-top span{font-size:13px; color:var(--ink3); font-weight:700}
 .onset-dot{width:9px; height:9px; border-radius:50%; background:var(--line2); display:inline-block}
 .onset-dot.flash{animation:onsetFlash .28s ease-out}
 @keyframes onsetFlash{0%{background:var(--accent2); transform:scale(1.5)}100%{background:var(--line2); transform:scale(1)}}
 .note-big{font-size:66px; font-weight:800; text-align:center; line-height:1.05; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin-top:4px}
-.hz-line{display:flex; justify-content:center; gap:14px; font-size:12.5px; color:var(--ink3); font-weight:600; font-variant-numeric:tabular-nums; margin-top:2px}
+.hz-line{display:flex; justify-content:center; gap:14px; font-size:13.5px; color:var(--ink3); font-weight:600; font-variant-numeric:tabular-nums; margin-top:2px}
 .needle-wrap{display:flex; align-items:center; gap:9px; margin-top:14px}
-.n-mark{font-size:11px; color:var(--ink3); font-weight:700; width:26px; text-align:center; flex:none}
+.n-mark{font-size:12px; color:var(--ink3); font-weight:700; width:26px; text-align:center; flex:none}
 .needle-track{position:relative; flex:1; height:10px; border-radius:999px;
   background:linear-gradient(90deg, rgba(234,141,116,.5) 0%, #3c2e22 30%, #3c2e22 70%, rgba(132,214,160,.45) 100%)}
 .needle-track .mid{position:absolute; left:50%; top:-4px; bottom:-4px; width:2px; background:#6b5745; transform:translateX(-50%); border-radius:1px}
@@ -261,8 +267,8 @@ details.fret-card[open] summary::after{content:"–"}
 .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:14px}
 .stat-grid>div{display:flex; flex-direction:column; align-items:center; padding:9px 2px; border-radius:11px; background:#18120d; border:1px solid var(--line)}
 .stat-grid b{font-size:18px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.25}
-.stat-grid span{font-size:10.5px; color:var(--ink3); font-weight:700; margin-top:2px; white-space:nowrap}
-.timing-hint{margin-top:9px; font-size:12px; color:var(--ink3); text-align:center; min-height:18px}
+.stat-grid span{font-size:12px; color:var(--ink3); font-weight:700; margin-top:2px; white-space:nowrap}
+.timing-hint{margin-top:9px; font-size:13px; color:var(--ink3); text-align:center; min-height:18px}
 
 .rec-card audio{width:100%; margin-top:10px; height:42px}
 .check-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
@@ -271,7 +277,7 @@ details.fret-card[open] summary::after{content:"–"}
   font-size:12px; font-weight:800; color:var(--accent-ink)}
 .check-item.ok .mark{background:var(--good); border-color:var(--good)}
 .check-item .lbl{display:flex; flex-direction:column; color:var(--ink)}
-.check-item .lbl em{font-style:normal; font-size:11.5px; color:var(--ink3); font-weight:600; margin-top:1px}
+.check-item .lbl em{font-style:normal; font-size:12.5px; color:var(--ink3); font-weight:600; margin-top:1px}
 .check-item.manual{cursor:pointer; color:var(--ink2)}
 .check-item.manual input{position:absolute; opacity:0; width:0; height:0}
 .check-item.manual .box{width:20px; height:20px; border-radius:6px; border:1.5px solid var(--line2); background:#1a130e; flex:none; margin-top:1px; display:grid; place-items:center}
@@ -281,22 +287,22 @@ details.fret-card[open] summary::after{content:"–"}
 .check-item.manual input:checked ~ .lbl{color:var(--ink3); text-decoration:line-through}
 .guide-text{font-size:14.5px; color:var(--ink); line-height:1.6; margin-top:6px}
 .stage2{margin-top:13px; padding:12px; border-radius:12px; background:#18120d; border:1px dashed var(--line2)}
-.stage2 p{font-size:12.5px; color:var(--ink3); line-height:1.55; margin-top:7px}
+.stage2 p{font-size:13.5px; color:var(--ink3); line-height:1.55; margin-top:7px}
 
 /* ── report ── */
 .empty-card{text-align:center; padding:22px 16px}
 .empty-title{font-size:15px; font-weight:800; margin-bottom:5px}
 .report-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
-.r-date{font-size:12.5px; color:var(--ink3); font-weight:700}
+.r-date{font-size:13.5px; color:var(--ink3); font-weight:700}
 .report-card h3{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-top:2px; line-height:1.3}
-.r-meta{font-size:12.5px; color:var(--ink2); margin-top:6px}
+.r-meta{font-size:13.5px; color:var(--ink2); margin-top:6px}
 .r-lines{margin-top:14px; display:flex; flex-direction:column; gap:9px}
 .r-line{display:flex; gap:9px; align-items:flex-start; font-size:13.5px; line-height:1.5}
-.r-line .tag{flex:none; height:22px; padding:0 8px; border-radius:7px; display:inline-flex; align-items:center; font-size:11px; font-weight:800; margin-top:1px}
+.r-line .tag{flex:none; height:24px; padding:0 8px; border-radius:7px; display:inline-flex; align-items:center; font-size:12px; font-weight:800; margin-top:1px}
 .r-line.good .tag{background:rgba(132,214,160,.15); color:var(--good)}
 .r-line.next .tag{background:rgba(242,163,60,.16); color:var(--accent2)}
 .r-line p{color:var(--ink2)}
-.memo-label{display:block; margin-top:14px; font-size:12px; font-weight:700; color:var(--ink3)}
+.memo-label{display:block; margin-top:14px; font-size:13px; font-weight:700; color:var(--ink3)}
 .memo-label textarea{margin-top:5px; font-size:15px}
 .share-note{margin-top:8px; text-align:center}
 .week-svg{width:100%; height:auto; display:block}
@@ -310,12 +316,12 @@ details.fret-card[open] summary::after{content:"–"}
 .hist-main{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; background:none; border:none; padding:12px 13px; color:var(--ink)}
 .hist-left{display:flex; flex-direction:column; min-width:0}
 .hist-left b{font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.hist-left span{font-size:11.5px; color:var(--ink3); margin-top:1px}
+.hist-left span{font-size:12.5px; color:var(--ink3); margin-top:1px}
 .hist-right{display:flex; gap:5px; flex:none}
-.mini-stat{height:24px; padding:0 7px; border-radius:7px; background:var(--surface2); border:1px solid var(--line); font-size:11px; font-weight:800; color:var(--ink2); display:inline-flex; align-items:center; font-variant-numeric:tabular-nums}
+.mini-stat{height:28px; padding:0 7px; border-radius:7px; background:var(--surface2); border:1px solid var(--line); font-size:12px; font-weight:800; color:var(--ink2); display:inline-flex; align-items:center; font-variant-numeric:tabular-nums}
 .hist-detail{padding:0 12px 12px; border-top:1px solid var(--line)}
 .share-preview{margin:10px 0 0; padding:11px 12px; border-radius:11px; background:#17110c; border:1px solid var(--line); color:var(--ink2);
-  font-size:12px; line-height:1.6; white-space:pre-wrap; word-break:break-word; font-family:inherit}
+  font-size:13.5px; line-height:1.6; white-space:pre-wrap; word-break:break-word; font-family:inherit}
 .hist-detail .btn-row{margin-top:9px}
 .empty-line{padding:6px 4px}
 .data-row{margin-top:18px; display:flex; justify-content:center}
@@ -324,8 +330,8 @@ details.fret-card[open] summary::after{content:"–"}
 .bottom-nav{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:480px; z-index:20;
   display:grid; grid-template-columns:repeat(3,1fr); padding:7px 10px calc(7px + env(safe-area-inset-bottom));
   background:rgba(19,14,10,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--line)}
-.bottom-nav button{background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 0 5px; color:var(--ink3);
-  font-size:11.5px; font-weight:700; border-radius:12px}
+.bottom-nav button{background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 0 5px; min-height:48px; color:var(--ink3);
+  font-size:12.5px; font-weight:700; border-radius:12px}
 .bottom-nav button svg{width:23px; height:23px}
 .bottom-nav button.active{color:var(--accent2)}
 
@@ -460,11 +466,19 @@ details.fret-card[open] summary::after{content:"–"}
 
         <div id="micGate" class="mic-gate">
           <span class="mic-badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-          <p>마이크를 켜면 지금 짚은 음의 이름과 센트 편차, 스케일 안팎, 메트로놈과의 박자 차이를 실시간으로 보여 줘요. 소리는 어디에도 저장·전송되지 않아요. 이어폰으로 들으면 백킹트랙 소리가 섞이지 않아요.</p>
+          <p>마이크를 켜면 지금 짚은 음의 이름과 센트 편차, 스케일 안팎, 메트로놈과의 박자 차이를 실시간으로 보여 줘요. 소리·녹음은 기기 밖으로 전송되지 않아요(녹음은 앱을 닫으면 지워지는 임시 보관, 3분이 넘으면 자동으로 멈춰요). 이어폰으로 들으면 백킹트랙·메트로놈 소리가 섞이지 않아요.</p>
           <button id="micGateBtn" class="btn primary big" type="button">마이크 켜고 시작</button>
           <p id="micError" class="error" hidden></p>
         </div>
 
+        <div class="target-row" id="targetRow" hidden>
+          <label for="bendTarget">벤딩 목표음</label>
+          <select id="bendTarget">
+            <option value="-1">목표 없음 (스케일로 판정)</option>
+            <option value="68">반음 벤딩 → G#4 (13프렛)</option>
+            <option value="69">온음 벤딩 → A4 (14프렛)</option>
+          </select>
+        </div>
         <div id="tunerBody" hidden>
           <div class="tuner-top"><span>지금 짚은 음</span><span id="tunerKeyHint"></span></div>
           <div id="noteName" class="note-big">–</div>
@@ -478,12 +492,24 @@ details.fret-card[open] summary::after{content:"–"}
           <div class="stat-grid">
             <div><b id="stNotes">0</b><span>들린 음</span></div>
             <div><b id="stInScale">–</b><span>스케일 안</span></div>
-            <div><b id="stLanding">0</b><span>착지음</span></div>
+            <div><b id="stLanding">0</b><span>루트음</span></div>
             <div><b id="stTiming">–</b><span>박자 정확</span></div>
           </div>
           <p id="timingHint" class="timing-hint"></p>
+          <div class="timing-tools">
+            <div class="seg" id="timingDivSeg" role="group" aria-label="박자 판정 단위">
+              <button type="button" data-div="1">4분</button>
+              <button type="button" data-div="2">8분</button>
+              <button type="button" data-div="4">16분</button>
+            </div>
+            <button id="calibBtn" class="btn small ghost" type="button">8번 따라 치기 보정</button>
+          </div>
+          <p id="latencyText" class="timing-hint"></p>
           <div class="btn-row">
+            <button id="coachFinishBtn" class="btn primary" type="button">연습 마치기</button>
             <button id="micStopBtn" class="btn" type="button">마이크 끄기</button>
+          </div>
+          <div class="btn-row" style="margin-top:8px">
             <button id="statResetBtn" class="btn ghost" type="button">측정 초기화</button>
           </div>
         </div>
@@ -504,7 +530,7 @@ details.fret-card[open] summary::after{content:"–"}
       <details class="card fret-card">
         <summary>이 키의 지판 지도 (0~19프렛)</summary>
         <div class="fret-wrap"><div id="fretboard"></div></div>
-        <div class="fret-legend"><span><b>●</b> 루트(착지음)</span><span>○ 나머지 스케일 음</span></div>
+        <div class="fret-legend"><span><b>●</b> 루트</span><span>○ 나머지 스케일 음</span><span class="fret-scroll-hint">← 옆으로 밀면 크게</span></div>
       </details>
 
       <div class="card rec-card">
@@ -608,29 +634,29 @@ var BUILTIN_ROUTINES = [
     steps:['3번 패턴으로 시작 — 3번줄 검지 = C','3번 → 2번 연결 (내려가기)','3번 → 4번 연결 (올라가기)','2·3·4번 한 바퀴 이어서'], pattern:null },
   { id:'penta-3box', name:'3번 패턴 기본기', topic:'펜타토닉', keyPc:0, scaleId:'majorPent', bpm:70, timeSig:'4/4', minutes:5,
     desc:'패턴 3 한 칸 안에서 5음을 오르내립니다. 같은 프렛에서 3번줄 검지는 C(메이저 루트), 6번줄 검지는 A(나란한 마이너 루트).',
-    lesson:'한 칸 안에서 5음만 오르내려도 충분해요. 착지음 C와 A를 번갈아 끝내 보세요.',
+    lesson:'한 칸 안에서 5음만 오르내려도 충분해요. 루트 C와 A를 번갈아 끝내 보세요.',
     steps:['5음 상행 → 하행 천천히','두 루트(C·A)를 번갈아 착지','메트로놈에 맞춰 8분 음표로'], pattern:null },
   { id:'penta-a', name:'A키 펜타토닉 (마이너)', topic:'펜타토닉', keyPc:9, scaleId:'minorPent', bpm:72, timeSig:'4/4', minutes:8,
     desc:'A 마이너 펜타토닉(A·C·D·E·G). 5프렛 루트 상자에서 14프렛까지 같은 5음을 씁니다.',
     lesson:'5프렛 상자와 14프렛 상자는 같은 5음이에요. 14프렛 A(3번줄)에서 1번줄 17프렛으로 이어지는 손 모양을 기억하세요.',
     steps:['5프렛 상자로 몸 풀기','14프렛 A로 올라가 착지','백킹트랙에 맞춰 2마디씩 즉흥'], pattern:null },
   { id:'vibrato-a', name:'A키 14프렛 비브라토', topic:'표현력', keyPc:9, scaleId:'minorPent', bpm:70, timeSig:'4/4', minutes:5,
-    desc:'3번줄 14프렛(A)과 1번줄 17→19프렛(A→B). 음을 오래 울리며 같은 폭·같은 속도로 흔듭니다.',
-    lesson:'비브라토는 폭보다 속도가 일정한 게 먼저예요. 17프렛 A를 19프렛 B까지 올렸다 내릴 때 손목이 아니라 손가락으로 돌려요.',
-    steps:['3번줄 14프렛 롱톤 → 비브라토','1번줄 17프렛에서 19프렛으로 올려 비브라토','폭은 반음 이내, 속도는 일정하게','느려도 좋으니 끝까지 같은 폭'], pattern:null },
+    desc:'3번줄 14프렛 A와 1번줄 17프렛 A. 1번줄은 17프렛 A를 19프렛 B 음정까지 줄을 당겨 올리는(벤딩) 비브라토입니다. 음을 오래 울리며 같은 폭·같은 속도로 흔듭니다.',
+    lesson:'비브라토는 폭보다 속도가 일정한 게 먼저예요. 손목과 팔뚝의 가벼운 회전으로 폭을 만들고, 손가락은 줄을 누른 채 축을 잡아요. 1번줄 17프렛 A는 19프렛 B 음정까지 벤딩(줄을 당겨 올림)했다 내리며 흔들어요 — 줄 위를 미끄러지는 슬라이드가 아니에요.',
+    steps:['3번줄 14프렛 롱톤 → 비브라토','1번줄 17프렛 A를 19프렛 B 음정까지 벤딩해 흔들기','폭은 반음 이내, 속도는 일정하게','느려도 좋으니 끝까지 같은 폭'], pattern:null },
   { id:'funk-16th', name:'16비트 펑크 싱코페이션', topic:'리듬', keyPc:9, scaleId:'minorPent', bpm:72, timeSig:'4/4', minutes:8,
     desc:'Am7 5프렛 바레를 잡고 오른손은 쉬지 않고 ↓↑↓↑. O에서만 왼손을 눌러 소리 내고 X는 힘을 빼서 뮤트합니다. BPM 70~75.',
     lesson:'X는 힘 빼서 죽이고 O에서만 왼손을 눌러요. 오른손은 16분 왕복을 멈추지 않고, 2·4박 업스트로크는 1·2·3번줄만 톡 건드립니다.',
     steps:['Am7 5프렛 바레 잡기','오른손은 멈추지 않고 16분 왕복','O만 또렷하게, X는 짧게 죽이기','BPM 70에서 75까지 올려 보기'],
     pattern:'X X O X / X O X X / X X O X / X O O X' },
   { id:'bend', name:'벤딩 정확도', topic:'표현력', keyPc:9, scaleId:'minorPent', bpm:70, timeSig:'4/4', minutes:5,
-    desc:'반음·온음 벤딩을 정확히 올렸다 내립니다. 코치 탭의 음정 바늘이 목표 음 가운데(0 cents)로 오는지 봅니다.',
-    lesson:'목표 음은 반음(1프렛)과 온음(2프렛). 튜너 바늘이 가운데 0에 오는지 보면서 올리고, 2초 버틴 뒤 천천히 내려요.',
+    desc:'3번줄 12프렛 G에서 반음(13프렛 G#)·온음(14프렛 A) 벤딩을 정확히 올렸다 내립니다. 코치 탭에서 목표 음을 고르면 바늘이 목표 음과의 차이를 보여 줍니다.',
+    lesson:'3번줄 12프렛 G를 반음(13프렛 G#)이나 온음(14프렛 A)만큼 줄을 당겨 올려요. 코치 탭의 ‘벤딩 목표음’을 고르면 바늘이 목표 음 기준으로 움직여요. 목표에 맞춘 뒤 2초 버티고 천천히 내립니다.',
     steps:['3번줄 12프렛에서 반음 벤딩(13프렛 음)','같은 자리에서 온음 벤딩(14프렛 음)','올린 음을 2초 유지 → 천천히 내리기'], pattern:null },
   { id:'worship-g', name:'워십·CCM 솔로 (G)', topic:'솔로', keyPc:7, scaleId:'majorPent', bpm:133, timeSig:'4/4', minutes:10,
     desc:'나비워십 「우리 때문에」 솔로(12~16프렛, G 메이저). 백킹트랙을 틀고 4마디씩 끊어 반복합니다.',
-    lesson:'12~16프렛 G 메이저 펜타토닉. 백킹 133 BPM이 빠르면 120으로 낮춰 4마디씩 끊고, 녹음해서 다시 들어 보세요.',
-    steps:['백킹트랙 틀기 (빠르면 120부터)','12~16프렛에서 문장 4마디씩','녹음해서 다시 듣고 어긋난 곳만 반복','다음 문장으로 넘어가기 전에 완성도 확인'], pattern:null }
+    lesson:'12~16프렛 G 메이저 펜타토닉. 백킹 133 BPM이 빠르면 유튜브 재생 속도를 0.9배로 낮춰(약 120 BPM) 4마디씩 끊고, 녹음해서 다시 들어 보세요.',
+    steps:['백킹트랙 틀기 (빠르면 유튜브 재생 속도 0.9배)','12~16프렛에서 문장 4마디씩','녹음해서 다시 듣고 어긋난 곳만 반복','다음 문장으로 넘어가기 전에 완성도 확인'], pattern:null }
 ];
 
 /* 유튜브 영상 ID는 2026-12-31 oEmbed(200 OK = 존재 + 임베드 허용)로 직접 확인한 것만 넣었습니다. */
@@ -765,9 +791,9 @@ function scaleHintText(rootPc, scaleId) {
   var root = ((rootPc % 12) + 12) % 12;
   if (scaleId === 'none') return '음정만 표시하고 스케일 판정은 하지 않아요.';
   var rel = relativeRoot(root, scaleId);
-  if (scaleId === 'majorPent') return NOTE_NAMES[root] + ' 메이저 펜타토닉 = ' + NOTE_NAMES[rel] + ' 마이너 펜타토닉 (같은 5음) · 착지음 ' + NOTE_NAMES[root];
-  if (scaleId === 'minorPent') return NOTE_NAMES[root] + ' 마이너 펜타토닉 = ' + NOTE_NAMES[rel] + ' 메이저 펜타토닉 (같은 5음) · 착지음 ' + NOTE_NAMES[root];
-  return NOTE_NAMES[root] + ' 블루스 스케일 (펜타토닉 + ♭5) = ' + NOTE_NAMES[rel] + ' 메이저 펜타토닉에 ♭5 하나 더 · 착지음 ' + NOTE_NAMES[root];
+  if (scaleId === 'majorPent') return NOTE_NAMES[root] + ' 메이저 펜타토닉 = ' + NOTE_NAMES[rel] + ' 마이너 펜타토닉 (같은 5음) · 루트 ' + NOTE_NAMES[root];
+  if (scaleId === 'minorPent') return NOTE_NAMES[root] + ' 마이너 펜타토닉 = ' + NOTE_NAMES[rel] + ' 메이저 펜타토닉 (같은 5음) · 루트 ' + NOTE_NAMES[root];
+  return NOTE_NAMES[root] + ' 블루스 스케일 (펜타토닉 + ♭5) = ' + NOTE_NAMES[rel] + ' 메이저 펜타토닉에 ♭5 하나 더 · 루트 ' + NOTE_NAMES[root];
 }
 
 function compatiblePcs(rootPc, scaleId) {
@@ -804,6 +830,37 @@ function classifyTiming(diffMs, tol) {
   tol = tol || 60;
   if (diffMs > -tol && diffMs < tol) return 'good';
   return diffMs < 0 ? 'early' : 'late';
+}
+
+/* 박자 허용폭(ms): 격자 간격의 20%, 최대 60ms, 최소 12ms.
+   격자가 촘촘한 빠른 곡(예: 133 BPM 16분 = 113ms)에서 ±60ms 를 그대로 쓰면
+   어디에 쳐도 '정확'이 되어 점수를 믿을 수 없으므로 간격에 비례해 줄인다. */
+function timingTolerance(unitMs) {
+  if (!(unitMs > 0)) return 60;
+  return Math.round(Math.max(12, Math.min(60, unitMs * 0.2)) * 10) / 10;
+}
+
+/* 메트로놈 클릭이 스피커를 거쳐 마이크로 새어 들어온 타격인지 판별.
+   clicks: [{t: 예약 시각(초), freq: 클릭 주파수(Hz)}], onsetTime: 감지 시각(초), freq: 감지 음(Hz, 없으면 null)
+   예약 시각 앞 30ms ~ 뒤 140ms 안에서 클릭 음높이(±5%)이거나 음정이 없으면 클릭 소리로 본다. */
+function isClickBleed(clicks, onsetTime, freq) {
+  if (!clicks || !clicks.length) return false;
+  for (var i = 0; i < clicks.length; i++) {
+    var c = clicks[i];
+    if (onsetTime < c.t - 0.03 || onsetTime > c.t + 0.14) continue;
+    if (!freq) return true;
+    var r = freq / c.freq;
+    if (r > 0.95 && r < 1.05) return true;
+  }
+  return false;
+}
+
+/* 목표 음(midi)과의 센트 차이 (벤딩 목표음 표시용) */
+function centsFromMidi(freq, midi) {
+  if (!(freq > 0) || !(midi >= 0)) return null;
+  var c = 1200 * Math.log2(freq / midiToFreq(midi));
+  if (c > 100) c = 100; if (c < -100) c = -100;
+  return Math.round(c);
 }
 
 /* 날짜 키(로컬) YYYY-MM-DD */
@@ -845,9 +902,11 @@ function evaluateSession(s) {
   var timingRate = timed > 0 ? onTime / timed : null;
 
   var goods = [];
-  if (scaleRate !== null && scaleRate >= 0.9) goods.push('스케일 안 음을 90% 이상 정확히 짚었어요.');
-  else if (scaleRate !== null && scaleRate >= 0.75) goods.push('스케일 안 음을 안정적으로 짚었어요.');
-  if (landing >= 3) goods.push('착지음(' + s.keyName + ')에 ' + landing + '번 머물러 문장이 곡처럼 들렸어요.');
+  /* 표본이 20개 미만이면 비율 칭찬은 하지 않는다 (1개 중 1개로 '90% 이상'이 나오는 것 방지) */
+  if (notes >= 20 && scaleRate !== null && scaleRate >= 0.9) goods.push('스케일 안 음을 90% 이상 정확히 짚었어요.');
+  else if (notes >= 20 && scaleRate !== null && scaleRate >= 0.75) goods.push('스케일 안 음을 안정적으로 짚었어요.');
+  /* landing 은 머문 시간이 아니라 루트음을 친 횟수다 */
+  if (landing >= 3) goods.push('루트음(' + s.keyName + ')을 ' + landing + '번 쳤어요.');
   if (timingRate !== null && timingRate >= 0.8 && timed >= 8) goods.push('박자 정확도 ' + Math.round(timingRate * 100) + '% — 그루브가 단단해요.');
   if ((s.durSec || 0) >= 600) goods.push('10분 이상 집중해서 앉아 있었어요.');
   if (!goods.length) {
@@ -856,14 +915,20 @@ function evaluateSession(s) {
   var good = goods.slice(0, 2).join(' ');
 
   var next;
+  var sc = SCALES[s.scaleId] || null;
+  var scName = sc ? sc.name : '스케일';
+  var scCount = (sc && sc.intervals) ? sc.intervals.length : 5;
   if (notes < 10) next = '코치 탭에서 마이크를 켜고 1분만 연주해 보면 음정·박자를 숫자로 볼 수 있어요.';
   else if (timingRate !== null && timingRate < 0.6 && timed >= 8) next = '메트로놈 ' + s.bpm + '에 맞춰 4마디씩 끊어서 박자부터 다져 보세요.';
-  else if (scaleRate !== null && scaleRate < 0.75) next = SCALES[s.scaleId].name + ' 5음을 한 음씩 천천히 짚으며 손가락 위치를 확인해 보세요.';
+  else if (notes >= 20 && scaleRate !== null && scaleRate < 0.75) next = scName + ' ' + scCount + '음을 한 음씩 천천히 짚으며 손가락 위치를 확인해 보세요.';
   else if (s.bpm < 100) next = '익숙해지면 BPM을 ' + (s.bpm + 5) + '로 올려 같은 루틴을 해 보세요.';
   else next = '같은 루틴을 다른 키로 옮겨 보거나 백킹트랙에 맞춰 4마디 즉흥을 붙여 보세요.';
 
   return { good: good, next: next, scaleRate: scaleRate, timingRate: timingRate };
 }
+
+/* 주소(링크) 패턴: http(s)://·www. 뿐 아니라 'youtube.com/…', 'naver.me/…' 처럼 스킴 없는 주소도 잡는다 */
+var URL_PATTERN = /https?:\/\/\S+|www\.\S+|\b[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|me|io|kr|be|ly|gl|app|link|tv|co\.kr)\b(?:\/\S*)?/gi;
 
 /* 공유용 순수 텍스트 — 링크(URL) 금지 원칙: 메모에 들어온 주소도 지웁니다. */
 function reportShareText(s) {
@@ -871,7 +936,8 @@ function reportShareText(s) {
   var L = [];
   L.push('🎸 기타 연습 리포트 · ' + formatShareDate(s.ts));
   L.push('루틴 · ' + s.routineName);
-  var keyPart = s.keyName + (s.scaleId === 'none' ? '' : ' ' + SCALES[s.scaleId].name);
+  var sc = SCALES[s.scaleId] || null;
+  var keyPart = s.keyName + (s.scaleId === 'none' || !sc ? '' : ' ' + sc.name);
   L.push('키 · ' + keyPart + ' / BPM ' + s.bpm + ' / ' + (s.timeSig || '4/4'));
   L.push('연습 시간 · ' + formatMinutes(s.durSec));
   L.push('');
@@ -879,7 +945,7 @@ function reportShareText(s) {
   if ((st.notes || 0) > 0 || (st.timed || 0) > 0) {
     if (ev.scaleRate !== null) L.push('스케일 적중률 ' + Math.round(ev.scaleRate * 100) + '% (' + (st.notes || 0) + '개 중 ' + (st.inScale || 0) + '개)');
     if (ev.timingRate !== null) L.push('박자 정확도 ' + Math.round(ev.timingRate * 100) + '% (정확 ' + (st.onTime || 0) + ' · 빠름 ' + (st.early || 0) + ' · 늦음 ' + (st.late || 0) + ')');
-    L.push('착지음(' + s.keyName + ') ' + (st.landing || 0) + '번');
+    L.push('루트음(' + s.keyName + ') ' + (st.landing || 0) + '번');
   } else {
     L.push('음정·박자 측정 없음 (코치 탭에서 마이크를 켜면 다음부터 숫자로 남아요)');
   }
@@ -887,7 +953,7 @@ function reportShareText(s) {
   L.push('잘한 점 · ' + ev.good);
   L.push('다음 연습 · ' + ev.next);
   if (s.memo && s.memo.trim()) {
-    var memo = s.memo.replace(/https?:\/\/\S+|www\.\S+|youtu\.be\/\S+/gi, '').replace(/\s+/g, ' ').trim();
+    var memo = s.memo.replace(URL_PATTERN, ' ').replace(/\s+/g, ' ').trim();
     if (memo) { L.push(''); L.push('메모 · ' + memo); }
   }
   return L.join('\n');
@@ -919,7 +985,7 @@ function streakDays(sessions, now) {
 
 /* 공유 문구에 링크가 들어갔는지 검사 (테스트용) */
 function countUrls(text) {
-  var m = String(text || '').match(/https?:\/\/|www\.|youtu\.be|youtube\.com|\.com\b|\.co\.kr\b|:\/\//gi);
+  var m = String(text || '').match(/https?:\/\/|www\.|youtu\.be|youtube\.com|\b[A-Za-z0-9-]+\.(?:com|net|org|me|io|kr|be|ly|gl|app|link|tv|co\.kr)\b|:\/\//gi);
   return m ? m.length : 0;
 }
 </script>
@@ -965,35 +1031,158 @@ function countUrls(text) {
         manualChecks: {},
         stepChecks: {},
         lastReportId: null,
-        expandedId: null
+        expandedId: null,
+        timingDiv: 2,
+        latencyMs: 0,
+        targetMidi: -1
       },
       draft: null
     };
   }
 
+  function clampNum(v, d, lo, hi) {
+    v = Number(v);
+    if (!isFinite(v)) return d;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function normalizeStatsObj(st) {
+    st = (st && typeof st === 'object') ? st : {};
+    return {
+      notes: Math.round(clampNum(st.notes, 0, 0, 1e7)),
+      inScale: Math.round(clampNum(st.inScale, 0, 0, 1e7)),
+      landing: Math.round(clampNum(st.landing, 0, 0, 1e7)),
+      onsets: Math.round(clampNum(st.onsets, 0, 0, 1e7)),
+      timed: Math.round(clampNum(st.timed, 0, 0, 1e7)),
+      onTime: Math.round(clampNum(st.onTime, 0, 0, 1e7)),
+      early: Math.round(clampNum(st.early, 0, 0, 1e7)),
+      late: Math.round(clampNum(st.late, 0, 0, 1e7))
+    };
+  }
+  function normalizeSessionObj(x) {
+    if (!x || typeof x !== 'object') return null;
+    var ts = Number(x.ts);
+    if (!isFinite(ts) || ts <= 0) return null;
+    var scaleId = SCALES[x.scaleId] ? x.scaleId : 'none';
+    var keyPc = Math.round(clampNum(x.keyPc, 0, 0, 11));
+    return {
+      id: (typeof x.id === 'string' && x.id) ? x.id : ('s' + Math.round(ts)),
+      ts: ts,
+      dateKey: (typeof x.dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.dateKey)) ? x.dateKey : localDateKey(new Date(ts)),
+      durSec: clampNum(x.durSec, 0, 0, 24 * 3600),
+      routineId: typeof x.routineId === 'string' ? x.routineId : '',
+      routineName: (typeof x.routineName === 'string' && x.routineName) ? x.routineName : '자유 연습',
+      keyPc: keyPc,
+      keyName: (typeof x.keyName === 'string' && x.keyName) ? x.keyName : NOTE_NAMES[keyPc],
+      scaleId: scaleId,
+      scaleName: SCALES[scaleId].name,
+      bpm: Math.round(clampNum(x.bpm, 70, 40, 200)),
+      timeSig: TIME_SIGS.indexOf(x.timeSig) >= 0 ? x.timeSig : '4/4',
+      stats: normalizeStatsObj(x.stats),
+      memo: typeof x.memo === 'string' ? x.memo.slice(0, 300) : ''
+    };
+  }
+  function normalizeRoutineObj(r) {
+    if (!r || typeof r !== 'object') return null;
+    var name = typeof r.name === 'string' ? r.name.trim() : '';
+    if (!name || typeof r.id !== 'string' || !r.id) return null;
+    var steps = [];
+    if (Array.isArray(r.steps)) for (var i = 0; i < r.steps.length && i < 20; i++) steps.push(String(r.steps[i]).slice(0, 120));
+    var pat = (typeof r.pattern === 'string' && parsePattern(r.pattern)) ? r.pattern : null;
+    return {
+      id: r.id, custom: true,
+      name: name.slice(0, 30), topic: '내 루틴',
+      keyPc: Math.round(clampNum(r.keyPc, 0, 0, 11)),
+      scaleId: SCALES[r.scaleId] ? r.scaleId : 'none',
+      bpm: Math.round(clampNum(r.bpm, 70, 40, 200)),
+      minutes: Math.round(clampNum(r.minutes, 10, 1, 120)),
+      timeSig: TIME_SIGS.indexOf(r.timeSig) >= 0 ? r.timeSig : '4/4',
+      desc: typeof r.desc === 'string' ? r.desc.slice(0, 200) : '',
+      steps: steps, lesson: '', pattern: pat
+    };
+  }
+
+  var loadNote = '';   /* 깨진 저장본을 읽었을 때 init 에서 한 번 알린다 */
   function loadState() {
     var base = defaultState();
-    try {
-      var raw = localStorage.getItem(LS_KEY);
-      if (!raw) return base;
-      var s = JSON.parse(raw);
-      if (!s || typeof s !== 'object') return base;
-      base.customRoutines = Array.isArray(s.customRoutines) ? s.customRoutines : [];
-      base.sessions = Array.isArray(s.sessions) ? s.sessions : [];
-      if (s.settings && typeof s.settings === 'object') {
-        for (var k in base.settings) if (Object.prototype.hasOwnProperty.call(s.settings, k)) base.settings[k] = s.settings[k];
-      }
-      base.draft = s.draft || null;
+    var raw = null;
+    try { raw = localStorage.getItem(LS_KEY); } catch (e) { return base; }
+    if (!raw) return base;
+    var s = null;
+    try { s = JSON.parse(raw); } catch (e) { s = null; }
+    if (!s || typeof s !== 'object' || Array.isArray(s)) {
+      /* 깨진 원본을 덮어쓰지 않도록 백업 키에 그대로 보관하고 새로 시작한다 */
+      try {
+        localStorage.setItem(LS_KEY + '.bak', raw);
+        loadNote = '저장된 기록을 읽지 못해 새로 시작했어요. 원본은 백업해 두었어요.';
+      } catch (e2) { loadNote = '저장된 기록을 읽지 못해 새로 시작했어요.'; }
       return base;
-    } catch (e) { return base; }
+    }
+    var i;
+    if (Array.isArray(s.customRoutines)) {
+      for (i = 0; i < s.customRoutines.length && i < 50; i++) {
+        var rr = normalizeRoutineObj(s.customRoutines[i]);
+        if (rr) base.customRoutines.push(rr);
+      }
+    }
+    if (Array.isArray(s.sessions)) {
+      for (i = 0; i < s.sessions.length && i < 2000; i++) {
+        var ss = normalizeSessionObj(s.sessions[i]);
+        if (ss) base.sessions.push(ss);
+      }
+    }
+    if (s.settings && typeof s.settings === 'object') {
+      var src = s.settings, dst = base.settings;
+      if (['practice', 'coach', 'report'].indexOf(src.tab) >= 0) dst.tab = src.tab;
+      if (typeof src.routineId === 'string') dst.routineId = src.routineId;
+      dst.bpm = Math.round(clampNum(src.bpm, dst.bpm, 40, 200));
+      if (TIME_SIGS.indexOf(src.timeSig) >= 0) dst.timeSig = src.timeSig;
+      dst.patternOn = !!src.patternOn;
+      dst.coachRootPc = Math.round(clampNum(src.coachRootPc, dst.coachRootPc, 0, 11));
+      if (SCALES[src.coachScaleId]) dst.coachScaleId = src.coachScaleId;
+      dst.allTracks = !!src.allTracks;
+      if (typeof src.trackId === 'string' && /^[A-Za-z0-9_-]{0,11}$/.test(src.trackId)) dst.trackId = src.trackId;
+      dst.manualChecks = {};
+      if (src.manualChecks && typeof src.manualChecks === 'object') {
+        for (i = 0; i < MANUAL_CHECKS.length; i++) if (src.manualChecks[MANUAL_CHECKS[i].id]) dst.manualChecks[MANUAL_CHECKS[i].id] = true;
+      }
+      dst.stepChecks = {};
+      if (src.stepChecks && typeof src.stepChecks === 'object') {
+        for (var sk in src.stepChecks) {
+          if (Object.prototype.hasOwnProperty.call(src.stepChecks, sk) && Array.isArray(src.stepChecks[sk])) {
+            dst.stepChecks[sk] = src.stepChecks[sk].filter(function (v) { return typeof v === 'number' && v >= 0 && v < 30; }).slice(0, 30);
+          }
+        }
+      }
+      if (typeof src.lastReportId === 'string' && src.lastReportId) dst.lastReportId = src.lastReportId;
+      if (typeof src.expandedId === 'string' && src.expandedId) dst.expandedId = src.expandedId;
+      if ([1, 2, 4].indexOf(src.timingDiv) >= 0) dst.timingDiv = src.timingDiv;
+      dst.latencyMs = Math.round(clampNum(src.latencyMs, 0, -100, 300));
+      dst.targetMidi = (src.targetMidi == null || src.targetMidi === -1) ? -1 : Math.round(clampNum(src.targetMidi, -1, 0, 127));
+    }
+    if (s.draft && typeof s.draft === 'object') {
+      var el = Number(s.draft.elapsed);
+      if (isFinite(el) && el >= 1 && typeof s.draft.dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.draft.dateKey)) {
+        base.draft = {
+          elapsed: clampNum(el, 0, 1, 12 * 3600),
+          dateKey: s.draft.dateKey,
+          routineId: typeof s.draft.routineId === 'string' ? s.draft.routineId : base.settings.routineId,
+          stats: normalizeStatsObj(s.draft.stats)
+        };
+      }
+    }
+    return base;
   }
 
   var state = loadState();
   var settings = state.settings;
   var practice = { running: false, elapsed: 0, startedAt: 0, stats: freshStats() };
 
+  var saveWarned = false;
   function saveState() {
-    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+    catch (e) {
+      if (!saveWarned) { saveWarned = true; toast('저장 공간이 부족해 기록을 기기에 저장하지 못했어요.'); }
+    }
   }
   var saveT = null;
   function scheduleSave() { clearTimeout(saveT); saveT = setTimeout(saveState, 350); }
@@ -1015,18 +1204,27 @@ function countUrls(text) {
     toastT = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
 
-  var modalCb = null;
-  function askConfirm(title, text, okLabel, cb) {
+  var modalCb = null, modalCancelCb = null, modalPrevFocus = null;
+  function closeModal() {
+    $('modal').hidden = true;
+    modalCb = null; modalCancelCb = null;
+    try { if (modalPrevFocus && modalPrevFocus.focus) modalPrevFocus.focus(); } catch (e) {}
+    modalPrevFocus = null;
+  }
+  function askConfirm(title, text, okLabel, cb, cancelLabel, cancelCb) {
     $('modalTitle').textContent = title;
     $('modalText').textContent = text;
     $('modalOk').textContent = okLabel || '확인';
-    modalCb = cb;
+    $('modalCancel').textContent = cancelLabel || '취소';
+    modalCb = cb; modalCancelCb = cancelCb || null;
+    modalPrevFocus = document.activeElement;
     $('modal').hidden = false;
+    try { $('modalOk').focus(); } catch (e) {}
   }
-  $('modalCancel').addEventListener('click', function () { $('modal').hidden = true; modalCb = null; });
-  $('modalOk').addEventListener('click', function () { $('modal').hidden = true; var cb = modalCb; modalCb = null; if (cb) cb(); });
-  $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) { $('modal').hidden = true; modalCb = null; } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('modal').hidden) { $('modal').hidden = true; modalCb = null; } });
+  $('modalCancel').addEventListener('click', function () { var cb = modalCancelCb; closeModal(); if (cb) cb(); });
+  $('modalOk').addEventListener('click', function () { var cb = modalCb; closeModal(); if (cb) cb(); });
+  $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
 
   function copyFallback(text) {
     try {
@@ -1047,7 +1245,11 @@ function countUrls(text) {
   }
   function shareText(text) {
     if (navigator.share) {
-      navigator.share({ text: text }).catch(function () {});
+      navigator.share({ text: text }).catch(function (err) {
+        /* 사용자가 공유 화면을 닫은 경우(AbortError)만 조용히 넘어가고, 실패하면 복사로 대신한다 */
+        if (err && err.name === 'AbortError') return;
+        copyText(text);
+      });
     } else copyText(text);
   }
 
@@ -1059,6 +1261,14 @@ function countUrls(text) {
     return null;
   }
   function currentRoutine() { return findRoutine(settings.routineId) || BUILTIN_ROUTINES[0]; }
+  function statsHaveData() { var st = practice.stats; return !!(st && (st.notes + st.onsets + st.timed) > 0); }
+  /* 루틴·키·스케일이 바뀌면 지금까지의 음정·박자 측정값은 다른 기준의 값이므로 섞지 않고 새로 시작한다 */
+  function resetStatsForContext() {
+    if (!statsHaveData()) return;
+    practice.stats = freshStats();
+    updateStatsUI();
+    toast('루틴·키·스케일이 바뀌어 측정 값을 새로 시작했어요.');
+  }
   function currentPattern() {
     var r = currentRoutine();
     return r && r.pattern ? parsePattern(r.pattern) : null;
@@ -1072,7 +1282,11 @@ function countUrls(text) {
     var secs = document.querySelectorAll('.tab');
     for (var i = 0; i < secs.length; i++) secs[i].hidden = secs[i].getAttribute('data-tab') !== tab;
     var btns = document.querySelectorAll('#bottomNav button');
-    for (i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tab);
+    for (i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-tab') === tab;
+      btns[i].classList.toggle('active', on);
+      if (on) btns[i].setAttribute('aria-current', 'page'); else btns[i].removeAttribute('aria-current');
+    }
     saveState();
     if (tab === 'report') renderReports();
     if (tab === 'coach') { renderCoachStatic(); }
@@ -1105,12 +1319,14 @@ function countUrls(text) {
   function selectRoutine(id) {
     var r = findRoutine(id);
     if (!r) return;
+    var ctxChanged = (settings.routineId !== r.id) || (settings.coachRootPc !== r.keyPc) || (settings.coachScaleId !== r.scaleId);
     settings.routineId = r.id;
     settings.bpm = r.bpm;
     settings.timeSig = r.timeSig || '4/4';
     settings.patternOn = !!r.pattern;
     settings.coachRootPc = r.keyPc;
     settings.coachScaleId = r.scaleId;
+    if (ctxChanged) resetStatsForContext();
     saveState();
     renderRoutineChips();
     renderRoutineCard();
@@ -1286,7 +1502,8 @@ function countUrls(text) {
   /* ── 메트로놈 ── */
   var metro = {
     running: false, audio: null, timer: null, anchor: 0, step: 0, cfg: null,
-    queue: [], raf: null, shown: -1, lastTap: 0, tapTimes: []
+    queue: [], raf: null, shown: -1, lastTap: 0, tapTimes: [],
+    clicks: []   /* 예약한 클릭 시각·주파수 — 마이크로 새어 들어온 클릭을 연주로 세지 않기 위해 */
   };
 
   /* 메트로놈과 마이크 분석은 같은 오디오 시계(AudioContext) 하나를 씁니다.
@@ -1323,14 +1540,19 @@ function countUrls(text) {
   function scheduleStepSound(ctx, t, i, cfg) {
     if (cfg.kind === 'pattern') {
       var c = cfg.pattern[i];
-      if (c === 'O') clickSnd(ctx, t, 1040, i % 4 === 0 ? 0.5 : 0.4, 0.05);
-      else if (c === 'X') clickSnd(ctx, t, 400, 0.2, 0.03);
+      if (c === 'O') { clickSnd(ctx, t, 1040, i % 4 === 0 ? 0.5 : 0.4, 0.05); metro.clicks.push({ t: t, freq: 1040 }); }
+      else if (c === 'X') { clickSnd(ctx, t, 400, 0.2, 0.03); metro.clicks.push({ t: t, freq: 400 }); }
     } else if (cfg.sig === '6/8') {
       var acc = (i === 0 || i === 3);
-      clickSnd(ctx, t, acc ? 1280 : 880, acc ? 0.5 : 0.32, 0.05);
+      var f = acc ? 1280 : 880;
+      clickSnd(ctx, t, f, acc ? 0.5 : 0.32, 0.05);
+      metro.clicks.push({ t: t, freq: f });
     } else {
-      clickSnd(ctx, t, i === 0 ? 1280 : 880, i === 0 ? 0.5 : 0.32, 0.05);
+      var f2 = i === 0 ? 1280 : 880;
+      clickSnd(ctx, t, f2, i === 0 ? 0.5 : 0.32, 0.05);
+      metro.clicks.push({ t: t, freq: f2 });
     }
+    if (metro.clicks.length > 64) metro.clicks.shift();
   }
 
   function metroTick() {
@@ -1350,6 +1572,8 @@ function countUrls(text) {
       if (metro.queue.length > 64) metro.queue.shift();
       metro.step++;
     }
+    /* 지난 클릭 기록은 정리 */
+    while (metro.clicks.length && metro.clicks[0].t < now - 0.5) metro.clicks.shift();
   }
 
   function setHighlight(i) {
@@ -1374,6 +1598,7 @@ function countUrls(text) {
     metro.anchor = ctx.currentTime + 0.08;
     metro.step = 0;
     metro.queue = [];
+    metro.clicks = [];
     metro.shown = -1;
     metro.running = true;
     clearInterval(metro.timer);
@@ -1386,6 +1611,7 @@ function countUrls(text) {
     metro.running = false;
     clearInterval(metro.timer); metro.timer = null;
     metro.queue = [];
+    metro.clicks = [];
     metro.shown = -1;
     setHighlight(-1);
     updateMetroBtn();
@@ -1437,7 +1663,11 @@ function countUrls(text) {
     $('bpmValue').textContent = settings.bpm;
     $('bpmSlider').value = settings.bpm;
     var segBtns = $('timeSigSeg').querySelectorAll('button');
-    for (var i = 0; i < segBtns.length; i++) segBtns[i].classList.toggle('active', segBtns[i].getAttribute('data-sig') === settings.timeSig);
+    for (var i = 0; i < segBtns.length; i++) {
+      var son = segBtns[i].getAttribute('data-sig') === settings.timeSig;
+      segBtns[i].classList.toggle('active', son);
+      segBtns[i].setAttribute('aria-pressed', son ? 'true' : 'false');
+    }
     var hasPat = !!currentPattern();
     $('patternToggleRow').hidden = !hasPat;
     $('patternToggle').checked = !!settings.patternOn;
@@ -1497,21 +1727,69 @@ function countUrls(text) {
     }
   });
 
-  /* 타이밍 그리드: 메트로놈 16분 격자와의 차이(ms). 측정 불가면 null */
+  /* 박자 판정 격자 간격(초). 패턴 루틴은 16분 한 칸(그중 O 칸만 목표),
+     그 외에는 설정한 판정 단위(4분·8분·16분)를 쓴다. */
+  function gridUnitSec() {
+    if (!metro.cfg) return 0;
+    var cfg = metro.cfg;
+    if (cfg.kind === 'pattern') return cfg.stepDur;
+    var div = [1, 2, 4].indexOf(settings.timingDiv) >= 0 ? settings.timingDiv : 2;
+    if (cfg.sig === '6/8') return cfg.stepDur * 2 / div;   /* 6/8 의 한 클릭 = 8분 음표 */
+    return cfg.stepDur / div;                               /* 4/4·3/4 의 한 클릭 = 4분 음표 */
+  }
+  /* 따라 치기 보정용 기준 박(초): 4분 음표(6/8 은 8분 두 개 = 4분) */
+  function beatUnitSec() {
+    if (!metro.cfg) return 0;
+    return metro.cfg.sig === '6/8' ? metro.cfg.stepDur * 2 : metro.cfg.stepDur;
+  }
+  /* 지금 격자에서 허용하는 정확 범위(ms) */
+  function timingTolMs() {
+    if (!metro.running || !metro.cfg) return 60;
+    return timingTolerance(gridUnitSec() * 1000);
+  }
+  /* 타이밍 그리드: 목표 박(또는 패턴의 O 칸)과의 차이(ms). 측정 불가면 null */
   function nearestGridOffset(t) {
     if (!metro.running || !metro.cfg) return null;
     var cfg = metro.cfg;
     if (t < metro.anchor - 0.03) return null;
-    var u;
-    if (cfg.kind === 'pattern') u = cfg.stepDur;
-    else if (cfg.sig === '6/8') u = cfg.stepDur / 2;
-    else u = cfg.stepDur / 4;
-    var k = Math.round((t - metro.anchor) / u);
-    return (t - (metro.anchor + k * u)) * 1000;
+    if (cfg.kind === 'pattern') {
+      var step = Math.round((t - metro.anchor) / cfg.stepDur);
+      var best = null;
+      for (var d = -2; d <= 2; d++) {
+        var k = step + d;
+        if (k < 0) continue;
+        var idx = ((k % cfg.barSteps) + cfg.barSteps) % cfg.barSteps;
+        if (cfg.pattern[idx] !== 'O') continue;
+        var offP = (t - (metro.anchor + k * cfg.stepDur)) * 1000;
+        if (best === null || Math.abs(offP) < Math.abs(best)) best = offP;
+      }
+      return best;
+    }
+    var u = gridUnitSec();
+    if (!(u > 0)) return null;
+    var n = Math.round((t - metro.anchor) / u);
+    return (t - (metro.anchor + n * u)) * 1000;
   }
 
   /* ── 연습 타이머 ── */
   var timerInt = null, lastDraftSec = -1, lastGuideSec = -1;
+  var wakeLock = null, autoPaused = false;
+  function requestWakeLock() {
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request && !wakeLock) {
+        navigator.wakeLock.request('screen').then(function (wl) {
+          wakeLock = wl;
+          try { wl.addEventListener('release', function () { if (wakeLock === wl) wakeLock = null; }); } catch (e) {}
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function releaseWakeLock() {
+    try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
+  }
+  function draftPayload(el) {
+    return { elapsed: el, dateKey: todayKey(), routineId: settings.routineId, stats: cloneStats(practice.stats) };
+  }
   function timerNowSec() {
     var e = practice.elapsed;
     if (practice.running) e += (performance.now() - practice.startedAt) / 1000;
@@ -1531,12 +1809,12 @@ function countUrls(text) {
     var sec = Math.floor(e);
     if (sec !== lastDraftSec) {
       lastDraftSec = sec;
-      state.draft = { elapsed: e, dateKey: todayKey(), routineId: settings.routineId };
+      state.draft = draftPayload(e);
       saveState();
     }
     if (sec !== lastGuideSec) {
       lastGuideSec = sec;
-      renderChecks();
+      renderAutoChecks();
       renderGuide();
     }
   }
@@ -1544,6 +1822,7 @@ function countUrls(text) {
     if (practice.running) return;
     practice.running = true;
     practice.startedAt = performance.now();
+    requestWakeLock();
     clearInterval(timerInt);
     timerInt = setInterval(tickTimer, 200);
     tickTimer(); updateTimerUI(); saveState();
@@ -1553,14 +1832,26 @@ function countUrls(text) {
     practice.elapsed += (performance.now() - practice.startedAt) / 1000;
     practice.running = false;
     clearInterval(timerInt); timerInt = null;
+    releaseWakeLock();
     updateTimerUI();
-    state.draft = { elapsed: practice.elapsed, dateKey: todayKey(), routineId: settings.routineId };
+    state.draft = draftPayload(practice.elapsed);
     saveState();
   }
+  /* 앱을 벗어나면(화면 꺼짐·다른 앱) 타이머와 마이크를 멈춘다 — 켜 둔 채 잊어 시간이 부풀지 않게 */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (practice.running) { autoPaused = true; pauseTimer(); }
+      if (coach.active) endMic();
+    } else {
+      if (autoPaused) { autoPaused = false; toast('앱을 벗어나 타이머를 멈췄어요. ‘계속하기’를 누르면 이어서 쌓여요.'); }
+      updateTimerUI();
+    }
+  });
   $('timerStartBtn').addEventListener('click', function () {
     if (practice.running) pauseTimer(); else startTimer();
   });
   $('timerFinishBtn').addEventListener('click', finishPractice);
+  $('coachFinishBtn').addEventListener('click', finishPractice);
   $('timerChip').addEventListener('click', function () { switchTab('practice'); window.scrollTo(0, 0); });
 
   function finishPractice() {
@@ -1569,8 +1860,10 @@ function countUrls(text) {
       practice.running = false;
       clearInterval(timerInt); timerInt = null;
     }
+    releaseWakeLock();
     var total = Math.round(practice.elapsed);
-    if (total < 1) { toast('타이머를 먼저 시작해 주세요.'); updateTimerUI(); return; }
+    if (total < 1 && !statsHaveData()) { toast('타이머를 먼저 시작해 주세요.'); updateTimerUI(); return; }
+    if (total < 1) total = 1;
     var r = currentRoutine();
     var now = Date.now();
     var sess = {
@@ -1604,12 +1897,20 @@ function countUrls(text) {
     $('lessonText').textContent = currentRoutine().lesson || currentRoutine().desc || '오늘의 루틴에 집중해 보세요.';
     $('coachRoot').value = String(settings.coachRootPc);
     $('coachScale').value = settings.coachScaleId;
+    $('targetRow').hidden = currentRoutine().id !== 'bend';
+    $('bendTarget').value = String(settings.targetMidi);
     renderScaleCard();
     renderFretboard();
+    renderTimingDiv();
     renderChecks();
     renderGuide();
     updateStatsUI();
   }
+  $('bendTarget').addEventListener('change', function () {
+    settings.targetMidi = parseInt(this.value, 10);
+    if (isNaN(settings.targetMidi) || settings.targetMidi < 0) settings.targetMidi = -1;
+    saveState();
+  });
 
   function renderScaleCard() {
     var rpc = settings.coachRootPc, sid = settings.coachScaleId;
@@ -1627,11 +1928,13 @@ function countUrls(text) {
     if (coach.active) $('tunerKeyHint').textContent = NOTE_NAMES[rpc] + ' ' + SCALES[sid].name;
   }
   $('coachRoot').addEventListener('change', function () {
-    settings.coachRootPc = parseInt(this.value, 10) || 0;
+    var v = parseInt(this.value, 10) || 0;
+    if (v !== settings.coachRootPc) { settings.coachRootPc = v; resetStatsForContext(); }
     saveState(); renderScaleCard(); renderFretboard(); renderTracks(); renderRoutineCard(); renderChecks(); renderGuide();
   });
   $('coachScale').addEventListener('change', function () {
-    settings.coachScaleId = this.value;
+    var v = this.value;
+    if (v !== settings.coachScaleId) { settings.coachScaleId = v; resetStatsForContext(); }
     saveState(); renderScaleCard(); renderFretboard(); renderTracks(); renderRoutineCard(); renderChecks(); renderGuide();
   });
 
@@ -1666,7 +1969,7 @@ function countUrls(text) {
   var coach = {
     active: false, stream: null, actx: null, src: null, analyser: null, buf: null,
     timer: null, lrms: 0, floor: 0.01, lastOnsetAt: -1, pending: null, tickN: 0,
-    lastNote: null, lastNoteAt: 0,
+    lastNote: null, lastNoteAt: 0, calib: null,
     rec: null, recChunks: [], recUrl: null, recStartAt: 0, recTick: null
   };
 
@@ -1682,7 +1985,7 @@ function countUrls(text) {
     var errEl = $('micError'), btn = $('micGateBtn');
     errEl.hidden = true;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      errEl.textContent = '이 환경에서는 마이크를 열 수 없어요. https 주소나 앱(APK)에서 열어 주세요.';
+      errEl.textContent = '이 환경에서는 마이크를 열 수 없어요. https 주소이거나 설치한 앱에서 열어 주세요.';
       errEl.hidden = false; return;
     }
     btn.disabled = true; btn.textContent = '마이크 여는 중…';
@@ -1710,6 +2013,8 @@ function countUrls(text) {
         $('tunerKeyHint').textContent = NOTE_NAMES[settings.coachRootPc] + ' ' + SCALES[settings.coachScaleId].name;
         $('recBtn').disabled = false;
         $('recState').textContent = '대기';
+        /* 코치 탭에서 마이크만 켜고 연습해도 시간이 쌓이도록 타이머도 함께 시작한다 */
+        if (!practice.running) startTimer();
         updateStatsUI();
       })
       .catch(function (err) {
@@ -1742,7 +2047,7 @@ function countUrls(text) {
     el.className = 'badge';
     if (!note) { el.textContent = '연주를 기다리는 중'; return; }
     if (!j || j.inScale === null) { el.textContent = '자유 연주 · 음정만 표시 (' + note.name + ')'; return; }
-    if (j.landing) { el.classList.add('land'); el.textContent = '착지음 ' + note.name + ' (루트)'; return; }
+    if (j.landing) { el.classList.add('land'); el.textContent = '루트음 ' + note.name + ' (루트)'; return; }
     if (j.inScale) { el.classList.add('good'); el.textContent = '스케일 안 · ' + j.degree + '도'; return; }
     el.classList.add('bad'); el.textContent = '스케일 밖 (' + note.name + ')';
   }
@@ -1752,8 +2057,23 @@ function countUrls(text) {
       var note = freqToNote(f.freq);
       if (!note) return;
       coach.lastNote = note; coach.lastNoteAt = performance.now();
-      $('noteName').textContent = note.name + note.octave;
       $('freqText').textContent = note.freq.toFixed(1) + ' Hz';
+      /* 벤딩 루틴에서 목표 음을 골랐으면 바늘·센트·배지를 '가장 가까운 반음'이 아니라 목표 음 기준으로 보여 준다 */
+      if (settings.targetMidi >= 0 && currentRoutine().id === 'bend') {
+        var tgt = settings.targetMidi;
+        var tc = centsFromMidi(f.freq, tgt);
+        var tname = NOTE_NAMES[tgt % 12] + (Math.floor(tgt / 12) - 1);
+        $('noteName').textContent = tname;
+        $('centsText').textContent = (tc > 0 ? '+' : '') + tc + ' cents';
+        $('needle').style.left = (50 + Math.max(-50, Math.min(50, tc))) + '%';
+        var tb = $('scaleBadge');
+        tb.className = 'badge';
+        if (Math.abs(tc) <= 20) { tb.classList.add('good'); tb.textContent = '목표 ' + tname + ' 도달!'; }
+        else if (tc < 0) { tb.classList.add('bad'); tb.textContent = '목표 ' + tname + '보다 ' + Math.abs(tc) + ' cents 낮아요'; }
+        else { tb.classList.add('bad'); tb.textContent = '목표 ' + tname + '보다 ' + tc + ' cents 높아요'; }
+        return;
+      }
+      $('noteName').textContent = note.name + note.octave;
       $('centsText').textContent = (note.cents > 0 ? '+' : '') + note.cents + ' cents';
       $('needle').style.left = (50 + Math.max(-50, Math.min(50, note.cents))) + '%';
       setScaleBadge(note, judgeNote(note.midi, settings.coachRootPc, settings.coachScaleId));
@@ -1779,15 +2099,35 @@ function countUrls(text) {
   }
 
   function handleOnset(t, f) {
+    /* 스피커로 나온 메트로놈 클릭이 마이크로 새어 들어온 것은 연주(타격)로 세지 않는다 */
+    if (isClickBleed(metro.clicks, t, f ? f.freq : null)) return;
     var s = practice.stats;
     s.onsets++;
-    var off = nearestGridOffset(t);
-    if (off !== null) {
-      s.timed = (s.timed || 0) + 1;
-      var cls = classifyTiming(off, 60);
-      if (cls === 'good') s.onTime++;
-      else if (cls === 'early') s.early++;
-      else s.late++;
+    if (coach.calib) {
+      /* 8번 따라 치기: 기준 박과의 어긋남을 모아 중앙값을 지연 보정으로 저장한다 */
+      var bu = beatUnitSec();
+      if (bu > 0 && metro.running) {
+        var ck = Math.round((t - metro.anchor) / bu);
+        coach.calib.samples.push((t - (metro.anchor + ck * bu)) * 1000);
+        if (coach.calib.samples.length >= coach.calib.need) {
+          var arr = coach.calib.samples.slice().sort(function (a, b) { return a - b; });
+          var mid = Math.floor(arr.length / 2);
+          var med = arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+          settings.latencyMs = Math.max(-100, Math.min(300, Math.round(med)));
+          coach.calib = null;
+          saveState();
+          toast('지연 보정을 ' + (settings.latencyMs > 0 ? '+' : '') + settings.latencyMs + 'ms로 맞췄어요.');
+        }
+      }
+    } else {
+      var off = nearestGridOffset(t - (settings.latencyMs || 0) / 1000);
+      if (off !== null) {
+        s.timed = (s.timed || 0) + 1;
+        var cls = classifyTiming(off, timingTolMs());
+        if (cls === 'good') s.onTime++;
+        else if (cls === 'early') s.early++;
+        else s.late++;
+      }
     }
     coach.pending = null;
     if (f) attributeNote(f);
@@ -1846,14 +2186,48 @@ function countUrls(text) {
     $('stInScale').textContent = (!hasScale) ? '자유' : (s.notes ? Math.round(s.inScale / s.notes * 100) + '%' : '–');
     $('stLanding').textContent = s.landing;
     $('stTiming').textContent = timed ? Math.round(s.onTime / timed * 100) + '%' : '–';
+    var tol = metro.running ? Math.round(timingTolMs()) : 60;
     var th;
     if (!metro.running) th = timed ? '정확 ' + s.onTime + ' · 빠름 ' + s.early + ' · 늦음 ' + s.late + ' (방금 잰 박자)' : '메트로놈을 켜면 박자 정확도를 같이 봐요.';
-    else if (!timed) th = '메트로놈에 맞춰 연주하면 박자 정확도가 쌓여요.';
-    else th = '정확 ' + s.onTime + ' · 빠름 ' + s.early + ' · 늦음 ' + s.late + ' (±60ms 안이면 정확)';
+    else if (!timed) th = '메트로놈에 맞춰 연주하면 박자 정확도가 쌓여요. 이어폰으로 들으면 클릭 소리가 섞이지 않아요.';
+    else th = '정확 ' + s.onTime + ' · 빠름 ' + s.early + ' · 늦음 ' + s.late + ' (±' + tol + 'ms 안이면 정확 · 이어폰 권장)';
     $('timingHint').textContent = th;
-    renderChecks();
+    renderTimingDiv();
+    renderAutoChecks();
     renderGuide();
+    var lat = settings.latencyMs || 0;
+    if (coach.calib) $('latencyText').textContent = '지연 보정 측정 중 ' + coach.calib.samples.length + ' / ' + coach.calib.need + ' — 메트로놈 박에 맞춰 끊어서 연주하세요.';
+    else $('latencyText').textContent = lat
+      ? ('지연 보정 ' + (lat > 0 ? '+' : '') + lat + 'ms 적용 중 · 다시 재려면 ‘8번 따라 치기 보정’')
+      : '지연 보정 0ms · 블루투스 이어폰이면 ‘8번 따라 치기 보정’을 눌러 주세요.';
   }
+
+  /* 박자 판정 단위(4분·8분·16분) 버튼 */
+  function renderTimingDiv() {
+    var btns = $('timingDivSeg').querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var on = parseInt(btns[i].getAttribute('data-div'), 10) === settings.timingDiv;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  $('timingDivSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-div]');
+    if (!b) return;
+    var v = parseInt(b.getAttribute('data-div'), 10);
+    if ([1, 2, 4].indexOf(v) < 0) return;
+    settings.timingDiv = v;
+    saveState();
+    renderTimingDiv();
+    updateStatsUI();
+  });
+  $('calibBtn').addEventListener('click', function () {
+    if (!coach.active) { toast('먼저 마이크를 켜 주세요.'); return; }
+    if (!metro.running) startMetronome();
+    coach.calib = { samples: [], need: 8 };
+    updateStatsUI();
+    toast('메트로놈 박에 맞춰 8번 끊어서 연주해 주세요.');
+  });
 
   $('micGateBtn').addEventListener('click', startMic);
   $('micStopBtn').addEventListener('click', function () { endMic(); });
@@ -1957,30 +2331,47 @@ function countUrls(text) {
       items.push({ id: 'scale', label: '스케일 안 음 80% 이상', ok: s.notes >= 20 && rate >= 0.8,
         detail: s.notes ? Math.round(rate * 100) + '% (' + s.inScale + '/' + s.notes + ')' : '아직 측정 전 · 최소 20개' });
     }
-    items.push({ id: 'landing', label: '착지음(루트)에 3번 이상 머물기', ok: s.landing >= 3, detail: s.landing + '번' });
+    items.push({ id: 'landing', label: '루트음 3번 이상 치기', ok: s.landing >= 3, detail: s.landing + '번' });
     items.push({ id: 'timing', label: '박자 정확도 70% 이상', ok: (s.timed || 0) >= 8 && s.onTime / s.timed >= 0.7,
       detail: (s.timed || 0) ? Math.round(s.onTime / s.timed * 100) + '% (' + s.onTime + '/' + s.timed + ')' : '메트로놈을 켜고 연주하면 측정돼요' });
     return items;
   }
-  function renderChecks() {
-    var items = autoCheckItems();
+  function autoChecksHtml(items) {
     var html = '';
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       html += '<li><div class="check-item auto' + (it.ok ? ' ok' : '') + '"><span class="mark">' + (it.ok ? '✓' : '') + '</span><span class="lbl">' + it.label + '<em>' + it.detail + '</em></span></div></li>';
     }
-    $('autoChecks').innerHTML = html;
+    return html;
+  }
+  function updateCheckScore(items) {
+    items = items || autoCheckItems();
+    var done = 0, total = items.length + MANUAL_CHECKS.length, i;
+    for (i = 0; i < items.length; i++) if (items[i].ok) done++;
+    for (i = 0; i < MANUAL_CHECKS.length; i++) if (settings.manualChecks && settings.manualChecks[MANUAL_CHECKS[i].id]) done++;
+    $('checkScore').textContent = done + ' / ' + total;
+  }
+  /* 1초마다·타격마다 바뀌는 자동 항목만 다시 그린다.
+     '스스로 점검' 목록까지 매번 새로 그리면 누르는 순간 체크박스가 교체되어 탭이 씹힌다. */
+  function renderAutoChecks() {
+    var items = autoCheckItems();
+    $('autoChecks').innerHTML = autoChecksHtml(items);
+    updateCheckScore(items);
+  }
+  function renderManualChecks() {
     var mhtml = '';
-    for (i = 0; i < MANUAL_CHECKS.length; i++) {
+    for (var i = 0; i < MANUAL_CHECKS.length; i++) {
       var m = MANUAL_CHECKS[i];
       var on = !!(settings.manualChecks && settings.manualChecks[m.id]);
       mhtml += '<li><label class="check-item manual"><input type="checkbox" data-mid="' + m.id + '"' + (on ? ' checked' : '') + '><span class="box"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3.2" fill="none" stroke="#221405" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl">' + m.label + '</span></label></li>';
     }
     $('manualChecks').innerHTML = mhtml;
-    var done = 0, total = items.length + MANUAL_CHECKS.length;
-    for (i = 0; i < items.length; i++) if (items[i].ok) done++;
-    for (i = 0; i < MANUAL_CHECKS.length; i++) if (settings.manualChecks && settings.manualChecks[MANUAL_CHECKS[i].id]) done++;
-    $('checkScore').textContent = done + ' / ' + total;
+  }
+  function renderChecks() {
+    var items = autoCheckItems();
+    $('autoChecks').innerHTML = autoChecksHtml(items);
+    renderManualChecks();
+    updateCheckScore(items);
   }
   $('manualChecks').addEventListener('change', function (e) {
     var cb = e.target.closest('input[data-mid]');
@@ -1988,7 +2379,7 @@ function countUrls(text) {
     settings.manualChecks = settings.manualChecks || {};
     settings.manualChecks[cb.getAttribute('data-mid')] = cb.checked;
     saveState();
-    renderChecks();
+    updateCheckScore();
   });
 
   function guideForCurrent() {
@@ -2017,7 +2408,7 @@ function countUrls(text) {
     html += statCell(ev.scaleRate !== null ? Math.round(ev.scaleRate * 100) + '%' : '–', '스케일 적중');
     html += statCell(ev.timingRate !== null ? Math.round(ev.timingRate * 100) + '%' : '–', '박자 정확');
     html += statCell(st.notes || 0, '들린 음');
-    html += statCell(st.landing || 0, '착지음');
+    html += statCell(st.landing || 0, '루트음');
     html += '</div>';
     html += '<div class="r-lines">';
     html += '<div class="r-line good"><span class="tag">잘한 점</span><p>' + esc(ev.good) + '</p></div>';
@@ -2064,10 +2455,10 @@ function countUrls(text) {
       var h = d.sec > 0 ? Math.max(4, (d.sec / maxSec) * chartH) : 0;
       var y = baseY - h;
       if (h > 0) svg += '<rect x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="6" fill="' + (d.today ? '#f2a33c' : '#8a5a28') + '"/>';
-      else svg += '<rect x="' + (cx - bw / 2) + '" y="' + (baseY - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="#33271d"/>';
-      if (d.sec > 0) svg += '<text x="' + cx + '" y="' + (y - 5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + (d.today ? '#ffcf7a' : '#cbbba5') + '">' + Math.max(1, Math.round(d.sec / 60)) + '</text>';
-      svg += '<text x="' + cx + '" y="' + (baseY + 17) + '" text-anchor="middle" font-size="11" font-weight="' + (d.today ? '800' : '600') + '" fill="' + (d.today ? '#f2a33c' : '#95836d') + '">' + d.label + '</text>';
-      svg += '<text x="' + cx + '" y="' + (baseY + 31) + '" text-anchor="middle" font-size="9" fill="#7a6a58">' + d.day + '</text>';
+      else svg += '<rect x="' + (cx - bw / 2) + '" y="' + (baseY - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="#3f3125"/>';
+      if (d.sec > 0) svg += '<text x="' + cx + '" y="' + (y - 5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + (d.today ? '#ffcf7a' : '#e0d2bd') + '">' + Math.max(1, Math.round(d.sec / 60)) + '</text>';
+      svg += '<text x="' + cx + '" y="' + (baseY + 17) + '" text-anchor="middle" font-size="12" font-weight="' + (d.today ? '800' : '600') + '" fill="' + (d.today ? '#f2a33c' : '#cbbba5') + '">' + d.label + '</text>';
+      svg += '<text x="' + cx + '" y="' + (baseY + 31) + '" text-anchor="middle" font-size="11" fill="#a3907a">' + d.day + '</text>';
     }
     svg += '</svg>';
     $('weekChart').innerHTML = svg;
@@ -2173,20 +2564,60 @@ function countUrls(text) {
     renderCoachStatic();
   }
 
+  function draftTsOf(dateKey) {
+    var pp = String(dateKey).split('-');
+    var dd = new Date(parseInt(pp[0], 10), parseInt(pp[1], 10) - 1, parseInt(pp[2], 10), 12, 0, 0);
+    var tt = dd.getTime();
+    return isFinite(tt) ? tt : Date.now();
+  }
+  /* 지난 날 남은 초안을 '리포트로 저장'하거나 '버리기'로 고르게 한다 */
+  function askOldDraft(dr) {
+    askConfirm(
+      '지난 연습이 남아 있어요',
+      formatShareDate(draftTsOf(dr.dateKey)) + '에 ' + formatClock(dr.elapsed) + ' 연습하다 멈춘 기록이 아직 저장되지 않았어요. 리포트로 저장할까요?',
+      '리포트로 저장',
+      function () {
+        var ts = draftTsOf(dr.dateKey);
+        var rr = findRoutine(dr.routineId) || currentRoutine();
+        var sid = rr ? rr.scaleId : settings.coachScaleId;
+        if (!SCALES[sid]) sid = 'none';
+        var sess = {
+          id: 's' + Date.now() + 'd', ts: ts, dateKey: dr.dateKey, durSec: Math.max(1, Math.round(dr.elapsed)),
+          routineId: rr ? rr.id : '', routineName: rr ? rr.name : '자유 연습',
+          keyPc: rr ? rr.keyPc : settings.coachRootPc, keyName: NOTE_NAMES[rr ? rr.keyPc : settings.coachRootPc],
+          scaleId: sid, scaleName: SCALES[sid].name,
+          bpm: rr ? rr.bpm : settings.bpm, timeSig: rr ? (rr.timeSig || '4/4') : settings.timeSig,
+          stats: normalizeStatsObj(dr.stats), memo: ''
+        };
+        state.sessions.push(sess);
+        settings.lastReportId = sess.id;
+        state.draft = null;
+        saveState();
+        renderReports();
+        toast('지난 연습을 리포트로 저장했어요.');
+      },
+      '버리기',
+      function () { state.draft = null; saveState(); toast('지난 초안을 버렸어요.'); }
+    );
+  }
+
   function init() {
     var d = new Date();
     $('todayLabel').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEKDAYS[d.getDay()] + '요일';
     fillSelects();
 
-    /* 하던 연습 이어서 불러오기 (오늘 것만) */
+    /* 하던 연습 이어서 불러오기 (오늘 것만) — 지난 날 초안은 말없이 지우지 않고 저장/버리기를 묻는다 */
     if (state.draft && state.draft.dateKey === todayKey() && state.draft.elapsed >= 1) {
       practice.elapsed = state.draft.elapsed;
+      if (state.draft.stats) practice.stats = normalizeStatsObj(state.draft.stats);
       $('timerDisplay').textContent = formatClock(practice.elapsed);
       $('timerChipText').textContent = formatClock(practice.elapsed);
       setTimeout(function () { toast('하던 연습 ' + formatClock(practice.elapsed) + '을 이어서 불러왔어요.'); }, 350);
-    } else if (state.draft && state.draft.dateKey !== todayKey()) {
-      state.draft = null; saveState();
+    } else if (state.draft && state.draft.dateKey && state.draft.dateKey !== todayKey() && state.draft.elapsed >= 1) {
+      var oldDraft = state.draft;
+      setTimeout(function () { askOldDraft(oldDraft); }, 500);
     }
+    if (loadNote) setTimeout(function () { toast(loadNote); }, 700);
 
     if (!findRoutine(settings.routineId)) settings.routineId = BUILTIN_ROUTINES[0].id;
     if (!SCALES[settings.coachScaleId]) settings.coachScaleId = currentRoutine().scaleId;
