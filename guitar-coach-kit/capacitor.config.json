@@ -1,0 +1,16 @@
+{
+  "appId": "com.parkyunjae.guitarcoach",
+  "appName": "기타 연습 코치",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "loggingBehavior": "none",
+  "backgroundColor": "#15100c",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
