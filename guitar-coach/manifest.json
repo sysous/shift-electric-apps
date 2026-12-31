@@ -1,23 +1,50 @@
 {
   "name": "기타 연습 코치",
   "short_name": "기타 코치",
-  "description": "오늘의 연습 루틴, 검증된 유튜브 백킹트랙, 메트로놈, 실시간 음정·박자 체크, 연습 리포트 공유까지 — 기타 1:1 연습 코치. 마이크와 녹음은 기기 안에서만 다룹니다.",
+  "description": "크로메틱 동영상 강의와 패턴별 연습법, 메트로놈·드럼 반주, 마이크 실시간 음정·박자 코치, 동영상 촬영 모드, 연습 리포트까지 — 기타 연습 코치. 소리·영상은 기기 안에서만 다룹니다.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#15100c",
   "theme_color": "#15100c",
   "lang": "ko",
   "dir": "ltr",
-  "categories": ["music", "education", "productivity"],
+  "categories": [
+    "music",
+    "education",
+    "productivity"
+  ],
   "prefer_related_applications": false,
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
