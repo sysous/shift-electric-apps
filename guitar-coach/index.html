@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15100c">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="기타 1:1 연습 코치 — 오늘의 루틴, 백킹트랙, 메트로놈, 실시간 음정·박자 체크, 연습 리포트까지. 마이크·녹음은 기기 안에서만.">
+<title>기타 연습 코치</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+<style>
+:root{
+  --bg:#15100c; --surface:#221a13; --surface2:#2b2118; --line:#3b2c20; --line2:#4d3a2b;
+  --ink:#f5ecdc; --ink2:#cbbba5; --ink3:#95836d;
+  --accent:#f2a33c; --accent2:#ffbf5e; --accent-ink:#221405;
+  --good:#84d6a0; --bad:#ea8d74; --blue:#86b8e8;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.55; word-break:keep-all; -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(120% 46% at 50% -8%, rgba(242,163,60,.16), transparent 62%),
+    radial-gradient(70% 36% at 100% 100%, rgba(120,70,30,.12), transparent 60%);
+}
+#app{position:relative; z-index:1; max-width:480px; margin:0 auto; min-height:100vh; padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button{font-family:inherit; cursor:pointer}
+button:disabled{opacity:.42; cursor:default}
+input,select,textarea{font-family:inherit}
+h2,h3,p{margin:0}
+.hidden,[hidden]{display:none !important}
+.muted{color:var(--ink3)}
+.small{font-size:12.5px}
+
+/* ── header ── */
+.top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
+.brand{display:flex; align-items:center; gap:11px}
+.logo{width:40px; height:40px; border-radius:13px; display:grid; place-items:center; flex:none;
+  background:linear-gradient(150deg,#f7b455 0%,#b96e1d 100%); color:#221405; box-shadow:0 6px 16px rgba(242,163,60,.22)}
+.brand h1{font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.2}
+.brand p{font-size:12px; color:var(--ink3); font-weight:600; margin-top:1px}
+.timer-chip{display:flex; align-items:center; gap:7px; height:36px; padding:0 13px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--line); color:var(--ink2); font-size:13.5px; font-weight:700; font-variant-numeric:tabular-nums}
+.timer-chip .dot{width:7px; height:7px; border-radius:50%; background:var(--ink3); flex:none}
+.timer-chip.running{border-color:rgba(242,163,60,.55); color:var(--accent2)}
+.timer-chip.running .dot{background:var(--accent); animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+main{padding:4px 16px 8px}
+.tab{animation:fadeIn .18s ease-out}
+@keyframes fadeIn{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
+
+/* ── sections / cards ── */
+.sec-title{display:flex; align-items:center; justify-content:space-between; gap:8px;
+  font-size:12.5px; font-weight:800; letter-spacing:.05em; color:var(--ink3); margin:22px 4px 8px}
+.card{background:linear-gradient(180deg,#261c15 0%,#1f1711 100%); border:1px solid var(--line); border-radius:var(--r); padding:16px; margin-bottom:14px}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.card-head h3{font-size:15px; font-weight:800}
+.pill{display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; font-size:11.5px; font-weight:800;
+  background:var(--surface2); color:var(--ink2); border:1px solid var(--line2); white-space:nowrap}
+.pill.accent{background:rgba(242,163,60,.16); color:var(--accent2); border-color:rgba(242,163,60,.45)}
+.pill.soon{background:rgba(134,184,232,.13); color:var(--blue); border-color:rgba(134,184,232,.4)}
+.link-btn{background:none; border:none; color:var(--accent); font-size:13px; font-weight:700; padding:6px 4px}
+.divider{height:1px; background:var(--line); margin:12px 0}
+
+/* ── chips ── */
+.chips{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 8px; margin:0 -2px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none; height:38px; padding:0 15px; border-radius:999px; border:1px solid var(--line2); background:var(--surface);
+  color:var(--ink2); font-size:13.5px; font-weight:700; white-space:nowrap; transition:background .15s,color .15s}
+.chip.active{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:800}
+
+/* ── routine card ── */
+.routine-name{font-size:20px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.meta-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+.meta{display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:8px; background:var(--surface2);
+  border:1px solid var(--line); color:var(--ink2); font-size:12px; font-weight:700}
+.meta b{color:var(--accent2); margin-left:4px}
+.routine-desc{margin-top:11px; font-size:14px; color:var(--ink2); line-height:1.6}
+.steps{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:7px}
+.steps li label{display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:14px; color:var(--ink); line-height:1.45}
+.steps input{position:absolute; opacity:0; width:0; height:0}
+.steps .box{width:20px; height:20px; border-radius:7px; border:1.5px solid var(--line2); background:#1a130e; flex:none; margin-top:1px;
+  display:grid; place-items:center; transition:all .15s}
+.steps .box svg{opacity:0; transition:opacity .15s}
+.steps input:checked + .box{background:var(--accent); border-color:var(--accent)}
+.steps input:checked + .box svg{opacity:1}
+.steps input:checked ~ .lbl{color:var(--ink3); text-decoration:line-through}
+.pattern-code{margin-top:11px; display:block; padding:9px 11px; border-radius:10px; background:#17110c; border:1px solid var(--line);
+  color:var(--accent2); font-size:12.5px; font-weight:700; letter-spacing:.06em; font-family:ui-monospace,Menlo,Consolas,monospace}
+.relative-line{margin-top:10px; font-size:12.5px; color:var(--ink3)}
+.routine-foot{display:flex; justify-content:flex-end; margin-top:6px}
+
+/* ── forms ── */
+input[type=text],input[type=number],input[type=url],select,textarea{
+  width:100%; background:#18120d; border:1px solid var(--line2); border-radius:12px; color:var(--ink);
+  padding:11px 12px; font-size:16px; outline:none; -webkit-appearance:none; appearance:none;
+}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2395836d' stroke-width='1.8' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat; background-position:right 12px center; padding-right:30px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical; min-height:76px; line-height:1.55}
+.field{margin-bottom:10px}
+.field label{display:block; font-size:12px; font-weight:700; color:var(--ink3); margin-bottom:5px}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.form-card{border-color:rgba(242,163,60,.4)}
+.form-title{font-size:15px; font-weight:800; margin-bottom:10px}
+.error{font-size:12.5px; color:var(--bad); margin-top:7px}
+
+/* ── buttons ── */
+.btn{min-height:46px; padding:0 16px; border-radius:14px; border:1px solid var(--line2); background:var(--surface2);
+  color:var(--ink); font-size:15px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  transition:transform .08s, filter .15s}
+.btn:active{transform:scale(.975)}
+.btn.primary{background:linear-gradient(180deg,#f8b355 0%,#e0912a 100%); color:var(--accent-ink); border-color:#f2a33c;
+  box-shadow:0 6px 18px rgba(242,163,60,.2)}
+.btn.ghost{background:transparent}
+.btn.small{min-height:36px; padding:0 12px; font-size:13px; border-radius:11px}
+.btn.big{width:100%; min-height:52px; font-size:16px; border-radius:16px}
+.btn.danger{color:var(--bad); border-color:#5a332a}
+.btn.danger-solid{background:#7b3a2c; border-color:#a2503f; color:#ffe9e2}
+.btn-row{display:flex; gap:8px; margin-top:12px}
+.btn-row .btn{flex:1}
+.round-btn{width:46px; height:46px; border-radius:50%; border:1px solid var(--line2); background:var(--surface2); color:var(--ink);
+  font-size:22px; font-weight:600; display:grid; place-items:center; line-height:1; flex:none}
+.round-btn:active{background:var(--line)}
+
+/* ── player & tracks ── */
+.player-box{position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#0c0906; border:1px solid var(--line)}
+.player-box iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.player-empty{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  color:var(--ink3); font-size:13px; text-align:center; padding:12px}
+.player-empty svg{opacity:.55}
+.player-meta{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px; font-size:13px; color:var(--ink2); min-height:20px}
+.player-meta b{font-weight:700; color:var(--ink)}
+.player-meta a{color:var(--accent); font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap}
+.paste-row{display:flex; gap:8px; margin-top:11px}
+.paste-row input{flex:1; min-width:0; font-size:15px; padding:10px 12px}
+.paste-row .btn{flex:none}
+.track-head{display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
+.track-head span{font-size:12.5px; font-weight:700; color:var(--ink3)}
+.track-list{display:flex; flex-direction:column; gap:6px; margin-top:6px}
+.track-row{display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:9px 10px; border-radius:12px;
+  border:1px solid transparent; background:transparent; color:var(--ink)}
+.track-row:active{background:var(--surface2)}
+.track-row.playing{border-color:rgba(242,163,60,.5); background:rgba(242,163,60,.09)}
+.play-dot{width:34px; height:34px; border-radius:50%; flex:none; display:grid; place-items:center;
+  background:var(--surface2); border:1px solid var(--line2); color:var(--accent2)}
+.track-row.playing .play-dot{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.track-info{display:flex; flex-direction:column; min-width:0}
+.track-info b{font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.track-info small{font-size:11.5px; color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* ── metronome ── */
+.bpm-row{display:flex; align-items:center; justify-content:center; gap:20px; margin-top:2px}
+.bpm-display{display:flex; flex-direction:column; align-items:center; min-width:96px}
+.bpm-display span{font-size:46px; font-weight:800; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--accent2)}
+.bpm-display small{font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--ink3); margin-top:4px}
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:28px; background:transparent; margin-top:6px}
+input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:999px; background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--accent);
+  border:3px solid #2a1d12; margin-top:-8px; box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-track{height:6px; border-radius:999px; background:var(--line2)}
+input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--accent); border:3px solid #2a1d12}
+.seg-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px}
+.seg{display:flex; background:#18120d; border:1px solid var(--line); border-radius:12px; padding:3px; gap:2px}
+.seg button{border:none; background:transparent; color:var(--ink3); font-size:13px; font-weight:700; height:34px; padding:0 15px; border-radius:9px}
+.seg button.active{background:var(--surface2); color:var(--accent2); box-shadow:inset 0 0 0 1px rgba(242,163,60,.35)}
+.pattern-row{display:flex; align-items:center; gap:9px; margin-top:12px; font-size:13px; font-weight:700; color:var(--ink2)}
+.pattern-row em{font-style:normal; font-weight:600; color:var(--ink3); margin-left:4px; font-size:12px}
+.switch{position:relative; width:44px; height:26px; flex:none; display:inline-block}
+.switch input{position:absolute; opacity:0; width:0; height:0}
+.switch span{position:absolute; inset:0; border-radius:999px; background:#18120d; border:1px solid var(--line2); transition:all .15s}
+.switch span::after{content:""; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:var(--ink3); transition:all .15s}
+.switch input:checked + span{background:rgba(242,163,60,.3); border-color:var(--accent)}
+.switch input:checked + span::after{left:20px; background:var(--accent2)}
+.metro-visual{margin:16px 0 14px; min-height:64px}
+.grid16{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+.beat{display:grid; grid-template-columns:repeat(4,1fr); gap:3px; padding:3px; border-radius:10px; background:rgba(255,255,255,.025); box-shadow:inset 0 0 0 1px rgba(255,255,255,.045)}
+.cell{height:32px; border-radius:8px; display:grid; place-items:center; font-size:12px; font-weight:800; border:1px solid var(--line);
+  background:#18120d; color:var(--ink3); transition:transform .08s, background .08s, color .08s}
+.cell.o{background:rgba(242,163,60,.14); border-color:rgba(242,163,60,.4); color:var(--accent2)}
+.cell.x{background:#1a130e; color:#6f5f4e}
+.cell.on{transform:translateY(-3px); box-shadow:0 0 0 2px var(--accent2), 0 4px 10px rgba(0,0,0,.4)}
+.cell.o.on{background:var(--accent); color:var(--accent-ink)}
+.cell.x.on{background:#6a5644; color:#fff}
+.grid-legend{display:flex; gap:12px; margin-top:7px; font-size:11.5px; color:var(--ink3); font-weight:600}
+.grid-legend .beat-nums{margin-left:auto}
+.beat-dots{display:flex; justify-content:center; gap:12px}
+.beat-dot{width:40px; height:40px; border-radius:50%; border:1.5px solid var(--line2); background:#18120d; color:var(--ink3);
+  display:grid; place-items:center; font-size:13px; font-weight:800; transition:all .08s}
+.beat-dot.accent-pos{border-color:rgba(242,163,60,.5); color:var(--accent2)}
+.beat-dot.group-gap{margin-left:16px}
+.beat-dot.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); transform:scale(1.08)}
+.metro-hint{margin-top:10px; font-size:11.5px; color:var(--ink3); text-align:center}
+
+/* ── timer ── */
+.timer-display{font-size:52px; font-weight:800; text-align:center; letter-spacing:.01em; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--ink)}
+.timer-sub{text-align:center; font-size:12.5px; color:var(--ink3); margin-top:4px; min-height:19px}
+
+/* ── coach ── */
+.lesson-card{display:flex; gap:11px; align-items:flex-start; border-color:rgba(242,163,60,.3)}
+.lesson-card .ico{width:34px; height:34px; border-radius:11px; background:rgba(242,163,60,.15); color:var(--accent2); display:grid; place-items:center; flex:none; margin-top:1px}
+.lesson-card h3{font-size:12.5px; color:var(--ink3); font-weight:800; letter-spacing:.04em; margin-bottom:4px}
+.lesson-card p{font-size:14px; color:var(--ink); line-height:1.55}
+.scale-head h2{font-size:15px; font-weight:800}
+.select-row{display:grid; grid-template-columns:1fr 1.25fr; gap:8px; margin-top:11px}
+.select-row label{display:block; font-size:11.5px; font-weight:700; color:var(--ink3); margin-bottom:4px}
+.select-row select{font-size:15px; padding:9px 30px 9px 11px}
+.scale-notes{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
+.note-chip{display:flex; align-items:baseline; gap:3px; height:34px; padding:0 11px; border-radius:10px; background:var(--surface2); border:1px solid var(--line2); align-items:center}
+.note-chip b{font-size:15px; font-weight:800}
+.note-chip i{font-style:normal; font-size:11px; color:var(--ink3); font-weight:700}
+.note-chip.root{background:rgba(242,163,60,.16); border-color:rgba(242,163,60,.55)}
+.note-chip.root b{color:var(--accent2)}
+.note-chip.root i{color:var(--accent2)}
+.relative-line{margin-top:11px; font-size:12.5px; color:var(--ink3); line-height:1.5}
+details.fret-card{padding:0}
+details.fret-card summary{list-style:none; cursor:pointer; padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
+  font-size:14px; font-weight:800; color:var(--ink)}
+details.fret-card summary::-webkit-details-marker{display:none}
+details.fret-card summary::after{content:"+"; color:var(--accent); font-size:18px; font-weight:600; line-height:1}
+details.fret-card[open] summary::after{content:"–"}
+.fret-wrap{padding:0 10px 12px}
+.fret-svg{width:100%; height:auto; display:block}
+.fret-legend{display:flex; gap:14px; padding:0 8px 4px; font-size:11.5px; color:var(--ink3)}
+.fret-legend b{color:var(--accent2)}
+
+.mic-gate{text-align:center; padding:8px 2px 4px}
+.mic-gate p{font-size:13px; color:var(--ink2); line-height:1.6; margin:0 auto 12px; max-width:300px}
+.mic-badge{width:58px; height:58px; border-radius:50%; margin:2px auto 12px; display:grid; place-items:center;
+  background:rgba(242,163,60,.14); border:1px solid rgba(242,163,60,.4); color:var(--accent2)}
+.tuner-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:2px}
+.tuner-top span{font-size:12px; color:var(--ink3); font-weight:700}
+.onset-dot{width:9px; height:9px; border-radius:50%; background:var(--line2); display:inline-block}
+.onset-dot.flash{animation:onsetFlash .28s ease-out}
+@keyframes onsetFlash{0%{background:var(--accent2); transform:scale(1.5)}100%{background:var(--line2); transform:scale(1)}}
+.note-big{font-size:66px; font-weight:800; text-align:center; line-height:1.05; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin-top:4px}
+.hz-line{display:flex; justify-content:center; gap:14px; font-size:12.5px; color:var(--ink3); font-weight:600; font-variant-numeric:tabular-nums; margin-top:2px}
+.needle-wrap{display:flex; align-items:center; gap:9px; margin-top:14px}
+.n-mark{font-size:11px; color:var(--ink3); font-weight:700; width:26px; text-align:center; flex:none}
+.needle-track{position:relative; flex:1; height:10px; border-radius:999px;
+  background:linear-gradient(90deg, rgba(234,141,116,.5) 0%, #3c2e22 30%, #3c2e22 70%, rgba(132,214,160,.45) 100%)}
+.needle-track .mid{position:absolute; left:50%; top:-4px; bottom:-4px; width:2px; background:#6b5745; transform:translateX(-50%); border-radius:1px}
+.needle{position:absolute; top:-5px; left:50%; width:4px; height:20px; border-radius:2px; background:var(--accent2); transform:translateX(-50%);
+  transition:left .09s linear; box-shadow:0 0 8px rgba(255,191,94,.6)}
+.badge{display:flex; align-items:center; justify-content:center; height:36px; border-radius:11px; margin-top:13px; font-size:13.5px; font-weight:800;
+  border:1px solid var(--line2); background:var(--surface2); color:var(--ink3); transition:all .12s; text-align:center; padding:0 8px}
+.badge.good{background:rgba(132,214,160,.13); border-color:rgba(132,214,160,.45); color:var(--good)}
+.badge.bad{background:rgba(234,141,116,.11); border-color:rgba(234,141,116,.42); color:var(--bad)}
+.badge.land{background:rgba(242,163,60,.18); border-color:rgba(242,163,60,.6); color:var(--accent2)}
+.stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:14px}
+.stat-grid>div{display:flex; flex-direction:column; align-items:center; padding:9px 2px; border-radius:11px; background:#18120d; border:1px solid var(--line)}
+.stat-grid b{font-size:18px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.25}
+.stat-grid span{font-size:10.5px; color:var(--ink3); font-weight:700; margin-top:2px; white-space:nowrap}
+.timing-hint{margin-top:9px; font-size:12px; color:var(--ink3); text-align:center; min-height:18px}
+
+.rec-card audio{width:100%; margin-top:10px; height:42px}
+.check-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
+.check-item{display:flex; align-items:flex-start; gap:10px; font-size:14px; line-height:1.45}
+.check-item .mark{width:20px; height:20px; border-radius:50%; border:1.5px solid var(--line2); flex:none; margin-top:1px; display:grid; place-items:center;
+  font-size:12px; font-weight:800; color:var(--accent-ink)}
+.check-item.ok .mark{background:var(--good); border-color:var(--good)}
+.check-item .lbl{display:flex; flex-direction:column; color:var(--ink)}
+.check-item .lbl em{font-style:normal; font-size:11.5px; color:var(--ink3); font-weight:600; margin-top:1px}
+.check-item.manual{cursor:pointer; color:var(--ink2)}
+.check-item.manual input{position:absolute; opacity:0; width:0; height:0}
+.check-item.manual .box{width:20px; height:20px; border-radius:6px; border:1.5px solid var(--line2); background:#1a130e; flex:none; margin-top:1px; display:grid; place-items:center}
+.check-item.manual .box svg{opacity:0}
+.check-item.manual input:checked + .box{background:var(--accent); border-color:var(--accent)}
+.check-item.manual input:checked + .box svg{opacity:1}
+.check-item.manual input:checked ~ .lbl{color:var(--ink3); text-decoration:line-through}
+.guide-text{font-size:14.5px; color:var(--ink); line-height:1.6; margin-top:6px}
+.stage2{margin-top:13px; padding:12px; border-radius:12px; background:#18120d; border:1px dashed var(--line2)}
+.stage2 p{font-size:12.5px; color:var(--ink3); line-height:1.55; margin-top:7px}
+
+/* ── report ── */
+.empty-card{text-align:center; padding:22px 16px}
+.empty-title{font-size:15px; font-weight:800; margin-bottom:5px}
+.report-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.r-date{font-size:12.5px; color:var(--ink3); font-weight:700}
+.report-card h3{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-top:2px; line-height:1.3}
+.r-meta{font-size:12.5px; color:var(--ink2); margin-top:6px}
+.r-lines{margin-top:14px; display:flex; flex-direction:column; gap:9px}
+.r-line{display:flex; gap:9px; align-items:flex-start; font-size:13.5px; line-height:1.5}
+.r-line .tag{flex:none; height:22px; padding:0 8px; border-radius:7px; display:inline-flex; align-items:center; font-size:11px; font-weight:800; margin-top:1px}
+.r-line.good .tag{background:rgba(132,214,160,.15); color:var(--good)}
+.r-line.next .tag{background:rgba(242,163,60,.16); color:var(--accent2)}
+.r-line p{color:var(--ink2)}
+.memo-label{display:block; margin-top:14px; font-size:12px; font-weight:700; color:var(--ink3)}
+.memo-label textarea{margin-top:5px; font-size:15px}
+.share-note{margin-top:8px; text-align:center}
+.week-svg{width:100%; height:auto; display:block}
+.week-summary{margin-top:6px; text-align:center}
+.totals-card{padding:12px 12px 14px}
+.totals-card .stat-grid{margin-top:0}
+.totals-card .stat-grid b{font-size:17px}
+.history-list{display:flex; flex-direction:column; gap:8px}
+.hist-item{border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,#261c15 0%,#1f1711 100%); overflow:hidden}
+.hist-item.open{border-color:rgba(242,163,60,.45)}
+.hist-main{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; background:none; border:none; padding:12px 13px; color:var(--ink)}
+.hist-left{display:flex; flex-direction:column; min-width:0}
+.hist-left b{font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.hist-left span{font-size:11.5px; color:var(--ink3); margin-top:1px}
+.hist-right{display:flex; gap:5px; flex:none}
+.mini-stat{height:24px; padding:0 7px; border-radius:7px; background:var(--surface2); border:1px solid var(--line); font-size:11px; font-weight:800; color:var(--ink2); display:inline-flex; align-items:center; font-variant-numeric:tabular-nums}
+.hist-detail{padding:0 12px 12px; border-top:1px solid var(--line)}
+.share-preview{margin:10px 0 0; padding:11px 12px; border-radius:11px; background:#17110c; border:1px solid var(--line); color:var(--ink2);
+  font-size:12px; line-height:1.6; white-space:pre-wrap; word-break:break-word; font-family:inherit}
+.hist-detail .btn-row{margin-top:9px}
+.empty-line{padding:6px 4px}
+.data-row{margin-top:18px; display:flex; justify-content:center}
+
+/* ── bottom nav ── */
+.bottom-nav{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:480px; z-index:20;
+  display:grid; grid-template-columns:repeat(3,1fr); padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(19,14,10,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--line)}
+.bottom-nav button{background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 0 5px; color:var(--ink3);
+  font-size:11.5px; font-weight:700; border-radius:12px}
+.bottom-nav button svg{width:23px; height:23px}
+.bottom-nav button.active{color:var(--accent2)}
+
+/* ── toast / modal ── */
+.toast{position:fixed; left:50%; bottom:calc(94px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); z-index:40;
+  max-width:calc(100% - 40px); padding:11px 16px; border-radius:14px; background:#3a2b1e; color:var(--ink); border:1px solid #5b4530;
+  font-size:13.5px; font-weight:600; line-height:1.45; text-align:center; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
+  box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+.modal{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(8,5,3,.72)}
+.modal-box{width:100%; max-width:340px; background:#241b14; border:1px solid var(--line2); border-radius:20px; padding:20px 18px 16px; box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal-box h3{font-size:16px; font-weight:800; margin-bottom:6px}
+.modal-box p{font-size:13.5px; color:var(--ink2); line-height:1.55}
+.modal-box .btn-row{margin-top:16px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2.6c3.9 0 7.1 2.6 7.1 6 0 2.4-1.3 4.6-3.3 6.8-1.4 1.5-2.6 3.3-3.2 5.3-.2.7-1 .7-1.2 0-.6-2-1.8-3.8-3.2-5.3-2-2.2-3.3-4.4-3.3-6.8 0-3.4 3.2-6 7.1-6Z" fill="currentColor"/><circle cx="12" cy="8.6" r="1.9" fill="#221405" opacity=".7"/></svg>
+      </span>
+      <div>
+        <h1>기타 연습 코치</h1>
+        <p id="todayLabel"></p>
+      </div>
+    </div>
+    <button id="timerChip" class="timer-chip" type="button" aria-label="연습 타이머 보기">
+      <span class="dot"></span><span id="timerChipText">00:00</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ══════════ TAB 1 · 연습 ══════════ -->
+    <section id="tab-practice" class="tab" data-tab="practice">
+      <div class="sec-title"><span>오늘의 루틴</span><button id="btnAddRoutine" class="link-btn" type="button">＋ 직접 추가</button></div>
+      <div id="routineChips" class="chips"></div>
+      <div id="routineCard" class="card"></div>
+
+      <div id="customForm" class="card form-card" hidden>
+        <p class="form-title">나만의 루틴 추가</p>
+        <div class="field"><label for="crName">루틴 이름</label><input id="crName" type="text" maxlength="30" placeholder="예: 주일 예배 전 워밍업" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field-row">
+          <div class="field"><label for="crKey">키</label><select id="crKey"></select></div>
+          <div class="field"><label for="crScale">스케일</label><select id="crScale"></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="crBpm">BPM (40~200)</label><input id="crBpm" type="number" inputmode="numeric" min="40" max="200" value="70" autocomplete="off"></div>
+          <div class="field"><label for="crMin">목표 시간(분)</label><input id="crMin" type="number" inputmode="numeric" min="1" max="120" value="10" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="crDesc">메모 (선택)</label><textarea id="crDesc" maxlength="200" placeholder="무엇을 연습할지 한두 줄" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>
+        <p id="crError" class="error" hidden></p>
+        <div class="btn-row">
+          <button id="crCancel" class="btn ghost" type="button">취소</button>
+          <button id="crSave" class="btn primary" type="button">루틴 저장</button>
+        </div>
+      </div>
+
+      <div class="sec-title"><span>백킹트랙</span></div>
+      <div class="card">
+        <div id="playerBox" class="player-box">
+          <div class="player-empty">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.6v6.8l5.6-3.4L10 8.6Z" fill="currentColor"/></svg>
+            <span>아래에서 백킹트랙을 고르면<br>여기서 바로 재생돼요</span>
+          </div>
+        </div>
+        <div id="playerMeta" class="player-meta"></div>
+        <div class="paste-row">
+          <input id="ytInput" type="url" inputmode="url" placeholder="유튜브 링크 또는 영상 ID 붙여넣기" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="유튜브 링크 또는 영상 ID">
+          <button id="ytPlayBtn" class="btn small primary" type="button">재생</button>
+        </div>
+        <p id="ytError" class="error" hidden></p>
+        <div class="track-head">
+          <span id="trackForLabel">이 키에 맞는 트랙</span>
+          <button id="toggleAllTracks" class="link-btn" type="button">전체 보기</button>
+        </div>
+        <div id="trackList" class="track-list"></div>
+      </div>
+
+      <div class="sec-title"><span>메트로놈</span></div>
+      <div class="card">
+        <div class="bpm-row">
+          <button id="bpmMinus" class="round-btn" type="button" aria-label="BPM 내리기">−</button>
+          <div class="bpm-display"><span id="bpmValue">70</span><small>BPM</small></div>
+          <button id="bpmPlus" class="round-btn" type="button" aria-label="BPM 올리기">＋</button>
+        </div>
+        <input id="bpmSlider" type="range" min="40" max="200" step="1" value="70" aria-label="BPM 조절">
+        <div class="seg-row">
+          <div class="seg" id="timeSigSeg" role="group" aria-label="박자">
+            <button type="button" data-sig="4/4">4/4</button>
+            <button type="button" data-sig="3/4">3/4</button>
+            <button type="button" data-sig="6/8">6/8</button>
+          </div>
+          <button id="tapBtn" class="btn ghost small" type="button">탭 템포</button>
+        </div>
+        <div id="patternToggleRow" class="pattern-row" hidden>
+          <label class="switch"><input id="patternToggle" type="checkbox" aria-label="싱코페이션 패턴 강세"><span></span></label>
+          <span>싱코페이션 패턴 강세<em>O 소리 · X 뮤트</em></span>
+        </div>
+        <div id="metroVisual" class="metro-visual"></div>
+        <button id="metroBtn" class="btn primary big" type="button">메트로놈 시작</button>
+        <p id="metroHint" class="metro-hint"></p>
+      </div>
+
+      <div class="sec-title"><span>연습 타이머</span></div>
+      <div class="card">
+        <div id="timerDisplay" class="timer-display">00:00</div>
+        <p id="timerSub" class="timer-sub"></p>
+        <div class="btn-row">
+          <button id="timerStartBtn" class="btn primary" type="button">시작</button>
+          <button id="timerFinishBtn" class="btn" type="button">연습 마치기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ TAB 2 · 코치 ══════════ -->
+    <section id="tab-coach" class="tab" data-tab="coach" hidden>
+      <div class="card lesson-card" style="margin-top:6px">
+        <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16M4 12h16M4 17.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <div>
+          <h3>오늘의 레슨 포인트</h3>
+          <p id="lessonText"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>실시간 음정 · 박자</h3>
+          <span class="onset-dot" id="onsetDot" aria-hidden="true"></span>
+        </div>
+
+        <div id="micGate" class="mic-gate">
+          <span class="mic-badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <p>마이크를 켜면 지금 짚은 음의 이름과 센트 편차, 스케일 안팎, 메트로놈과의 박자 차이를 실시간으로 보여 줘요. 소리는 어디에도 저장·전송되지 않아요. 이어폰으로 들으면 백킹트랙 소리가 섞이지 않아요.</p>
+          <button id="micGateBtn" class="btn primary big" type="button">마이크 켜고 시작</button>
+          <p id="micError" class="error" hidden></p>
+        </div>
+
+        <div id="tunerBody" hidden>
+          <div class="tuner-top"><span>지금 짚은 음</span><span id="tunerKeyHint"></span></div>
+          <div id="noteName" class="note-big">–</div>
+          <div class="hz-line"><span id="freqText">— Hz</span><span id="centsText">— cents</span></div>
+          <div class="needle-wrap">
+            <span class="n-mark">-50</span>
+            <div class="needle-track"><span class="mid"></span><span id="needle" class="needle"></span></div>
+            <span class="n-mark">+50</span>
+          </div>
+          <div id="scaleBadge" class="badge">연주를 기다리는 중</div>
+          <div class="stat-grid">
+            <div><b id="stNotes">0</b><span>들린 음</span></div>
+            <div><b id="stInScale">–</b><span>스케일 안</span></div>
+            <div><b id="stLanding">0</b><span>착지음</span></div>
+            <div><b id="stTiming">–</b><span>박자 정확</span></div>
+          </div>
+          <p id="timingHint" class="timing-hint"></p>
+          <div class="btn-row">
+            <button id="micStopBtn" class="btn" type="button">마이크 끄기</button>
+            <button id="statResetBtn" class="btn ghost" type="button">측정 초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card scale-card">
+        <div class="scale-head">
+          <h2>오늘의 스케일</h2>
+        </div>
+        <div class="select-row">
+          <div><label for="coachRoot">키 (루트)</label><select id="coachRoot"></select></div>
+          <div><label for="coachScale">스케일</label><select id="coachScale"></select></div>
+        </div>
+        <div id="scaleNotes" class="scale-notes"></div>
+        <p id="scaleHint" class="relative-line"></p>
+      </div>
+
+      <details class="card fret-card">
+        <summary>이 키의 지판 지도 (0~19프렛)</summary>
+        <div class="fret-wrap"><div id="fretboard"></div></div>
+        <div class="fret-legend"><span><b>●</b> 루트(착지음)</span><span>○ 나머지 스케일 음</span></div>
+      </details>
+
+      <div class="card rec-card">
+        <div class="card-head"><h3>내 연주 녹음</h3><span id="recState" class="pill">대기</span></div>
+        <p class="muted small">녹음은 이 기기에서만 재생돼요. 앱을 닫으면 지워집니다.</p>
+        <div class="btn-row">
+          <button id="recBtn" class="btn primary" type="button" disabled>● 녹음 시작</button>
+          <button id="recClearBtn" class="btn ghost" type="button" hidden>지우기</button>
+        </div>
+        <div id="recPlayback" hidden><audio id="recAudio" controls playsinline></audio></div>
+      </div>
+
+      <div class="card check-card">
+        <div class="card-head"><h3>오늘의 체크리스트</h3><span id="checkScore" class="pill">0 / 0</span></div>
+        <ul id="autoChecks" class="check-list"></ul>
+        <div class="divider"></div>
+        <p class="muted small" style="margin-bottom:8px">스스로 점검</p>
+        <ul id="manualChecks" class="check-list"></ul>
+      </div>
+
+      <div class="card guide-card">
+        <h3 style="font-size:15px;font-weight:800">다음 단계 가이드</h3>
+        <p id="guideText" class="guide-text"></p>
+        <div class="stage2">
+          <span class="pill soon">2단계 예정</span>
+          <p>15초 연주 영상을 AI 코치가 보고 자세·손가락 위치·톤을 짚어 주는 기능은 2단계에서 준비해요. 지금은 이 화면의 음정·박자 수치로만 코칭합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ TAB 3 · 리포트 ══════════ -->
+    <section id="tab-report" class="tab" data-tab="report" hidden>
+      <div id="latestReport" style="margin-top:6px"></div>
+      <div class="sec-title"><span>최근 7일 연습 시간</span></div>
+      <div class="card">
+        <div id="weekChart"></div>
+        <p id="weekSummary" class="muted small week-summary"></p>
+      </div>
+      <div class="card totals-card"><div id="totals" class="stat-grid"></div></div>
+      <div class="sec-title"><span>지난 리포트</span></div>
+      <div id="historyList" class="history-list"></div>
+      <div class="data-row"><button id="clearSessionsBtn" class="btn ghost small danger" type="button">연습 기록 모두 지우기</button></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="주요 화면">
+    <button type="button" data-tab="practice" class="active">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8c3.8 0 6.9 2.5 6.9 5.8 0 2.3-1.3 4.4-3.2 6.6-1.4 1.5-2.6 3.3-3.2 5.2-.2.7-1 .7-1.2 0-.6-1.9-1.8-3.7-3.2-5.2-1.9-2.2-3.2-4.3-3.2-6.6 0-3.3 3.1-5.8 6.9-5.8Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="8.6" r="1.8" fill="currentColor"/></svg>
+      <span>연습</span>
+    </button>
+    <button type="button" data-tab="coach">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span>코치</span>
+    </button>
+    <button type="button" data-tab="report">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>리포트</span>
+    </button>
+  </nav>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="btn-row">
+      <button id="modalCancel" class="btn ghost" type="button">취소</button>
+      <button id="modalOk" class="btn danger-solid" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<script id="gc-core">
+/* =====================================================================
+   gc-core — 화면(DOM)과 무관한 순수 로직.
+   (음정 감지 · 스케일 판정 · 박자 판정 · 유튜브 ID 파싱 · 리포트 문구)
+   자동 테스트에서 이 블록만 따로 실행합니다.
+   ===================================================================== */
+var GC_VERSION = '1.0.0';
+var NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var WEEKDAYS = ['일','월','화','수','목','금','토'];
+
+var SCALES = {
+  majorPent: { name: '메이저 펜타토닉', intervals: [0,2,4,7,9], degrees: ['1','2','3','5','6'] },
+  minorPent: { name: '마이너 펜타토닉', intervals: [0,3,5,7,10], degrees: ['1','♭3','4','5','♭7'] },
+  blues:     { name: '블루스', intervals: [0,3,5,6,7,10], degrees: ['1','♭3','4','♭5','5','♭7'] },
+  none:      { name: '자유 (음정만)', intervals: null, degrees: [] }
+};
+var SCALE_ORDER = ['majorPent','minorPent','blues','none'];
+var TIME_SIGS = ['4/4','3/4','6/8'];
+
+var BUILTIN_ROUTINES = [
+  { id:'warm', name:'워밍업 크로마틱', topic:'기본기', keyPc:0, scaleId:'none', bpm:80, timeSig:'4/4', minutes:3,
+    desc:'1번 손가락부터 4번 손가락까지, 한 프렛씩 올라갔다 내려옵니다. 손가락만 들어 올리고 손은 붙여 둡니다.',
+    lesson:'속도보다 또렷한 소리. 손가락 하나씩 천천히, 한 줄이 끝나면 다음 줄로.',
+    steps:['1→2→3→4 프렛 순서로 한 줄씩','손목은 붙이고 손가락만 들어 올리기','소리보다 정확도 먼저'], pattern:null },
+  { id:'penta-connect', name:'펜타토닉 2·3·4번 연결', topic:'펜타토닉', keyPc:0, scaleId:'majorPent', bpm:70, timeSig:'4/4', minutes:10,
+    desc:'3번 패턴을 기본으로 2번·4번 패턴까지 이어 붙입니다. 3번줄 검지가 메이저 루트(C), 6번줄 검지가 나란한 마이너 루트(Am)입니다.',
+    lesson:'3번줄 검지(메이저 루트 C)와 6번줄 검지(나란한 마이너 루트 A)가 같은 프렛이에요. 3번 패턴에서 2번·4번으로 이어질 때 루트를 짚고 넘어가세요.',
+    steps:['3번 패턴으로 시작 — 3번줄 검지 = C','3번 → 2번 연결 (내려가기)','3번 → 4번 연결 (올라가기)','2·3·4번 한 바퀴 이어서'], pattern:null },
+  { id:'penta-3box', name:'3번 패턴 기본기', topic:'펜타토닉', keyPc:0, scaleId:'majorPent', bpm:70, timeSig:'4/4', minutes:5,
+    desc:'패턴 3 한 칸 안에서 5음을 오르내립니다. 같은 프렛에서 3번줄 검지는 C(메이저 루트), 6번줄 검지는 A(나란한 마이너 루트).',
+    lesson:'한 칸 안에서 5음만 오르내려도 충분해요. 착지음 C와 A를 번갈아 끝내 보세요.',
+    steps:['5음 상행 → 하행 천천히','두 루트(C·A)를 번갈아 착지','메트로놈에 맞춰 8분 음표로'], pattern:null },
+  { id:'penta-a', name:'A키 펜타토닉 (마이너)', topic:'펜타토닉', keyPc:9, scaleId:'minorPent', bpm:72, timeSig:'4/4', minutes:8,
+    desc:'A 마이너 펜타토닉(A·C·D·E·G). 5프렛 루트 상자에서 14프렛까지 같은 5음을 씁니다.',
+    lesson:'5프렛 상자와 14프렛 상자는 같은 5음이에요. 14프렛 A(3번줄)에서 1번줄 17프렛으로 이어지는 손 모양을 기억하세요.',
+    steps:['5프렛 상자로 몸 풀기','14프렛 A로 올라가 착지','백킹트랙에 맞춰 2마디씩 즉흥'], pattern:null },
+  { id:'vibrato-a', name:'A키 14프렛 비브라토', topic:'표현력', keyPc:9, scaleId:'minorPent', bpm:70, timeSig:'4/4', minutes:5,
+    desc:'3번줄 14프렛(A)과 1번줄 17→19프렛(A→B). 음을 오래 울리며 같은 폭·같은 속도로 흔듭니다.',
+    lesson:'비브라토는 폭보다 속도가 일정한 게 먼저예요. 17프렛 A를 19프렛 B까지 올렸다 내릴 때 손목이 아니라 손가락으로 돌려요.',
+    steps:['3번줄 14프렛 롱톤 → 비브라토','1번줄 17프렛에서 19프렛으로 올려 비브라토','폭은 반음 이내, 속도는 일정하게','느려도 좋으니 끝까지 같은 폭'], pattern:null },
+  { id:'funk-16th', name:'16비트 펑크 싱코페이션', topic:'리듬', keyPc:9, scaleId:'minorPent', bpm:72, timeSig:'4/4', minutes:8,
+    desc:'Am7 5프렛 바레를 잡고 오른손은 쉬지 않고 ↓↑↓↑. O에서만 왼손을 눌러 소리 내고 X는 힘을 빼서 뮤트합니다. BPM 70~75.',
+    lesson:'X는 힘 빼서 죽이고 O에서만 왼손을 눌러요. 오른손은 16분 왕복을 멈추지 않고, 2·4박 업스트로크는 1·2·3번줄만 톡 건드립니다.',
+    steps:['Am7 5프렛 바레 잡기','오른손은 멈추지 않고 16분 왕복','O만 또렷하게, X는 짧게 죽이기','BPM 70에서 75까지 올려 보기'],
+    pattern:'X X O X / X O X X / X X O X / X O O X' },
+  { id:'bend', name:'벤딩 정확도', topic:'표현력', keyPc:9, scaleId:'minorPent', bpm:70, timeSig:'4/4', minutes:5,
+    desc:'반음·온음 벤딩을 정확히 올렸다 내립니다. 코치 탭의 음정 바늘이 목표 음 가운데(0 cents)로 오는지 봅니다.',
+    lesson:'목표 음은 반음(1프렛)과 온음(2프렛). 튜너 바늘이 가운데 0에 오는지 보면서 올리고, 2초 버틴 뒤 천천히 내려요.',
+    steps:['3번줄 12프렛에서 반음 벤딩(13프렛 음)','같은 자리에서 온음 벤딩(14프렛 음)','올린 음을 2초 유지 → 천천히 내리기'], pattern:null },
+  { id:'worship-g', name:'워십·CCM 솔로 (G)', topic:'솔로', keyPc:7, scaleId:'majorPent', bpm:133, timeSig:'4/4', minutes:10,
+    desc:'나비워십 「우리 때문에」 솔로(12~16프렛, G 메이저). 백킹트랙을 틀고 4마디씩 끊어 반복합니다.',
+    lesson:'12~16프렛 G 메이저 펜타토닉. 백킹 133 BPM이 빠르면 120으로 낮춰 4마디씩 끊고, 녹음해서 다시 들어 보세요.',
+    steps:['백킹트랙 틀기 (빠르면 120부터)','12~16프렛에서 문장 4마디씩','녹음해서 다시 듣고 어긋난 곳만 반복','다음 문장으로 넘어가기 전에 완성도 확인'], pattern:null }
+];
+
+/* 유튜브 영상 ID는 2026-12-31 oEmbed(200 OK = 존재 + 임베드 허용)로 직접 확인한 것만 넣었습니다. */
+var TRACKS = [
+  { id:'Q6fJQZS24-E', title:'Am 펜타토닉 백킹 (기본)', channel:'Learning Guitar', keyPc:9, keyLabel:'Am / C', style:'팝·락' },
+  { id:'70xL0UzlTVw', title:'Am 펜타토닉 · 16비트 펑크', channel:'Learning Guitar', keyPc:9, keyLabel:'Am / C', style:'16비트 펑크' },
+  { id:'08wIP5Uc4mI', title:'Am 펜타토닉 · 팝 블루스/락', channel:'Learning Guitar', keyPc:9, keyLabel:'Am / C', style:'팝 블루스' },
+  { id:'W0S5v6KpEIk', title:'A 마이너 펜타토닉 잼 (설명 포함)', channel:'Marty Music', keyPc:9, keyLabel:'Am / C', style:'레슨+잼' },
+  { id:'dSA5ffftwdE', title:'A 마이너 슬로우 록 블루스', channel:'thedinodog1', keyPc:9, keyLabel:'Am / C', style:'슬로우 블루스' },
+  { id:'WgK6AFfqYsw', title:'Am 잼 트랙 · 62 BPM', channel:'The Jam Station', keyPc:9, keyLabel:'Am / C', style:'팝 록 62' },
+  { id:'eQCh0kJUGZk', title:'Am 블루스 백킹', channel:'Sam Ball', keyPc:9, keyLabel:'Am / C', style:'블루스' },
+  { id:'Z7PPj17zD6A', title:'A 마이너 펑크 그루브 · 78 BPM', channel:'Now YOU Shred', keyPc:9, keyLabel:'Am', style:'펑크 78' },
+  { id:'v07yKt2FWO0', title:'70s 멜로우 펑크 잼 (A)', channel:'Pro Jam Tracks', keyPc:9, keyLabel:'A', style:'펑크' },
+  { id:'TwoPskf0uek', title:'A 메이저 록 팝 · 70 BPM (A–E–F#m–D)', channel:'TGuitar', keyPc:9, keyLabel:'A', style:'메이저 70' },
+  { id:'_H3AgZj-xkE', title:'A 메이저 블루스 (Easy Feelin’)', channel:'Quist', keyPc:9, keyLabel:'A', style:'메이저 블루스' },
+  { id:'HSXwqgqMwSQ', title:'A 메이저 펜타토닉 블루스 · 116 BPM', channel:'Guitar Backing Tracks', keyPc:9, keyLabel:'A', style:'블루스 116' },
+  { id:'_DL5Vm3u1GE', title:'A 메이저 록 팝 (스케일·트라이어드 포함)', channel:'GuitArmy', keyPc:9, keyLabel:'A', style:'메이저 록' },
+  { id:'uNHxb8_JU98', title:'A 록큰롤 패스트 블루스', channel:'Nick Neblo', keyPc:9, keyLabel:'A', style:'록큰롤' },
+  { id:'BNVbWDIT4eo', title:'C 메이저 록 팝 · 70 BPM (C–G–Am–F)', channel:'TGuitar', keyPc:0, keyLabel:'C', style:'록 팝 70' },
+  { id:'F3mTZ3edzjc', title:'C 메이저 팝 록 · 80 BPM (C–Am–F–G)', channel:'TGuitar', keyPc:0, keyLabel:'C', style:'팝 록 80' },
+  { id:'IjpV0cfeU3s', title:'C 메이저 블루스 (Easy Feelin’)', channel:'Quist', keyPc:0, keyLabel:'C', style:'블루스 60' },
+  { id:'axTQ3Tg9io8', title:'C 슬로우 블루스 (C7–F7–G7)', channel:'Tus Clases De Guitarra', keyPc:0, keyLabel:'C', style:'슬로우 블루스' },
+  { id:'t9gjyD1nToo', title:'C 워십 (F–G–Am–C) · 73 BPM', channel:'Worship Backing Studio', keyPc:0, keyLabel:'C', style:'워십 73' },
+  { id:'jBTgzbBAn7U', title:'G 워십 (G–D–Em–C) · 70 BPM', channel:'Worship Backing Studio', keyPc:7, keyLabel:'G', style:'워십 70' },
+  { id:'wK4_V0InsjQ', title:'G 워십 (Bethel 스타일) · 63 BPM', channel:'Worship Backing Studio', keyPc:7, keyLabel:'G', style:'워십 63' },
+  { id:'xRQYnWioMyE', title:'G 메이저 컨트리 블루스 · 120 BPM', channel:'Gary Reid', keyPc:7, keyLabel:'G', style:'컨트리 120' },
+  { id:'eWRxgBOeyTM', title:'G 텍사스 블루스 록 · 132 BPM', channel:'Guitar Backing Tracks', keyPc:7, keyLabel:'G', style:'블루스 록 132' },
+  { id:'-p8SJ_-3POI', title:'G 델타 블루스 잼', channel:'Maran Guitar Jam Tracks', keyPc:7, keyLabel:'G', style:'델타 블루스' },
+  { id:'bETnZUW8jC4', title:'G 메이저 슬로우 펑크 · 70 BPM (Am–Am–G–D)', channel:'Backing tracks with Band in a Box', keyPc:7, keyLabel:'G', style:'슬로우 펑크 70' }
+];
+
+/* 지판: 1번줄(high e) → 6번줄 순서, 표준 튜닝 MIDI 번호 */
+var OPEN_MIDI = [64, 59, 55, 50, 45, 40];
+
+function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+/* Hz → 음이름·옥타브·센트 편차 (A4 = 440Hz) */
+function freqToNote(freq, a4) {
+  if (!(freq > 0)) return null;
+  var a = a4 || 440;
+  var midiFloat = 69 + 12 * Math.log2(freq / a);
+  var midi = Math.round(midiFloat);
+  var cents = Math.round(1200 * Math.log2(freq / (a * Math.pow(2, (midi - 69) / 12))));
+  if (cents > 50) cents = 50; if (cents < -50) cents = -50;
+  var pc = ((midi % 12) + 12) % 12;
+  return { freq: freq, midi: midi, midiFloat: midiFloat, cents: cents,
+    name: NOTE_NAMES[pc], pc: pc, octave: Math.floor(midi / 12) - 1 };
+}
+
+/* 자기상관(정규화) 기반 단음 피치 감지. 65~1250Hz, 기타 단음·벤딩·비브라토용. */
+function detectPitch(buf, sampleRate, opts) {
+  opts = opts || {};
+  var minFreq = opts.minFreq || 65;
+  var maxFreq = opts.maxFreq || 1250;
+  var minRms = opts.minRms != null ? opts.minRms : 0.008;
+  var minClarity = opts.minClarity != null ? opts.minClarity : 0.8;
+  var n = buf.length, i, v;
+  var mean = 0;
+  for (i = 0; i < n; i++) mean += buf[i];
+  mean /= n;
+  var energy = 0;
+  for (i = 0; i < n; i++) { v = buf[i] - mean; energy += v * v; }
+  var rms = Math.sqrt(energy / n);
+  if (!(rms >= minRms)) return null;
+  var minLag = Math.max(2, Math.floor(sampleRate / maxFreq));
+  var maxLag = Math.min(n - 4, Math.floor(sampleRate / minFreq));
+  if (maxLag <= minLag + 2) return null;
+  var corr = new Float32Array(maxLag + 2);
+  var bestLag = -1, bestCorr = 0;
+  for (var lag = minLag; lag <= maxLag; lag++) {
+    var s = 0, e1 = 0, e2 = 0, a, b;
+    var m = n - lag;
+    for (i = 0; i < m; i++) {
+      a = buf[i] - mean; b = buf[i + lag] - mean;
+      s += a * b; e1 += a * a; e2 += b * b;
+    }
+    var c = s / Math.sqrt(e1 * e2 + 1e-12);
+    corr[lag] = c;
+    if (c > bestCorr) { bestCorr = c; bestLag = lag; }
+  }
+  if (bestLag < 0 || bestCorr < minClarity) return null;
+  /* 탐색 범위 경계에서 끝난 최대값은 진짜 주기가 아니다 (범위 밖 저음/고음 거르기) */
+  if (bestLag <= minLag || bestLag >= maxLag) return null;
+  /* 배음(2배 주기)을 먼저 잡은 경우를 막기 위해, bestLag보다 앞에 있는 유사 피크를 먼저 씁니다. */
+  var chosen = bestLag;
+  for (lag = minLag + 1; lag < bestLag; lag++) {
+    if (corr[lag] > corr[lag - 1] && corr[lag] >= corr[lag + 1] && corr[lag] >= 0.9 * bestCorr) { chosen = lag; break; }
+  }
+  var y0 = corr[chosen - 1], y1 = corr[chosen], y2 = corr[chosen + 1];
+  var denom = y0 - 2 * y1 + y2;
+  var shift = Math.abs(denom) > 1e-12 ? 0.5 * (y0 - y2) / denom : 0;
+  if (shift > 1) shift = 1; if (shift < -1) shift = -1;
+  var freq = sampleRate / (chosen + shift);
+  if (!(freq >= minFreq && freq <= maxFreq)) return null;
+  return { freq: freq, clarity: bestCorr };
+}
+
+/* 스케일 음 집합 (피치 클래스 0~11). none이면 null */
+function scalePitchClasses(rootPc, scaleId) {
+  var sc = SCALES[scaleId];
+  if (!sc || !sc.intervals) return null;
+  var out = [];
+  for (var i = 0; i < sc.intervals.length; i++) out.push(((rootPc + sc.intervals[i]) % 12 + 12) % 12);
+  return out;
+}
+
+function scaleNoteNames(rootPc, scaleId) {
+  var pcs = scalePitchClasses(rootPc, scaleId);
+  if (!pcs) return [];
+  return pcs.map(function (pc) { return NOTE_NAMES[pc]; });
+}
+
+/* 한 음이 스케일 안인지·착지음(루트)인지 */
+function judgeNote(midi, rootPc, scaleId) {
+  var pc = ((Math.round(midi) % 12) + 12) % 12;
+  var root = ((rootPc % 12) + 12) % 12;
+  var pcs = scalePitchClasses(root, scaleId);
+  if (!pcs) return { inScale: null, landing: false, degree: '' };
+  var idx = pcs.indexOf(pc);
+  return { inScale: idx >= 0, landing: pc === root, degree: idx >= 0 ? SCALES[scaleId].degrees[idx] : '' };
+}
+
+/* 같은 5음을 쓰는 나란한조 (메이저 ↔ 마이너) */
+function relativeRoot(rootPc, scaleId) {
+  var r = ((rootPc % 12) + 12) % 12;
+  if (scaleId === 'majorPent') return (r + 9) % 12;
+  if (scaleId === 'minorPent' || scaleId === 'blues') return (r + 3) % 12;
+  return null;
+}
+
+function scaleHintText(rootPc, scaleId) {
+  var root = ((rootPc % 12) + 12) % 12;
+  if (scaleId === 'none') return '음정만 표시하고 스케일 판정은 하지 않아요.';
+  var rel = relativeRoot(root, scaleId);
+  if (scaleId === 'majorPent') return NOTE_NAMES[root] + ' 메이저 펜타토닉 = ' + NOTE_NAMES[rel] + ' 마이너 펜타토닉 (같은 5음) · 착지음 ' + NOTE_NAMES[root];
+  if (scaleId === 'minorPent') return NOTE_NAMES[root] + ' 마이너 펜타토닉 = ' + NOTE_NAMES[rel] + ' 메이저 펜타토닉 (같은 5음) · 착지음 ' + NOTE_NAMES[root];
+  return NOTE_NAMES[root] + ' 블루스 스케일 (펜타토닉 + ♭5) = ' + NOTE_NAMES[rel] + ' 메이저 펜타토닉에 ♭5 하나 더 · 착지음 ' + NOTE_NAMES[root];
+}
+
+function compatiblePcs(rootPc, scaleId) {
+  var r = ((rootPc % 12) + 12) % 12;
+  if (scaleId === 'majorPent') return [r, (r + 9) % 12];
+  if (scaleId === 'minorPent' || scaleId === 'blues') return [r, (r + 3) % 12];
+  return [r];
+}
+
+/* 'X X O X / X O X X ...' → 16칸 배열. 16칸이 아니면 null */
+function parsePattern(str) {
+  if (!str) return null;
+  var cells = String(str).toUpperCase().replace(/[^XO.]/g, '').split('');
+  if (cells.length !== 16) return null;
+  return cells;
+}
+
+/* 유튜브 URL 또는 11자리 ID → 영상 ID (없으면 null) */
+function parseYouTubeId(input) {
+  if (!input) return null;
+  var s = String(input).trim();
+  var m = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([A-Za-z0-9_-]{11})/);
+  if (m) return m[1];
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  return null;
+}
+
+function youtubeEmbedUrl(id, autoplay) {
+  return 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1' + (autoplay ? '&autoplay=1' : '');
+}
+
+/* 박자 판정: -tol ~ +tol 은 정확, 그보다 이르면 early / 늦으면 late */
+function classifyTiming(diffMs, tol) {
+  tol = tol || 60;
+  if (diffMs > -tol && diffMs < tol) return 'good';
+  return diffMs < 0 ? 'early' : 'late';
+}
+
+/* 날짜 키(로컬) YYYY-MM-DD */
+function localDateKey(d) {
+  var m = d.getMonth() + 1, day = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+}
+function dateKeyOf(ts) { return localDateKey(new Date(ts)); }
+
+function formatShareDate(ts) {
+  var d = new Date(ts);
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEKDAYS[d.getDay()] + ')';
+}
+
+function formatClock(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  var h = Math.floor(m / 60); m = m % 60;
+  function p(x) { return (x < 10 ? '0' : '') + x; }
+  return h > 0 ? h + ':' + p(m) + ':' + p(s) : p(m) + ':' + p(s);
+}
+
+function formatMinutes(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  if (sec < 60) return sec + '초';
+  var m = Math.round(sec / 60);
+  if (m < 60) return m + '분';
+  var h = Math.floor(m / 60), r = m % 60;
+  return r > 0 ? h + '시간 ' + r + '분' : h + '시간';
+}
+
+/* 연습 세션 하나를 평가 → 잘한 점 한 줄 + 다음 연습 추천 한 줄 */
+function evaluateSession(s) {
+  var st = s.stats || {};
+  var notes = st.notes || 0, inScale = st.inScale || 0, landing = st.landing || 0;
+  var onsets = st.onsets || 0, onTime = st.onTime || 0, timed = st.timed || 0;
+  var hasScale = !!(s.scaleId && s.scaleId !== 'none' && SCALES[s.scaleId]);
+  var scaleRate = (hasScale && notes > 0) ? inScale / notes : null;
+  var timingRate = timed > 0 ? onTime / timed : null;
+
+  var goods = [];
+  if (scaleRate !== null && scaleRate >= 0.9) goods.push('스케일 안 음을 90% 이상 정확히 짚었어요.');
+  else if (scaleRate !== null && scaleRate >= 0.75) goods.push('스케일 안 음을 안정적으로 짚었어요.');
+  if (landing >= 3) goods.push('착지음(' + s.keyName + ')에 ' + landing + '번 머물러 문장이 곡처럼 들렸어요.');
+  if (timingRate !== null && timingRate >= 0.8 && timed >= 8) goods.push('박자 정확도 ' + Math.round(timingRate * 100) + '% — 그루브가 단단해요.');
+  if ((s.durSec || 0) >= 600) goods.push('10분 이상 집중해서 앉아 있었어요.');
+  if (!goods.length) {
+    goods.push((s.durSec >= 60 ? Math.round(s.durSec / 60) + '분을' : '오늘') + ' 자리에 앉아 연습을 채웠어요. 그게 제일 중요해요.');
+  }
+  var good = goods.slice(0, 2).join(' ');
+
+  var next;
+  if (notes < 10) next = '코치 탭에서 마이크를 켜고 1분만 연주해 보면 음정·박자를 숫자로 볼 수 있어요.';
+  else if (timingRate !== null && timingRate < 0.6 && timed >= 8) next = '메트로놈 ' + s.bpm + '에 맞춰 4마디씩 끊어서 박자부터 다져 보세요.';
+  else if (scaleRate !== null && scaleRate < 0.75) next = SCALES[s.scaleId].name + ' 5음을 한 음씩 천천히 짚으며 손가락 위치를 확인해 보세요.';
+  else if (s.bpm < 100) next = '익숙해지면 BPM을 ' + (s.bpm + 5) + '로 올려 같은 루틴을 해 보세요.';
+  else next = '같은 루틴을 다른 키로 옮겨 보거나 백킹트랙에 맞춰 4마디 즉흥을 붙여 보세요.';
+
+  return { good: good, next: next, scaleRate: scaleRate, timingRate: timingRate };
+}
+
+/* 공유용 순수 텍스트 — 링크(URL) 금지 원칙: 메모에 들어온 주소도 지웁니다. */
+function reportShareText(s) {
+  var ev = evaluateSession(s);
+  var L = [];
+  L.push('🎸 기타 연습 리포트 · ' + formatShareDate(s.ts));
+  L.push('루틴 · ' + s.routineName);
+  var keyPart = s.keyName + (s.scaleId === 'none' ? '' : ' ' + SCALES[s.scaleId].name);
+  L.push('키 · ' + keyPart + ' / BPM ' + s.bpm + ' / ' + (s.timeSig || '4/4'));
+  L.push('연습 시간 · ' + formatMinutes(s.durSec));
+  L.push('');
+  var st = s.stats || {};
+  if ((st.notes || 0) > 0 || (st.timed || 0) > 0) {
+    if (ev.scaleRate !== null) L.push('스케일 적중률 ' + Math.round(ev.scaleRate * 100) + '% (' + (st.notes || 0) + '개 중 ' + (st.inScale || 0) + '개)');
+    if (ev.timingRate !== null) L.push('박자 정확도 ' + Math.round(ev.timingRate * 100) + '% (정확 ' + (st.onTime || 0) + ' · 빠름 ' + (st.early || 0) + ' · 늦음 ' + (st.late || 0) + ')');
+    L.push('착지음(' + s.keyName + ') ' + (st.landing || 0) + '번');
+  } else {
+    L.push('음정·박자 측정 없음 (코치 탭에서 마이크를 켜면 다음부터 숫자로 남아요)');
+  }
+  L.push('');
+  L.push('잘한 점 · ' + ev.good);
+  L.push('다음 연습 · ' + ev.next);
+  if (s.memo && s.memo.trim()) {
+    var memo = s.memo.replace(/https?:\/\/\S+|www\.\S+|youtu\.be\/\S+/gi, '').replace(/\s+/g, ' ').trim();
+    if (memo) { L.push(''); L.push('메모 · ' + memo); }
+  }
+  return L.join('\n');
+}
+
+/* 최근 7일(오늘 포함) 막대그래프 데이터 */
+function last7Days(sessions, now) {
+  var out = [];
+  for (var i = 6; i >= 0; i--) {
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    var dk = localDateKey(d);
+    var sec = 0;
+    for (var j = 0; j < sessions.length; j++) if (sessions[j].dateKey === dk) sec += (sessions[j].durSec || 0);
+    out.push({ dateKey: dk, label: WEEKDAYS[d.getDay()], day: d.getDate(), sec: sec, today: i === 0 });
+  }
+  return out;
+}
+
+/* 오늘(또는 어제)부터 이어지는 연속 연습 일수 */
+function streakDays(sessions, now) {
+  var set = {};
+  for (var i = 0; i < sessions.length; i++) set[sessions[i].dateKey] = 1;
+  var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var count = 0;
+  if (!set[localDateKey(d)]) d.setDate(d.getDate() - 1);
+  while (set[localDateKey(d)]) { count++; d.setDate(d.getDate() - 1); }
+  return count;
+}
+
+/* 공유 문구에 링크가 들어갔는지 검사 (테스트용) */
+function countUrls(text) {
+  var m = String(text || '').match(/https?:\/\/|www\.|youtu\.be|youtube\.com|\.com\b|\.co\.kr\b|:\/\//gi);
+  return m ? m.length : 0;
+}
+</script>
+
+<script id="gc-app">
+/* =====================================================================
+   gc-app — 화면·오디오·저장 (이 기기 안에서만 동작)
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var LS_KEY = 'guitarCoach.v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var OPEN_LABEL = ['1번줄','2번줄','3번줄','4번줄','5번줄','6번줄'];
+
+  function freshStats() { return { notes: 0, inScale: 0, landing: 0, onsets: 0, timed: 0, onTime: 0, early: 0, late: 0 }; }
+  function cloneStats(s) { return { notes: s.notes, inScale: s.inScale, landing: s.landing, onsets: s.onsets, timed: s.timed || 0, onTime: s.onTime, early: s.early, late: s.late }; }
+
+  var MANUAL_CHECKS = [
+    { id: 'posture', label: '어깨와 손목에 힘을 뺐어요' },
+    { id: 'pick', label: '피크를 가볍게 잡았어요' },
+    { id: 'foot', label: '발로 박자를 세며 쳤어요' },
+    { id: 'loop', label: '4마디씩 끊어서 반복했어요' }
+  ];
+
+  function defaultState() {
+    var r = BUILTIN_ROUTINES[1];
+    return {
+      v: 1,
+      customRoutines: [],
+      sessions: [],
+      settings: {
+        tab: 'practice',
+        routineId: r.id,
+        bpm: r.bpm,
+        timeSig: r.timeSig,
+        patternOn: false,
+        coachRootPc: r.keyPc,
+        coachScaleId: r.scaleId,
+        allTracks: false,
+        trackId: '',
+        manualChecks: {},
+        stepChecks: {},
+        lastReportId: null,
+        expandedId: null
+      },
+      draft: null
+    };
+  }
+
+  function loadState() {
+    var base = defaultState();
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return base;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return base;
+      base.customRoutines = Array.isArray(s.customRoutines) ? s.customRoutines : [];
+      base.sessions = Array.isArray(s.sessions) ? s.sessions : [];
+      if (s.settings && typeof s.settings === 'object') {
+        for (var k in base.settings) if (Object.prototype.hasOwnProperty.call(s.settings, k)) base.settings[k] = s.settings[k];
+      }
+      base.draft = s.draft || null;
+      return base;
+    } catch (e) { return base; }
+  }
+
+  var state = loadState();
+  var settings = state.settings;
+  var practice = { running: false, elapsed: 0, startedAt: 0, stats: freshStats() };
+
+  function saveState() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  var saveT = null;
+  function scheduleSave() { clearTimeout(saveT); saveT = setTimeout(saveState, 350); }
+
+  /* ── helpers ── */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function todayKey() { return localDateKey(new Date()); }
+
+  var toastT = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+
+  var modalCb = null;
+  function askConfirm(title, text, okLabel, cb) {
+    $('modalTitle').textContent = title;
+    $('modalText').textContent = text;
+    $('modalOk').textContent = okLabel || '확인';
+    modalCb = cb;
+    $('modal').hidden = false;
+  }
+  $('modalCancel').addEventListener('click', function () { $('modal').hidden = true; modalCb = null; });
+  $('modalOk').addEventListener('click', function () { $('modal').hidden = true; var cb = modalCb; modalCb = null; if (cb) cb(); });
+  $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) { $('modal').hidden = true; modalCb = null; } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('modal').hidden) { $('modal').hidden = true; modalCb = null; } });
+
+  function copyFallback(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(ok ? '리포트를 복사했어요. 카톡에 붙여 넣어 보세요.' : '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.');
+    } catch (e) { toast('복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.'); }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('리포트를 복사했어요. 카톡에 붙여 넣어 보세요.');
+      }).catch(function () { copyFallback(text); });
+    } else copyFallback(text);
+  }
+  function shareText(text) {
+    if (navigator.share) {
+      navigator.share({ text: text }).catch(function () {});
+    } else copyText(text);
+  }
+
+  /* ── 루틴 ── */
+  function allRoutines() { return BUILTIN_ROUTINES.concat(state.customRoutines); }
+  function findRoutine(id) {
+    var all = allRoutines();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+  function currentRoutine() { return findRoutine(settings.routineId) || BUILTIN_ROUTINES[0]; }
+  function currentPattern() {
+    var r = currentRoutine();
+    return r && r.pattern ? parsePattern(r.pattern) : null;
+  }
+  function patternActive() { return !!(currentPattern() && settings.patternOn && settings.timeSig === '4/4'); }
+
+  /* ── tabs ── */
+  function switchTab(tab) {
+    if (['practice', 'coach', 'report'].indexOf(tab) < 0) tab = 'practice';
+    settings.tab = tab;
+    var secs = document.querySelectorAll('.tab');
+    for (var i = 0; i < secs.length; i++) secs[i].hidden = secs[i].getAttribute('data-tab') !== tab;
+    var btns = document.querySelectorAll('#bottomNav button');
+    for (i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tab);
+    saveState();
+    if (tab === 'report') renderReports();
+    if (tab === 'coach') { renderCoachStatic(); }
+  }
+  (function () {
+    var btns = document.querySelectorAll('#bottomNav button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        switchTab(this.getAttribute('data-tab'));
+        window.scrollTo(0, 0);
+      });
+    }
+  })();
+
+  /* ═══════════════ TAB 1 · 연습 ═══════════════ */
+  function renderRoutineChips() {
+    var all = allRoutines();
+    var html = '';
+    for (var i = 0; i < all.length; i++) {
+      var r = all[i];
+      html += '<button type="button" class="chip' + (r.id === settings.routineId ? ' active' : '') + '" data-rid="' + esc(r.id) + '">' + esc(r.name) + '</button>';
+    }
+    $('routineChips').innerHTML = html;
+  }
+  $('routineChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (b) selectRoutine(b.getAttribute('data-rid'));
+  });
+
+  function selectRoutine(id) {
+    var r = findRoutine(id);
+    if (!r) return;
+    settings.routineId = r.id;
+    settings.bpm = r.bpm;
+    settings.timeSig = r.timeSig || '4/4';
+    settings.patternOn = !!r.pattern;
+    settings.coachRootPc = r.keyPc;
+    settings.coachScaleId = r.scaleId;
+    saveState();
+    renderRoutineChips();
+    renderRoutineCard();
+    renderMetro();
+    renderCoachStatic();
+    renderTracks();
+    if (metro.running) restartMetronome();
+  }
+
+  function renderRoutineCard() {
+    var r = currentRoutine();
+    var all = allRoutines();
+    var rpcs = scalePitchClasses(settings.coachRootPc, settings.coachScaleId);
+    var keyLabel = NOTE_NAMES[settings.coachRootPc] + (settings.coachScaleId === 'none' ? '' : ' ' + SCALES[settings.coachScaleId].name);
+    var stepKey = todayKey() + '|' + r.id;
+    var done = (settings.stepChecks && settings.stepChecks[stepKey]) || [];
+    var html = '';
+    html += '<p class="routine-name">' + esc(r.name) + '</p>';
+    html += '<div class="meta-row">';
+    html += '<span class="meta">' + esc(r.topic || '루틴') + '</span>';
+    html += '<span class="meta">키<b>' + esc(NOTE_NAMES[settings.coachRootPc]) + '</b></span>';
+    html += '<span class="meta">BPM<b>' + settings.bpm + '</b></span>';
+    html += '<span class="meta">목표<b>' + (r.minutes || 0) + '분</b></span>';
+    html += '</div>';
+    if (r.desc) html += '<p class="routine-desc">' + esc(r.desc) + '</p>';
+    if (r.steps && r.steps.length) {
+      html += '<ul class="steps">';
+      for (var i = 0; i < r.steps.length; i++) {
+        var on = done.indexOf(i) >= 0;
+        html += '<li><label><input type="checkbox" data-step="' + i + '"' + (on ? ' checked' : '') + '><span class="box"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3.2" fill="none" stroke="#221405" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl">' + esc(r.steps[i]) + '</span></label></li>';
+      }
+      html += '</ul>';
+    }
+    if (r.pattern) html += '<code class="pattern-code">' + esc(r.pattern) + '</code>';
+    html += '<p class="relative-line">' + esc(scaleHintText(settings.coachRootPc, settings.coachScaleId)) + '</p>';
+    if (r.custom) html += '<div class="routine-foot"><button type="button" class="link-btn" data-del-routine="' + esc(r.id) + '" style="color:var(--bad)">이 루틴 삭제</button></div>';
+    $('routineCard').innerHTML = html;
+  }
+  $('routineCard').addEventListener('change', function (e) {
+    var cb = e.target.closest('input[data-step]');
+    if (!cb) return;
+    var r = currentRoutine();
+    var stepKey = todayKey() + '|' + r.id;
+    settings.stepChecks = settings.stepChecks || {};
+    var arr = settings.stepChecks[stepKey] || [];
+    var idx = parseInt(cb.getAttribute('data-step'), 10);
+    var pos = arr.indexOf(idx);
+    if (cb.checked && pos < 0) arr.push(idx);
+    if (!cb.checked && pos >= 0) arr.splice(pos, 1);
+    settings.stepChecks[stepKey] = arr;
+    saveState();
+    renderRoutineCard();
+  });
+  $('routineCard').addEventListener('click', function (e) {
+    var d = e.target.closest('[data-del-routine]');
+    if (!d) return;
+    var id = d.getAttribute('data-del-routine');
+    var r = findRoutine(id);
+    askConfirm('루틴을 삭제할까요?', '‘' + (r ? r.name : '') + '’ 루틴이 목록에서 사라집니다. 연습 기록은 그대로 남아요.', '삭제', function () {
+      state.customRoutines = state.customRoutines.filter(function (x) { return x.id !== id; });
+      if (settings.routineId === id) selectRoutine(BUILTIN_ROUTINES[0].id);
+      else { saveState(); renderAllPractice(); }
+      toast('루틴을 삭제했어요.');
+    });
+  });
+
+  /* 직접 추가 폼 */
+  function fillSelects() {
+    var opt = '';
+    for (var i = 0; i < NOTE_NAMES.length; i++) opt += '<option value="' + i + '">' + NOTE_NAMES[i] + '</option>';
+    $('crKey').innerHTML = opt;
+    $('coachRoot').innerHTML = opt;
+    var so = '';
+    for (i = 0; i < SCALE_ORDER.length; i++) so += '<option value="' + SCALE_ORDER[i] + '">' + SCALES[SCALE_ORDER[i]].name + '</option>';
+    $('crScale').innerHTML = so;
+    $('coachScale').innerHTML = so;
+  }
+  $('btnAddRoutine').addEventListener('click', function () {
+    var f = $('customForm');
+    f.hidden = !f.hidden;
+    $('crError').hidden = true;
+    if (!f.hidden) { f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  });
+  $('crCancel').addEventListener('click', function () { $('customForm').hidden = true; });
+  $('crSave').addEventListener('click', function () {
+    var name = $('crName').value.trim();
+    var err = $('crError');
+    if (!name) { err.textContent = '루틴 이름을 넣어 주세요.'; err.hidden = false; return; }
+    var bpm = parseInt($('crBpm').value, 10);
+    if (!(bpm >= 40 && bpm <= 200)) { err.textContent = 'BPM은 40부터 200 사이로 넣어 주세요.'; err.hidden = false; return; }
+    var mins = parseInt($('crMin').value, 10);
+    if (!(mins >= 1 && mins <= 120)) { err.textContent = '목표 시간은 1분부터 120분 사이로 넣어 주세요.'; err.hidden = false; return; }
+    var r = {
+      id: 'c' + Date.now(), custom: true, name: name, topic: '내 루틴',
+      keyPc: parseInt($('crKey').value, 10) || 0, scaleId: $('crScale').value || 'none',
+      bpm: bpm, minutes: mins, timeSig: '4/4', desc: $('crDesc').value.trim(), steps: [], lesson: '', pattern: null
+    };
+    state.customRoutines.push(r);
+    $('customForm').hidden = true;
+    $('crName').value = ''; $('crDesc').value = '';
+    err.hidden = true;
+    selectRoutine(r.id);
+    toast('루틴을 추가했어요.');
+  });
+
+  /* ── 백킹트랙 플레이어 ── */
+  var currentTrack = null;
+  function playTrackById(id, title, channel) {
+    var url = youtubeEmbedUrl(id, true);
+    $('playerBox').innerHTML = '<iframe src="' + url + '" title="백킹트랙" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    currentTrack = { id: id, title: title || '백킹트랙', channel: channel || '' };
+    settings.trackId = id;
+    saveState();
+    var meta = '<span><b>' + esc(currentTrack.title) + '</b>' + (channel ? ' · ' + esc(channel) : '') + '</span>';
+    meta += '<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(id) + '" target="_blank" rel="noopener noreferrer">유튜브에서 열기</a>';
+    $('playerMeta').innerHTML = meta;
+    renderTracks();
+  }
+  function playTrack(t) { playTrackById(t.id, t.title, t.channel); }
+
+  function renderTracks() {
+    var list;
+    if (settings.allTracks) {
+      list = TRACKS.slice();
+      $('trackForLabel').textContent = '전체 트랙 (' + TRACKS.length + ')';
+      $('toggleAllTracks').textContent = '이 키만 보기';
+    } else {
+      var pcs = compatiblePcs(settings.coachRootPc, settings.coachScaleId);
+      list = TRACKS.filter(function (t) { return pcs.indexOf(t.keyPc) >= 0; });
+      list.sort(function (a, b) { return pcs.indexOf(a.keyPc) - pcs.indexOf(b.keyPc); });
+      var names = pcs.map(function (pc) { return NOTE_NAMES[pc]; }).join(' · ');
+      $('trackForLabel').textContent = '이 키에 맞는 트랙 (' + names + ')';
+      $('toggleAllTracks').textContent = '전체 보기';
+    }
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i];
+      html += '<button type="button" class="track-row' + (t.id === settings.trackId ? ' playing' : '') + '" data-tid="' + esc(t.id) + '">'
+        + '<span class="play-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.8v8.4L10.4 6 3 1.8Z" fill="currentColor"/></svg></span>'
+        + '<span class="track-info"><b>' + esc(t.title) + '</b><small>' + esc(t.channel) + ' · ' + esc(t.keyLabel) + ' · ' + esc(t.style) + '</small></span>'
+        + '</button>';
+    }
+    if (!list.length) html = '<p class="muted small" style="padding:6px 2px">이 키에 맞는 추천 트랙이 아직 없어요. ‘전체 보기’에서 골라 보거나 유튜브 링크를 직접 붙여넣어 주세요.</p>';
+    $('trackList').innerHTML = html;
+  }
+  $('trackList').addEventListener('click', function (e) {
+    var b = e.target.closest('.track-row');
+    if (!b) return;
+    var id = b.getAttribute('data-tid');
+    for (var i = 0; i < TRACKS.length; i++) if (TRACKS[i].id === id) { playTrack(TRACKS[i]); return; }
+  });
+  $('toggleAllTracks').addEventListener('click', function () {
+    settings.allTracks = !settings.allTracks;
+    saveState();
+    renderTracks();
+  });
+  function playPasted() {
+    var inp = $('ytInput');
+    var err = $('ytError');
+    var id = parseYouTubeId(inp.value);
+    if (!id) { err.textContent = '유튜브 링크나 11자리 영상 ID를 넣어 주세요. 예: https://youtu.be/영상ID'; err.hidden = false; return; }
+    err.hidden = true;
+    playTrackById(id, '직접 넣은 영상', '유튜브');
+    inp.blur();
+  }
+  $('ytPlayBtn').addEventListener('click', playPasted);
+  $('ytInput').addEventListener('keydown', function (e) {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Enter') { e.preventDefault(); playPasted(); }
+  });
+  $('ytInput').addEventListener('input', function () { $('ytError').hidden = true; });
+
+  /* ── 메트로놈 ── */
+  var metro = {
+    running: false, audio: null, timer: null, anchor: 0, step: 0, cfg: null,
+    queue: [], raf: null, shown: -1, lastTap: 0, tapTimes: []
+  };
+
+  /* 메트로놈과 마이크 분석은 같은 오디오 시계(AudioContext) 하나를 씁니다.
+     그래야 타격 시각과 메트로놈 박자 격자를 같은 시간축에서 비교할 수 있어요. */
+  var sharedCtx = null;
+  function getAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!sharedCtx) sharedCtx = new AC();
+    if (sharedCtx.state === 'suspended') { try { sharedCtx.resume(); } catch (e) {} }
+    return sharedCtx;
+  }
+
+  function metroConfig() {
+    var bpm = settings.bpm;
+    var pat = patternActive() ? currentPattern() : null;
+    if (pat) return { bpm: bpm, stepDur: 60 / bpm / 4, barSteps: 16, kind: 'pattern', pattern: pat, sig: '4/4' };
+    if (settings.timeSig === '6/8') return { bpm: bpm, stepDur: 60 / bpm, barSteps: 6, kind: 'sig', sig: '6/8' };
+    var beats = settings.timeSig === '3/4' ? 3 : 4;
+    return { bpm: bpm, stepDur: 60 / bpm, barSteps: beats, kind: 'sig', sig: settings.timeSig };
+  }
+
+  function clickSnd(ctx, time, freq, gainVal, dur) {
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, time);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(gainVal, time + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(time); osc.stop(time + dur + 0.04);
+  }
+
+  function scheduleStepSound(ctx, t, i, cfg) {
+    if (cfg.kind === 'pattern') {
+      var c = cfg.pattern[i];
+      if (c === 'O') clickSnd(ctx, t, 1040, i % 4 === 0 ? 0.5 : 0.4, 0.05);
+      else if (c === 'X') clickSnd(ctx, t, 400, 0.2, 0.03);
+    } else if (cfg.sig === '6/8') {
+      var acc = (i === 0 || i === 3);
+      clickSnd(ctx, t, acc ? 1280 : 880, acc ? 0.5 : 0.32, 0.05);
+    } else {
+      clickSnd(ctx, t, i === 0 ? 1280 : 880, i === 0 ? 0.5 : 0.32, 0.05);
+    }
+  }
+
+  function metroTick() {
+    var ctx = sharedCtx;
+    if (!ctx || !metro.running || !metro.cfg) return;
+    var now = ctx.currentTime;
+    /* 앱이 백그라운드에 있다 돌아오면 밀린 박자가 있다: 소리 없이 건너뛰고 현재 위치로 맞춘다 */
+    var cur = Math.ceil((now - metro.anchor) / metro.cfg.stepDur);
+    if (cur > metro.step) { metro.step = cur; metro.queue = []; }
+    var look = now + 0.15;
+    var guard = 0;
+    while (metro.anchor + metro.step * metro.cfg.stepDur < look && guard++ < 64) {
+      var t = metro.anchor + metro.step * metro.cfg.stepDur;
+      var i = metro.step % metro.cfg.barSteps;
+      scheduleStepSound(ctx, t, i, metro.cfg);
+      metro.queue.push({ t: t, i: i });
+      if (metro.queue.length > 64) metro.queue.shift();
+      metro.step++;
+    }
+  }
+
+  function setHighlight(i) {
+    var cells = $('metroVisual').querySelectorAll('.cell,.beat-dot');
+    for (var k = 0; k < cells.length; k++) cells[k].classList.toggle('on', parseInt(cells[k].getAttribute('data-i'), 10) === i);
+  }
+
+  function visLoop() {
+    if (!metro.running) { metro.raf = null; return; }
+    var now = sharedCtx ? sharedCtx.currentTime : 0;
+    var cur = -1;
+    while (metro.queue.length && metro.queue[0].t <= now) cur = metro.queue.shift().i;
+    if (cur >= 0 && cur !== metro.shown) { metro.shown = cur; setHighlight(cur); }
+    metro.raf = requestAnimationFrame(visLoop);
+  }
+
+  function startMetronome() {
+    var ctx = getAudio();
+    if (!ctx) { toast('이 기기에서는 소리를 낼 수 없어요.'); return; }
+    var cfg = metroConfig();
+    metro.cfg = cfg;
+    metro.anchor = ctx.currentTime + 0.08;
+    metro.step = 0;
+    metro.queue = [];
+    metro.shown = -1;
+    metro.running = true;
+    clearInterval(metro.timer);
+    metro.timer = setInterval(metroTick, 25);
+    metroTick();
+    if (!metro.raf) metro.raf = requestAnimationFrame(visLoop);
+    updateMetroBtn();
+  }
+  function stopMetronome() {
+    metro.running = false;
+    clearInterval(metro.timer); metro.timer = null;
+    metro.queue = [];
+    metro.shown = -1;
+    setHighlight(-1);
+    updateMetroBtn();
+  }
+  function restartMetronome() {
+    if (!metro.running) { renderMetroVisual(); updateMetroBtn(); return; }
+    var was = metro.running;
+    metro.running = false;
+    clearInterval(metro.timer); metro.timer = null; metro.queue = [];
+    if (was) startMetronome();
+  }
+  function updateMetroBtn() {
+    $('metroBtn').textContent = metro.running ? '메트로놈 정지' : '메트로놈 시작';
+    $('metroBtn').classList.toggle('primary', !metro.running);
+    $('metroHint').textContent = metro.running
+      ? (patternActive() ? 'O에서 소리 내고 X는 힘을 빼서 뮤트 — 16분 왕복은 멈추지 마세요.' : (settings.timeSig === '6/8' ? '6/8은 8분 음표 6번, 1·4번에 강세.' : '1번 박에 강세. 발로 박자를 세며 쳐 보세요.'))
+      : '';
+  }
+
+  function renderMetroVisual() {
+    var pat = patternActive() ? currentPattern() : null;
+    var html = '';
+    if (pat) {
+      html += '<div class="grid16">';
+      for (var b = 0; b < 4; b++) {
+        html += '<div class="beat">';
+        for (var c = 0; c < 4; c++) {
+          var i = b * 4 + c;
+          var ch = pat[i];
+          html += '<span class="cell ' + (ch === 'O' ? 'o' : ch === 'X' ? 'x' : 'r') + '" data-i="' + i + '">' + (ch === 'O' ? 'O' : ch === 'X' ? 'X' : '·') + '</span>';
+        }
+        html += '</div>';
+      }
+      html += '</div><div class="grid-legend"><span>O 소리</span><span>X 뮤트</span><span class="beat-nums">1 · 2 · 3 · 4박</span></div>';
+    } else if (settings.timeSig === '6/8') {
+      html += '<div class="beat-dots">';
+      for (i = 0; i < 6; i++) html += '<span class="beat-dot' + ((i === 0 || i === 3) ? ' accent-pos' : '') + (i === 3 ? ' group-gap' : '') + '" data-i="' + i + '">' + (i + 1) + '</span>';
+      html += '</div>';
+    } else {
+      var n = settings.timeSig === '3/4' ? 3 : 4;
+      html += '<div class="beat-dots">';
+      for (i = 0; i < n; i++) html += '<span class="beat-dot' + (i === 0 ? ' accent-pos' : '') + '" data-i="' + i + '">' + (i + 1) + '</span>';
+      html += '</div>';
+    }
+    $('metroVisual').innerHTML = html;
+  }
+
+  function renderMetro() {
+    $('bpmValue').textContent = settings.bpm;
+    $('bpmSlider').value = settings.bpm;
+    var segBtns = $('timeSigSeg').querySelectorAll('button');
+    for (var i = 0; i < segBtns.length; i++) segBtns[i].classList.toggle('active', segBtns[i].getAttribute('data-sig') === settings.timeSig);
+    var hasPat = !!currentPattern();
+    $('patternToggleRow').hidden = !hasPat;
+    $('patternToggle').checked = !!settings.patternOn;
+    $('bpmMinus').disabled = settings.bpm <= 40;
+    $('bpmPlus').disabled = settings.bpm >= 200;
+    renderMetroVisual();
+    updateMetroBtn();
+  }
+
+  function setBpm(v, restart) {
+    v = Math.max(40, Math.min(200, Math.round(v)));
+    settings.bpm = v;
+    saveState();
+    $('bpmValue').textContent = v;
+    $('bpmSlider').value = v;
+    $('bpmMinus').disabled = v <= 40;
+    $('bpmPlus').disabled = v >= 200;
+    if (restart) { if (metro.running) restartMetronome(); else renderMetroVisual(); }
+    renderRoutineCard();
+  }
+  $('bpmMinus').addEventListener('click', function () { setBpm(settings.bpm - 1, true); });
+  $('bpmPlus').addEventListener('click', function () { setBpm(settings.bpm + 1, true); });
+  $('bpmSlider').addEventListener('input', function () { setBpm(parseInt(this.value, 10), false); });
+  $('bpmSlider').addEventListener('change', function () { if (metro.running) restartMetronome(); });
+  $('timeSigSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-sig]');
+    if (!b) return;
+    var sig = b.getAttribute('data-sig');
+    settings.timeSig = sig;
+    if (sig !== '4/4' && currentPattern() && settings.patternOn) settings.patternOn = false;
+    saveState();
+    renderMetro();
+    if (metro.running) restartMetronome();
+  });
+  $('patternToggle').addEventListener('change', function () {
+    settings.patternOn = this.checked;
+    if (settings.patternOn) settings.timeSig = '4/4';
+    saveState();
+    renderMetro();
+    if (metro.running) restartMetronome();
+  });
+  $('metroBtn').addEventListener('click', function () {
+    if (metro.running) stopMetronome(); else startMetronome();
+  });
+  $('tapBtn').addEventListener('click', function () {
+    var now = performance.now();
+    if (now - metro.lastTap > 2200) metro.tapTimes = [];
+    metro.lastTap = now;
+    metro.tapTimes.push(now);
+    if (metro.tapTimes.length > 6) metro.tapTimes.shift();
+    if (metro.tapTimes.length >= 2) {
+      var sum = 0;
+      for (var i = 1; i < metro.tapTimes.length; i++) sum += metro.tapTimes[i] - metro.tapTimes[i - 1];
+      var avg = sum / (metro.tapTimes.length - 1);
+      if (avg > 100) setBpm(60000 / avg, true);
+      toast('탭 템포 ' + settings.bpm + ' BPM');
+    }
+  });
+
+  /* 타이밍 그리드: 메트로놈 16분 격자와의 차이(ms). 측정 불가면 null */
+  function nearestGridOffset(t) {
+    if (!metro.running || !metro.cfg) return null;
+    var cfg = metro.cfg;
+    if (t < metro.anchor - 0.03) return null;
+    var u;
+    if (cfg.kind === 'pattern') u = cfg.stepDur;
+    else if (cfg.sig === '6/8') u = cfg.stepDur / 2;
+    else u = cfg.stepDur / 4;
+    var k = Math.round((t - metro.anchor) / u);
+    return (t - (metro.anchor + k * u)) * 1000;
+  }
+
+  /* ── 연습 타이머 ── */
+  var timerInt = null, lastDraftSec = -1, lastGuideSec = -1;
+  function timerNowSec() {
+    var e = practice.elapsed;
+    if (practice.running) e += (performance.now() - practice.startedAt) / 1000;
+    return e;
+  }
+  function updateTimerUI() {
+    $('timerStartBtn').textContent = practice.running ? '일시정지' : (practice.elapsed >= 1 ? '계속하기' : '시작');
+    $('timerSub').textContent = practice.running
+      ? '연습 중 · 메트로놈과 백킹트랙을 같이 틀어 보세요.'
+      : (practice.elapsed >= 1 ? '일시정지됨 · 계속하기를 누르면 이어서 쌓여요.' : '시작을 누르면 오늘의 연습 시간이 쌓여요.');
+    $('timerChip').classList.toggle('running', practice.running);
+  }
+  function tickTimer() {
+    var e = timerNowSec();
+    $('timerDisplay').textContent = formatClock(e);
+    $('timerChipText').textContent = formatClock(e);
+    var sec = Math.floor(e);
+    if (sec !== lastDraftSec) {
+      lastDraftSec = sec;
+      state.draft = { elapsed: e, dateKey: todayKey(), routineId: settings.routineId };
+      saveState();
+    }
+    if (sec !== lastGuideSec) {
+      lastGuideSec = sec;
+      renderChecks();
+      renderGuide();
+    }
+  }
+  function startTimer() {
+    if (practice.running) return;
+    practice.running = true;
+    practice.startedAt = performance.now();
+    clearInterval(timerInt);
+    timerInt = setInterval(tickTimer, 200);
+    tickTimer(); updateTimerUI(); saveState();
+  }
+  function pauseTimer() {
+    if (!practice.running) return;
+    practice.elapsed += (performance.now() - practice.startedAt) / 1000;
+    practice.running = false;
+    clearInterval(timerInt); timerInt = null;
+    updateTimerUI();
+    state.draft = { elapsed: practice.elapsed, dateKey: todayKey(), routineId: settings.routineId };
+    saveState();
+  }
+  $('timerStartBtn').addEventListener('click', function () {
+    if (practice.running) pauseTimer(); else startTimer();
+  });
+  $('timerFinishBtn').addEventListener('click', finishPractice);
+  $('timerChip').addEventListener('click', function () { switchTab('practice'); window.scrollTo(0, 0); });
+
+  function finishPractice() {
+    if (practice.running) {
+      practice.elapsed += (performance.now() - practice.startedAt) / 1000;
+      practice.running = false;
+      clearInterval(timerInt); timerInt = null;
+    }
+    var total = Math.round(practice.elapsed);
+    if (total < 1) { toast('타이머를 먼저 시작해 주세요.'); updateTimerUI(); return; }
+    var r = currentRoutine();
+    var now = Date.now();
+    var sess = {
+      id: 's' + now, ts: now, dateKey: todayKey(), durSec: total,
+      routineId: r ? r.id : '', routineName: r ? r.name : '자유 연습',
+      keyPc: settings.coachRootPc, keyName: NOTE_NAMES[settings.coachRootPc],
+      scaleId: settings.coachScaleId, scaleName: SCALES[settings.coachScaleId].name,
+      bpm: settings.bpm, timeSig: settings.timeSig,
+      stats: cloneStats(practice.stats), memo: ''
+    };
+    state.sessions.push(sess);
+    settings.lastReportId = sess.id;
+    settings.expandedId = null;
+    settings.manualChecks = {};
+    state.draft = null;
+    practice = { running: false, elapsed: 0, startedAt: 0, stats: freshStats() };
+    lastDraftSec = -1; lastGuideSec = -1;
+    if (coach.active) endMic();
+    $('timerDisplay').textContent = '00:00';
+    $('timerChipText').textContent = '00:00';
+    $('timerChip').classList.remove('running');
+    saveState();
+    updateTimerUI(); updateStatsUI(); renderChecks(); renderGuide(); renderReports();
+    switchTab('report');
+    window.scrollTo(0, 0);
+    toast('리포트를 만들었어요. 잘한 점과 다음 연습을 확인해 보세요.');
+  }
+
+  /* ═══════════════ TAB 2 · 코치 ═══════════════ */
+  function renderCoachStatic() {
+    $('lessonText').textContent = currentRoutine().lesson || currentRoutine().desc || '오늘의 루틴에 집중해 보세요.';
+    $('coachRoot').value = String(settings.coachRootPc);
+    $('coachScale').value = settings.coachScaleId;
+    renderScaleCard();
+    renderFretboard();
+    renderChecks();
+    renderGuide();
+    updateStatsUI();
+  }
+
+  function renderScaleCard() {
+    var rpc = settings.coachRootPc, sid = settings.coachScaleId;
+    var pcs = scalePitchClasses(rpc, sid);
+    var html = '';
+    if (!pcs) {
+      html = '<span class="note-chip"><b>자유</b><i>스케일 판정 없음</i></span>';
+    } else {
+      for (var i = 0; i < pcs.length; i++) {
+        html += '<span class="note-chip' + (i === 0 ? ' root' : '') + '"><b>' + NOTE_NAMES[pcs[i]] + '</b><i>' + SCALES[sid].degrees[i] + '</i></span>';
+      }
+    }
+    $('scaleNotes').innerHTML = html;
+    $('scaleHint').textContent = scaleHintText(rpc, sid);
+    if (coach.active) $('tunerKeyHint').textContent = NOTE_NAMES[rpc] + ' ' + SCALES[sid].name;
+  }
+  $('coachRoot').addEventListener('change', function () {
+    settings.coachRootPc = parseInt(this.value, 10) || 0;
+    saveState(); renderScaleCard(); renderFretboard(); renderTracks(); renderRoutineCard(); renderChecks(); renderGuide();
+  });
+  $('coachScale').addEventListener('change', function () {
+    settings.coachScaleId = this.value;
+    saveState(); renderScaleCard(); renderFretboard(); renderTracks(); renderRoutineCard(); renderChecks(); renderGuide();
+  });
+
+  function renderFretboard() {
+    var rpc = ((settings.coachRootPc % 12) + 12) % 12, sid = settings.coachScaleId;
+    var pcs = scalePitchClasses(rpc, sid);
+    var W = 620, H = 196, left = 36, fr = 19, fw = 30, top = 30, gap = 26;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="fret-svg" role="img" aria-label="선택한 스케일의 지판 지도">';
+    for (var f = 0; f <= fr; f++) {
+      var x = left + f * fw;
+      s += '<line x1="' + x + '" y1="' + (top - 10) + '" x2="' + x + '" y2="' + (top + 5 * gap + 10) + '" stroke="' + (f === 0 ? '#c9b79e' : '#40301f') + '" stroke-width="' + (f === 0 ? 3 : 1) + '"/>';
+      if (f > 0) s += '<text x="' + (x - fw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#95836d">' + f + '</text>';
+    }
+    for (var st = 0; st < 6; st++) {
+      var y = top + st * gap;
+      s += '<line x1="' + left + '" y1="' + y + '" x2="' + (left + fr * fw) + '" y2="' + y + '" stroke="#6b5745" stroke-width="' + (1.7 - st * 0.12).toFixed(1) + '"/>';
+      for (f = 0; f <= fr; f++) {
+        var midi = OPEN_MIDI[st] + f;
+        var pc = ((midi % 12) + 12) % 12;
+        if (!pcs || pcs.indexOf(pc) < 0) continue;
+        var isRoot = pc === rpc;
+        var cx = f === 0 ? left - 20 : left + (f - 0.5) * fw;
+        s += '<circle cx="' + cx + '" cy="' + y + '" r="10.5" fill="' + (isRoot ? '#f2a33c' : '#2b2118') + '" stroke="' + (isRoot ? '#ffcf7a' : '#5a4634') + '" stroke-width="1"/>';
+        s += '<text x="' + cx + '" y="' + (y + 3.2) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="' + (isRoot ? '#221405' : '#e9dcc8') + '">' + NOTE_NAMES[pc] + '</text>';
+      }
+    }
+    s += '</svg>';
+    $('fretboard').innerHTML = s;
+  }
+
+  /* ── 마이크 · 피치/온셋 ── */
+  var coach = {
+    active: false, stream: null, actx: null, src: null, analyser: null, buf: null,
+    timer: null, lrms: 0, floor: 0.01, lastOnsetAt: -1, pending: null, tickN: 0,
+    lastNote: null, lastNoteAt: 0,
+    rec: null, recChunks: [], recUrl: null, recStartAt: 0, recTick: null
+  };
+
+  function micErrText(err) {
+    var n = err && err.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError') return '마이크 권한이 꺼져 있어요. 브라우저·앱 설정에서 마이크를 허용해 주세요.';
+    if (n === 'NotFoundError' || n === 'OverconstrainedError') return '마이크를 찾지 못했어요. 기기나 USB 오디오(MK-300 등) 연결을 확인해 주세요.';
+    if (n === 'NotReadableError') return '다른 앱이 마이크를 쓰고 있어요. 그 앱을 닫고 다시 시도해 주세요.';
+    return '마이크를 열지 못했어요. (' + (n || 'error') + ')';
+  }
+
+  function startMic() {
+    var errEl = $('micError'), btn = $('micGateBtn');
+    errEl.hidden = true;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      errEl.textContent = '이 환경에서는 마이크를 열 수 없어요. https 주소나 앱(APK)에서 열어 주세요.';
+      errEl.hidden = false; return;
+    }
+    btn.disabled = true; btn.textContent = '마이크 여는 중…';
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+      .then(function (stream) {
+        coach.stream = stream;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) throw new Error('no-audiocontext');
+        coach.actx = getAudio();
+        coach.src = coach.actx.createMediaStreamSource(stream);
+        coach.analyser = coach.actx.createAnalyser();
+        coach.analyser.fftSize = 2048;
+        coach.analyser.smoothingTimeConstant = 0;
+        coach.buf = new Float32Array(coach.analyser.fftSize);
+        coach.src.connect(coach.analyser);
+        coach.active = true;
+        coach.lrms = 0; coach.floor = 0.008; coach.lastOnsetAt = -1; coach.pending = null; coach.tickN = 0;
+        coach.lastNote = null; coach.lastNoteAt = 0;
+        if (coach.actx.state === 'suspended') { try { coach.actx.resume(); } catch (e) {} }
+        clearInterval(coach.timer);
+        coach.timer = setInterval(coachTick, 30);
+        btn.disabled = false; btn.textContent = '마이크 켜고 시작';
+        $('micGate').hidden = true;
+        $('tunerBody').hidden = false;
+        $('tunerKeyHint').textContent = NOTE_NAMES[settings.coachRootPc] + ' ' + SCALES[settings.coachScaleId].name;
+        $('recBtn').disabled = false;
+        $('recState').textContent = '대기';
+        updateStatsUI();
+      })
+      .catch(function (err) {
+        btn.disabled = false; btn.textContent = '마이크 켜고 시작';
+        if (!coach.active && coach.stream) { try { coach.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} coach.stream = null; }
+        errEl.textContent = micErrText(err);
+        errEl.hidden = false;
+      });
+  }
+
+  function endMic() {
+    if (coach.rec && coach.rec.state !== 'inactive') { try { coach.rec.stop(); } catch (e) {} }
+    clearInterval(coach.timer); coach.timer = null;
+    if (coach.src) { try { coach.src.disconnect(); } catch (e) {} }
+    if (coach.stream) { try { coach.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
+    /* 공유 AudioContext는 메트로놈이 계속 쓸 수 있으므로 닫지 않습니다. */
+    coach.active = false; coach.stream = null; coach.actx = null; coach.src = null; coach.analyser = null; coach.buf = null; coach.pending = null;
+    $('micGate').hidden = false;
+    $('tunerBody').hidden = true;
+    $('recBtn').disabled = true;
+    $('noteName').textContent = '–';
+    $('freqText').textContent = '— Hz';
+    $('centsText').textContent = '— cents';
+    $('needle').style.left = '50%';
+    setScaleBadge(null);
+  }
+
+  function setScaleBadge(note, j) {
+    var el = $('scaleBadge');
+    el.className = 'badge';
+    if (!note) { el.textContent = '연주를 기다리는 중'; return; }
+    if (!j || j.inScale === null) { el.textContent = '자유 연주 · 음정만 표시 (' + note.name + ')'; return; }
+    if (j.landing) { el.classList.add('land'); el.textContent = '착지음 ' + note.name + ' (루트)'; return; }
+    if (j.inScale) { el.classList.add('good'); el.textContent = '스케일 안 · ' + j.degree + '도'; return; }
+    el.classList.add('bad'); el.textContent = '스케일 밖 (' + note.name + ')';
+  }
+
+  function updateTuner(f) {
+    if (f) {
+      var note = freqToNote(f.freq);
+      if (!note) return;
+      coach.lastNote = note; coach.lastNoteAt = performance.now();
+      $('noteName').textContent = note.name + note.octave;
+      $('freqText').textContent = note.freq.toFixed(1) + ' Hz';
+      $('centsText').textContent = (note.cents > 0 ? '+' : '') + note.cents + ' cents';
+      $('needle').style.left = (50 + Math.max(-50, Math.min(50, note.cents))) + '%';
+      setScaleBadge(note, judgeNote(note.midi, settings.coachRootPc, settings.coachScaleId));
+    } else if (performance.now() - coach.lastNoteAt > 1400) {
+      if ($('noteName').textContent !== '–') {
+        $('noteName').textContent = '–';
+        $('freqText').textContent = '— Hz';
+        $('centsText').textContent = '— cents';
+        $('needle').style.left = '50%';
+        setScaleBadge(null);
+      }
+    }
+  }
+
+  var onsetFlashT = null;
+  function pulseOnset() {
+    var d = $('onsetDot');
+    d.classList.remove('flash');
+    void d.offsetWidth;
+    d.classList.add('flash');
+    clearTimeout(onsetFlashT);
+    onsetFlashT = setTimeout(function () { d.classList.remove('flash'); }, 300);
+  }
+
+  function handleOnset(t, f) {
+    var s = practice.stats;
+    s.onsets++;
+    var off = nearestGridOffset(t);
+    if (off !== null) {
+      s.timed = (s.timed || 0) + 1;
+      var cls = classifyTiming(off, 60);
+      if (cls === 'good') s.onTime++;
+      else if (cls === 'early') s.early++;
+      else s.late++;
+    }
+    coach.pending = null;
+    if (f) attributeNote(f);
+    else coach.pending = { at: t + 0.06 };
+    pulseOnset();
+    updateStatsUI();
+  }
+
+  function attributeNote(f) {
+    if (!f) return;
+    var note = freqToNote(f.freq);
+    if (!note) return;
+    var j = judgeNote(note.midi, settings.coachRootPc, settings.coachScaleId);
+    var s = practice.stats;
+    s.notes++;
+    if (j.inScale === true) s.inScale++;
+    if (j.landing) s.landing++;
+    updateStatsUI();
+  }
+
+  function coachTick() {
+    if (!coach.active || !coach.analyser) return;
+    var buf = coach.buf;
+    coach.analyser.getFloatTimeDomainData(buf);
+    var n = buf.length, sum = 0, i;
+    for (i = 0; i < n; i++) sum += buf[i] * buf[i];
+    var rms = Math.sqrt(sum / n);
+    var now = coach.actx.currentTime;
+    if (rms < 0.02) coach.floor = coach.floor * 0.97 + rms * 0.03;
+    var thr = Math.max(0.018, coach.floor * 3.5);
+    if (rms > thr && rms > coach.lrms * 1.5 && (coach.lastOnsetAt < 0 || now - coach.lastOnsetAt > 0.085)) {
+      coach.lastOnsetAt = now;
+      /* 타격 순간의 버퍼로 바로 음을 판정한다 (짧은 음도 놓치지 않고, 지연도 줄어든다) */
+      var onsetF = detectPitch(buf, coach.actx.sampleRate, { minFreq: 65, maxFreq: 1250, minRms: 0.01 });
+      handleOnset(now - 0.012, onsetF);
+    }
+    coach.lrms = rms;
+    coach.tickN++;
+    if (coach.tickN % 3 === 0) {
+      var f = detectPitch(buf, coach.actx.sampleRate, { minFreq: 65, maxFreq: 1250, minRms: 0.01 });
+      updateTuner(f);
+      if (coach.pending && now >= coach.pending.at) {
+        var p = coach.pending;
+        if (f) { coach.pending = null; if (now - p.at < 0.45) attributeNote(f); }
+        else if (now - p.at > 0.22) coach.pending = null;
+      }
+    }
+    if (coach.pending && now - coach.pending.at > 0.45) coach.pending = null;
+  }
+
+  function updateStatsUI() {
+    var s = practice.stats;
+    var hasScale = settings.coachScaleId !== 'none';
+    var timed = s.timed || 0;
+    $('stNotes').textContent = s.notes;
+    $('stInScale').textContent = (!hasScale) ? '자유' : (s.notes ? Math.round(s.inScale / s.notes * 100) + '%' : '–');
+    $('stLanding').textContent = s.landing;
+    $('stTiming').textContent = timed ? Math.round(s.onTime / timed * 100) + '%' : '–';
+    var th;
+    if (!metro.running) th = timed ? '정확 ' + s.onTime + ' · 빠름 ' + s.early + ' · 늦음 ' + s.late + ' (방금 잰 박자)' : '메트로놈을 켜면 박자 정확도를 같이 봐요.';
+    else if (!timed) th = '메트로놈에 맞춰 연주하면 박자 정확도가 쌓여요.';
+    else th = '정확 ' + s.onTime + ' · 빠름 ' + s.early + ' · 늦음 ' + s.late + ' (±60ms 안이면 정확)';
+    $('timingHint').textContent = th;
+    renderChecks();
+    renderGuide();
+  }
+
+  $('micGateBtn').addEventListener('click', startMic);
+  $('micStopBtn').addEventListener('click', function () { endMic(); });
+  $('statResetBtn').addEventListener('click', function () {
+    practice.stats = freshStats();
+    updateStatsUI();
+    toast('측정 값을 초기화했어요.');
+  });
+
+  /* ── 녹음 (기기 메모리에서만) ── */
+  function pickRecMime() {
+    if (!window.MediaRecorder) return null;
+    var list = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    for (var i = 0; i < list.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+    }
+    return '';
+  }
+  function updateRecUI() {
+    var recording = !!(coach.rec && coach.rec.state === 'recording');
+    $('recBtn').textContent = recording ? '■ 녹음 중지' : (coach.recUrl ? '● 다시 녹음' : '● 녹음 시작');
+    $('recBtn').classList.toggle('primary', !recording);
+    if (!recording && coach.rec && coach.rec.state === 'inactive' && !coach.recUrl) {
+      $('recState').textContent = coach.active ? '대기' : (coach.recUrl ? '녹음 완료' : '대기');
+    }
+  }
+  function stopRecTimer() { clearInterval(coach.recTick); coach.recTick = null; }
+  function startRec() {
+    if (!coach.active || !coach.stream) { toast('먼저 마이크를 켜 주세요.'); return; }
+    if (!window.MediaRecorder) { toast('이 기기에서는 녹음을 지원하지 않아요.'); return; }
+    if (coach.recUrl) {
+      try { URL.revokeObjectURL(coach.recUrl); } catch (e) {}
+      coach.recUrl = null;
+      $('recPlayback').hidden = true;
+      $('recClearBtn').hidden = true;
+      $('recAudio').removeAttribute('src');
+    }
+    var mime = pickRecMime();
+    try {
+      coach.rec = mime ? new MediaRecorder(coach.stream, { mimeType: mime }) : new MediaRecorder(coach.stream);
+    } catch (e) {
+      try { coach.rec = new MediaRecorder(coach.stream); } catch (e2) { toast('녹음을 시작하지 못했어요.'); return; }
+    }
+    coach.recChunks = [];
+    coach.rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) coach.recChunks.push(ev.data); };
+    coach.rec.onstop = finishRec;
+    try { coach.rec.start(); } catch (e) { toast('녹음을 시작하지 못했어요.'); return; }
+    coach.recStartAt = performance.now();
+    $('recState').textContent = '녹음 중 00:00';
+    $('recState').classList.add('accent');
+    stopRecTimer();
+    coach.recTick = setInterval(function () {
+      if (!coach.rec || coach.rec.state !== 'recording') return;
+      $('recState').textContent = '녹음 중 ' + formatClock((performance.now() - coach.recStartAt) / 1000);
+      if (performance.now() - coach.recStartAt > 180000) { try { coach.rec.stop(); } catch (e) {} }
+    }, 250);
+    updateRecUI();
+  }
+  function finishRec() {
+    stopRecTimer();
+    $('recState').classList.remove('accent');
+    if (!coach.recChunks || !coach.recChunks.length) {
+      $('recState').textContent = coach.recUrl ? '녹음 완료' : '대기';
+      updateRecUI();
+      return;
+    }
+    var type = (coach.rec && coach.rec.mimeType) || 'audio/webm';
+    var blob = new Blob(coach.recChunks, { type: type });
+    coach.recChunks = [];
+    if (coach.recUrl) { try { URL.revokeObjectURL(coach.recUrl); } catch (e) {} }
+    coach.recUrl = URL.createObjectURL(blob);
+    $('recAudio').src = coach.recUrl;
+    $('recPlayback').hidden = false;
+    $('recClearBtn').hidden = false;
+    $('recState').textContent = '녹음 완료 · ' + formatClock((performance.now() - coach.recStartAt) / 1000);
+    updateRecUI();
+  }
+  $('recBtn').addEventListener('click', function () {
+    if (coach.rec && coach.rec.state === 'recording') { try { coach.rec.stop(); } catch (e) {} return; }
+    startRec();
+  });
+  $('recClearBtn').addEventListener('click', function () {
+    try { $('recAudio').pause(); } catch (e) {}
+    if (coach.recUrl) { try { URL.revokeObjectURL(coach.recUrl); } catch (e) {} }
+    coach.recUrl = null;
+    $('recAudio').removeAttribute('src');
+    $('recPlayback').hidden = true;
+    $('recClearBtn').hidden = true;
+    $('recState').textContent = coach.active ? '대기' : '대기';
+    updateRecUI();
+  });
+
+  /* ── 체크리스트 · 가이드 ── */
+  function autoCheckItems() {
+    var s = practice.stats;
+    var items = [];
+    var el = practice.elapsed + (practice.running ? (performance.now() - practice.startedAt) / 1000 : 0);
+    items.push({ id: 'time', label: '5분 이상 연습했어요', ok: el >= 300, detail: formatClock(Math.min(el, 5999)) + ' / 05:00' });
+    if (settings.coachScaleId !== 'none') {
+      var rate = s.notes ? s.inScale / s.notes : 0;
+      items.push({ id: 'scale', label: '스케일 안 음 80% 이상', ok: s.notes >= 20 && rate >= 0.8,
+        detail: s.notes ? Math.round(rate * 100) + '% (' + s.inScale + '/' + s.notes + ')' : '아직 측정 전 · 최소 20개' });
+    }
+    items.push({ id: 'landing', label: '착지음(루트)에 3번 이상 머물기', ok: s.landing >= 3, detail: s.landing + '번' });
+    items.push({ id: 'timing', label: '박자 정확도 70% 이상', ok: (s.timed || 0) >= 8 && s.onTime / s.timed >= 0.7,
+      detail: (s.timed || 0) ? Math.round(s.onTime / s.timed * 100) + '% (' + s.onTime + '/' + s.timed + ')' : '메트로놈을 켜고 연주하면 측정돼요' });
+    return items;
+  }
+  function renderChecks() {
+    var items = autoCheckItems();
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      html += '<li><div class="check-item auto' + (it.ok ? ' ok' : '') + '"><span class="mark">' + (it.ok ? '✓' : '') + '</span><span class="lbl">' + it.label + '<em>' + it.detail + '</em></span></div></li>';
+    }
+    $('autoChecks').innerHTML = html;
+    var mhtml = '';
+    for (i = 0; i < MANUAL_CHECKS.length; i++) {
+      var m = MANUAL_CHECKS[i];
+      var on = !!(settings.manualChecks && settings.manualChecks[m.id]);
+      mhtml += '<li><label class="check-item manual"><input type="checkbox" data-mid="' + m.id + '"' + (on ? ' checked' : '') + '><span class="box"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3.2" fill="none" stroke="#221405" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl">' + m.label + '</span></label></li>';
+    }
+    $('manualChecks').innerHTML = mhtml;
+    var done = 0, total = items.length + MANUAL_CHECKS.length;
+    for (i = 0; i < items.length; i++) if (items[i].ok) done++;
+    for (i = 0; i < MANUAL_CHECKS.length; i++) if (settings.manualChecks && settings.manualChecks[MANUAL_CHECKS[i].id]) done++;
+    $('checkScore').textContent = done + ' / ' + total;
+  }
+  $('manualChecks').addEventListener('change', function (e) {
+    var cb = e.target.closest('input[data-mid]');
+    if (!cb) return;
+    settings.manualChecks = settings.manualChecks || {};
+    settings.manualChecks[cb.getAttribute('data-mid')] = cb.checked;
+    saveState();
+    renderChecks();
+  });
+
+  function guideForCurrent() {
+    var r = currentRoutine();
+    var el = practice.elapsed + (practice.running ? (performance.now() - practice.startedAt) / 1000 : 0);
+    var sess = {
+      durSec: el, routineName: r.name, keyName: NOTE_NAMES[settings.coachRootPc], scaleId: settings.coachScaleId,
+      bpm: settings.bpm, timeSig: settings.timeSig, stats: practice.stats
+    };
+    return evaluateSession(sess).next;
+  }
+  function renderGuide() { $('guideText').textContent = guideForCurrent(); }
+
+  /* ═══════════════ TAB 3 · 리포트 ═══════════════ */
+  function statCell(val, label) { return '<div><b>' + val + '</b><span>' + label + '</span></div>'; }
+
+  function reportCardHtml(s) {
+    var ev = evaluateSession(s);
+    var st = s.stats || {};
+    var hasScale = s.scaleId !== 'none';
+    var html = '';
+    html += '<div class="card report-card">';
+    html += '<div class="report-top"><div><p class="r-date">' + formatShareDate(s.ts) + '</p><h3>' + esc(s.routineName) + '</h3></div><span class="pill accent">' + formatMinutes(s.durSec) + '</span></div>';
+    html += '<p class="r-meta">' + esc(s.keyName) + (hasScale ? ' ' + esc(s.scaleName || (SCALES[s.scaleId] || {}).name || '') : '') + ' · BPM ' + s.bpm + ' · ' + esc(s.timeSig || '4/4') + '</p>';
+    html += '<div class="stat-grid">';
+    html += statCell(ev.scaleRate !== null ? Math.round(ev.scaleRate * 100) + '%' : '–', '스케일 적중');
+    html += statCell(ev.timingRate !== null ? Math.round(ev.timingRate * 100) + '%' : '–', '박자 정확');
+    html += statCell(st.notes || 0, '들린 음');
+    html += statCell(st.landing || 0, '착지음');
+    html += '</div>';
+    html += '<div class="r-lines">';
+    html += '<div class="r-line good"><span class="tag">잘한 점</span><p>' + esc(ev.good) + '</p></div>';
+    html += '<div class="r-line next"><span class="tag">다음 연습</span><p>' + esc(ev.next) + '</p></div>';
+    html += '</div>';
+    html += '<label class="memo-label">내 메모<textarea class="memo-input" maxlength="300" placeholder="오늘 느낀 점, 어려웠던 부분을 적어 두세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' + esc(s.memo || '') + '</textarea></label>';
+    html += '<div class="btn-row"><button type="button" class="btn primary js-share">공유하기</button><button type="button" class="btn js-copy">복사</button></div>';
+    html += '<p class="muted small share-note">링크 없이 글만 공유돼요. 카톡에 붙여 넣어 보내면 돼요.</p>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderLatestReport() {
+    var s = null, id = settings.lastReportId;
+    for (var i = 0; i < state.sessions.length; i++) if (state.sessions[i].id === id) s = state.sessions[i];
+    if (!s) {
+      $('latestReport').innerHTML = '<div class="card empty-card"><p class="empty-title">아직 리포트가 없어요</p><p class="muted small">‘연습’ 탭에서 타이머를 시작하고 <b>연습 마치기</b>를 누르면, 오늘의 연습 요약이 여기에 만들어집니다.</p></div>';
+      return;
+    }
+    $('latestReport').innerHTML = reportCardHtml(s);
+    var root = $('latestReport');
+    var memo = root.querySelector('.memo-input');
+    if (memo) {
+      memo.addEventListener('input', function () { s.memo = memo.value; scheduleSave(); });
+      memo.addEventListener('change', function () { s.memo = memo.value; saveState(); renderHistory(); });
+    }
+    var sh = root.querySelector('.js-share');
+    if (sh) sh.addEventListener('click', function () { shareText(reportShareText(s)); });
+    var cp = root.querySelector('.js-copy');
+    if (cp) cp.addEventListener('click', function () { copyText(reportShareText(s)); });
+  }
+
+  function renderWeekChart() {
+    var days = last7Days(state.sessions, new Date());
+    var maxSec = 60;
+    for (var i = 0; i < days.length; i++) if (days[i].sec > maxSec) maxSec = days[i].sec;
+    var W = 320, H = 150, baseY = 104, topY = 16, chartH = baseY - topY;
+    var slot = (W - 12) / 7, bw = 20;
+    var svg = '<svg viewBox="0 0 320 150" class="week-svg" role="img" aria-label="최근 7일 연습 시간 막대그래프">';
+    svg += '<line x1="6" y1="' + baseY + '" x2="314" y2="' + baseY + '" stroke="#3b2c20" stroke-width="1"/>';
+    for (i = 0; i < 7; i++) {
+      var d = days[i];
+      var cx = 6 + slot * i + slot / 2;
+      var h = d.sec > 0 ? Math.max(4, (d.sec / maxSec) * chartH) : 0;
+      var y = baseY - h;
+      if (h > 0) svg += '<rect x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="6" fill="' + (d.today ? '#f2a33c' : '#8a5a28') + '"/>';
+      else svg += '<rect x="' + (cx - bw / 2) + '" y="' + (baseY - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="#33271d"/>';
+      if (d.sec > 0) svg += '<text x="' + cx + '" y="' + (y - 5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + (d.today ? '#ffcf7a' : '#cbbba5') + '">' + Math.max(1, Math.round(d.sec / 60)) + '</text>';
+      svg += '<text x="' + cx + '" y="' + (baseY + 17) + '" text-anchor="middle" font-size="11" font-weight="' + (d.today ? '800' : '600') + '" fill="' + (d.today ? '#f2a33c' : '#95836d') + '">' + d.label + '</text>';
+      svg += '<text x="' + cx + '" y="' + (baseY + 31) + '" text-anchor="middle" font-size="9" fill="#7a6a58">' + d.day + '</text>';
+    }
+    svg += '</svg>';
+    $('weekChart').innerHTML = svg;
+    var tot = 0;
+    for (i = 0; i < days.length; i++) tot += days[i].sec;
+    $('weekSummary').textContent = '최근 7일 ' + formatMinutes(tot) + ' · 하루 평균 ' + formatMinutes(tot / 7);
+  }
+
+  function renderTotals() {
+    var sessions = state.sessions;
+    var tot = 0, daySet = {};
+    for (var i = 0; i < sessions.length; i++) { tot += sessions[i].durSec || 0; daySet[sessions[i].dateKey] = 1; }
+    var days = Object.keys(daySet).length;
+    var streak = streakDays(sessions, new Date());
+    var html = '';
+    html += statCell(formatMinutes(tot), '총 연습 시간');
+    html += statCell(sessions.length + '회', '연습 횟수');
+    html += statCell(days + '일', '연습한 날');
+    html += statCell(streak + '일', '연속 연습');
+    $('totals').innerHTML = html;
+  }
+
+  function renderHistory() {
+    var list = state.sessions.slice().sort(function (a, b) { return b.ts - a.ts; });
+    if (!list.length) {
+      $('historyList').innerHTML = '<p class="muted small empty-line">마친 연습이 여기에 날짜순으로 쌓여요.</p>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      var ev = evaluateSession(s);
+      var open = settings.expandedId === s.id;
+      html += '<div class="hist-item' + (open ? ' open' : '') + '" data-id="' + esc(s.id) + '">';
+      html += '<button type="button" class="hist-main" data-hact="toggle" data-id="' + esc(s.id) + '">';
+      html += '<span class="hist-left"><b>' + esc(s.routineName) + '</b><span>' + formatShareDate(s.ts) + ' · ' + formatMinutes(s.durSec) + '</span></span>';
+      html += '<span class="hist-right"><span class="mini-stat">' + (ev.scaleRate !== null ? Math.round(ev.scaleRate * 100) + '%' : '–') + '</span><span class="mini-stat">' + (ev.timingRate !== null ? Math.round(ev.timingRate * 100) + '%' : '–') + '</span></span>';
+      html += '</button>';
+      if (open) {
+        html += '<div class="hist-detail"><pre class="share-preview">' + esc(reportShareText(s)) + '</pre>';
+        html += '<div class="btn-row"><button type="button" class="btn small primary" data-hact="share" data-id="' + esc(s.id) + '">공유하기</button><button type="button" class="btn small" data-hact="copy" data-id="' + esc(s.id) + '">복사</button><button type="button" class="btn small ghost danger" data-hact="delete" data-id="' + esc(s.id) + '">삭제</button></div></div>';
+      }
+      html += '</div>';
+    }
+    $('historyList').innerHTML = html;
+  }
+
+  function findSession(id) {
+    for (var i = 0; i < state.sessions.length; i++) if (state.sessions[i].id === id) return state.sessions[i];
+    return null;
+  }
+  $('historyList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-hact]');
+    if (!b) return;
+    var act = b.getAttribute('data-hact'), id = b.getAttribute('data-id');
+    var s = findSession(id);
+    if (!s) return;
+    if (act === 'toggle') {
+      settings.expandedId = settings.expandedId === id ? null : id;
+      saveState(); renderHistory();
+    } else if (act === 'share') shareText(reportShareText(s));
+    else if (act === 'copy') copyText(reportShareText(s));
+    else if (act === 'delete') {
+      askConfirm('리포트를 삭제할까요?', formatShareDate(s.ts) + ' ‘' + s.routineName + '’ 기록이 지워집니다.', '삭제', function () {
+        state.sessions = state.sessions.filter(function (x) { return x.id !== id; });
+        if (settings.lastReportId === id) {
+          var rest = state.sessions.slice().sort(function (a, b2) { return b2.ts - a.ts; });
+          settings.lastReportId = rest.length ? rest[0].id : null;
+        }
+        if (settings.expandedId === id) settings.expandedId = null;
+        saveState(); renderReports();
+        toast('리포트를 삭제했어요.');
+      });
+    }
+  });
+
+  $('clearSessionsBtn').addEventListener('click', function () {
+    if (!state.sessions.length) { toast('지울 연습 기록이 없어요.'); return; }
+    askConfirm('연습 기록을 모두 지울까요?', '리포트 ' + state.sessions.length + '개와 리포트 메모가 모두 지워집니다. 내가 추가한 루틴은 그대로 남아요.', '모두 지우기', function () {
+      state.sessions = [];
+      settings.lastReportId = null;
+      settings.expandedId = null;
+      state.draft = null;
+      saveState(); renderReports();
+      toast('연습 기록을 모두 지웠어요.');
+    });
+  });
+
+  function renderReports() {
+    renderLatestReport();
+    renderWeekChart();
+    renderTotals();
+    renderHistory();
+  }
+
+  /* ═══════════════ 초기화 ═══════════════ */
+  function renderAllPractice() {
+    renderRoutineChips();
+    renderRoutineCard();
+    renderMetro();
+    renderTracks();
+    updateTimerUI();
+    renderCoachStatic();
+  }
+
+  function init() {
+    var d = new Date();
+    $('todayLabel').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEKDAYS[d.getDay()] + '요일';
+    fillSelects();
+
+    /* 하던 연습 이어서 불러오기 (오늘 것만) */
+    if (state.draft && state.draft.dateKey === todayKey() && state.draft.elapsed >= 1) {
+      practice.elapsed = state.draft.elapsed;
+      $('timerDisplay').textContent = formatClock(practice.elapsed);
+      $('timerChipText').textContent = formatClock(practice.elapsed);
+      setTimeout(function () { toast('하던 연습 ' + formatClock(practice.elapsed) + '을 이어서 불러왔어요.'); }, 350);
+    } else if (state.draft && state.draft.dateKey !== todayKey()) {
+      state.draft = null; saveState();
+    }
+
+    if (!findRoutine(settings.routineId)) settings.routineId = BUILTIN_ROUTINES[0].id;
+    if (!SCALES[settings.coachScaleId]) settings.coachScaleId = currentRoutine().scaleId;
+    if (TIME_SIGS.indexOf(settings.timeSig) < 0) settings.timeSig = '4/4';
+
+    renderAllPractice();
+    updateStatsUI();
+    renderReports();
+    switchTab(settings.tab || 'practice');
+    if (settings.tab === 'coach') renderCoachStatic();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+    }
+  }
+
+  window.__gc = {
+    state: function () { return state; },
+    practice: function () { return practice; },
+    metro: metro,
+    coach: coach,
+    reload: function () { state = loadState(); settings = state.settings; renderAllPractice(); renderReports(); }
+  };
+
+  init();
+})();
+</script>
+</body>
+</html>
