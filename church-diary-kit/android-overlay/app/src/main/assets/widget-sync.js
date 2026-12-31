@@ -127,8 +127,9 @@
       todos: open,
       todoOpen: open.length,
       qtDay: today,
-      qtPassage: String(qt.passage || '').trim(),
-      qtMeditation: String(qt.meditation || '').trim().replace(/\s+/g, ' ').slice(0, 90),
+      /* v1.5.0: 홈의 「오늘의 한 줄 기도 · 감사」(qt.line)를 위젯 QT 줄에 보여 준다 */
+      qtPassage: '',
+      qtMeditation: String(qt.line || '').trim().replace(/\s+/g, ' ').slice(0, 90),
       readPct: Math.round(readN / 1189 * 100),
       readCount: readN,
       readTotal: 1189
