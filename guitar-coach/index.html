@@ -5,361 +5,271 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#15100c">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="기타 1:1 연습 코치 — 오늘의 루틴, 백킹트랙, 메트로놈, 실시간 음정·박자 체크, 연습 리포트까지. 마이크·녹음은 기기 안에서만.">
+<meta name="description" content="기타 연습 코치 — 메트로놈·드럼 반주, 동영상 촬영·음성 녹음, 패턴별 크로메틱 연습법, 크로메틱 동영상 강의, 연습 리포트까지 한 화면에. 소리·영상은 기기 안에서만.">
 <title>기타 연습 코치</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
 <style>
 :root{
-  --bg:#15100c; --surface:#221a13; --surface2:#2b2118; --line:#3b2c20; --line2:#4d3a2b;
-  --ink:#f5ecdc; --ink2:#cbbba5; --ink3:#95836d;
-  --accent:#f2a33c; --accent2:#ffbf5e; --accent-ink:#221405;
+  --bg:#14100c; --surface:#1f1812; --surface2:#291f17; --line:#382b20; --line2:#4a3829;
+  --ink:#f5ecdc; --ink2:#c9baa5; --ink3:#94836e;
+  --accent:#f2a33c; --accent2:#ffc36b; --accent-ink:#221405;
   --good:#84d6a0; --bad:#ea8d74; --blue:#86b8e8;
-  --r:18px;
+  --r:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg); color:var(--ink);
   font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
-  font-size:15px; line-height:1.55; word-break:keep-all; -webkit-font-smoothing:antialiased;
+  font-size:14.5px; line-height:1.5; word-break:keep-all; -webkit-font-smoothing:antialiased;
   min-height:100vh;
 }
 body::before{
   content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
   background:
-    radial-gradient(120% 46% at 50% -8%, rgba(242,163,60,.16), transparent 62%),
+    radial-gradient(120% 44% at 50% -8%, rgba(242,163,60,.16), transparent 62%),
     radial-gradient(70% 36% at 100% 100%, rgba(120,70,30,.12), transparent 60%);
 }
-#app{position:relative; z-index:1; max-width:480px; margin:0 auto; min-height:100vh; padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#app{position:relative; z-index:1; max-width:480px; margin:0 auto; min-height:100vh; padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 button{font-family:inherit; cursor:pointer}
 button:disabled{opacity:.42; cursor:default}
 input,select,textarea{font-family:inherit}
 h2,h3,p{margin:0}
 .hidden,[hidden]{display:none !important}
 .muted{color:var(--ink3)}
-.small{font-size:13.5px}
+.small{font-size:12.5px}
 
 /* ── header ── */
-.top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
-.brand{display:flex; align-items:center; gap:11px}
-.logo{width:40px; height:40px; border-radius:13px; display:grid; place-items:center; flex:none;
-  background:linear-gradient(150deg,#f7b455 0%,#b96e1d 100%); color:#221405; box-shadow:0 6px 16px rgba(242,163,60,.22)}
-.brand h1{font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.2}
-.brand p{font-size:13px; color:var(--ink3); font-weight:600; margin-top:1px}
-.timer-chip{display:flex; align-items:center; gap:7px; height:44px; padding:0 13px; border-radius:999px;
-  background:var(--surface); border:1px solid var(--line); color:var(--ink2); font-size:14px; font-weight:700; font-variant-numeric:tabular-nums}
-.timer-chip .dot{width:7px; height:7px; border-radius:50%; background:var(--ink3); flex:none}
-.timer-chip.running{border-color:rgba(242,163,60,.55); color:var(--accent2)}
-.timer-chip.running .dot{background:var(--accent); animation:pulse 1.2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:calc(10px + env(safe-area-inset-top)) 14px 6px}
+.brand{display:flex; align-items:center; gap:9px; min-width:0}
+.logo{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; flex:none;
+  background:linear-gradient(150deg,#f7b455 0%,#b96e1d 100%); color:#221405; box-shadow:0 5px 14px rgba(242,163,60,.22)}
+.brand h1{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+.brand p{font-size:11.5px; color:var(--ink3); font-weight:600; margin-top:1px}
+.privacy-btn{flex:none; height:44px; padding:0 12px; border-radius:999px; background:var(--surface); border:1px solid var(--line);
+  color:var(--ink2); font-size:12px; font-weight:700}
 
-main{padding:4px 16px 8px}
+main{padding:0 14px 6px}
 .tab{animation:fadeIn .18s ease-out}
 @keyframes fadeIn{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
 
-/* ── sections / cards ── */
-.sec-title{display:flex; align-items:center; justify-content:space-between; gap:8px;
-  font-size:13.5px; font-weight:800; letter-spacing:.05em; color:var(--ink3); margin:22px 4px 8px}
-.card{background:linear-gradient(180deg,#261c15 0%,#1f1711 100%); border:1px solid var(--line); border-radius:var(--r); padding:16px; margin-bottom:14px}
+/* ── section titles / cards ── */
+.sec-title{display:flex; align-items:center; gap:7px; margin:11px 2px 6px; font-size:13px; font-weight:800; color:var(--ink2); letter-spacing:.01em}
+.sec-title .step{width:20px; height:20px; border-radius:7px; background:rgba(242,163,60,.16); border:1px solid rgba(242,163,60,.45);
+  color:var(--accent2); font-size:11.5px; font-weight:800; display:grid; place-items:center; flex:none}
+.sec-title .sec-note{margin-left:auto; font-size:11.5px; font-weight:600; color:var(--ink3)}
+.card{background:linear-gradient(180deg,#241b14 0%,#1d1610 100%); border:1px solid var(--line); border-radius:var(--r); padding:12px; margin-bottom:10px}
 .card-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
 .card-head h3{font-size:15px; font-weight:800}
-.pill{display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:999px; font-size:12.5px; font-weight:800;
+.pill{display:inline-flex; align-items:center; height:26px; padding:0 9px; border-radius:999px; font-size:12px; font-weight:800;
   background:var(--surface2); color:var(--ink2); border:1px solid var(--line2); white-space:nowrap}
 .pill.accent{background:rgba(242,163,60,.16); color:var(--accent2); border-color:rgba(242,163,60,.45)}
-.pill.soon{background:rgba(134,184,232,.13); color:var(--blue); border-color:rgba(134,184,232,.4)}
-.link-btn{background:none; border:none; color:var(--accent); font-size:14px; font-weight:700; padding:0 6px; min-height:44px; display:inline-flex; align-items:center}
-.divider{height:1px; background:var(--line); margin:12px 0}
+.divider{height:1px; background:var(--line); margin:10px 0}
+.row{display:flex; align-items:center; gap:8px}
+.row + .row{margin-top:8px}
+.grow{flex:1; min-width:0}
 
 /* ── chips ── */
-.chips{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 8px; margin:0 -2px; scrollbar-width:none}
+.chips{display:flex; gap:6px; overflow-x:auto; padding:0 0 6px; margin:0 -2px; scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none; height:44px; padding:0 15px; border-radius:999px; border:1px solid var(--line2); background:var(--surface);
-  color:var(--ink2); font-size:14px; font-weight:700; white-space:nowrap; transition:background .15s,color .15s}
+.chip{flex:none; height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--line2); background:var(--surface);
+  color:var(--ink2); font-size:13.5px; font-weight:700; white-space:nowrap; transition:background .15s,color .15s}
 .chip.active{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:800}
 
-/* ── routine card ── */
-.routine-name{font-size:20px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
-.meta-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
-.meta{display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:8px; background:var(--surface2);
-  border:1px solid var(--line); color:var(--ink2); font-size:12.5px; font-weight:700}
-.meta b{color:var(--accent2); margin-left:4px}
-.routine-desc{margin-top:11px; font-size:14px; color:var(--ink2); line-height:1.6}
-.steps{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:7px}
-.steps li label{display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px; color:var(--ink); line-height:1.45; min-height:44px; padding:4px 0}
-.steps input{position:absolute; opacity:0; width:0; height:0}
-.steps .box{width:20px; height:20px; border-radius:7px; border:1.5px solid var(--line2); background:#1a130e; flex:none; margin-top:0;
-  display:grid; place-items:center; transition:all .15s}
-.steps .box svg{opacity:0; transition:opacity .15s}
-.steps input:checked + .box{background:var(--accent); border-color:var(--accent)}
-.steps input:checked + .box svg{opacity:1}
-.steps input:checked ~ .lbl{color:var(--ink3); text-decoration:line-through}
-.pattern-code{margin-top:11px; display:block; padding:9px 11px; border-radius:10px; background:#17110c; border:1px solid var(--line);
-  color:var(--accent2); font-size:13px; font-weight:700; letter-spacing:.06em; font-family:ui-monospace,Menlo,Consolas,monospace}
-.relative-line{margin-top:10px; font-size:13.5px; color:var(--ink3)}
-.routine-foot{display:flex; justify-content:flex-end; margin-top:6px}
-
-/* ── forms ── */
-input[type=text],input[type=number],input[type=url],select,textarea{
-  width:100%; background:#18120d; border:1px solid var(--line2); border-radius:12px; color:var(--ink);
-  padding:11px 12px; font-size:16px; outline:none; -webkit-appearance:none; appearance:none;
-}
-select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2395836d' stroke-width='1.8' stroke-linecap='round'/></svg>");
-  background-repeat:no-repeat; background-position:right 12px center; padding-right:30px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-textarea{resize:vertical; min-height:76px; line-height:1.55}
-.field{margin-bottom:10px}
-.field label{display:block; font-size:13px; font-weight:700; color:var(--ink3); margin-bottom:5px}
-.field-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
-.form-card{border-color:rgba(242,163,60,.4)}
-.form-title{font-size:15px; font-weight:800; margin-bottom:10px}
-.error{font-size:13px; color:var(--bad); margin-top:7px}
-
 /* ── buttons ── */
-.btn{min-height:46px; padding:0 16px; border-radius:14px; border:1px solid var(--line2); background:var(--surface2);
-  color:var(--ink); font-size:15px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:6px;
-  transition:transform .08s, filter .15s}
+.btn{min-height:44px; padding:0 14px; border-radius:12px; border:1px solid var(--line2); background:var(--surface2);
+  color:var(--ink); font-size:14px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  transition:transform .08s, filter .15s; text-decoration:none}
 .btn:active{transform:scale(.975)}
 .btn.primary{background:linear-gradient(180deg,#f8b355 0%,#e0912a 100%); color:var(--accent-ink); border-color:#f2a33c;
-  box-shadow:0 6px 18px rgba(242,163,60,.2)}
+  box-shadow:0 5px 14px rgba(242,163,60,.18)}
 .btn.ghost{background:transparent}
-.btn.small{min-height:44px; padding:0 14px; font-size:14px; border-radius:11px}
-.btn.big{width:100%; min-height:52px; font-size:16px; border-radius:16px}
+.btn.small{min-height:44px; padding:0 12px; font-size:13px; border-radius:11px}
+.btn.big{width:100%; min-height:48px; font-size:15px; border-radius:13px}
 .btn.danger{color:var(--bad); border-color:#5a332a}
 .btn.danger-solid{background:#7b3a2c; border-color:#a2503f; color:#ffe9e2}
-.btn-row{display:flex; gap:8px; margin-top:12px}
+.btn-row{display:flex; gap:8px; margin-top:8px}
 .btn-row .btn{flex:1}
-.round-btn{width:46px; height:46px; border-radius:50%; border:1px solid var(--line2); background:var(--surface2); color:var(--ink);
-  font-size:22px; font-weight:600; display:grid; place-items:center; line-height:1; flex:none}
-.round-btn:active{background:var(--line)}
 
-/* ── player & tracks ── */
-.player-box{position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#0c0906; border:1px solid var(--line)}
-.player-box iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
-.player-empty{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-  color:var(--ink3); font-size:13px; text-align:center; padding:12px}
-.player-empty svg{opacity:.55}
-.player-meta{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px; font-size:13px; color:var(--ink2); min-height:20px}
-.player-meta b{font-weight:700; color:var(--ink)}
-.player-meta a{color:var(--accent); font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; display:inline-flex; align-items:center; min-height:44px}
-.paste-row{display:flex; gap:8px; margin-top:11px}
-.paste-row input{flex:1; min-width:0; font-size:16px; padding:10px 12px}
-.paste-row .btn{flex:none}
-.track-head{display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
-.track-head span{font-size:13.5px; font-weight:700; color:var(--ink3)}
-.track-list{display:flex; flex-direction:column; gap:6px; margin-top:6px}
-.track-row{display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:9px 10px; border-radius:12px;
-  border:1px solid transparent; background:transparent; color:var(--ink)}
-.track-row:active{background:var(--surface2)}
-.track-row.playing{border-color:rgba(242,163,60,.5); background:rgba(242,163,60,.09)}
-.play-dot{width:34px; height:34px; border-radius:50%; flex:none; display:grid; place-items:center;
-  background:var(--surface2); border:1px solid var(--line2); color:var(--accent2)}
-.track-row.playing .play-dot{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
-.track-info{display:flex; flex-direction:column; min-width:0}
-.track-info b{font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.track-info small{font-size:12.5px; color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+/* ── segmented ── */
+.seg{display:inline-flex; background:#17110c; border:1px solid var(--line); border-radius:11px; padding:3px; gap:2px; max-width:100%}
+.seg button{border:none; background:transparent; color:var(--ink3); font-size:12.5px; font-weight:700; height:44px; padding:0 9px; border-radius:8px; white-space:nowrap}
+.seg button.active{background:var(--surface2); color:var(--accent2); box-shadow:inset 0 0 0 1px rgba(242,163,60,.35)}
+.seg button:disabled{opacity:.38}
+.seg-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
 
-/* ── metronome ── */
-.bpm-row{display:flex; align-items:center; justify-content:center; gap:20px; margin-top:2px}
-.bpm-display{display:flex; flex-direction:column; align-items:center; min-width:96px}
-.bpm-display span{font-size:46px; font-weight:800; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--accent2)}
-.bpm-display small{font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--ink3); margin-top:4px}
-input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:28px; background:transparent; margin-top:6px}
+/* ── section 1 · studio ── */
+.studio{padding:10px 12px 12px}
+.bpm-row{display:flex; align-items:center; gap:7px; margin-top:8px}
+.rbtn{width:44px; height:44px; border-radius:50%; border:1px solid var(--line2); background:var(--surface2); color:var(--ink);
+  font-size:20px; font-weight:600; display:grid; place-items:center; line-height:1; flex:none}
+.rbtn:active{background:var(--line)}
+.bpm-display{display:flex; flex-direction:column; align-items:center; min-width:52px; flex:none}
+.bpm-display span{font-size:27px; font-weight:800; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--accent2)}
+.bpm-display small{font-size:9.5px; font-weight:800; letter-spacing:.12em; color:var(--ink3); margin-top:2px}
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:44px; background:transparent; margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:999px; background:var(--line2)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--accent);
   border:3px solid #2a1d12; margin-top:-8px; box-shadow:0 2px 8px rgba(0,0,0,.4)}
 input[type=range]::-moz-range-track{height:6px; border-radius:999px; background:var(--line2)}
 input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--accent); border:3px solid #2a1d12}
-.seg-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px}
-.seg{display:flex; background:#18120d; border:1px solid var(--line); border-radius:12px; padding:3px; gap:2px}
-.seg button{border:none; background:transparent; color:var(--ink3); font-size:14px; font-weight:700; height:44px; padding:0 12px; border-radius:9px}
-.timing-tools{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; flex-wrap:wrap}
-.timing-tools .seg{flex:none}
-.target-row{display:flex; align-items:center; gap:8px; margin-top:10px}
-.target-row label{font-size:13px; font-weight:700; color:var(--ink3); white-space:nowrap}
-.target-row select{flex:1; min-width:0; font-size:15px; padding:9px 30px 9px 11px}
-.seg button.active{background:var(--surface2); color:var(--accent2); box-shadow:inset 0 0 0 1px rgba(242,163,60,.35)}
-.pattern-row{display:flex; align-items:center; gap:9px; margin-top:12px; font-size:13px; font-weight:700; color:var(--ink2)}
-.pattern-row em{font-style:normal; font-weight:600; color:var(--ink3); margin-left:4px; font-size:12.5px}
-.switch{position:relative; width:48px; height:44px; flex:none; display:inline-block; cursor:pointer}
-.ear-row{display:flex; align-items:center; gap:9px; min-height:44px; font-size:13px; font-weight:700; color:var(--ink2); line-height:1.4; cursor:pointer}
-.ear-row input{width:20px; height:20px; accent-color:var(--accent); flex:none}
-.switch input{position:absolute; opacity:0; width:0; height:0}
-.switch span{position:absolute; left:0; right:0; top:9px; height:26px; border-radius:999px; background:#18120d; border:1px solid var(--line2); transition:all .15s}
-.switch span::after{content:""; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:var(--ink3); transition:all .15s}
-.switch input:checked + span{background:rgba(242,163,60,.3); border-color:var(--accent)}
-.switch input:checked + span::after{left:24px; background:var(--accent2)}
-.metro-visual{margin:16px 0 14px; min-height:64px}
-.grid16{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
-.beat{display:grid; grid-template-columns:repeat(4,1fr); gap:3px; padding:3px; border-radius:10px; background:rgba(255,255,255,.025); box-shadow:inset 0 0 0 1px rgba(255,255,255,.045)}
-.cell{height:32px; border-radius:8px; display:grid; place-items:center; font-size:13px; font-weight:800; border:1px solid var(--line);
-  background:#18120d; color:var(--ink3); transition:transform .08s, background .08s, color .08s}
+#bpmSlider{flex:1; min-width:0}
+.beatbar{margin-top:6px; min-height:34px; display:flex; align-items:center}
+.grid16{display:grid; grid-template-columns:repeat(16,1fr); gap:3px; width:100%}
+.cell{height:24px; border-radius:6px; display:grid; place-items:center; font-size:10px; font-weight:800; border:1px solid var(--line);
+  background:#17110c; color:var(--ink3); transition:transform .08s, background .08s, color .08s}
 .cell.o{background:rgba(242,163,60,.14); border-color:rgba(242,163,60,.4); color:var(--accent2)}
-.cell.x{background:#1a130e; color:#a3907a}
-.cell.on{transform:translateY(-3px); box-shadow:0 0 0 2px var(--accent2), 0 4px 10px rgba(0,0,0,.4)}
+.cell.x{background:#17110c; color:#8f7d68}
+.cell.on{transform:translateY(-2px); box-shadow:0 0 0 2px var(--accent2)}
 .cell.o.on{background:var(--accent); color:var(--accent-ink)}
 .cell.x.on{background:#6a5644; color:#fff}
-.grid-legend{display:flex; gap:12px; margin-top:7px; font-size:12.5px; color:var(--ink3); font-weight:600}
-.grid-legend .beat-nums{margin-left:auto}
-.beat-dots{display:flex; justify-content:center; gap:12px}
-.beat-dot{width:40px; height:40px; border-radius:50%; border:1.5px solid var(--line2); background:#18120d; color:var(--ink3);
-  display:grid; place-items:center; font-size:13px; font-weight:800; transition:all .08s}
+.beat-dots{display:flex; justify-content:center; gap:10px; width:100%}
+.beat-dot{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line2); background:#17110c; color:var(--ink3);
+  display:grid; place-items:center; font-size:12px; font-weight:800; transition:all .08s}
 .beat-dot.accent-pos{border-color:rgba(242,163,60,.5); color:var(--accent2)}
-.beat-dot.group-gap{margin-left:16px}
+.beat-dot.group-gap{margin-left:12px}
 .beat-dot.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); transform:scale(1.08)}
-.metro-hint{margin-top:10px; font-size:12.5px; color:var(--ink3); text-align:center}
+.metro-hint{margin-top:5px; font-size:11.5px; color:var(--ink3); text-align:center; line-height:1.4}
+.metro-hint:empty{display:none}
+.act-row{margin-top:8px}
+.rec-row{margin-top:8px}
+.rec-btn{flex:1; min-width:0; gap:7px; padding:0 8px; font-size:13.5px; background:#1a1410}
+.rec-btn.active{border-color:rgba(242,163,60,.6); background:rgba(242,163,60,.1); color:var(--accent2)}
+.rec-btn svg{width:18px; height:18px; flex:none}
+.rec-panel{margin-top:9px; padding-top:9px; border-top:1px dashed var(--line2)}
+.rec-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.rec-time{margin-left:auto; font-size:13px; font-weight:800; color:var(--ink2); font-variant-numeric:tabular-nums}
+.rec-x{width:44px; height:44px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); font-size:14px; display:grid; place-items:center; flex:none}
+.level{height:8px; border-radius:999px; background:#17110c; border:1px solid var(--line); overflow:hidden; margin-top:8px}
+.level i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#f2a33c,#ffd38a); transition:width .08s linear}
+.vid-box{position:relative; width:100%; height:168px; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--line); margin-top:8px}
+.vid-box video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000}
+#vidPlayback{width:100%; border-radius:12px; background:#000; max-height:190px; display:block; margin-top:8px}
+#audioPlayback{width:100%; height:42px; margin-top:8px}
+.error{font-size:12.5px; color:var(--bad); margin-top:6px; line-height:1.45}
 
-/* ── timer ── */
-.timer-display{font-size:52px; font-weight:800; text-align:center; letter-spacing:.01em; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--ink)}
-.timer-sub{text-align:center; font-size:13.5px; color:var(--ink3); margin-top:4px; min-height:19px}
+/* ── section 2 · patterns ── */
+.pat-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.pat-head .left{display:flex; align-items:baseline; gap:6px; min-width:0; flex-wrap:wrap}
+.pat-name{font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.25}
+.pat-sub{font-size:12px; color:var(--ink3); font-weight:600}
+.pat-order{flex:none; font-size:11.5px; font-weight:800; color:var(--accent2); background:rgba(242,163,60,.12);
+  border:1px solid rgba(242,163,60,.35); border-radius:999px; padding:3px 8px; white-space:nowrap}
+.pat-svg{width:100%; max-width:360px; height:auto; display:block; margin:5px auto 3px}
+.pat-steps{list-style:none; margin:2px 0 0; padding:0; counter-reset:st; display:flex; flex-direction:column; gap:3px}
+.pat-steps li{counter-increment:st; position:relative; padding-left:22px; font-size:12.5px; line-height:1.42; color:var(--ink2); letter-spacing:-.01em}
+.pat-steps li::before{content:counter(st); position:absolute; left:0; top:1.5px; width:16px; height:16px; border-radius:50%;
+  background:rgba(242,163,60,.16); color:var(--accent2); font-size:10px; font-weight:800; display:grid; place-items:center}
+.pat-tip{margin-top:7px; font-size:12.5px; color:var(--accent2); background:rgba(242,163,60,.07); border:1px solid rgba(242,163,60,.24);
+  border-radius:9px; padding:6px 9px; line-height:1.4}
 
-/* ── coach ── */
-.lesson-card{display:flex; gap:11px; align-items:flex-start; border-color:rgba(242,163,60,.3)}
-.lesson-card .ico{width:34px; height:34px; border-radius:11px; background:rgba(242,163,60,.15); color:var(--accent2); display:grid; place-items:center; flex:none; margin-top:1px}
-.lesson-card h3{font-size:13.5px; color:var(--ink3); font-weight:800; letter-spacing:.04em; margin-bottom:4px}
-.lesson-card p{font-size:14px; color:var(--ink); line-height:1.55}
-.scale-head h2{font-size:15px; font-weight:800}
-.select-row{display:grid; grid-template-columns:1fr 1.25fr; gap:8px; margin-top:11px}
-.select-row label{display:block; font-size:12.5px; font-weight:700; color:var(--ink3); margin-bottom:4px}
-.select-row select{font-size:15px; padding:9px 30px 9px 11px}
-.scale-notes{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
-.note-chip{display:flex; align-items:baseline; gap:3px; height:34px; padding:0 11px; border-radius:10px; background:var(--surface2); border:1px solid var(--line2); align-items:center}
-.note-chip b{font-size:15px; font-weight:800}
-.note-chip i{font-style:normal; font-size:12px; color:var(--ink3); font-weight:700}
-.note-chip.root{background:rgba(242,163,60,.16); border-color:rgba(242,163,60,.55)}
-.note-chip.root b{color:var(--accent2)}
-.note-chip.root i{color:var(--accent2)}
-.relative-line{margin-top:11px; font-size:13.5px; color:var(--ink3); line-height:1.5}
-details.fret-card{padding:0}
-details.fret-card summary{list-style:none; cursor:pointer; padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
-  font-size:14px; font-weight:800; color:var(--ink)}
-details.fret-card summary::-webkit-details-marker{display:none}
-details.fret-card summary::after{content:"+"; color:var(--accent); font-size:18px; font-weight:600; line-height:1}
-details.fret-card[open] summary::after{content:"–"}
-.fret-wrap{padding:0 10px 12px; overflow-x:auto; -webkit-overflow-scrolling:touch}
-.fret-svg{width:100%; min-width:560px; height:auto; display:block}
-.fret-legend{display:flex; gap:14px; padding:0 8px 4px; font-size:12.5px; color:var(--ink3)}
-.fret-scroll-hint{margin-left:auto; color:var(--accent2); font-weight:700}
-.fret-legend b{color:var(--accent2)}
+/* ── section 3 · video lessons ── */
+.vid-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.vid-card{display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; padding:8px 9px; min-width:0; overflow:hidden;
+  border-radius:13px; border:1px solid var(--line); background:linear-gradient(180deg,#241b14 0%,#1d1610 100%); color:var(--ink); min-height:70px}
+.vid-card:active{transform:scale(.985)}
+.vid-card.playing{border-color:rgba(242,163,60,.55); background:rgba(242,163,60,.09)}
+.vid-top{display:flex; align-items:flex-start; gap:6px; width:100%}
+.vid-play{width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:rgba(242,163,60,.16); color:var(--accent2); flex:none}
+.vid-title{font-size:12.5px; font-weight:700; line-height:1.3; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-width:0}
+.vid-meta{font-size:11px; color:var(--ink3); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; min-width:0; padding-left:28px}
 
-.mic-gate{text-align:center; padding:8px 2px 4px}
-.mic-gate p{font-size:14px; color:var(--ink2); line-height:1.6; margin:0 auto 12px; max-width:300px}
-.mic-badge{width:58px; height:58px; border-radius:50%; margin:2px auto 12px; display:grid; place-items:center;
-  background:rgba(242,163,60,.14); border:1px solid rgba(242,163,60,.4); color:var(--accent2)}
-.tuner-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:2px}
-.tuner-top span{font-size:13px; color:var(--ink3); font-weight:700}
-.onset-dot{width:9px; height:9px; border-radius:50%; background:var(--line2); display:inline-block}
-.onset-dot.flash{animation:onsetFlash .28s ease-out}
-@keyframes onsetFlash{0%{background:var(--accent2); transform:scale(1.5)}100%{background:var(--line2); transform:scale(1)}}
-.note-big{font-size:66px; font-weight:800; text-align:center; line-height:1.05; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin-top:4px}
-.hz-line{display:flex; justify-content:center; gap:14px; font-size:13.5px; color:var(--ink3); font-weight:600; font-variant-numeric:tabular-nums; margin-top:2px}
-.needle-wrap{display:flex; align-items:center; gap:9px; margin-top:14px}
-.n-mark{font-size:12px; color:var(--ink3); font-weight:700; width:26px; text-align:center; flex:none}
-.needle-track{position:relative; flex:1; height:10px; border-radius:999px;
-  background:linear-gradient(90deg, rgba(234,141,116,.5) 0%, #3c2e22 30%, #3c2e22 70%, rgba(132,214,160,.45) 100%)}
-.needle-track .mid{position:absolute; left:50%; top:-4px; bottom:-4px; width:2px; background:#6b5745; transform:translateX(-50%); border-radius:1px}
-.needle{position:absolute; top:-5px; left:50%; width:4px; height:20px; border-radius:2px; background:var(--accent2); transform:translateX(-50%);
-  transition:left .09s linear; box-shadow:0 0 8px rgba(255,191,94,.6)}
-.badge{display:flex; align-items:center; justify-content:center; height:36px; border-radius:11px; margin-top:13px; font-size:13.5px; font-weight:800;
-  border:1px solid var(--line2); background:var(--surface2); color:var(--ink3); transition:all .12s; text-align:center; padding:0 8px}
-.badge.good{background:rgba(132,214,160,.13); border-color:rgba(132,214,160,.45); color:var(--good)}
-.badge.bad{background:rgba(234,141,116,.11); border-color:rgba(234,141,116,.42); color:var(--bad)}
-.badge.land{background:rgba(242,163,60,.18); border-color:rgba(242,163,60,.6); color:var(--accent2)}
-.stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:14px}
-.stat-grid>div{display:flex; flex-direction:column; align-items:center; padding:9px 2px; border-radius:11px; background:#18120d; border:1px solid var(--line)}
-.stat-grid b{font-size:18px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.25}
-.stat-grid span{font-size:12px; color:var(--ink3); font-weight:700; margin-top:2px; white-space:nowrap}
-.timing-hint{margin-top:9px; font-size:13px; color:var(--ink3); text-align:center; min-height:18px}
-
-.rec-card audio{width:100%; margin-top:10px; height:42px}
-.check-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
-.check-item{display:flex; align-items:center; gap:10px; font-size:14px; line-height:1.45; min-height:44px; padding:4px 0}
-.check-item .mark{width:20px; height:20px; border-radius:50%; border:1.5px solid var(--line2); flex:none; margin-top:0; display:grid; place-items:center;
-  font-size:12px; font-weight:800; color:var(--accent-ink)}
-.check-item.ok .mark{background:var(--good); border-color:var(--good)}
-.check-item .lbl{display:flex; flex-direction:column; color:var(--ink)}
-.check-item .lbl em{font-style:normal; font-size:12.5px; color:var(--ink3); font-weight:600; margin-top:1px}
-.check-item.manual{cursor:pointer; color:var(--ink2)}
-.check-item.manual input{position:absolute; opacity:0; width:0; height:0}
-.check-item.manual .box{width:20px; height:20px; border-radius:6px; border:1.5px solid var(--line2); background:#1a130e; flex:none; margin-top:0; display:grid; place-items:center}
-.check-item.manual .box svg{opacity:0}
-.check-item.manual input:checked + .box{background:var(--accent); border-color:var(--accent)}
-.check-item.manual input:checked + .box svg{opacity:1}
-.check-item.manual input:checked ~ .lbl{color:var(--ink3); text-decoration:line-through}
-.guide-text{font-size:14.5px; color:var(--ink); line-height:1.6; margin-top:6px}
-.stage2{margin-top:13px; padding:12px; border-radius:12px; background:#18120d; border:1px dashed var(--line2)}
-.stage2 p{font-size:13.5px; color:var(--ink3); line-height:1.55; margin-top:7px}
+/* ── player sheet ── */
+.sheet{position:fixed; inset:0; z-index:60; background:rgba(8,5,3,.72); display:flex; align-items:flex-end; justify-content:center}
+.sheet-box{width:100%; max-width:480px; background:#221a13; border:1px solid var(--line2); border-radius:20px 20px 0 0;
+  padding:12px 14px calc(14px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.sheet-head b{font-size:14px; font-weight:800; line-height:1.3}
+.icon-btn{width:44px; height:44px; border-radius:50%; border:1px solid var(--line2); background:var(--surface2); color:var(--ink);
+  font-size:16px; display:grid; place-items:center; flex:none}
+.player-box{position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--line)}
+.player-box iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.sheet-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px}
+.sheet-foot a{color:var(--accent); font-size:13px; font-weight:700; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; white-space:nowrap}
 
 /* ── report ── */
-.empty-card{text-align:center; padding:22px 16px}
+.log-card{padding:11px 12px}
+.log-now{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.empty-card{text-align:center; padding:18px 14px}
 .empty-title{font-size:15px; font-weight:800; margin-bottom:5px}
 .report-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
-.r-date{font-size:13.5px; color:var(--ink3); font-weight:700}
-.report-card h3{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-top:2px; line-height:1.3}
-.r-meta{font-size:13.5px; color:var(--ink2); margin-top:6px}
-.r-lines{margin-top:14px; display:flex; flex-direction:column; gap:9px}
-.r-line{display:flex; gap:9px; align-items:flex-start; font-size:13.5px; line-height:1.5}
-.r-line .tag{flex:none; height:24px; padding:0 8px; border-radius:7px; display:inline-flex; align-items:center; font-size:12px; font-weight:800; margin-top:1px}
-.r-line.good .tag{background:rgba(132,214,160,.15); color:var(--good)}
+.r-date{font-size:12.5px; color:var(--ink3); font-weight:700}
+.report-card h3{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-top:2px; line-height:1.25}
+.r-meta{font-size:12.5px; color:var(--ink2); margin-top:5px}
+.r-lines{margin-top:10px; display:flex; flex-direction:column; gap:8px}
+.r-line{display:flex; gap:8px; align-items:flex-start; font-size:13px; line-height:1.5}
+.r-line .tag{flex:none; height:24px; padding:0 8px; border-radius:7px; display:inline-flex; align-items:center; font-size:11.5px; font-weight:800; margin-top:1px}
 .r-line.next .tag{background:rgba(242,163,60,.16); color:var(--accent2)}
 .r-line p{color:var(--ink2)}
-.memo-label{display:block; margin-top:14px; font-size:13px; font-weight:700; color:var(--ink3)}
+.memo-label{display:block; margin-top:12px; font-size:12.5px; font-weight:700; color:var(--ink3)}
+input[type=text],input[type=number],input[type=url],select,textarea{
+  width:100%; background:#18120d; border:1px solid var(--line2); border-radius:12px; color:var(--ink);
+  padding:10px 12px; font-size:16px; outline:none; -webkit-appearance:none; appearance:none;
+}
+textarea{resize:vertical; min-height:68px; line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .memo-label textarea{margin-top:5px; font-size:15px}
-.share-note{margin-top:8px; text-align:center}
+.share-note{margin-top:7px; text-align:center}
 .week-svg{width:100%; height:auto; display:block}
-.week-summary{margin-top:6px; text-align:center}
-.totals-card{padding:12px 12px 14px}
-.totals-card .stat-grid{margin-top:0}
-.totals-card .stat-grid b{font-size:17px}
-.history-list{display:flex; flex-direction:column; gap:8px}
-.hist-item{border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,#261c15 0%,#1f1711 100%); overflow:hidden}
+.week-summary{margin-top:5px; text-align:center}
+.stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+.totals-card{padding:10px 10px 12px}
+.stat-grid>div{display:flex; flex-direction:column; align-items:center; padding:8px 2px; border-radius:11px; background:#18120d; border:1px solid var(--line); min-width:0}
+.stat-grid b{font-size:15px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.25; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+.stat-grid span{font-size:11px; color:var(--ink3); font-weight:700; margin-top:2px; white-space:nowrap}
+.history-list{display:flex; flex-direction:column; gap:7px}
+.hist-item{border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,#241b14 0%,#1d1610 100%); overflow:hidden}
 .hist-item.open{border-color:rgba(242,163,60,.45)}
-.hist-main{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; background:none; border:none; padding:12px 13px; color:var(--ink)}
+.hist-main{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; background:none; border:none; padding:10px 12px; color:var(--ink)}
 .hist-left{display:flex; flex-direction:column; min-width:0}
 .hist-left b{font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.hist-left span{font-size:12.5px; color:var(--ink3); margin-top:1px}
+.hist-left span{font-size:12px; color:var(--ink3); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .hist-right{display:flex; gap:5px; flex:none}
-.mini-stat{height:28px; padding:0 7px; border-radius:7px; background:var(--surface2); border:1px solid var(--line); font-size:12px; font-weight:800; color:var(--ink2); display:inline-flex; align-items:center; font-variant-numeric:tabular-nums}
+.mini-stat{height:26px; padding:0 7px; border-radius:7px; background:var(--surface2); border:1px solid var(--line); font-size:11.5px; font-weight:800; color:var(--ink2); display:inline-flex; align-items:center; font-variant-numeric:tabular-nums}
 .hist-detail{padding:0 12px 12px; border-top:1px solid var(--line)}
-.share-preview{margin:10px 0 0; padding:11px 12px; border-radius:11px; background:#17110c; border:1px solid var(--line); color:var(--ink2);
-  font-size:13.5px; line-height:1.6; white-space:pre-wrap; word-break:break-word; font-family:inherit}
-.hist-detail .btn-row{margin-top:9px}
-.empty-line{padding:6px 4px}
-.data-row{margin-top:18px; display:flex; justify-content:center}
+.share-preview{margin:10px 0 0; padding:10px 11px; border-radius:11px; background:#17110c; border:1px solid var(--line); color:var(--ink2);
+  font-size:13px; line-height:1.55; white-space:pre-wrap; word-break:break-word; font-family:inherit}
+.hist-detail .btn-row{margin-top:8px}
+.empty-line{padding:8px 4px}
+.data-row{margin-top:12px; display:flex; justify-content:center}
+.rec-list{padding:8px 9px}
+.rec-item{border:1px solid var(--line); border-radius:12px; background:#1a1410; overflow:hidden}
+.rec-item + .rec-item{margin-top:6px}
+.rec-item.open{border-color:rgba(242,163,60,.45)}
+.rec-main{display:flex; align-items:center; gap:9px; width:100%; text-align:left; background:none; border:none; padding:8px 9px; color:var(--ink); min-height:48px}
+.rec-ico{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:var(--surface2); border:1px solid var(--line2); color:var(--accent2); flex:none}
+.rec-info{display:flex; flex-direction:column; min-width:0; flex:1}
+.rec-info b{font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rec-info small{font-size:11.5px; color:var(--ink3)}
+.rec-arrow{color:var(--ink3); font-size:12px; flex:none}
+.rec-detail{padding:0 9px 9px; border-top:1px solid var(--line)}
+.rec-media{width:100%; border-radius:10px; background:#000; margin-top:8px; display:block; max-height:190px}
 
-/* ── bottom nav ── */
+/* ── bottom nav (2 tabs) ── */
 .bottom-nav{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:480px; z-index:20;
-  display:grid; grid-template-columns:repeat(3,1fr); padding:7px 10px calc(7px + env(safe-area-inset-bottom));
-  background:rgba(19,14,10,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--line)}
-.bottom-nav button{background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 0 5px; min-height:48px; color:var(--ink3);
-  font-size:12.5px; font-weight:700; border-radius:12px}
-.bottom-nav button svg{width:23px; height:23px}
+  display:grid; grid-template-columns:repeat(2,1fr); padding:5px 14px calc(6px + env(safe-area-inset-bottom));
+  background:rgba(19,14,10,.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--line)}
+.bottom-nav button{background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:2px; padding:5px 0 4px; min-height:48px; color:var(--ink3);
+  font-size:12px; font-weight:700; border-radius:12px}
+.bottom-nav button svg{width:22px; height:22px}
 .bottom-nav button.active{color:var(--accent2)}
 
 /* ── toast / modal ── */
-.toast{position:fixed; left:50%; bottom:calc(94px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); z-index:40;
-  max-width:calc(100% - 40px); padding:11px 16px; border-radius:14px; background:#3a2b1e; color:var(--ink); border:1px solid #5b4530;
-  font-size:13.5px; font-weight:600; line-height:1.45; text-align:center; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
+.toast{position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); z-index:80;
+  max-width:calc(100% - 40px); padding:10px 15px; border-radius:13px; background:#3a2b1e; color:var(--ink); border:1px solid #5b4530;
+  font-size:13px; font-weight:600; line-height:1.45; text-align:center; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
   box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .toast.show{opacity:1; transform:translate(-50%, 0)}
-.modal{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(8,5,3,.72)}
-.modal-box{width:100%; max-width:340px; background:#241b14; border:1px solid var(--line2); border-radius:20px; padding:20px 18px 16px; box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal{position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(8,5,3,.72)}
+.modal-box{width:100%; max-width:350px; max-height:86vh; overflow-y:auto; background:#241b14; border:1px solid var(--line2); border-radius:18px; padding:18px 16px 14px; box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .modal-box h3{font-size:16px; font-weight:800; margin-bottom:6px}
-.modal-box p{font-size:13.5px; color:var(--ink2); line-height:1.55}
-.modal-box .btn-row{margin-top:16px}
-
-/* ── v1.1.0 추가 (크로메틱 패턴·동영상 촬영) ── */
-.bottom-nav{grid-template-columns:repeat(4,1fr)}
-.order-badge{margin-top:6px; font-size:14px; font-weight:800; color:var(--accent2); letter-spacing:.01em; line-height:1.45}
-.pat-svg{width:100%; max-width:420px; height:auto; display:block; margin:10px auto 2px}
-.pat-steps{margin:12px 0 0; padding-left:20px; color:var(--ink2); font-size:14px; line-height:1.6}
-.pat-steps li{margin:5px 0}
-.pat-tip{margin-top:11px; font-size:13.5px; color:var(--accent2); background:rgba(242,163,60,.08); border:1px solid rgba(242,163,60,.28); border-radius:10px; padding:9px 11px; line-height:1.5}
-.vid-box{position:relative; width:100%; aspect-ratio:3/4; max-height:62vh; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--line); margin-top:10px}
-.vid-box video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000}
-#vidPlayback{width:100%; border-radius:12px; background:#000; max-height:62vh; display:block; margin-top:10px}
-.seg button:disabled{opacity:.38; cursor:default}
+.modal-box p{font-size:13px; color:var(--ink2); line-height:1.55}
+.modal-box ul{margin:8px 0 0; padding-left:17px; color:var(--ink2); font-size:12.5px; line-height:1.55}
+.modal-box li{margin:4px 0}
+.modal-box .btn-row{margin-top:14px}
+.modal-box a.btn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -367,43 +277,32 @@ details.fret-card[open] summary::after{content:"–"}
   <header class="top">
     <div class="brand">
       <span class="logo" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2.6c3.9 0 7.1 2.6 7.1 6 0 2.4-1.3 4.6-3.3 6.8-1.4 1.5-2.6 3.3-3.2 5.3-.2.7-1 .7-1.2 0-.6-2-1.8-3.8-3.2-5.3-2-2.2-3.3-4.4-3.3-6.8 0-3.4 3.2-6 7.1-6Z" fill="currentColor"/><circle cx="12" cy="8.6" r="1.9" fill="#221405" opacity=".7"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 2.6c3.9 0 7.1 2.6 7.1 6 0 2.4-1.3 4.6-3.3 6.8-1.4 1.5-2.6 3.3-3.2 5.3-.2.7-1 .7-1.2 0-.6-2-1.8-3.8-3.2-5.3-2-2.2-3.3-4.4-3.3-6.8 0-3.4 3.2-6 7.1-6Z" fill="currentColor"/><circle cx="12" cy="8.6" r="1.9" fill="#221405" opacity=".7"/></svg>
       </span>
       <div>
         <h1>기타 연습 코치</h1>
         <p id="todayLabel"></p>
       </div>
     </div>
+    <button id="privacyBtn" class="privacy-btn" type="button" aria-haspopup="dialog">개인정보</button>
   </header>
 
   <main>
-    <!-- ══════════ TAB 1 · 크로메틱 ══════════ -->
+    <!-- ══════════ TAB 1 · 크로메틱 (올인원 스튜디오) ══════════ -->
     <section id="tab-chromatic" class="tab" data-tab="chromatic">
-      <div class="sec-title" style="margin-top:6px"><span>크로메틱 동영상 강의</span></div>
-      <div class="card">
-        <div id="lessonPlayer" class="player-box">
-          <div class="player-empty">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.6v6.8l5.6-3.4L10 8.6Z" fill="currentColor"/></svg>
-            <span>아래 강의를 고르면<br>여기서 바로 재생돼요</span>
-          </div>
-        </div>
-        <div id="lessonMeta" class="player-meta"></div>
-        <div id="lessonList" class="track-list"></div>
-      </div>
 
-      <div class="sec-title"><span>패턴별 크로메틱 연습법</span></div>
-      <div id="patternChips" class="chips"></div>
-      <div id="patternCard" class="card"></div>
-    </section>
-
-    <!-- ══════════ TAB 2 · 코치 ══════════ -->
-    <section id="tab-coach" class="tab" data-tab="coach" hidden>
-      <div class="sec-title" style="margin-top:6px"><span>메트로놈 · 드럼</span></div>
-      <div class="card">
-        <div class="seg-row" style="margin-top:0">
-          <div class="seg" id="metroSoundSeg" role="group" aria-label="소리 종류">
+      <!-- ── SECTION 1 · 스튜디오: 메트로놈/드럼 + 동영상 촬영 · 음성 녹음 ── -->
+      <div class="sec-title" style="margin-top:4px"><span class="step">1</span><span>스튜디오</span><span class="sec-note">메트로놈 · 드럼 · 촬영 · 녹음</span></div>
+      <section id="secStudio" class="card studio" aria-label="스튜디오">
+        <div class="seg-row">
+          <div class="seg" id="metroSoundSeg" role="group" aria-label="반주 소리">
             <button type="button" data-snd="click">메트로놈</button>
             <button type="button" data-snd="drum">드럼</button>
+          </div>
+          <div class="seg" id="timeSigSeg" role="group" aria-label="박자">
+            <button type="button" data-sig="4/4">4/4</button>
+            <button type="button" data-sig="3/4">3/4</button>
+            <button type="button" data-sig="6/8">6/8</button>
           </div>
           <div class="seg" id="drumStyleSeg" role="group" aria-label="드럼 패턴" hidden>
             <button type="button" data-style="basic">기본</button>
@@ -411,158 +310,103 @@ details.fret-card[open] summary::after{content:"–"}
             <button type="button" data-style="groove16">16비트</button>
           </div>
         </div>
-        <p id="drumDesc" class="muted small" style="margin-top:8px"></p>
         <div class="bpm-row">
-          <button id="bpmMinus" class="round-btn" type="button" aria-label="BPM 내리기">−</button>
+          <button id="bpmMinus" class="rbtn" type="button" aria-label="BPM 내리기">−</button>
           <div class="bpm-display"><span id="bpmValue">70</span><small>BPM</small></div>
-          <button id="bpmPlus" class="round-btn" type="button" aria-label="BPM 올리기">＋</button>
+          <button id="bpmPlus" class="rbtn" type="button" aria-label="BPM 올리기">＋</button>
+          <input id="bpmSlider" type="range" min="40" max="200" step="1" value="70" aria-label="BPM 조절">
         </div>
-        <input id="bpmSlider" type="range" min="40" max="200" step="1" value="70" aria-label="BPM 조절">
-        <div class="seg-row">
-          <div class="seg" id="timeSigSeg" role="group" aria-label="박자">
-            <button type="button" data-sig="4/4">4/4</button>
-            <button type="button" data-sig="3/4">3/4</button>
-            <button type="button" data-sig="6/8">6/8</button>
-          </div>
-          <button id="tapBtn" class="btn ghost small" type="button">탭 템포</button>
+        <div id="metroVisual" class="beatbar"></div>
+        <div class="row act-row">
+          <button id="metroBtn" class="btn primary grow" type="button">메트로놈 시작</button>
+          <button id="tapBtn" class="btn small ghost" type="button">탭 템포</button>
         </div>
-        <div id="metroVisual" class="metro-visual"></div>
-        <button id="metroBtn" class="btn primary big" type="button">메트로놈 시작</button>
         <p id="metroHint" class="metro-hint"></p>
-      </div>
 
-      <div class="card">
-        <div class="card-head">
-          <h3>실시간 음정 · 박자</h3>
-          <span class="onset-dot" id="onsetDot" aria-hidden="true"></span>
+        <div class="row rec-row">
+          <button id="videoBtn" class="btn rec-btn" type="button" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M16 10.5 21 7.5v9l-5-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span>동영상 촬영</span>
+          </button>
+          <button id="audioBtn" class="btn rec-btn" type="button" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>음성 녹음</span>
+          </button>
         </div>
 
-        <div id="micGate" class="mic-gate">
-          <span class="mic-badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-          <p>마이크를 켜면 지금 짚은 음의 이름과 센트 편차, 스케일 안팎, 메트로놈·드럼과의 박자 차이를 실시간으로 보여 줘요. 소리·녹음은 기기 밖으로 전송되지 않아요(녹음은 앱을 닫으면 지워지는 임시 보관, 3분이 넘으면 자동으로 멈춰요). 이어폰으로 들으면 반주·메트로놈 소리가 섞이지 않아요.</p>
-          <button id="micGateBtn" class="btn primary big" type="button">마이크 켜고 시작</button>
-          <p id="micError" class="error" hidden></p>
-        </div>
-
-        <div id="tunerBody" hidden>
-          <div class="tuner-top"><span>지금 짚은 음</span><span id="tunerKeyHint"></span></div>
-          <div id="noteName" class="note-big">–</div>
-          <div class="hz-line"><span id="freqText">— Hz</span><span id="centsText">— cents</span></div>
-          <div class="needle-wrap">
-            <span class="n-mark">-50</span>
-            <div class="needle-track"><span class="mid"></span><span id="needle" class="needle"></span></div>
-            <span class="n-mark">+50</span>
+        <!-- 음성 녹음 패널 -->
+        <div id="audioPanel" class="rec-panel" hidden>
+          <div class="rec-head"><span id="audioState" class="pill">대기</span><span id="audioTime" class="rec-time">00:00</span><button id="audioCloseBtn" class="rec-x" type="button" aria-label="음성 녹음 닫기">✕</button></div>
+          <div class="level" aria-hidden="true"><i id="audioLevel"></i></div>
+          <p id="audioError" class="error" hidden></p>
+          <div class="row" style="margin-top:8px">
+            <button id="audioRecBtn" class="btn primary grow" type="button" disabled>● 녹음 시작</button>
           </div>
-          <div id="scaleBadge" class="badge">연주를 기다리는 중</div>
-          <div class="stat-grid">
-            <div><b id="stNotes">0</b><span>들린 음</span></div>
-            <div><b id="stInScale">–</b><span>스케일 안</span></div>
-            <div><b id="stLanding">0</b><span>루트음</span></div>
-            <div><b id="stTiming">–</b><span>박자 정확</span></div>
-          </div>
-          <p id="timingHint" class="timing-hint"></p>
-          <div class="timing-tools">
-            <div class="seg" id="timingDivSeg" role="group" aria-label="박자 판정 단위">
-              <button type="button" data-div="1">4분</button>
-              <button type="button" data-div="2">8분</button>
-              <button type="button" data-div="4">16분</button>
+          <div id="audioPlayBox" hidden>
+            <audio id="audioPlayback" controls playsinline></audio>
+            <div class="row">
+              <button id="audioSaveBtn" class="btn primary small grow" type="button">기기에 저장</button>
+              <button id="audioShareBtn" class="btn small" type="button" hidden>공유</button>
+              <button id="audioDelBtn" class="btn small ghost" type="button">지우기</button>
             </div>
-            <button id="calibBtn" class="btn small ghost" type="button">8번 따라 치기 보정</button>
-          </div>
-          <p id="latencyText" class="timing-hint"></p>
-          <label class="ear-row"><input type="checkbox" id="earphoneToggle"><span>이어폰으로 들어요 · 메트로놈·드럼 소리를 마이크에서 거르지 않음</span></label>
-          <div class="btn-row">
-            <button id="saveRecordBtn" class="btn primary" type="button">오늘 기록 남기기</button>
-            <button id="micStopBtn" class="btn" type="button">마이크 끄기</button>
-          </div>
-          <div class="btn-row" style="margin-top:8px">
-            <button id="statResetBtn" class="btn ghost" type="button">측정 초기화</button>
           </div>
         </div>
-      </div>
 
-      <div class="card scale-card">
-        <div class="scale-head">
-          <h2>오늘의 스케일</h2>
+        <!-- 동영상 촬영 패널 -->
+        <div id="videoPanel" class="rec-panel" hidden>
+          <div class="rec-head"><span id="vidState" class="pill">대기</span><span id="vidTime" class="rec-time">00:00</span><button id="vidCloseBtn" class="rec-x" type="button" aria-label="동영상 촬영 닫기">✕</button></div>
+          <div id="vidPreviewBox" class="vid-box" hidden><video id="vidPreview" playsinline muted autoplay></video></div>
+          <p id="vidError" class="error" hidden></p>
+          <div class="row" id="vidCamRow" style="margin-top:8px">
+            <button id="vidCamBtn" class="btn primary grow" type="button">카메라 켜기</button>
+          </div>
+          <div class="row" id="vidRecRow" style="margin-top:8px" hidden>
+            <button id="vidRecBtn" class="btn primary grow" type="button">● 녹화 시작</button>
+            <button id="vidCamOffBtn" class="btn ghost small" type="button">카메라 끄기</button>
+          </div>
+          <div id="vidPlaybackBox" hidden>
+            <video id="vidPlayback" controls playsinline></video>
+            <div class="row">
+              <button id="vidDownloadBtn" class="btn primary small grow" type="button">기기에 저장</button>
+              <button id="vidShareBtn" class="btn small" type="button" hidden>공유</button>
+              <button id="vidDelBtn" class="btn small ghost" type="button">지우기</button>
+            </div>
+          </div>
         </div>
-        <div class="select-row">
-          <div><label for="coachRoot">키 (루트)</label><select id="coachRoot"></select></div>
-          <div><label for="coachScale">스케일</label><select id="coachScale"></select></div>
-        </div>
-        <div id="scaleNotes" class="scale-notes"></div>
-        <p id="scaleHint" class="relative-line"></p>
-      </div>
+      </section>
 
-      <details class="card fret-card">
-        <summary>이 키의 지판 지도 (0~19프렛)</summary>
-        <div class="fret-wrap"><div id="fretboard"></div></div>
-        <div class="fret-legend"><span><b>●</b> 루트</span><span>○ 나머지 스케일 음</span><span class="fret-scroll-hint">← 옆으로 밀면 크게</span></div>
-      </details>
+      <!-- ── SECTION 2 · 패턴별 크로메틱 ── -->
+      <div class="sec-title"><span class="step">2</span><span>패턴별 크로메틱</span><span class="sec-note">8가지 패턴</span></div>
+      <section id="secPattern" aria-label="패턴별 크로메틱">
+        <div id="patternChips" class="chips"></div>
+        <div id="patternCard" class="card"></div>
+      </section>
 
-      <div class="card rec-card">
-        <div class="card-head"><h3>내 연주 녹음 (소리)</h3><span id="recState" class="pill">대기</span></div>
-        <p class="muted small">녹음은 이 기기에서만 재생돼요. 앱을 닫으면 지워집니다.</p>
-        <div class="btn-row">
-          <button id="recBtn" class="btn primary" type="button" disabled>● 녹음 시작</button>
-          <button id="recClearBtn" class="btn ghost" type="button" hidden>지우기</button>
-        </div>
-        <div id="recPlayback" hidden><audio id="recAudio" controls playsinline></audio></div>
-      </div>
-
-      <div class="card check-card">
-        <div class="card-head"><h3>오늘의 체크리스트</h3><span id="checkScore" class="pill">0 / 0</span></div>
-        <ul id="autoChecks" class="check-list"></ul>
-        <div class="divider"></div>
-        <p class="muted small" style="margin-bottom:8px">스스로 점검</p>
-        <ul id="manualChecks" class="check-list"></ul>
-      </div>
-
-      <div class="card guide-card">
-        <h3 style="font-size:15px;font-weight:800">다음 단계 가이드</h3>
-        <p id="guideText" class="guide-text"></p>
-        <div class="stage2">
-          <span class="pill soon">2단계 예정</span>
-          <p>15초 연주 영상을 AI 코치가 보고 자세·손가락 위치·톤을 짚어 주는 기능은 2단계에서 준비해요. 지금은 이 화면의 음정·박자 수치로만 코칭합니다.</p>
-        </div>
-      </div>
+      <!-- ── SECTION 3 · 크로메틱 동영상 강의 ── -->
+      <div class="sec-title"><span class="step">3</span><span>크로메틱 동영상 강의</span><span class="sec-note">6개</span></div>
+      <section id="secVideos" aria-label="크로메틱 동영상 강의">
+        <div id="lessonList" class="vid-grid"></div>
+      </section>
     </section>
 
-    <!-- ══════════ TAB 3 · 촬영 ══════════ -->
-    <section id="tab-record" class="tab" data-tab="record" hidden>
-      <div class="sec-title" style="margin-top:6px"><span>동영상 촬영 모드</span></div>
-      <div class="card">
-        <div class="card-head"><h3>내 연주 촬영</h3><span id="vidState" class="pill">대기</span></div>
-        <p class="muted small">카메라와 마이크로 연주 모습을 찍어 바로 다시 보고 기기에 저장할 수 있어요. 영상은 기기 밖으로 전송되지 않아요. 처음 한 번 카메라·마이크 권한을 허용해 주세요.</p>
-        <div id="vidPreviewBox" class="vid-box" hidden><video id="vidPreview" playsinline muted autoplay></video></div>
-        <p id="vidError" class="error" hidden></p>
-        <div class="btn-row" id="vidCamRow">
-          <button id="vidCamBtn" class="btn primary big" type="button">카메라 켜기</button>
-        </div>
-        <div class="btn-row" id="vidRecRow" hidden>
-          <button id="vidRecBtn" class="btn primary" type="button">● 녹화 시작</button>
-          <button id="vidCamOffBtn" class="btn ghost" type="button">카메라 끄기</button>
-        </div>
-        <div id="vidPlaybackBox" hidden>
-          <video id="vidPlayback" controls playsinline></video>
-          <div class="btn-row">
-            <button id="vidDownloadBtn" class="btn primary" type="button">기기에 저장</button>
-            <button id="vidShareBtn" class="btn" type="button" hidden>공유하기</button>
-            <button id="vidClearBtn" class="btn ghost" type="button">지우기</button>
-          </div>
-          <p id="vidSaveNote" class="muted small" style="margin-top:8px"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ TAB 4 · 리포트 ══════════ -->
+    <!-- ══════════ TAB 2 · 리포트 ══════════ -->
     <section id="tab-report" class="tab" data-tab="report" hidden>
-      <div id="latestReport" style="margin-top:6px"></div>
+      <div class="card log-card" style="margin-top:4px">
+        <div class="log-now">
+          <span id="logPattern" class="pill accent">1-2-3-4</span>
+          <span id="logSetup" class="muted small">메트로놈 70 BPM · 4/4</span>
+        </div>
+        <button id="logNowBtn" class="btn primary big" type="button" style="margin-top:8px">오늘 연습 기록 남기기</button>
+      </div>
+      <div id="latestReport"></div>
       <div class="sec-title"><span>최근 7일 기록</span></div>
       <div class="card">
         <div id="weekChart"></div>
         <p id="weekSummary" class="muted small week-summary"></p>
       </div>
       <div class="card totals-card"><div id="totals" class="stat-grid"></div></div>
+      <div class="sec-title"><span>녹음 보관함</span><span class="sec-note">앱을 닫으면 지워져요</span></div>
+      <div id="recList" class="card rec-list"></div>
       <div class="sec-title"><span>지난 리포트</span></div>
       <div id="historyList" class="history-list"></div>
       <div class="data-row"><button id="clearSessionsBtn" class="btn ghost small danger" type="button">연습 기록 모두 지우기</button></div>
@@ -574,14 +418,6 @@ details.fret-card[open] summary::after{content:"–"}
       <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="6.5" r="2.2" fill="var(--accent2)"/><circle cx="15" cy="12" r="2.2" fill="var(--accent2)"/><circle cx="11" cy="17.5" r="2.2" fill="var(--accent2)"/></svg>
       <span>크로메틱</span>
     </button>
-    <button type="button" data-tab="coach">
-      <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-      <span>코치</span>
-    </button>
-    <button type="button" data-tab="record">
-      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M16 10.5 21 7.5v9l-5-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-      <span>촬영</span>
-    </button>
     <button type="button" data-tab="report">
       <svg viewBox="0 0 24 24" fill="none"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span>리포트</span>
@@ -590,6 +426,7 @@ details.fret-card[open] summary::after{content:"–"}
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <div id="modal" class="modal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <h3 id="modalTitle"></h3>
@@ -601,23 +438,39 @@ details.fret-card[open] summary::after{content:"–"}
   </div>
 </div>
 
+<div id="privacyModal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <h3 id="privacyTitle">개인정보 · 권한 안내</h3>
+    <p>수집하거나 전송하는 개인정보가 없어요. 소리와 영상은 기기 안에서만 다뤄요.</p>
+    <ul>
+      <li><b>마이크</b> — ‘음성 녹음’·‘동영상 촬영’을 누를 때만 켜져요. 녹음은 기기 메모리에만 보관되고 앱을 닫으면 지워져요(음성은 3분이 넘으면 자동 정지).</li>
+      <li><b>카메라</b> — ‘동영상 촬영’을 누를 때만 켜져요. 영상도 기기 메모리에만 보관돼요(5분이 넘으면 자동 정지).</li>
+      <li><b>기기에 저장</b> — 누를 때만 다운로드 폴더에 파일(guitar-audio·guitar-video)로 저장돼요.</li>
+    </ul>
+    <div class="btn-row">
+      <a id="privacyLink" class="btn ghost" href="./privacy.html" target="_blank" rel="noopener">전체 방침</a>
+      <button id="privacyClose" class="btn primary" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="playerSheet" class="sheet" hidden>
+  <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><b id="sheetTitle"></b><button id="sheetClose" class="icon-btn" type="button" aria-label="닫기">✕</button></div>
+    <div id="sheetPlayer" class="player-box"></div>
+    <p id="sheetNote" class="muted small" style="margin-top:8px"></p>
+    <div class="sheet-foot"><span id="sheetMeta" class="muted small"></span><a id="sheetLink" href="#" target="_blank" rel="noopener noreferrer">유튜브에서 열기</a></div>
+  </div>
+</div>
+
 <script id="gc-core">
 /* =====================================================================
-   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.1.0)
-   (음정 감지 · 스케일 판정 · 박자 판정 · 크로메틱 패턴/영상 데이터 · 드럼 패턴 · 리포트 문구)
+   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.2.0)
+   (크로메틱 패턴/영상 데이터 · 드럼 패턴 · 파일 이름 · 리포트 문구)
    자동 테스트에서 이 블록만 따로 실행합니다.
    ===================================================================== */
-var GC_VERSION = '1.1.0';
-var NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var GC_VERSION = '1.2.0';
 var WEEKDAYS = ['일','월','화','수','목','금','토'];
-
-var SCALES = {
-  majorPent: { name: '메이저 펜타토닉', intervals: [0,2,4,7,9], degrees: ['1','2','3','5','6'] },
-  minorPent: { name: '마이너 펜타토닉', intervals: [0,3,5,7,10], degrees: ['1','♭3','4','5','♭7'] },
-  blues:     { name: '블루스', intervals: [0,3,5,6,7,10], degrees: ['1','♭3','4','♭5','5','♭7'] },
-  none:      { name: '자유 (음정만)', intervals: null, degrees: [] }
-};
-var SCALE_ORDER = ['majorPent','minorPent','blues','none'];
 var TIME_SIGS = ['4/4','3/4','6/8'];
 
 /* 크로메틱 동영상 강의 — 2027-01-01 YouTube oEmbed 200 OK(존재+임베드 허용) 확인분만 넣었습니다. */
@@ -630,78 +483,79 @@ var CHROMATIC_VIDEOS = [
   { id:'3Bk4Zf_jGaM', title:'스파이더 변형 3단계', channel:'Marco Cirillo', note:'1-2-3-4 스파이더에 익숙해지면 도전하는 변형', len:'' }
 ];
 
-/* 패턴별 크로메틱 연습법 — 셀: {s: 줄(0=1번줄 … 5=6번줄), f: 프렛(1~4), n: 손가락(1~4)} */
+/* 패턴별 크로메틱 연습법 — 셀: {s: 줄(0=1번줄 … 5=6번줄), f: 프렛(1~4), n: 손가락(1~4)}
+   steps 는 한 줄에 들어가는 짧은 지시문(v1.2.0 — 스크롤을 줄이기 위해 한 줄씩). */
 var CHROMATIC_PATTERNS = [
   { id:'p1234', name:'1-2-3-4', sub:'기본 크로메틱', order:'1 → 2 → 3 → 4',
     cells:[{s:5,f:1,n:1},{s:5,f:2,n:2},{s:5,f:3,n:3},{s:5,f:4,n:4}],
     steps:[
-      '6번줄 1프렛에 1번, 2프렛에 2번, 3프렛에 3번, 4프렛에 4번 손가락을 차례로 짚어요.',
-      '손가락을 떼지 말고 4개 모두 프렛 위에 둔 채 5번줄 → 1번줄까지 같은 순서로 올라가요.',
-      '1번줄까지 왔다면 4-3-2-1 순서로 6번줄까지 내려와요.',
-      '피킹은 다운·업을 번갈아 하고, 메트로놈 60 BPM 8분 음표에서 4마디씩 끊어 반복해요.'
+      '6번줄 1~4프렛을 1·2·3·4번 손가락으로',
+      '손가락 붙인 채 5번줄→1번줄 올라가기',
+      '내려올 땐 4·3·2·1번 손가락 순서로',
+      '다운·업 피킹, 60 BPM 8분 음표로 4마디'
     ],
     tip:'손가락은 줄 위 1cm 안에 — 손가락이 날아가면 속도가 안 나와요.' },
   { id:'p1243', name:'1-2-4-3', sub:'4번 손가락 먼저 당겨 쓰기', order:'1 → 2 → 4 → 3',
     cells:[{s:5,f:1,n:1},{s:5,f:2,n:2},{s:5,f:4,n:4},{s:5,f:3,n:3}],
     steps:[
-      '1번(1프렛) → 2번(2프렛) → 4번(4프렛) → 3번(3프렛) 순서로 짚어요.',
-      '3번과 4번 순서가 바뀌어도 손가락은 프렛 위에 둔 채로 둬요.',
-      '6번줄 → 1번줄 올라가고 같은 순서로 내려와요.',
-      '메트로놈 60 BPM에서 4마디씩, 한 번도 멈추지 않고 쳐요.'
+      '1번→2번→4번→3번 손가락 순서로 짚어요',
+      '3·4번이 바뀌어도 손가락은 프렛 위에',
+      '6번줄→1번줄 올라갔다 같은 순서로 내려와요',
+      '60 BPM에서 4마디씩 멈추지 않고 반복'
     ],
     tip:'4번 손가락이 3번 손가락을 건너뛰는 느낌을 기억해요.' },
   { id:'p1324', name:'1-3-2-4', sub:'건너뛰기 기본', order:'1 → 3 → 2 → 4',
     cells:[{s:5,f:1,n:1},{s:5,f:3,n:3},{s:5,f:2,n:2},{s:5,f:4,n:4}],
     steps:[
-      '1번(1프렛) → 3번(3프렛) → 2번(2프렛) → 4번(4프렛) 순서예요.',
-      '3번을 짚은 뒤 2번을 짚을 때 3번은 프렛에서 떼지 않아요.',
-      '모든 줄에서 같은 순서로 올라갔다 내려와요.',
-      '익숙해지면 BPM을 5씩 올려요.'
+      '1번(1프렛)→3번→2번→4번 순서예요',
+      '3번은 떼지 않아요, 2번을 짚을 때도',
+      '모든 줄에서 같은 순서로 올라갔다 내려와요',
+      '익숙해지면 BPM을 5씩 올려요'
     ],
     tip:'손가락 사이가 벌어져도 손목은 움직이지 않는 게 포인트.' },
   { id:'p1342', name:'1-3-4-2', sub:'3·4번 묶어 치기', order:'1 → 3 → 4 → 2',
     cells:[{s:5,f:1,n:1},{s:5,f:3,n:3},{s:5,f:4,n:4},{s:5,f:2,n:2}],
     steps:[
-      '1번(1프렛) → 3번(3프렛) → 4번(4프렛) → 2번(2프렛) 순서예요.',
-      '3번·4번은 붙여서 연달아 친 다음 2번으로 돌아와요.',
-      '한 줄이 끝나면 다음 줄의 1번으로 천천히 옮겨가요.',
-      '메트로놈에 맞춰 8분 음표로 왕복해요.'
+      '1번→3번→4번→2번 손가락 순서예요',
+      '3·4번은 붙여서 연달아 친 뒤 2번으로',
+      '한 줄이 끝나면 다음 줄 1번으로 천천히',
+      '메트로놈에 맞춰 8분 음표로 왕복해요'
     ],
     tip:'2번 손가락이 마지막에 오는 게 어색해요. 천천히 정확하게 먼저!' },
   { id:'p1423', name:'1-4-2-3', sub:'가장 넓게 벌리기', order:'1 → 4 → 2 → 3',
     cells:[{s:5,f:1,n:1},{s:5,f:4,n:4},{s:5,f:2,n:2},{s:5,f:3,n:3}],
     steps:[
-      '1번(1프렛) → 4번(4프렛) → 2번(2프렛) → 3번(3프렛) 순서예요.',
-      '1번 다음 바로 4번까지 벌려 짚어요. 손가락 끝으로 짚어요.',
-      '손이 아프면 3번줄처럼 가는 줄에서 먼저 연습해요.',
-      '4마디씩 끊어서 천천히 정확하게 반복해요.'
+      '1번→4번→2번→3번, 가장 넓게 벌려요',
+      '1번 다음 바로 4번까지, 손끝으로 짚어요',
+      '손이 아프면 가는 3번줄에서 먼저 연습',
+      '4마디씩 끊어 천천히 정확하게 반복'
     ],
     tip:'손이 아프면 쉬어 가세요. 정확한 자세가 속도보다 먼저예요.' },
   { id:'p1432', name:'1-4-3-2', sub:'4번부터 되돌아오기', order:'1 → 4 → 3 → 2',
     cells:[{s:5,f:1,n:1},{s:5,f:4,n:4},{s:5,f:3,n:3},{s:5,f:2,n:2}],
     steps:[
-      '1번(1프렛) → 4번(4프렛) → 3번(3프렛) → 2번(2프렛) 순서예요.',
-      '4번에서 3번·2번으로 내려올 때 손가락을 떼지 않아요.',
-      '오르는 줄(6→1번줄)은 같은 순서, 내려오는 줄은 반대로 해 보세요.',
-      '60 BPM에서 손가락이 엉키지 않을 때까지 반복해요.'
+      '1번→4번→3번→2번 순서예요',
+      '4번에서 3·2번으로 내려올 때 떼지 않아요',
+      '올라갈 땐 같은 순서, 내려올 땐 반대로',
+      '60 BPM에서 손이 안 엉킬 때까지 반복'
     ],
     tip:'내려오는 순서가 1-2-3-4가 아니에요! 순서를 소리 내어 세어 보세요.' },
   { id:'p4321', name:'4-3-2-1', sub:'역방향 크로메틱', order:'4 → 3 → 2 → 1',
     cells:[{s:5,f:4,n:4},{s:5,f:3,n:3},{s:5,f:2,n:2},{s:5,f:1,n:1}],
     steps:[
-      '1번줄 4프렛에 4번 손가락부터 시작해 3→2→1번으로 내려와요.',
-      '1번줄 → 6번줄까지 같은 순서로 내려가요.',
-      '올라올 때는 1-2-3-4 순서로 1번줄까지 와요.',
-      '4번 손가락이 중심이니 손목보다 손가락 힘으로 짚어요.'
+      '1번줄 4프렛에서 4번 손가락으로 시작',
+      '4→3→2→1번 순서로 내려와요',
+      '6번줄까지 같은 순서로 내려가요',
+      '약한 4번 손가락 힘으로 짚어요'
     ],
     tip:'4번 손가락이 약해요. 6번줄에서 시작하면 더 어려워요 — 1번줄부터!' },
-  { id:'pspider', name:'줄 넘나들기', sub:'스파이더 (한 손가락씩 다른 줄로)', order:'6번줄 1프렛(1) → 5번줄 2프렛(2) → 4번줄 3프렛(3) → 3번줄 4프렛(4)',
+  { id:'pspider', name:'줄 넘나들기', sub:'스파이더 (한 손가락씩 다른 줄로)', order:'6-1 → 5-2 → 4-3 → 3-4',
     cells:[{s:5,f:1,n:1},{s:4,f:2,n:2},{s:3,f:3,n:3},{s:2,f:4,n:4}],
     steps:[
-      '6번줄 1프렛을 1번 손가락으로 짚고, 5번줄 2프렛 2번, 4번줄 3프렛 3번, 3번줄 4프렛 4번 순서로 내려가요.',
-      '한 손가락씩 다른 줄을 짚는 게 스파이더(거미) 운동이에요.',
-      '3번줄 4프렛까지 내려간 뒤 2번줄·1번줄도 같은 방식으로 이어가요.',
-      '천천히 4마디씩: 한 음씩 또렷하게, 피킹은 다운·업 번갈아요.'
+      '6번줄 1프렛은 1번, 5번줄 2프렛은 2번',
+      '4번줄 3프렛 3번, 3번줄 4프렛 4번',
+      '한 손가락씩 다른 줄을 짚으면 스파이더',
+      '2·1번줄도 이어서 천천히 4마디씩'
     ],
     tip:'손가락을 미리 줄 위에 올려 두고(준비 동작) 순서대로 누르면 훨씬 깔끔해요.' }
 ];
@@ -714,242 +568,76 @@ var DRUM_STYLES = {
 };
 var DRUM_STYLE_ORDER = ['basic','beat8','groove16'];
 
-/* 지판: 1번줄(high e) → 6번줄 순서, 표준 튜닝 MIDI 번호 */
-var OPEN_MIDI = [64, 59, 55, 50, 45, 40];
-
-function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-
-/* Hz → 음이름·옥타브·센트 편차 (A4 = 440Hz) */
-function freqToNote(freq, a4) {
-  if (!(freq > 0)) return null;
-  var a = a4 || 440;
-  var midiFloat = 69 + 12 * Math.log2(freq / a);
-  var midi = Math.round(midiFloat);
-  var cents = Math.round(1200 * Math.log2(freq / (a * Math.pow(2, (midi - 69) / 12))));
-  if (cents > 50) cents = 50; if (cents < -50) cents = -50;
-  var pc = ((midi % 12) + 12) % 12;
-  return { freq: freq, midi: midi, midiFloat: midiFloat, cents: cents,
-    name: NOTE_NAMES[pc], pc: pc, octave: Math.floor(midi / 12) - 1 };
-}
-
-/* 자기상관(정규화) 기반 단음 피치 감지. 65~1250Hz, 기타 단음·벤딩·비브라토용. */
-function detectPitch(buf, sampleRate, opts) {
-  opts = opts || {};
-  var minFreq = opts.minFreq || 65;
-  var maxFreq = opts.maxFreq || 1250;
-  var minRms = opts.minRms != null ? opts.minRms : 0.008;
-  var minClarity = opts.minClarity != null ? opts.minClarity : 0.8;
-  var n = buf.length, i, v;
-  var mean = 0;
-  for (i = 0; i < n; i++) mean += buf[i];
-  mean /= n;
-  var energy = 0;
-  for (i = 0; i < n; i++) { v = buf[i] - mean; energy += v * v; }
-  var rms = Math.sqrt(energy / n);
-  if (!(rms >= minRms)) return null;
-  var minLag = Math.max(2, Math.floor(sampleRate / maxFreq));
-  var maxLag = Math.min(n - 4, Math.floor(sampleRate / minFreq));
-  if (maxLag <= minLag + 2) return null;
-  var corr = new Float32Array(maxLag + 2);
-  var bestLag = -1, bestCorr = 0;
-  for (var lag = minLag; lag <= maxLag; lag++) {
-    var s = 0, e1 = 0, e2 = 0, a, b;
-    var m = n - lag;
-    for (i = 0; i < m; i++) {
-      a = buf[i] - mean; b = buf[i + lag] - mean;
-      s += a * b; e1 += a * a; e2 += b * b;
-    }
-    var c = s / Math.sqrt(e1 * e2 + 1e-12);
-    corr[lag] = c;
-    if (c > bestCorr) { bestCorr = c; bestLag = lag; }
-  }
-  if (bestLag < 0 || bestCorr < minClarity) return null;
-  /* 탐색 범위 경계에서 끝난 최대값은 진짜 주기가 아니다 (범위 밖 저음/고음 거르기) */
-  if (bestLag <= minLag || bestLag >= maxLag) return null;
-  /* 배음(2배 주기)을 먼저 잡은 경우를 막기 위해, bestLag보다 앞에 있는 유사 피크를 먼저 씁니다. */
-  var chosen = bestLag;
-  for (lag = minLag + 1; lag < bestLag; lag++) {
-    if (corr[lag] > corr[lag - 1] && corr[lag] >= corr[lag + 1] && corr[lag] >= 0.9 * bestCorr) { chosen = lag; break; }
-  }
-  var y0 = corr[chosen - 1], y1 = corr[chosen], y2 = corr[chosen + 1];
-  var denom = y0 - 2 * y1 + y2;
-  var shift = Math.abs(denom) > 1e-12 ? 0.5 * (y0 - y2) / denom : 0;
-  if (shift > 1) shift = 1; if (shift < -1) shift = -1;
-  var freq = sampleRate / (chosen + shift);
-  if (!(freq >= minFreq && freq <= maxFreq)) return null;
-  return { freq: freq, clarity: bestCorr };
-}
-
-/* 스케일 음 집합 (피치 클래스 0~11). none이면 null */
-function scalePitchClasses(rootPc, scaleId) {
-  var sc = SCALES[scaleId];
-  if (!sc || !sc.intervals) return null;
-  var out = [];
-  for (var i = 0; i < sc.intervals.length; i++) out.push(((rootPc + sc.intervals[i]) % 12 + 12) % 12);
-  return out;
-}
-
-function scaleNoteNames(rootPc, scaleId) {
-  var pcs = scalePitchClasses(rootPc, scaleId);
-  if (!pcs) return [];
-  return pcs.map(function (pc) { return NOTE_NAMES[pc]; });
-}
-
-/* 한 음이 스케일 안인지·루트인지 */
-function judgeNote(midi, rootPc, scaleId) {
-  var pc = ((Math.round(midi) % 12) + 12) % 12;
-  var root = ((rootPc % 12) + 12) % 12;
-  var pcs = scalePitchClasses(root, scaleId);
-  if (!pcs) return { inScale: null, landing: false, degree: '' };
-  var idx = pcs.indexOf(pc);
-  return { inScale: idx >= 0, landing: pc === root, degree: idx >= 0 ? SCALES[scaleId].degrees[idx] : '' };
-}
-
-/* 같은 5음을 쓰는 나란한조 (메이저 ↔ 마이너) */
-function relativeRoot(rootPc, scaleId) {
-  var r = ((rootPc % 12) + 12) % 12;
-  if (scaleId === 'majorPent') return (r + 9) % 12;
-  if (scaleId === 'minorPent' || scaleId === 'blues') return (r + 3) % 12;
+function findPatternById(id) {
+  for (var i = 0; i < CHROMATIC_PATTERNS.length; i++) if (CHROMATIC_PATTERNS[i].id === id) return CHROMATIC_PATTERNS[i];
   return null;
 }
-
-function scaleHintText(rootPc, scaleId) {
-  var root = ((rootPc % 12) + 12) % 12;
-  if (scaleId === 'none') return '음정만 표시하고 스케일 판정은 하지 않아요.';
-  var rel = relativeRoot(root, scaleId);
-  if (scaleId === 'majorPent') return NOTE_NAMES[root] + ' 메이저 펜타토닉 = ' + NOTE_NAMES[rel] + ' 마이너 펜타토닉 (같은 5음) · 루트 ' + NOTE_NAMES[root];
-  if (scaleId === 'minorPent') return NOTE_NAMES[root] + ' 마이너 펜타토닉 = ' + NOTE_NAMES[rel] + ' 메이저 펜타토닉 (같은 5음) · 루트 ' + NOTE_NAMES[root];
-  return NOTE_NAMES[root] + ' 블루스 스케일 (펜타토닉 + ♭5) = ' + NOTE_NAMES[rel] + ' 메이저 펜타토닉에 ♭5 하나 더 · 루트 ' + NOTE_NAMES[root];
-}
-
-/* 유튜브 URL 또는 11자리 ID → 영상 ID (없으면 null) */
-function parseYouTubeId(input) {
-  if (!input) return null;
-  var s = String(input).trim();
-  var m = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([A-Za-z0-9_-]{11})/);
-  if (m) return m[1];
-  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+function findVideoById(id) {
+  for (var i = 0; i < CHROMATIC_VIDEOS.length; i++) if (CHROMATIC_VIDEOS[i].id === id) return CHROMATIC_VIDEOS[i];
   return null;
 }
-
 function youtubeEmbedUrl(id, autoplay) {
   return 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1' + (autoplay ? '&autoplay=1' : '');
 }
 
-/* 박자 판정: -tol ~ +tol 은 정확, 그보다 이르면 early / 늦으면 late */
-function classifyTiming(diffMs, tol) {
-  tol = tol || 60;
-  if (diffMs > -tol && diffMs < tol) return 'good';
-  return diffMs < 0 ? 'early' : 'late';
+/* 날짜 키(로컬) YYYY-MM-DD */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function localDateKey(d) {
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function dateKeyOf(ts) { return localDateKey(new Date(ts)); }
+function formatShareDate(ts) {
+  var d = new Date(ts);
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEKDAYS[d.getDay()] + ')';
+}
+function formatClock(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  var h = Math.floor(m / 60); m = m % 60;
+  return h > 0 ? h + ':' + pad2(m) + ':' + pad2(s) : pad2(m) + ':' + pad2(s);
 }
 
-/* 박자 허용폭(ms): 격자 간격의 20%, 최대 60ms, 최소 12ms.
-   격자가 촘촘한 빠른 곡에서 ±60ms 를 그대로 쓰면 어디에 쳐도 '정확'이 되므로 간격에 비례해 줄인다. */
-function timingTolerance(unitMs) {
-  if (!(unitMs > 0)) return 60;
-  return Math.round(Math.max(12, Math.min(60, unitMs * 0.2)) * 10) / 10;
+/* 녹음·영상 파일 이름 — guitar-audio-YYYYMMDD-HHMM.webm / .mp4, guitar-video-… */
+function recordingExt(mime) { return /mp4/i.test(String(mime || '')) ? 'mp4' : 'webm'; }
+function recordingFileName(kind, date, mime) {
+  var d = date || new Date();
+  var k = kind === 'video' ? 'video' : 'audio';
+  return 'guitar-' + k + '-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.' + recordingExt(mime);
+}
+function formatSize(bytes) {
+  if (!(bytes > 0)) return '0 KB';
+  if (bytes >= 1024 * 1024) return (Math.round(bytes / 1024 / 1024 * 10) / 10) + ' MB';
+  return Math.max(1, Math.round(bytes / 1024)) + ' KB';
 }
 
-/* 메트로놈 클릭·드럼 소리가 스피커를 거쳐 마이크로 새어 들어온 타격인지 판별.
-   clicks: [{t: 예약 시각(초), freq: 클릭 주파수(Hz, 드럼은 0)}], onsetTime: 감지 시각(초), freq: 감지 음(Hz, 없으면 null)
-   예약 시각 앞 30ms ~ 뒤 140ms 안에서 음정이 없거나, 드럼(freq 0)이거나, 클릭 음높이(±5%)이면 반주 소리로 본다. */
-function isClickBleed(clicks, onsetTime, freq) {
-  if (!clicks || !clicks.length) return false;
-  for (var i = 0; i < clicks.length; i++) {
-    var c = clicks[i];
-    if (onsetTime < c.t - 0.03 || onsetTime > c.t + 0.14) continue;
-    if (!freq || !c.freq) return true;
-    var r = freq / c.freq;
-    if (r > 0.95 && r < 1.05) return true;
+/* 반주 요약 문구: '메트로놈 70 BPM · 4/4' / '드럼 8비트 70 BPM' */
+function soundSummary(metroSound, drumStyle, timeSig, bpm) {
+  if (metroSound === 'drum') {
+    var st = DRUM_STYLES[drumStyle] || DRUM_STYLES.basic;
+    return '드럼 ' + st.name + ' ' + bpm + ' BPM';
   }
-  return false;
+  return '메트로놈 ' + bpm + ' BPM · ' + (TIME_SIGS.indexOf(timeSig) >= 0 ? timeSig : '4/4');
 }
 
 /* 주소(링크) 패턴: http(s)://·www. 뿐 아니라 'youtube.com/…', 'naver.me/…' 처럼 스킴 없는 주소도 잡는다 */
 var URL_PATTERN = /https?:\/\/\S+|www\.\S+|\b[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|me|io|kr|be|ly|gl|app|link|tv|co\.kr)\b(?:\/\S*)?/gi;
 
-/* 날짜 키(로컬) YYYY-MM-DD */
-function localDateKey(d) {
-  var m = d.getMonth() + 1, day = d.getDate();
-  return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
-}
-function dateKeyOf(ts) { return localDateKey(new Date(ts)); }
-
-function formatShareDate(ts) {
-  var d = new Date(ts);
-  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEKDAYS[d.getDay()] + ')';
-}
-
-function formatClock(sec) {
-  sec = Math.max(0, Math.floor(sec || 0));
-  var m = Math.floor(sec / 60), s = sec % 60;
-  var h = Math.floor(m / 60); m = m % 60;
-  function p(x) { return (x < 10 ? '0' : '') + x; }
-  return h > 0 ? h + ':' + p(m) + ':' + p(s) : p(m) + ':' + p(s);
-}
-
-/* 연습 세션 하나를 평가 → 잘한 점 한 줄 + 다음 연습 추천 한 줄 (연습 시간 없음 — v1.1.0) */
-function evaluateSession(s) {
-  var st = s.stats || {};
-  var notes = st.notes || 0, inScale = st.inScale || 0, landing = st.landing || 0;
-  var timed = st.timed || 0, onTime = st.onTime || 0;
-  var hasScale = !!(s.scaleId && s.scaleId !== 'none' && SCALES[s.scaleId]);
-  var scaleRate = (hasScale && notes > 0) ? inScale / notes : null;
-  var timingRate = timed > 0 ? onTime / timed : null;
-
-  var goods = [];
-  /* 표본이 20개 미만이면 비율 칭찬은 하지 않는다 */
-  if (notes >= 20 && scaleRate !== null && scaleRate >= 0.9) goods.push('스케일 안 음을 90% 이상 정확히 짚었어요.');
-  else if (notes >= 20 && scaleRate !== null && scaleRate >= 0.75) goods.push('스케일 안 음을 안정적으로 짚었어요.');
-  /* landing 은 머문 시간이 아니라 루트음을 친 횟수다 */
-  if (landing >= 3) goods.push('루트음(' + s.keyName + ')을 ' + landing + '번 쳤어요.');
-  if (timingRate !== null && timingRate >= 0.8 && timed >= 8) goods.push('박자 정확도 ' + Math.round(timingRate * 100) + '% — 그루브가 단단해요.');
-  if (!goods.length) {
-    goods.push(notes > 0 ? '오늘 연습을 기록했어요. 마이크로 잰 숫자가 쌓이고 있어요.' : '오늘 연습을 기록했어요. 마이크를 켜고 연주하면 스케일·박자 점수가 여기에 쌓여요.');
-  }
-  var good = goods.slice(0, 2).join(' ');
-
-  var next;
-  var sc = SCALES[s.scaleId] || null;
-  var scName = sc ? sc.name : '스케일';
-  var scCount = (sc && sc.intervals) ? sc.intervals.length : 5;
-  if (notes < 10) next = '코치 탭에서 마이크를 켜고 1분만 연주해 보면 음정·박자를 숫자로 볼 수 있어요.';
-  else if (timingRate !== null && timingRate < 0.6 && timed >= 8) next = '메트로놈 ' + s.bpm + '에 맞춰 4마디씩 끊어서 박자부터 다져 보세요.';
-  else if (notes >= 20 && scaleRate !== null && scaleRate < 0.75) next = scName + ' ' + scCount + '음을 한 음씩 천천히 짚으며 손가락 위치를 확인해 보세요.';
-  else next = '크로메틱 패턴을 4마디씩 끊어 반복하고, 메트로놈 BPM을 5 올려 같은 패턴을 해 보세요.';
-
-  return { good: good, next: next, scaleRate: scaleRate, timingRate: timingRate };
-}
-
 /* 공유용 순수 텍스트 — 링크(URL) 금지 원칙: 메모에 들어온 주소도 지웁니다. */
 function reportShareText(s) {
-  var ev = evaluateSession(s);
+  var p = findPatternById(s.patternId) || CHROMATIC_PATTERNS[0];
   var L = [];
-  L.push('🎸 기타 연습 리포트 · ' + formatShareDate(s.ts));
-  L.push('연습 · ' + s.routineName);
-  var sc = SCALES[s.scaleId] || null;
-  var keyPart = s.keyName + (s.scaleId === 'none' || !sc ? '' : ' ' + sc.name);
-  L.push('키 · ' + keyPart + ' / BPM ' + s.bpm + ' / ' + (s.timeSig || '4/4'));
-  L.push('');
-  var st = s.stats || {};
-  if ((st.notes || 0) > 0 || (st.timed || 0) > 0) {
-    if (ev.scaleRate !== null) L.push('스케일 적중률 ' + Math.round(ev.scaleRate * 100) + '% (' + (st.notes || 0) + '개 중 ' + (st.inScale || 0) + '개)');
-    if (ev.timingRate !== null) L.push('박자 정확도 ' + Math.round(ev.timingRate * 100) + '% (정확 ' + (st.onTime || 0) + ' · 빠름 ' + (st.early || 0) + ' · 늦음 ' + (st.late || 0) + ')');
-    L.push('루트음(' + s.keyName + ') ' + (st.landing || 0) + '번');
-  } else {
-    L.push('음정·박자 측정 없음 (코치 탭에서 마이크를 켜면 다음부터 숫자로 남아요)');
-  }
-  L.push('');
-  L.push('잘한 점 · ' + ev.good);
-  L.push('다음 연습 · ' + ev.next);
+  L.push('🎸 기타 연습 기록 · ' + formatShareDate(s.ts));
+  L.push('패턴 · ' + p.name + ' (' + p.sub + ')');
+  L.push('반주 · ' + soundSummary(s.metroSound, s.drumStyle, s.timeSig, s.bpm));
+  if (p.tip) L.push('팁 · ' + p.tip);
   if (s.memo && s.memo.trim()) {
     var memo = s.memo.replace(URL_PATTERN, ' ').replace(/\s+/g, ' ').trim();
-    if (memo) { L.push(''); L.push('메모 · ' + memo); }
+    if (memo) { L.push('메모 · ' + memo); }
   }
   return L.join('\n');
 }
 
-/* 최근 7일(오늘 포함) 기록 횟수 (v1.1.0: 연습 시간 타이머가 없어 기록 수로 그립니다) */
+/* 최근 7일(오늘 포함) 기록 횟수 */
 function last7Days(sessions, now) {
   var out = [];
   for (var i = 6; i >= 0; i--) {
@@ -973,6 +661,19 @@ function streakDays(sessions, now) {
   return count;
 }
 
+/* 가장 많이 기록한 패턴 이름 (없으면 '–') */
+function topPatternName(sessions) {
+  var counts = {}, best = '', bestN = 0;
+  for (var i = 0; i < sessions.length; i++) {
+    var p = findPatternById(sessions[i].patternId);
+    var name = (p ? p.name : sessions[i].patternName) || '';
+    if (!name) continue;
+    counts[name] = (counts[name] || 0) + 1;
+    if (counts[name] > bestN) { bestN = counts[name]; best = name; }
+  }
+  return best || '–';
+}
+
 /* 공유 문구에 링크가 들어갔는지 검사 (테스트용) */
 function countUrls(text) {
   var m = String(text || '').match(/https?:\/\/|www\.|youtu\.be|youtube\.com|\b[A-Za-z0-9-]+\.(?:com|net|org|me|io|kr|be|ly|gl|app|link|tv|co\.kr)\b|:\/\//gi);
@@ -982,29 +683,19 @@ function countUrls(text) {
 </script>
 <script id="gc-app">
 /* =====================================================================
-   gc-app — 화면·오디오·저장 (v1.1.0 · 이 기기 안에서만 동작)
-   크로메틱(영상 강의 + 패턴별 연습법) · 코치(메트로놈/드럼 + 마이크 음정·박자) · 촬영(동영상 녹화) · 리포트
+   gc-app — 화면·오디오·저장 (v1.2.0 · 이 기기 안에서만 동작)
+   크로메틱 올인원 스튜디오(메트로놈/드럼 + 동영상 촬영 + 음성 녹음 + 패턴 + 영상 강의) · 리포트
    ===================================================================== */
 (function () {
   'use strict';
 
-  var LS_KEY = 'guitarCoach.v2';
+  var LS_KEY = 'guitarCoach.v3';
   var $ = function (id) { return document.getElementById(id); };
-  var TABS = ['chromatic', 'coach', 'record', 'report'];
-
-  function freshStats() { return { notes: 0, inScale: 0, landing: 0, onsets: 0, timed: 0, onTime: 0, early: 0, late: 0 }; }
-  function cloneStats(s) { return { notes: s.notes, inScale: s.inScale, landing: s.landing, onsets: s.onsets, timed: s.timed || 0, onTime: s.onTime, early: s.early, late: s.late }; }
-
-  var MANUAL_CHECKS = [
-    { id: 'posture', label: '어깨와 손목에 힘을 뺐어요' },
-    { id: 'pick', label: '피크를 가볍게 잡았어요' },
-    { id: 'foot', label: '발로 박자를 세며 쳤어요' },
-    { id: 'loop', label: '4마디씩 끊어서 반복했어요' }
-  ];
+  var TABS = ['chromatic', 'report'];
 
   function defaultState() {
     return {
-      v: 2,
+      v: 3,
       sessions: [],
       settings: {
         tab: 'chromatic',
@@ -1012,16 +703,10 @@ function countUrls(text) {
         timeSig: '4/4',
         metroSound: 'click',
         drumStyle: 'basic',
-        coachRootPc: 9,
-        coachScaleId: 'minorPent',
-        manualChecks: {},
-        lastReportId: null,
-        expandedId: null,
-        timingDiv: 2,
-        latencyMs: 0,
-        earphones: false,
         patternId: 'p1234',
-        videoId: ''
+        videoId: '',
+        lastReportId: null,
+        expandedId: null
       }
     };
   }
@@ -1031,38 +716,22 @@ function countUrls(text) {
     if (!isFinite(v)) return d;
     return Math.max(lo, Math.min(hi, v));
   }
-  function normalizeStatsObj(st) {
-    st = (st && typeof st === 'object') ? st : {};
-    return {
-      notes: Math.round(clampNum(st.notes, 0, 0, 1e7)),
-      inScale: Math.round(clampNum(st.inScale, 0, 0, 1e7)),
-      landing: Math.round(clampNum(st.landing, 0, 0, 1e7)),
-      onsets: Math.round(clampNum(st.onsets, 0, 0, 1e7)),
-      timed: Math.round(clampNum(st.timed, 0, 0, 1e7)),
-      onTime: Math.round(clampNum(st.onTime, 0, 0, 1e7)),
-      early: Math.round(clampNum(st.early, 0, 0, 1e7)),
-      late: Math.round(clampNum(st.late, 0, 0, 1e7))
-    };
-  }
   function normalizeSessionObj(x) {
     if (!x || typeof x !== 'object') return null;
     var ts = Number(x.ts);
     if (!isFinite(ts) || ts <= 0) return null;
-    var scaleId = SCALES[x.scaleId] ? x.scaleId : 'none';
-    var keyPc = Math.round(clampNum(x.keyPc, 0, 0, 11));
+    var pat = findPatternById(x.patternId) || CHROMATIC_PATTERNS[0];
+    var sound = (x.metroSound === 'drum') ? 'drum' : 'click';
     return {
       id: (typeof x.id === 'string' && x.id) ? x.id : ('s' + Math.round(ts)),
       ts: ts,
       dateKey: (typeof x.dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.dateKey)) ? x.dateKey : localDateKey(new Date(ts)),
-      routineId: typeof x.routineId === 'string' ? x.routineId : '',
-      routineName: (typeof x.routineName === 'string' && x.routineName) ? x.routineName : '코치 연습',
-      keyPc: keyPc,
-      keyName: (typeof x.keyName === 'string' && x.keyName) ? x.keyName : NOTE_NAMES[keyPc],
-      scaleId: scaleId,
-      scaleName: SCALES[scaleId].name,
+      patternId: pat.id,
+      patternName: pat.name,
       bpm: Math.round(clampNum(x.bpm, 70, 40, 200)),
+      metroSound: sound,
+      drumStyle: sound === 'drum' ? (DRUM_STYLES[x.drumStyle] ? x.drumStyle : 'basic') : null,
       timeSig: TIME_SIGS.indexOf(x.timeSig) >= 0 ? x.timeSig : '4/4',
-      stats: normalizeStatsObj(x.stats),
       memo: typeof x.memo === 'string' ? x.memo.slice(0, 300) : ''
     };
   }
@@ -1098,26 +767,16 @@ function countUrls(text) {
       if (TIME_SIGS.indexOf(src.timeSig) >= 0) dst.timeSig = src.timeSig;
       if (src.metroSound === 'click' || src.metroSound === 'drum') dst.metroSound = src.metroSound;
       if (DRUM_STYLES[src.drumStyle]) dst.drumStyle = src.drumStyle;
-      dst.coachRootPc = Math.round(clampNum(src.coachRootPc, dst.coachRootPc, 0, 11));
-      if (SCALES[src.coachScaleId]) dst.coachScaleId = src.coachScaleId;
-      dst.manualChecks = {};
-      if (src.manualChecks && typeof src.manualChecks === 'object') {
-        for (i = 0; i < MANUAL_CHECKS.length; i++) if (src.manualChecks[MANUAL_CHECKS[i].id]) dst.manualChecks[MANUAL_CHECKS[i].id] = true;
-      }
+      if (findPatternById(src.patternId)) dst.patternId = src.patternId;
+      if (findVideoById(src.videoId)) dst.videoId = src.videoId;
       if (typeof src.lastReportId === 'string' && src.lastReportId) dst.lastReportId = src.lastReportId;
       if (typeof src.expandedId === 'string' && src.expandedId) dst.expandedId = src.expandedId;
-      if ([1, 2, 4].indexOf(src.timingDiv) >= 0) dst.timingDiv = src.timingDiv;
-      dst.latencyMs = Math.round(clampNum(src.latencyMs, 0, -100, 300));
-      dst.earphones = !!src.earphones;
-      if (CHROMATIC_PATTERNS.some(function (p) { return p.id === src.patternId; })) dst.patternId = src.patternId;
-      if (CHROMATIC_VIDEOS.some(function (v) { return v.id === src.videoId; })) dst.videoId = src.videoId;
     }
     return base;
   }
 
   var state = loadState();
   var settings = state.settings;
-  var practice = { stats: freshStats() };
 
   var saveWarned = false;
   function saveState() {
@@ -1166,7 +825,29 @@ function countUrls(text) {
   $('modalCancel').addEventListener('click', function () { var cb = modalCancelCb; closeModal(); if (cb) cb(); });
   $('modalOk').addEventListener('click', function () { var cb = modalCb; closeModal(); if (cb) cb(); });
   $('modal').addEventListener('click', function (e) { if (e.target === $('modal') && !modalLock) closeModal(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('modal').hidden && !modalLock) closeModal(); });
+
+  /* ── 개인정보 안내 모달 ── */
+  var privacyPrevFocus = null;
+  function openPrivacy() {
+    privacyPrevFocus = document.activeElement;
+    $('privacyModal').hidden = false;
+    try { $('privacyClose').focus(); } catch (e) {}
+  }
+  function closePrivacy() {
+    $('privacyModal').hidden = true;
+    try { if (privacyPrevFocus && privacyPrevFocus.focus) privacyPrevFocus.focus(); } catch (e) {}
+    privacyPrevFocus = null;
+  }
+  $('privacyBtn').addEventListener('click', openPrivacy);
+  $('privacyClose').addEventListener('click', closePrivacy);
+  $('privacyModal').addEventListener('click', function (e) { if (e.target === $('privacyModal')) closePrivacy(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!$('playerSheet').hidden) { closeLesson(); return; }
+    if (!$('privacyModal').hidden) { closePrivacy(); return; }
+    if (!$('modal').hidden && !modalLock) closeModal();
+  });
 
   function copyFallback(text) {
     try {
@@ -1195,15 +876,6 @@ function countUrls(text) {
     } else copyText(text);
   }
 
-  function statsHaveData() { var st = practice.stats; return !!(st && (st.notes + st.onsets + st.timed) > 0); }
-  /* 루틴(스케일)·키가 바뀌면 지금까지의 음정·박자 측정값은 다른 기준의 값이므로 섞지 않고 새로 시작한다 */
-  function resetStatsForContext() {
-    if (!statsHaveData()) return;
-    practice.stats = freshStats();
-    updateStatsUI();
-    toast('키·스케일이 바뀌어 측정 값을 새로 시작했어요.');
-  }
-
   /* ── tabs ── */
   function switchTab(tab) {
     if (TABS.indexOf(tab) < 0) tab = 'chromatic';
@@ -1218,7 +890,6 @@ function countUrls(text) {
     }
     saveState();
     if (tab === 'report') renderReports();
-    if (tab === 'coach') renderCoachStatic();
   }
   (function () {
     var btns = document.querySelectorAll('#bottomNav button');
@@ -1230,99 +901,7 @@ function countUrls(text) {
     }
   })();
 
-  /* ═══════════════ TAB 1 · 크로메틱 ═══════════════ */
-  function findVideo(id) {
-    for (var i = 0; i < CHROMATIC_VIDEOS.length; i++) if (CHROMATIC_VIDEOS[i].id === id) return CHROMATIC_VIDEOS[i];
-    return null;
-  }
-  function renderLessons() {
-    var html = '';
-    for (var i = 0; i < CHROMATIC_VIDEOS.length; i++) {
-      var v = CHROMATIC_VIDEOS[i];
-      html += '<button type="button" class="track-row' + (v.id === settings.videoId ? ' playing' : '') + '" data-vid="' + esc(v.id) + '">'
-        + '<span class="play-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.8v8.4L10.4 6 3 1.8Z" fill="currentColor"/></svg></span>'
-        + '<span class="track-info"><b>' + esc(v.title) + '</b><small>' + esc(v.channel) + (v.len ? ' · ' + esc(v.len) : '') + ' · ' + esc(v.note) + '</small></span>'
-        + '</button>';
-    }
-    $('lessonList').innerHTML = html;
-  }
-  function playLesson(v) {
-    if (!v) return;
-    $('lessonPlayer').innerHTML = '<iframe src="' + youtubeEmbedUrl(v.id, true) + '" title="크로메틱 강의" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-    settings.videoId = v.id;
-    saveState();
-    var meta = '<span><b>' + esc(v.title) + '</b> · ' + esc(v.channel) + '</span>';
-    meta += '<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener noreferrer">유튜브에서 열기</a>';
-    $('lessonMeta').innerHTML = meta;
-    renderLessons();
-  }
-  $('lessonList').addEventListener('click', function (e) {
-    var b = e.target.closest('.track-row');
-    if (!b) return;
-    playLesson(findVideo(b.getAttribute('data-vid')));
-  });
-
-  function findPattern(id) {
-    for (var i = 0; i < CHROMATIC_PATTERNS.length; i++) if (CHROMATIC_PATTERNS[i].id === id) return CHROMATIC_PATTERNS[i];
-    return CHROMATIC_PATTERNS[0];
-  }
-  function renderPatternChips() {
-    var html = '';
-    for (var i = 0; i < CHROMATIC_PATTERNS.length; i++) {
-      var p = CHROMATIC_PATTERNS[i];
-      html += '<button type="button" class="chip' + (p.id === settings.patternId ? ' active' : '') + '" data-pid="' + esc(p.id) + '" aria-pressed="' + (p.id === settings.patternId ? 'true' : 'false') + '">' + esc(p.name) + '</button>';
-    }
-    $('patternChips').innerHTML = html;
-  }
-  /* 4프렛 × 6줄 지판 위에 손가락 번호를 그린 패턴 그림 */
-  function patternSvg(p) {
-    var W = 360, H = 232, left = 46, top = 30, fw = (W - left - 16) / 4, gap = 30;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="pat-svg" role="img" aria-label="' + esc(p.name) + ' 패턴 지판 그림">';
-    var f;
-    for (f = 1; f <= 4; f++) {
-      var x = left + f * fw;
-      s += '<line x1="' + (left + (f - 1) * fw) + '" y1="' + (top - 14) + '" x2="' + (left + (f - 1) * fw) + '" y2="' + (top + 5 * gap + 14) + '" stroke="#4d3a2b" stroke-width="1"/>';
-      s += '<text x="' + (left + (f - 0.5) * fw) + '" y="' + (top - 18) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#a3907a">' + f + '프렛</text>';
-    }
-    s += '<line x1="' + (left + 4 * fw) + '" y1="' + (top - 14) + '" x2="' + (left + 4 * fw) + '" y2="' + (top + 5 * gap + 14) + '" stroke="#4d3a2b" stroke-width="1"/>';
-    var strNames = ['1번줄', '2번줄', '3번줄', '4번줄', '5번줄', '6번줄'];
-    for (var st = 0; st < 6; st++) {
-      var y = top + st * gap;
-      s += '<line x1="' + left + '" y1="' + y + '" x2="' + (left + 4 * fw) + '" y2="' + y + '" stroke="#6b5745" stroke-width="' + (1.8 - st * 0.14).toFixed(1) + '"/>';
-      s += '<text x="' + (left - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#a3907a">' + strNames[st] + '</text>';
-    }
-    for (var i = 0; i < p.cells.length; i++) {
-      var c = p.cells[i];
-      var cx = left + (c.f - 0.5) * fw, cy = top + c.s * gap;
-      s += '<circle cx="' + cx + '" cy="' + cy + '" r="14" fill="' + (i === 0 ? '#f2a33c' : '#2b2118') + '" stroke="' + (i === 0 ? '#ffcf7a' : '#8a6a48') + '" stroke-width="1.6"/>';
-      s += '<text x="' + cx + '" y="' + (cy + 4.5) + '" text-anchor="middle" font-size="13" font-weight="800" fill="' + (i === 0 ? '#221405' : '#f5ecdc') + '">' + c.n + '</text>';
-      s += '<text x="' + cx + '" y="' + (cy - 19) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#95836d">' + (i + 1) + '</text>';
-    }
-    s += '</svg>';
-    return s;
-  }
-  function renderPatternCard() {
-    var p = findPattern(settings.patternId);
-    var html = '';
-    html += '<p class="routine-name">' + esc(p.name) + '</p>';
-    html += '<p class="order-badge" style="margin-top:6px">' + esc(p.sub) + ' · 순서: ' + esc(p.order) + '</p>';
-    html += patternSvg(p);
-    html += '<ol class="pat-steps">';
-    for (var i = 0; i < p.steps.length; i++) html += '<li>' + esc(p.steps[i]) + '</li>';
-    html += '</ol>';
-    html += '<p class="pat-tip">' + esc(p.tip) + '</p>';
-    $('patternCard').innerHTML = html;
-  }
-  $('patternChips').addEventListener('click', function (e) {
-    var b = e.target.closest('.chip');
-    if (!b) return;
-    settings.patternId = b.getAttribute('data-pid');
-    saveState();
-    renderPatternChips();
-    renderPatternCard();
-  });
-
-  /* ═══════════════ 공유 오디오 (메트로놈·드럼·마이크 분석 공용) ═══════════════ */
+  /* ═══════════════ SECTION 1 · 메트로놈 · 드럼 ═══════════════ */
   var sharedCtx = null;
   function getAudio() {
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -1332,11 +911,9 @@ function countUrls(text) {
     return sharedCtx;
   }
 
-  /* ── 메트로놈 · 드럼 ── */
   var metro = {
-    running: false, audio: null, timer: null, anchor: 0, step: 0, cfg: null,
-    queue: [], raf: null, shown: -1, lastTap: 0, tapTimes: [],
-    clicks: []   /* 예약한 소리 시각·주파수 — 마이크로 새어 들어온 반주 소리를 연주로 세지 않기 위해 */
+    running: false, timer: null, anchor: 0, step: 0, cfg: null,
+    queue: [], raf: null, shown: -1, lastTap: 0, tapTimes: []
   };
 
   function metroConfig() {
@@ -1408,22 +985,16 @@ function countUrls(text) {
 
   function scheduleStepSound(ctx, t, i, cfg) {
     if (cfg.kind === 'drum') {
-      var st = cfg.style, any = false;
-      if (st.kick.indexOf(i) >= 0) { drumKick(ctx, t); any = true; }
-      if (st.snare.indexOf(i) >= 0) { drumSnare(ctx, t); any = true; }
-      if (st.hat.indexOf(i) >= 0) { drumHat(ctx, t, i % 4 === 0); any = true; }
-      if (any) metro.clicks.push({ t: t, freq: 0 });
+      var st = cfg.style;
+      if (st.kick.indexOf(i) >= 0) drumKick(ctx, t);
+      if (st.snare.indexOf(i) >= 0) drumSnare(ctx, t);
+      if (st.hat.indexOf(i) >= 0) drumHat(ctx, t, i % 4 === 0);
     } else if (cfg.sig === '6/8') {
       var acc = (i === 0 || i === 3);
-      var f = acc ? 1280 : 880;
-      clickSnd(ctx, t, f, acc ? 0.5 : 0.32, 0.05);
-      metro.clicks.push({ t: t, freq: f });
+      clickSnd(ctx, t, acc ? 1280 : 880, acc ? 0.5 : 0.32, 0.05);
     } else {
-      var f2 = i === 0 ? 1280 : 880;
-      clickSnd(ctx, t, f2, i === 0 ? 0.5 : 0.32, 0.05);
-      metro.clicks.push({ t: t, freq: f2 });
+      clickSnd(ctx, t, i === 0 ? 1280 : 880, i === 0 ? 0.5 : 0.32, 0.05);
     }
-    if (metro.clicks.length > 64) metro.clicks.shift();
   }
 
   function metroTick() {
@@ -1443,7 +1014,6 @@ function countUrls(text) {
       if (metro.queue.length > 96) metro.queue.shift();
       metro.step++;
     }
-    while (metro.clicks.length && metro.clicks[0].t < now - 0.5) metro.clicks.shift();
   }
 
   function setHighlight(i) {
@@ -1462,12 +1032,10 @@ function countUrls(text) {
   function startMetronome() {
     var ctx = getAudio();
     if (!ctx) { toast('이 기기에서는 소리를 낼 수 없어요.'); return; }
-    var cfg = metroConfig();
-    metro.cfg = cfg;
+    metro.cfg = metroConfig();
     metro.anchor = ctx.currentTime + 0.08;
     metro.step = 0;
     metro.queue = [];
-    metro.clicks = [];
     metro.shown = -1;
     metro.running = true;
     clearInterval(metro.timer);
@@ -1480,10 +1048,7 @@ function countUrls(text) {
     metro.running = false;
     clearInterval(metro.timer); metro.timer = null;
     metro.queue = [];
-    metro.clicks = [];
     metro.shown = -1;
-    if (coach.calib) { coach.calib = null; updateStatsUI(); }
-    coach.clickCheck = null;
     setHighlight(-1);
     updateMetroBtn();
   }
@@ -1497,28 +1062,28 @@ function countUrls(text) {
     var isDrum = settings.metroSound === 'drum';
     $('metroBtn').textContent = metro.running ? (isDrum ? '드럼 정지' : '메트로놈 정지') : (isDrum ? '드럼 시작' : '메트로놈 시작');
     $('metroBtn').classList.toggle('primary', !metro.running);
-    $('metroHint').textContent = metro.running
-      ? (isDrum ? '드럼 소리에 맞춰 연주해 보세요. 소리는 기기에서 합성해요.' : (settings.timeSig === '6/8' ? '6/8은 8분 음표 6번, 1·4번에 강세.' : '1번 박에 강세. 발로 박자를 세며 쳐 보세요.'))
-      : '';
+    var hint = '';
+    if (metro.running) {
+      hint = isDrum ? '드럼 소리에 맞춰 연주해 보세요. 소리는 기기에서 합성해요.'
+        : (settings.timeSig === '6/8' ? '6/8은 8분 음표 6번, 1·4번에 강세.' : '1번 박에 강세. 발로 박자를 세며 쳐 보세요.');
+    } else if (isDrum) {
+      hint = (DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.basic).desc + ' · 4/4 기준';
+    }
+    $('metroHint').textContent = hint;
   }
 
   function renderMetroVisual() {
     var html = '';
     if (settings.metroSound === 'drum') {
       var st = DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.basic;
-      html += '<div class="grid16">';
-      for (var b = 0; b < 4; b++) {
-        html += '<div class="beat">';
-        for (var c = 0; c < 4; c++) {
-          var i = b * 4 + c;
-          var isK = st.kick.indexOf(i) >= 0, isS = st.snare.indexOf(i) >= 0, isH = st.hat.indexOf(i) >= 0;
-          var ch = isK ? 'K' : (isS ? 'S' : (isH ? 'H' : '·'));
-          var cls = (isK || isS) ? 'o' : 'x';
-          html += '<span class="cell ' + cls + '" data-i="' + i + '">' + ch + '</span>';
-        }
-        html += '</div>';
+      html += '<div class="grid16" role="img" aria-label="드럼 16칸 패턴">';
+      for (var i = 0; i < 16; i++) {
+        var isK = st.kick.indexOf(i) >= 0, isS = st.snare.indexOf(i) >= 0, isH = st.hat.indexOf(i) >= 0;
+        var ch = isK ? 'K' : (isS ? 'S' : (isH ? 'H' : '·'));
+        var cls = (isK || isS) ? 'o' : 'x';
+        html += '<span class="cell ' + cls + '" data-i="' + i + '">' + ch + '</span>';
       }
-      html += '</div><div class="grid-legend"><span>K 킥</span><span>S 스네어</span><span>H 하이햇</span><span class="beat-nums">1 · 2 · 3 · 4박</span></div>';
+      html += '</div>';
     } else if (settings.timeSig === '6/8') {
       html += '<div class="beat-dots">';
       for (var j = 0; j < 6; j++) html += '<span class="beat-dot' + ((j === 0 || j === 3) ? ' accent-pos' : '') + (j === 3 ? ' group-gap' : '') + '" data-i="' + j + '">' + (j + 1) + '</span>';
@@ -1542,6 +1107,7 @@ function countUrls(text) {
       sndBtns[i].classList.toggle('active', son);
       sndBtns[i].setAttribute('aria-pressed', son ? 'true' : 'false');
     }
+    $('timeSigSeg').hidden = isDrum;
     $('drumStyleSeg').hidden = !isDrum;
     var dBtns = $('drumStyleSeg').querySelectorAll('button');
     for (i = 0; i < dBtns.length; i++) {
@@ -1549,7 +1115,6 @@ function countUrls(text) {
       dBtns[i].classList.toggle('active', don);
       dBtns[i].setAttribute('aria-pressed', don ? 'true' : 'false');
     }
-    $('drumDesc').textContent = isDrum ? (DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.basic).desc + ' · 드럼은 4/4 기준이에요.' : '';
     var segBtns = $('timeSigSeg').querySelectorAll('button');
     for (i = 0; i < segBtns.length; i++) {
       var ton = segBtns[i].getAttribute('data-sig') === settings.timeSig;
@@ -1561,9 +1126,10 @@ function countUrls(text) {
     $('bpmPlus').disabled = settings.bpm >= 200;
     renderMetroVisual();
     updateMetroBtn();
+    renderLogCard();
   }
 
-  function setBpm(v, restart) {
+  function setBpm(v) {
     v = Math.max(40, Math.min(200, Math.round(v)));
     settings.bpm = v;
     saveState();
@@ -1571,12 +1137,11 @@ function countUrls(text) {
     $('bpmSlider').value = v;
     $('bpmMinus').disabled = v <= 40;
     $('bpmPlus').disabled = v >= 200;
-    if (restart) { if (metro.running) restartMetronome(); else renderMetroVisual(); }
-    if (typeof updateStatsUI === 'function') updateStatsUI();
+    renderLogCard();
   }
-  $('bpmMinus').addEventListener('click', function () { setBpm(settings.bpm - 1, true); });
-  $('bpmPlus').addEventListener('click', function () { setBpm(settings.bpm + 1, true); });
-  $('bpmSlider').addEventListener('input', function () { setBpm(parseInt(this.value, 10), false); });
+  $('bpmMinus').addEventListener('click', function () { setBpm(settings.bpm - 1); if (metro.running) restartMetronome(); });
+  $('bpmPlus').addEventListener('click', function () { setBpm(settings.bpm + 1); if (metro.running) restartMetronome(); });
+  $('bpmSlider').addEventListener('input', function () { setBpm(parseInt(this.value, 10)); });
   $('bpmSlider').addEventListener('change', function () { if (metro.running) restartMetronome(); });
   $('timeSigSeg').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-sig]');
@@ -1592,7 +1157,6 @@ function countUrls(text) {
     settings.metroSound = b.getAttribute('data-snd');
     saveState();
     renderMetro();
-    if (typeof updateStatsUI === 'function') updateStatsUI();
     if (metro.running) restartMetronome();
   });
   $('drumStyleSeg').addEventListener('click', function (e) {
@@ -1616,415 +1180,229 @@ function countUrls(text) {
       var sum = 0;
       for (var i = 1; i < metro.tapTimes.length; i++) sum += metro.tapTimes[i] - metro.tapTimes[i - 1];
       var avg = sum / (metro.tapTimes.length - 1);
-      if (avg > 100) setBpm(60000 / avg, true);
+      if (avg > 100) { setBpm(60000 / avg); if (metro.running) restartMetronome(); }
       toast('탭 템포 ' + settings.bpm + ' BPM');
     }
   });
 
-  /* ── 박자 판정 격자 ── */
-  function gridUnitSec() {
-    if (!metro.cfg) return 0;
-    var cfg = metro.cfg;
-    var div = [1, 2, 4].indexOf(settings.timingDiv) >= 0 ? settings.timingDiv : 2;
-    if (cfg.kind === 'drum') return cfg.stepDur * 4 / div;   /* 16분 한 칸 × 4 = 4분 음표 */
-    /* 6/8 의 한 클릭 = 8분 음표. 메인 박은 점4분(stepDur×3)이라 '4분' 선택은 점4분에 맞춘다.
-       (stepDur×2 로 두면 격자가 0·2·4 클릭에만 생겨 4번째 박 강세가 어긋난다) */
-    if (cfg.sig === '6/8') return div === 1 ? cfg.stepDur * 3 : (div === 2 ? cfg.stepDur : cfg.stepDur / 2);
-    return cfg.stepDur / div;                                 /* 4/4·3/4 의 한 클릭 = 4분 음표 */
-  }
-  /* 따라 치기 보정용 기준 박(초): 4분 음표(드럼 = 16분×4, 6/8 은 점4분) */
-  function beatUnitSec() {
-    if (!metro.cfg) return 0;
-    var cfg = metro.cfg;
-    if (cfg.kind === 'drum') return cfg.stepDur * 4;
-    return cfg.sig === '6/8' ? cfg.stepDur * 3 : cfg.stepDur;
-  }
-  function timingTolMs() {
-    if (!metro.running || !metro.cfg) return 60;
-    return timingTolerance(gridUnitSec() * 1000);
-  }
-  /* 타이밍 그리드: 목표 박과의 차이(ms). 측정 불가면 null */
-  function nearestGridOffset(t) {
-    if (!metro.running || !metro.cfg) return null;
-    if (t < metro.anchor - 0.03) return null;
-    var u = gridUnitSec();
-    if (!(u > 0)) return null;
-    var n = Math.round((t - metro.anchor) / u);
-    return (t - (metro.anchor + n * u)) * 1000;
-  }
-
-  /* ── 화면 잠금 (동영상 촬영 중 화면 꺼짐 방지) ── */
-  var wakeLock = null;
-  function requestWakeLock() {
-    try {
-      if (navigator.wakeLock && navigator.wakeLock.request && !wakeLock) {
-        navigator.wakeLock.request('screen').then(function (wl) {
-          if (!vid.active) { try { wl.release(); } catch (e) {} return; }
-          wakeLock = wl;
-          try { wl.addEventListener('release', function () { if (wakeLock === wl) wakeLock = null; }); } catch (e) {}
-        }).catch(function () {});
-      }
-    } catch (e) {}
-  }
-  function releaseWakeLock() {
-    try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
-  }
-
-  /* ═══════════════ TAB 2 · 코치 (마이크 음정·박자) ═══════════════ */
-  function renderScaleCard() {
-    var rpc = settings.coachRootPc, sid = settings.coachScaleId;
-    var pcs = scalePitchClasses(rpc, sid);
+  /* ═══════════════ SECTION 2 · 패턴별 크로메틱 ═══════════════ */
+  function findPattern(id) { return findPatternById(id) || CHROMATIC_PATTERNS[0]; }
+  function renderPatternChips() {
     var html = '';
-    if (!pcs) {
-      html = '<span class="note-chip"><b>자유</b><i>스케일 판정 없음</i></span>';
-    } else {
-      for (var i = 0; i < pcs.length; i++) {
-        html += '<span class="note-chip' + (i === 0 ? ' root' : '') + '"><b>' + NOTE_NAMES[pcs[i]] + '</b><i>' + SCALES[sid].degrees[i] + '</i></span>';
-      }
+    for (var i = 0; i < CHROMATIC_PATTERNS.length; i++) {
+      var p = CHROMATIC_PATTERNS[i];
+      html += '<button type="button" class="chip' + (p.id === settings.patternId ? ' active' : '') + '" data-pid="' + esc(p.id) + '" aria-pressed="' + (p.id === settings.patternId ? 'true' : 'false') + '">' + esc(p.name) + '</button>';
     }
-    $('scaleNotes').innerHTML = html;
-    $('scaleHint').textContent = scaleHintText(rpc, sid);
-    if (coach.active) $('tunerKeyHint').textContent = NOTE_NAMES[rpc] + ' ' + SCALES[sid].name;
+    $('patternChips').innerHTML = html;
   }
-  $('coachRoot').addEventListener('change', function () {
-    var v = parseInt(this.value, 10) || 0;
-    if (v !== settings.coachRootPc) { settings.coachRootPc = v; resetStatsForContext(); }
-    saveState(); renderScaleCard(); renderFretboard(); renderCoachStatic();
-  });
-  $('coachScale').addEventListener('change', function () {
-    var v = this.value;
-    if (v !== settings.coachScaleId) { settings.coachScaleId = v; resetStatsForContext(); }
-    saveState(); renderScaleCard(); renderFretboard(); renderCoachStatic();
-  });
-
-  function renderFretboard() {
-    var rpc = ((settings.coachRootPc % 12) + 12) % 12, sid = settings.coachScaleId;
-    var pcs = scalePitchClasses(rpc, sid);
-    var W = 620, H = 196, left = 36, fr = 19, fw = 30, top = 30, gap = 26;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="fret-svg" role="img" aria-label="선택한 스케일의 지판 지도">';
-    for (var f = 0; f <= fr; f++) {
-      var x = left + f * fw;
-      s += '<line x1="' + x + '" y1="' + (top - 10) + '" x2="' + x + '" y2="' + (top + 5 * gap + 10) + '" stroke="' + (f === 0 ? '#c9b79e' : '#40301f') + '" stroke-width="' + (f === 0 ? 3 : 1) + '"/>';
-      if (f > 0) s += '<text x="' + (x - fw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" fill="#a3907a">' + f + '</text>';
+  /* 4프렛 × 6줄 지판 위에 손가락 번호를 그린 패턴 그림 (v1.2.0 — 높이를 줄인 콤팩트 지판) */
+  function patternSvg(p) {
+    var W = 360, H = 134, left = 44, top = 22, gap = 19, fw = (W - left - 14) / 4;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="pat-svg" role="img" aria-label="' + esc(p.name) + ' 패턴 지판 그림">';
+    var f;
+    for (f = 1; f <= 4; f++) {
+      var x = left + (f - 1) * fw;
+      s += '<line x1="' + x + '" y1="' + (top - 8) + '" x2="' + x + '" y2="' + (top + 5 * gap + 8) + '" stroke="#4a3829" stroke-width="1"/>';
+      s += '<text x="' + (left + (f - 0.5) * fw) + '" y="' + (top - 11) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a3907a">' + f + '프렛</text>';
     }
+    s += '<line x1="' + (left + 4 * fw) + '" y1="' + (top - 8) + '" x2="' + (left + 4 * fw) + '" y2="' + (top + 5 * gap + 8) + '" stroke="#4a3829" stroke-width="1"/>';
+    var strNames = ['1번줄', '2번줄', '3번줄', '4번줄', '5번줄', '6번줄'];
     for (var st = 0; st < 6; st++) {
       var y = top + st * gap;
-      s += '<line x1="' + left + '" y1="' + y + '" x2="' + (left + fr * fw) + '" y2="' + y + '" stroke="#6b5745" stroke-width="' + (1.7 - st * 0.12).toFixed(1) + '"/>';
-      for (f = 0; f <= fr; f++) {
-        var midi = OPEN_MIDI[st] + f;
-        var pc = ((midi % 12) + 12) % 12;
-        if (!pcs || pcs.indexOf(pc) < 0) continue;
-        var isRoot = pc === rpc;
-        var cx = f === 0 ? left - 20 : left + (f - 0.5) * fw;
-        s += '<circle cx="' + cx + '" cy="' + y + '" r="12" fill="' + (isRoot ? '#f2a33c' : '#2b2118') + '" stroke="' + (isRoot ? '#ffcf7a' : '#5a4634') + '" stroke-width="1"/>';
-        s += '<text x="' + cx + '" y="' + (y + 3.6) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + (isRoot ? '#221405' : '#e9dcc8') + '">' + NOTE_NAMES[pc] + '</text>';
-      }
+      s += '<line x1="' + left + '" y1="' + y + '" x2="' + (left + 4 * fw) + '" y2="' + y + '" stroke="#6b5745" stroke-width="' + (1.8 - st * 0.14).toFixed(1) + '"/>';
+      s += '<text x="' + (left - 6) + '" y="' + (y + 3.5) + '" text-anchor="end" font-size="10" fill="#a3907a">' + strNames[st] + '</text>';
+    }
+    for (var i = 0; i < p.cells.length; i++) {
+      var c = p.cells[i];
+      var cx = left + (c.f - 0.5) * fw, cy = top + c.s * gap;
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="9.5" fill="' + (i === 0 ? '#f2a33c' : '#2b2118') + '" stroke="' + (i === 0 ? '#ffcf7a' : '#8a6a48') + '" stroke-width="1.5"/>';
+      s += '<text x="' + cx + '" y="' + (cy + 3.6) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + (i === 0 ? '#221405' : '#f5ecdc') + '">' + c.n + '</text>';
+      s += '<text x="' + (cx + 13) + '" y="' + (cy - 8) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#ffc36b">' + (i + 1) + '</text>';
     }
     s += '</svg>';
-    $('fretboard').innerHTML = s;
+    return s;
   }
-
-  /* ── 마이크 · 피치/온셋 ── */
-  var coach = {
-    active: false, stream: null, actx: null, src: null, analyser: null, buf: null,
-    timer: null, lrms: 0, floor: 0.01, lastOnsetAt: -1, pending: null, tickN: 0,
-    lastNote: null, lastNoteAt: 0, calib: null, clickCheck: null,
-    rec: null, recChunks: [], recUrl: null, recStartAt: 0, recTick: null
-  };
-
-  function micErrText(err) {
-    var n = err && err.name;
-    if (n === 'NotAllowedError' || n === 'SecurityError') return '마이크 권한이 꺼져 있어요. 브라우저·앱 설정에서 마이크를 허용해 주세요.';
-    if (n === 'NotFoundError' || n === 'OverconstrainedError') return '마이크를 찾지 못했어요. 기기나 USB 오디오(MK-300 등) 연결을 확인해 주세요.';
-    if (n === 'NotReadableError') return '다른 앱이 마이크를 쓰고 있어요. 그 앱을 닫고 다시 시도해 주세요.';
-    return '마이크를 열지 못했어요. (' + (n || 'error') + ')';
+  function renderPatternCard() {
+    var p = findPattern(settings.patternId);
+    var html = '';
+    html += '<div class="pat-head"><div class="left"><span class="pat-name">' + esc(p.name) + '</span><span class="pat-sub">' + esc(p.sub) + '</span></div>';
+    html += '<span class="pat-order">' + esc(p.order) + '</span></div>';
+    html += patternSvg(p);
+    html += '<ol class="pat-steps">';
+    for (var i = 0; i < p.steps.length; i++) html += '<li>' + esc(p.steps[i]) + '</li>';
+    html += '</ol>';
+    html += '<p class="pat-tip">' + esc(p.tip) + '</p>';
+    $('patternCard').innerHTML = html;
+    renderLogCard();
   }
+  $('patternChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    settings.patternId = b.getAttribute('data-pid');
+    saveState();
+    renderPatternChips();
+    renderPatternCard();
+  });
 
-  function startMic() {
-    var errEl = $('micError'), btn = $('micGateBtn');
-    errEl.hidden = true;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      errEl.textContent = '이 환경에서는 마이크를 열 수 없어요. https 주소이거나 설치한 앱에서 열어 주세요.';
-      errEl.hidden = false; return;
+  /* ═══════════════ SECTION 3 · 크로메틱 동영상 강의 ═══════════════ */
+  var sheetPrevFocus = null;
+  function findVideo(id) { return findVideoById(id); }
+  function renderLessons() {
+    var html = '';
+    for (var i = 0; i < CHROMATIC_VIDEOS.length; i++) {
+      var v = CHROMATIC_VIDEOS[i];
+      html += '<button type="button" class="vid-card' + (v.id === settings.videoId ? ' playing' : '') + '" data-vid="' + esc(v.id) + '" aria-label="' + esc(v.title) + ' 재생">'
+        + '<span class="vid-top"><span class="vid-play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M3 1.8v8.4L10.4 6 3 1.8Z" fill="currentColor"/></svg></span>'
+        + '<span class="vid-title">' + esc(v.title) + '</span></span>'
+        + '<span class="vid-meta">' + esc(v.channel) + (v.len ? ' · ' + esc(v.len) : '') + '</span>'
+        + '</button>';
     }
-    btn.disabled = true; btn.textContent = '마이크 여는 중…';
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
-      .then(function (stream) {
-        coach.stream = stream;
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) throw new Error('no-audiocontext');
-        coach.actx = getAudio();
-        coach.src = coach.actx.createMediaStreamSource(stream);
-        coach.analyser = coach.actx.createAnalyser();
-        coach.analyser.fftSize = 2048;
-        coach.analyser.smoothingTimeConstant = 0;
-        coach.buf = new Float32Array(coach.analyser.fftSize);
-        coach.src.connect(coach.analyser);
-        coach.active = true;
-        coach.lrms = 0; coach.floor = 0.008; coach.lastOnsetAt = -1; coach.pending = null; coach.tickN = 0;
-        coach.lastNote = null; coach.lastNoteAt = 0;
-        if (coach.actx.state === 'suspended') { try { coach.actx.resume(); } catch (e) {} }
-        clearInterval(coach.timer);
-        coach.timer = setInterval(coachTick, 30);
-        btn.disabled = false; btn.textContent = '마이크 켜고 시작';
-        $('micGate').hidden = true;
-        $('tunerBody').hidden = false;
-        $('tunerKeyHint').textContent = NOTE_NAMES[settings.coachRootPc] + ' ' + SCALES[settings.coachScaleId].name;
-        $('recBtn').disabled = false;
-        $('recState').textContent = '대기';
-        updateStatsUI();
-      })
-      .catch(function (err) {
-        btn.disabled = false; btn.textContent = '마이크 켜고 시작';
-        if (!coach.active && coach.stream) { try { coach.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} coach.stream = null; }
-        errEl.textContent = micErrText(err);
-        errEl.hidden = false;
-      });
+    $('lessonList').innerHTML = html;
+  }
+  function openLesson(id) {
+    var v = findVideo(id);
+    if (!v) return;
+    settings.videoId = v.id;
+    saveState();
+    $('sheetTitle').textContent = v.title;
+    $('sheetPlayer').innerHTML = '<iframe src="' + youtubeEmbedUrl(v.id, true) + '" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    $('sheetNote').textContent = v.note;
+    $('sheetMeta').textContent = v.channel + (v.len ? ' · ' + v.len : '');
+    $('sheetLink').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
+    $('playerSheet').hidden = false;
+    sheetPrevFocus = document.activeElement;
+    renderLessons();
+    try { $('sheetClose').focus(); } catch (e) {}
+  }
+  function closeLesson() {
+    if ($('playerSheet').hidden) return;
+    $('playerSheet').hidden = true;
+    $('sheetPlayer').innerHTML = '';
+    try { if (sheetPrevFocus && sheetPrevFocus.focus) sheetPrevFocus.focus(); } catch (e) {}
+    sheetPrevFocus = null;
+  }
+  $('lessonList').addEventListener('click', function (e) {
+    var b = e.target.closest('.vid-card');
+    if (!b) return;
+    openLesson(b.getAttribute('data-vid'));
+  });
+  $('sheetClose').addEventListener('click', closeLesson);
+  $('playerSheet').addEventListener('click', function (e) { if (e.target === $('playerSheet')) closeLesson(); });
+
+  /* ═══════════════ 녹음 보관함 (이번 실행 동안만 메모리에 보관) ═══════════════ */
+  var recs = [];        /* {id, kind:'audio'|'video', blob, url, mime, ts, dur, name, size} */
+  var recSeq = 0;
+  var curAudioId = null, curVideoId = null;
+  var recListOpen = null;
+
+  function findRec(id) {
+    for (var i = 0; i < recs.length; i++) if (recs[i].id === id) return recs[i];
+    return null;
+  }
+  function canShareFile(it) {
+    try {
+      if (!it || !navigator.canShare || !window.File) return false;
+      return !!navigator.canShare({ files: [new File([it.blob], it.name, { type: it.mime || 'application/octet-stream' })] });
+    } catch (e) { return false; }
+  }
+  function addRecording(kind, blob, durSec) {
+    var now = Date.now();
+    var rid = 'r' + (++recSeq);
+    var mime = blob.type || (kind === 'video' ? 'video/webm' : 'audio/webm');
+    var item = { id: rid, kind: kind, blob: blob, mime: mime, url: URL.createObjectURL(blob), ts: now, dur: durSec || 0, name: '', size: blob.size || 0 };
+    item.name = recordingFileName(kind, new Date(now), mime);
+    recs.unshift(item);
+    if (kind === 'video') curVideoId = rid; else curAudioId = rid;
+    renderRecList();
+    return item;
+  }
+  function removeRecording(id) {
+    var it = findRec(id);
+    if (!it) return;
+    try { URL.revokeObjectURL(it.url); } catch (e) {}
+    recs = recs.filter(function (x) { return x.id !== id; });
+    if (recListOpen === id) recListOpen = null;
+    if (curAudioId === id) curAudioId = null;
+    if (curVideoId === id) curVideoId = null;
+    syncAudioPlayback();
+    syncVideoPlayback();
+    updateAudioUI();
+    updateVidUI();
+    renderRecList();
+  }
+  function downloadRec(id) {
+    var it = findRec(id);
+    if (!it) return;
+    try {
+      var a = document.createElement('a');
+      a.href = it.url; a.download = it.name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast('기기에 저장을 시작했어요. 다운로드 폴더를 확인해 주세요.');
+    } catch (e) { toast('저장을 시작하지 못했어요. 길게 눌러 저장해 주세요.'); }
+  }
+  function shareRec(id) {
+    var it = findRec(id);
+    if (!it || !it.blob) return;
+    try {
+      var f = new File([it.blob], it.name, { type: it.mime || 'application/octet-stream' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        navigator.share({ files: [f], title: it.kind === 'video' ? '기타 연습 영상' : '기타 연습 녹음' }).catch(function (err) {
+          if (!(err && err.name === 'AbortError')) toast('공유를 열지 못했어요. ‘기기에 저장’을 이용해 주세요.');
+        });
+      } else toast('이 기기에서는 파일 공유를 지원하지 않아요.');
+    } catch (e) { toast('공유를 열지 못했어요.'); }
   }
 
-  function endMic() {
-    if (coach.rec && coach.rec.state !== 'inactive') { try { coach.rec.stop(); } catch (e) {} }
-    clearInterval(coach.timer); coach.timer = null;
-    if (coach.src) { try { coach.src.disconnect(); } catch (e) {} }
-    if (coach.stream) { try { coach.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
-    coach.active = false; coach.stream = null; coach.actx = null; coach.src = null; coach.analyser = null; coach.buf = null; coach.pending = null;
-    coach.calib = null; coach.clickCheck = null;
-    $('micGate').hidden = false;
-    $('tunerBody').hidden = true;
-    $('recBtn').disabled = true;
-    $('noteName').textContent = '–';
-    $('freqText').textContent = '— Hz';
-    $('centsText').textContent = '— cents';
-    $('needle').style.left = '50%';
-    setScaleBadge(null);
-  }
-
-  function setScaleBadge(note, j) {
-    var el = $('scaleBadge');
-    el.className = 'badge';
-    if (!note) { el.textContent = '연주를 기다리는 중'; return; }
-    if (!j || j.inScale === null) { el.textContent = '자유 연주 · 음정만 표시 (' + note.name + ')'; return; }
-    if (j.landing) { el.classList.add('land'); el.textContent = '루트음 ' + note.name + ' (루트)'; return; }
-    if (j.inScale) { el.classList.add('good'); el.textContent = '스케일 안 · ' + j.degree + '도'; return; }
-    el.classList.add('bad'); el.textContent = '스케일 밖 (' + note.name + ')';
-  }
-
-  function updateTuner(f) {
-    if (f) {
-      var note = freqToNote(f.freq);
-      if (!note) return;
-      coach.lastNote = note; coach.lastNoteAt = performance.now();
-      $('noteName').textContent = note.name + note.octave;
-      $('freqText').textContent = note.freq.toFixed(1) + ' Hz';
-      $('centsText').textContent = (note.cents > 0 ? '+' : '') + note.cents + ' cents';
-      $('needle').style.left = (50 + Math.max(-50, Math.min(50, note.cents))) + '%';
-      setScaleBadge(note, judgeNote(note.midi, settings.coachRootPc, settings.coachScaleId));
-    } else if (performance.now() - coach.lastNoteAt > 1400) {
-      if ($('noteName').textContent !== '–') {
-        $('noteName').textContent = '–';
-        $('freqText').textContent = '— Hz';
-        $('centsText').textContent = '— cents';
-        $('needle').style.left = '50%';
-        setScaleBadge(null);
-      }
-    }
-  }
-
-  var onsetFlashT = null;
-  function pulseOnset() {
-    var d = $('onsetDot');
-    d.classList.remove('flash');
-    void d.offsetWidth;
-    d.classList.add('flash');
-    clearTimeout(onsetFlashT);
-    onsetFlashT = setTimeout(function () { d.classList.remove('flash'); }, 300);
-  }
-
-  function handleOnset(t, f) {
-    /* 클릭·드럼 소리 창 안에서 음정이 없거나 클릭과 같은 음높이면 '반주 소리일 수 있다'고 보고 바로 버리지 않는다.
-       이어폰 사용(settings.earphones)이면 소리가 새지 않으므로 이 판단을 건너뛴다.
-       잠시 뒤(85ms) 마이크를 다시 봐서 소리가 아직 남아 있으면 정박에 친 저음·코드 연주로 인정한다. */
-    if (!settings.earphones && isClickBleed(metro.clicks, t, f ? f.freq : null)) {
-      coach.clickCheck = { t: t, f: f, due: coach.actx.currentTime + 0.085 };
+  function renderRecList() {
+    var el = $('recList');
+    if (!recs.length) {
+      el.innerHTML = '<p class="muted small">아직 녹음이 없어요. ‘크로메틱’ 탭에서 음성 녹음이나 동영상 촬영을 하면 여기에 담겨요. 앱을 닫으면 지워집니다.</p>';
       return;
     }
-    processOnset(t, f);
-  }
-
-  function processOnset(t, f) {
-    var s = practice.stats;
-    s.onsets++;
-    if (coach.calib) {
-      /* 8번 따라 치기: 기준 박과의 어긋남을 모아 중앙값을 지연 보정으로 저장한다 */
-      var bu = beatUnitSec();
-      if (bu > 0 && metro.running) {
-        var ck = Math.round((t - metro.anchor) / bu);
-        coach.calib.samples.push((t - (metro.anchor + ck * bu)) * 1000);
-        if (coach.calib.samples.length >= coach.calib.need) {
-          var arr = coach.calib.samples.slice().sort(function (a, b) { return a - b; });
-          var mid = Math.floor(arr.length / 2);
-          var med = arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
-          settings.latencyMs = Math.max(-100, Math.min(300, Math.round(med)));
-          coach.calib = null;
-          saveState();
-          toast('지연 보정을 ' + (settings.latencyMs > 0 ? '+' : '') + settings.latencyMs + 'ms로 맞췄어요.');
-        }
+    var camIco = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M16 10.5 21 7.5v9l-5-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+    var micIco = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+    var html = '';
+    for (var i = 0; i < recs.length; i++) {
+      var it = recs[i];
+      var open = recListOpen === it.id;
+      html += '<div class="rec-item' + (open ? ' open' : '') + '" data-rid="' + esc(it.id) + '">';
+      html += '<button type="button" class="rec-main" data-ract="toggle" data-rid="' + esc(it.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">';
+      html += '<span class="rec-ico" aria-hidden="true">' + (it.kind === 'video' ? camIco : micIco) + '</span>';
+      html += '<span class="rec-info"><b>' + esc(it.name) + '</b><small>' + (it.kind === 'video' ? '동영상' : '음성') + ' · ' + formatClock(it.dur) + ' · ' + formatSize(it.size) + '</small></span>';
+      html += '<span class="rec-arrow" aria-hidden="true">' + (open ? '▴' : '▾') + '</span>';
+      html += '</button>';
+      if (open) {
+        html += '<div class="rec-detail">';
+        if (it.kind === 'video') html += '<video class="rec-media" src="' + esc(it.url) + '" controls playsinline></video>';
+        else html += '<audio class="rec-media" src="' + esc(it.url) + '" controls playsinline></audio>';
+        html += '<div class="btn-row"><button type="button" class="btn small primary" data-ract="save" data-rid="' + esc(it.id) + '">기기에 저장</button>'
+          + '<button type="button" class="btn small ghost danger" data-ract="del" data-rid="' + esc(it.id) + '">지우기</button></div>';
+        html += '</div>';
       }
-    } else {
-      var off = nearestGridOffset(t - (settings.latencyMs || 0) / 1000);
-      if (off !== null) {
-        s.timed = (s.timed || 0) + 1;
-        var cls = classifyTiming(off, timingTolMs());
-        if (cls === 'good') s.onTime++;
-        else if (cls === 'early') s.early++;
-        else s.late++;
-      }
+      html += '</div>';
     }
-    coach.pending = null;
-    if (f) attributeNote(f);
-    else coach.pending = { at: t + 0.06 };
-    pulseOnset();
-    updateStatsUI();
+    el.innerHTML = html;
   }
-
-  function attributeNote(f) {
-    if (!f) return;
-    var note = freqToNote(f.freq);
-    if (!note) return;
-    var j = judgeNote(note.midi, settings.coachRootPc, settings.coachScaleId);
-    var s = practice.stats;
-    s.notes++;
-    if (j.inScale === true) s.inScale++;
-    if (j.landing) s.landing++;
-    updateStatsUI();
-  }
-
-  function coachTick() {
-    if (!coach.active || !coach.analyser) return;
-    var buf = coach.buf;
-    coach.analyser.getFloatTimeDomainData(buf);
-    var n = buf.length, sum = 0, i;
-    for (i = 0; i < n; i++) sum += buf[i] * buf[i];
-    var rms = Math.sqrt(sum / n);
-    var now = coach.actx.currentTime;
-    if (rms < 0.02) coach.floor = coach.floor * 0.97 + rms * 0.03;
-    var thr = Math.max(0.018, coach.floor * 3.5);
-    if (rms > thr && rms > coach.lrms * 1.5 && (coach.lastOnsetAt < 0 || now - coach.lastOnsetAt > 0.085)) {
-      coach.lastOnsetAt = now;
-      /* 타격 순간의 버퍼로 바로 음을 판정한다 (짧은 음도 놓치지 않고, 지연도 줄어든다) */
-      var onsetF = detectPitch(buf, coach.actx.sampleRate, { minFreq: 65, maxFreq: 1250, minRms: 0.01 });
-      handleOnset(now - 0.012, onsetF);
-    }
-    /* 클릭·드럼 창에서 보류한 타격을 85ms 뒤 다시 확인: 음정이 잡히거나 소리(RMS)가 남아 있으면 연주로 인정 */
-    if (coach.clickCheck && now >= coach.clickCheck.due) {
-      var cc = coach.clickCheck;
-      coach.clickCheck = null;
-      var cf = detectPitch(buf, coach.actx.sampleRate, { minFreq: 65, maxFreq: 1250, minRms: 0.01 });
-      if (cf || rms > Math.max(0.015, coach.floor * 3.0)) processOnset(cc.t, cf || cc.f);
-    }
-    coach.lrms = rms;
-    coach.tickN++;
-    if (coach.tickN % 3 === 0) {
-      var f = detectPitch(buf, coach.actx.sampleRate, { minFreq: 65, maxFreq: 1250, minRms: 0.01 });
-      updateTuner(f);
-      if (coach.pending && now >= coach.pending.at) {
-        var p = coach.pending;
-        if (f) { coach.pending = null; if (now - p.at < 0.45) attributeNote(f); }
-        else if (now - p.at > 0.22) coach.pending = null;
-      }
-    }
-    if (coach.pending && now - coach.pending.at > 0.45) coach.pending = null;
-  }
-
-  function updateStatsUI() {
-    var s = practice.stats;
-    var hasScale = settings.coachScaleId !== 'none';
-    var timed = s.timed || 0;
-    $('stNotes').textContent = s.notes;
-    $('stInScale').textContent = (!hasScale) ? '자유' : (s.notes ? Math.round(s.inScale / s.notes * 100) + '%' : '–');
-    $('stLanding').textContent = s.landing;
-    $('stTiming').textContent = timed ? Math.round(s.onTime / timed * 100) + '%' : '–';
-    var tol = metro.running ? Math.round(timingTolMs()) : 60;
-    var th;
-    if (!metro.running) th = timed ? '정확 ' + s.onTime + ' · 빠름 ' + s.early + ' · 늦음 ' + s.late + ' (방금 잰 박자)' : '메트로놈이나 드럼을 켜면 박자 정확도를 같이 봐요.';
-    else if (!timed) th = '메트로놈·드럼에 맞춰 연주하면 박자 정확도가 쌓여요. 이어폰으로 들으면 소리가 섞이지 않아요.';
-    else th = '정확 ' + s.onTime + ' · 빠름 ' + s.early + ' · 늦음 ' + s.late + ' (±' + tol + 'ms 안이면 정확 · 이어폰 권장)';
-    $('timingHint').textContent = th;
-    renderTimingDiv();
-    renderAutoChecks();
-    renderGuide();
-    var lat = settings.latencyMs || 0;
-    if (coach.calib) $('latencyText').textContent = '지연 보정 측정 중 ' + coach.calib.samples.length + ' / ' + coach.calib.need + ' — 메트로놈 박에 맞춰 끊어서 연주하세요.';
-    else $('latencyText').textContent = lat
-      ? ('지연 보정 ' + (lat > 0 ? '+' : '') + lat + 'ms 적용 중 · 다시 재려면 ‘8번 따라 치기 보정’')
-      : '지연 보정 0ms · 블루투스 이어폰이면 ‘8번 따라 치기 보정’을 눌러 주세요.';
-  }
-
-  function renderTimingDiv() {
-    var btns = $('timingDivSeg').querySelectorAll('button');
-    for (var i = 0; i < btns.length; i++) {
-      var on = parseInt(btns[i].getAttribute('data-div'), 10) === settings.timingDiv;
-      btns[i].classList.toggle('active', on);
-      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-  }
-  $('timingDivSeg').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-div]');
+  $('recList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ract]');
     if (!b) return;
-    var v = parseInt(b.getAttribute('data-div'), 10);
-    if ([1, 2, 4].indexOf(v) < 0) return;
-    settings.timingDiv = v;
-    saveState();
-    renderTimingDiv();
-    updateStatsUI();
-  });
-  $('calibBtn').addEventListener('click', function () {
-    if (!coach.active) { toast('먼저 마이크를 켜 주세요.'); return; }
-    if (!metro.running) startMetronome();
-    coach.calib = { samples: [], need: 8 };
-    updateStatsUI();
-    toast('메트로놈 박에 맞춰 8번 끊어서 연주해 주세요.');
-  });
-  $('earphoneToggle').addEventListener('change', function () {
-    settings.earphones = this.checked;
-    saveState();
+    var act = b.getAttribute('data-ract'), id = b.getAttribute('data-rid');
+    if (act === 'toggle') {
+      recListOpen = recListOpen === id ? null : id;
+      renderRecList();
+    } else if (act === 'save') downloadRec(id);
+    else if (act === 'del') {
+      var it = findRec(id);
+      if (it && it.kind === 'audio' && curAudioId === id) $('audioTime').textContent = '00:00';
+      removeRecording(id);
+      toast('녹음을 지웠어요.');
+    }
   });
 
-  $('micGateBtn').addEventListener('click', startMic);
-  $('micStopBtn').addEventListener('click', function () { endMic(); });
-  $('statResetBtn').addEventListener('click', function () {
-    practice.stats = freshStats();
-    updateStatsUI();
-    toast('측정 값을 초기화했어요.');
-  });
+  /* ═══════════════ 음성 녹음 (기기 메모리에서만) ═══════════════ */
+  var arec = { open: false, mic: false, stream: null, src: null, analyser: null, buf: null, lvlT: null, rec: null, chunks: [], startedAt: 0, tick: null, dur: 0 };
 
-  /* ── 오늘 기록 남기기 (타이머 없이 측정값으로 리포트 생성) ── */
-  function savePracticeRecord() {
-    if (!statsHaveData()) { toast('기록할 측정값이 없어요. 마이크를 켜고 연주해 주세요.'); return; }
-    var sid = SCALES[settings.coachScaleId] ? settings.coachScaleId : 'none';
-    var now = Date.now();
-    var sess = {
-      id: 's' + now, ts: now, dateKey: todayKey(), routineId: '', routineName: '코치 연습',
-      keyPc: settings.coachRootPc, keyName: NOTE_NAMES[settings.coachRootPc],
-      scaleId: sid, scaleName: SCALES[sid].name,
-      bpm: settings.bpm, timeSig: settings.timeSig,
-      stats: cloneStats(practice.stats), memo: ''
-    };
-    state.sessions.push(sess);
-    settings.lastReportId = sess.id;
-    settings.expandedId = null;
-    practice.stats = freshStats();
-    saveState();
-    updateStatsUI();
-    renderReports();
-    switchTab('report');
-    window.scrollTo(0, 0);
-    toast('오늘 연습을 리포트로 저장했어요.');
-  }
-  $('saveRecordBtn').addEventListener('click', savePracticeRecord);
-
-  /* ── 소리 녹음 (기기 메모리에서만) ── */
-  function pickRecMime() {
+  function pickAudioMime() {
     if (!window.MediaRecorder) return null;
     var list = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
     for (var i = 0; i < list.length; i++) {
@@ -2032,162 +1410,188 @@ function countUrls(text) {
     }
     return '';
   }
-  function updateRecUI() {
-    var recording = !!(coach.rec && coach.rec.state === 'recording');
-    $('recBtn').textContent = recording ? '■ 녹음 중지' : (coach.recUrl ? '● 다시 녹음' : '● 녹음 시작');
-    $('recBtn').classList.toggle('primary', !recording);
-    if (!recording && coach.rec && coach.rec.state === 'inactive' && !coach.recUrl) {
-      $('recState').textContent = coach.active ? '대기' : '대기';
-    }
+  function audioErrText(err) {
+    var n = err && err.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError') return '마이크 권한이 꺼져 있어요. 브라우저·앱 설정에서 마이크를 허용해 주세요.';
+    if (n === 'NotFoundError' || n === 'OverconstrainedError') return '마이크를 찾지 못했어요. 기기나 USB 오디오(MK-300 등) 연결을 확인해 주세요.';
+    if (n === 'NotReadableError') return '다른 앱이 마이크를 쓰고 있어요. 그 앱을 닫고 다시 시도해 주세요.';
+    return '마이크를 열지 못했어요. (' + (n || 'error') + ')';
   }
-  function stopRecTimer() { clearInterval(coach.recTick); coach.recTick = null; }
-  function startRec() {
-    if (!coach.active || !coach.stream) { toast('먼저 마이크를 켜 주세요.'); return; }
-    if (!window.MediaRecorder) { toast('이 기기에서는 녹음을 지원하지 않아요.'); return; }
-    if (coach.recUrl) {
-      try { URL.revokeObjectURL(coach.recUrl); } catch (e) {}
-      coach.recUrl = null;
-      $('recPlayback').hidden = true;
-      $('recClearBtn').hidden = true;
-      $('recAudio').removeAttribute('src');
-    }
-    var mime = pickRecMime();
-    try {
-      coach.rec = mime ? new MediaRecorder(coach.stream, { mimeType: mime }) : new MediaRecorder(coach.stream);
-    } catch (e) {
-      try { coach.rec = new MediaRecorder(coach.stream); } catch (e2) { toast('녹음을 시작하지 못했어요.'); return; }
-    }
-    coach.recChunks = [];
-    coach.rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) coach.recChunks.push(ev.data); };
-    coach.rec.onstop = finishRec;
-    try { coach.rec.start(); } catch (e) { toast('녹음을 시작하지 못했어요.'); return; }
-    coach.recStartAt = performance.now();
-    $('recState').textContent = '녹음 중 00:00';
-    $('recState').classList.add('accent');
-    stopRecTimer();
-    coach.recTick = setInterval(function () {
-      if (!coach.rec || coach.rec.state !== 'recording') return;
-      $('recState').textContent = '녹음 중 ' + formatClock((performance.now() - coach.recStartAt) / 1000);
-      if (performance.now() - coach.recStartAt > 180000) { try { coach.rec.stop(); } catch (e) {} }
-    }, 250);
-    updateRecUI();
+  function setAudioState(text, accent) {
+    $('audioState').textContent = text;
+    $('audioState').classList.toggle('accent', !!accent);
   }
-  function finishRec() {
-    stopRecTimer();
-    $('recState').classList.remove('accent');
-    if (!coach.recChunks || !coach.recChunks.length) {
-      $('recState').textContent = coach.recUrl ? '녹음 완료' : '대기';
-      updateRecUI();
+  function updateAudioUI() {
+    var recording = !!(arec.rec && arec.rec.state === 'recording');
+    var it = findRec(curAudioId);
+    $('audioRecBtn').textContent = recording ? '■ 녹음 중지' : (it ? '● 다시 녹음' : '● 녹음 시작');
+    $('audioRecBtn').classList.toggle('primary', !recording);
+    $('audioRecBtn').disabled = !recording && !arec.mic;
+    $('audioSaveBtn').disabled = !it;
+    $('audioDelBtn').disabled = !it;
+    $('audioShareBtn').hidden = !canShareFile(it);
+  }
+  function syncAudioPlayback() {
+    var it = findRec(curAudioId);
+    if (it) {
+      $('audioPlayback').src = it.url;
+      $('audioPlayBox').hidden = false;
+    } else {
+      try { $('audioPlayback').pause(); } catch (e) {}
+      $('audioPlayback').removeAttribute('src');
+      $('audioPlayBox').hidden = true;
+    }
+    updateAudioUI();
+  }
+  function stopAudioLevel() {
+    if (arec.lvlT) cancelAnimationFrame(arec.lvlT);
+    arec.lvlT = null;
+    $('audioLevel').style.width = '0%';
+  }
+  function startAudioLevel() {
+    stopAudioLevel();
+    function step() {
+      if (!arec.open || !arec.analyser || !arec.buf) { arec.lvlT = null; return; }
+      arec.analyser.getFloatTimeDomainData(arec.buf);
+      var sum = 0;
+      for (var i = 0; i < arec.buf.length; i++) sum += arec.buf[i] * arec.buf[i];
+      var rms = Math.sqrt(sum / arec.buf.length);
+      var pct = Math.min(100, Math.round(Math.sqrt(rms) * 240));
+      $('audioLevel').style.width = pct + '%';
+      arec.lvlT = requestAnimationFrame(step);
+    }
+    arec.lvlT = requestAnimationFrame(step);
+  }
+  function stopAudioMic() {
+    clearInterval(arec.tick); arec.tick = null;
+    stopAudioLevel();
+    if (arec.rec && arec.rec.state === 'recording') { try { arec.rec.stop(); } catch (e) {} }
+    if (arec.src) { try { arec.src.disconnect(); } catch (e) {} }
+    if (arec.stream) { try { arec.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
+    arec.stream = null; arec.src = null; arec.analyser = null; arec.buf = null; arec.mic = false;
+  }
+  function startAudioMic() {
+    var errEl = $('audioError');
+    errEl.hidden = true;
+    if (arec.mic) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      errEl.textContent = '이 환경에서는 마이크를 열 수 없어요. https 주소이거나 설치한 앱에서 열어 주세요.';
+      errEl.hidden = false;
+      setAudioState('대기');
+      updateAudioUI();
       return;
     }
-    var type = (coach.rec && coach.rec.mimeType) || 'audio/webm';
-    var blob = new Blob(coach.recChunks, { type: type });
-    coach.recChunks = [];
-    if (coach.recUrl) { try { URL.revokeObjectURL(coach.recUrl); } catch (e) {} }
-    coach.recUrl = URL.createObjectURL(blob);
-    $('recAudio').src = coach.recUrl;
-    $('recPlayback').hidden = false;
-    $('recClearBtn').hidden = false;
-    $('recState').textContent = '녹음 완료 · ' + formatClock((performance.now() - coach.recStartAt) / 1000);
-    updateRecUI();
+    setAudioState('마이크 여는 중…');
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+      .then(function (stream) {
+        if (!arec.open) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
+        arec.stream = stream;
+        arec.mic = true;
+        var ctx = getAudio();
+        if (ctx) {
+          arec.src = ctx.createMediaStreamSource(stream);
+          arec.analyser = ctx.createAnalyser();
+          arec.analyser.fftSize = 1024;
+          arec.analyser.smoothingTimeConstant = 0.5;
+          arec.buf = new Float32Array(arec.analyser.fftSize);
+          arec.src.connect(arec.analyser);
+          startAudioLevel();
+        }
+        if (!(arec.rec && arec.rec.state === 'recording')) setAudioState('마이크 준비됨');
+        updateAudioUI();
+      })
+      .catch(function (err) {
+        arec.mic = false;
+        setAudioState('대기');
+        errEl.textContent = audioErrText(err);
+        errEl.hidden = false;
+        updateAudioUI();
+      });
   }
-  $('recBtn').addEventListener('click', function () {
-    if (coach.rec && coach.rec.state === 'recording') { try { coach.rec.stop(); } catch (e) {} return; }
-    startRec();
-  });
-  $('recClearBtn').addEventListener('click', function () {
-    try { $('recAudio').pause(); } catch (e) {}
-    if (coach.recUrl) { try { URL.revokeObjectURL(coach.recUrl); } catch (e) {} }
-    coach.recUrl = null;
-    $('recAudio').removeAttribute('src');
-    $('recPlayback').hidden = true;
-    $('recClearBtn').hidden = true;
-    $('recState').textContent = '대기';
-    updateRecUI();
-  });
-
-  /* ── 체크리스트 · 가이드 ── */
-  function autoCheckItems() {
-    var s = practice.stats;
-    var items = [];
-    if (settings.coachScaleId !== 'none') {
-      var rate = s.notes ? s.inScale / s.notes : 0;
-      items.push({ id: 'scale', label: '스케일 안 음 80% 이상', ok: s.notes >= 20 && rate >= 0.8,
-        detail: s.notes ? Math.round(rate * 100) + '% (' + s.inScale + '/' + s.notes + ')' : '아직 측정 전 · 최소 20개' });
+  function openAudioPanel() {
+    closeVideoPanel();
+    if (arec.open) return;
+    arec.open = true;
+    $('audioPanel').hidden = false;
+    $('audioBtn').classList.add('active');
+    $('audioBtn').setAttribute('aria-expanded', 'true');
+    $('audioError').hidden = true;
+    var it = findRec(curAudioId);
+    if (it) { $('audioTime').textContent = formatClock(it.dur); setAudioState('녹음 완료 · ' + formatClock(it.dur)); }
+    else { $('audioTime').textContent = '00:00'; setAudioState('대기'); }
+    syncAudioPlayback();
+    startAudioMic();
+  }
+  function closeAudioPanel() {
+    if (!arec.open) return;
+    stopAudioMic();
+    arec.open = false;
+    $('audioPanel').hidden = true;
+    $('audioBtn').classList.remove('active');
+    $('audioBtn').setAttribute('aria-expanded', 'false');
+  }
+  function startAudioRec() {
+    if (!arec.mic || !arec.stream) { toast('마이크를 먼저 열어 주세요.'); return; }
+    if (!window.MediaRecorder) { $('audioError').textContent = '이 기기에서는 녹음을 지원하지 않아요.'; $('audioError').hidden = false; return; }
+    var mime = pickAudioMime();
+    try {
+      arec.rec = mime ? new MediaRecorder(arec.stream, { mimeType: mime }) : new MediaRecorder(arec.stream);
+    } catch (e) {
+      try { arec.rec = new MediaRecorder(arec.stream); } catch (e2) { $('audioError').textContent = '녹음을 시작하지 못했어요.'; $('audioError').hidden = false; return; }
     }
-    items.push({ id: 'landing', label: '루트음 3번 이상 치기', ok: s.landing >= 3, detail: s.landing + '번' });
-    items.push({ id: 'timing', label: '박자 정확도 70% 이상', ok: (s.timed || 0) >= 8 && s.onTime / s.timed >= 0.7,
-      detail: (s.timed || 0) ? Math.round(s.onTime / s.timed * 100) + '% (' + s.onTime + '/' + s.timed + ')' : '메트로놈·드럼을 켜고 연주하면 측정돼요' });
-    return items;
+    arec.chunks = [];
+    arec.rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) arec.chunks.push(ev.data); };
+    arec.rec.onstop = finishAudioRec;
+    try { arec.rec.start(); } catch (e) { $('audioError').textContent = '녹음을 시작하지 못했어요.'; $('audioError').hidden = false; return; }
+    arec.startedAt = performance.now();
+    arec.dur = 0;
+    setAudioState('녹음 중 00:00', true);
+    clearInterval(arec.tick);
+    arec.tick = setInterval(function () {
+      if (!arec.rec || arec.rec.state !== 'recording') return;
+      var s = (performance.now() - arec.startedAt) / 1000;
+      setAudioState('녹음 중 ' + formatClock(s), true);
+      $('audioTime').textContent = formatClock(s);
+      if (s > 180) { try { arec.rec.stop(); } catch (e) {} }
+    }, 200);
+    updateAudioUI();
   }
-  function autoChecksHtml(items) {
-    var html = '';
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      html += '<li><div class="check-item auto' + (it.ok ? ' ok' : '') + '"><span class="mark">' + (it.ok ? '✓' : '') + '</span><span class="lbl">' + it.label + '<em>' + it.detail + '</em></span></div></li>';
+  function finishAudioRec() {
+    clearInterval(arec.tick); arec.tick = null;
+    arec.dur = Math.max(0, (performance.now() - arec.startedAt) / 1000);
+    if (!arec.chunks || !arec.chunks.length) {
+      setAudioState(arec.mic ? '마이크 준비됨' : '대기');
+      updateAudioUI();
+      return;
     }
-    return html;
+    var type = (arec.rec && arec.rec.mimeType) || 'audio/webm';
+    var blob = new Blob(arec.chunks, { type: type });
+    arec.chunks = [];
+    addRecording('audio', blob, arec.dur);
+    $('audioTime').textContent = formatClock(arec.dur);
+    setAudioState('녹음 완료 · ' + formatClock(arec.dur));
+    syncAudioPlayback();
+    updateAudioUI();
+    if (arec.open) toast('음성 녹음을 보관함에 담았어요 · 리포트 탭에서 다시 들을 수 있어요.');
   }
-  function updateCheckScore(items) {
-    items = items || autoCheckItems();
-    var done = 0, total = items.length + MANUAL_CHECKS.length, i;
-    for (i = 0; i < items.length; i++) if (items[i].ok) done++;
-    for (i = 0; i < MANUAL_CHECKS.length; i++) if (settings.manualChecks && settings.manualChecks[MANUAL_CHECKS[i].id]) done++;
-    $('checkScore').textContent = done + ' / ' + total;
-  }
-  /* 타격마다 바뀌는 자동 항목만 다시 그린다 — '스스로 점검' 목록은 다시 그리지 않아 탭이 씹히지 않는다 */
-  function renderAutoChecks() {
-    var items = autoCheckItems();
-    $('autoChecks').innerHTML = autoChecksHtml(items);
-    updateCheckScore(items);
-  }
-  function renderManualChecks() {
-    var mhtml = '';
-    for (var i = 0; i < MANUAL_CHECKS.length; i++) {
-      var m = MANUAL_CHECKS[i];
-      var on = !!(settings.manualChecks && settings.manualChecks[m.id]);
-      mhtml += '<li><label class="check-item manual"><input type="checkbox" data-mid="' + m.id + '"' + (on ? ' checked' : '') + '><span class="box"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3.2" fill="none" stroke="#221405" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl">' + m.label + '</span></label></li>';
-    }
-    $('manualChecks').innerHTML = mhtml;
-  }
-  function renderChecks() {
-    var items = autoCheckItems();
-    $('autoChecks').innerHTML = autoChecksHtml(items);
-    renderManualChecks();
-    updateCheckScore(items);
-  }
-  $('manualChecks').addEventListener('change', function (e) {
-    var cb = e.target.closest('input[data-mid]');
-    if (!cb) return;
-    settings.manualChecks = settings.manualChecks || {};
-    settings.manualChecks[cb.getAttribute('data-mid')] = cb.checked;
-    saveState();
-    updateCheckScore();
+  $('audioBtn').addEventListener('click', function () { if (arec.open) closeAudioPanel(); else openAudioPanel(); });
+  $('audioCloseBtn').addEventListener('click', closeAudioPanel);
+  $('audioRecBtn').addEventListener('click', function () {
+    if (arec.rec && arec.rec.state === 'recording') { try { arec.rec.stop(); } catch (e) {} return; }
+    startAudioRec();
+  });
+  $('audioSaveBtn').addEventListener('click', function () { downloadRec(curAudioId); });
+  $('audioShareBtn').addEventListener('click', function () { shareRec(curAudioId); });
+  $('audioDelBtn').addEventListener('click', function () {
+    if (!curAudioId) return;
+    removeRecording(curAudioId);
+    $('audioTime').textContent = '00:00';
+    setAudioState(arec.mic ? '마이크 준비됨' : '대기');
+    toast('녹음을 지웠어요.');
   });
 
-  function guideForCurrent() {
-    var sess = {
-      keyName: NOTE_NAMES[settings.coachRootPc], scaleId: settings.coachScaleId,
-      bpm: settings.bpm, timeSig: settings.timeSig, stats: practice.stats
-    };
-    return evaluateSession(sess).next;
-  }
-  function renderGuide() { $('guideText').textContent = guideForCurrent(); }
-
-  function renderCoachStatic() {
-    $('coachRoot').value = String(settings.coachRootPc);
-    $('coachScale').value = settings.coachScaleId;
-    $('earphoneToggle').checked = !!settings.earphones;
-    renderScaleCard();
-    renderFretboard();
-    renderTimingDiv();
-    renderChecks();
-    renderGuide();
-    updateStatsUI();
-  }
-
-  /* ═══════════════ TAB 3 · 동영상 촬영 모드 ═══════════════ */
-  var vid = { active: false, stream: null, rec: null, chunks: [], blob: null, url: null, startedAt: 0, tick: null };
+  /* ═══════════════ 동영상 촬영 (기기 메모리에서만) ═══════════════ */
+  var vid = { open: false, active: false, stream: null, rec: null, chunks: [], startedAt: 0, tick: null, dur: 0 };
 
   function vidErrText(err) {
     var n = err && err.name;
@@ -2204,43 +1608,61 @@ function countUrls(text) {
     }
     return '';
   }
+  function setVidState(text, accent) {
+    $('vidState').textContent = text;
+    $('vidState').classList.toggle('accent', !!accent);
+  }
   function updateVidUI() {
     var recording = !!(vid.rec && vid.rec.state === 'recording');
-    $('vidRecBtn').textContent = recording ? '■ 녹화 중지' : (vid.url ? '● 다시 녹화' : '● 녹화 시작');
+    var it = findRec(curVideoId);
+    $('vidRecBtn').textContent = recording ? '■ 녹화 중지' : (it ? '● 다시 녹화' : '● 녹화 시작');
     $('vidRecBtn').classList.toggle('primary', !recording);
-    if (recording) $('vidState').textContent = '녹화 중 ' + formatClock((performance.now() - vid.startedAt) / 1000);
-    else if (vid.url) { /* 유지: finishVideoRec 이 문구를 넣는다 */ }
-    else $('vidState').textContent = vid.active ? '카메라 준비됨' : '대기';
-    $('vidPlaybackBox').hidden = !vid.url;
-    var canShare = false;
-    try { canShare = !!(navigator.canShare && window.File && vid.blob && navigator.canShare({ files: [new File([vid.blob], 'v.webm', { type: vid.blob.type || 'video/webm' })] })); } catch (e) { canShare = false; }
-    $('vidShareBtn').hidden = !canShare;
-    $('vidDownloadBtn').disabled = !vid.url;
-    $('vidClearBtn').disabled = !vid.url;
+    $('vidCamRow').hidden = vid.active;
+    $('vidRecRow').hidden = !vid.active;
+    $('vidDownloadBtn').disabled = !it;
+    $('vidDelBtn').disabled = !it;
+    $('vidShareBtn').hidden = !canShareFile(it);
+  }
+  function syncVideoPlayback() {
+    var it = findRec(curVideoId);
+    if (it) {
+      $('vidPlayback').src = it.url;
+      $('vidPlaybackBox').hidden = false;
+    } else {
+      try { $('vidPlayback').pause(); } catch (e) {}
+      $('vidPlayback').removeAttribute('src');
+      $('vidPlaybackBox').hidden = true;
+    }
+    updateVidUI();
   }
   function startCamera() {
     var errEl = $('vidError');
     errEl.hidden = true;
+    if (vid.active) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       errEl.textContent = '이 환경에서는 카메라를 열 수 없어요. https 주소이거나 설치한 앱에서 열어 주세요.';
-      errEl.hidden = false; return;
+      errEl.hidden = false;
+      setVidState('대기');
+      return;
     }
     $('vidCamBtn').disabled = true; $('vidCamBtn').textContent = '카메라 여는 중…';
+    setVidState('카메라 여는 중…');
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true })
       .then(function (stream) {
+        if (!vid.open) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
         vid.stream = stream; vid.active = true;
         $('vidPreview').srcObject = stream;
         $('vidPreviewBox').hidden = false;
-        $('vidCamRow').hidden = true;
-        $('vidRecRow').hidden = false;
         $('vidCamBtn').disabled = false; $('vidCamBtn').textContent = '카메라 켜기';
-        requestWakeLock();
+        setVidState('카메라 준비됨');
         updateVidUI();
       })
       .catch(function (err) {
         $('vidCamBtn').disabled = false; $('vidCamBtn').textContent = '카메라 켜기';
+        setVidState('대기');
         errEl.textContent = vidErrText(err);
         errEl.hidden = false;
+        updateVidUI();
       });
   }
   function stopCamera() {
@@ -2249,15 +1671,34 @@ function countUrls(text) {
     vid.stream = null; vid.active = false;
     try { $('vidPreview').srcObject = null; } catch (e) {}
     $('vidPreviewBox').hidden = true;
-    $('vidRecRow').hidden = true;
-    $('vidCamRow').hidden = false;
-    releaseWakeLock();
+    if (!findRec(curVideoId)) setVidState('대기');
     updateVidUI();
+  }
+  function openVideoPanel() {
+    closeAudioPanel();
+    if (vid.open) return;
+    vid.open = true;
+    $('videoPanel').hidden = false;
+    $('videoBtn').classList.add('active');
+    $('videoBtn').setAttribute('aria-expanded', 'true');
+    $('vidError').hidden = true;
+    var it = findRec(curVideoId);
+    if (it) { $('vidTime').textContent = formatClock(it.dur); setVidState('녹화 완료 · ' + formatClock(it.dur)); }
+    else { $('vidTime').textContent = '00:00'; setVidState('대기'); }
+    syncVideoPlayback();
+    startCamera();
+  }
+  function closeVideoPanel() {
+    if (!vid.open) return;
+    stopCamera();
+    vid.open = false;
+    $('videoPanel').hidden = true;
+    $('videoBtn').classList.remove('active');
+    $('videoBtn').setAttribute('aria-expanded', 'false');
   }
   function startVideoRec() {
     if (!vid.active || !vid.stream) { toast('먼저 카메라를 켜 주세요.'); return; }
     if (!window.MediaRecorder) { $('vidError').textContent = '이 기기에서는 영상 녹화를 지원하지 않아요.'; $('vidError').hidden = false; return; }
-    clearVideo(true);
     var mime = pickVideoMime();
     try {
       vid.rec = mime ? new MediaRecorder(vid.stream, { mimeType: mime }) : new MediaRecorder(vid.stream);
@@ -2269,12 +1710,17 @@ function countUrls(text) {
     vid.rec.onstop = finishVideoRec;
     try { vid.rec.start(); } catch (e) { $('vidError').textContent = '녹음을 시작하지 못했어요.'; $('vidError').hidden = false; return; }
     vid.startedAt = performance.now();
+    vid.dur = 0;
+    setVidState('녹화 중 00:00', true);
     clearInterval(vid.tick);
     vid.tick = setInterval(function () {
       if (!vid.rec || vid.rec.state !== 'recording') return;
-      $('vidState').textContent = '녹화 중 ' + formatClock((performance.now() - vid.startedAt) / 1000);
-      if (performance.now() - vid.startedAt > 300000) { try { vid.rec.stop(); } catch (e) {} }
-    }, 250);
+      var s = (performance.now() - vid.startedAt) / 1000;
+      setVidState('녹화 중 ' + formatClock(s), true);
+      $('vidTime').textContent = formatClock(s);
+      if (s > 300) { try { vid.rec.stop(); } catch (e) {} }
+    }, 200);
+    requestWakeLock();
     updateVidUI();
   }
   function stopVideoRec() {
@@ -2282,93 +1728,101 @@ function countUrls(text) {
   }
   function finishVideoRec() {
     clearInterval(vid.tick); vid.tick = null;
+    releaseWakeLock();
+    vid.dur = Math.max(0, (performance.now() - vid.startedAt) / 1000);
     if (!vid.chunks || !vid.chunks.length) { updateVidUI(); return; }
     var type = (vid.rec && vid.rec.mimeType) || 'video/webm';
-    vid.blob = new Blob(vid.chunks, { type: type });
+    var blob = new Blob(vid.chunks, { type: type });
     vid.chunks = [];
-    if (vid.url) { try { URL.revokeObjectURL(vid.url); } catch (e) {} }
-    vid.url = URL.createObjectURL(vid.blob);
-    $('vidPlayback').src = vid.url;
-    $('vidPlaybackBox').hidden = false;
-    $('vidState').textContent = '녹화 완료 · ' + formatClock((performance.now() - vid.startedAt) / 1000);
-    $('vidSaveNote').textContent = '‘기기에 저장’을 누르면 다운로드 폴더에 저장돼요. 저장이 안 되면 영상을 길게 눌러 저장하거나 ‘공유하기’를 이용해 주세요.';
-    var recFocus = false;
-    if (recFocus) $('vidRecBtn').focus();
+    addRecording('video', blob, vid.dur);
+    $('vidTime').textContent = formatClock(vid.dur);
+    setVidState('녹화 완료 · ' + formatClock(vid.dur));
+    syncVideoPlayback();
     updateVidUI();
+    if (vid.open) toast('동영상 녹음을 보관함에 담았어요 · 리포트 탭에서 다시 볼 수 있어요.');
   }
-  function clearVideo(silent) {
-    try { $('vidPlayback').pause(); } catch (e) {}
-    if (vid.url) { try { URL.revokeObjectURL(vid.url); } catch (e) {} }
-    vid.url = null; vid.blob = null;
-    $('vidPlayback').removeAttribute('src');
-    $('vidPlaybackBox').hidden = true;
-    $('vidSaveNote').textContent = '';
-    if (!silent) { updateVidUI(); }
-  }
-  function videoFileName() {
-    var d = new Date();
-    function p(x) { return (x < 10 ? '0' : '') + x; }
-    var ext = (vid.blob && /mp4/.test(vid.blob.type)) ? 'mp4' : 'webm';
-    return 'guitar-practice-' + localDateKey(d).replace(/-/g, '') + '-' + p(d.getHours()) + p(d.getMinutes()) + '.' + ext;
-  }
-  function downloadVideo() {
-    if (!vid.url) return;
-    try {
-      var a = document.createElement('a');
-      a.href = vid.url; a.download = videoFileName();
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      toast('기기에 저장을 시작했어요. 다운로드 폴더를 확인해 주세요.');
-    } catch (e) { toast('저장을 시작하지 못했어요. 영상을 길게 눌러 저장해 주세요.'); }
-  }
-  function shareVideo() {
-    if (!vid.blob) return;
-    try {
-      var f = new File([vid.blob], videoFileName(), { type: vid.blob.type || 'video/webm' });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) {
-        navigator.share({ files: [f], title: '기타 연습 영상' }).catch(function (err) {
-          if (!(err && err.name === 'AbortError')) toast('공유를 열지 못했어요. ‘기기에 저장’을 이용해 주세요.');
-        });
-      } else toast('이 기기에서는 영상 공유를 지원하지 않아요.');
-    } catch (e) { toast('공유를 열지 못했어요.'); }
-  }
+  $('videoBtn').addEventListener('click', function () { if (vid.open) closeVideoPanel(); else openVideoPanel(); });
+  $('vidCloseBtn').addEventListener('click', closeVideoPanel);
   $('vidCamBtn').addEventListener('click', startCamera);
-  $('vidCamOffBtn').addEventListener('click', stopCamera);
+  $('vidCamOffBtn').addEventListener('click', function () { stopCamera(); });
   $('vidRecBtn').addEventListener('click', function () {
     if (vid.rec && vid.rec.state === 'recording') stopVideoRec(); else startVideoRec();
   });
-  $('vidDownloadBtn').addEventListener('click', downloadVideo);
-  $('vidShareBtn').addEventListener('click', shareVideo);
-  $('vidClearBtn').addEventListener('click', function () { clearVideo(false); toast('촬영한 영상을 지웠어요.'); });
+  $('vidDownloadBtn').addEventListener('click', function () { downloadRec(curVideoId); });
+  $('vidShareBtn').addEventListener('click', function () { shareRec(curVideoId); });
+  $('vidDelBtn').addEventListener('click', function () {
+    if (!curVideoId) return;
+    removeRecording(curVideoId);
+    $('vidTime').textContent = '00:00';
+    setVidState(vid.active ? '카메라 준비됨' : '대기');
+    toast('촬영한 영상을 지웠어요.');
+  });
+
+  /* ── 화면 잠금 (동영상 녹화 중 화면 꺼짐 방지) ── */
+  var wakeLock = null;
+  function requestWakeLock() {
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request && !wakeLock) {
+        navigator.wakeLock.request('screen').then(function (wl) {
+          if (!(vid.rec && vid.rec.state === 'recording')) { try { wl.release(); } catch (e) {} return; }
+          wakeLock = wl;
+          try { wl.addEventListener('release', function () { if (wakeLock === wl) wakeLock = null; }); } catch (e) {}
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function releaseWakeLock() {
+    try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
+  }
 
   /* 앱을 벗어나면 마이크·카메라를 멈춘다 */
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
-      if (coach.active) endMic();
-      if (vid.active) stopCamera();
+      if (arec.open) closeAudioPanel();
+      if (vid.open) closeVideoPanel();
     }
   });
 
-  /* ═══════════════ TAB 4 · 리포트 ═══════════════ */
+  /* ═══════════════ TAB 2 · 리포트 ═══════════════ */
   function statCell(val, label) { return '<div><b>' + val + '</b><span>' + label + '</span></div>'; }
 
+  function renderLogCard() {
+    if (!$('logPattern')) return;
+    var p = findPattern(settings.patternId);
+    $('logPattern').textContent = p.name;
+    $('logSetup').textContent = soundSummary(settings.metroSound, settings.drumStyle, settings.timeSig, settings.bpm);
+  }
+  function logNow() {
+    var pat = findPattern(settings.patternId);
+    var now = Date.now();
+    var sess = {
+      id: 's' + now,
+      ts: now,
+      dateKey: todayKey(),
+      patternId: pat.id,
+      patternName: pat.name,
+      bpm: settings.bpm,
+      metroSound: settings.metroSound,
+      drumStyle: settings.metroSound === 'drum' ? settings.drumStyle : null,
+      timeSig: settings.timeSig,
+      memo: ''
+    };
+    state.sessions.push(sess);
+    settings.lastReportId = sess.id;
+    settings.expandedId = null;
+    saveState();
+    renderReports();
+    toast('오늘 연습을 리포트로 기록했어요.');
+  }
+  $('logNowBtn').addEventListener('click', logNow);
+
   function reportCardHtml(s) {
-    var ev = evaluateSession(s);
-    var st = s.stats || {};
-    var hasScale = s.scaleId !== 'none';
+    var p = findPattern(s.patternId);
     var html = '';
     html += '<div class="card report-card">';
-    html += '<div class="report-top"><div><p class="r-date">' + formatShareDate(s.ts) + '</p><h3>' + esc(s.routineName) + '</h3></div><span class="pill accent">들린 음 ' + (st.notes || 0) + '</span></div>';
-    html += '<p class="r-meta">' + esc(s.keyName) + (hasScale ? ' ' + esc(s.scaleName || (SCALES[s.scaleId] || {}).name || '') : '') + ' · BPM ' + s.bpm + ' · ' + esc(s.timeSig || '4/4') + '</p>';
-    html += '<div class="stat-grid">';
-    html += statCell(ev.scaleRate !== null ? Math.round(ev.scaleRate * 100) + '%' : '–', '스케일 적중');
-    html += statCell(ev.timingRate !== null ? Math.round(ev.timingRate * 100) + '%' : '–', '박자 정확');
-    html += statCell(st.notes || 0, '들린 음');
-    html += statCell(st.landing || 0, '루트음');
-    html += '</div>';
-    html += '<div class="r-lines">';
-    html += '<div class="r-line good"><span class="tag">잘한 점</span><p>' + esc(ev.good) + '</p></div>';
-    html += '<div class="r-line next"><span class="tag">다음 연습</span><p>' + esc(ev.next) + '</p></div>';
-    html += '</div>';
+    html += '<div class="report-top"><div><p class="r-date">' + formatShareDate(s.ts) + '</p><h3>' + esc(p.name) + '</h3></div><span class="pill accent">' + s.bpm + ' BPM</span></div>';
+    html += '<p class="r-meta">' + esc(soundSummary(s.metroSound, s.drumStyle, s.timeSig, s.bpm)) + ' · ' + esc(p.sub) + '</p>';
+    html += '<div class="r-lines"><div class="r-line next"><span class="tag">팁</span><p>' + esc(p.tip) + '</p></div></div>';
     html += '<label class="memo-label">내 메모<textarea class="memo-input" maxlength="300" placeholder="오늘 느낀 점, 어려웠던 부분을 적어 두세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' + esc(s.memo || '') + '</textarea></label>';
     html += '<div class="btn-row"><button type="button" class="btn primary js-share">공유하기</button><button type="button" class="btn js-copy">복사</button></div>';
     html += '<p class="muted small share-note">링크 없이 글만 공유돼요. 카톡에 붙여 넣어 보내면 돼요.</p>';
@@ -2380,7 +1834,7 @@ function countUrls(text) {
     var s = null, id = settings.lastReportId;
     for (var i = 0; i < state.sessions.length; i++) if (state.sessions[i].id === id) s = state.sessions[i];
     if (!s) {
-      $('latestReport').innerHTML = '<div class="card empty-card"><p class="empty-title">아직 리포트가 없어요</p><p class="muted small">‘코치’ 탭에서 마이크를 켜고 연주한 뒤 <b>오늘 기록 남기기</b>를 누르면, 오늘의 연습 요약이 여기에 만들어집니다.</p></div>';
+      $('latestReport').innerHTML = '<div class="card empty-card"><p class="empty-title">아직 리포트가 없어요</p><p class="muted small">위 <b>오늘 연습 기록 남기기</b>를 누르면 지금 설정(패턴·BPM·반주)으로 오늘의 연습이 여기에 기록됩니다.</p></div>';
       return;
     }
     $('latestReport').innerHTML = reportCardHtml(s);
@@ -2424,36 +1878,33 @@ function countUrls(text) {
 
   function renderTotals() {
     var sessions = state.sessions;
-    var totalNotes = 0, daySet = {};
-    for (var i = 0; i < sessions.length; i++) {
-      totalNotes += (sessions[i].stats && sessions[i].stats.notes) || 0;
-      daySet[sessions[i].dateKey] = 1;
-    }
+    var daySet = {};
+    for (var i = 0; i < sessions.length; i++) daySet[sessions[i].dateKey] = 1;
     var days = Object.keys(daySet).length;
     var streak = streakDays(sessions, new Date());
+    var top = topPatternName(sessions);
     var html = '';
     html += statCell(sessions.length + '회', '연습 횟수');
     html += statCell(days + '일', '연습한 날');
     html += statCell(streak + '일', '연속 연습');
-    html += statCell(totalNotes + '음', '들린 음 합계');
+    html += statCell(esc(top), '많이 한 패턴');
     $('totals').innerHTML = html;
   }
 
   function renderHistory() {
     var list = state.sessions.slice().sort(function (a, b) { return b.ts - a.ts; });
     if (!list.length) {
-      $('historyList').innerHTML = '<p class="muted small empty-line">마친 연습이 여기에 날짜순으로 쌓여요.</p>';
+      $('historyList').innerHTML = '<p class="muted small empty-line">기록한 연습이 여기에 날짜순으로 쌓여요.</p>';
       return;
     }
     var html = '';
     for (var i = 0; i < list.length; i++) {
       var s = list[i];
-      var ev = evaluateSession(s);
       var open = settings.expandedId === s.id;
       html += '<div class="hist-item' + (open ? ' open' : '') + '" data-id="' + esc(s.id) + '">';
       html += '<button type="button" class="hist-main" data-hact="toggle" data-id="' + esc(s.id) + '">';
-      html += '<span class="hist-left"><b>' + esc(s.routineName) + '</b><span>' + formatShareDate(s.ts) + ' · 들린 음 ' + ((s.stats && s.stats.notes) || 0) + '</span></span>';
-      html += '<span class="hist-right"><span class="mini-stat">' + (ev.scaleRate !== null ? Math.round(ev.scaleRate * 100) + '%' : '–') + '</span><span class="mini-stat">' + (ev.timingRate !== null ? Math.round(ev.timingRate * 100) + '%' : '–') + '</span></span>';
+      html += '<span class="hist-left"><b>' + esc(s.patternName) + '</b><span>' + formatShareDate(s.ts) + ' · ' + esc(soundSummary(s.metroSound, s.drumStyle, s.timeSig, s.bpm)) + '</span></span>';
+      html += '<span class="hist-right"><span class="mini-stat">' + s.bpm + ' BPM</span></span>';
       html += '</button>';
       if (open) {
         html += '<div class="hist-detail"><pre class="share-preview">' + esc(reportShareText(s)) + '</pre>';
@@ -2480,7 +1931,7 @@ function countUrls(text) {
     } else if (act === 'share') shareText(reportShareText(s));
     else if (act === 'copy') copyText(reportShareText(s));
     else if (act === 'delete') {
-      askConfirm('리포트를 삭제할까요?', formatShareDate(s.ts) + ' ‘' + s.routineName + '’ 기록이 지워집니다.', '삭제', function () {
+      askConfirm('리포트를 삭제할까요?', formatShareDate(s.ts) + ' ‘' + s.patternName + '’ 기록이 지워집니다.', '삭제', function () {
         state.sessions = state.sessions.filter(function (x) { return x.id !== id; });
         if (settings.lastReportId === id) {
           var rest = state.sessions.slice().sort(function (a, b2) { return b2.ts - a.ts; });
@@ -2507,41 +1958,32 @@ function countUrls(text) {
   });
 
   function renderReports() {
+    renderLogCard();
     renderLatestReport();
     renderWeekChart();
     renderTotals();
     renderHistory();
+    renderRecList();
   }
 
   /* ═══════════════ 초기화 ═══════════════ */
-  function fillSelects() {
-    var opt = '';
-    for (var i = 0; i < NOTE_NAMES.length; i++) opt += '<option value="' + i + '">' + NOTE_NAMES[i] + '</option>';
-    $('coachRoot').innerHTML = opt;
-    var so = '';
-    for (i = 0; i < SCALE_ORDER.length; i++) so += '<option value="' + SCALE_ORDER[i] + '">' + SCALES[SCALE_ORDER[i]].name + '</option>';
-    $('coachScale').innerHTML = so;
-  }
-
   function init() {
     var d = new Date();
     $('todayLabel').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEKDAYS[d.getDay()] + '요일';
-    fillSelects();
-    if (!SCALES[settings.coachScaleId]) settings.coachScaleId = 'minorPent';
     if (TIME_SIGS.indexOf(settings.timeSig) < 0) settings.timeSig = '4/4';
-    if (!findPattern(settings.patternId)) settings.patternId = CHROMATIC_PATTERNS[0].id;
+    if (!findPatternById(settings.patternId)) settings.patternId = CHROMATIC_PATTERNS[0].id;
     if (loadNote) setTimeout(function () { toast(loadNote); }, 700);
 
-    renderLessons();
+    renderMetro();
     renderPatternChips();
     renderPatternCard();
-    renderMetro();
-    renderCoachStatic();
+    renderLessons();
     renderReports();
+    updateAudioUI();
     updateVidUI();
+    syncAudioPlayback();
+    syncVideoPlayback();
     switchTab(settings.tab || 'chromatic');
-    var firstVid = findVideo(settings.videoId);
-    if (firstVid) playLesson(firstVid);
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
@@ -2550,12 +1992,13 @@ function countUrls(text) {
 
   window.__gc = {
     state: function () { return state; },
-    practice: function () { return practice; },
     metro: metro,
-    coach: coach,
+    arec: arec,
     vid: vid,
-    gridUnitSec: gridUnitSec, beatUnitSec: beatUnitSec, timingTolMs: timingTolMs, nearestGridOffset: nearestGridOffset, handleOnset: handleOnset,
-    reload: function () { state = loadState(); settings = state.settings; renderMetro(); renderCoachStatic(); renderReports(); }
+    recs: function () { return recs; },
+    patternSvg: patternSvg,
+    openLesson: openLesson,
+    reload: function () { state = loadState(); settings = state.settings; renderMetro(); renderPatternChips(); renderPatternCard(); renderLessons(); renderReports(); }
   };
 
   init();
