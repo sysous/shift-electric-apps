@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6F5F1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="기타 연습 — 실제 어쿠스틱 드럼·우드블록 메트로놈 스튜디오, 전체 화면 동영상 촬영·음성 녹음, 패턴별 크로메틱 8가지, 크로메틱 동영상 강의, 연습 리포트. 소리·영상은 기기 안에서만.">
+<meta name="description" content="기타 연습 — 박자(4/4·3/4·6/8)와 BPM에 딱 맞는 유튜브 메트로놈·드럼 영상 연결, 전체 화면 동영상 촬영·음성 녹음, 패턴별 크로메틱 8가지, 크로메틱 동영상 강의, 연습 리포트.">
 <title>기타 연습</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -94,26 +94,26 @@ main{padding:0 14px 6px}
 .seg-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
 
 /* ── section 1 · studio ── */
-.studio{padding:12px 14px 14px}
-.bpm-dial-row{display:flex; align-items:center; justify-content:center; gap:20px; margin-top:12px}
+.studio{padding:10px 14px 10px}
+.bpm-dial-row{display:flex; align-items:center; justify-content:center; gap:20px; margin-top:4px}
 .dial-btn{width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink);
   font-size:24px; font-weight:600; display:grid; place-items:center; line-height:1; flex:none; box-shadow:0 2px 8px rgba(31,36,33,.05)}
 .dial-btn:active{background:var(--surface2)}
-.bpm-dial{position:relative; width:116px; height:116px; flex:none; display:grid; place-items:center}
+.bpm-dial{position:relative; width:110px; height:110px; flex:none; display:grid; place-items:center}
 .dial-ring{position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg)}
 .dial-ring .ring-bg{fill:none; stroke:#ECEAE3; stroke-width:7}
 .dial-ring .ring-fg{fill:none; stroke:var(--accent); stroke-width:7; stroke-linecap:round; transition:stroke-dashoffset .18s ease}
 .bpm-center{display:flex; flex-direction:column; align-items:center}
-.bpm-center span{font-size:34px; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums}
+.bpm-center span{font-size:32px; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums}
 .bpm-center small{font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--ink3); margin-top:4px}
-input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:40px; background:transparent; margin:0}
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:36px; background:transparent; margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:999px; background:#E6E4DC}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--accent);
   border:3px solid #fff; margin-top:-8px; box-shadow:0 2px 8px rgba(31,36,33,.22)}
 input[type=range]::-moz-range-track{height:6px; border-radius:999px; background:#E6E4DC}
 input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--accent); border:3px solid #fff}
 #bpmSlider{margin-top:2px}
-.beatbar{margin-top:4px; min-height:34px; display:flex; align-items:center}
+.beatbar{margin-top:0; min-height:30px; display:flex; align-items:center}
 .grid16{display:grid; grid-template-columns:repeat(16,1fr); gap:3px; width:100%}
 .cell{height:26px; border-radius:7px; display:grid; place-items:center; font-size:10px; font-weight:800; border:1px solid var(--line);
   background:var(--surface2); color:#9AA09C; transition:transform .08s, background .08s, color .08s}
@@ -123,15 +123,22 @@ input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; 
 .cell.o.on{background:var(--accent); color:#fff}
 .cell.x.on{background:#8FA39B; color:#fff}
 .beat-dots{display:flex; justify-content:center; gap:10px; width:100%}
-.beat-dot{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line2); background:var(--surface); color:var(--ink3);
+.beat-dot{width:30px; height:30px; border-radius:50%; border:1.5px solid var(--line2); background:var(--surface); color:var(--ink3);
   display:grid; place-items:center; font-size:12.5px; font-weight:800; transition:all .08s}
 .beat-dot.accent-pos{border-color:var(--accent-line); color:var(--accent); background:var(--accent-soft)}
 .beat-dot.group-gap{margin-left:12px}
 .beat-dot.on{background:var(--accent); border-color:var(--accent); color:#fff; transform:scale(1.08)}
-.transport{display:flex; gap:8px; margin-top:10px}
+.transport{display:flex; gap:8px; margin-top:8px}
 .metro-hint{margin-top:6px; font-size:11.5px; color:var(--ink3); text-align:center; line-height:1.4}
 .metro-hint:empty{display:none}
-.quick-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+.bpm-presets{margin-top:0; padding-bottom:0}
+.bpm-presets .chip{height:38px; padding:0 13px; font-size:13px}
+.yt-row{display:flex; gap:8px; margin-top:6px}
+.yt-row .btn{white-space:nowrap}
+.yt-meta{margin-top:4px; font-size:12px; color:var(--ink2); font-weight:600; line-height:1.4; min-height:16px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.yt-meta.none{color:var(--ink3)}
+.quick-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px}
 .quick-tile{display:flex; align-items:center; gap:10px; padding:10px 12px; min-height:64px; border-radius:16px; border:1px solid transparent; text-align:left; min-width:0; transition:transform .08s}
 .quick-tile:active{transform:scale(.975)}
 .qt-video{background:var(--accent-soft); border-color:#D3E6DE}
@@ -396,11 +403,6 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
             <button type="button" data-sig="3/4">3/4</button>
             <button type="button" data-sig="6/8">6/8</button>
           </div>
-          <div class="seg" id="drumStyleSeg" role="group" aria-label="드럼 패턴" hidden>
-            <button type="button" data-style="basic">기본</button>
-            <button type="button" data-style="beat8">8비트</button>
-            <button type="button" data-style="groove16">16비트</button>
-          </div>
         </div>
 
         <div class="bpm-dial-row">
@@ -413,10 +415,19 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
         </div>
         <input id="bpmSlider" type="range" min="40" max="240" step="1" value="70" aria-label="BPM 조절">
 
+        <div id="bpmPresets" class="chips bpm-presets" role="group" aria-label="BPM 빠른 선택"></div>
+
         <div id="metroVisual" class="beatbar"></div>
 
+        <div class="yt-row">
+          <button id="ytPlayBtn" class="btn primary grow" type="button">유튜브로 재생</button>
+          <a id="ytLinkBtn" class="btn ghost small" href="#" target="_blank" rel="noopener noreferrer">유튜브 영상 열기</a>
+          <a id="ytSearchBtn" class="btn primary grow" href="#" target="_blank" rel="noopener noreferrer" hidden>유튜브에서 찾기</a>
+        </div>
+        <p id="ytMeta" class="yt-meta"></p>
+
         <div class="transport">
-          <button id="metroBtn" class="btn primary grow" type="button">메트로놈 시작</button>
+          <button id="metroBtn" class="btn ghost small grow" type="button">내장 사운드</button>
           <button id="tapBtn" class="btn ghost small" type="button">탭 템포</button>
         </div>
         <p id="metroHint" class="metro-hint"></p>
@@ -602,11 +613,11 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
 
 <script id="gc-core">
 /* =====================================================================
-   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.3.1)
-   (크로메틱 패턴/영상 데이터 · 드럼 패턴 · 사운드 파일 목록 · 파일 이름 · 리포트 문구)
+   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.3.2)
+   (크로메틱 패턴/영상 데이터 · BPM별 유튜브 메트로놈·드럼 영상 · 드럼 패턴 · 사운드 파일 목록 · 파일 이름 · 리포트 문구)
    자동 테스트에서 이 블록만 따로 실행합니다.
    ===================================================================== */
-var GC_VERSION = '1.3.1';
+var GC_VERSION = '1.3.2';
 var WEEKDAYS = ['일','월','화','수','목','금','토'];
 var TIME_SIGS = ['4/4','3/4','6/8'];
 var AUDIO_MAX_SEC = 180;   /* 음성 녹음 자동 정지 3분 */
@@ -623,6 +634,95 @@ var CHROMATIC_VIDEOS = [
   { id:'9-Du3dFbGko', title:'5678 스파이더 (줄 넘나들기)', channel:'Your Guitar Academy', note:'한 손가락씩 프렛을 맡고 줄을 넘어가는 스파이더 기초', len:'2:40' },
   { id:'3Bk4Zf_jGaM', title:'스파이더 변형 3단계', channel:'Marco Cirillo', note:'1-2-3-4 스파이더에 익숙해지면 도전하는 변형', len:'' }
 ];
+
+/* BPM별 유튜브 영상 — 2027-01-01 YouTube oEmbed HTTP 200(존재 + 임베드 허용)과
+   제목의 BPM·박자·종류 일치를 모든 항목에서 확인한 것만 넣었습니다. (scripts 없음 · 앱에 내장)
+   · 메트로놈 4/4 · 3/4 : Beautiful Metronome — 'N BPM 4/4|3/4 Wood Metronome HD'
+   · 메트로놈 6/8       : MetronomeTempo — '6/8 Metronome - N BPM'
+   · 드럼 4/4           : PIANORECIPE — 'N BPM 드럼비트 (Simple Straight Beat N BPM)' (60 BPM은 사용자 지정 uz3oaj5kEwM)
+   · 드럼 3/4 · 6/8     : PIANORECIPE — 'N BPM 드럼비트 (3/4|6/8 Beat N BPM)'
+   여기 없는 BPM·박자 조합은 유튜브 검색 링크(bpmSearchUrl)로 정직하게 연결합니다. */
+var BPM_VIDEOS = {
+  metronome: [
+    { sig:'4/4', bpm:40, id:'vZIp9UBmCBc', title:'40 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:50, id:'r8Us2BhVPf8', title:'50 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:60, id:'Hgc7pA43DgI', title:'60 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:70, id:'zLnmY6hNINM', title:'70 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:80, id:'DwAHQ_AZ73w', title:'80 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:90, id:'vQY0HLztg-o', title:'90 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:100, id:'5aGo24oKGjE', title:'100 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:110, id:'FRuZg4VZUZ4', title:'110 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:120, id:'C2lATGgQKaM', title:'120 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:130, id:'qD-f_4J1C1U', title:'130 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:140, id:'J6T03zYnKUQ', title:'140 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:150, id:'wuAgvyzgfEg', title:'150 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:160, id:'JBNi90B-XPw', title:'160 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:170, id:'3vH39r1dyjQ', title:'170 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:180, id:'5ZFyf-PhqgQ', title:'180 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'4/4', bpm:200, id:'U0toHHYoJp8', title:'200 BPM 4/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:50, id:'KyH5k3KzjjQ', title:'50 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:60, id:'Vi5P6HbO7TI', title:'60 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:70, id:'yiUqTnfW3hY', title:'70 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:80, id:'Xd93eJ3i9y8', title:'80 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:90, id:'-LiKz7FbcXI', title:'90 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:100, id:'HaR__jRQAsk', title:'100 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:110, id:'Ky4NwfGroMU', title:'110 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:120, id:'hHqgU7T5rDw', title:'120 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:130, id:'mZu23fwwYMg', title:'130 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:140, id:'h6qlr71j3J4', title:'140 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:150, id:'kJ2kr2IDEqw', title:'150 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'3/4', bpm:160, id:'8XMJzVCGN7A', title:'160 BPM 3/4 Wood Metronome HD', channel:'Beautiful Metronome' },
+    { sig:'6/8', bpm:60, id:'8TiJbw4eOgs', title:'6/8 Metronome - 60 BPM', channel:'MetronomeTempo' },
+    { sig:'6/8', bpm:70, id:'EBYaEt8Rcds', title:'6/8 Metronome - 70 BPM', channel:'MetronomeTempo' },
+    { sig:'6/8', bpm:80, id:'uZLw2xVoOuU', title:'6/8 Metronome - 80 BPM', channel:'MetronomeTempo' },
+    { sig:'6/8', bpm:90, id:'NQtXxmANrqE', title:'6/8 Metronome - 90 BPM', channel:'MetronomeTempo' },
+    { sig:'6/8', bpm:100, id:'0aigPlFnyD4', title:'6/8 Metronome - 100 BPM', channel:'MetronomeTempo' },
+    { sig:'6/8', bpm:110, id:'EBXinNkcorI', title:'6/8 Metronome - 110 BPM', channel:'MetronomeTempo' },
+    { sig:'6/8', bpm:120, id:'n6AWPrhxWF8', title:'6/8 Metronome - 120 BPM', channel:'MetronomeTempo' },
+    { sig:'6/8', bpm:130, id:'TQd8K1jxhck', title:'6/8 Metronome - 130 BPM', channel:'MetronomeTempo' },
+    { sig:'6/8', bpm:140, id:'DHJ0TCMersI', title:'6/8 Metronome - 140 BPM', channel:'MetronomeTempo' },
+    { sig:'6/8', bpm:150, id:'5KlgTK36PJc', title:'6/8 Metronome - 150 BPM', channel:'MetronomeTempo' },
+    { sig:'6/8', bpm:160, id:'iwpngDzA3Ss', title:'6/8 Metronome - 160 BPM', channel:'MetronomeTempo' }
+  ],
+  drum: [
+    { sig:'4/4', bpm:50, id:'Lyjy-rJ7Z2Q', title:'50 BPM 드럼비트 (Simple Straight Beat 50 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:60, id:'uz3oaj5kEwM', title:'60 BPM 드럼비트 (Simple Straight Beat 60 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:70, id:'newjuG4mYkk', title:'70 BPM 드럼비트 (Simple Straight Beat 70 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:80, id:'kwiqE6YuLPY', title:'80 BPM 드럼비트 (Simple Straight Beat 80 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:90, id:'NOFh3xmyF50', title:'90 BPM 드럼비트 (Simple Straight Beat 90 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:100, id:'ntky-sBtLew', title:'100 BPM 드럼비트 (Simple Straight Beat 100 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:110, id:'b81WrDeooqw', title:'110 BPM 드럼비트 (Simple Straight Beat 110 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:120, id:'wApmrlYO_4Y', title:'120 BPM 드럼비트 (Simple Straight Beat 120 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:130, id:'tLMkuPGqjaw', title:'130 BPM 드럼비트 (Simple Straight Beat 130 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:140, id:'Fc0m1T77_KA', title:'140 BPM 드럼비트 (Simple Straight Beat 140 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:150, id:'Q_PxhBC4Jvc', title:'150 BPM 드럼비트 (Simple Straight Beat 150 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:160, id:'SHRb0rZDQnc', title:'160 BPM 드럼비트 (Simple Straight Beat 160 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:170, id:'E_hsl25idAs', title:'170 BPM 드럼비트 (Simple Straight Beat 170 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:180, id:'8v9mPCGzb00', title:'180 BPM 드럼비트 (Simple Straight Beat 180 BPM)', channel:'PIANORECIPE' },
+    { sig:'4/4', bpm:200, id:'dB1_NbeUxqQ', title:'200 BPM 드럼비트 (Simple Straight Beat 200 BPM)', channel:'PIANORECIPE' },
+    { sig:'3/4', bpm:60, id:'Y_4DomXN9g8', title:'60 BPM 드럼비트 (3/4 Beat 60 BPM)', channel:'PIANORECIPE' },
+    { sig:'3/4', bpm:70, id:'ksmak0YOeXc', title:'70 BPM 드럼비트 (3/4 Beat 70 BPM)', channel:'PIANORECIPE' },
+    { sig:'3/4', bpm:80, id:'yvLMyMsUUrw', title:'80 BPM 드럼비트 (3/4 Beat 80 BPM)', channel:'PIANORECIPE' },
+    { sig:'3/4', bpm:90, id:'Kf4p6UgT-Ys', title:'90 BPM 드럼비트 (3/4 Beat 90 BPM)', channel:'PIANORECIPE' },
+    { sig:'3/4', bpm:100, id:'EYbTKfwRGhY', title:'100 BPM 드럼비트 (3/4 Beat 100 BPM)', channel:'PIANORECIPE' },
+    { sig:'3/4', bpm:110, id:'CWKZMr0fhzo', title:'110 BPM 드럼비트 (3/4 Beat 110 BPM)', channel:'PIANORECIPE' },
+    { sig:'3/4', bpm:120, id:'RWRo6lJnFM8', title:'120 BPM 드럼비트 (3/4 Beat 120 BPM)', channel:'PIANORECIPE' },
+    { sig:'3/4', bpm:130, id:'PQZr7uqG9wk', title:'130 BPM 드럼비트 (3/4 Beat 130 BPM)', channel:'PIANORECIPE' },
+    { sig:'3/4', bpm:140, id:'5rCFgFmzatM', title:'140 BPM 드럼비트 (3/4 Beat 140 BPM)', channel:'PIANORECIPE' },
+    { sig:'6/8', bpm:60, id:'L1wX7HSAHUc', title:'60 BPM 드럼비트 (6/8 Beat 60 BPM)', channel:'PIANORECIPE' },
+    { sig:'6/8', bpm:70, id:'LAbP6nzd3j0', title:'70 BPM 드럼비트 (6/8 Beat 70 BPM)', channel:'PIANORECIPE' },
+    { sig:'6/8', bpm:80, id:'Gt3N_8UTs64', title:'80 BPM 드럼비트 (6/8 Beat 80 BPM)', channel:'PIANORECIPE' },
+    { sig:'6/8', bpm:90, id:'ANZ0O67wZLY', title:'90 BPM 드럼비트 (6/8 Beat 90 BPM)', channel:'PIANORECIPE' },
+    { sig:'6/8', bpm:100, id:'_BohsNan_nM', title:'100 BPM 드럼비트 (6/8 Beat 100 BPM)', channel:'PIANORECIPE' },
+    { sig:'6/8', bpm:110, id:'9gBrS-2blLc', title:'110 BPM 드럼비트 (6/8 Beat 110 BPM)', channel:'PIANORECIPE' },
+    { sig:'6/8', bpm:120, id:'IEX3LBH_8f4', title:'120 BPM 드럼비트 (6/8 Beat 120 BPM)', channel:'PIANORECIPE' },
+    { sig:'6/8', bpm:130, id:'-sHnELYI6Kk', title:'130 BPM 드럼비트 (6/8 Beat 130 BPM)', channel:'PIANORECIPE' },
+    { sig:'6/8', bpm:140, id:'vcDon0WWPZc', title:'140 BPM 드럼비트 (6/8 Beat 140 BPM)', channel:'PIANORECIPE' }
+  ]
+};
+/* 스튜디오의 BPM 빠른 선택 칩 — 여섯 조합(메트로놈·드럼 × 4/4·3/4·6/8) 모두 검증 영상이 있는 값만 */
+var BPM_PRESETS = [60, 70, 80, 90, 100, 110, 120, 130, 140];
+var YT_SEARCH_BASE = 'https://www.youtube.com/results?search_query=';
 
 /* 패턴별 크로메틱 연습법 — 셀: {s: 줄(0=1번줄 … 5=6번줄), f: 프렛(1~4), n: 손가락(1~4)}
    v1.3.0: 긴 설명 대신 짧은 배지(pills 3개: 속도 · 피킹 · 핵심)와 한 줄 팁(tip)만 둡니다. */
@@ -696,6 +796,49 @@ function youtubeEmbedUrl(id, autoplay) {
 }
 function youtubeThumbUrl(id) {
   return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+}
+
+/* ── BPM별 유튜브 연결 (v1.3.2) ─────────────────────────────────────────
+   kind 는 설정값('click'|'drum')이나 'metronome' 을 모두 받는다. */
+function normalizeSoundKind(kind) { return kind === 'drum' ? 'drum' : 'metronome'; }
+function findBpmVideo(kind, sig, bpm) {
+  var list = BPM_VIDEOS[normalizeSoundKind(kind)] || [];
+  var n = Math.round(Number(bpm));
+  for (var i = 0; i < list.length; i++) if (list[i].sig === sig && list[i].bpm === n) return list[i];
+  return null;
+}
+function youtubeWatchUrl(id) { return 'https://www.youtube.com/watch?v=' + encodeURIComponent(id); }
+/* 검증 영상이 없을 때 여는 유튜브 검색 주소 — 예: 73+BPM+3%2F4+drum+beat */
+function bpmSearchText(kind, sig, bpm) {
+  return Math.round(Number(bpm)) + ' BPM ' + sig + ' ' + (normalizeSoundKind(kind) === 'drum' ? 'drum beat' : 'metronome');
+}
+function bpmSearchUrl(kind, sig, bpm) {
+  return YT_SEARCH_BASE + encodeURIComponent(bpmSearchText(kind, sig, bpm)).replace(/%20/g, '+');
+}
+/* 선택한 [메트로놈|드럼] · 박자 · BPM 에 맞는 유튜브 연결 한 벌.
+   exact:true  → 검증된 그 영상(앱 안 임베드 재생 + 유튜브 영상 열기)
+   exact:false → 정확히 맞는 영상 없음 → 유튜브에서 찾기(검색 결과) */
+function bpmVideoTarget(kind, sig, bpm) {
+  var k = normalizeSoundKind(kind);
+  var n = Math.round(Number(bpm));
+  var v = findBpmVideo(k, sig, n);
+  if (v) {
+    return {
+      exact: true, kind: k, sig: sig, bpm: n, video: v,
+      actionLabel: '유튜브로 재생', linkLabel: '유튜브 영상 열기',
+      watchUrl: youtubeWatchUrl(v.id),
+      embedUrl: youtubeEmbedUrl(v.id, true),
+      searchUrl: bpmSearchUrl(k, sig, n), query: bpmSearchText(k, sig, n),
+      meta: v.title + ' · ' + v.channel
+    };
+  }
+  return {
+    exact: false, kind: k, sig: sig, bpm: n, video: null,
+    actionLabel: '유튜브에서 찾기', linkLabel: '유튜브에서 찾기',
+    watchUrl: '', embedUrl: '',
+    searchUrl: bpmSearchUrl(k, sig, n), query: bpmSearchText(k, sig, n),
+    meta: sig + ' · ' + n + ' BPM 맞춤 영상 없음 · 유튜브에서 찾기'
+  };
 }
 
 /* 날짜 키(로컬) YYYY-MM-DD */
@@ -801,8 +944,8 @@ function countUrls(text) {
 </script>
 <script id="gc-app">
 /* =====================================================================
-   gc-app — 화면·오디오·저장 (v1.3.1 · 이 기기 안에서만 동작)
-   크로메틱(스튜디오 → 패턴 → 영상 강의) · 전체 화면 촬영·녹음 스튜디오 · 리포트
+   gc-app — 화면·오디오·저장 (v1.3.2)
+   크로메틱(스튜디오 = BPM별 유튜브 메트로놈·드럼 연결 + 오프라인 내장 사운드 → 패턴 → 영상 강의) · 전체 화면 촬영·녹음 스튜디오 · 리포트
    ===================================================================== */
 (function () {
   'use strict';
@@ -830,7 +973,7 @@ function countUrls(text) {
         bpm: 70,
         timeSig: '4/4',
         metroSound: 'click',
-        drumStyle: 'basic',
+        drumStyle: 'beat8',
         patternId: 'p1234',
         videoId: '',
         lastReportId: null,
@@ -858,7 +1001,7 @@ function countUrls(text) {
       patternName: pat.name,
       bpm: Math.round(clampNum(x.bpm, 70, BPM_MIN, BPM_MAX)),
       metroSound: sound,
-      drumStyle: sound === 'drum' ? (DRUM_STYLES[x.drumStyle] ? x.drumStyle : 'basic') : null,
+      drumStyle: sound === 'drum' ? (DRUM_STYLES[x.drumStyle] ? x.drumStyle : 'beat8') : null,
       timeSig: TIME_SIGS.indexOf(x.timeSig) >= 0 ? x.timeSig : '4/4',
       memo: typeof x.memo === 'string' ? x.memo.slice(0, 300) : ''
     };
@@ -1365,15 +1508,20 @@ function countUrls(text) {
   }
   function updateMetroBtn() {
     var isDrum = settings.metroSound === 'drum';
-    $('metroBtn').textContent = metro.running ? (isDrum ? '드럼 정지' : '메트로놈 정지') : (isDrum ? '드럼 시작' : '메트로놈 시작');
-    $('metroBtn').classList.toggle('primary', !metro.running);
-    $('metroBtn').classList.toggle('ghost', metro.running);
+    /* v1.3.2: 기본 반주는 유튜브 영상(#ytPlayBtn). #metroBtn 은 오프라인용 '내장 사운드' 보조 */
+    $('metroBtn').textContent = metro.running ? '내장 사운드 정지' : '내장 사운드';
+    $('metroBtn').classList.toggle('primary', metro.running);
+    $('metroBtn').classList.toggle('ghost', !metro.running);
     var hint = '';
     if (metro.running) {
-      hint = isDrum ? '드럼에 맞춰 연주해 보세요'
-        : (settings.timeSig === '6/8' ? '1·4번 박에 강세' : '1번 박에 강세');
+      if (isDrum) {
+        hint = settings.timeSig === '4/4' ? '내장 드럼 8비트 재생 중 · 킥 1·3박 · 스네어 2·4박'
+          : '내장 드럼은 4/4 기준이에요 · ' + settings.timeSig + ' 소리는 유튜브로 들어 보세요';
+      } else {
+        hint = settings.timeSig === '6/8' ? '내장 메트로놈 재생 중 · 1·4번 박에 강세' : '내장 메트로놈 재생 중 · 1번 박에 강세';
+      }
     } else if (isDrum) {
-      hint = (DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.basic).desc;
+      hint = '오프라인 내장 드럼(4/4) · ' + (DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.beat8).desc;
     }
     $('metroHint').textContent = hint;
   }
@@ -1390,8 +1538,8 @@ function countUrls(text) {
 
   function renderMetroVisual() {
     var html = '';
-    if (settings.metroSound === 'drum') {
-      var st = DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.basic;
+    if (settings.metroSound === 'drum' && settings.timeSig === '4/4') {
+      var st = DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.beat8;
       html += '<div class="grid16" role="img" aria-label="드럼 16칸 패턴">';
       for (var i = 0; i < 16; i++) {
         var isK = st.kick.indexOf(i) >= 0, isS = st.snare.indexOf(i) >= 0, isH = st.hat.indexOf(i) >= 0;
@@ -1413,8 +1561,47 @@ function countUrls(text) {
     $('metroVisual').innerHTML = html;
   }
 
+  function renderBpmPresets() {
+    var html = '';
+    for (var i = 0; i < BPM_PRESETS.length; i++) {
+      var v = BPM_PRESETS[i];
+      var on = v === settings.bpm;
+      html += '<button type="button" class="chip' + (on ? ' active' : '') + '" data-bpm="' + v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + v + '</button>';
+    }
+    $('bpmPresets').innerHTML = html;
+  }
+  function updateBpmPresets() {
+    var btns = $('bpmPresets').querySelectorAll('.chip');
+    for (var i = 0; i < btns.length; i++) {
+      var on = parseInt(btns[i].getAttribute('data-bpm'), 10) === settings.bpm;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  /* 선택한 [메트로놈|드럼] · 박자 · BPM 에 맞는 유튜브 링크 한 줄 + 버튼 상태 */
+  function renderYtTarget() {
+    var t = bpmVideoTarget(settings.metroSound, settings.timeSig, settings.bpm);
+    $('ytPlayBtn').hidden = !t.exact;
+    $('ytLinkBtn').hidden = !t.exact;
+    $('ytSearchBtn').hidden = t.exact;
+    if (t.exact) {
+      $('ytPlayBtn').textContent = t.actionLabel;
+      $('ytLinkBtn').href = t.watchUrl;
+      $('ytSearchBtn').removeAttribute('href');
+      $('ytMeta').textContent = t.meta;
+      $('ytMeta').classList.remove('none');
+    } else {
+      $('ytSearchBtn').textContent = t.actionLabel;
+      $('ytSearchBtn').href = t.searchUrl;
+      $('ytPlayBtn').removeAttribute('href');
+      $('ytMeta').textContent = t.meta;
+      $('ytMeta').classList.add('none');
+    }
+    return t;
+  }
+
   function renderMetro() {
-    var isDrum = settings.metroSound === 'drum';
     $('bpmValue').textContent = settings.bpm;
     $('bpmSlider').value = settings.bpm;
     updateBpmDial(settings.bpm);
@@ -1424,24 +1611,18 @@ function countUrls(text) {
       sndBtns[i].classList.toggle('active', son);
       sndBtns[i].setAttribute('aria-pressed', son ? 'true' : 'false');
     }
-    $('timeSigSeg').hidden = isDrum;
-    $('drumStyleSeg').hidden = !isDrum;
-    var dBtns = $('drumStyleSeg').querySelectorAll('button');
-    for (i = 0; i < dBtns.length; i++) {
-      var don = dBtns[i].getAttribute('data-style') === settings.drumStyle;
-      dBtns[i].classList.toggle('active', don);
-      dBtns[i].setAttribute('aria-pressed', don ? 'true' : 'false');
-    }
+    /* v1.3.2: 박자(4/4·3/4·6/8)는 메트로놈·드럼 모두에서 고를 수 있고, 유튜브 링크가 이 값에 맞춰 바뀐다 */
     var segBtns = $('timeSigSeg').querySelectorAll('button');
     for (i = 0; i < segBtns.length; i++) {
       var ton = segBtns[i].getAttribute('data-sig') === settings.timeSig;
       segBtns[i].classList.toggle('active', ton);
       segBtns[i].setAttribute('aria-pressed', ton ? 'true' : 'false');
-      segBtns[i].disabled = isDrum;
     }
     $('bpmMinus').disabled = settings.bpm <= BPM_MIN;
     $('bpmPlus').disabled = settings.bpm >= BPM_MAX;
+    renderBpmPresets();
     renderMetroVisual();
+    renderYtTarget();
     updateMetroBtn();
     renderLogCard();
   }
@@ -1455,6 +1636,8 @@ function countUrls(text) {
     $('bpmMinus').disabled = v <= BPM_MIN;
     $('bpmPlus').disabled = v >= BPM_MAX;
     updateBpmDial(v);
+    updateBpmPresets();
+    renderYtTarget();
     renderLogCard();
   }
   $('bpmMinus').addEventListener('click', function () { setBpm(settings.bpm - 1); if (metro.running) restartMetronome(); });
@@ -1463,24 +1646,23 @@ function countUrls(text) {
   $('bpmSlider').addEventListener('change', function () { if (metro.running) restartMetronome(); });
   $('timeSigSeg').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-sig]');
-    if (!b || settings.metroSound === 'drum') return;
+    if (!b) return;
     settings.timeSig = b.getAttribute('data-sig');
     saveState();
     renderMetro();
     if (metro.running) restartMetronome();
   });
+  $('bpmPresets').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip[data-bpm]');
+    if (!b) return;
+    setBpm(parseInt(b.getAttribute('data-bpm'), 10));
+    if (metro.running) restartMetronome();
+  });
+  $('ytPlayBtn').addEventListener('click', function () { openBpmVideo(); });
   $('metroSoundSeg').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-snd]');
     if (!b) return;
     settings.metroSound = b.getAttribute('data-snd');
-    saveState();
-    renderMetro();
-    if (metro.running) restartMetronome();
-  });
-  $('drumStyleSeg').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-style]');
-    if (!b) return;
-    settings.drumStyle = b.getAttribute('data-style');
     saveState();
     renderMetro();
     if (metro.running) restartMetronome();
@@ -1575,6 +1757,8 @@ function countUrls(text) {
 
   /* ═══════════════ SECTION 3 · 크로메틱 동영상 강의 ═══════════════ */
   var sheetPrevFocus = null;
+  /* 플레이어 바텀시트는 강의(v1.3.0)와 스튜디오의 BPM별 메트로놈·드럼(v1.3.2)이 함께 쓴다 */
+  var sheetKind = '';
   function findVideo(id) { return findVideoById(id); }
   function renderLessons() {
     var html = '';
@@ -1592,25 +1776,56 @@ function countUrls(text) {
     }
     $('lessonList').innerHTML = html;
   }
+  function openVideoSheet(o) {
+    $('sheetTitle').textContent = o.title;
+    $('sheetPlayer').innerHTML = '<iframe src="' + youtubeEmbedUrl(o.videoId, true) + '" title="' + esc(o.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    $('sheetNote').textContent = o.note || '';
+    $('sheetMeta').textContent = o.meta || '';
+    $('sheetLink').textContent = o.linkLabel || '유튜브에서 열기';
+    $('sheetLink').href = o.linkHref || youtubeWatchUrl(o.videoId);
+    sheetKind = o.kind || 'lesson';
+    $('playerSheet').hidden = false;
+    sheetPrevFocus = document.activeElement;
+    try { $('sheetClose').focus(); } catch (e) {}
+  }
+  /* 스튜디오: 선택한 [메트로놈|드럼] · 박자 · BPM 에 맞는 검증 영상을 앱 안에서 바로 재생 */
+  function openBpmVideo() {
+    var t = bpmVideoTarget(settings.metroSound, settings.timeSig, settings.bpm);
+    if (!t.exact) { return false; }
+    if (metro.running) stopMetronome();   /* 유튜브 소리와 겹치지 않게 내장 사운드는 멈춘다 */
+    var kindName = t.kind === 'drum' ? '드럼' : '메트로놈';
+    openVideoSheet({
+      kind: 'bpm',
+      title: kindName + ' · ' + t.sig + ' · ' + t.bpm + ' BPM',
+      videoId: t.video.id,
+      note: '“' + t.video.title + '” — ' + t.video.channel,
+      meta: t.video.channel + ' · ' + t.bpm + ' BPM · ' + t.sig,
+      linkHref: t.watchUrl,
+      linkLabel: 'YouTube 앱에서 열기'
+    });
+    return true;
+  }
   function openLesson(id) {
     var v = findVideo(id);
     if (!v) return;
     settings.videoId = v.id;
     saveState();
-    $('sheetTitle').textContent = v.title;
-    $('sheetPlayer').innerHTML = '<iframe src="' + youtubeEmbedUrl(v.id, true) + '" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-    $('sheetNote').textContent = v.note;
-    $('sheetMeta').textContent = v.channel + (v.len ? ' · ' + v.len : '');
-    $('sheetLink').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
-    $('playerSheet').hidden = false;
-    sheetPrevFocus = document.activeElement;
+    openVideoSheet({
+      kind: 'lesson',
+      title: v.title,
+      videoId: v.id,
+      note: v.note,
+      meta: v.channel + (v.len ? ' · ' + v.len : ''),
+      linkHref: youtubeWatchUrl(v.id),
+      linkLabel: '유튜브에서 열기'
+    });
     renderLessons();
-    try { $('sheetClose').focus(); } catch (e) {}
   }
   function closeLesson() {
     if ($('playerSheet').hidden) return;
     $('playerSheet').hidden = true;
     $('sheetPlayer').innerHTML = '';
+    sheetKind = '';
     try { if (sheetPrevFocus && sheetPrevFocus.focus) sheetPrevFocus.focus(); } catch (e) {}
     sheetPrevFocus = null;
   }
@@ -2534,6 +2749,10 @@ function countUrls(text) {
     scheduleStep: function (ctx, t, i, cfg, absStep) { scheduleStepSound(ctx, t, i, cfg, absStep, null); },
     soundBus: soundBus,
     drumStyles: function () { return DRUM_STYLES; },
+    /* v1.3.2 BPM별 유튜브 연결 검증용 */
+    bpmTarget: function (kind, sig, bpm) { return bpmVideoTarget(kind || settings.metroSound, sig || settings.timeSig, bpm || settings.bpm); },
+    openBpmVideo: openBpmVideo,
+    sheetKind: function () { return sheetKind; },
     reload: function () { state = loadState(); settings = state.settings; renderMetro(); renderPatternChips(); renderPatternCard(); renderLessons(); renderReports(); }
   };
 

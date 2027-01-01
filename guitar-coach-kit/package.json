@@ -1,8 +1,8 @@
 {
   "name": "guitar-coach-app",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "private": true,
-  "description": "기타 연습 — 실제 어쿠스틱 드럼·우드블록 메트로놈(CC0 원샷 샘플)·전체 화면 동영상 촬영·음성 녹음 스튜디오·실제 썸네일 동영상 강의·패턴 지판·연습 리포트 (Capacitor 안드로이드 래퍼 · 테스트 APK)",
+  "description": "기타 연습 — 박자(4/4·3/4·6/8)·BPM별 유튜브 메트로놈·드럼 영상 연결(오프라인 CC0 내장 사운드 보조)·전체 화면 동영상 촬영·음성 녹음 스튜디오·실제 썸네일 동영상 강의·패턴 지판·연습 리포트 (Capacitor 안드로이드 래퍼 · 테스트 APK)",
   "scripts": {
     "www": "rm -rf www && mkdir -p www && cp -R ../guitar-coach/. www/",
     "android:add": "npx cap add android",

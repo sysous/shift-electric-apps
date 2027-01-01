@@ -12,8 +12,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/guitar-coach-kit"
 SIGN_KIT="$ROOT/playstore-launch-kit"
 APP_NAME="기타 연습"
-VERSION_NAME="1.3.1"
-VERSION_CODE="5"
+VERSION_NAME="1.3.2"
+VERSION_CODE="6"
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
 if [ -d /usr/lib/jvm ]; then
