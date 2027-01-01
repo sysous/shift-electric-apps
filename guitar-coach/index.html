@@ -259,9 +259,160 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent); background:#
 .rec-detail{padding:0 10px 10px; border-top:1px solid var(--line)}
 .rec-media{width:100%; border-radius:11px; background:#000; margin-top:8px; display:block; max-height:190px}
 
-/* ── bottom nav (2 tabs) ── */
+/* ══════════ v1.4.0 · 리듬 게임 ══════════ */
+.game-hero{padding:13px 14px 12px}
+.game-hero-head{display:flex; align-items:flex-start; gap:10px}
+.game-hero-ico{width:40px; height:40px; border-radius:13px; display:grid; place-items:center; flex:none; background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-line)}
+.game-hero-ico svg{width:22px; height:22px}
+.game-h{font-size:18px; font-weight:800; letter-spacing:-.025em; line-height:1.2}
+.gopt-row{display:flex; align-items:center; gap:8px; margin-top:9px; min-width:0}
+.opt-label{font-size:12px; font-weight:800; color:var(--ink3); width:28px; flex:none}
+.gopt-row .seg{flex:1; min-width:0}
+.gopt-row .seg button{flex:1; min-width:0; padding:0 4px; font-size:12px; white-space:nowrap}
+.gopt-hint{margin-top:8px; line-height:1.45}
+.stage-list{display:flex; flex-direction:column; gap:8px}
+.stage-card{display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:11px 12px; border-radius:18px; border:1px solid var(--line); background:var(--surface); color:var(--ink); box-shadow:var(--shadow); transition:transform .08s}
+.stage-card:active{transform:scale(.985)}
+.stage-no{width:34px; height:34px; border-radius:12px; display:grid; place-items:center; flex:none; background:var(--accent-soft); border:1px solid var(--accent-line); color:var(--accent); font-size:15px; font-weight:800}
+.stage-main{display:flex; flex-direction:column; flex:1; min-width:0}
+.stage-top{display:flex; align-items:center; gap:6px; min-width:0}
+.stage-top b{font-size:14.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stage-diff{margin-left:auto; flex:none; font-size:10.5px; letter-spacing:-.5px; color:#D99A2B; font-weight:700}
+.stage-sub{font-size:12px; color:var(--ink3); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stage-pills{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px}
+.spill{display:inline-flex; align-items:center; height:22px; padding:0 7px; border-radius:999px; background:var(--surface2); border:1px solid var(--line); font-size:10.5px; font-weight:700; color:var(--ink2); white-space:nowrap}
+.spill.best{background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent)}
+.stage-go{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; flex:none; background:var(--accent-soft); color:var(--accent)}
+.stage-go svg{width:16px; height:16px}
+.game-best{padding:10px}
+.gbest-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.gbest-cell{display:flex; align-items:center; gap:7px; padding:7px 8px; border-radius:12px; background:var(--surface2); border:1px solid var(--line); min-width:0}
+.gbest-no{width:20px; height:20px; border-radius:7px; background:var(--accent-soft); border:1px solid var(--accent-line); color:var(--accent); display:grid; place-items:center; font-size:11px; font-weight:800; flex:none}
+.gbest-txt{display:flex; flex-direction:column; min-width:0}
+.gbest-txt b{font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums}
+.gbest-txt small{font-size:10px; color:var(--ink3); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* ── 게임 전체 화면 (준비 · 플레이 · 결과) ── */
+body.game-open{overflow:hidden}
+.game-screen{position:fixed; inset:0; z-index:100; width:100vw; height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; color:var(--ink);
+  background-color:#F1F6F3; background-image:radial-gradient(90% 40% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg,#FBFBF8 0%,#F3F7F4 55%,#E7F0EB 100%)}
+.gp-view{flex:1; min-height:0; display:flex; flex-direction:column; width:100%; max-width:480px; margin:0 auto}
+.gp-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:calc(env(safe-area-inset-top) + 12px) 16px 8px; flex:none}
+.gp-title{display:flex; flex-direction:column; align-items:center; line-height:1.25; min-width:0; text-align:center; font-size:14px; font-weight:800; letter-spacing:-.01em; color:var(--ink)}
+.gp-title small{font-size:11px; color:var(--ink3); font-weight:600}
+.gr-scroll,.gres-scroll{flex:1; min-height:0; overflow-y:auto; padding:4px 14px calc(env(safe-area-inset-bottom) + 20px)}
+.gr-head{display:flex; align-items:flex-start; gap:10px; margin:2px 2px 8px}
+.gr-no{width:40px; height:40px; border-radius:14px; display:grid; place-items:center; flex:none; background:var(--accent); color:#fff; font-size:18px; font-weight:800; box-shadow:0 5px 14px rgba(47,107,87,.22)}
+.gr-head h2{font-size:20px; font-weight:800; letter-spacing:-.03em; line-height:1.25}
+.gr-head p{margin-top:3px; line-height:1.5}
+.gr-pills{display:flex; flex-wrap:wrap; gap:5px; margin:0 2px 8px}
+.ppill2{display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--ink2); white-space:nowrap}
+.gr-tip{margin:0 2px 6px; font-size:12.5px; color:var(--accent); font-weight:700; line-height:1.45}
+.gr-rhythm{margin:0 2px 8px; font-size:11.5px; color:var(--ink2); font-weight:700; line-height:1.5; letter-spacing:.02em; background:#fff; border:1px dashed var(--accent-line); border-radius:10px; padding:7px 10px; word-break:break-word}
+.gr-opts{padding:8px 12px 10px}
+.gr-opts .gopt-row:first-child{margin-top:2px}
+.gr-mic{padding:11px 12px}
+.gr-mic-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.gr-mic-head b{font-size:13px; font-weight:800}
+.gr-slider-label{display:flex; align-items:center; justify-content:space-between; margin-top:8px; font-size:12px; font-weight:700; color:var(--ink2)}
+.gr-slider-label span{color:var(--accent); font-weight:800; font-variant-numeric:tabular-nums}
+.gr-mic p{margin-top:6px; line-height:1.45}
+.gr-hint{margin:10px 2px 8px; font-size:12px; color:var(--ink3); font-weight:600; line-height:1.5; min-height:18px}
+.gr-hint.warn{color:#A8641E}
+
+/* 플레이 */
+.game-stage{padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+.game-hud{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:2px 16px 8px; flex:none}
+.hud-cell{display:flex; flex-direction:column; min-width:78px}
+.hud-cell small{font-size:10.5px; font-weight:700; color:var(--ink3); letter-spacing:.04em}
+.hud-cell b{font-size:24px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.1}
+.hud-cell.right{align-items:flex-end; text-align:right}
+.hud-combo{display:flex; flex-direction:column; align-items:center; min-width:74px; padding:3px 10px; border-radius:14px; background:#fff; border:1px solid var(--line)}
+.hud-combo b{font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; line-height:1.1; color:var(--ink2)}
+.hud-combo small{font-size:9px; font-weight:800; letter-spacing:.12em; color:var(--ink3)}
+.hud-combo.hot{background:var(--accent-soft); border-color:var(--accent-line)}
+.hud-combo.hot b{color:var(--accent)}
+.game-lane{position:relative; flex:1; min-height:0; margin:0 14px; border-radius:18px; border:1px solid var(--line); background:#FFFFFF; box-shadow:var(--shadow); overflow:hidden;
+  display:grid; grid-template-columns:repeat(6,1fr); touch-action:none; user-select:none; -webkit-user-select:none}
+.glane{position:relative; border-right:1px solid #EFEDE7; display:flex; justify-content:center}
+.glane:last-of-type{border-right:none}
+.glane:nth-child(odd){background:#FBFBF9}
+.glane-lbl{position:absolute; top:7px; display:flex; flex-direction:column; align-items:center; line-height:1.05; color:var(--ink3); font-weight:700; pointer-events:none}
+.glane-lbl b{font-size:11.5px; font-weight:800; color:var(--ink2)}
+.glane-lbl small{font-size:10px}
+#gameNotes{position:absolute; inset:0; pointer-events:none}
+.gnote{position:absolute; top:0; width:calc(100% / 6 - 8px); min-height:42px; transform:translate(-50%, 0); border-radius:12px; border:2px solid var(--accent); background:#FFFFFF; color:var(--accent);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05; pointer-events:auto; box-shadow:0 3px 10px rgba(47,107,87,.18); will-change:top}
+.gnote b{font-size:17px; font-weight:800; font-variant-numeric:tabular-nums}
+.gnote small{font-size:10px; font-weight:800; letter-spacing:-.01em; margin-top:1px}
+.gnote.acc{background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:0 4px 12px rgba(47,107,87,.32)}
+.gnote.acc::after{content:""; position:absolute; top:-3px; right:-3px; width:9px; height:9px; border-radius:50%; background:#E3A63B; border:2px solid #fff}
+.gnote.near{border-color:#E3A63B; box-shadow:0 0 0 3px rgba(227,166,59,.25), 0 3px 10px rgba(47,107,87,.18)}
+.gnote.acc.near{box-shadow:0 0 0 3px rgba(227,166,59,.45), 0 4px 12px rgba(47,107,87,.32)}
+.gnote.hit{opacity:.15; transition:opacity .1s}
+.gnote.missed{border-color:var(--rec); color:var(--rec); opacity:.5}
+.hit-line{position:absolute; left:0; right:0; bottom:66px; height:6px; background:var(--accent); border-radius:3px; pointer-events:none; box-shadow:0 0 0 4px rgba(47,107,87,.14)}
+.hit-line span{position:absolute; left:50%; top:-16px; transform:translateX(-50%); font-size:9px; font-weight:800; letter-spacing:.16em; color:var(--accent); background:#fff; padding:0 6px; border-radius:6px; line-height:1.4}
+.judge-pop{position:absolute; left:50%; top:38%; transform:translate(-50%,-50%); font-size:30px; font-weight:900; letter-spacing:.02em; opacity:0; pointer-events:none; z-index:4; white-space:nowrap; text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.judge-pop.perfect{color:#2F6B57}
+.judge-pop.good{color:#B9872A}
+.judge-pop.miss{color:#C94A4A}
+.judge-pop.show{animation:judgePop .6s ease-out}
+@keyframes judgePop{0%{opacity:0; transform:translate(-50%,-50%) scale(.75)}14%{opacity:1; transform:translate(-50%,-50%) scale(1.1)}60%{opacity:1; transform:translate(-50%,-50%) scale(1)}100%{opacity:0; transform:translate(-50%,-58%) scale(1)}}
+.count-in{position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); font-size:64px; font-weight:900; color:var(--accent); opacity:.9; pointer-events:none; z-index:3; text-shadow:0 4px 0 rgba(255,255,255,.8)}
+.game-pause{position:absolute; inset:0; z-index:6; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(251,251,248,.86); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px)}
+.game-pause-box{width:100%; max-width:300px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px 16px 14px; box-shadow:0 16px 40px rgba(31,36,33,.16); text-align:center}
+.game-pause-box h3{font-size:17px; font-weight:800}
+.game-pause-box p{margin:5px 0 12px}
+.game-keys{display:grid; grid-template-columns:repeat(6,1fr); gap:4px; padding:0 14px; margin-top:8px; flex:none}
+.gkey{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; height:62px; border-radius:14px; border:1px solid var(--line2); background:#fff; color:var(--ink); box-shadow:0 2px 6px rgba(31,36,33,.06); touch-action:manipulation; user-select:none; -webkit-user-select:none}
+.gkey b{font-size:15px; font-weight:800; line-height:1}
+.gkey small{font-size:10.5px; font-weight:700; color:var(--ink3)}
+.gkey.down{background:var(--accent); border-color:var(--accent); color:#fff; transform:scale(.96)}
+.gkey.down small{color:rgba(255,255,255,.85)}
+.game-micbar{display:flex; align-items:center; gap:8px; margin:8px 14px 0; padding:0 12px; min-height:56px; border-radius:16px; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow); flex:none}
+.mic-dot{width:9px; height:9px; border-radius:50%; background:var(--accent); flex:none; animation:blink 1.4s ease-in-out infinite}
+.mic-lbl{font-size:11.5px; font-weight:700; color:var(--ink3); white-space:nowrap}
+.mic-now{font-size:15px; font-weight:800; color:var(--ink2); font-variant-numeric:tabular-nums; white-space:nowrap}
+.mic-now.live{color:var(--accent)}
+.mic-lat{margin-left:auto; white-space:nowrap}
+.game-hint{margin:6px 16px 0; font-size:11.5px; color:var(--ink3); font-weight:600; text-align:center; line-height:1.4; min-height:16px; flex:none}
+.game-hint.warn{color:#A8641E}
+
+/* 결과 */
+.gres-card{padding:16px 15px 14px}
+.gres-card h2{font-size:21px; font-weight:800; letter-spacing:-.025em; line-height:1.25; margin-top:2px}
+.gres-stars{display:flex; justify-content:center; gap:8px; margin:8px 0 2px}
+.gs-star{font-size:36px; line-height:1; color:#E3E1DA}
+.gs-star.on{color:#E3A63B; text-shadow:0 3px 0 rgba(227,166,59,.2)}
+.gres-score-row{display:flex; align-items:baseline; justify-content:center; gap:10px; margin-top:2px}
+.gres-score-row small{font-size:11.5px; font-weight:700; color:var(--ink3)}
+.gres-score-row b{font-size:44px; font-weight:900; letter-spacing:-.04em; font-variant-numeric:tabular-nums; line-height:1.1}
+.gres-new{display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:999px; background:#FFF3DC; border:1px solid #F0D9AC; color:#9A6A16; font-size:11px; font-weight:800; white-space:nowrap}
+.gres-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px}
+.gres-grid>div{display:flex; flex-direction:column; align-items:center; padding:8px 2px; border-radius:12px; background:var(--surface2); border:1px solid var(--line); min-width:0}
+.gres-grid b{font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
+.gres-grid span{font-size:10.5px; font-weight:700; color:var(--ink3); margin-top:1px; white-space:nowrap}
+.grec-recorded{text-align:center; margin-top:10px}
+
+/* 리포트 탭 · 게임 기록 */
+.game-report{padding:8px 12px 10px}
+.grec-item{padding:9px 2px; border-bottom:1px solid var(--line)}
+.grec-item:last-of-type{border-bottom:none}
+.grec-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.grec-top b{font-size:13.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.grec-stars{flex:none; display:inline-flex; gap:1px}
+.grec-stars .gs-star{font-size:14px}
+.grec-sub{font-size:11.5px; color:var(--ink3); font-weight:600; margin-top:2px}
+.grec-stats{display:flex; flex-wrap:wrap; gap:4px 8px; margin-top:5px; font-size:11.5px; color:var(--ink2); font-weight:600}
+.grec-stats b{font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums}
+.grec-stats .grec-score{color:var(--accent); font-weight:800}
+.grec-more{margin:6px 2px 0; text-align:center}
+.grec-foot{display:flex; justify-content:center; margin-top:8px}
+
+/* ── bottom nav (3 tabs) ── */
 .bottom-nav{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:480px; z-index:20;
-  display:grid; grid-template-columns:repeat(2,1fr); padding:5px 14px calc(6px + env(safe-area-inset-bottom));
+  display:grid; grid-template-columns:repeat(3,1fr); padding:5px 14px calc(6px + env(safe-area-inset-bottom));
   background:rgba(252,252,250,.97); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-top:1px solid var(--line)}
 .bottom-nav button{background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:2px; padding:5px 0 4px; min-height:48px; color:var(--ink3);
   font-size:12px; font-weight:700; border-radius:12px}
@@ -458,7 +609,40 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
       </section>
     </section>
 
-    <!-- ══════════ TAB 2 · 리포트 ══════════ -->
+    <!-- ══════════ TAB 2 · 게임 (v1.4.0 리듬 게임) ══════════ -->
+    <section id="tab-game" class="tab" data-tab="game" hidden>
+      <div class="card game-hero" style="margin-top:6px">
+        <div class="game-hero-head">
+          <span class="game-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 8.2h10a4.1 4.1 0 0 1 4.1 4.1l-.7 3.9a2.3 2.3 0 0 1-4 1.1l-1.2-1.5H8.8l-1.2 1.5a2.3 2.3 0 0 1-4-1.1L2.9 12.3A4.1 4.1 0 0 1 7 8.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.3 12.4h3.4M9 10.7v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.2" cy="11.3" r="1" fill="currentColor"/><circle cx="17.1" cy="13.2" r="1" fill="currentColor"/></svg></span>
+          <div class="grow">
+            <h2 class="game-h">리듬 게임</h2>
+            <p class="muted small">박자에 맞춰 줄과 프렛을 짚으면 점수가 올라가요. 4곡 모두 이 앱을 위해 새로 만든 오리지널 연습 차트예요.</p>
+          </div>
+        </div>
+        <div class="gopt-row">
+          <span class="opt-label">입력</span>
+          <div class="seg" id="gameModeSeg" role="group" aria-label="입력 모드">
+            <button type="button" data-gmode="mic" aria-pressed="true">마이크</button>
+            <button type="button" data-gmode="touch" aria-pressed="false">터치</button>
+          </div>
+        </div>
+        <div class="gopt-row">
+          <span class="opt-label">속도</span>
+          <div class="seg" id="gameSpeedSeg" role="group" aria-label="속도">
+            <button type="button" data-gspeed="slow" aria-pressed="false">느리게 70%</button>
+            <button type="button" data-gspeed="normal" aria-pressed="true">보통 100%</button>
+            <button type="button" data-gspeed="fast" aria-pressed="false">빠르게 115%</button>
+          </div>
+        </div>
+        <p class="gopt-hint muted small">마이크는 실제 기타 소리로 판정 · 터치는 기타 없이 줄 버튼(또는 노트)을 눌러 체험해요.</p>
+      </div>
+      <div class="sec-title"><span>도전할 곡</span><span class="sec-note">4곡 · 쉬운 곡부터</span></div>
+      <div id="gameStageList" class="stage-list"></div>
+      <div class="sec-title"><span>곡별 최고 기록</span><span class="sec-note">기기에 저장</span></div>
+      <div id="gameBestCard" class="card game-best"></div>
+    </section>
+
+    <!-- ══════════ TAB 3 · 리포트 ══════════ -->
     <section id="tab-report" class="tab" data-tab="report" hidden>
       <div class="card log-card" style="margin-top:6px">
         <div class="log-now">
@@ -474,6 +658,8 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
         <p id="weekSummary" class="muted small week-summary"></p>
       </div>
       <div class="card totals-card"><div id="totals" class="stat-grid"></div></div>
+      <div class="sec-title"><span>게임 기록</span><span class="sec-note" id="gameReportNote"></span></div>
+      <div id="gameReportList" class="card game-report"></div>
       <div class="sec-title"><span>녹음 보관함</span><span class="sec-note">앱을 닫으면 지워져요</span></div>
       <div id="recList" class="card rec-list"></div>
       <div class="sec-title"><span>지난 리포트</span></div>
@@ -486,6 +672,10 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
     <button type="button" data-tab="chromatic" class="active">
       <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="6.5" r="2.2" fill="currentColor"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><circle cx="11" cy="17.5" r="2.2" fill="currentColor"/></svg>
       <span>크로메틱</span>
+    </button>
+    <button type="button" data-tab="game">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7 8.2h10a4.1 4.1 0 0 1 4.1 4.1l-.7 3.9a2.3 2.3 0 0 1-4 1.1l-1.2-1.5H8.8l-1.2 1.5a2.3 2.3 0 0 1-4-1.1L2.9 12.3A4.1 4.1 0 0 1 7 8.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.3 12.4h3.4M9 10.7v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.2" cy="11.3" r="1" fill="currentColor"/><circle cx="17.1" cy="13.2" r="1" fill="currentColor"/></svg>
+      <span>게임</span>
     </button>
     <button type="button" data-tab="report">
       <svg viewBox="0 0 24 24" fill="none"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -514,6 +704,7 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
     <ul>
       <li><b>마이크</b> — ‘음성 녹음’·‘동영상 촬영’을 누를 때만 켜져요. 녹음은 기기 메모리에만 보관되고 앱을 닫으면 지워져요(음성은 3분이 넘으면 자동 정지).</li>
       <li><b>카메라</b> — ‘동영상 촬영’을 누를 때만 켜져요. 영상도 기기 메모리에만 보관돼요(5분이 넘으면 자동 정지).</li>
+      <li><b>게임 마이크</b> — ‘게임’ 탭에서 마이크 모드로 시작을 누를 때만 켜져요. 음정 판정에만 실시간으로 쓰고 녹음·저장·전송하지 않으며, 판이 끝나거나 닫으면 바로 꺼져요.</li>
       <li><b>기기에 저장</b> — 누를 때만 다운로드 폴더에 파일(guitar-audio·guitar-video)로 저장돼요.</li>
     </ul>
     <div class="btn-row">
@@ -611,13 +802,149 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
   <audio id="audioPlayback" playsinline preload="metadata" hidden></audio>
 </div>
 
+<!-- ══════════ 리듬 게임 (전체 화면 · 준비 / 플레이 / 결과) ══════════ -->
+<div id="gamePlay" class="game-screen" hidden role="dialog" aria-modal="true" aria-label="리듬 게임">
+  <!-- 준비 화면 -->
+  <div id="gameReady" class="gp-view game-ready">
+    <div class="gp-top">
+      <button id="gameCloseBtn" class="fs-round light" type="button" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="gp-title">리듬 게임</div>
+      <span class="fs-sp" aria-hidden="true"></span>
+    </div>
+    <div class="gr-scroll">
+      <div class="gr-head">
+        <span id="grNo" class="gr-no">1</span>
+        <div class="grow">
+          <h2 id="grName">개방현 리듬 입문</h2>
+          <p id="grDesc" class="muted small"></p>
+        </div>
+      </div>
+      <div id="grPills" class="gr-pills"></div>
+      <p id="grTip" class="gr-tip"></p>
+      <p id="grRhythm" class="gr-rhythm" hidden></p>
+      <div class="card gr-opts">
+        <div class="gopt-row">
+          <span class="opt-label">입력</span>
+          <div class="seg" id="gamePlayModeSeg" role="group" aria-label="입력 모드">
+            <button type="button" data-gmode="mic" aria-pressed="true">마이크</button>
+            <button type="button" data-gmode="touch" aria-pressed="false">터치</button>
+          </div>
+        </div>
+        <div class="gopt-row">
+          <span class="opt-label">속도</span>
+          <div class="seg" id="gamePlaySpeedSeg" role="group" aria-label="속도">
+            <button type="button" data-gspeed="slow" aria-pressed="false">느리게 70%</button>
+            <button type="button" data-gspeed="normal" aria-pressed="true">보통 100%</button>
+            <button type="button" data-gspeed="fast" aria-pressed="false">빠르게 115%</button>
+          </div>
+        </div>
+      </div>
+      <div id="grMicBox" class="card gr-mic">
+        <div class="gr-mic-head"><b>마이크 설정</b><span class="muted small">시작을 누르면 켜져요</span></div>
+        <label class="gr-slider-label" for="gameSens">입력 감도 <span id="gameSensVal">60</span></label>
+        <input id="gameSens" type="range" min="1" max="100" step="1" value="60" aria-label="입력 감도">
+        <label class="gr-slider-label" for="gameLat">레이턴시 보정 <span id="gameLatVal">0 ms</span></label>
+        <input id="gameLat" type="range" min="-150" max="150" step="5" value="0" aria-label="레이턴시 보정">
+        <p class="muted small">소리가 늦게 잡히면 +, 빠르게 잡히면 −로 맞춰요. 마이크는 기기 안에서 음정 판정에만 쓰고 밖으로 보내지 않아요.</p>
+      </div>
+      <p id="grHint" class="gr-hint"></p>
+      <button id="gameStartBtn" class="btn primary big" type="button">마이크 켜고 시작</button>
+    </div>
+  </div>
+
+  <!-- 플레이 화면 -->
+  <div id="gameStage" class="gp-view game-stage" hidden>
+    <div class="gp-top">
+      <button id="gamePauseBtn" class="fs-round light" type="button" aria-label="일시정지"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg></button>
+      <div class="gp-title"><span id="gameHudTitle"></span><small id="gameHudSub"></small></div>
+      <button id="gameMuteBtn" class="fs-round light" type="button" aria-label="소리 끄기" aria-pressed="false"></button>
+    </div>
+    <div class="game-hud">
+      <div class="hud-cell"><small>점수</small><b id="gameScore">0</b></div>
+      <div class="hud-combo" id="gameComboWrap"><b id="gameCombo">0</b><small>COMBO</small></div>
+      <div class="hud-cell right"><small>정확도</small><b id="gameAcc">100%</b></div>
+    </div>
+    <div class="game-lane" id="gameLane">
+      <div class="glane"><span class="glane-lbl"><b>1</b><small>e</small></span></div>
+      <div class="glane"><span class="glane-lbl"><b>2</b><small>B</small></span></div>
+      <div class="glane"><span class="glane-lbl"><b>3</b><small>G</small></span></div>
+      <div class="glane"><span class="glane-lbl"><b>4</b><small>D</small></span></div>
+      <div class="glane"><span class="glane-lbl"><b>5</b><small>A</small></span></div>
+      <div class="glane"><span class="glane-lbl"><b>6</b><small>E</small></span></div>
+      <div id="gameNotes"></div>
+      <div class="hit-line" id="gameHitLine" aria-hidden="true"><span>HIT</span></div>
+      <div id="gameJudge" class="judge-pop" aria-live="polite"></div>
+      <div id="gameCountIn" class="count-in" aria-hidden="true"></div>
+      <div id="gamePauseOverlay" class="game-pause" hidden>
+        <div class="game-pause-box">
+          <h3>일시정지</h3>
+          <p class="muted small">잠시 멈췄어요. 이어서 할 수 있어요.</p>
+          <button id="gameResumeBtn" class="btn primary big" type="button">계속하기</button>
+          <div class="btn-row"><button id="gameRestartBtn" class="btn" type="button">다시 시작</button><button id="gameQuitBtn" class="btn ghost danger" type="button">그만두기</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="game-keys" id="gameKeys" role="group" aria-label="줄 버튼">
+      <button type="button" class="gkey" data-str="1" aria-label="1번줄 e"><b>1</b><small>e</small></button>
+      <button type="button" class="gkey" data-str="2" aria-label="2번줄 B"><b>2</b><small>B</small></button>
+      <button type="button" class="gkey" data-str="3" aria-label="3번줄 G"><b>3</b><small>G</small></button>
+      <button type="button" class="gkey" data-str="4" aria-label="4번줄 D"><b>4</b><small>D</small></button>
+      <button type="button" class="gkey" data-str="5" aria-label="5번줄 A"><b>5</b><small>A</small></button>
+      <button type="button" class="gkey" data-str="6" aria-label="6번줄 E"><b>6</b><small>E</small></button>
+    </div>
+    <div class="game-micbar" id="gameMicBar" hidden>
+      <span class="mic-dot" aria-hidden="true"></span>
+      <span class="mic-lbl">지금 감지된 음</span>
+      <b id="gameMicNow" class="mic-now">—</b>
+      <span id="gameLatNow" class="mic-lat muted small"></span>
+    </div>
+    <p id="gameHint" class="game-hint"></p>
+  </div>
+
+  <!-- 결과 화면 -->
+  <div id="gameResult" class="gp-view game-result" hidden>
+    <div class="gp-top">
+      <button id="gresCloseBtn" class="fs-round light" type="button" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="gp-title">결과</div>
+      <span class="fs-sp" aria-hidden="true"></span>
+    </div>
+    <div class="gres-scroll">
+      <div class="card gres-card">
+        <p id="gresDate" class="r-date"></p>
+        <h2 id="gresStage"></h2>
+        <p id="gresMeta" class="muted small"></p>
+        <div id="gresStars" class="gres-stars" aria-label="별"></div>
+        <div class="gres-score-row">
+          <small>점수</small><b id="gresScore">0</b>
+          <span id="gresNew" class="gres-new" hidden>새 최고 기록!</span>
+        </div>
+        <div class="gres-grid">
+          <div><b id="gresAcc">0%</b><span>정확도</span></div>
+          <div><b id="gresPerfect">0</b><span>PERFECT</span></div>
+          <div><b id="gresGood">0</b><span>GOOD</span></div>
+          <div><b id="gresMiss">0</b><span>MISS</span></div>
+          <div><b id="gresCombo">0</b><span>최대 콤보</span></div>
+          <div><b id="gresBest">0</b><span>최고 기록</span></div>
+        </div>
+        <p id="gresRecorded" class="muted small grec-recorded"></p>
+      </div>
+      <div class="btn-row">
+        <button id="gresRetryBtn" class="btn primary" type="button">다시 하기</button>
+        <button id="gresListBtn" class="btn" type="button">다른 곡</button>
+      </div>
+      <button id="gresReportBtn" class="btn ghost big" type="button" style="margin-top:8px">리포트에서 보기</button>
+    </div>
+  </div>
+</div>
+
 <script id="gc-core">
 /* =====================================================================
-   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.3.2)
-   (크로메틱 패턴/영상 데이터 · BPM별 유튜브 메트로놈·드럼 영상 · 드럼 패턴 · 사운드 파일 목록 · 파일 이름 · 리포트 문구)
+   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.4.0)
+   (크로메틱 패턴/영상 데이터 · BPM별 유튜브 메트로놈·드럼 영상 · 드럼 패턴 · 사운드 파일 목록 · 파일 이름 · 리포트 문구
+    · 리듬 게임 오리지널 4스테이지 차트 · 판정·점수·별 계산 · 마이크 피치 감지)
    자동 테스트에서 이 블록만 따로 실행합니다.
    ===================================================================== */
-var GC_VERSION = '1.3.2';
+var GC_VERSION = '1.4.0';
 var WEEKDAYS = ['일','월','화','수','목','금','토'];
 var TIME_SIGS = ['4/4','3/4','6/8'];
 var AUDIO_MAX_SEC = 180;   /* 음성 녹음 자동 정지 3분 */
@@ -941,18 +1268,235 @@ function countUrls(text) {
   return m ? m.length : 0;
 }
 
+/* ════════════════════════════════════════════════════════════════════════
+   v1.4.0 — 리듬 게임 모드 (오리지널 4스테이지 · 판정 · 점수 · 별)
+   상용곡 멜로디·TAB 은 하나도 쓰지 않았습니다. 모두 이 앱을 위해 새로 만든
+   오리지널 연습 차트입니다.
+   note: { b: 박(4분음표=1, 차트 시작 기준), s: 줄(1=1번줄 high e … 6=6번줄 low E),
+           f: 프렛(0~24), acc: 강세 }
+   ════════════════════════════════════════════════════════════════════════ */
+var NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var OPEN_MIDI = [64, 59, 55, 50, 45, 40];   /* 1번줄 E4(64) … 6번줄 E2(40) — 표준 튜닝 */
+var OPEN_LABELS = ['e', 'B', 'G', 'D', 'A', 'E'];   /* 1번줄 → 6번줄 */
+var GAME_COUNT_IN_BEATS = 4;   /* 시작 전 4박 카운트인 */
+var GAME_TAIL_BEATS = 2;       /* 마지막 마디 뒤 여운 2박 */
+var GAME_JUDGE = { perfectMs: 90, goodMs: 180, perfectScore: 100, goodScore: 60 };
+var GAME_SPEEDS = [
+  { id: 'slow',   label: '느리게', pct: '70%',  mult: 0.7 },
+  { id: 'normal', label: '보통',   pct: '100%', mult: 1 },
+  { id: 'fast',   label: '빠르게', pct: '115%', mult: 1.15 }
+];
+
+function gn(b, s, f, acc) { return { b: b, s: s, f: f, acc: !!acc }; }
+
+var GAME_STAGES = [
+  {
+    id: 'g1', no: 1, name: '개방현 리듬 입문', sub: 'E-A-D-G-B-e · 개방현', key: 'E 메이저 개방현',
+    desc: '왼손은 쉬고 6개 개방현을 4분음표마다 한 번씩 피킹해요. 줄을 옮겨도 박자는 그대로!',
+    tip: '줄을 바꿀 때도 한 박에 한 번, 박자를 놓치지 마세요.',
+    bpm: 70, sig: '4/4', bars: 8, stars: 1, rootMidi: 40,
+    notes: [
+      /* 1마디 */ gn(0,6,0,1), gn(1,6,0), gn(2,6,0), gn(3,6,0),
+      /* 2마디 */ gn(4,6,0,1), gn(5,6,0), gn(6,6,0), gn(7,6,0),
+      /* 3마디 */ gn(8,6,0,1), gn(9,5,0), gn(10,6,0), gn(11,5,0),
+      /* 4마디 */ gn(12,6,0,1), gn(13,5,0), gn(14,6,0), gn(15,5,0),
+      /* 5마디 */ gn(16,6,0,1), gn(17,5,0), gn(18,4,0), gn(19,5,0),
+      /* 6마디 */ gn(20,6,0,1), gn(21,5,0), gn(22,4,0), gn(23,5,0),
+      /* 7마디 */ gn(24,6,0,1), gn(25,5,0), gn(26,4,0), gn(27,3,0),
+      /* 8마디 */ gn(28,4,0,1), gn(29,3,0), gn(30,2,0), gn(31,1,0)
+    ]
+  },
+  {
+    id: 'g2', no: 2, name: 'Am 펜타토닉 1번 포지션', sub: '5~8프렛 · A 마이너 펜타토닉', key: 'A 마이너 펜타토닉',
+    desc: '5프렛 상자(5~8프렛) 안에서 8분음표로 오르내려요. 6번줄 5프렛이 으뜸음 A예요.',
+    tip: '검지 5프렛 · 약지 7프렛 · 새끼 8프렛으로 상자를 지켜요.',
+    bpm: 80, sig: '4/4', bars: 8, stars: 2, rootMidi: 45,
+    notes: [
+      /* 1마디 */ gn(0,6,5,1), gn(1,5,5), gn(2,5,7), gn(3,5,5),
+      /* 2마디 */ gn(4,4,5,1), gn(5,4,7), gn(6,4,5), gn(7,5,5),
+      /* 3마디 */ gn(8,6,5,1), gn(8.5,6,5), gn(9,6,8), gn(9.5,6,5), gn(10,5,5), gn(10.5,5,7), gn(11,5,5), gn(11.5,5,7),
+      /* 4마디 */ gn(12,4,5,1), gn(13,4,7), gn(13.5,4,5), gn(14,3,5), gn(15,3,7),
+      /* 5마디 */ gn(16,4,7,1), gn(16.5,3,5), gn(17,3,7), gn(17.5,2,5), gn(18,2,8), gn(18.5,1,5), gn(19,1,8), gn(19.5,1,5),
+      /* 6마디 */ gn(20,2,8,1), gn(21,2,5), gn(22,3,7), gn(23,3,5),
+      /* 7마디 */ gn(24,4,7,1), gn(24.5,4,5), gn(25,5,7), gn(25.5,5,5), gn(26,6,8), gn(26.5,6,5), gn(27,6,8),
+      /* 8마디 */ gn(28,6,5,1), gn(29,6,5), gn(30,5,7), gn(30.5,5,5), gn(31,6,5)
+    ]
+  },
+  {
+    id: 'g3', no: 3, name: '펜타토닉 2·3번 연결', sub: '7~12프렛 이동 · A 마이너 펜타토닉', key: 'A 마이너 펜타토닉',
+    desc: '7~8프렛 낮은 상자와 10~12프렛 높은 상자를 오가요. 손 전체를 옮기는 연결을 익혀요.',
+    tip: '줄을 옮길 때 손목을 살짝 들어 다음 상자로 미리 가요.',
+    bpm: 90, sig: '4/4', bars: 8, stars: 3, rootMidi: 45,
+    notes: [
+      /* 1마디 */ gn(0,6,8,1), gn(0.5,6,10), gn(1,6,12), gn(1.5,5,10), gn(2,5,12), gn(2.5,4,10), gn(3,4,12), gn(3.5,3,12),
+      /* 2마디 */ gn(4,2,10,1), gn(5,2,8), gn(5.5,1,8), gn(6,1,10), gn(7,1,12),
+      /* 3마디 */ gn(8,1,12,1), gn(8.5,1,10), gn(9,1,8), gn(9.5,2,10), gn(10,3,12), gn(10.5,4,12), gn(11,4,10), gn(11.5,5,12),
+      /* 4마디 */ gn(12,5,10,1), gn(13,5,7), gn(14,4,7), gn(15,4,10),
+      /* 5마디 */ gn(16,4,7,1), gn(16.5,4,10), gn(17,3,9), gn(17.5,3,12), gn(18,2,10), gn(18.5,2,8), gn(19,1,8), gn(19.5,1,10),
+      /* 6마디 */ gn(20,1,12,1), gn(21,1,10), gn(21.5,1,8), gn(22,2,10), gn(23,2,8),
+      /* 7마디 */ gn(24,3,9,1), gn(24.5,4,10), gn(25,4,12), gn(25.5,5,12), gn(26,5,10), gn(26.5,6,12), gn(27,6,10), gn(27.5,6,8),
+      /* 8마디 */ gn(28,5,12,1), gn(29,5,7), gn(30,5,10), gn(31,5,12)
+    ]
+  },
+  {
+    id: 'g4', no: 4, name: '16비트 펑크 싱코페이션', sub: '뮤트·강세 · Am7 5프렛', key: 'A 마이너 펜타토닉',
+    desc: '16분음표 싱코페이션 리프예요. 진한 강세 노트만 소리 내고, 빈칸은 뮤트로 리듬을 이어요.',
+    tip: '강세 노트(진한 색)는 또렷하게, 나머지는 살짝 가볍게.',
+    bpm: 95, sig: '4/4', bars: 8, stars: 4, rootMidi: 45,
+    rhythm: 'O X X O X X O X X X O X X O X X',
+    notes: [
+      /* 1마디 */ gn(0,6,5,1), gn(0.75,6,5), gn(1.5,6,8), gn(2.5,5,5,1), gn(3.25,5,7),
+      /* 2마디 */ gn(4,6,5,1), gn(4.75,6,5), gn(5.5,6,8), gn(6.5,5,7,1), gn(7.25,5,5),
+      /* 3마디 */ gn(8,4,7,1), gn(8.75,4,5), gn(9.5,5,7), gn(10.5,5,5,1), gn(11.25,6,8),
+      /* 4마디 */ gn(12,6,5,1), gn(12.75,6,8), gn(13.5,6,5), gn(14.5,5,7,1), gn(15.25,5,5),
+      /* 5마디 */ gn(16,6,5,1), gn(16.75,6,5), gn(17.5,6,8), gn(18.5,5,5,1), gn(19.25,5,7),
+      /* 6마디 */ gn(20,6,5,1), gn(20.75,6,5), gn(21.5,6,8), gn(22.5,5,7,1), gn(23.25,5,5),
+      /* 7마디 */ gn(24,4,7,1), gn(24.75,5,7), gn(25.5,5,5), gn(26.5,6,8,1), gn(27.25,6,5),
+      /* 8마디 */ gn(28,6,5,1), gn(28.75,6,8), gn(29.5,6,5), gn(30.5,5,7,1), gn(31.25,6,5)
+    ]
+  }
+];
+
+function findGameStage(id) {
+  for (var i = 0; i < GAME_STAGES.length; i++) if (GAME_STAGES[i].id === id) return GAME_STAGES[i];
+  return null;
+}
+function gameSpeed(id) {
+  for (var i = 0; i < GAME_SPEEDS.length; i++) if (GAME_SPEEDS[i].id === id) return GAME_SPEEDS[i];
+  return GAME_SPEEDS[1];
+}
+/* 속도 배율은 백분율 정수(70·100·115)로 계산해 소수점 오차(90×1.15=103.4999…)를 없앤다 */
+function gameSpeedPct(speedId) { return Math.round(gameSpeed(speedId).mult * 100); }
+function gameBeatSec(stage, speedId) { return 60 / (stage.bpm * gameSpeedPct(speedId) / 100); }
+function gameBpm(stage, speedId) { return Math.round(stage.bpm * gameSpeedPct(speedId) / 100); }
+function noteMidi(s, fret) { return OPEN_MIDI[s - 1] + fret; }
+function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+function noteFreq(s, fret) { return midiToFreq(noteMidi(s, fret)); }
+function noteName(s, fret) {
+  var m = noteMidi(s, fret);
+  return NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+}
+/* 곡 시작(0초 = 카운트인 첫 박) 기준 노트 시각(초) */
+function noteTime(stage, note, speedId) { return (GAME_COUNT_IN_BEATS + note.b) * gameBeatSec(stage, speedId); }
+function chartTimes(stage, speedId) {
+  var out = [];
+  for (var i = 0; i < stage.notes.length; i++) out.push(noteTime(stage, stage.notes[i], speedId));
+  return out;
+}
+function stageEndTime(stage, speedId) {
+  return (GAME_COUNT_IN_BEATS + stage.bars * 4 + GAME_TAIL_BEATS) * gameBeatSec(stage, speedId);
+}
+/* ±90ms PERFECT · ±180ms GOOD · 그 밖은 MISS */
+function judgeTiming(diffMs) {
+  var a = Math.abs(diffMs);
+  if (a <= GAME_JUDGE.perfectMs) return 'perfect';
+  if (a <= GAME_JUDGE.goodMs) return 'good';
+  return 'miss';
+}
+/* 입력이 판정 창 안일 때만 perfect/good, 창 밖이면 null(입력 무시) */
+function judgeHitTiming(diffMs) {
+  var a = Math.abs(diffMs);
+  if (a <= GAME_JUDGE.perfectMs) return 'perfect';
+  if (a <= GAME_JUDGE.goodMs) return 'good';
+  return null;
+}
+function gameScoreFor(judgment) {
+  return judgment === 'perfect' ? GAME_JUDGE.perfectScore : (judgment === 'good' ? GAME_JUDGE.goodScore : 0);
+}
+function gameAccuracy(score, totalNotes) {
+  if (!(totalNotes > 0)) return 0;
+  return Math.round(score / (totalNotes * GAME_JUDGE.perfectScore) * 100);
+}
+function gameStars(accuracyPct) {
+  if (accuracyPct >= 90) return 3;
+  if (accuracyPct >= 70) return 2;
+  return 1;
+}
+/* 마이크 감도(1~100) → 소리 크기 문턱(RMS). 값이 클수록 조용한 소리도 잡는다 */
+function gameGateRms(sens) {
+  var v = Math.max(1, Math.min(100, Number(sens) || 60));
+  return 0.006 + (100 - v) * 0.0006;
+}
+/* 감지한 주파수가 이 노트와 같은 음(반음 안)인지 */
+function noteMatchesFreq(freq, note) {
+  if (!(freq > 0)) return false;
+  var m = 69 + 12 * Math.log2(freq / 440);
+  return Math.round(m) === noteMidi(note.s, note.f);
+}
+
+/* ── 마이크 음정 감지 (v1.0.0 코치 탭에서 쓰던 코드를 그대로 재사용) ── */
+/* Hz → 음이름·옥타브·센트 편차 (A4 = 440Hz) */
+function freqToNote(freq, a4) {
+  if (!(freq > 0)) return null;
+  var a = a4 || 440;
+  var midiFloat = 69 + 12 * Math.log2(freq / a);
+  var midi = Math.round(midiFloat);
+  var cents = Math.round(1200 * Math.log2(freq / (a * Math.pow(2, (midi - 69) / 12))));
+  if (cents > 50) cents = 50; if (cents < -50) cents = -50;
+  var pc = ((midi % 12) + 12) % 12;
+  return { freq: freq, midi: midi, midiFloat: midiFloat, cents: cents,
+    name: NOTE_NAMES[pc], pc: pc, octave: Math.floor(midi / 12) - 1 };
+}
+/* 자기상관(정규화) 기반 단음 피치 감지. 65~1250Hz, 기타 단음·벤딩·비브라토용. */
+function detectPitch(buf, sampleRate, opts) {
+  opts = opts || {};
+  var minFreq = opts.minFreq || 65;
+  var maxFreq = opts.maxFreq || 1250;
+  var minRms = opts.minRms != null ? opts.minRms : 0.008;
+  var minClarity = opts.minClarity != null ? opts.minClarity : 0.8;
+  var n = buf.length, i, v;
+  var mean = 0;
+  for (i = 0; i < n; i++) mean += buf[i];
+  mean /= n;
+  var energy = 0;
+  for (i = 0; i < n; i++) { v = buf[i] - mean; energy += v * v; }
+  var rms = Math.sqrt(energy / n);
+  if (!(rms >= minRms)) return null;
+  var minLag = Math.max(2, Math.floor(sampleRate / maxFreq));
+  var maxLag = Math.min(n - 4, Math.floor(sampleRate / minFreq));
+  if (maxLag <= minLag + 2) return null;
+  var corr = new Float32Array(maxLag + 2);
+  var bestLag = -1, bestCorr = 0;
+  for (var lag = minLag; lag <= maxLag; lag++) {
+    var s = 0, e1 = 0, e2 = 0, a, b;
+    var m = n - lag;
+    for (i = 0; i < m; i++) {
+      a = buf[i] - mean; b = buf[i + lag] - mean;
+      s += a * b; e1 += a * a; e2 += b * b;
+    }
+    var c = s / Math.sqrt(e1 * e2 + 1e-12);
+    corr[lag] = c;
+    if (c > bestCorr) { bestCorr = c; bestLag = lag; }
+  }
+  if (bestLag < 0 || bestCorr < minClarity) return null;
+  /* 탐색 범위 경계에서 끝난 최대값은 진짜 주기가 아니다 (범위 밖 저음/고음 거르기) */
+  if (bestLag <= minLag || bestLag >= maxLag) return null;
+  /* 배음(2배 주기)을 먼저 잡은 경우를 막기 위해, bestLag보다 앞에 있는 유사 피크를 먼저 씁니다. */
+  var chosen = bestLag;
+  for (lag = minLag + 1; lag < bestLag; lag++) {
+    if (corr[lag] > corr[lag - 1] && corr[lag] >= corr[lag + 1] && corr[lag] >= 0.9 * bestCorr) { chosen = lag; break; }
+  }
+  var y0 = corr[chosen - 1], y1 = corr[chosen], y2 = corr[chosen + 1];
+  var denom = y0 - 2 * y1 + y2;
+  var shift = Math.abs(denom) > 1e-12 ? 0.5 * (y0 - y2) / denom : 0;
+  if (shift > 1) shift = 1; if (shift < -1) shift = -1;
+  var freq = sampleRate / (chosen + shift);
+  if (!(freq >= minFreq && freq <= maxFreq)) return null;
+  return { freq: freq, clarity: bestCorr };
+}
+
 </script>
 <script id="gc-app">
 /* =====================================================================
-   gc-app — 화면·오디오·저장 (v1.3.2)
-   크로메틱(스튜디오 = BPM별 유튜브 메트로놈·드럼 연결 + 오프라인 내장 사운드 → 패턴 → 영상 강의) · 전체 화면 촬영·녹음 스튜디오 · 리포트
+   gc-app — 화면·오디오·저장 (v1.4.0)
+   크로메틱(스튜디오 = BPM별 유튜브 메트로놈·드럼 연결 + 오프라인 내장 사운드 → 패턴 → 영상 강의) · 리듬 게임(오리지널 4곡 · 마이크/터치 · 판정·점수·별) · 전체 화면 촬영·녹음 스튜디오 · 리포트
    ===================================================================== */
 (function () {
   'use strict';
 
   var LS_KEY = 'guitarCoach.v3';
   var $ = function (id) { return document.getElementById(id); };
-  var TABS = ['chromatic', 'report'];
+  var TABS = ['chromatic', 'game', 'report'];
   var WAVE_BARS = 44;
 
   var ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>';
@@ -964,10 +1508,15 @@ function countUrls(text) {
   ];
   var ICON_TIP = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  function defaultGameSettings() {
+    return { mode: 'mic', speed: 'normal', sens: 60, latency: 0, muted: false };
+  }
   function defaultState() {
     return {
       v: 3,
       sessions: [],
+      gamePlays: [],    /* v1.4.0 리듬 게임 판 기록 (최신 200판) */
+      gameBest: {},     /* v1.4.0 곡별 최고 기록 { stageId: {score, accuracy, maxCombo, stars, ts} } */
       settings: {
         tab: 'chromatic',
         bpm: 70,
@@ -977,8 +1526,37 @@ function countUrls(text) {
         patternId: 'p1234',
         videoId: '',
         lastReportId: null,
-        expandedId: null
+        expandedId: null,
+        game: defaultGameSettings()
       }
+    };
+  }
+  function normalizeGamePlay(x) {
+    if (!x || typeof x !== 'object') return null;
+    var ts = Number(x.ts);
+    if (!isFinite(ts) || ts <= 0) return null;
+    var st = findGameStage(x.stageId);
+    if (!st) return null;
+    var score = Math.max(0, Math.round(Number(x.score) || 0));
+    var total = Math.max(1, Math.round(Number(x.total) || st.notes.length));
+    return {
+      id: (typeof x.id === 'string' && x.id) ? x.id : ('g' + Math.round(ts)),
+      ts: ts,
+      dateKey: (typeof x.dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.dateKey)) ? x.dateKey : localDateKey(new Date(ts)),
+      stageId: st.id,
+      stageName: (typeof x.stageName === 'string' && x.stageName) ? x.stageName : st.name,
+      speed: gameSpeed(x.speed).id,
+      mode: x.mode === 'mic' ? 'mic' : 'touch',
+      bpm: Math.round(clampNum(x.bpm, gameBpm(st, 'normal'), 20, 400)),
+      score: score,
+      total: total,
+      maxScore: total * GAME_JUDGE.perfectScore,
+      accuracy: Math.max(0, Math.min(100, Math.round(Number(x.accuracy) || 0))),
+      perfect: Math.max(0, Math.round(Number(x.perfect) || 0)),
+      good: Math.max(0, Math.round(Number(x.good) || 0)),
+      miss: Math.max(0, Math.round(Number(x.miss) || 0)),
+      maxCombo: Math.max(0, Math.round(Number(x.maxCombo) || 0)),
+      stars: Math.max(1, Math.min(3, Math.round(Number(x.stars) || 1)))
     };
   }
 
@@ -1031,6 +1609,27 @@ function countUrls(text) {
         if (ss) base.sessions.push(ss);
       }
     }
+    if (Array.isArray(s.gamePlays)) {
+      var gps = s.gamePlays.slice(-200);
+      for (i = 0; i < gps.length; i++) {
+        var gp = normalizeGamePlay(gps[i]);
+        if (gp) base.gamePlays.push(gp);
+      }
+    }
+    if (s.gameBest && typeof s.gameBest === 'object' && !Array.isArray(s.gameBest)) {
+      for (var gid in s.gameBest) {
+        if (!Object.prototype.hasOwnProperty.call(s.gameBest, gid)) continue;
+        var gb = s.gameBest[gid];
+        if (!findGameStage(gid) || !gb || typeof gb !== 'object') continue;
+        base.gameBest[gid] = {
+          score: Math.max(0, Math.round(Number(gb.score) || 0)),
+          accuracy: Math.max(0, Math.min(100, Math.round(Number(gb.accuracy) || 0))),
+          maxCombo: Math.max(0, Math.round(Number(gb.maxCombo) || 0)),
+          stars: Math.max(1, Math.min(3, Math.round(Number(gb.stars) || 1))),
+          ts: Number(gb.ts) || 0
+        };
+      }
+    }
     if (s.settings && typeof s.settings === 'object') {
       var src = s.settings, dst = base.settings;
       if (TABS.indexOf(src.tab) >= 0) dst.tab = src.tab;
@@ -1042,6 +1641,14 @@ function countUrls(text) {
       if (findVideoById(src.videoId)) dst.videoId = src.videoId;
       if (typeof src.lastReportId === 'string' && src.lastReportId) dst.lastReportId = src.lastReportId;
       if (typeof src.expandedId === 'string' && src.expandedId) dst.expandedId = src.expandedId;
+      if (src.game && typeof src.game === 'object') {
+        var sg = src.game, dg = dst.game;
+        if (sg.mode === 'mic' || sg.mode === 'touch') dg.mode = sg.mode;
+        dg.speed = gameSpeed(sg.speed).id;
+        dg.sens = Math.round(clampNum(sg.sens, dg.sens, 1, 100));
+        dg.latency = Math.round(clampNum(sg.latency, dg.latency, -150, 150) / 5) * 5;
+        dg.muted = !!sg.muted;
+      }
     }
     return base;
   }
@@ -1121,6 +1728,11 @@ function countUrls(text) {
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (!$('gamePlay').hidden) {
+      if (game.view === 'play' && game.playing) { if (game.paused) resumeGame(); else pauseGame(); }
+      else closeGame();
+      return;
+    }
     if (!$('videoStudio').hidden) { closeVideoStudio(); return; }
     if (!$('audioStudio').hidden) { closeAudioStudio(); return; }
     if (!$('playerSheet').hidden) { closeLesson(); return; }
@@ -1169,6 +1781,7 @@ function countUrls(text) {
     }
     saveState();
     if (tab === 'report') renderReports();
+    if (tab === 'game') renderGameStages();
   }
   (function () {
     var btns = document.querySelectorAll('#bottomNav button');
@@ -2524,6 +3137,7 @@ function countUrls(text) {
     if (document.hidden) {
       if (arec.open) closeAudioStudio();
       if (vid.open) closeVideoStudio();
+      if (game.open && game.playing && !game.paused) pauseGame();
     }
   });
 
@@ -2707,8 +3321,741 @@ function countUrls(text) {
     renderWeekChart();
     renderTotals();
     renderHistory();
+    renderGameReport();
     renderRecList();
   }
+
+  /* ═══════════════ TAB 2 · 게임 · v1.4.0 리듬 게임 ═══════════════ */
+  var GAME_APPROACH_SEC = 2.0;    /* 노트가 판정선까지 떨어지는 시간(초) */
+  var GAME_HIT_BOTTOM = 69;       /* 판정선 중심까지의 아래 여백(px) — CSS .hit-line(bottom:66px + height 6px) */
+  var GAME_NOTE_H = 44;
+
+  function gameModeLabel(m) { return m === 'mic' ? '마이크' : '터치'; }
+  function gameSpeedLabel(id) { var s = gameSpeed(id); return s.label + ' ' + s.pct; }
+  function diffStars(n) {
+    var s = '';
+    for (var i = 0; i < 4; i++) s += i < n ? '★' : '☆';
+    return s;
+  }
+  function scoreStarsText(n) { return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n); }
+  function scoreStarsHtml(n) {
+    var s = '';
+    for (var i = 0; i < 3; i++) s += '<span class="gs-star' + (i < n ? ' on' : '') + '">★</span>';
+    return s;
+  }
+
+  var game = {
+    open: false, view: 'ready', stageId: null, stage: null, mode: 'touch', speedId: 'normal',
+    playing: false, paused: false, ended: false,
+    ctx: null, startAt: 0, pausedAt: 0, beatSec: 0.5, endTime: 0, rootFreq: 110,
+    schedBeat: 0, schedTimer: null, raf: null, schedCount: 0,
+    notes: [], times: [], judged: [], noteEls: [], noteH: GAME_NOTE_H,
+    score: 0, combo: 0, maxCombo: 0, perfect: 0, good: 0, miss: 0, acc: 100,
+    muted: false, notice: '', readyMicMsg: '', runId: 0,
+    micMode: false, stream: null, micSrc: null, analyser: null, micBuf: null, micTimer: null,
+    lastRms: 0, floor: 0.008, lastOnsetAt: -1, micTickN: 0, micHoldUntil: 0
+  };
+
+  function gameSongTime() {
+    if (!game.playing || !game.ctx) return 0;
+    if (game.paused) return game.pausedAt;
+    return game.ctx.currentTime - game.startAt;
+  }
+
+  function syncGameOptionButtons() {
+    var gs = settings.game;
+    var mb = document.querySelectorAll('[data-gmode]');
+    for (var i = 0; i < mb.length; i++) {
+      var on = mb[i].getAttribute('data-gmode') === gs.mode;
+      mb[i].classList.toggle('active', on);
+      mb[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var sb = document.querySelectorAll('[data-gspeed]');
+    for (i = 0; i < sb.length; i++) {
+      var on2 = sb[i].getAttribute('data-gspeed') === gs.speed;
+      sb[i].classList.toggle('active', on2);
+      sb[i].setAttribute('aria-pressed', on2 ? 'true' : 'false');
+    }
+  }
+  function setGameMode(mode) {
+    if (mode !== 'mic' && mode !== 'touch') mode = 'mic';
+    settings.game.mode = mode;
+    game.readyMicMsg = '';
+    saveState();
+    syncGameOptionButtons();
+    if (game.open && game.view === 'ready') renderGameReady();
+  }
+  function setGameSpeed(id) {
+    settings.game.speed = gameSpeed(id).id;
+    saveState();
+    syncGameOptionButtons();
+    if (game.open && game.view === 'ready') renderGameReady();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var mb = t.closest('[data-gmode]');
+    if (mb) { setGameMode(mb.getAttribute('data-gmode')); return; }
+    var sb = t.closest('[data-gspeed]');
+    if (sb) setGameSpeed(sb.getAttribute('data-gspeed'));
+  });
+
+  $('gameSens').addEventListener('input', function () {
+    settings.game.sens = Math.round(clampNum(this.value, 60, 1, 100));
+    $('gameSensVal').textContent = settings.game.sens;
+    scheduleSave();
+  });
+  $('gameLat').addEventListener('input', function () {
+    settings.game.latency = Math.round(clampNum(this.value, 0, -150, 150) / 5) * 5;
+    $('gameLatVal').textContent = (settings.game.latency > 0 ? '+' : '') + settings.game.latency + ' ms';
+    scheduleSave();
+  });
+
+  /* ── 곡 목록 · 최고 기록 (게임 탭) ── */
+  function renderGameStages() {
+    if (!$('gameStageList')) return;
+    var html = '';
+    for (var i = 0; i < GAME_STAGES.length; i++) {
+      var st = GAME_STAGES[i];
+      var best = state.gameBest[st.id];
+      html += '<button type="button" class="stage-card" data-stage="' + st.id + '">' +
+        '<span class="stage-no">' + st.no + '</span>' +
+        '<span class="stage-main">' +
+          '<span class="stage-top"><b>' + esc(st.name) + '</b><span class="stage-diff" aria-label="난이도 별 ' + st.stars + '">' + diffStars(st.stars) + '</span></span>' +
+          '<span class="stage-sub">' + esc(st.sub) + '</span>' +
+          '<span class="stage-pills">' +
+            '<span class="spill">' + st.bpm + ' BPM</span><span class="spill">' + esc(st.sig) + '</span><span class="spill">노트 ' + st.notes.length + '</span>' +
+            (best ? '<span class="spill best">최고 ' + best.score + '점 · ' + scoreStarsText(best.stars) + '</span>' : '<span class="spill">아직 기록 없음</span>') +
+          '</span>' +
+        '</span>' +
+        '<span class="stage-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6.5 15.5 12 9 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '</button>';
+    }
+    $('gameStageList').innerHTML = html;
+    renderGameBest();
+  }
+  function renderGameBest() {
+    if (!$('gameBestCard')) return;
+    var html = '<div class="gbest-grid">';
+    for (var i = 0; i < GAME_STAGES.length; i++) {
+      var st = GAME_STAGES[i], b = state.gameBest[st.id];
+      html += '<div class="gbest-cell"><span class="gbest-no">' + st.no + '</span><div class="gbest-txt"><b>' + (b ? b.score + '점' : '–') + '</b><small>' + esc(st.name) + (b ? ' · ' + scoreStarsText(b.stars) : '') + '</small></div></div>';
+    }
+    html += '</div>';
+    $('gameBestCard').innerHTML = html;
+  }
+  $('gameStageList').addEventListener('click', function (e) {
+    var c = e.target.closest ? e.target.closest('[data-stage]') : null;
+    if (c) openGame(c.getAttribute('data-stage'));
+  });
+
+  /* ── 열기 · 준비 화면 ── */
+  function showGameView(v) {
+    game.view = v;
+    $('gameReady').hidden = v !== 'ready';
+    $('gameStage').hidden = v !== 'play';
+    $('gameResult').hidden = v !== 'result';
+  }
+  function openGame(stageId) {
+    var st = findGameStage(stageId);
+    if (!st) return;
+    game.stageId = st.id;
+    game.stage = st;
+    game.open = true;
+    game.ended = false;
+    game.readyMicMsg = '';
+    game.notice = '';
+    $('gamePlay').hidden = false;
+    document.body.classList.add('game-open');
+    showGameView('ready');
+    renderGameReady();
+  }
+  function renderGameReady() {
+    if (!game.stageId) return;
+    var st = findGameStage(game.stageId) || GAME_STAGES[0];
+    var gs = settings.game;
+    var bpm = gameBpm(st, gs.speed);
+    var sp = gameSpeed(gs.speed);
+    $('grNo').textContent = st.no;
+    $('grName').textContent = st.name;
+    $('grDesc').textContent = st.desc;
+    $('grTip').textContent = st.tip;
+    $('grPills').innerHTML =
+      '<span class="ppill2">' + esc(st.sub) + '</span>' +
+      '<span class="ppill2">난이도 ' + diffStars(st.stars) + '</span>' +
+      '<span class="ppill2">' + bpm + ' BPM' + (sp.mult !== 1 ? ' (' + sp.label + ' ' + sp.pct + ')' : '') + '</span>' +
+      '<span class="ppill2">' + esc(st.sig) + ' · 노트 ' + st.notes.length + '</span>' +
+      '<span class="ppill2">약 ' + Math.round(stageEndTime(st, gs.speed)) + '초</span>';
+    $('grRhythm').hidden = !st.rhythm;
+    if (st.rhythm) $('grRhythm').textContent = '리듬: ' + st.rhythm + '  (O=소리 · X=뮤트)';
+    var mic = gs.mode === 'mic';
+    $('grMicBox').hidden = !mic;
+    $('gameStartBtn').textContent = mic ? '마이크 켜고 시작' : '터치로 시작';
+    $('gameStartBtn').disabled = false;
+    $('gameSens').value = gs.sens;
+    $('gameSensVal').textContent = gs.sens;
+    $('gameLat').value = gs.latency;
+    $('gameLatVal').textContent = (gs.latency > 0 ? '+' : '') + gs.latency + ' ms';
+    $('grHint').textContent = game.readyMicMsg || (mic
+      ? '시작을 누르면 마이크 권한을 묻고, 켜지면 4박 카운트 뒤 첫 노트가 나와요.'
+      : '기타 없이도 줄 버튼(또는 노트)을 박자에 맞춰 누르면 그대로 점수가 돼요.');
+    $('grHint').classList.toggle('warn', !!game.readyMicMsg);
+    syncGameOptionButtons();
+  }
+
+  /* ── 마이크 (실제 기타 소리) ── */
+  function gameMicErrText(err) {
+    var n = err && err.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') return '마이크 권한이 꺼져 있어요.';
+    if (n === 'NotFoundError' || n === 'OverconstrainedError') return '마이크를 찾지 못했어요.';
+    if (n === 'NotReadableError') return '다른 앱이 마이크를 쓰고 있어요.';
+    if (n === 'no-media') return '이 환경에서는 마이크를 열 수 없어요.';
+    return '마이크를 열지 못했어요. (' + (n || 'error') + ')';
+  }
+  function stopGameMicTimer() { if (game.micTimer) { clearInterval(game.micTimer); game.micTimer = null; } }
+  function stopGameMic() {
+    stopGameMicTimer();
+    try { if (game.micSrc) game.micSrc.disconnect(); } catch (e) {}
+    game.micSrc = null; game.analyser = null; game.micBuf = null;
+    if (game.stream) { stopTracks(game.stream); game.stream = null; }
+    game.micMode = false;
+  }
+  function requestGameMic(cb) {
+    stopGameMic();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { cb({ name: 'no-media' }); return; }
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+      .then(function (stream) {
+        var ctx = getAudio();
+        if (!ctx) { stopTracks(stream); cb({ name: 'no-audio' }); return; }
+        try {
+          game.stream = stream;
+          game.micSrc = ctx.createMediaStreamSource(stream);
+          game.analyser = ctx.createAnalyser();
+          game.analyser.fftSize = 2048;
+          game.analyser.smoothingTimeConstant = 0;
+          game.micBuf = new Float32Array(game.analyser.fftSize);
+          game.micSrc.connect(game.analyser);
+          game.micMode = true;
+          game.lastRms = 0; game.floor = 0.008; game.lastOnsetAt = -1; game.micTickN = 0;
+          cb(null);
+        } catch (e) { stopGameMic(); cb(e); }
+      })
+      .catch(function (err) { cb(err || { name: 'error' }); });
+  }
+  function startGameMicTimer() {
+    if (game.micTimer) clearInterval(game.micTimer);
+    game.micTickN = 0;
+    game.micTimer = setInterval(gameMicTick, 30);
+  }
+  function gameMicTick() {
+    if (!game.micMode || !game.analyser || !game.ctx) return;
+    var buf = game.micBuf;
+    game.analyser.getFloatTimeDomainData(buf);
+    var n = buf.length, sum = 0;
+    for (var i = 0; i < n; i++) sum += buf[i] * buf[i];
+    var rms = Math.sqrt(sum / n);
+    var now = game.ctx.currentTime;
+    var gate = gameGateRms(settings.game.sens);
+    if (rms < gate) game.floor = game.floor * 0.97 + rms * 0.03;
+    var thr = Math.max(gate, game.floor * 3.5);
+    if (rms > thr && rms > game.lastRms * 1.5 && (game.lastOnsetAt < 0 || now - game.lastOnsetAt > 0.085)) {
+      game.lastOnsetAt = now;
+      var f = detectPitch(buf, game.ctx.sampleRate, { minFreq: 65, maxFreq: 1250, minRms: gate });
+      if (f && game.playing && !game.paused) gameMicOnset(now - 0.015, f.freq);
+    }
+    game.lastRms = rms;
+    game.micTickN++;
+    if (game.micTickN % 3 === 0) {
+      var f2 = detectPitch(buf, game.ctx.sampleRate, { minFreq: 65, maxFreq: 1250, minRms: gate });
+      var el = $('gameMicNow');
+      if (f2) {
+        var nn = freqToNote(f2.freq);
+        el.textContent = (nn ? nn.name + nn.octave : '?') + ' · ' + f2.freq.toFixed(1) + ' Hz';
+        el.classList.add('live');
+        game.micHoldUntil = now + 0.9;   /* 짧은 음도 잠깐 보이도록 표시를 유지 */
+      } else if (now > game.micHoldUntil) { el.textContent = '—'; el.classList.remove('live'); }
+    }
+  }
+  /* onsetTime(초)은 마이크에 들어온 시각. 레이턴시 보정만큼 빼서 실제 연주 시각으로 되돌린다 */
+  function gameMicOnset(onsetTime, freq) {
+    if (!game.playing || game.paused || game.mode !== 'mic') return false;
+    var hitTime = onsetTime - settings.game.latency / 1000;
+    var goodSec = GAME_JUDGE.goodMs / 1000;
+    var m = Math.round(69 + 12 * Math.log2(freq / 440));
+    var idx = -1, best = goodSec + 1;
+    for (var i = 0; i < game.notes.length; i++) {
+      if (game.judged[i]) continue;
+      var note = game.notes[i];
+      if (noteMidi(note.s, note.f) !== m) continue;
+      var d = hitTime - game.times[i];
+      if (Math.abs(d) <= goodSec && Math.abs(d) < best) { best = Math.abs(d); idx = i; }
+    }
+    if (idx < 0) return false;
+    var j = judgeHitTiming((hitTime - game.times[idx]) * 1000);
+    if (!j) return false;
+    applyGameJudge(idx, j);
+    return true;
+  }
+
+  /* ── 시작 → 오디오 준비 → 플레이 ── */
+  function startGameFromReady() {
+    if (!game.stageId || game.view !== 'ready') return;
+    var st = findGameStage(game.stageId);
+    if (!st) return;
+    var gs = settings.game;
+    if (metro.running) stopMetronome();
+    game.readyMicMsg = '';
+    game.notice = '';
+    $('gameStartBtn').disabled = true;
+    game.stage = st;
+    game.speedId = gameSpeed(gs.speed).id;
+    game.muted = !!gs.muted;
+    if (gs.mode === 'mic') {
+      game.mode = 'mic';
+      requestGameMic(function (err) {
+        if (game.view !== 'ready' || !game.open) { if (err) stopGameMic(); return; }
+        if (err) {
+          var msg = gameMicErrText(err) + ' 터치 모드로 자동 전환했어요.';
+          settings.game.mode = 'touch';
+          saveState();
+          syncGameOptionButtons();
+          game.mode = 'touch';
+          game.notice = msg;
+          toast('마이크를 열지 못해 터치 모드로 전환했어요.');
+        }
+        beginGameWithAudio();
+      });
+    } else {
+      game.mode = 'touch';
+      beginGameWithAudio();
+    }
+  }
+  function beginGameWithAudio() {
+    var ctx = getAudio();
+    if (!ctx) { toast('오디오를 열 수 없어요.'); $('gameStartBtn').disabled = false; return; }
+    game.ctx = ctx;
+    var runId = ++game.runId;
+    ensureSounds(ctx).catch(function () { return null; }).then(function () {
+      if (runId !== game.runId || game.view !== 'ready' || !game.open) {
+        if (game.mode === 'mic' && game.view !== 'ready') stopGameMic();
+        return;
+      }
+      startGamePlayback();
+    });
+  }
+  function mountGameNotes() {
+    var wrap = $('gameNotes');
+    var html = '';
+    for (var i = 0; i < game.notes.length; i++) {
+      var n = game.notes[i];
+      html += '<div class="gnote' + (n.acc ? ' acc' : '') + '" data-i="' + i + '" data-str="' + n.s + '" style="left:' + (((n.s - 0.5) / 6) * 100).toFixed(3) + '%">' +
+        '<b>' + n.f + '</b><small>' + noteName(n.s, n.f) + '</small></div>';
+    }
+    wrap.innerHTML = html;
+    var els = wrap.querySelectorAll('.gnote');
+    game.noteEls = [];
+    game.noteH = (els.length && els[0].offsetHeight) ? els[0].offsetHeight : GAME_NOTE_H;
+    for (i = 0; i < els.length; i++) {
+      game.noteEls.push(els[i]);
+      els[i].style.display = 'none';
+    }
+  }
+  function updateMuteBtn() {
+    var b = $('gameMuteBtn');
+    var m = !!settings.game.muted;
+    b.setAttribute('aria-pressed', m ? 'true' : 'false');
+    b.classList.toggle('muted', m);
+    b.innerHTML = m
+      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16 9.5 5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    b.setAttribute('aria-label', m ? '소리 켜기' : '소리 끄기');
+  }
+  $('gameMuteBtn').addEventListener('click', function () {
+    settings.game.muted = !settings.game.muted;
+    game.muted = !!settings.game.muted;
+    saveState();
+    updateMuteBtn();
+    toast(settings.game.muted ? '게임 소리를 껐어요.' : '게임 소리를 켰어요.');
+  });
+
+  /* ── 카운트인 · 반주 스케줄러 (Woodblock + 부드러운 루트 베이스 펄스) ── */
+  function startGameScheduler() {
+    stopGameScheduler();
+    gameSchedTick();
+    game.schedTimer = setInterval(gameSchedTick, 25);
+  }
+  function stopGameScheduler() { if (game.schedTimer) { clearInterval(game.schedTimer); game.schedTimer = null; } }
+  function gameSchedTick() {
+    if (!game.playing || game.paused || !game.ctx) return;
+    var ctx = game.ctx;
+    var now = ctx.currentTime - game.startAt;
+    var totalBeats = Math.ceil(game.endTime / game.beatSec) + 1;
+    while (game.schedBeat <= totalBeats && game.schedBeat * game.beatSec <= now + 0.22) {
+      var b = game.schedBeat;
+      var t = game.startAt + b * game.beatSec;
+      if (t >= ctx.currentTime - 0.02 && !game.muted) scheduleGameBeat(ctx, t, b);
+      game.schedBeat++;
+    }
+  }
+  function scheduleGameBeat(ctx, t, b) {
+    game.schedCount++;
+    var accent = (b % 4 === 0);
+    var snd = ctx.__gcSounds;
+    if (snd && snd.wood_hi && snd.wood_lo) playSample(ctx, accent ? 'wood_hi' : 'wood_lo', t, accent ? 0.85 : 0.52, null);
+    else clickSnd(ctx, t, accent ? 1375 : 1010, accent ? 0.5 : 0.3, 0.05);
+    if (b % 2 === 0) gameBassPulse(ctx, t, game.rootFreq);
+  }
+  /* 맑고 부드러운 루트 베이스 펄스 — 사인(으뜸음) + 2배음(트라이앵글)을 로우패스로 눌러 짧게 울린다 */
+  function gameBassPulse(ctx, t, freq) {
+    try {
+      var o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain(), lp = ctx.createBiquadFilter();
+      o1.type = 'sine'; o1.frequency.setValueAtTime(freq, t);
+      o2.type = 'triangle'; o2.frequency.setValueAtTime(freq * 2, t);
+      g2.gain.value = 0.28;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.2, t + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(460, t);
+      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); lp.connect(soundBus(ctx));
+      o1.start(t); o2.start(t); o1.stop(t + 0.5); o2.stop(t + 0.5);
+    } catch (e) {}
+  }
+
+  function startGamePlayback() {
+    var st = game.stage, ctx = game.ctx;
+    game.playing = true; game.paused = false; game.ended = false;
+    game.beatSec = gameBeatSec(st, game.speedId);
+    game.times = chartTimes(st, game.speedId);
+    game.notes = st.notes.slice();
+    game.judged = [];
+    for (var i = 0; i < game.notes.length; i++) game.judged.push(false);
+    game.score = 0; game.combo = 0; game.maxCombo = 0; game.perfect = 0; game.good = 0; game.miss = 0; game.acc = 100;
+    game.endTime = stageEndTime(st, game.speedId);
+    game.rootFreq = midiToFreq(st.rootMidi);
+    game.schedBeat = 0; game.schedCount = 0;
+    game.startAt = ctx.currentTime + 0.18;
+    game.pausedAt = 0;
+
+    showGameView('play');
+    $('gameHudTitle').textContent = st.name;
+    $('gameHudSub').textContent = gameModeLabel(game.mode) + ' · ' + gameSpeedLabel(game.speedId) + ' · ' + gameBpm(st, game.speedId) + ' BPM';
+    $('gameMicBar').hidden = game.mode !== 'mic';
+    $('gameKeys').hidden = game.mode !== 'touch';
+    $('gameLatNow').textContent = '보정 ' + (settings.game.latency > 0 ? '+' : '') + settings.game.latency + ' ms';
+    $('gameMicNow').textContent = '—';
+    $('gameMicNow').classList.remove('live');
+    game.micHoldUntil = 0;
+    $('gameHint').textContent = game.notice || (game.mode === 'mic'
+      ? '노트와 같은 줄·프렛의 음이 나면 판정! 이어폰·앰프 앞에서 연주하면 더 정확해요.'
+      : '노트가 판정선에 닿을 때 맞는 줄 버튼(또는 노트)을 누르세요.');
+    $('gameHint').classList.toggle('warn', !!game.notice);
+    $('gamePauseOverlay').hidden = true;
+    $('gameCountIn').hidden = false;
+    $('gameCountIn').textContent = '준비';
+    $('gameJudge').className = 'judge-pop';
+    $('gameJudge').textContent = '';
+    updateMuteBtn();
+    renderGameHud(true);
+    mountGameNotes();
+    startGameScheduler();
+    if (game.mode === 'mic' && game.analyser) startGameMicTimer();
+    game.raf = requestAnimationFrame(gameLoop);
+  }
+
+  /* ── 판정 · 점수 · HUD ── */
+  function renderGameHud(reset) {
+    if (reset) {
+      $('gameScore').textContent = '0';
+      $('gameCombo').textContent = '0';
+      $('gameAcc').textContent = '100%';
+      $('gameComboWrap').classList.remove('hot');
+      return;
+    }
+    $('gameScore').textContent = String(game.score);
+    $('gameCombo').textContent = String(game.combo);
+    $('gameAcc').textContent = game.acc + '%';
+    $('gameComboWrap').classList.toggle('hot', game.combo >= 5);
+  }
+  function showJudge(judgment) {
+    var el = $('gameJudge');
+    el.textContent = judgment === 'perfect' ? 'PERFECT' : (judgment === 'good' ? 'GOOD' : 'MISS');
+    el.className = 'judge-pop ' + judgment;
+    void el.offsetWidth;
+    el.classList.add('show');
+  }
+  function applyGameJudge(i, judgment) {
+    if (game.judged[i]) return;
+    game.judged[i] = true;
+    var el = game.noteEls[i];
+    if (el) {
+      el.classList.remove('near');
+      if (judgment === 'miss') {
+        el.classList.add('missed');
+        setTimeout(function () { if (el && el.parentNode) el.style.display = 'none'; }, 180);
+      } else {
+        el.classList.add('hit');
+        setTimeout(function () { if (el && el.parentNode) el.style.display = 'none'; }, 110);
+      }
+    }
+    game.score += gameScoreFor(judgment);
+    if (judgment === 'perfect') { game.perfect++; game.combo++; }
+    else if (judgment === 'good') { game.good++; game.combo++; }
+    else { game.miss++; game.combo = 0; }
+    if (game.combo > game.maxCombo) game.maxCombo = game.combo;
+    var done = game.perfect + game.good + game.miss;
+    game.acc = done ? Math.round(game.score / (done * GAME_JUDGE.perfectScore) * 100) : 100;
+    showJudge(judgment);
+    renderGameHud(false);
+  }
+
+  /* ── 터치 입력 (줄 버튼 6개 · 노트 직접 탭 · 키보드 1~6) ── */
+  function gameHit(str, noteIdx) {
+    if (!game.playing || game.paused || game.mode !== 'touch') return false;
+    str = Number(str);
+    var now = gameSongTime();
+    var goodSec = GAME_JUDGE.goodMs / 1000;
+    var idx = -1;
+    if (noteIdx != null && noteIdx >= 0 && noteIdx < game.notes.length) {
+      if (!game.judged[noteIdx] && Math.abs(now - game.times[noteIdx]) <= goodSec) idx = noteIdx;
+    } else if (str >= 1 && str <= 6) {
+      var best = goodSec + 1;
+      for (var i = 0; i < game.notes.length; i++) {
+        if (game.judged[i] || game.notes[i].s !== str) continue;
+        var d = Math.abs(now - game.times[i]);
+        if (d <= goodSec && d < best) { best = d; idx = i; }
+      }
+    }
+    if (idx < 0) return false;
+    var j = judgeHitTiming((now - game.times[idx]) * 1000);
+    if (!j) return false;
+    applyGameJudge(idx, j);
+    return true;
+  }
+  (function () {
+    var keys = $('gameKeys');
+    keys.addEventListener('pointerdown', function (e) {
+      var b = e.target.closest ? e.target.closest('.gkey') : null;
+      if (!b) return;
+      e.preventDefault();
+      b.classList.add('down');
+      gameHit(b.getAttribute('data-str'), null);
+    });
+    function up(e) {
+      var b = e.target.closest ? e.target.closest('.gkey') : null;
+      if (b) b.classList.remove('down');
+    }
+    keys.addEventListener('pointerup', up);
+    keys.addEventListener('pointercancel', up);
+    keys.addEventListener('pointerleave', up);
+    $('gameNotes').addEventListener('pointerdown', function (e) {
+      if (game.mode !== 'touch') return;
+      var n = e.target.closest ? e.target.closest('.gnote') : null;
+      if (!n) return;
+      e.preventDefault();
+      var i = Number(n.getAttribute('data-i'));
+      gameHit(game.notes[i] ? game.notes[i].s : 0, i);
+    });
+  })();
+  document.addEventListener('keydown', function (e) {
+    if (!game.open || game.view !== 'play' || game.mode !== 'touch' || !game.playing || game.paused) return;
+    if (e.key >= '1' && e.key <= '6') gameHit(Number(e.key), null);
+  });
+
+  /* ── 게임 루프 (rAF) ── */
+  function updateGameCountIn(now) {
+    var ci = $('gameCountIn');
+    if (now < 0) { ci.hidden = false; ci.textContent = '준비'; return; }
+    var beat = Math.floor(now / game.beatSec);
+    if (beat < GAME_COUNT_IN_BEATS) {
+      ci.hidden = false;
+      var label = String(GAME_COUNT_IN_BEATS - beat);
+      if (ci.textContent !== label) ci.textContent = label;
+    } else if (!ci.hidden) ci.hidden = true;
+  }
+  function updateGameNotes(now) {
+    var lane = $('gameLane');
+    var laneH = lane.clientHeight;
+    var hitY = laneH - GAME_HIT_BOTTOM;
+    if (hitY < 40) return;
+    var pxPerSec = hitY / GAME_APPROACH_SEC;
+    var gy = GAME_JUDGE.goodMs / 1000;
+    for (var i = 0; i < game.notes.length; i++) {
+      if (game.judged[i]) continue;
+      var el = game.noteEls[i];
+      if (!el) continue;
+      var dt = game.times[i] - now;
+      if (dt > GAME_APPROACH_SEC) {
+        if (el.style.display !== 'none') el.style.display = 'none';
+      } else if (dt < -gy) {
+        applyGameJudge(i, 'miss');
+      } else {
+        if (el.style.display === 'none') el.style.display = '';
+        el.style.top = Math.round(hitY - game.noteH / 2 - dt * pxPerSec) + 'px';
+        el.classList.toggle('near', dt <= gy && dt >= -gy);
+      }
+    }
+    updateGameCountIn(now);
+  }
+  function gameLoop() {
+    if (!game.playing) return;
+    if (!game.paused) {
+      var now = gameSongTime();
+      updateGameNotes(now);
+      if (now >= game.endTime) { finishGame(); return; }
+    }
+    game.raf = requestAnimationFrame(gameLoop);
+  }
+
+  /* ── 일시정지 · 다시 시작 · 종료 ── */
+  function pauseGame() {
+    if (!game.playing || game.paused) return;
+    game.paused = true;
+    game.pausedAt = game.ctx.currentTime - game.startAt;
+    stopGameScheduler();
+    stopGameMicTimer();
+    $('gamePauseOverlay').hidden = false;
+  }
+  function resumeGame() {
+    if (!game.playing || !game.paused) return;
+    game.startAt = game.ctx.currentTime - game.pausedAt;
+    game.paused = false;
+    game.schedBeat = Math.max(0, Math.ceil((game.pausedAt + 0.02) / game.beatSec));
+    $('gamePauseOverlay').hidden = true;
+    startGameScheduler();
+    if (game.mode === 'mic' && game.analyser) startGameMicTimer();
+  }
+  function stopGameRun() {
+    game.runId++;
+    game.playing = false; game.paused = false;
+    stopGameScheduler();
+    stopGameMicTimer();
+    if (game.raf) { cancelAnimationFrame(game.raf); game.raf = null; }
+    $('gamePauseOverlay').hidden = true;
+  }
+  function closeGame() {
+    stopGameRun();
+    stopGameMic();
+    $('gamePlay').hidden = true;
+    document.body.classList.remove('game-open');
+    game.open = false;
+    game.view = 'ready';
+    game.notice = '';
+    renderGameStages();
+    renderGameReport();
+  }
+  function restartFromPause() {
+    stopGameRun();
+    stopGameMic();
+    game.notice = '';
+    showGameView('ready');
+    renderGameReady();
+    startGameFromReady();
+  }
+  function retryGame() {
+    if (!game.stageId) return;
+    showGameView('ready');
+    renderGameReady();
+    startGameFromReady();
+  }
+  function finishGame() {
+    if (!game.playing) return;
+    for (var i = 0; i < game.notes.length; i++) if (!game.judged[i]) applyGameJudge(i, 'miss');
+    game.playing = false; game.paused = false; game.ended = true;
+    stopGameScheduler();
+    stopGameMicTimer();
+    if (game.raf) { cancelAnimationFrame(game.raf); game.raf = null; }
+    $('gamePauseOverlay').hidden = true;
+    stopGameMic();
+
+    var st = game.stage;
+    var total = game.notes.length;
+    var acc = gameAccuracy(game.score, total);
+    var stars = gameStars(acc);
+    var nowTs = Date.now();
+    var res = {
+      id: 'g' + nowTs, ts: nowTs, dateKey: localDateKey(new Date(nowTs)),
+      stageId: st.id, stageName: st.name, speed: game.speedId, mode: game.mode,
+      bpm: gameBpm(st, game.speedId), score: game.score, total: total,
+      maxScore: total * GAME_JUDGE.perfectScore, accuracy: acc,
+      perfect: game.perfect, good: game.good, miss: game.miss, maxCombo: game.maxCombo, stars: stars
+    };
+    var prev = state.gameBest[st.id] || null;
+    var isNewBest = !prev || res.score > prev.score;
+    if (isNewBest) state.gameBest[st.id] = { score: res.score, accuracy: res.accuracy, maxCombo: res.maxCombo, stars: res.stars, ts: res.ts };
+    state.gamePlays.push(res);
+    if (state.gamePlays.length > 200) state.gamePlays = state.gamePlays.slice(-200);
+    saveState();
+    renderGameStages();
+    renderGameReport();
+    showGameResult(res, isNewBest);
+  }
+  function showGameResult(res, isNewBest) {
+    showGameView('result');
+    $('gresDate').textContent = formatShareDate(res.ts);
+    $('gresStage').textContent = res.stageName;
+    $('gresMeta').textContent = gameModeLabel(res.mode) + ' · ' + gameSpeedLabel(res.speed) + ' · ' + res.bpm + ' BPM';
+    $('gresStars').innerHTML = scoreStarsHtml(res.stars);
+    $('gresStars').setAttribute('data-stars', String(res.stars));
+    $('gresStars').setAttribute('aria-label', '별 ' + res.stars + '개');
+    $('gresScore').textContent = String(res.score);
+    $('gresNew').hidden = !isNewBest;
+    $('gresAcc').textContent = res.accuracy + '%';
+    $('gresPerfect').textContent = String(res.perfect);
+    $('gresGood').textContent = String(res.good);
+    $('gresMiss').textContent = String(res.miss);
+    $('gresCombo').textContent = String(res.maxCombo);
+    var b = state.gameBest[res.stageId];
+    $('gresBest').textContent = b ? String(b.score) : '0';
+    $('gresRecorded').textContent = '리포트 탭의 게임 기록에 자동으로 저장했어요.';
+  }
+  $('gameStartBtn').addEventListener('click', startGameFromReady);
+  $('gameCloseBtn').addEventListener('click', closeGame);
+  $('gresCloseBtn').addEventListener('click', closeGame);
+  $('gamePauseBtn').addEventListener('click', pauseGame);
+  $('gameResumeBtn').addEventListener('click', resumeGame);
+  $('gameRestartBtn').addEventListener('click', restartFromPause);
+  $('gameQuitBtn').addEventListener('click', closeGame);
+  $('gresRetryBtn').addEventListener('click', retryGame);
+  $('gresListBtn').addEventListener('click', closeGame);
+  $('gresReportBtn').addEventListener('click', function () { closeGame(); switchTab('report'); window.scrollTo(0, 0); });
+
+  /* ── 리포트 탭 · 게임 기록 ── */
+  function renderGameReport() {
+    var listEl = $('gameReportList');
+    if (!listEl) return;
+    var plays = state.gamePlays.slice().sort(function (a, b) { return b.ts - a.ts; });
+    $('gameReportNote').textContent = plays.length ? ('최근 ' + plays.length + '판') : '';
+    if (!plays.length) {
+      listEl.innerHTML = '<p class="muted small empty-line">아직 게임 기록이 없어요. <b>게임</b> 탭에서 곡을 골라 시작해 보세요.</p>';
+      return;
+    }
+    var html = '';
+    var show = plays.slice(0, 10);
+    for (var i = 0; i < show.length; i++) {
+      var p = show[i];
+      html += '<div class="grec-item">' +
+        '<div class="grec-top"><b>' + esc(p.stageName) + '</b><span class="grec-stars" aria-label="별 ' + p.stars + '개">' + scoreStarsHtml(p.stars) + '</span></div>' +
+        '<div class="grec-sub">' + formatShareDate(p.ts) + ' · ' + gameModeLabel(p.mode) + ' · ' + gameSpeedLabel(p.speed) + ' · ' + p.bpm + ' BPM</div>' +
+        '<div class="grec-stats"><span class="grec-score">' + p.score + '점</span><span>정확도 ' + p.accuracy + '%</span><span>PERFECT ' + p.perfect + '</span><span>GOOD ' + p.good + '</span><span>MISS ' + p.miss + '</span><span>최대 콤보 ' + p.maxCombo + '</span></div>' +
+      '</div>';
+    }
+    if (plays.length > show.length) html += '<p class="muted small grec-more">최근 10판만 보여요 (전체 ' + plays.length + '판)</p>';
+    html += '<div class="grec-foot"><button type="button" class="btn ghost small danger" id="clearGamesBtn">게임 기록 지우기</button></div>';
+    listEl.innerHTML = html;
+  }
+  $('gameReportList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('#clearGamesBtn') : null;
+    if (!b) return;
+    if (!state.gamePlays.length && !Object.keys(state.gameBest).length) { toast('지울 게임 기록이 없어요.'); return; }
+    askConfirm('게임 기록을 지울까요?', '게임 기록 ' + state.gamePlays.length + '판과 곡별 최고 기록이 지워집니다.', '모두 지우기', function () {
+      state.gamePlays = [];
+      state.gameBest = {};
+      saveState();
+      renderGameStages();
+      renderGameReport();
+      toast('게임 기록을 모두 지웠어요.');
+    });
+  });
 
   /* ═══════════════ 초기화 ═══════════════ */
   function init() {
@@ -2725,6 +4072,9 @@ function countUrls(text) {
     renderPatternCard();
     renderLessons();
     renderReports();
+    renderGameStages();
+    syncGameOptionButtons();
+    updateMuteBtn();
     updateAudioUI();
     switchTab(settings.tab || 'chromatic');
 
@@ -2753,7 +4103,22 @@ function countUrls(text) {
     bpmTarget: function (kind, sig, bpm) { return bpmVideoTarget(kind || settings.metroSound, sig || settings.timeSig, bpm || settings.bpm); },
     openBpmVideo: openBpmVideo,
     sheetKind: function () { return sheetKind; },
-    reload: function () { state = loadState(); settings = state.settings; renderMetro(); renderPatternChips(); renderPatternCard(); renderLessons(); renderReports(); }
+    /* v1.4.0 리듬 게임 검증용 */
+    game: game,
+    gameTime: gameSongTime,
+    gameStages: function () { return GAME_STAGES; },
+    gameStats: function () {
+      return { score: game.score, combo: game.combo, maxCombo: game.maxCombo, accuracy: game.acc,
+        perfect: game.perfect, good: game.good, miss: game.miss, judged: game.judged.slice(),
+        playing: game.playing, paused: game.paused, view: game.view, mode: game.mode, speed: game.speedId,
+        schedCount: game.schedCount };
+    },
+    gameHit: gameHit,
+    gameMicOnset: gameMicOnset,
+    pauseGame: pauseGame,
+    resumeGame: resumeGame,
+    closeGame: closeGame,
+    reload: function () { state = loadState(); settings = state.settings; renderMetro(); renderPatternChips(); renderPatternCard(); renderLessons(); renderReports(); renderGameStages(); syncGameOptionButtons(); updateMuteBtn(); }
   };
 
   init();
