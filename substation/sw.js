@@ -1,40 +1,40 @@
-/* 수변전설비 실무 점검 · 오프라인 서비스 워커 (v1.0.1)
+/* 수변전설비 실무 점검 · 오프라인 서비스 워커 (v1.0.2)
    처음 한 번 열어 두면 이후에는 인터넷이 없어도 앱이 켜집니다. */
-var VERSION = 'substation-v1.0.1';
+var VERSION = 'substation-v1.0.2';
 var CORE = [
-  './'
-  './index.html'
-  './manifest.json'
-  './privacy.html'
-  './icons/icon-192.png'
-  './icons/icon-512.png'
-  './icons/icon-maskable-192.png'
-  './icons/icon-maskable-512.png'
-  './icons/apple-touch-icon.png'
-  './photos/01-substation-overview.jpg'
-  './photos/02-la-lbs.jpg'
-  './photos/03-mof-metering.jpg'
-  './photos/04-vcb.jpg'
-  './photos/05-oil-transformer.jpg'
-  './photos/06-mold-transformer.jpg'
-  './photos/07-bushing-gauge.jpg'
-  './photos/08-ct-pt.jpg'
-  './photos/09-relays.jpg'
-  './photos/10-ds.jpg'
-  './photos/11-cable-head.jpg'
-  './photos/12-lv-panel-acb.jpg'
-  './photos/13-safety-gear.jpg'
-  './photos/14-grounding-box.jpg'
-  './photos/15-kwh-meter.jpg'
-  './photos/16-cubicle-open.jpg'
-  './photos/17-breather.jpg'
-  './photos/18-thermography.jpg'
-  './photos/19-capacitor-bank.jpg'
-  './photos/20-acb.jpg'
-  './photos/21-insulating-oil.jpg'
-  './photos/22-vent-fan.jpg'
-  './photos/23-earth-resistance.jpg'
-  './photos/24-insulation-resistance.jpg'
+  './',
+  './index.html',
+  './manifest.json',
+  './privacy.html',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './photos/01-substation-overview.jpg',
+  './photos/02-la-lbs.jpg',
+  './photos/03-mof-metering.jpg',
+  './photos/04-vcb.jpg',
+  './photos/05-oil-transformer.jpg',
+  './photos/06-mold-transformer.jpg',
+  './photos/07-bushing-gauge.jpg',
+  './photos/08-ct-pt.jpg',
+  './photos/09-relays.jpg',
+  './photos/10-ds.jpg',
+  './photos/11-cable-head.jpg',
+  './photos/12-lv-panel-acb.jpg',
+  './photos/13-safety-gear.jpg',
+  './photos/14-grounding-box.jpg',
+  './photos/15-kwh-meter.jpg',
+  './photos/16-cubicle-open.jpg',
+  './photos/17-breather.jpg',
+  './photos/18-thermography.jpg',
+  './photos/19-capacitor-bank.jpg',
+  './photos/20-acb.jpg',
+  './photos/21-insulating-oil.jpg',
+  './photos/22-vent-fan.jpg',
+  './photos/23-earth-resistance.jpg',
+  './photos/24-insulation-resistance.jpg',
   './flow-shutdown-restore.png'
 ];
 

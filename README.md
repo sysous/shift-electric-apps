@@ -195,24 +195,25 @@
 - 검수: `python3 bible-journal-kit/tools/test-bible-journal-app.py` · `review-independent.py`
 - 그래픽: `python3 bible-journal-kit/tools/render-assets.py`, `render-promo.py`, `make-manual-pdf.py`
 
-## 2026-12-26 추가 — 수변전설비 실무 점검 v1.0.1 (전기시설관리 실무 시리즈 2호)
+## 2026-12-26 추가 — 수변전설비 실무 점검 v1.0.2 (전기시설관리 실무 시리즈 2호 · 2027-01-01 갱신)
 
+- **v1.0.2(versionCode 3 · 2027-01-01)**: 책 v1.9 최신 기준과 문구 일치(결선 표기 Δ-Y·비유자격자 300cm·접지 기준 조항별 정리·원인 제거·절연 확인 전 재투입 금지·"유자격자" 통일·정기검사 시기·직무고시 기록 4년 보존 등 데이터 26곳 갱신), 법정 기준 줄바꿈 표시와 피뢰기 예외(가~라) 안내 추가, `sw.js` 캐시 `substation-v1.0.2`(CORE 쉼표 누락 수정), privacy v1.0.2.
 - **v1.0.1(versionCode 2)**: 교체 5 + 신규 10 = **부위 사진 24컷**(MOF·전력량계·몰드변압기·보호계전기·유입변압기·VCB·큐비클 내부·호흡기·열화상·진상용 콘덴서·ACB·절연유·환기팬·접지저항계·절연저항계), `sf-3` **정전·복전 절차 흐름도(제319조) 도해**, 책 원고 v1.1(70쪽·그림 7-1 교체), 권한·문구·SW 캐시 `substation-v1.0.1` 갱신. 미니앱은 유튜브 링크를 정적 `<a href>`(138개)로 전환.
 
 | 무엇 | 주소/경로 |
 |---|---|
 | 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/substation/ |
-| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/substation-v1.0.1.apk |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/substation-v1.0.2.apk |
 | 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/substation/privacy.html |
 | 웹앱 소스 | `substation/` |
 | 빌드 키트 | `substation-kit/` (Capacitor · 아이콘 · splash · Android 브릿지 `SubstationBridge`) |
 
-- 패키지 `com.parkyunjae.substation`, **v1.0.1(versionCode 2)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서), **`captureInput: false`**(안드로이드 WebView 한글 입력 문제 대응).
+- 패키지 `com.parkyunjae.substation`, **v1.0.2(versionCode 3)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서), **`captureInput: false`**(안드로이드 WebView 한글 입력 문제 대응).
 - 5탭: **점검**(일간 7·주간 5·월간 6·분기 6·반기·연간 9 = 33항목, 정상/이상/N/A + 측정값·메모·사진) · **가이드**(7분류 42항목: 계통 이해·수전 방식 / 인입구·피뢰·개폐기 / 계기용변성기·계량 / 변압기 / 차단기·보호계전기 / 저압 배전반·역률 / 안전·법정 관리, 부위 사진 24컷 + 정전·복전 절차 흐름도(제319조), 기준값 빠른표 15개, 법정 기준 5개) · **대응**(고장·트립 13개) · **일지**(기록·날짜 필터·JSON 백업/복원·텍스트 요약·시스템 공유) · **설정**(시리즈 로드맵 1~12호).
 - **공유·백업**: Android `Intent.ACTION_SEND` 브릿지 `SubstationBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백, `SubstationBridge.saveBackup`(MediaStore Downloads).
 - 100% 오프라인, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
 - 검수·검증 기록: `documents/facility-series/02-substation/VERIFICATION.md` · `REVIEWS.md`
-- 원스토어 신규 등록·검증요청 접수 완료(2026-12-29 12:05 KST · AID `OA01016441`) · 뮤즈 `@haruapplab` 홍보 전달은 주간 한도 초기화(12-29 23:44) 이후 · 피클 미니앱 스토어 최종 제출은 사용자 확인 대기.
+- 원스토어 `OA01016163` 판매중(2026-12-28 17:18 승인) · **v1.0.2(versionCode 3) 업데이트 검증요청 접수(2027-01-01)** · 피클 미니앱 스토어는 v1.0.1 기준.
 
 ## 2026-12-27 추가 — UPS·정류기반·축전지 실무 점검 v1.0.0 (전기시설관리 실무 시리즈 3호)
 
