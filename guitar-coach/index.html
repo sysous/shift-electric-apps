@@ -3,38 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#15100c">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="기타 연습 코치 — 메트로놈·드럼 반주, 동영상 촬영·음성 녹음, 패턴별 크로메틱 연습법, 크로메틱 동영상 강의, 연습 리포트까지 한 화면에. 소리·영상은 기기 안에서만.">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="기타 연습 코치 — 메트로놈·드럼 스튜디오, 전체 화면 동영상 촬영·음성 녹음, 패턴별 크로메틱 8가지, 크로메틱 동영상 강의, 연습 리포트. 소리·영상은 기기 안에서만.">
 <title>기타 연습 코치</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
 <style>
 :root{
-  --bg:#14100c; --surface:#1f1812; --surface2:#291f17; --line:#382b20; --line2:#4a3829;
-  --ink:#f5ecdc; --ink2:#c9baa5; --ink3:#94836e;
-  --accent:#f2a33c; --accent2:#ffc36b; --accent-ink:#221405;
-  --good:#84d6a0; --bad:#ea8d74; --blue:#86b8e8;
-  --r:16px;
+  --bg:#F6F5F1; --surface:#FFFFFF; --surface2:#F2F1EC; --line:#E8E6DF; --line2:#DCD9CF;
+  --ink:#1F2421; --ink2:#454D49; --ink3:#6B726E;
+  --accent:#2F6B57; --accent-d:#245545; --accent-soft:#E7F1ED; --accent-line:#CBE0D7;
+  --rec:#C94A4A; --rec-soft:#FBECEC;
+  --r:20px;
+  --shadow:0 1px 2px rgba(31,36,33,.04), 0 10px 30px rgba(31,36,33,.05);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:var(--bg); color:var(--ink);
-  font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(95% 32% at 50% -8%, #EAF2EE 0%, rgba(246,245,241,0) 72%), var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
   font-size:14.5px; line-height:1.5; word-break:keep-all; -webkit-font-smoothing:antialiased;
   min-height:100vh;
 }
-body::before{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background:
-    radial-gradient(120% 44% at 50% -8%, rgba(242,163,60,.16), transparent 62%),
-    radial-gradient(70% 36% at 100% 100%, rgba(120,70,30,.12), transparent 60%);
-}
-#app{position:relative; z-index:1; max-width:480px; margin:0 auto; min-height:100vh; padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body.fs-open{overflow:hidden}
+#app{position:relative; max-width:480px; margin:0 auto; min-height:100vh; padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 button{font-family:inherit; cursor:pointer}
-button:disabled{opacity:.42; cursor:default}
+button:disabled{opacity:.4; cursor:default}
 input,select,textarea{font-family:inherit}
 h2,h3,p{margin:0}
 .hidden,[hidden]{display:none !important}
@@ -42,13 +39,13 @@ h2,h3,p{margin:0}
 .small{font-size:12.5px}
 
 /* ── header ── */
-.top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:calc(10px + env(safe-area-inset-top)) 14px 6px}
-.brand{display:flex; align-items:center; gap:9px; min-width:0}
-.logo{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; flex:none;
-  background:linear-gradient(150deg,#f7b455 0%,#b96e1d 100%); color:#221405; box-shadow:0 5px 14px rgba(242,163,60,.22)}
-.brand h1{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+.top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:calc(10px + env(safe-area-inset-top)) 16px 2px}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.logo{width:38px; height:38px; border-radius:13px; display:grid; place-items:center; flex:none;
+  background:linear-gradient(150deg,#3F846E 0%,#245443 100%); color:#F7F4EA; box-shadow:0 6px 16px rgba(47,107,87,.22)}
+.brand h1{font-size:18px; font-weight:800; letter-spacing:-.025em; line-height:1.15}
 .brand p{font-size:11.5px; color:var(--ink3); font-weight:600; margin-top:1px}
-.privacy-btn{flex:none; height:44px; padding:0 12px; border-radius:999px; background:var(--surface); border:1px solid var(--line);
+.privacy-btn{flex:none; height:44px; padding:0 13px; border-radius:999px; background:var(--surface); border:1px solid var(--line);
   color:var(--ink2); font-size:12px; font-weight:700}
 
 main{padding:0 14px 6px}
@@ -56,220 +53,315 @@ main{padding:0 14px 6px}
 @keyframes fadeIn{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
 
 /* ── section titles / cards ── */
-.sec-title{display:flex; align-items:center; gap:7px; margin:11px 2px 6px; font-size:13px; font-weight:800; color:var(--ink2); letter-spacing:.01em}
-.sec-title .step{width:20px; height:20px; border-radius:7px; background:rgba(242,163,60,.16); border:1px solid rgba(242,163,60,.45);
-  color:var(--accent2); font-size:11.5px; font-weight:800; display:grid; place-items:center; flex:none}
+.sec-title{display:flex; align-items:center; gap:8px; margin:12px 2px 7px; font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+.sec-title .step{width:22px; height:22px; border-radius:8px; background:var(--accent-soft); border:1px solid var(--accent-line);
+  color:var(--accent); font-size:12px; font-weight:800; display:grid; place-items:center; flex:none}
 .sec-title .sec-note{margin-left:auto; font-size:11.5px; font-weight:600; color:var(--ink3)}
-.card{background:linear-gradient(180deg,#241b14 0%,#1d1610 100%); border:1px solid var(--line); border-radius:var(--r); padding:12px; margin-bottom:10px}
-.card-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
-.card-head h3{font-size:15px; font-weight:800}
-.pill{display:inline-flex; align-items:center; height:26px; padding:0 9px; border-radius:999px; font-size:12px; font-weight:800;
-  background:var(--surface2); color:var(--ink2); border:1px solid var(--line2); white-space:nowrap}
-.pill.accent{background:rgba(242,163,60,.16); color:var(--accent2); border-color:rgba(242,163,60,.45)}
-.divider{height:1px; background:var(--line); margin:10px 0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:14px; margin-bottom:10px; box-shadow:var(--shadow)}
+.pill{display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:999px; font-size:12px; font-weight:800;
+  background:var(--surface2); color:var(--ink2); border:1px solid var(--line); white-space:nowrap}
+.pill.accent{background:var(--accent-soft); color:var(--accent); border-color:var(--accent-line)}
 .row{display:flex; align-items:center; gap:8px}
 .row + .row{margin-top:8px}
 .grow{flex:1; min-width:0}
 
 /* ── chips ── */
-.chips{display:flex; gap:6px; overflow-x:auto; padding:0 0 6px; margin:0 -2px; scrollbar-width:none}
+.chips{display:flex; gap:7px; overflow-x:auto; padding:0 0 6px; margin:0 -2px; scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none; height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--line2); background:var(--surface);
-  color:var(--ink2); font-size:13.5px; font-weight:700; white-space:nowrap; transition:background .15s,color .15s}
-.chip.active{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:800}
+.chip{flex:none; height:44px; padding:0 15px; border-radius:999px; border:1px solid var(--line); background:var(--surface);
+  color:var(--ink2); font-size:13.5px; font-weight:700; white-space:nowrap; box-shadow:0 1px 2px rgba(31,36,33,.03); transition:background .15s,color .15s}
+.chip.active{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:800; box-shadow:0 4px 12px rgba(47,107,87,.22)}
 
 /* ── buttons ── */
-.btn{min-height:44px; padding:0 14px; border-radius:12px; border:1px solid var(--line2); background:var(--surface2);
+.btn{min-height:44px; padding:0 14px; border-radius:14px; border:1px solid var(--line); background:var(--surface);
   color:var(--ink); font-size:14px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:6px;
   transition:transform .08s, filter .15s; text-decoration:none}
 .btn:active{transform:scale(.975)}
-.btn.primary{background:linear-gradient(180deg,#f8b355 0%,#e0912a 100%); color:var(--accent-ink); border-color:#f2a33c;
-  box-shadow:0 5px 14px rgba(242,163,60,.18)}
+.btn.primary{background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:0 5px 14px rgba(47,107,87,.2)}
 .btn.ghost{background:transparent}
-.btn.small{min-height:44px; padding:0 12px; font-size:13px; border-radius:11px}
-.btn.big{width:100%; min-height:48px; font-size:15px; border-radius:13px}
-.btn.danger{color:var(--bad); border-color:#5a332a}
-.btn.danger-solid{background:#7b3a2c; border-color:#a2503f; color:#ffe9e2}
+.btn.small{min-height:44px; padding:0 13px; font-size:13px; border-radius:13px}
+.btn.big{width:100%; min-height:50px; font-size:15px; border-radius:15px}
+.btn.danger{color:var(--rec); border-color:#EBD2D2}
+.btn.danger-solid{background:var(--rec); border-color:var(--rec); color:#fff}
 .btn-row{display:flex; gap:8px; margin-top:8px}
 .btn-row .btn{flex:1}
 
 /* ── segmented ── */
-.seg{display:inline-flex; background:#17110c; border:1px solid var(--line); border-radius:11px; padding:3px; gap:2px; max-width:100%}
-.seg button{border:none; background:transparent; color:var(--ink3); font-size:12.5px; font-weight:700; height:44px; padding:0 9px; border-radius:8px; white-space:nowrap}
-.seg button.active{background:var(--surface2); color:var(--accent2); box-shadow:inset 0 0 0 1px rgba(242,163,60,.35)}
+.seg{display:inline-flex; background:var(--surface2); border:1px solid var(--line); border-radius:13px; padding:3px; gap:2px; max-width:100%}
+.seg button{border:none; background:transparent; color:var(--ink3); font-size:12.5px; font-weight:700; height:38px; padding:0 10px; border-radius:10px; white-space:nowrap}
+.seg button.active{background:var(--surface); color:var(--accent); box-shadow:0 1px 4px rgba(31,36,33,.1), inset 0 0 0 1px var(--accent-line)}
 .seg button:disabled{opacity:.38}
 .seg-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
 
 /* ── section 1 · studio ── */
-.studio{padding:10px 12px 12px}
-.bpm-row{display:flex; align-items:center; gap:7px; margin-top:8px}
-.rbtn{width:44px; height:44px; border-radius:50%; border:1px solid var(--line2); background:var(--surface2); color:var(--ink);
-  font-size:20px; font-weight:600; display:grid; place-items:center; line-height:1; flex:none}
-.rbtn:active{background:var(--line)}
-.bpm-display{display:flex; flex-direction:column; align-items:center; min-width:52px; flex:none}
-.bpm-display span{font-size:27px; font-weight:800; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--accent2)}
-.bpm-display small{font-size:9.5px; font-weight:800; letter-spacing:.12em; color:var(--ink3); margin-top:2px}
-input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:44px; background:transparent; margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:999px; background:var(--line2)}
+.studio{padding:12px 14px 14px}
+.bpm-dial-row{display:flex; align-items:center; justify-content:center; gap:20px; margin-top:12px}
+.dial-btn{width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink);
+  font-size:24px; font-weight:600; display:grid; place-items:center; line-height:1; flex:none; box-shadow:0 2px 8px rgba(31,36,33,.05)}
+.dial-btn:active{background:var(--surface2)}
+.bpm-dial{position:relative; width:116px; height:116px; flex:none; display:grid; place-items:center}
+.dial-ring{position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg)}
+.dial-ring .ring-bg{fill:none; stroke:#ECEAE3; stroke-width:7}
+.dial-ring .ring-fg{fill:none; stroke:var(--accent); stroke-width:7; stroke-linecap:round; transition:stroke-dashoffset .18s ease}
+.bpm-center{display:flex; flex-direction:column; align-items:center}
+.bpm-center span{font-size:34px; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums}
+.bpm-center small{font-size:10px; font-weight:800; letter-spacing:.16em; color:var(--ink3); margin-top:4px}
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:40px; background:transparent; margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:999px; background:#E6E4DC}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--accent);
-  border:3px solid #2a1d12; margin-top:-8px; box-shadow:0 2px 8px rgba(0,0,0,.4)}
-input[type=range]::-moz-range-track{height:6px; border-radius:999px; background:var(--line2)}
-input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--accent); border:3px solid #2a1d12}
-#bpmSlider{flex:1; min-width:0}
-.beatbar{margin-top:6px; min-height:34px; display:flex; align-items:center}
+  border:3px solid #fff; margin-top:-8px; box-shadow:0 2px 8px rgba(31,36,33,.22)}
+input[type=range]::-moz-range-track{height:6px; border-radius:999px; background:#E6E4DC}
+input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--accent); border:3px solid #fff}
+#bpmSlider{margin-top:2px}
+.beatbar{margin-top:4px; min-height:34px; display:flex; align-items:center}
 .grid16{display:grid; grid-template-columns:repeat(16,1fr); gap:3px; width:100%}
-.cell{height:24px; border-radius:6px; display:grid; place-items:center; font-size:10px; font-weight:800; border:1px solid var(--line);
-  background:#17110c; color:var(--ink3); transition:transform .08s, background .08s, color .08s}
-.cell.o{background:rgba(242,163,60,.14); border-color:rgba(242,163,60,.4); color:var(--accent2)}
-.cell.x{background:#17110c; color:#8f7d68}
-.cell.on{transform:translateY(-2px); box-shadow:0 0 0 2px var(--accent2)}
-.cell.o.on{background:var(--accent); color:var(--accent-ink)}
-.cell.x.on{background:#6a5644; color:#fff}
+.cell{height:26px; border-radius:7px; display:grid; place-items:center; font-size:10px; font-weight:800; border:1px solid var(--line);
+  background:var(--surface2); color:#9AA09C; transition:transform .08s, background .08s, color .08s}
+.cell.o{background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent)}
+.cell.x{background:var(--surface2); color:#A6ABA7}
+.cell.on{transform:translateY(-2px); box-shadow:0 0 0 2px var(--accent)}
+.cell.o.on{background:var(--accent); color:#fff}
+.cell.x.on{background:#8FA39B; color:#fff}
 .beat-dots{display:flex; justify-content:center; gap:10px; width:100%}
-.beat-dot{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line2); background:#17110c; color:var(--ink3);
-  display:grid; place-items:center; font-size:12px; font-weight:800; transition:all .08s}
-.beat-dot.accent-pos{border-color:rgba(242,163,60,.5); color:var(--accent2)}
+.beat-dot{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line2); background:var(--surface); color:var(--ink3);
+  display:grid; place-items:center; font-size:12.5px; font-weight:800; transition:all .08s}
+.beat-dot.accent-pos{border-color:var(--accent-line); color:var(--accent); background:var(--accent-soft)}
 .beat-dot.group-gap{margin-left:12px}
-.beat-dot.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); transform:scale(1.08)}
-.metro-hint{margin-top:5px; font-size:11.5px; color:var(--ink3); text-align:center; line-height:1.4}
+.beat-dot.on{background:var(--accent); border-color:var(--accent); color:#fff; transform:scale(1.08)}
+.transport{display:flex; gap:8px; margin-top:10px}
+.metro-hint{margin-top:6px; font-size:11.5px; color:var(--ink3); text-align:center; line-height:1.4}
 .metro-hint:empty{display:none}
-.act-row{margin-top:8px}
-.rec-row{margin-top:8px}
-.rec-btn{flex:1; min-width:0; gap:7px; padding:0 8px; font-size:13.5px; background:#1a1410}
-.rec-btn.active{border-color:rgba(242,163,60,.6); background:rgba(242,163,60,.1); color:var(--accent2)}
-.rec-btn svg{width:18px; height:18px; flex:none}
-.rec-panel{margin-top:9px; padding-top:9px; border-top:1px dashed var(--line2)}
-.rec-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
-.rec-time{margin-left:auto; font-size:13px; font-weight:800; color:var(--ink2); font-variant-numeric:tabular-nums}
-.rec-x{width:44px; height:44px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); font-size:14px; display:grid; place-items:center; flex:none}
-.level{height:8px; border-radius:999px; background:#17110c; border:1px solid var(--line); overflow:hidden; margin-top:8px}
-.level i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#f2a33c,#ffd38a); transition:width .08s linear}
-.vid-box{position:relative; width:100%; height:168px; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--line); margin-top:8px}
-.vid-box video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000}
-#vidPlayback{width:100%; border-radius:12px; background:#000; max-height:190px; display:block; margin-top:8px}
-#audioPlayback{width:100%; height:42px; margin-top:8px}
-.error{font-size:12.5px; color:var(--bad); margin-top:6px; line-height:1.45}
+.quick-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+.quick-tile{display:flex; align-items:center; gap:10px; padding:10px 12px; min-height:64px; border-radius:16px; border:1px solid transparent; text-align:left; min-width:0; transition:transform .08s}
+.quick-tile:active{transform:scale(.975)}
+.qt-video{background:var(--accent-soft); border-color:#D3E6DE}
+.qt-audio{background:#F4EFE4; border-color:#E7DFCC}
+.qt-ico{width:40px; height:40px; border-radius:13px; display:grid; place-items:center; flex:none; background:#fff}
+.qt-video .qt-ico{color:var(--accent); box-shadow:0 2px 8px rgba(47,107,87,.14)}
+.qt-audio .qt-ico{color:#8A6B3D; box-shadow:0 2px 8px rgba(138,107,61,.14)}
+.qt-ico svg{width:21px; height:21px}
+.qt-txt{display:flex; flex-direction:column; min-width:0}
+.qt-txt b{font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.02em; white-space:nowrap}
+.qt-txt small{font-size:11px; font-weight:600; color:var(--ink3); margin-top:1px}
+.error{font-size:12.5px; color:var(--rec); margin-top:6px; line-height:1.45}
 
 /* ── section 2 · patterns ── */
-.pat-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
-.pat-head .left{display:flex; align-items:baseline; gap:6px; min-width:0; flex-wrap:wrap}
-.pat-name{font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.25}
+.pat-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.pat-head .left{display:flex; align-items:baseline; gap:8px; min-width:0; flex-wrap:wrap}
+.pat-name{font-size:20px; font-weight:800; letter-spacing:-.03em; line-height:1.2}
 .pat-sub{font-size:12px; color:var(--ink3); font-weight:600}
-.pat-order{flex:none; font-size:11.5px; font-weight:800; color:var(--accent2); background:rgba(242,163,60,.12);
-  border:1px solid rgba(242,163,60,.35); border-radius:999px; padding:3px 8px; white-space:nowrap}
-.pat-svg{width:100%; max-width:360px; height:auto; display:block; margin:5px auto 3px}
-.pat-steps{list-style:none; margin:2px 0 0; padding:0; counter-reset:st; display:flex; flex-direction:column; gap:3px}
-.pat-steps li{counter-increment:st; position:relative; padding-left:22px; font-size:12.5px; line-height:1.42; color:var(--ink2); letter-spacing:-.01em}
-.pat-steps li::before{content:counter(st); position:absolute; left:0; top:1.5px; width:16px; height:16px; border-radius:50%;
-  background:rgba(242,163,60,.16); color:var(--accent2); font-size:10px; font-weight:800; display:grid; place-items:center}
-.pat-tip{margin-top:7px; font-size:12.5px; color:var(--accent2); background:rgba(242,163,60,.07); border:1px solid rgba(242,163,60,.24);
-  border-radius:9px; padding:6px 9px; line-height:1.4}
+.pat-order{flex:none; font-size:12px; font-weight:800; color:var(--accent); background:var(--accent-soft);
+  border:1px solid var(--accent-line); border-radius:999px; padding:4px 10px; white-space:nowrap}
+.pat-svg{width:100%; max-width:380px; height:auto; display:block; margin:8px auto 8px}
+.pat-pills{display:flex; flex-wrap:wrap; gap:6px}
+.ppill{display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 10px; border-radius:999px; background:var(--surface2);
+  border:1px solid var(--line); color:var(--ink2); font-size:12px; font-weight:700; white-space:nowrap}
+.ppill svg{width:14px; height:14px; color:var(--accent); flex:none}
+.pat-tip{display:flex; align-items:center; gap:7px; margin-top:10px; font-size:12.5px; color:var(--ink2); background:var(--accent-soft);
+  border-radius:12px; padding:8px 11px; line-height:1.4; font-weight:600}
+.pat-tip svg{width:15px; height:15px; color:var(--accent); flex:none}
 
 /* ── section 3 · video lessons ── */
-.vid-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
-.vid-card{display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; padding:8px 9px; min-width:0; overflow:hidden;
-  border-radius:13px; border:1px solid var(--line); background:linear-gradient(180deg,#241b14 0%,#1d1610 100%); color:var(--ink); min-height:70px}
+.vid-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.vid-card{display:flex; flex-direction:column; align-items:stretch; text-align:left; padding:0; min-width:0; overflow:hidden;
+  border-radius:16px; border:1px solid var(--line); background:var(--surface); color:var(--ink); box-shadow:var(--shadow); transition:transform .08s}
 .vid-card:active{transform:scale(.985)}
-.vid-card.playing{border-color:rgba(242,163,60,.55); background:rgba(242,163,60,.09)}
-.vid-top{display:flex; align-items:flex-start; gap:6px; width:100%}
-.vid-play{width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:rgba(242,163,60,.16); color:var(--accent2); flex:none}
-.vid-title{font-size:12.5px; font-weight:700; line-height:1.3; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-width:0}
-.vid-meta{font-size:11px; color:var(--ink3); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; min-width:0; padding-left:28px}
+.vid-card.playing{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft), var(--shadow)}
+.vid-thumb{position:relative; display:block; width:100%; aspect-ratio:16/9; background:linear-gradient(135deg,#E7F1ED 0%,#D7E7E0 55%,#C9DDD4 100%); overflow:hidden}
+.vid-thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.vid-thumb img.err{display:none}
+.vid-fb{position:absolute; inset:0; display:grid; place-items:center; color:#8FB3A5}
+.vid-fb svg{width:26px; height:26px}
+.vid-thumb img:not(.err) + .vid-fb{opacity:0}
+.vid-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:34px; height:34px; border-radius:50%;
+  background:rgba(20,26,24,.55); color:#fff; display:grid; place-items:center; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px)}
+.vid-play svg{width:12px; height:12px; margin-left:1px}
+.vid-len{position:absolute; right:6px; bottom:6px; height:20px; padding:0 6px; border-radius:6px; background:rgba(20,26,24,.72); color:#fff;
+  font-size:10.5px; font-weight:700; display:inline-flex; align-items:center; font-variant-numeric:tabular-nums}
+.vid-title{display:block; padding:9px 10px 10px; font-size:12.5px; font-weight:700; line-height:1.3; color:var(--ink);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em}
 
 /* ── player sheet ── */
-.sheet{position:fixed; inset:0; z-index:60; background:rgba(8,5,3,.72); display:flex; align-items:flex-end; justify-content:center}
-.sheet-box{width:100%; max-width:480px; background:#221a13; border:1px solid var(--line2); border-radius:20px 20px 0 0;
-  padding:12px 14px calc(14px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.sheet{position:fixed; inset:0; z-index:60; background:rgba(24,30,27,.45); display:flex; align-items:flex-end; justify-content:center}
+.sheet-box{width:100%; max-width:480px; background:var(--surface); border-radius:24px 24px 0 0;
+  padding:12px 14px calc(14px + env(safe-area-inset-bottom)); box-shadow:0 -12px 40px rgba(31,36,33,.18)}
 .sheet-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
-.sheet-head b{font-size:14px; font-weight:800; line-height:1.3}
-.icon-btn{width:44px; height:44px; border-radius:50%; border:1px solid var(--line2); background:var(--surface2); color:var(--ink);
+.sheet-head b{font-size:14.5px; font-weight:800; line-height:1.3}
+.icon-btn{width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink);
   font-size:16px; display:grid; place-items:center; flex:none}
-.player-box{position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--line)}
+.player-box{position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000}
 .player-box iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
 .sheet-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px}
 .sheet-foot a{color:var(--accent); font-size:13px; font-weight:700; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; white-space:nowrap}
 
 /* ── report ── */
-.log-card{padding:11px 12px}
-.log-now{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
-.empty-card{text-align:center; padding:18px 14px}
+.log-card{padding:13px 14px}
+.log-now{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.empty-card{text-align:center; padding:20px 16px}
 .empty-title{font-size:15px; font-weight:800; margin-bottom:5px}
 .report-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
 .r-date{font-size:12.5px; color:var(--ink3); font-weight:700}
-.report-card h3{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-top:2px; line-height:1.25}
-.r-meta{font-size:12.5px; color:var(--ink2); margin-top:5px}
+.report-card h3{font-size:20px; font-weight:800; letter-spacing:-.025em; margin-top:2px; line-height:1.25}
+.r-meta{font-size:12.5px; color:var(--ink3); margin-top:4px}
 .r-lines{margin-top:10px; display:flex; flex-direction:column; gap:8px}
 .r-line{display:flex; gap:8px; align-items:flex-start; font-size:13px; line-height:1.5}
 .r-line .tag{flex:none; height:24px; padding:0 8px; border-radius:7px; display:inline-flex; align-items:center; font-size:11.5px; font-weight:800; margin-top:1px}
-.r-line.next .tag{background:rgba(242,163,60,.16); color:var(--accent2)}
+.r-line.next .tag{background:var(--accent-soft); color:var(--accent)}
 .r-line p{color:var(--ink2)}
 .memo-label{display:block; margin-top:12px; font-size:12.5px; font-weight:700; color:var(--ink3)}
 input[type=text],input[type=number],input[type=url],select,textarea{
-  width:100%; background:#18120d; border:1px solid var(--line2); border-radius:12px; color:var(--ink);
+  width:100%; background:var(--surface2); border:1px solid var(--line); border-radius:13px; color:var(--ink);
   padding:10px 12px; font-size:16px; outline:none; -webkit-appearance:none; appearance:none;
 }
 textarea{resize:vertical; min-height:68px; line-height:1.5}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent); background:#fff}
 .memo-label textarea{margin-top:5px; font-size:15px}
 .share-note{margin-top:7px; text-align:center}
 .week-svg{width:100%; height:auto; display:block}
 .week-summary{margin-top:5px; text-align:center}
 .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
-.totals-card{padding:10px 10px 12px}
-.stat-grid>div{display:flex; flex-direction:column; align-items:center; padding:8px 2px; border-radius:11px; background:#18120d; border:1px solid var(--line); min-width:0}
+.totals-card{padding:12px}
+.stat-grid>div{display:flex; flex-direction:column; align-items:center; padding:9px 2px; border-radius:13px; background:var(--surface2); border:1px solid var(--line); min-width:0}
 .stat-grid b{font-size:15px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.25; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis}
 .stat-grid span{font-size:11px; color:var(--ink3); font-weight:700; margin-top:2px; white-space:nowrap}
-.history-list{display:flex; flex-direction:column; gap:7px}
-.hist-item{border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,#241b14 0%,#1d1610 100%); overflow:hidden}
-.hist-item.open{border-color:rgba(242,163,60,.45)}
-.hist-main{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; background:none; border:none; padding:10px 12px; color:var(--ink)}
+.history-list{display:flex; flex-direction:column; gap:8px}
+.hist-item{border:1px solid var(--line); border-radius:16px; background:var(--surface); overflow:hidden; box-shadow:0 1px 2px rgba(31,36,33,.03)}
+.hist-item.open{border-color:var(--accent-line)}
+.hist-main{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; background:none; border:none; padding:11px 13px; color:var(--ink)}
 .hist-left{display:flex; flex-direction:column; min-width:0}
 .hist-left b{font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .hist-left span{font-size:12px; color:var(--ink3); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .hist-right{display:flex; gap:5px; flex:none}
-.mini-stat{height:26px; padding:0 7px; border-radius:7px; background:var(--surface2); border:1px solid var(--line); font-size:11.5px; font-weight:800; color:var(--ink2); display:inline-flex; align-items:center; font-variant-numeric:tabular-nums}
-.hist-detail{padding:0 12px 12px; border-top:1px solid var(--line)}
-.share-preview{margin:10px 0 0; padding:10px 11px; border-radius:11px; background:#17110c; border:1px solid var(--line); color:var(--ink2);
+.mini-stat{height:26px; padding:0 8px; border-radius:8px; background:var(--accent-soft); border:1px solid var(--accent-line); font-size:11.5px; font-weight:800; color:var(--accent); display:inline-flex; align-items:center; font-variant-numeric:tabular-nums}
+.hist-detail{padding:0 13px 13px; border-top:1px solid var(--line)}
+.share-preview{margin:10px 0 0; padding:11px 12px; border-radius:12px; background:var(--surface2); border:1px solid var(--line); color:var(--ink2);
   font-size:13px; line-height:1.55; white-space:pre-wrap; word-break:break-word; font-family:inherit}
 .hist-detail .btn-row{margin-top:8px}
 .empty-line{padding:8px 4px}
 .data-row{margin-top:12px; display:flex; justify-content:center}
-.rec-list{padding:8px 9px}
-.rec-item{border:1px solid var(--line); border-radius:12px; background:#1a1410; overflow:hidden}
+.rec-list{padding:10px}
+.rec-item{border:1px solid var(--line); border-radius:14px; background:var(--surface2); overflow:hidden}
 .rec-item + .rec-item{margin-top:6px}
-.rec-item.open{border-color:rgba(242,163,60,.45)}
-.rec-main{display:flex; align-items:center; gap:9px; width:100%; text-align:left; background:none; border:none; padding:8px 9px; color:var(--ink); min-height:48px}
-.rec-ico{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:var(--surface2); border:1px solid var(--line2); color:var(--accent2); flex:none}
+.rec-item.open{border-color:var(--accent-line); background:var(--surface)}
+.rec-main{display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:none; border:none; padding:8px 10px; color:var(--ink); min-height:48px}
+.rec-ico{width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent); flex:none}
 .rec-info{display:flex; flex-direction:column; min-width:0; flex:1}
 .rec-info b{font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .rec-info small{font-size:11.5px; color:var(--ink3)}
 .rec-arrow{color:var(--ink3); font-size:12px; flex:none}
-.rec-detail{padding:0 9px 9px; border-top:1px solid var(--line)}
-.rec-media{width:100%; border-radius:10px; background:#000; margin-top:8px; display:block; max-height:190px}
+.rec-detail{padding:0 10px 10px; border-top:1px solid var(--line)}
+.rec-media{width:100%; border-radius:11px; background:#000; margin-top:8px; display:block; max-height:190px}
 
 /* ── bottom nav (2 tabs) ── */
 .bottom-nav{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:480px; z-index:20;
   display:grid; grid-template-columns:repeat(2,1fr); padding:5px 14px calc(6px + env(safe-area-inset-bottom));
-  background:rgba(19,14,10,.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--line)}
+  background:rgba(252,252,250,.97); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-top:1px solid var(--line)}
 .bottom-nav button{background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:2px; padding:5px 0 4px; min-height:48px; color:var(--ink3);
   font-size:12px; font-weight:700; border-radius:12px}
 .bottom-nav button svg{width:22px; height:22px}
-.bottom-nav button.active{color:var(--accent2)}
+.bottom-nav button.active{color:var(--accent)}
 
 /* ── toast / modal ── */
-.toast{position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); z-index:80;
-  max-width:calc(100% - 40px); padding:10px 15px; border-radius:13px; background:#3a2b1e; color:var(--ink); border:1px solid #5b4530;
+.toast{position:fixed; left:50%; bottom:calc(88px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); z-index:130;
+  max-width:calc(100% - 40px); padding:11px 15px; border-radius:14px; background:#1F2421; color:#fff;
   font-size:13px; font-weight:600; line-height:1.45; text-align:center; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
-  box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  box-shadow:0 12px 30px rgba(31,36,33,.25)}
 .toast.show{opacity:1; transform:translate(-50%, 0)}
-.modal{position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(8,5,3,.72)}
-.modal-box{width:100%; max-width:350px; max-height:86vh; overflow-y:auto; background:#241b14; border:1px solid var(--line2); border-radius:18px; padding:18px 16px 14px; box-shadow:0 20px 60px rgba(0,0,0,.6)}
+body.fs-open .toast{top:calc(env(safe-area-inset-top) + 66px); bottom:auto; transform:translate(-50%, -12px); background:rgba(20,26,24,.92)}
+body.fs-open .toast.show{transform:translate(-50%, 0)}
+.modal{position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(24,30,27,.45)}
+.modal-box{width:100%; max-width:350px; max-height:86vh; overflow-y:auto; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:20px 18px 16px; box-shadow:0 24px 60px rgba(31,36,33,.22)}
 .modal-box h3{font-size:16px; font-weight:800; margin-bottom:6px}
 .modal-box p{font-size:13px; color:var(--ink2); line-height:1.55}
 .modal-box ul{margin:8px 0 0; padding-left:17px; color:var(--ink2); font-size:12.5px; line-height:1.55}
 .modal-box li{margin:4px 0}
 .modal-box .btn-row{margin-top:14px}
 .modal-box a.btn{text-decoration:none}
+
+/* ══════════ fullscreen studios (video · audio) ══════════ */
+.fs-studio{position:fixed; inset:0; z-index:100; width:100vw; height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden;
+  animation:fsIn .18s ease-out}
+@keyframes fsIn{from{opacity:0}to{opacity:1}}
+.fs-video{background:#0C100F; color:#fff}
+.fs-audio{background-color:#F1F6F3; background-image:radial-gradient(90% 44% at 50% 30%, #FFFFFF 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg,#FBFBF8 0%,#F0F5F2 52%,#E1ECE7 100%); color:var(--ink)}
+.fs-cam{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#0C100F}
+.fs-top{position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;
+  padding:calc(env(safe-area-inset-top) + 12px) 16px 10px}
+.fs-video .fs-top{position:absolute; top:0; left:0; right:0; background:linear-gradient(to bottom, rgba(6,10,9,.55), rgba(6,10,9,0))}
+.fs-round{width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.14); color:#fff;
+  display:grid; place-items:center; flex:none; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+.fs-round:active{transform:scale(.94)}
+.fs-round:disabled{opacity:.35}
+.fs-round.light{border-color:var(--line); background:#fff; color:var(--ink); box-shadow:0 2px 8px rgba(31,36,33,.07)}
+.fs-title{font-size:13.5px; font-weight:700; color:var(--ink2); letter-spacing:-.01em}
+.fs-sp{width:44px; height:44px; flex:none}
+.fs-timer{height:36px; padding:0 14px; border-radius:999px; background:rgba(6,10,9,.5); color:#fff; font-size:14px; font-weight:700;
+  font-variant-numeric:tabular-nums; display:inline-flex; align-items:center; gap:7px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+.fs-timer .rec-dot{display:none; width:8px; height:8px; border-radius:50%; background:var(--rec)}
+.fs-timer.rec .rec-dot{display:block; animation:blink 1.1s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.fs-bottom{position:absolute; left:0; right:0; bottom:0; z-index:2; padding:20px 20px calc(env(safe-area-inset-bottom) + 28px);
+  display:flex; flex-direction:column; align-items:center; gap:12px; background:linear-gradient(to top, rgba(6,10,9,.62), rgba(6,10,9,0))}
+.fs-hint{font-size:12.5px; color:rgba(255,255,255,.82); font-weight:600; text-align:center; min-height:18px; text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.fs-hint.warn{color:#FFD6D6}
+.fs-msg{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:32px; text-align:center;
+  background:radial-gradient(60% 40% at 50% 42%, rgba(47,107,87,.22), transparent 72%), #0C100F}
+.fs-msg-ico{width:64px; height:64px; border-radius:22px; background:rgba(255,255,255,.1); display:grid; place-items:center; color:#fff}
+.fs-msg p{font-size:14px; line-height:1.6; color:rgba(255,255,255,.86); max-width:290px}
+.fs-pill-btn{height:46px; padding:0 22px; border-radius:999px; border:none; background:#fff; color:var(--ink); font-size:14px; font-weight:800}
+.fs-pill-btn.light{background:var(--accent); color:#fff}
+.shutter{position:relative; width:86px; height:86px; border-radius:50%; border:4px solid rgba(255,255,255,.95); background:transparent; padding:0;
+  display:grid; place-items:center; flex:none; transition:border-color .18s}
+.shutter-core{width:60px; height:60px; border-radius:50%; background:#fff; transition:width .18s, height .18s, border-radius .18s, background .18s}
+.shutter.rec .shutter-core{width:30px; height:30px; border-radius:9px; background:var(--rec)}
+.shutter.rec::after{content:""; position:absolute; inset:-13px; border-radius:50%; border:2px solid rgba(201,74,74,.7); animation:recPulse 1.5s ease-out infinite}
+@keyframes recPulse{0%{transform:scale(.86); opacity:.95}100%{transform:scale(1.22); opacity:0}}
+.shutter.light{border-color:var(--accent); background:transparent}
+.shutter.light .shutter-core{background:var(--accent)}
+.shutter.light.rec{border-color:var(--rec)}
+.shutter.light.rec .shutter-core{background:var(--rec)}
+.shutter.light.rec::after{border-color:rgba(201,74,74,.5)}
+
+/* video playback stage */
+.fs-play{position:absolute; inset:0; z-index:4; background:#0C100F; display:flex; flex-direction:column}
+.fs-play-video{flex:1; min-height:0; width:100%; object-fit:contain; background:#000}
+.fs-play-foot{padding:10px 14px calc(env(safe-area-inset-bottom) + 16px); display:flex; flex-direction:column; gap:10px; background:#0C100F}
+.fs-play-meta{font-size:12px; color:rgba(255,255,255,.62); text-align:center; font-variant-numeric:tabular-nums; font-weight:600}
+.fs-acts{display:flex; gap:8px}
+.fs-act{flex:1; min-width:0; height:58px; border-radius:16px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.09); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:11.5px; font-weight:700; padding:0 4px}
+.fs-act svg{width:19px; height:19px}
+.fs-act.main{background:var(--accent); border-color:var(--accent); color:#fff}
+.fs-act:active{transform:scale(.97)}
+
+/* audio studio body */
+.au-body{flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:0 22px; text-align:center}
+.au-state{font-size:12.5px; font-weight:700; color:var(--accent); background:rgba(47,107,87,.1); padding:6px 14px; border-radius:999px; letter-spacing:-.01em; transition:all .2s}
+.fs-audio.rec .au-state{background:var(--rec-soft); color:var(--rec)}
+.au-time{font-size:70px; font-weight:400; letter-spacing:-.035em; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.08; margin-top:8px}
+.fs-audio.rec .au-time{font-weight:600}
+.au-wave{width:100%; max-width:330px; height:100px; display:flex; align-items:center; justify-content:center; gap:3px; margin-top:12px}
+.au-wave i{display:block; width:4px; height:100%; border-radius:999px; background:#9DC3B5; transform:scaleY(.08); transform-origin:center; will-change:transform}
+.fs-audio.rec .au-wave i{background:var(--accent)}
+.au-bottom{display:flex; flex-direction:column; align-items:center; gap:14px; padding:0 20px calc(env(safe-area-inset-bottom) + 34px)}
+.au-hint{font-size:12.5px; color:var(--ink3); font-weight:600; min-height:18px}
+.au-err{display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:10px}
+.au-err p{font-size:13.5px; color:var(--rec); font-weight:600; line-height:1.55; max-width:290px}
+.au-play{display:flex; flex-direction:column; gap:12px; padding:14px 16px calc(env(safe-area-inset-bottom) + 18px); background:#fff;
+  border-radius:26px 26px 0 0; box-shadow:0 -8px 30px rgba(31,36,33,.08)}
+.au-prog{display:flex; align-items:center; gap:10px}
+.au-prog .au-t{font-size:12px; color:var(--ink3); font-variant-numeric:tabular-nums; font-weight:700; min-width:36px; text-align:center}
+#audioSeek{flex:1}
+.au-play-main{display:flex; align-items:center; gap:12px}
+.au-play-btn{width:58px; height:58px; border-radius:50%; border:none; background:var(--accent); color:#fff; display:grid; place-items:center; flex:none; box-shadow:0 6px 16px rgba(47,107,87,.24)}
+.au-play-btn svg{width:24px; height:24px}
+.au-meta{font-size:12px; color:var(--ink3); font-variant-numeric:tabular-nums; font-weight:600; line-height:1.45; min-width:0}
+.au-acts{display:flex; gap:8px}
+.au-act{flex:1; min-width:0; height:58px; border-radius:16px; border:1px solid var(--line); background:var(--surface2); color:var(--ink);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:11.5px; font-weight:700; padding:0 4px}
+.au-act svg{width:19px; height:19px}
+.au-act.main{background:var(--accent); border-color:var(--accent); color:#fff}
+.au-act:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -277,7 +369,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
   <header class="top">
     <div class="brand">
       <span class="logo" aria-hidden="true">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 2.6c3.9 0 7.1 2.6 7.1 6 0 2.4-1.3 4.6-3.3 6.8-1.4 1.5-2.6 3.3-3.2 5.3-.2.7-1 .7-1.2 0-.6-2-1.8-3.8-3.2-5.3-2-2.2-3.3-4.4-3.3-6.8 0-3.4 3.2-6 7.1-6Z" fill="currentColor"/><circle cx="12" cy="8.6" r="1.9" fill="#221405" opacity=".7"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.6c3.9 0 7.1 2.6 7.1 6 0 2.4-1.3 4.6-3.3 6.8-1.4 1.5-2.6 3.3-3.2 5.3-.2.7-1 .7-1.2 0-.6-2-1.8-3.8-3.2-5.3-2-2.2-3.3-4.4-3.3-6.8 0-3.4 3.2-6 7.1-6Z" fill="currentColor"/><circle cx="12" cy="8.6" r="1.9" fill="#2F6B57" opacity=".85"/></svg>
       </span>
       <div>
         <h1>기타 연습 코치</h1>
@@ -288,11 +380,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
   </header>
 
   <main>
-    <!-- ══════════ TAB 1 · 크로메틱 (올인원 스튜디오) ══════════ -->
+    <!-- ══════════ TAB 1 · 크로메틱 ══════════ -->
     <section id="tab-chromatic" class="tab" data-tab="chromatic">
 
-      <!-- ── SECTION 1 · 스튜디오: 메트로놈/드럼 + 동영상 촬영 · 음성 녹음 ── -->
-      <div class="sec-title" style="margin-top:4px"><span class="step">1</span><span>스튜디오</span><span class="sec-note">메트로놈 · 드럼 · 촬영 · 녹음</span></div>
+      <!-- ── SECTION 1 · 스튜디오 ── -->
+      <div class="sec-title" style="margin-top:6px"><span class="step">1</span><span>스튜디오</span><span class="sec-note">반주 · 촬영 · 녹음</span></div>
       <section id="secStudio" class="card studio" aria-label="스튜디오">
         <div class="seg-row">
           <div class="seg" id="metroSoundSeg" role="group" aria-label="반주 소리">
@@ -310,68 +402,34 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
             <button type="button" data-style="groove16">16비트</button>
           </div>
         </div>
-        <div class="bpm-row">
-          <button id="bpmMinus" class="rbtn" type="button" aria-label="BPM 내리기">−</button>
-          <div class="bpm-display"><span id="bpmValue">70</span><small>BPM</small></div>
-          <button id="bpmPlus" class="rbtn" type="button" aria-label="BPM 올리기">＋</button>
-          <input id="bpmSlider" type="range" min="40" max="200" step="1" value="70" aria-label="BPM 조절">
+
+        <div class="bpm-dial-row">
+          <button id="bpmMinus" class="dial-btn" type="button" aria-label="BPM 내리기">−</button>
+          <div class="bpm-dial">
+            <svg class="dial-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle id="bpmRing" class="ring-fg" cx="60" cy="60" r="52"/></svg>
+            <div class="bpm-center"><span id="bpmValue">70</span><small>BPM</small></div>
+          </div>
+          <button id="bpmPlus" class="dial-btn" type="button" aria-label="BPM 올리기">＋</button>
         </div>
+        <input id="bpmSlider" type="range" min="40" max="200" step="1" value="70" aria-label="BPM 조절">
+
         <div id="metroVisual" class="beatbar"></div>
-        <div class="row act-row">
+
+        <div class="transport">
           <button id="metroBtn" class="btn primary grow" type="button">메트로놈 시작</button>
-          <button id="tapBtn" class="btn small ghost" type="button">탭 템포</button>
+          <button id="tapBtn" class="btn ghost small" type="button">탭 템포</button>
         </div>
         <p id="metroHint" class="metro-hint"></p>
 
-        <div class="row rec-row">
-          <button id="videoBtn" class="btn rec-btn" type="button" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M16 10.5 21 7.5v9l-5-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-            <span>동영상 촬영</span>
+        <div class="quick-row">
+          <button id="videoBtn" class="quick-tile qt-video" type="button">
+            <span class="qt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6.5" width="12.5" height="11" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 10.8 21 7.6v8.8l-5.5-3.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="qt-txt"><b>동영상 촬영</b><small>전체 화면</small></span>
           </button>
-          <button id="audioBtn" class="btn rec-btn" type="button" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            <span>음성 녹음</span>
+          <button id="audioBtn" class="quick-tile qt-audio" type="button">
+            <span class="qt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="qt-txt"><b>음성 녹음</b><small>전체 화면</small></span>
           </button>
-        </div>
-
-        <!-- 음성 녹음 패널 -->
-        <div id="audioPanel" class="rec-panel" hidden>
-          <div class="rec-head"><span id="audioState" class="pill">대기</span><span id="audioTime" class="rec-time">00:00</span><button id="audioCloseBtn" class="rec-x" type="button" aria-label="음성 녹음 닫기">✕</button></div>
-          <div class="level" aria-hidden="true"><i id="audioLevel"></i></div>
-          <p id="audioError" class="error" hidden></p>
-          <div class="row" style="margin-top:8px">
-            <button id="audioRecBtn" class="btn primary grow" type="button" disabled>● 녹음 시작</button>
-          </div>
-          <div id="audioPlayBox" hidden>
-            <audio id="audioPlayback" controls playsinline></audio>
-            <div class="row">
-              <button id="audioSaveBtn" class="btn primary small grow" type="button">기기에 저장</button>
-              <button id="audioShareBtn" class="btn small" type="button" hidden>공유</button>
-              <button id="audioDelBtn" class="btn small ghost" type="button">지우기</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 동영상 촬영 패널 -->
-        <div id="videoPanel" class="rec-panel" hidden>
-          <div class="rec-head"><span id="vidState" class="pill">대기</span><span id="vidTime" class="rec-time">00:00</span><button id="vidCloseBtn" class="rec-x" type="button" aria-label="동영상 촬영 닫기">✕</button></div>
-          <div id="vidPreviewBox" class="vid-box" hidden><video id="vidPreview" playsinline muted autoplay></video></div>
-          <p id="vidError" class="error" hidden></p>
-          <div class="row" id="vidCamRow" style="margin-top:8px">
-            <button id="vidCamBtn" class="btn primary grow" type="button">카메라 켜기</button>
-          </div>
-          <div class="row" id="vidRecRow" style="margin-top:8px" hidden>
-            <button id="vidRecBtn" class="btn primary grow" type="button">● 녹화 시작</button>
-            <button id="vidCamOffBtn" class="btn ghost small" type="button">카메라 끄기</button>
-          </div>
-          <div id="vidPlaybackBox" hidden>
-            <video id="vidPlayback" controls playsinline></video>
-            <div class="row">
-              <button id="vidDownloadBtn" class="btn primary small grow" type="button">기기에 저장</button>
-              <button id="vidShareBtn" class="btn small" type="button" hidden>공유</button>
-              <button id="vidDelBtn" class="btn small ghost" type="button">지우기</button>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -391,12 +449,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 
     <!-- ══════════ TAB 2 · 리포트 ══════════ -->
     <section id="tab-report" class="tab" data-tab="report" hidden>
-      <div class="card log-card" style="margin-top:4px">
+      <div class="card log-card" style="margin-top:6px">
         <div class="log-now">
           <span id="logPattern" class="pill accent">1-2-3-4</span>
           <span id="logSetup" class="muted small">메트로놈 70 BPM · 4/4</span>
         </div>
-        <button id="logNowBtn" class="btn primary big" type="button" style="margin-top:8px">오늘 연습 기록 남기기</button>
+        <button id="logNowBtn" class="btn primary big" type="button" style="margin-top:10px">오늘 연습 기록 남기기</button>
       </div>
       <div id="latestReport"></div>
       <div class="sec-title"><span>최근 7일 기록</span></div>
@@ -415,7 +473,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 
   <nav class="bottom-nav" id="bottomNav" aria-label="주요 화면">
     <button type="button" data-tab="chromatic" class="active">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="6.5" r="2.2" fill="var(--accent2)"/><circle cx="15" cy="12" r="2.2" fill="var(--accent2)"/><circle cx="11" cy="17.5" r="2.2" fill="var(--accent2)"/></svg>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="6.5" r="2.2" fill="currentColor"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><circle cx="11" cy="17.5" r="2.2" fill="currentColor"/></svg>
       <span>크로메틱</span>
     </button>
     <button type="button" data-tab="report">
@@ -463,15 +521,96 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
   </div>
 </div>
 
+<!-- ══════════ 전체 화면 · 동영상 촬영 스튜디오 ══════════ -->
+<div id="videoStudio" class="fs-studio fs-video" hidden role="dialog" aria-modal="true" aria-label="동영상 촬영">
+  <video id="vidPreview" class="fs-cam" playsinline muted autoplay></video>
+
+  <div class="fs-top">
+    <button id="vidFsClose" class="fs-round" type="button" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div id="vidTimerPill" class="fs-timer"><span class="rec-dot" aria-hidden="true"></span><span id="vidTime">00:00</span></div>
+    <button id="vidFlipBtn" class="fs-round" type="button" aria-label="카메라 전환"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 9a8 8 0 0 1 13.7-3.3L20 8M20 4v4h-4M20 15a8 8 0 0 1-13.7 3.3L4 16M4 20v-4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+
+  <div id="vidMsg" class="fs-msg" hidden>
+    <div class="fs-msg-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 3l18 18M10.5 6.5H13a2.5 2.5 0 0 1 2.5 2.5v1.4l5.5-3v8.2M15.5 17.5H5.5A2.5 2.5 0 0 1 3 15V9c0-.9.5-1.7 1.2-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p id="vidError"></p>
+    <button id="vidRetryBtn" class="fs-pill-btn" type="button">다시 시도</button>
+  </div>
+
+  <div id="vidStageLive" class="fs-bottom">
+    <div id="vidLiveHint" class="fs-hint">카메라 여는 중…</div>
+    <button id="vidRecBtn" class="shutter" type="button" aria-label="녹화 시작" aria-pressed="false" disabled><span class="shutter-core"></span></button>
+  </div>
+
+  <div id="vidStagePlay" class="fs-play" hidden>
+    <video id="vidPlayback" class="fs-play-video" controls playsinline></video>
+    <div class="fs-play-foot">
+      <div id="vidMeta" class="fs-play-meta"></div>
+      <div class="fs-acts">
+        <button id="vidRetakeBtn" class="fs-act" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다시 찍기</span></button>
+        <button id="vidDownloadBtn" class="fs-act main" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11M7.5 11.5 12 16l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>기기에 저장</span></button>
+        <button id="vidShareBtn" class="fs-act" type="button" hidden><svg viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7.6-4.2M8.2 13.2l7.6 4.2" stroke="currentColor" stroke-width="1.8"/></svg><span>공유</span></button>
+        <button id="vidFsClose2" class="fs-act" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>닫기</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 전체 화면 · 음성 녹음 스튜디오 ══════════ -->
+<div id="audioStudio" class="fs-studio fs-audio" hidden role="dialog" aria-modal="true" aria-label="음성 녹음">
+  <div class="fs-top">
+    <button id="audioFsClose" class="fs-round light" type="button" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="fs-title">음성 녹음</div>
+    <span class="fs-sp" aria-hidden="true"></span>
+  </div>
+
+  <div class="au-body">
+    <div id="audioState" class="au-state">마이크 여는 중…</div>
+    <div id="audioTime" class="au-time">00:00</div>
+    <div id="audioWave" class="au-wave" aria-hidden="true"></div>
+    <div id="audioErrorBox" class="au-err" hidden>
+      <p id="audioError"></p>
+      <button id="audioRetryBtn" class="fs-pill-btn light" type="button">다시 시도</button>
+    </div>
+  </div>
+
+  <div id="audioStageLive" class="au-bottom">
+    <div id="audioHint" class="au-hint"></div>
+    <button id="audioRecBtn" class="shutter light" type="button" aria-label="녹음 시작" aria-pressed="false" disabled><span class="shutter-core"></span></button>
+  </div>
+
+  <div id="audioStagePlay" class="au-play" hidden>
+    <div class="au-prog">
+      <span id="audioCur" class="au-t">0:00</span>
+      <input id="audioSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+      <span id="audioDur" class="au-t">0:00</span>
+    </div>
+    <div class="au-play-main">
+      <button id="audioPlayBtn" class="au-play-btn" type="button" aria-label="재생"></button>
+      <div id="audioMeta" class="au-meta"></div>
+    </div>
+    <div class="au-acts">
+      <button id="audioRetakeBtn" class="au-act" type="button"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>다시 녹음</span></button>
+      <button id="audioSaveBtn" class="au-act main" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11M7.5 11.5 12 16l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>기기에 저장</span></button>
+      <button id="audioShareBtn" class="au-act" type="button" hidden><svg viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7.6-4.2M8.2 13.2l7.6 4.2" stroke="currentColor" stroke-width="1.8"/></svg><span>공유</span></button>
+      <button id="audioFsClose2" class="au-act" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>닫기</span></button>
+    </div>
+  </div>
+
+  <audio id="audioPlayback" playsinline preload="metadata" hidden></audio>
+</div>
+
 <script id="gc-core">
 /* =====================================================================
-   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.2.0)
+   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.3.0)
    (크로메틱 패턴/영상 데이터 · 드럼 패턴 · 파일 이름 · 리포트 문구)
    자동 테스트에서 이 블록만 따로 실행합니다.
    ===================================================================== */
-var GC_VERSION = '1.2.0';
+var GC_VERSION = '1.3.0';
 var WEEKDAYS = ['일','월','화','수','목','금','토'];
 var TIME_SIGS = ['4/4','3/4','6/8'];
+var AUDIO_MAX_SEC = 180;   /* 음성 녹음 자동 정지 3분 */
+var VIDEO_MAX_SEC = 300;   /* 동영상 촬영 자동 정지 5분 */
 
 /* 크로메틱 동영상 강의 — 2027-01-01 YouTube oEmbed 200 OK(존재+임베드 허용) 확인분만 넣었습니다. */
 var CHROMATIC_VIDEOS = [
@@ -484,80 +623,40 @@ var CHROMATIC_VIDEOS = [
 ];
 
 /* 패턴별 크로메틱 연습법 — 셀: {s: 줄(0=1번줄 … 5=6번줄), f: 프렛(1~4), n: 손가락(1~4)}
-   steps 는 한 줄에 들어가는 짧은 지시문(v1.2.0 — 스크롤을 줄이기 위해 한 줄씩). */
+   v1.3.0: 긴 설명 대신 짧은 배지(pills 3개: 속도 · 피킹 · 핵심)와 한 줄 팁(tip)만 둡니다. */
 var CHROMATIC_PATTERNS = [
   { id:'p1234', name:'1-2-3-4', sub:'기본 크로메틱', order:'1 → 2 → 3 → 4',
     cells:[{s:5,f:1,n:1},{s:5,f:2,n:2},{s:5,f:3,n:3},{s:5,f:4,n:4}],
-    steps:[
-      '6번줄 1~4프렛을 1·2·3·4번 손가락으로',
-      '손가락 붙인 채 5번줄→1번줄 올라가기',
-      '내려올 땐 4·3·2·1번 손가락 순서로',
-      '다운·업 피킹, 60 BPM 8분 음표로 4마디'
-    ],
-    tip:'손가락은 줄 위 1cm 안에 — 손가락이 날아가면 속도가 안 나와요.' },
-  { id:'p1243', name:'1-2-4-3', sub:'4번 손가락 먼저 당겨 쓰기', order:'1 → 2 → 4 → 3',
+    pills:['60 BPM', '다운·업', '손가락 붙여'],
+    tip:'손가락은 줄 위 1cm 안에' },
+  { id:'p1243', name:'1-2-4-3', sub:'4번 먼저 당겨 쓰기', order:'1 → 2 → 4 → 3',
     cells:[{s:5,f:1,n:1},{s:5,f:2,n:2},{s:5,f:4,n:4},{s:5,f:3,n:3}],
-    steps:[
-      '1번→2번→4번→3번 손가락 순서로 짚어요',
-      '3·4번이 바뀌어도 손가락은 프렛 위에',
-      '6번줄→1번줄 올라갔다 같은 순서로 내려와요',
-      '60 BPM에서 4마디씩 멈추지 않고 반복'
-    ],
-    tip:'4번 손가락이 3번 손가락을 건너뛰는 느낌을 기억해요.' },
+    pills:['60 BPM', '다운·업', '4번 먼저 당겨'],
+    tip:'4번이 3번을 건너뛰는 느낌' },
   { id:'p1324', name:'1-3-2-4', sub:'건너뛰기 기본', order:'1 → 3 → 2 → 4',
     cells:[{s:5,f:1,n:1},{s:5,f:3,n:3},{s:5,f:2,n:2},{s:5,f:4,n:4}],
-    steps:[
-      '1번(1프렛)→3번→2번→4번 순서예요',
-      '3번은 떼지 않아요, 2번을 짚을 때도',
-      '모든 줄에서 같은 순서로 올라갔다 내려와요',
-      '익숙해지면 BPM을 5씩 올려요'
-    ],
-    tip:'손가락 사이가 벌어져도 손목은 움직이지 않는 게 포인트.' },
+    pills:['60 BPM', '다운·업', '3번은 떼지 않기'],
+    tip:'손목 고정, 손가락만 움직여요' },
   { id:'p1342', name:'1-3-4-2', sub:'3·4번 묶어 치기', order:'1 → 3 → 4 → 2',
     cells:[{s:5,f:1,n:1},{s:5,f:3,n:3},{s:5,f:4,n:4},{s:5,f:2,n:2}],
-    steps:[
-      '1번→3번→4번→2번 손가락 순서예요',
-      '3·4번은 붙여서 연달아 친 뒤 2번으로',
-      '한 줄이 끝나면 다음 줄 1번으로 천천히',
-      '메트로놈에 맞춰 8분 음표로 왕복해요'
-    ],
-    tip:'2번 손가락이 마지막에 오는 게 어색해요. 천천히 정확하게 먼저!' },
+    pills:['60 BPM', '다운·업', '3·4번 붙여서'],
+    tip:'마지막 2번이 어색해요, 천천히' },
   { id:'p1423', name:'1-4-2-3', sub:'가장 넓게 벌리기', order:'1 → 4 → 2 → 3',
     cells:[{s:5,f:1,n:1},{s:5,f:4,n:4},{s:5,f:2,n:2},{s:5,f:3,n:3}],
-    steps:[
-      '1번→4번→2번→3번, 가장 넓게 벌려요',
-      '1번 다음 바로 4번까지, 손끝으로 짚어요',
-      '손이 아프면 가는 3번줄에서 먼저 연습',
-      '4마디씩 끊어 천천히 정확하게 반복'
-    ],
-    tip:'손이 아프면 쉬어 가세요. 정확한 자세가 속도보다 먼저예요.' },
+    pills:['60 BPM', '다운·업', '넓게 벌리기'],
+    tip:'아프면 쉬어 가요, 정확도 먼저' },
   { id:'p1432', name:'1-4-3-2', sub:'4번부터 되돌아오기', order:'1 → 4 → 3 → 2',
     cells:[{s:5,f:1,n:1},{s:5,f:4,n:4},{s:5,f:3,n:3},{s:5,f:2,n:2}],
-    steps:[
-      '1번→4번→3번→2번 순서예요',
-      '4번에서 3·2번으로 내려올 때 떼지 않아요',
-      '올라갈 땐 같은 순서, 내려올 땐 반대로',
-      '60 BPM에서 손이 안 엉킬 때까지 반복'
-    ],
-    tip:'내려오는 순서가 1-2-3-4가 아니에요! 순서를 소리 내어 세어 보세요.' },
+    pills:['60 BPM', '다운·업', '4→2로 내려와'],
+    tip:'내려올 땐 1-2-3-4 순서가 아니에요' },
   { id:'p4321', name:'4-3-2-1', sub:'역방향 크로메틱', order:'4 → 3 → 2 → 1',
     cells:[{s:5,f:4,n:4},{s:5,f:3,n:3},{s:5,f:2,n:2},{s:5,f:1,n:1}],
-    steps:[
-      '1번줄 4프렛에서 4번 손가락으로 시작',
-      '4→3→2→1번 순서로 내려와요',
-      '6번줄까지 같은 순서로 내려가요',
-      '약한 4번 손가락 힘으로 짚어요'
-    ],
-    tip:'4번 손가락이 약해요. 6번줄에서 시작하면 더 어려워요 — 1번줄부터!' },
-  { id:'pspider', name:'줄 넘나들기', sub:'스파이더 (한 손가락씩 다른 줄로)', order:'6-1 → 5-2 → 4-3 → 3-4',
+    pills:['60 BPM', '다운·업', '4번부터 시작'],
+    tip:'약한 4번 손가락, 1번줄부터' },
+  { id:'pspider', name:'줄 넘나들기', sub:'스파이더 · 한 손가락씩', order:'6-1 → 5-2 → 4-3 → 3-4',
     cells:[{s:5,f:1,n:1},{s:4,f:2,n:2},{s:3,f:3,n:3},{s:2,f:4,n:4}],
-    steps:[
-      '6번줄 1프렛은 1번, 5번줄 2프렛은 2번',
-      '4번줄 3프렛 3번, 3번줄 4프렛 4번',
-      '한 손가락씩 다른 줄을 짚으면 스파이더',
-      '2·1번줄도 이어서 천천히 4마디씩'
-    ],
-    tip:'손가락을 미리 줄 위에 올려 두고(준비 동작) 순서대로 누르면 훨씬 깔끔해요.' }
+    pills:['60 BPM', '다운·업', '줄 넘나들기'],
+    tip:'손가락을 줄 위에 미리 올려 두기' }
 ];
 
 /* 드럼 반주 — Web Audio 합성(샘플·저작물 없음). 4/4 한 마디 = 16칸(16분 음표) */
@@ -578,6 +677,9 @@ function findVideoById(id) {
 }
 function youtubeEmbedUrl(id, autoplay) {
   return 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1' + (autoplay ? '&autoplay=1' : '');
+}
+function youtubeThumbUrl(id) {
+  return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
 }
 
 /* 날짜 키(로컬) YYYY-MM-DD */
@@ -683,8 +785,8 @@ function countUrls(text) {
 </script>
 <script id="gc-app">
 /* =====================================================================
-   gc-app — 화면·오디오·저장 (v1.2.0 · 이 기기 안에서만 동작)
-   크로메틱 올인원 스튜디오(메트로놈/드럼 + 동영상 촬영 + 음성 녹음 + 패턴 + 영상 강의) · 리포트
+   gc-app — 화면·오디오·저장 (v1.3.0 · 이 기기 안에서만 동작)
+   크로메틱(스튜디오 → 패턴 → 영상 강의) · 전체 화면 촬영·녹음 스튜디오 · 리포트
    ===================================================================== */
 (function () {
   'use strict';
@@ -692,6 +794,16 @@ function countUrls(text) {
   var LS_KEY = 'guitarCoach.v3';
   var $ = function (id) { return document.getElementById(id); };
   var TABS = ['chromatic', 'report'];
+  var WAVE_BARS = 44;
+
+  var ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
+  var ICON_PILL = [
+    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="7.5" stroke="currentColor" stroke-width="2"/><path d="M12 13l3.2-3.2M9.5 3h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4v15M8 19l-3-3M8 19l3-3M16 20V5M16 5l-3 3M16 5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>'
+  ];
+  var ICON_TIP = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function defaultState() {
     return {
@@ -795,6 +907,12 @@ function countUrls(text) {
     });
   }
   function todayKey() { return localDateKey(new Date()); }
+  function stopTracks(stream) {
+    try { if (stream) stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+  }
+  function syncFsClass() {
+    document.body.classList.toggle('fs-open', !!(vid.open || arec.open));
+  }
 
   var toastT = null;
   function toast(msg) {
@@ -844,6 +962,8 @@ function countUrls(text) {
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (!$('videoStudio').hidden) { closeVideoStudio(); return; }
+    if (!$('audioStudio').hidden) { closeAudioStudio(); return; }
     if (!$('playerSheet').hidden) { closeLesson(); return; }
     if (!$('privacyModal').hidden) { closePrivacy(); return; }
     if (!$('modal').hidden && !modalLock) closeModal();
@@ -1062,14 +1182,25 @@ function countUrls(text) {
     var isDrum = settings.metroSound === 'drum';
     $('metroBtn').textContent = metro.running ? (isDrum ? '드럼 정지' : '메트로놈 정지') : (isDrum ? '드럼 시작' : '메트로놈 시작');
     $('metroBtn').classList.toggle('primary', !metro.running);
+    $('metroBtn').classList.toggle('ghost', metro.running);
     var hint = '';
     if (metro.running) {
-      hint = isDrum ? '드럼 소리에 맞춰 연주해 보세요. 소리는 기기에서 합성해요.'
-        : (settings.timeSig === '6/8' ? '6/8은 8분 음표 6번, 1·4번에 강세.' : '1번 박에 강세. 발로 박자를 세며 쳐 보세요.');
+      hint = isDrum ? '드럼에 맞춰 연주해 보세요'
+        : (settings.timeSig === '6/8' ? '1·4번 박에 강세' : '1번 박에 강세');
     } else if (isDrum) {
-      hint = (DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.basic).desc + ' · 4/4 기준';
+      hint = (DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.basic).desc;
     }
     $('metroHint').textContent = hint;
+  }
+
+  var BPM_RING_C = 2 * Math.PI * 52;
+  function updateBpmDial(v) {
+    var ring = $('bpmRing');
+    if (!ring) return;
+    var frac = (v - 40) / 160;
+    if (frac < 0) frac = 0; if (frac > 1) frac = 1;
+    ring.style.strokeDasharray = BPM_RING_C.toFixed(1);
+    ring.style.strokeDashoffset = (BPM_RING_C * (1 - frac)).toFixed(1);
   }
 
   function renderMetroVisual() {
@@ -1101,6 +1232,7 @@ function countUrls(text) {
     var isDrum = settings.metroSound === 'drum';
     $('bpmValue').textContent = settings.bpm;
     $('bpmSlider').value = settings.bpm;
+    updateBpmDial(settings.bpm);
     var sndBtns = $('metroSoundSeg').querySelectorAll('button');
     for (var i = 0; i < sndBtns.length; i++) {
       var son = sndBtns[i].getAttribute('data-snd') === settings.metroSound;
@@ -1137,6 +1269,7 @@ function countUrls(text) {
     $('bpmSlider').value = v;
     $('bpmMinus').disabled = v <= 40;
     $('bpmPlus').disabled = v >= 200;
+    updateBpmDial(v);
     renderLogCard();
   }
   $('bpmMinus').addEventListener('click', function () { setBpm(settings.bpm - 1); if (metro.running) restartMetronome(); });
@@ -1195,29 +1328,38 @@ function countUrls(text) {
     }
     $('patternChips').innerHTML = html;
   }
-  /* 4프렛 × 6줄 지판 위에 손가락 번호를 그린 패턴 그림 (v1.2.0 — 높이를 줄인 콤팩트 지판) */
+  /* 큰 지판 그림 (7.5KB SVG, 외부 이미지 없음) — 4프렛 × 6줄, 손가락 번호 원 4개 + 순서 배지 */
   function patternSvg(p) {
-    var W = 360, H = 134, left = 44, top = 22, gap = 19, fw = (W - left - 14) / 4;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="pat-svg" role="img" aria-label="' + esc(p.name) + ' 패턴 지판 그림">';
-    var f;
-    for (f = 1; f <= 4; f++) {
-      var x = left + (f - 1) * fw;
-      s += '<line x1="' + x + '" y1="' + (top - 8) + '" x2="' + x + '" y2="' + (top + 5 * gap + 8) + '" stroke="#4a3829" stroke-width="1"/>';
-      s += '<text x="' + (left + (f - 0.5) * fw) + '" y="' + (top - 11) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a3907a">' + f + '프렛</text>';
+    var W = 360, H = 200, left = 56, right = 342, top = 56, gap = 23;
+    var fw = (right - left) / 4, bottom = top + 5 * gap;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="pat-svg" role="img" aria-label="' + esc(p.name) + ' 프렛 지판 그림">';
+    s += '<defs><linearGradient id="fbWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFBF6"/><stop offset="1" stop-color="#F4EDDF"/></linearGradient></defs>';
+    s += '<rect x="2" y="4" width="356" height="192" rx="18" fill="url(#fbWood)" stroke="#E7DFCE"/>';
+    var inlayY = top + 2.5 * gap;
+    for (var fi = 0; fi < 4; fi++) s += '<circle cx="' + (left + (fi + 0.5) * fw).toFixed(1) + '" cy="' + inlayY + '" r="3.4" fill="#E4D8C2"/>';
+    for (var f = 1; f <= 4; f++) {
+      s += '<text x="' + (left + (f - 0.5) * fw).toFixed(1) + '" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#8A8F8B">' + f + '</text>';
     }
-    s += '<line x1="' + (left + 4 * fw) + '" y1="' + (top - 8) + '" x2="' + (left + 4 * fw) + '" y2="' + (top + 5 * gap + 8) + '" stroke="#4a3829" stroke-width="1"/>';
-    var strNames = ['1번줄', '2번줄', '3번줄', '4번줄', '5번줄', '6번줄'];
+    s += '<rect x="' + (left - 5) + '" y="' + (top - 11) + '" width="5" height="' + (5 * gap + 22) + '" rx="2" fill="#C7B48F"/>';
+    for (var k = 1; k <= 4; k++) {
+      var x = left + k * fw;
+      s += '<line x1="' + x.toFixed(1) + '" y1="' + (top - 11) + '" x2="' + x.toFixed(1) + '" y2="' + (bottom + 11) + '" stroke="#D8CCB4" stroke-width="2" stroke-linecap="round"/>';
+    }
+    var names = ['1', '2', '3', '4', '5', '6'];
     for (var st = 0; st < 6; st++) {
       var y = top + st * gap;
-      s += '<line x1="' + left + '" y1="' + y + '" x2="' + (left + 4 * fw) + '" y2="' + y + '" stroke="#6b5745" stroke-width="' + (1.8 - st * 0.14).toFixed(1) + '"/>';
-      s += '<text x="' + (left - 6) + '" y="' + (y + 3.5) + '" text-anchor="end" font-size="10" fill="#a3907a">' + strNames[st] + '</text>';
+      s += '<line x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="#9A917F" stroke-width="' + (1.2 + st * 0.36).toFixed(2) + '" stroke-linecap="round"/>';
+      s += '<text x="' + (left - 13) + '" y="' + (y + 3.8) + '" text-anchor="end" font-size="11" font-weight="700" fill="#8A8F8B">' + names[st] + '줄</text>';
     }
     for (var i = 0; i < p.cells.length; i++) {
       var c = p.cells[i];
       var cx = left + (c.f - 0.5) * fw, cy = top + c.s * gap;
-      s += '<circle cx="' + cx + '" cy="' + cy + '" r="9.5" fill="' + (i === 0 ? '#f2a33c' : '#2b2118') + '" stroke="' + (i === 0 ? '#ffcf7a' : '#8a6a48') + '" stroke-width="1.5"/>';
-      s += '<text x="' + cx + '" y="' + (cy + 3.6) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + (i === 0 ? '#221405' : '#f5ecdc') + '">' + c.n + '</text>';
-      s += '<text x="' + (cx + 13) + '" y="' + (cy - 8) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#ffc36b">' + (i + 1) + '</text>';
+      var first = i === 0;
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy + '" r="10.5" fill="' + (first ? '#2F6B57' : '#FFFFFF') + '" stroke="#2F6B57" stroke-width="2"/>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (cy + 4.3) + '" text-anchor="middle" font-size="13" font-weight="800" fill="' + (first ? '#FFFFFF' : '#2F6B57') + '">' + c.n + '</text>';
+      var bx = cx + 12, by = cy - 11;
+      s += '<circle cx="' + bx.toFixed(1) + '" cy="' + by + '" r="8" fill="#1F2421"/>';
+      s += '<text x="' + bx.toFixed(1) + '" y="' + (by + 3.2) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">' + (i + 1) + '</text>';
     }
     s += '</svg>';
     return s;
@@ -1228,10 +1370,12 @@ function countUrls(text) {
     html += '<div class="pat-head"><div class="left"><span class="pat-name">' + esc(p.name) + '</span><span class="pat-sub">' + esc(p.sub) + '</span></div>';
     html += '<span class="pat-order">' + esc(p.order) + '</span></div>';
     html += patternSvg(p);
-    html += '<ol class="pat-steps">';
-    for (var i = 0; i < p.steps.length; i++) html += '<li>' + esc(p.steps[i]) + '</li>';
-    html += '</ol>';
-    html += '<p class="pat-tip">' + esc(p.tip) + '</p>';
+    html += '<div class="pat-pills">';
+    for (var i = 0; i < p.pills.length; i++) {
+      html += '<span class="ppill">' + ICON_PILL[i % ICON_PILL.length] + esc(p.pills[i]) + '</span>';
+    }
+    html += '</div>';
+    html += '<p class="pat-tip">' + ICON_TIP + '<span>' + esc(p.tip) + '</span></p>';
     $('patternCard').innerHTML = html;
     renderLogCard();
   }
@@ -1251,11 +1395,15 @@ function countUrls(text) {
     var html = '';
     for (var i = 0; i < CHROMATIC_VIDEOS.length; i++) {
       var v = CHROMATIC_VIDEOS[i];
-      html += '<button type="button" class="vid-card' + (v.id === settings.videoId ? ' playing' : '') + '" data-vid="' + esc(v.id) + '" aria-label="' + esc(v.title) + ' 재생">'
-        + '<span class="vid-top"><span class="vid-play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M3 1.8v8.4L10.4 6 3 1.8Z" fill="currentColor"/></svg></span>'
-        + '<span class="vid-title">' + esc(v.title) + '</span></span>'
-        + '<span class="vid-meta">' + esc(v.channel) + (v.len ? ' · ' + esc(v.len) : '') + '</span>'
-        + '</button>';
+      html += '<button type="button" class="vid-card' + (v.id === settings.videoId ? ' playing' : '') + '" data-vid="' + esc(v.id) + '" aria-label="' + esc(v.title) + ' 재생">';
+      html += '<span class="vid-thumb">'
+        + '<img src="' + youtubeThumbUrl(v.id) + '" alt="" loading="lazy" decoding="async" onerror="this.classList.add(\'err\')">'
+        + '<span class="vid-fb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18V5l10-2v13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2.4" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></span>'
+        + '<span class="vid-play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.5v9L10.5 6l-8-4.5Z" fill="currentColor"/></svg></span>'
+        + (v.len ? '<span class="vid-len">' + esc(v.len) + '</span>' : '')
+        + '</span>';
+      html += '<span class="vid-title">' + esc(v.title) + '</span>';
+      html += '</button>';
     }
     $('lessonList').innerHTML = html;
   }
@@ -1290,7 +1438,7 @@ function countUrls(text) {
   $('playerSheet').addEventListener('click', function (e) { if (e.target === $('playerSheet')) closeLesson(); });
 
   /* ═══════════════ 녹음 보관함 (이번 실행 동안만 메모리에 보관) ═══════════════ */
-  var recs = [];        /* {id, kind:'audio'|'video', blob, url, mime, ts, dur, name, size} */
+  var recs = [];        /* {id, kind:'audio'|'video', blob, url, mime, ts, dur, name, size, peaks} */
   var recSeq = 0;
   var curAudioId = null, curVideoId = null;
   var recListOpen = null;
@@ -1324,10 +1472,6 @@ function countUrls(text) {
     if (recListOpen === id) recListOpen = null;
     if (curAudioId === id) curAudioId = null;
     if (curVideoId === id) curVideoId = null;
-    syncAudioPlayback();
-    syncVideoPlayback();
-    updateAudioUI();
-    updateVidUI();
     renderRecList();
   }
   function downloadRec(id) {
@@ -1392,16 +1536,17 @@ function countUrls(text) {
       renderRecList();
     } else if (act === 'save') downloadRec(id);
     else if (act === 'del') {
-      var it = findRec(id);
-      if (it && it.kind === 'audio' && curAudioId === id) $('audioTime').textContent = '00:00';
       removeRecording(id);
       toast('녹음을 지웠어요.');
     }
   });
 
-  /* ═══════════════ 음성 녹음 (기기 메모리에서만) ═══════════════ */
-  var arec = { open: false, mic: false, stream: null, src: null, analyser: null, buf: null, lvlT: null, rec: null, chunks: [], startedAt: 0, tick: null, dur: 0 };
+  /* ═══════════════ 전체 화면 · 음성 녹음 스튜디오 ═══════════════ */
+  var arec = { open: false, mic: false, stream: null, src: null, analyser: null, fbuf: null, tbuf: null, raf: null,
+    rec: null, chunks: [], startedAt: 0, tick: null, dur: 0, level: 0, peaks: [], peakTick: 0, bars: [], heights: [], showPlay: false };
 
+  function isAudioRecording() { return !!(arec.rec && arec.rec.state === 'recording'); }
+  function setAudioState(text) { $('audioState').textContent = text; }
   function pickAudioMime() {
     if (!window.MediaRecorder) return null;
     var list = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
@@ -1417,182 +1562,322 @@ function countUrls(text) {
     if (n === 'NotReadableError') return '다른 앱이 마이크를 쓰고 있어요. 그 앱을 닫고 다시 시도해 주세요.';
     return '마이크를 열지 못했어요. (' + (n || 'error') + ')';
   }
-  function setAudioState(text, accent) {
-    $('audioState').textContent = text;
-    $('audioState').classList.toggle('accent', !!accent);
+  function initWaveBars() {
+    var el = $('audioWave');
+    var html = '';
+    arec.bars = []; arec.heights = [];
+    for (var i = 0; i < WAVE_BARS; i++) {
+      html += '<i></i>';
+      arec.heights.push(0.08);
+    }
+    el.innerHTML = html;
+    arec.bars = Array.prototype.slice.call(el.querySelectorAll('i'));
+  }
+  function resetAudioWave() {
+    for (var j = 0; j < arec.bars.length; j++) {
+      arec.heights[j] = 0.08;
+      arec.bars[j].style.transform = 'scaleY(0.08)';
+    }
+  }
+  function paintAudioWave(recording, playBars) {
+    var bars = arec.bars;
+    if (!bars || !bars.length) return;
+    for (var j = 0; j < bars.length; j++) {
+      var h;
+      if (playBars) { h = playBars[j] || 0.08; arec.heights[j] = h; }
+      else {
+        var v = 0;
+        if (arec.fbuf && arec.fbuf.length) {
+          var bin = Math.floor(Math.pow(j / (bars.length - 1), 1.5) * (arec.fbuf.length * 0.65));
+          v = arec.fbuf[Math.min(arec.fbuf.length - 1, bin)] / 255;
+        }
+        var base = recording ? 0.1 : 0.06;
+        var amp = recording ? 0.9 : 0.26;
+        var lvlPart = recording ? Math.min(0.4, Math.sqrt(arec.level) * 1.1) : Math.min(0.12, Math.sqrt(arec.level) * 0.5);
+        var target = base + v * amp + lvlPart;
+        if (target > 1) target = 1;
+        h = arec.heights[j] + (target - arec.heights[j]) * 0.4;
+        arec.heights[j] = h;
+      }
+      bars[j].style.transform = 'scaleY(' + Math.max(0.06, h).toFixed(3) + ')';
+    }
+  }
+  function peaksToBars(peaks) {
+    var out = [];
+    for (var j = 0; j < WAVE_BARS; j++) out.push(0.08);
+    if (!peaks || !peaks.length) return out;
+    var max = 0.0001;
+    for (var i = 0; i < peaks.length; i++) if (peaks[i] > max) max = peaks[i];
+    for (j = 0; j < WAVE_BARS; j++) {
+      var a = Math.floor(j * peaks.length / WAVE_BARS), b = Math.max(a + 1, Math.floor((j + 1) * peaks.length / WAVE_BARS));
+      var s = 0, n = 0;
+      for (var k = a; k < b && k < peaks.length; k++) { s += peaks[k]; n++; }
+      var val = n ? (s / n) / max : 0;
+      out[j] = 0.1 + Math.min(1, Math.pow(val, 0.4)) * 0.9;
+    }
+    return out;
+  }
+  function audioWaveLoop() {
+    if (!arec.open) { arec.raf = null; return; }
+    var lvl = 0;
+    if (arec.analyser && arec.tbuf && arec.fbuf) {
+      try {
+        arec.analyser.getFloatTimeDomainData(arec.tbuf);
+        var sum = 0;
+        for (var i = 0; i < arec.tbuf.length; i++) sum += arec.tbuf[i] * arec.tbuf[i];
+        lvl = Math.sqrt(sum / arec.tbuf.length);
+        arec.analyser.getByteFrequencyData(arec.fbuf);
+      } catch (e) {}
+    }
+    arec.level = lvl;
+    if (!arec.showPlay) {
+      var rec = isAudioRecording();
+      paintAudioWave(rec, null);
+      if (rec) {
+        arec.peakTick++;
+        if (arec.peakTick % 3 === 0) { arec.peaks.push(lvl); if (arec.peaks.length > 4000) arec.peaks.shift(); }
+      }
+    }
+    arec.raf = requestAnimationFrame(audioWaveLoop);
+  }
+  function startAudioWaveLoop() {
+    if (arec.raf) cancelAnimationFrame(arec.raf);
+    arec.raf = requestAnimationFrame(audioWaveLoop);
   }
   function updateAudioUI() {
-    var recording = !!(arec.rec && arec.rec.state === 'recording');
-    var it = findRec(curAudioId);
-    $('audioRecBtn').textContent = recording ? '■ 녹음 중지' : (it ? '● 다시 녹음' : '● 녹음 시작');
-    $('audioRecBtn').classList.toggle('primary', !recording);
+    var recording = isAudioRecording();
+    $('audioStudio').classList.toggle('rec', recording);
+    $('audioRecBtn').classList.toggle('rec', recording);
+    $('audioRecBtn').setAttribute('aria-pressed', recording ? 'true' : 'false');
+    $('audioRecBtn').setAttribute('aria-label', recording ? '녹음 중지' : '녹음 시작');
     $('audioRecBtn').disabled = !recording && !arec.mic;
-    $('audioSaveBtn').disabled = !it;
-    $('audioDelBtn').disabled = !it;
-    $('audioShareBtn').hidden = !canShareFile(it);
-  }
-  function syncAudioPlayback() {
-    var it = findRec(curAudioId);
-    if (it) {
-      $('audioPlayback').src = it.url;
-      $('audioPlayBox').hidden = false;
-    } else {
-      try { $('audioPlayback').pause(); } catch (e) {}
-      $('audioPlayback').removeAttribute('src');
-      $('audioPlayBox').hidden = true;
+    $('audioHint').textContent = recording ? '버튼을 누르면 멈춰요' : (arec.mic ? '버튼을 누르면 녹음이 시작돼요' : '');
+    if (arec.showPlay && curAudioId) {
+      var it = findRec(curAudioId);
+      $('audioSaveBtn').disabled = !it;
+      $('audioShareBtn').hidden = !canShareFile(it);
     }
+  }
+  function audioFail(msg, stateText) {
+    $('audioError').textContent = msg;
+    $('audioErrorBox').hidden = false;
+    $('audioRetryBtn').hidden = false;
+    setAudioState(stateText || '마이크를 열 수 없어요');
     updateAudioUI();
-  }
-  function stopAudioLevel() {
-    if (arec.lvlT) cancelAnimationFrame(arec.lvlT);
-    arec.lvlT = null;
-    $('audioLevel').style.width = '0%';
-  }
-  function startAudioLevel() {
-    stopAudioLevel();
-    function step() {
-      if (!arec.open || !arec.analyser || !arec.buf) { arec.lvlT = null; return; }
-      arec.analyser.getFloatTimeDomainData(arec.buf);
-      var sum = 0;
-      for (var i = 0; i < arec.buf.length; i++) sum += arec.buf[i] * arec.buf[i];
-      var rms = Math.sqrt(sum / arec.buf.length);
-      var pct = Math.min(100, Math.round(Math.sqrt(rms) * 240));
-      $('audioLevel').style.width = pct + '%';
-      arec.lvlT = requestAnimationFrame(step);
-    }
-    arec.lvlT = requestAnimationFrame(step);
   }
   function stopAudioMic() {
     clearInterval(arec.tick); arec.tick = null;
-    stopAudioLevel();
-    if (arec.rec && arec.rec.state === 'recording') { try { arec.rec.stop(); } catch (e) {} }
+    if (arec.raf) { cancelAnimationFrame(arec.raf); arec.raf = null; }
     if (arec.src) { try { arec.src.disconnect(); } catch (e) {} }
-    if (arec.stream) { try { arec.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
-    arec.stream = null; arec.src = null; arec.analyser = null; arec.buf = null; arec.mic = false;
+    stopTracks(arec.stream);
+    arec.stream = null; arec.src = null; arec.analyser = null; arec.fbuf = null; arec.tbuf = null; arec.mic = false;
   }
   function startAudioMic() {
-    var errEl = $('audioError');
-    errEl.hidden = true;
+    $('audioErrorBox').hidden = true;
+    $('audioRetryBtn').hidden = true;
     if (arec.mic) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      errEl.textContent = '이 환경에서는 마이크를 열 수 없어요. https 주소이거나 설치한 앱에서 열어 주세요.';
-      errEl.hidden = false;
-      setAudioState('대기');
-      updateAudioUI();
+      audioFail('이 환경에서는 마이크를 열 수 없어요. https 주소이거나 설치한 앱에서 열어 주세요.');
       return;
     }
     setAudioState('마이크 여는 중…');
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
       .then(function (stream) {
-        if (!arec.open) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
+        if (!arec.open) { stopTracks(stream); return; }
         arec.stream = stream;
         arec.mic = true;
         var ctx = getAudio();
         if (ctx) {
           arec.src = ctx.createMediaStreamSource(stream);
           arec.analyser = ctx.createAnalyser();
-          arec.analyser.fftSize = 1024;
-          arec.analyser.smoothingTimeConstant = 0.5;
-          arec.buf = new Float32Array(arec.analyser.fftSize);
+          arec.analyser.fftSize = 512;
+          arec.analyser.smoothingTimeConstant = 0.6;
+          arec.fbuf = new Uint8Array(arec.analyser.frequencyBinCount);
+          arec.tbuf = new Float32Array(arec.analyser.fftSize);
           arec.src.connect(arec.analyser);
-          startAudioLevel();
         }
-        if (!(arec.rec && arec.rec.state === 'recording')) setAudioState('마이크 준비됨');
+        startAudioWaveLoop();
+        if (!isAudioRecording() && !arec.showPlay) setAudioState('마이크 준비됨');
         updateAudioUI();
       })
       .catch(function (err) {
         arec.mic = false;
-        setAudioState('대기');
-        errEl.textContent = audioErrText(err);
-        errEl.hidden = false;
-        updateAudioUI();
+        audioFail(audioErrText(err));
       });
   }
-  function openAudioPanel() {
-    closeVideoPanel();
-    if (arec.open) return;
-    arec.open = true;
-    $('audioPanel').hidden = false;
-    $('audioBtn').classList.add('active');
-    $('audioBtn').setAttribute('aria-expanded', 'true');
-    $('audioError').hidden = true;
-    var it = findRec(curAudioId);
-    if (it) { $('audioTime').textContent = formatClock(it.dur); setAudioState('녹음 완료 · ' + formatClock(it.dur)); }
-    else { $('audioTime').textContent = '00:00'; setAudioState('대기'); }
-    syncAudioPlayback();
-    startAudioMic();
+  function setAudioPlayIcon(playing) {
+    $('audioPlayBtn').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    $('audioPlayBtn').setAttribute('aria-label', playing ? '멈춤' : '재생');
   }
-  function closeAudioPanel() {
+  function showAudioPlayStage(it) {
+    if (!it) return;
+    arec.showPlay = true;
+    $('audioStageLive').hidden = true;
+    $('audioStagePlay').hidden = false;
+    $('audioStudio').classList.remove('rec');
+    $('audioRecBtn').classList.remove('rec');
+    setAudioState('녹음 완료');
+    $('audioTime').textContent = formatClock(it.dur);
+    $('audioMeta').textContent = it.name + ' · ' + formatSize(it.size);
+    var bars = peaksToBars(it.peaks);
+    paintAudioWave(false, bars);
+    var a = $('audioPlayback');
+    a.src = it.url;
+    try { a.load(); } catch (e) {}
+    $('audioCur').textContent = '0:00';
+    $('audioDur').textContent = formatClock(it.dur);
+    $('audioSeek').value = 0;
+    setAudioPlayIcon(false);
+    $('audioSaveBtn').disabled = false;
+    $('audioShareBtn').hidden = !canShareFile(it);
+  }
+  function showAudioLiveStage() {
+    arec.showPlay = false;
+    $('audioStagePlay').hidden = true;
+    $('audioStageLive').hidden = false;
+    try { $('audioPlayback').pause(); } catch (e) {}
+    $('audioPlayback').removeAttribute('src');
+    resetAudioWave();
+    $('audioTime').textContent = '00:00';
+    $('audioStudio').classList.remove('rec');
+    $('audioRecBtn').classList.remove('rec');
+  }
+  function openAudioStudio() {
+    if (arec.open) return;
+    closeVideoStudio();
+    arec.open = true;
+    $('audioStudio').hidden = false;
+    $('audioErrorBox').hidden = true;
+    $('audioRetryBtn').hidden = true;
+    syncFsClass();
+    var it = findRec(curAudioId);
+    if (it) showAudioPlayStage(it); else showAudioLiveStage();
+    if (!it) setAudioState('마이크 여는 중…');
+    updateAudioUI();
+    startAudioMic();
+    try { $('audioFsClose').focus(); } catch (e) {}
+  }
+  function closeAudioStudio() {
     if (!arec.open) return;
+    if (isAudioRecording()) { try { arec.rec.stop(); } catch (e) {} }
     stopAudioMic();
     arec.open = false;
-    $('audioPanel').hidden = true;
-    $('audioBtn').classList.remove('active');
-    $('audioBtn').setAttribute('aria-expanded', 'false');
+    arec.showPlay = false;
+    $('audioStudio').hidden = true;
+    $('audioStagePlay').hidden = true;
+    $('audioStageLive').hidden = false;
+    $('audioStudio').classList.remove('rec');
+    try { $('audioPlayback').pause(); } catch (e) {}
+    $('audioPlayback').removeAttribute('src');
+    syncFsClass();
   }
   function startAudioRec() {
     if (!arec.mic || !arec.stream) { toast('마이크를 먼저 열어 주세요.'); return; }
-    if (!window.MediaRecorder) { $('audioError').textContent = '이 기기에서는 녹음을 지원하지 않아요.'; $('audioError').hidden = false; return; }
+    if (!window.MediaRecorder) { audioFail('이 기기에서는 녹음을 지원하지 않아요.', '녹음을 지원하지 않아요'); return; }
     var mime = pickAudioMime();
     try {
       arec.rec = mime ? new MediaRecorder(arec.stream, { mimeType: mime }) : new MediaRecorder(arec.stream);
     } catch (e) {
-      try { arec.rec = new MediaRecorder(arec.stream); } catch (e2) { $('audioError').textContent = '녹음을 시작하지 못했어요.'; $('audioError').hidden = false; return; }
+      try { arec.rec = new MediaRecorder(arec.stream); } catch (e2) { audioFail('녹음을 시작하지 못했어요.', '녹음을 시작할 수 없어요'); return; }
     }
-    arec.chunks = [];
+    arec.chunks = []; arec.peaks = []; arec.peakTick = 0; arec.dur = 0;
     arec.rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) arec.chunks.push(ev.data); };
     arec.rec.onstop = finishAudioRec;
-    try { arec.rec.start(); } catch (e) { $('audioError').textContent = '녹음을 시작하지 못했어요.'; $('audioError').hidden = false; return; }
+    try { arec.rec.start(); } catch (e) { audioFail('녹음을 시작하지 못했어요.', '녹음을 시작할 수 없어요'); return; }
     arec.startedAt = performance.now();
-    arec.dur = 0;
-    setAudioState('녹음 중 00:00', true);
+    arec.showPlay = false;
+    $('audioStagePlay').hidden = true;
+    $('audioStageLive').hidden = false;
+    $('audioErrorBox').hidden = true;
+    $('audioTime').textContent = '00:00';
+    setAudioState('녹음 중');
+    updateAudioUI();
     clearInterval(arec.tick);
     arec.tick = setInterval(function () {
-      if (!arec.rec || arec.rec.state !== 'recording') return;
+      if (!isAudioRecording()) return;
       var s = (performance.now() - arec.startedAt) / 1000;
-      setAudioState('녹음 중 ' + formatClock(s), true);
+      arec.dur = s;
       $('audioTime').textContent = formatClock(s);
-      if (s > 180) { try { arec.rec.stop(); } catch (e) {} }
-    }, 200);
-    updateAudioUI();
+      if (s >= AUDIO_MAX_SEC) { try { arec.rec.stop(); } catch (e) {} }
+    }, 100);
   }
   function finishAudioRec() {
     clearInterval(arec.tick); arec.tick = null;
     arec.dur = Math.max(0, (performance.now() - arec.startedAt) / 1000);
+    $('audioStudio').classList.remove('rec');
+    $('audioRecBtn').classList.remove('rec');
     if (!arec.chunks || !arec.chunks.length) {
-      setAudioState(arec.mic ? '마이크 준비됨' : '대기');
+      if (arec.open) { setAudioState(arec.mic ? '마이크 준비됨' : '대기'); }
       updateAudioUI();
       return;
     }
     var type = (arec.rec && arec.rec.mimeType) || 'audio/webm';
     var blob = new Blob(arec.chunks, { type: type });
     arec.chunks = [];
-    addRecording('audio', blob, arec.dur);
-    $('audioTime').textContent = formatClock(arec.dur);
-    setAudioState('녹음 완료 · ' + formatClock(arec.dur));
-    syncAudioPlayback();
+    var peaks = arec.peaks.slice();
+    var item = addRecording('audio', blob, arec.dur);
+    item.peaks = peaks;
+    if (arec.open) {
+      showAudioPlayStage(item);
+      toast('음성 녹음을 보관함에 담았어요.');
+    }
     updateAudioUI();
-    if (arec.open) toast('음성 녹음을 보관함에 담았어요 · 리포트 탭에서 다시 들을 수 있어요.');
   }
-  $('audioBtn').addEventListener('click', function () { if (arec.open) closeAudioPanel(); else openAudioPanel(); });
-  $('audioCloseBtn').addEventListener('click', closeAudioPanel);
+  $('audioBtn').addEventListener('click', openAudioStudio);
+  $('audioFsClose').addEventListener('click', closeAudioStudio);
+  $('audioFsClose2').addEventListener('click', closeAudioStudio);
+  $('audioRetryBtn').addEventListener('click', function () { $('audioErrorBox').hidden = true; $('audioRetryBtn').hidden = true; startAudioMic(); });
   $('audioRecBtn').addEventListener('click', function () {
-    if (arec.rec && arec.rec.state === 'recording') { try { arec.rec.stop(); } catch (e) {} return; }
+    if (isAudioRecording()) { try { arec.rec.stop(); } catch (e) {} return; }
     startAudioRec();
+  });
+  $('audioRetakeBtn').addEventListener('click', function () {
+    showAudioLiveStage();
+    setAudioState(arec.mic ? '마이크 준비됨' : '마이크 여는 중…');
+    updateAudioUI();
+    if (arec.mic) startAudioRec(); else startAudioMic();
   });
   $('audioSaveBtn').addEventListener('click', function () { downloadRec(curAudioId); });
   $('audioShareBtn').addEventListener('click', function () { shareRec(curAudioId); });
-  $('audioDelBtn').addEventListener('click', function () {
-    if (!curAudioId) return;
-    removeRecording(curAudioId);
-    $('audioTime').textContent = '00:00';
-    setAudioState(arec.mic ? '마이크 준비됨' : '대기');
-    toast('녹음을 지웠어요.');
+  $('audioPlayBtn').addEventListener('click', function () {
+    var a = $('audioPlayback');
+    if (!a.src) return;
+    if (a.paused) {
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { toast('재생을 시작하지 못했어요.'); });
+    } else a.pause();
+  });
+  $('audioPlayback').addEventListener('play', function () { setAudioPlayIcon(true); });
+  $('audioPlayback').addEventListener('pause', function () { setAudioPlayIcon(false); });
+  $('audioPlayback').addEventListener('ended', function () {
+    setAudioPlayIcon(false);
+    $('audioSeek').value = 0;
+    $('audioCur').textContent = '0:00';
+  });
+  $('audioPlayback').addEventListener('loadedmetadata', function () {
+    var a = $('audioPlayback');
+    if (a.duration && isFinite(a.duration) && a.duration > 0) $('audioDur').textContent = formatClock(a.duration);
+  });
+  $('audioPlayback').addEventListener('timeupdate', function () {
+    var a = $('audioPlayback');
+    var cur = a.currentTime || 0;
+    $('audioCur').textContent = formatClock(cur);
+    var d = a.duration;
+    if (d && isFinite(d) && d > 0) {
+      $('audioSeek').value = Math.round(cur / d * 1000);
+      if (!$('audioStagePlay').hidden) $('audioDur').textContent = formatClock(d);
+    }
+  });
+  $('audioSeek').addEventListener('input', function () {
+    var a = $('audioPlayback');
+    var d = a.duration;
+    if (d && isFinite(d) && d > 0) { try { a.currentTime = (this.value / 1000) * d; } catch (e) {} }
   });
 
-  /* ═══════════════ 동영상 촬영 (기기 메모리에서만) ═══════════════ */
-  var vid = { open: false, active: false, stream: null, rec: null, chunks: [], startedAt: 0, tick: null, dur: 0 };
+  /* ═══════════════ 전체 화면 · 동영상 촬영 스튜디오 ═══════════════ */
+  var vid = { open: false, active: false, starting: false, stream: null, rec: null, chunks: [], startedAt: 0, tick: null, dur: 0, facing: 'user', stage: 'live' };
 
+  function isVideoRecording() { return !!(vid.rec && vid.rec.state === 'recording'); }
   function vidErrText(err) {
     var n = err && err.name;
     if (n === 'NotAllowedError' || n === 'SecurityError') return '카메라·마이크 권한이 꺼져 있어요. 브라우저·앱 설정에서 카메라와 마이크를 허용해 주세요.';
@@ -1608,155 +1893,214 @@ function countUrls(text) {
     }
     return '';
   }
-  function setVidState(text, accent) {
-    $('vidState').textContent = text;
-    $('vidState').classList.toggle('accent', !!accent);
+  function videoFail(msg) {
+    $('vidError').textContent = msg;
+    $('vidMsg').hidden = false;
+    $('vidRecBtn').disabled = true;
+    $('vidLiveHint').textContent = '';
   }
-  function updateVidUI() {
-    var recording = !!(vid.rec && vid.rec.state === 'recording');
-    var it = findRec(curVideoId);
-    $('vidRecBtn').textContent = recording ? '■ 녹화 중지' : (it ? '● 다시 녹화' : '● 녹화 시작');
-    $('vidRecBtn').classList.toggle('primary', !recording);
-    $('vidCamRow').hidden = vid.active;
-    $('vidRecRow').hidden = !vid.active;
-    $('vidDownloadBtn').disabled = !it;
-    $('vidDelBtn').disabled = !it;
-    $('vidShareBtn').hidden = !canShareFile(it);
+  function stopCameraStream() {
+    stopTracks(vid.stream);
+    vid.stream = null; vid.active = false; vid.starting = false;
+    try { $('vidPreview').srcObject = null; } catch (e) {}
   }
-  function syncVideoPlayback() {
-    var it = findRec(curVideoId);
-    if (it) {
-      $('vidPlayback').src = it.url;
-      $('vidPlaybackBox').hidden = false;
-    } else {
-      try { $('vidPlayback').pause(); } catch (e) {}
-      $('vidPlayback').removeAttribute('src');
-      $('vidPlaybackBox').hidden = true;
-    }
-    updateVidUI();
-  }
-  function startCamera() {
-    var errEl = $('vidError');
-    errEl.hidden = true;
-    if (vid.active) return;
+  function startCamera(fallbackFacing) {
+    $('vidMsg').hidden = true;
+    $('vidError').textContent = '';
+    $('vidRecBtn').disabled = true;
+    if (vid.active) { $('vidRecBtn').disabled = false; return; }
+    if (vid.starting) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      errEl.textContent = '이 환경에서는 카메라를 열 수 없어요. https 주소이거나 설치한 앱에서 열어 주세요.';
-      errEl.hidden = false;
-      setVidState('대기');
+      videoFail('이 환경에서는 카메라를 열 수 없어요. https 주소이거나 설치한 앱에서 열어 주세요.');
       return;
     }
-    $('vidCamBtn').disabled = true; $('vidCamBtn').textContent = '카메라 여는 중…';
-    setVidState('카메라 여는 중…');
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true })
+    vid.starting = true;
+    $('vidLiveHint').classList.remove('warn');
+    $('vidLiveHint').textContent = '카메라 여는 중…';
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: vid.facing }, audio: true })
       .then(function (stream) {
-        if (!vid.open) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
+        vid.starting = false;
+        if (!vid.open || vid.stage === 'play') { stopTracks(stream); return; }
         vid.stream = stream; vid.active = true;
         $('vidPreview').srcObject = stream;
-        $('vidPreviewBox').hidden = false;
-        $('vidCamBtn').disabled = false; $('vidCamBtn').textContent = '카메라 켜기';
-        setVidState('카메라 준비됨');
-        updateVidUI();
+        try { var p = $('vidPreview').play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+        $('vidRecBtn').disabled = false;
+        $('vidLiveHint').textContent = '버튼을 누르면 녹화가 시작돼요';
       })
       .catch(function (err) {
-        $('vidCamBtn').disabled = false; $('vidCamBtn').textContent = '카메라 켜기';
-        setVidState('대기');
-        errEl.textContent = vidErrText(err);
-        errEl.hidden = false;
-        updateVidUI();
+        vid.starting = false;
+        if (fallbackFacing && fallbackFacing !== vid.facing) {
+          vid.facing = fallbackFacing;
+          toast('다른 카메라를 찾지 못해 이 카메라로 이어서 찍어요.');
+          startCamera();
+          return;
+        }
+        videoFail(vidErrText(err));
       });
   }
-  function stopCamera() {
-    if (vid.rec && vid.rec.state === 'recording') { try { vid.rec.stop(); } catch (e) {} }
-    if (vid.stream) { try { vid.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
-    vid.stream = null; vid.active = false;
-    try { $('vidPreview').srcObject = null; } catch (e) {}
-    $('vidPreviewBox').hidden = true;
-    if (!findRec(curVideoId)) setVidState('대기');
-    updateVidUI();
+  function showVidPlayStage(it) {
+    if (!it) return;
+    vid.stage = 'play';
+    $('vidStageLive').hidden = true;
+    $('vidStagePlay').hidden = false;
+    $('vidTime').textContent = formatClock(it.dur);
+    $('vidTimerPill').classList.remove('rec');
+    $('videoStudio').classList.remove('rec');
+    $('vidRecBtn').classList.remove('rec');
+    $('vidPlayback').src = it.url;
+    try { $('vidPlayback').load(); } catch (e) {}
+    $('vidMeta').textContent = it.name + ' · ' + formatClock(it.dur) + ' · ' + formatSize(it.size);
+    $('vidDownloadBtn').disabled = false;
+    $('vidShareBtn').hidden = !canShareFile(it);
   }
-  function openVideoPanel() {
-    closeAudioPanel();
+  function openVideoStudio() {
     if (vid.open) return;
+    closeAudioStudio();
     vid.open = true;
-    $('videoPanel').hidden = false;
-    $('videoBtn').classList.add('active');
-    $('videoBtn').setAttribute('aria-expanded', 'true');
-    $('vidError').hidden = true;
-    var it = findRec(curVideoId);
-    if (it) { $('vidTime').textContent = formatClock(it.dur); setVidState('녹화 완료 · ' + formatClock(it.dur)); }
-    else { $('vidTime').textContent = '00:00'; setVidState('대기'); }
-    syncVideoPlayback();
+    vid.stage = 'live';
+    $('videoStudio').hidden = false;
+    $('videoStudio').classList.remove('rec');
+    $('vidStagePlay').hidden = true;
+    $('vidStageLive').hidden = false;
+    $('vidPlayback').removeAttribute('src');
+    $('vidTime').textContent = '00:00';
+    $('vidTimerPill').classList.remove('rec');
+    $('vidRecBtn').classList.remove('rec');
+    $('vidRecBtn').setAttribute('aria-pressed', 'false');
+    $('vidRecBtn').setAttribute('aria-label', '녹화 시작');
+    $('vidFlipBtn').disabled = false;
+    $('vidMsg').hidden = true;
+    $('vidError').textContent = '';
+    $('vidLiveHint').classList.remove('warn');
+    $('vidLiveHint').textContent = '카메라 여는 중…';
+    syncFsClass();
     startCamera();
+    try { $('vidFsClose').focus(); } catch (e) {}
   }
-  function closeVideoPanel() {
+  function closeVideoStudio() {
     if (!vid.open) return;
-    stopCamera();
+    if (isVideoRecording()) { try { vid.rec.stop(); } catch (e) {} }
+    stopCameraStream();
+    clearInterval(vid.tick); vid.tick = null;
+    releaseWakeLock();
     vid.open = false;
-    $('videoPanel').hidden = true;
-    $('videoBtn').classList.remove('active');
-    $('videoBtn').setAttribute('aria-expanded', 'false');
+    vid.stage = 'live';
+    $('videoStudio').hidden = true;
+    $('videoStudio').classList.remove('rec');
+    $('vidTimerPill').classList.remove('rec');
+    $('vidRecBtn').classList.remove('rec');
+    $('vidStagePlay').hidden = true;
+    $('vidStageLive').hidden = false;
+    try { $('vidPlayback').pause(); } catch (e) {}
+    $('vidPlayback').removeAttribute('src');
+    syncFsClass();
   }
   function startVideoRec() {
-    if (!vid.active || !vid.stream) { toast('먼저 카메라를 켜 주세요.'); return; }
-    if (!window.MediaRecorder) { $('vidError').textContent = '이 기기에서는 영상 녹화를 지원하지 않아요.'; $('vidError').hidden = false; return; }
+    if (!vid.active || !vid.stream) { toast('카메라를 먼저 열어 주세요.'); return; }
+    if (!window.MediaRecorder) {
+      $('vidLiveHint').classList.add('warn');
+      $('vidLiveHint').textContent = '이 기기에서는 영상 녹화를 지원하지 않아요.';
+      return;
+    }
     var mime = pickVideoMime();
     try {
       vid.rec = mime ? new MediaRecorder(vid.stream, { mimeType: mime }) : new MediaRecorder(vid.stream);
     } catch (e) {
-      try { vid.rec = new MediaRecorder(vid.stream); } catch (e2) { $('vidError').textContent = '녹음을 시작하지 못했어요.'; $('vidError').hidden = false; return; }
+      try { vid.rec = new MediaRecorder(vid.stream); } catch (e2) {
+        $('vidLiveHint').classList.add('warn');
+        $('vidLiveHint').textContent = '녹음을 시작하지 못했어요.';
+        return;
+      }
     }
     vid.chunks = [];
     vid.rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) vid.chunks.push(ev.data); };
     vid.rec.onstop = finishVideoRec;
-    try { vid.rec.start(); } catch (e) { $('vidError').textContent = '녹음을 시작하지 못했어요.'; $('vidError').hidden = false; return; }
+    try { vid.rec.start(); } catch (e) {
+      $('vidLiveHint').classList.add('warn');
+      $('vidLiveHint').textContent = '녹음을 시작하지 못했어요.';
+      return;
+    }
     vid.startedAt = performance.now();
     vid.dur = 0;
-    setVidState('녹화 중 00:00', true);
+    $('videoStudio').classList.add('rec');
+    $('vidTimerPill').classList.add('rec');
+    $('vidRecBtn').classList.add('rec');
+    $('vidRecBtn').setAttribute('aria-pressed', 'true');
+    $('vidRecBtn').setAttribute('aria-label', '녹화 중지');
+    $('vidFlipBtn').disabled = true;
+    $('vidLiveHint').classList.remove('warn');
+    $('vidLiveHint').textContent = '녹화 중 · 버튼을 누르면 멈춰요';
     clearInterval(vid.tick);
     vid.tick = setInterval(function () {
-      if (!vid.rec || vid.rec.state !== 'recording') return;
+      if (!isVideoRecording()) return;
       var s = (performance.now() - vid.startedAt) / 1000;
-      setVidState('녹화 중 ' + formatClock(s), true);
+      vid.dur = s;
       $('vidTime').textContent = formatClock(s);
-      if (s > 300) { try { vid.rec.stop(); } catch (e) {} }
-    }, 200);
+      if (s >= VIDEO_MAX_SEC) { try { vid.rec.stop(); } catch (e) {} }
+    }, 100);
     requestWakeLock();
-    updateVidUI();
   }
   function stopVideoRec() {
-    if (vid.rec && vid.rec.state === 'recording') { try { vid.rec.stop(); } catch (e) {} }
+    if (isVideoRecording()) { try { vid.rec.stop(); } catch (e) {} }
   }
   function finishVideoRec() {
     clearInterval(vid.tick); vid.tick = null;
     releaseWakeLock();
     vid.dur = Math.max(0, (performance.now() - vid.startedAt) / 1000);
-    if (!vid.chunks || !vid.chunks.length) { updateVidUI(); return; }
+    $('videoStudio').classList.remove('rec');
+    $('vidTimerPill').classList.remove('rec');
+    $('vidRecBtn').classList.remove('rec');
+    $('vidRecBtn').setAttribute('aria-pressed', 'false');
+    $('vidRecBtn').setAttribute('aria-label', '녹화 시작');
+    $('vidFlipBtn').disabled = false;
+    if (vid.open && vid.stage === 'live') {
+      $('vidLiveHint').classList.remove('warn');
+      $('vidLiveHint').textContent = '버튼을 누르면 녹화가 시작돼요';
+    }
+    if (!vid.chunks || !vid.chunks.length) { if (vid.open && vid.stage === 'live') $('vidTime').textContent = '00:00'; return; }
     var type = (vid.rec && vid.rec.mimeType) || 'video/webm';
     var blob = new Blob(vid.chunks, { type: type });
     vid.chunks = [];
-    addRecording('video', blob, vid.dur);
-    $('vidTime').textContent = formatClock(vid.dur);
-    setVidState('녹화 완료 · ' + formatClock(vid.dur));
-    syncVideoPlayback();
-    updateVidUI();
-    if (vid.open) toast('동영상 녹음을 보관함에 담았어요 · 리포트 탭에서 다시 볼 수 있어요.');
+    var item = addRecording('video', blob, vid.dur);
+    if (vid.open) {
+      showVidPlayStage(item);
+      toast('동영상 녹음을 보관함에 담았어요.');
+    }
   }
-  $('videoBtn').addEventListener('click', function () { if (vid.open) closeVideoPanel(); else openVideoPanel(); });
-  $('vidCloseBtn').addEventListener('click', closeVideoPanel);
-  $('vidCamBtn').addEventListener('click', startCamera);
-  $('vidCamOffBtn').addEventListener('click', function () { stopCamera(); });
+  $('videoBtn').addEventListener('click', openVideoStudio);
+  $('vidFsClose').addEventListener('click', closeVideoStudio);
+  $('vidFsClose2').addEventListener('click', closeVideoStudio);
+  $('vidRetryBtn').addEventListener('click', function () { $('vidMsg').hidden = true; startCamera(); });
+  $('vidFlipBtn').addEventListener('click', function () {
+    if (isVideoRecording()) return;
+    var prev = vid.facing;
+    var next = prev === 'user' ? 'environment' : 'user';
+    stopCameraStream();
+    vid.facing = next;
+    startCamera(prev);
+  });
   $('vidRecBtn').addEventListener('click', function () {
-    if (vid.rec && vid.rec.state === 'recording') stopVideoRec(); else startVideoRec();
+    if (isVideoRecording()) stopVideoRec(); else startVideoRec();
+  });
+  $('vidRetakeBtn').addEventListener('click', function () {
+    $('vidTime').textContent = '00:00';
+    $('vidTimerPill').classList.remove('rec');
+    $('vidStagePlay').hidden = true;
+    $('vidStageLive').hidden = false;
+    vid.stage = 'live';
+    try { $('vidPlayback').pause(); } catch (e) {}
+    $('vidPlayback').removeAttribute('src');
+    $('vidLiveHint').classList.remove('warn');
+    if (vid.active) {
+      $('vidRecBtn').disabled = false;
+      $('vidLiveHint').textContent = '버튼을 누르면 녹화가 시작돼요';
+    } else {
+      $('vidLiveHint').textContent = '카메라 여는 중…';
+      startCamera();
+    }
   });
   $('vidDownloadBtn').addEventListener('click', function () { downloadRec(curVideoId); });
   $('vidShareBtn').addEventListener('click', function () { shareRec(curVideoId); });
-  $('vidDelBtn').addEventListener('click', function () {
-    if (!curVideoId) return;
-    removeRecording(curVideoId);
-    $('vidTime').textContent = '00:00';
-    setVidState(vid.active ? '카메라 준비됨' : '대기');
-    toast('촬영한 영상을 지웠어요.');
-  });
 
   /* ── 화면 잠금 (동영상 녹화 중 화면 꺼짐 방지) ── */
   var wakeLock = null;
@@ -1778,8 +2122,8 @@ function countUrls(text) {
   /* 앱을 벗어나면 마이크·카메라를 멈춘다 */
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
-      if (arec.open) closeAudioPanel();
-      if (vid.open) closeVideoPanel();
+      if (arec.open) closeAudioStudio();
+      if (vid.open) closeVideoStudio();
     }
   });
 
@@ -1857,17 +2201,17 @@ function countUrls(text) {
     var W = 320, H = 150, baseY = 104, topY = 16, chartH = baseY - topY;
     var slot = (W - 12) / 7, bw = 20;
     var svg = '<svg viewBox="0 0 320 150" class="week-svg" role="img" aria-label="최근 7일 연습 기록 횟수 막대그래프">';
-    svg += '<line x1="6" y1="' + baseY + '" x2="314" y2="' + baseY + '" stroke="#3b2c20" stroke-width="1"/>';
+    svg += '<line x1="6" y1="' + baseY + '" x2="314" y2="' + baseY + '" stroke="#E8E6DF" stroke-width="1"/>';
     for (i = 0; i < 7; i++) {
       var d = days[i];
       var cx = 6 + slot * i + slot / 2;
       var h = d.count > 0 ? Math.max(6, (d.count / maxCount) * chartH) : 0;
       var y = baseY - h;
-      if (h > 0) svg += '<rect x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="6" fill="' + (d.today ? '#f2a33c' : '#8a5a28') + '"/>';
-      else svg += '<rect x="' + (cx - bw / 2) + '" y="' + (baseY - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="#3f3125"/>';
-      if (d.count > 0) svg += '<text x="' + cx + '" y="' + (y - 5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + (d.today ? '#ffcf7a' : '#e0d2bd') + '">' + d.count + '회</text>';
-      svg += '<text x="' + cx + '" y="' + (baseY + 17) + '" text-anchor="middle" font-size="12" font-weight="' + (d.today ? '800' : '600') + '" fill="' + (d.today ? '#f2a33c' : '#cbbba5') + '">' + d.label + '</text>';
-      svg += '<text x="' + cx + '" y="' + (baseY + 31) + '" text-anchor="middle" font-size="11" fill="#a3907a">' + d.day + '</text>';
+      if (h > 0) svg += '<rect x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="6" fill="' + (d.today ? '#2F6B57' : '#BFD9CF') + '"/>';
+      else svg += '<rect x="' + (cx - bw / 2) + '" y="' + (baseY - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="#E3E1DA"/>';
+      if (d.count > 0) svg += '<text x="' + cx + '" y="' + (y - 5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + (d.today ? '#2F6B57' : '#454D49') + '">' + d.count + '회</text>';
+      svg += '<text x="' + cx + '" y="' + (baseY + 17) + '" text-anchor="middle" font-size="12" font-weight="' + (d.today ? '800' : '600') + '" fill="' + (d.today ? '#2F6B57' : '#6B726E') + '">' + d.label + '</text>';
+      svg += '<text x="' + cx + '" y="' + (baseY + 31) + '" text-anchor="middle" font-size="11" fill="#8A8F8B">' + d.day + '</text>';
     }
     svg += '</svg>';
     $('weekChart').innerHTML = svg;
@@ -1974,15 +2318,14 @@ function countUrls(text) {
     if (!findPatternById(settings.patternId)) settings.patternId = CHROMATIC_PATTERNS[0].id;
     if (loadNote) setTimeout(function () { toast(loadNote); }, 700);
 
+    initWaveBars();
+    setAudioPlayIcon(false);
     renderMetro();
     renderPatternChips();
     renderPatternCard();
     renderLessons();
     renderReports();
     updateAudioUI();
-    updateVidUI();
-    syncAudioPlayback();
-    syncVideoPlayback();
     switchTab(settings.tab || 'chromatic');
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
@@ -1998,6 +2341,8 @@ function countUrls(text) {
     recs: function () { return recs; },
     patternSvg: patternSvg,
     openLesson: openLesson,
+    openAudioStudio: openAudioStudio,
+    openVideoStudio: openVideoStudio,
     reload: function () { state = loadState(); settings = state.settings; renderMetro(); renderPatternChips(); renderPatternCard(); renderLessons(); renderReports(); }
   };
 
