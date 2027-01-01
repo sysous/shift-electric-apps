@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6F5F1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="기타 연습 — 박자(4/4·3/4·6/8)와 BPM에 딱 맞는 유튜브 메트로놈·드럼 영상 연결, 전체 화면 동영상 촬영·음성 녹음, 패턴별 크로메틱 8가지, 크로메틱 동영상 강의, 연습 리포트.">
+<meta name="description" content="기타 연습 — 박자(4/4·3/4·6/8)와 BPM에 딱 맞는 유튜브 메트로놈·드럼 영상 연결, 리듬 게임 4곡(곡의 키·BPM에 맞는 유튜브 백킹트랙 · 마이크·터치 입력, 판정·점수·별), 전체 화면 동영상 촬영·음성 녹음, 패턴별 크로메틱 8가지, 크로메틱 동영상 강의, 연습 리포트.">
 <title>기타 연습</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -128,16 +128,40 @@ input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; 
 .beat-dot.accent-pos{border-color:var(--accent-line); color:var(--accent); background:var(--accent-soft)}
 .beat-dot.group-gap{margin-left:12px}
 .beat-dot.on{background:var(--accent); border-color:var(--accent); color:#fff; transform:scale(1.08)}
-.transport{display:flex; gap:8px; margin-top:8px}
-.metro-hint{margin-top:6px; font-size:11.5px; color:var(--ink3); text-align:center; line-height:1.4}
-.metro-hint:empty{display:none}
 .bpm-presets{margin-top:0; padding-bottom:0}
 .bpm-presets .chip{height:38px; padding:0 13px; font-size:13px}
-.yt-row{display:flex; gap:8px; margin-top:6px}
-.yt-row .btn{white-space:nowrap}
+.yt-row{display:flex; gap:8px; margin-top:8px}
+.yt-row .btn{flex:1; min-width:0; white-space:nowrap}
+.btn-ico{width:18px; height:18px; flex:none}
 .yt-meta{margin-top:4px; font-size:12px; color:var(--ink2); font-weight:600; line-height:1.4; min-height:16px;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .yt-meta.none{color:var(--ink3)}
+
+/* ── v1.4.1 · 게임 백킹트랙 (키·BPM 맞춤 YouTube 반주) ── */
+.bt-stage{display:flex; align-items:center; gap:4px; margin-top:5px; min-width:0; font-size:11px; font-weight:600; color:var(--ink3)}
+.bt-stage svg{width:12px; height:12px; flex:none; color:var(--accent)}
+.bt-stage span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.gr-backing{padding:11px 12px}
+.gr-backing .gr-mic-head span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.bt-meta{margin-top:5px; font-size:12px; color:var(--ink2); font-weight:700; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bt-tip{margin-top:6px; font-size:12px; color:var(--accent); font-weight:700; line-height:1.4}
+.bt-note{margin-top:4px; font-size:11.5px; color:var(--ink3); font-weight:600; line-height:1.45}
+.game-backing{display:flex; align-items:center; gap:6px; padding:0 14px 6px; flex:none; min-width:0}
+.seg.seg-mini button{height:32px; padding:0 9px; font-size:11.5px}
+.bt-chip{height:32px; padding:0 10px; border-radius:10px; border:1px solid var(--accent-line); background:var(--accent-soft); color:var(--accent); font-size:11.5px; font-weight:800; white-space:nowrap; flex:none}
+.bt-name{font-size:11px; color:var(--ink3); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.bt-float{position:absolute; z-index:9; top:calc(env(safe-area-inset-top) + 54px); left:50%; transform:translateX(-50%); width:min(300px, calc(100vw - 28px)); background:#fff; border:1px solid var(--line); border-radius:18px; padding:6px; box-shadow:0 16px 40px rgba(31,36,33,.22)}
+.bt-frame{width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000}
+.bt-frame iframe{width:100%; height:100%; border:0; display:block}
+.bt-float-foot{display:flex; align-items:center; gap:6px; padding:6px 4px 2px; min-height:32px}
+.bt-float-meta{font-size:11px; color:var(--ink3); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1}
+.bt-float-foot a{font-size:11.5px; font-weight:800; color:var(--accent); text-decoration:none; white-space:nowrap; padding:8px 4px}
+.bt-float-foot button{height:32px; padding:0 10px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--ink2); font-size:11.5px; font-weight:800; flex:none}
+/* 영상 접김(작게) — iframe 은 DOM에 남겨 두어 소리가 끊기지 않게 한다 */
+.bt-float.mini{width:2px; height:2px; padding:0; overflow:hidden; opacity:0; pointer-events:none; border:0; box-shadow:none; top:0; left:0; transform:none}
+.bt-float.mini .bt-float-foot{display:none}
+/* 플레이 화면에서는 상단 미니 컨트롤(배경음악 줄)을 가리지 않게 HUD 아래에 띄운다 */
+#gamePlay[data-gview="play"] .bt-float{top:calc(env(safe-area-inset-top) + 158px)}
 .quick-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px}
 .quick-tile{display:flex; align-items:center; gap:10px; padding:10px 12px; min-height:64px; border-radius:16px; border:1px solid transparent; text-align:left; min-width:0; transition:transform .08s}
 .quick-tile:active{transform:scale(.975)}
@@ -571,17 +595,10 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
         <div id="metroVisual" class="beatbar"></div>
 
         <div class="yt-row">
-          <button id="ytPlayBtn" class="btn primary grow" type="button">유튜브로 재생</button>
-          <a id="ytLinkBtn" class="btn ghost small" href="#" target="_blank" rel="noopener noreferrer">유튜브 영상 열기</a>
-          <a id="ytSearchBtn" class="btn primary grow" href="#" target="_blank" rel="noopener noreferrer" hidden>유튜브에서 찾기</a>
+          <button id="ytPlayBtn" class="btn primary big" type="button"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><span id="ytPlayLabel">메트로놈 재생</span></button>
+          <a id="ytSearchBtn" class="btn primary big" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><span>영상 찾기</span></a>
         </div>
         <p id="ytMeta" class="yt-meta"></p>
-
-        <div class="transport">
-          <button id="metroBtn" class="btn ghost small grow" type="button">내장 사운드</button>
-          <button id="tapBtn" class="btn ghost small" type="button">탭 템포</button>
-        </div>
-        <p id="metroHint" class="metro-hint"></p>
 
         <div class="quick-row">
           <button id="videoBtn" class="quick-tile qt-video" type="button">
@@ -634,7 +651,14 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
             <button type="button" data-gspeed="fast" aria-pressed="false">빠르게 115%</button>
           </div>
         </div>
-        <p class="gopt-hint muted small">마이크는 실제 기타 소리로 판정 · 터치는 기타 없이 줄 버튼(또는 노트)을 눌러 체험해요.</p>
+        <div class="gopt-row">
+          <span class="opt-label">배경</span>
+          <div class="seg" id="gameBackingSeg" role="group" aria-label="배경음악">
+            <button type="button" data-gbacking="click" aria-pressed="false">기본 클릭</button>
+            <button type="button" data-gbacking="track" aria-pressed="true">백킹트랙</button>
+          </div>
+        </div>
+        <p class="gopt-hint muted small">마이크는 실제 기타 소리로 판정 · 터치는 기타 없이 줄 버튼(또는 노트)을 눌러 체험해요. 배경음악은 곡의 키·BPM에 맞는 유튜브 백킹트랙을 틀어요(기본 클릭 = 앱 안 우드블록·베이스).</p>
       </div>
       <div class="sec-title"><span>도전할 곡</span><span class="sec-note">4곡 · 쉬운 곡부터</span></div>
       <div id="gameStageList" class="stage-list"></div>
@@ -705,6 +729,7 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
       <li><b>마이크</b> — ‘음성 녹음’·‘동영상 촬영’을 누를 때만 켜져요. 녹음은 기기 메모리에만 보관되고 앱을 닫으면 지워져요(음성은 3분이 넘으면 자동 정지).</li>
       <li><b>카메라</b> — ‘동영상 촬영’을 누를 때만 켜져요. 영상도 기기 메모리에만 보관돼요(5분이 넘으면 자동 정지).</li>
       <li><b>게임 마이크</b> — ‘게임’ 탭에서 마이크 모드로 시작을 누를 때만 켜져요. 음정 판정에만 실시간으로 쓰고 녹음·저장·전송하지 않으며, 판이 끝나거나 닫으면 바로 꺼져요.</li>
+      <li><b>게임 백킹트랙</b> — ‘게임’ 탭 배경음악을 ‘백킹트랙’으로 두면 유튜브 백킹트랙을 youtube-nocookie.com 임베드로만 불러와 재생해요(음원 추출·저장 없음). ‘YouTube 앱에서 열기’를 누르면 유튜브 앱으로 열려요.</li>
       <li><b>기기에 저장</b> — 누를 때만 다운로드 폴더에 파일(guitar-audio·guitar-video)로 저장돼요.</li>
     </ul>
     <div class="btn-row">
@@ -838,6 +863,23 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
             <button type="button" data-gspeed="fast" aria-pressed="false">빠르게 115%</button>
           </div>
         </div>
+        <div class="gopt-row">
+          <span class="opt-label">배경</span>
+          <div class="seg" id="gamePlayBackingSeg" role="group" aria-label="배경음악">
+            <button type="button" data-gbacking="click" aria-pressed="false">기본 클릭</button>
+            <button type="button" data-gbacking="track" aria-pressed="true">백킹트랙</button>
+          </div>
+        </div>
+      </div>
+      <div id="grBackingBox" class="card gr-backing">
+        <div class="gr-mic-head"><b>배경음악</b><span id="grBackingBadge" class="muted small"></span></div>
+        <p id="grBackingMeta" class="bt-meta"></p>
+        <div class="bt-actions btn-row">
+          <button id="grBackingPlayBtn" class="btn primary small" type="button"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>백킹트랙 재생</button>
+          <a id="grBackingAppLink" class="btn ghost small" href="#" target="_blank" rel="noopener noreferrer">YouTube 앱에서 열기</a>
+        </div>
+        <p id="grBackingTip" class="bt-tip">이어폰 착용 시 마이크 판정이 더 정확해요</p>
+        <p class="bt-note">YouTube 영상은 로딩이 늦을 수 있어 노트와 1:1로 자동 동기화되지는 않아요. 백킹트랙을 먼저 재생하며 박자에 맞춰 시작을 누르고, 정확한 박자 판정이 필요하면 ‘기본 클릭’으로 바꿔요.</p>
       </div>
       <div id="grMicBox" class="card gr-mic">
         <div class="gr-mic-head"><b>마이크 설정</b><span class="muted small">시작을 누르면 켜져요</span></div>
@@ -858,6 +900,15 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
       <button id="gamePauseBtn" class="fs-round light" type="button" aria-label="일시정지"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg></button>
       <div class="gp-title"><span id="gameHudTitle"></span><small id="gameHudSub"></small></div>
       <button id="gameMuteBtn" class="fs-round light" type="button" aria-label="소리 끄기" aria-pressed="false"></button>
+      <span id="gameTopSp" class="fs-sp" aria-hidden="true" hidden></span>
+    </div>
+    <div class="game-backing" id="gameBackingBar">
+      <div class="seg seg-mini" id="gameBackingPlaySeg" role="group" aria-label="배경음악">
+        <button type="button" data-gbacking="click" aria-pressed="false">기본 클릭</button>
+        <button type="button" data-gbacking="track" aria-pressed="true">백킹트랙</button>
+      </div>
+      <button id="gameBackingToggle" class="bt-chip" type="button" aria-expanded="false">백킹트랙 재생</button>
+      <span id="gameBackingName" class="bt-name"></span>
     </div>
     <div class="game-hud">
       <div class="hud-cell"><small>점수</small><b id="gameScore">0</b></div>
@@ -878,7 +929,7 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
       <div id="gamePauseOverlay" class="game-pause" hidden>
         <div class="game-pause-box">
           <h3>일시정지</h3>
-          <p class="muted small">잠시 멈췄어요. 이어서 할 수 있어요.</p>
+          <p class="muted small" id="gamePauseNote">잠시 멈췄어요. 이어서 할 수 있어요.</p>
           <button id="gameResumeBtn" class="btn primary big" type="button">계속하기</button>
           <div class="btn-row"><button id="gameRestartBtn" class="btn" type="button">다시 시작</button><button id="gameQuitBtn" class="btn ghost danger" type="button">그만두기</button></div>
         </div>
@@ -935,16 +986,26 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
       <button id="gresReportBtn" class="btn ghost big" type="button" style="margin-top:8px">리포트에서 보기</button>
     </div>
   </div>
+
+  <!-- v1.4.1 · 백킹트랙 미니 플레이어 (준비·플레이 화면 공통 · youtube-nocookie 임베드만 사용) -->
+  <div id="btPlayer" class="bt-float" hidden>
+    <div id="btFrame" class="bt-frame"></div>
+    <div class="bt-float-foot">
+      <span id="btFloatMeta" class="bt-float-meta"></span>
+      <a id="btFloatLink" href="#" target="_blank" rel="noopener noreferrer">YouTube 앱에서 열기</a>
+      <button id="btFloatClose" type="button">숨기기</button>
+    </div>
+  </div>
 </div>
 
 <script id="gc-core">
 /* =====================================================================
-   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.4.0)
+   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.4.1)
    (크로메틱 패턴/영상 데이터 · BPM별 유튜브 메트로놈·드럼 영상 · 드럼 패턴 · 사운드 파일 목록 · 파일 이름 · 리포트 문구
-    · 리듬 게임 오리지널 4스테이지 차트 · 판정·점수·별 계산 · 마이크 피치 감지)
+    · 리듬 게임 오리지널 4스테이지 차트 · 판정·점수·별 계산 · 마이크 피치 감지 · 키·BPM 맞춤 게임 백킹트랙)
    자동 테스트에서 이 블록만 따로 실행합니다.
    ===================================================================== */
-var GC_VERSION = '1.4.0';
+var GC_VERSION = '1.4.1';
 var WEEKDAYS = ['일','월','화','수','목','금','토'];
 var TIME_SIGS = ['4/4','3/4','6/8'];
 var AUDIO_MAX_SEC = 180;   /* 음성 녹음 자동 정지 3분 */
@@ -1143,8 +1204,8 @@ function bpmSearchUrl(kind, sig, bpm) {
   return YT_SEARCH_BASE + encodeURIComponent(bpmSearchText(kind, sig, bpm)).replace(/%20/g, '+');
 }
 /* 선택한 [메트로놈|드럼] · 박자 · BPM 에 맞는 유튜브 연결 한 벌.
-   exact:true  → 검증된 그 영상(앱 안 임베드 재생 + 유튜브 영상 열기)
-   exact:false → 정확히 맞는 영상 없음 → 유튜브에서 찾기(검색 결과) */
+   exact:true  → 검증된 그 영상(앱 안 임베드 재생) — 버튼 이름은 메트로놈 재생 / 드럼 재생
+   exact:false → 정확히 맞는 영상 없음 → 영상 찾기(유튜브 검색 결과) */
 function bpmVideoTarget(kind, sig, bpm) {
   var k = normalizeSoundKind(kind);
   var n = Math.round(Number(bpm));
@@ -1152,7 +1213,7 @@ function bpmVideoTarget(kind, sig, bpm) {
   if (v) {
     return {
       exact: true, kind: k, sig: sig, bpm: n, video: v,
-      actionLabel: '유튜브로 재생', linkLabel: '유튜브 영상 열기',
+      actionLabel: (k === 'drum' ? '드럼 재생' : '메트로놈 재생'),
       watchUrl: youtubeWatchUrl(v.id),
       embedUrl: youtubeEmbedUrl(v.id, true),
       searchUrl: bpmSearchUrl(k, sig, n), query: bpmSearchText(k, sig, n),
@@ -1161,10 +1222,10 @@ function bpmVideoTarget(kind, sig, bpm) {
   }
   return {
     exact: false, kind: k, sig: sig, bpm: n, video: null,
-    actionLabel: '유튜브에서 찾기', linkLabel: '유튜브에서 찾기',
+    actionLabel: '영상 찾기',
     watchUrl: '', embedUrl: '',
     searchUrl: bpmSearchUrl(k, sig, n), query: bpmSearchText(k, sig, n),
-    meta: sig + ' · ' + n + ' BPM 맞춤 영상 없음 · 유튜브에서 찾기'
+    meta: sig + ' · ' + n + ' BPM 맞춤 영상 없음 · 영상 찾기'
   };
 }
 
@@ -1291,7 +1352,7 @@ function gn(b, s, f, acc) { return { b: b, s: s, f: f, acc: !!acc }; }
 
 var GAME_STAGES = [
   {
-    id: 'g1', no: 1, name: '개방현 리듬 입문', sub: 'E-A-D-G-B-e · 개방현', key: 'E 메이저 개방현',
+    id: 'g1', no: 1, name: '개방현 리듬 입문', sub: 'E-A-D-G-B-e · 개방현', key: 'C 메이저 개방현',
     desc: '왼손은 쉬고 6개 개방현을 4분음표마다 한 번씩 피킹해요. 줄을 옮겨도 박자는 그대로!',
     tip: '줄을 바꿀 때도 한 박에 한 번, 박자를 놓치지 마세요.',
     bpm: 70, sig: '4/4', bars: 8, stars: 1, rootMidi: 40,
@@ -1360,6 +1421,37 @@ var GAME_STAGES = [
 function findGameStage(id) {
   for (var i = 0; i < GAME_STAGES.length; i++) if (GAME_STAGES[i].id === id) return GAME_STAGES[i];
   return null;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   v1.4.1 — 게임 배경음악: 스테이지별 키·BPM·스타일에 맞는 검증된 YouTube 백킹트랙
+   2027-01-01 YouTube oEmbed HTTP 200(존재 + 임베드 허용)과 제목의 키·BPM·스타일을
+   확인한 영상만 넣었습니다. 검증 기록: documents/guitar-coach-mvp/backing_track_verification_v141.json
+   · g1은 사용자가 예시로 보낸 BNVbWDIT4eo (TGuitar — 'Rock Pop Backing Track C Major | 70 BPM', 70 BPM·C Major)
+   · 모든 영상은 youtube-nocookie.com 임베드로만 재생하고 음원을 추출·복제하지 않습니다. */
+var GAME_BACKING_TRACKS = {
+  g1: { id: 'BNVbWDIT4eo', title: 'Rock Pop Backing Track C Major | 70 BPM | Guitar Backing Track', channel: 'TGuitar', key: 'C Major', bpm: 70, style: 'Rock Pop', userPick: true },
+  g2: { id: 'W6df1YXykhA', title: 'A Minor Rock Guitar Backing Track (80 bpm)', channel: 'Sweet Jam Tracks', key: 'A Minor', bpm: 80, style: 'Rock' },
+  g3: { id: 'XlUY5FfDZr0', title: 'A Minor Rock Guitar Backing Track (90 bpm)', channel: 'Sweet Jam Tracks', key: 'A Minor', bpm: 90, style: 'Rock' },
+  g4: { id: 'L2BD6Tv27qg', title: 'Funk Guitar Backing Track Am | 95 bpm | Enhance Your Chops | Chords in the Video', channel: 'Pier Gonella Jam', key: 'Am', bpm: 95, style: 'Funk' }
+};
+function gameBackingTrack(stageId) { return GAME_BACKING_TRACKS[stageId] || null; }
+function normalizeBackingMode(v) { return v === 'click' ? 'click' : 'track'; }
+/* 스테이지 백킹트랙 설명 한 줄 — 예: 'C Major · 70 BPM · Rock Pop' */
+function gameBackingSummary(stageId) {
+  var t = gameBackingTrack(stageId);
+  return t ? (t.key + ' · ' + t.bpm + ' BPM · ' + t.style) : '';
+}
+/* 백킹트랙 재생 한 벌 — watchUrl(YouTube 앱에서 열기) + youtube-nocookie embedUrl */
+function gameBackingTarget(stageId) {
+  var t = gameBackingTrack(stageId);
+  if (!t) return null;
+  return {
+    id: t.id, title: t.title, channel: t.channel, key: t.key, bpm: t.bpm, style: t.style,
+    summary: gameBackingSummary(stageId),
+    watchUrl: youtubeWatchUrl(t.id), embedUrl: youtubeEmbedUrl(t.id, true),
+    meta: t.title + ' · ' + t.channel
+  };
 }
 function gameSpeed(id) {
   for (var i = 0; i < GAME_SPEEDS.length; i++) if (GAME_SPEEDS[i].id === id) return GAME_SPEEDS[i];
@@ -1488,8 +1580,8 @@ function detectPitch(buf, sampleRate, opts) {
 </script>
 <script id="gc-app">
 /* =====================================================================
-   gc-app — 화면·오디오·저장 (v1.4.0)
-   크로메틱(스튜디오 = BPM별 유튜브 메트로놈·드럼 연결 + 오프라인 내장 사운드 → 패턴 → 영상 강의) · 리듬 게임(오리지널 4곡 · 마이크/터치 · 판정·점수·별) · 전체 화면 촬영·녹음 스튜디오 · 리포트
+   gc-app — 화면·오디오·저장 (v1.4.1)
+   크로메틱(스튜디오 = 박자·BPM별 유튜브 메트로놈·드럼 재생 → 패턴 → 영상 강의) · 리듬 게임(오리지널 4곡 · 키·BPM 맞춤 백킹트랙 · 마이크/터치 · 판정·점수·별) · 전체 화면 촬영·녹음 스튜디오 · 리포트
    ===================================================================== */
 (function () {
   'use strict';
@@ -1509,7 +1601,7 @@ function detectPitch(buf, sampleRate, opts) {
   var ICON_TIP = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function defaultGameSettings() {
-    return { mode: 'mic', speed: 'normal', sens: 60, latency: 0, muted: false };
+    return { mode: 'mic', speed: 'normal', sens: 60, latency: 0, muted: false, backing: 'track' };
   }
   function defaultState() {
     return {
@@ -1648,6 +1740,7 @@ function detectPitch(buf, sampleRate, opts) {
         dg.sens = Math.round(clampNum(sg.sens, dg.sens, 1, 100));
         dg.latency = Math.round(clampNum(sg.latency, dg.latency, -150, 150) / 5) * 5;
         dg.muted = !!sg.muted;
+        dg.backing = normalizeBackingMode(sg.backing);
       }
     }
     return base;
@@ -1803,22 +1896,6 @@ function detectPitch(buf, sampleRate, opts) {
     return sharedCtx;
   }
 
-  var metro = {
-    running: false, timer: null, anchor: 0, step: 0, cfg: null,
-    queue: [], raf: null, shown: -1, lastTap: 0, tapTimes: [],
-    wantRun: false, stats: {}
-  };
-
-  function metroConfig() {
-    var bpm = settings.bpm;
-    if (settings.metroSound === 'drum') {
-      return { kind: 'drum', bpm: bpm, stepDur: 60 / bpm / 4, barSteps: 16, sig: '4/4', style: DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.basic };
-    }
-    if (settings.timeSig === '6/8') return { kind: 'sig', bpm: bpm, stepDur: 60 / bpm, barSteps: 6, sig: '6/8' };
-    var beats = settings.timeSig === '3/4' ? 3 : 4;
-    return { kind: 'sig', bpm: bpm, stepDur: 60 / bpm, barSteps: beats, sig: settings.timeSig };
-  }
-
   /* ── 사운드 뱅크 (v1.3.1) ─────────────────────────────────────────────
      CC0 실제 원샷 샘플 9개(모노 Ogg Vorbis 44.1kHz · 합계 약 75KB)를 미리 받아
      AudioBuffer 로 디코딩해 둔다. 소리는 기기 안에서만 재생되고 밖으로 나가지 않는다.
@@ -1861,16 +1938,12 @@ function detectPitch(buf, sampleRate, opts) {
     if (ctx.__gcSounds) return Promise.resolve(ctx.__gcSounds);
     return loadSoundBankFor(ctx);
   }
-  /* 첫 손가락 터치·키 입력에 미리 받아 둔다(시작 버튼을 누르면 바로 소리가 나도록) */
+  /* 첫 손가락 터치·키 입력에 미리 받아 둔다(게임 시작을 누르면 바로 소리가 나도록) */
   function warmSounds() {
     if (soundBank.loaded) return;
     var ctx = getAudio();
     if (!ctx) return;
-    ensureSounds(ctx).then(function () {
-      if (metro.wantRun && !metro.running) { metro.wantRun = false; startMetronome(); }
-    }).catch(function () {
-      if (metro.wantRun && !metro.running) { metro.wantRun = false; startMetronome(); }
-    });
+    ensureSounds(ctx).catch(function () {});
   }
   document.addEventListener('pointerdown', warmSounds, { passive: true });
   document.addEventListener('keydown', warmSounds);
@@ -2045,100 +2118,6 @@ function detectPitch(buf, sampleRate, opts) {
     }
   }
 
-  function metroTick() {
-    var ctx = sharedCtx;
-    if (!ctx || !metro.running || !metro.cfg) return;
-    var now = ctx.currentTime;
-    /* 앱이 백그라운드에 있다 돌아오면 밀린 박자가 있다: 소리 없이 건너뛰고 현재 위치로 맞춘다 */
-    var cur = Math.ceil((now - metro.anchor) / metro.cfg.stepDur);
-    if (cur > metro.step) { metro.step = cur; metro.queue = []; }
-    var look = now + 0.15;
-    var guard = 0;
-    while (metro.anchor + metro.step * metro.cfg.stepDur < look && guard++ < 96) {
-      var t = metro.anchor + metro.step * metro.cfg.stepDur;
-      var i = metro.step % metro.cfg.barSteps;
-      scheduleStepSound(ctx, t, i, metro.cfg, metro.step, metro.stats);
-      metro.queue.push({ t: t, i: i });
-      if (metro.queue.length > 96) metro.queue.shift();
-      metro.step++;
-    }
-  }
-
-  function setHighlight(i) {
-    var cells = $('metroVisual').querySelectorAll('.cell,.beat-dot');
-    for (var k = 0; k < cells.length; k++) cells[k].classList.toggle('on', parseInt(cells[k].getAttribute('data-i'), 10) === i);
-  }
-  function visLoop() {
-    if (!metro.running) { metro.raf = null; return; }
-    var now = sharedCtx ? sharedCtx.currentTime : 0;
-    var cur = -1;
-    while (metro.queue.length && metro.queue[0].t <= now) cur = metro.queue.shift().i;
-    if (cur >= 0 && cur !== metro.shown) { metro.shown = cur; setHighlight(cur); }
-    metro.raf = requestAnimationFrame(visLoop);
-  }
-
-  function startMetronome() {
-    var ctx = getAudio();
-    if (!ctx) { toast('이 기기에서는 소리를 낼 수 없어요.'); return; }
-    if (!ctx.__gcSounds && !soundBank.failed) {
-      /* 샘플 뱅크를 아직 못 받았으면 다 받은 뒤에 시작한다(보통 수십 ms) */
-      metro.wantRun = true;
-      ensureSounds(ctx).then(function () {
-        if (metro.wantRun) { metro.wantRun = false; if (!metro.running) startMetronome(); }
-      }).catch(function () {
-        if (metro.wantRun) { metro.wantRun = false; if (!metro.running) startMetronome(); }
-      });
-      return;
-    }
-    metro.cfg = metroConfig();
-    metro.anchor = ctx.currentTime + 0.08;
-    metro.step = 0;
-    metro.queue = [];
-    metro.shown = -1;
-    metro.stats = {};
-    metro.wantRun = false;
-    metro.running = true;
-    clearInterval(metro.timer);
-    metro.timer = setInterval(metroTick, 25);
-    metroTick();
-    if (!metro.raf) metro.raf = requestAnimationFrame(visLoop);
-    updateMetroBtn();
-  }
-  function stopMetronome() {
-    metro.running = false;
-    metro.wantRun = false;
-    clearInterval(metro.timer); metro.timer = null;
-    metro.queue = [];
-    metro.shown = -1;
-    setHighlight(-1);
-    updateMetroBtn();
-  }
-  function restartMetronome() {
-    if (!metro.running) { renderMetroVisual(); updateMetroBtn(); return; }
-    metro.running = false;
-    clearInterval(metro.timer); metro.timer = null; metro.queue = [];
-    startMetronome();
-  }
-  function updateMetroBtn() {
-    var isDrum = settings.metroSound === 'drum';
-    /* v1.3.2: 기본 반주는 유튜브 영상(#ytPlayBtn). #metroBtn 은 오프라인용 '내장 사운드' 보조 */
-    $('metroBtn').textContent = metro.running ? '내장 사운드 정지' : '내장 사운드';
-    $('metroBtn').classList.toggle('primary', metro.running);
-    $('metroBtn').classList.toggle('ghost', !metro.running);
-    var hint = '';
-    if (metro.running) {
-      if (isDrum) {
-        hint = settings.timeSig === '4/4' ? '내장 드럼 8비트 재생 중 · 킥 1·3박 · 스네어 2·4박'
-          : '내장 드럼은 4/4 기준이에요 · ' + settings.timeSig + ' 소리는 유튜브로 들어 보세요';
-      } else {
-        hint = settings.timeSig === '6/8' ? '내장 메트로놈 재생 중 · 1·4번 박에 강세' : '내장 메트로놈 재생 중 · 1번 박에 강세';
-      }
-    } else if (isDrum) {
-      hint = '오프라인 내장 드럼(4/4) · ' + (DRUM_STYLES[settings.drumStyle] || DRUM_STYLES.beat8).desc;
-    }
-    $('metroHint').textContent = hint;
-  }
-
   var BPM_RING_C = 2 * Math.PI * 52;
   function updateBpmDial(v) {
     var ring = $('bpmRing');
@@ -2192,22 +2171,20 @@ function detectPitch(buf, sampleRate, opts) {
     }
   }
 
-  /* 선택한 [메트로놈|드럼] · 박자 · BPM 에 맞는 유튜브 링크 한 줄 + 버튼 상태 */
+  /* 선택한 [메트로놈|드럼] · 박자 · BPM 에 맞는 유튜브 링크 한 줄 + 기본 버튼 하나
+     · 검증 영상 있음 → '메트로놈 재생' / '드럼 재생' (앱 안 youtube-nocookie 임베드 시트)
+     · 검증 영상 없음 → '영상 찾기' (유튜브 검색 결과로 이동) */
   function renderYtTarget() {
     var t = bpmVideoTarget(settings.metroSound, settings.timeSig, settings.bpm);
     $('ytPlayBtn').hidden = !t.exact;
-    $('ytLinkBtn').hidden = !t.exact;
     $('ytSearchBtn').hidden = t.exact;
     if (t.exact) {
-      $('ytPlayBtn').textContent = t.actionLabel;
-      $('ytLinkBtn').href = t.watchUrl;
+      $('ytPlayLabel').textContent = t.actionLabel;
       $('ytSearchBtn').removeAttribute('href');
       $('ytMeta').textContent = t.meta;
       $('ytMeta').classList.remove('none');
     } else {
-      $('ytSearchBtn').textContent = t.actionLabel;
       $('ytSearchBtn').href = t.searchUrl;
-      $('ytPlayBtn').removeAttribute('href');
       $('ytMeta').textContent = t.meta;
       $('ytMeta').classList.add('none');
     }
@@ -2236,7 +2213,6 @@ function detectPitch(buf, sampleRate, opts) {
     renderBpmPresets();
     renderMetroVisual();
     renderYtTarget();
-    updateMetroBtn();
     renderLogCard();
   }
 
@@ -2253,23 +2229,20 @@ function detectPitch(buf, sampleRate, opts) {
     renderYtTarget();
     renderLogCard();
   }
-  $('bpmMinus').addEventListener('click', function () { setBpm(settings.bpm - 1); if (metro.running) restartMetronome(); });
-  $('bpmPlus').addEventListener('click', function () { setBpm(settings.bpm + 1); if (metro.running) restartMetronome(); });
+  $('bpmMinus').addEventListener('click', function () { setBpm(settings.bpm - 1); });
+  $('bpmPlus').addEventListener('click', function () { setBpm(settings.bpm + 1); });
   $('bpmSlider').addEventListener('input', function () { setBpm(parseInt(this.value, 10)); });
-  $('bpmSlider').addEventListener('change', function () { if (metro.running) restartMetronome(); });
   $('timeSigSeg').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-sig]');
     if (!b) return;
     settings.timeSig = b.getAttribute('data-sig');
     saveState();
     renderMetro();
-    if (metro.running) restartMetronome();
   });
   $('bpmPresets').addEventListener('click', function (e) {
     var b = e.target.closest('.chip[data-bpm]');
     if (!b) return;
     setBpm(parseInt(b.getAttribute('data-bpm'), 10));
-    if (metro.running) restartMetronome();
   });
   $('ytPlayBtn').addEventListener('click', function () { openBpmVideo(); });
   $('metroSoundSeg').addEventListener('click', function (e) {
@@ -2278,24 +2251,6 @@ function detectPitch(buf, sampleRate, opts) {
     settings.metroSound = b.getAttribute('data-snd');
     saveState();
     renderMetro();
-    if (metro.running) restartMetronome();
-  });
-  $('metroBtn').addEventListener('click', function () {
-    if (metro.running) stopMetronome(); else startMetronome();
-  });
-  $('tapBtn').addEventListener('click', function () {
-    var now = performance.now();
-    if (now - metro.lastTap > 2200) metro.tapTimes = [];
-    metro.lastTap = now;
-    metro.tapTimes.push(now);
-    if (metro.tapTimes.length > 6) metro.tapTimes.shift();
-    if (metro.tapTimes.length >= 2) {
-      var sum = 0;
-      for (var i = 1; i < metro.tapTimes.length; i++) sum += metro.tapTimes[i] - metro.tapTimes[i - 1];
-      var avg = sum / (metro.tapTimes.length - 1);
-      if (avg > 100) { setBpm(60000 / avg); if (metro.running) restartMetronome(); }
-      toast('탭 템포 ' + settings.bpm + ' BPM');
-    }
   });
 
   /* ═══════════════ SECTION 2 · 패턴별 크로메틱 ═══════════════ */
@@ -2405,7 +2360,6 @@ function detectPitch(buf, sampleRate, opts) {
   function openBpmVideo() {
     var t = bpmVideoTarget(settings.metroSound, settings.timeSig, settings.bpm);
     if (!t.exact) { return false; }
-    if (metro.running) stopMetronome();   /* 유튜브 소리와 겹치지 않게 내장 사운드는 멈춘다 */
     var kindName = t.kind === 'drum' ? '드럼' : '메트로놈';
     openVideoSheet({
       kind: 'bpm',
@@ -3345,7 +3299,7 @@ function detectPitch(buf, sampleRate, opts) {
   }
 
   var game = {
-    open: false, view: 'ready', stageId: null, stage: null, mode: 'touch', speedId: 'normal',
+    open: false, view: 'ready', stageId: null, stage: null, mode: 'touch', speedId: 'normal', backing: 'track',
     playing: false, paused: false, ended: false,
     ctx: null, startAt: 0, pausedAt: 0, beatSec: 0.5, endTime: 0, rootFreq: 110,
     schedBeat: 0, schedTimer: null, raf: null, schedCount: 0,
@@ -3362,6 +3316,73 @@ function detectPitch(buf, sampleRate, opts) {
     return game.ctx.currentTime - game.startAt;
   }
 
+  /* ═══════════ v1.4.1 · 백킹트랙 미니 플레이어 ═══════════
+     준비·플레이 화면이 함께 쓰는 YouTube 임베드 하나(#btPlayer)를 유지한다.
+     · 음원을 복제·추출하지 않고 youtube-nocookie.com/embed 만 쓴다.
+     · "영상 접기"는 display:none 이 아니라 2×2px 로 줄이는 것 — iframe 이 살아 있어 소리가 계속된다.
+     · 기본 클릭으로 바꾸거나 일시정지·종료하면 iframe 을 걷어 소리를 멈춘다. */
+  var btPlayer = { loaded: false, videoId: '', stageId: '', mini: false };
+
+  function btTargetFor(stageId) { return gameBackingTarget(stageId); }
+  function btIsLoaded(stageId) {
+    var t = btTargetFor(stageId);
+    return !!(t && btPlayer.loaded && btPlayer.videoId === t.id);
+  }
+  function ensureBackingPlayer(stageId) {
+    var t = btTargetFor(stageId);
+    if (!t) return null;
+    if (!btIsLoaded(stageId)) {
+      $('btFrame').innerHTML = '<iframe src="' + t.embedUrl + '" title="' + esc(t.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      $('btFloatMeta').textContent = t.summary + ' · ' + t.channel;
+      $('btFloatLink').href = t.watchUrl;
+      btPlayer.loaded = true; btPlayer.videoId = t.id; btPlayer.stageId = stageId; btPlayer.mini = false;
+    }
+    return t;
+  }
+  function showBackingPlayer() {
+    if (!btPlayer.loaded) return false;
+    $('btPlayer').hidden = false;
+    $('btPlayer').classList.remove('mini');
+    btPlayer.mini = false;
+    syncPlayBackingBar();
+    return true;
+  }
+  function collapseBackingPlayer() {
+    if (!btPlayer.loaded) return false;
+    $('btPlayer').hidden = false;
+    $('btPlayer').classList.add('mini');
+    btPlayer.mini = true;
+    syncPlayBackingBar();
+    return true;
+  }
+  function stopBackingPlayer() {
+    $('btFrame').innerHTML = '';
+    $('btPlayer').hidden = true;
+    $('btPlayer').classList.remove('mini');
+    btPlayer.loaded = false; btPlayer.videoId = ''; btPlayer.stageId = ''; btPlayer.mini = false;
+    syncPlayBackingBar();
+  }
+  /* 플레이 화면 상단 미니 컨트롤([기본 클릭|백킹트랙] + 백킹트랙 재생/영상 보기/영상 숨기기 + 키·BPM) */
+  function syncPlayBackingBar() {
+    var toggle = $('gameBackingToggle'), name = $('gameBackingName');
+    if (!toggle || !name) return;
+    var st = game.stage || (game.stageId ? findGameStage(game.stageId) : null);
+    var mode = game.playing || game.view === 'play' ? game.backing : settings.game.backing;
+    if (!st || mode !== 'track') {
+      toggle.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      name.textContent = '';
+      return;
+    }
+    var t = btTargetFor(st.id);
+    var loaded = btIsLoaded(st.id);
+    toggle.hidden = false;
+    name.textContent = t ? (t.key + ' · ' + t.bpm + ' BPM') : '';
+    if (!loaded) { toggle.textContent = '백킹트랙 재생'; toggle.setAttribute('aria-expanded', 'false'); }
+    else if (btPlayer.mini) { toggle.textContent = '영상 보기'; toggle.setAttribute('aria-expanded', 'false'); }
+    else { toggle.textContent = '영상 숨기기'; toggle.setAttribute('aria-expanded', 'true'); }
+  }
+
   function syncGameOptionButtons() {
     var gs = settings.game;
     var mb = document.querySelectorAll('[data-gmode]');
@@ -3375,6 +3396,12 @@ function detectPitch(buf, sampleRate, opts) {
       var on2 = sb[i].getAttribute('data-gspeed') === gs.speed;
       sb[i].classList.toggle('active', on2);
       sb[i].setAttribute('aria-pressed', on2 ? 'true' : 'false');
+    }
+    var bb = document.querySelectorAll('[data-gbacking]');
+    for (i = 0; i < bb.length; i++) {
+      var on3 = bb[i].getAttribute('data-gbacking') === gs.backing;
+      bb[i].classList.toggle('active', on3);
+      bb[i].setAttribute('aria-pressed', on3 ? 'true' : 'false');
     }
   }
   function setGameMode(mode) {
@@ -3391,13 +3418,63 @@ function detectPitch(buf, sampleRate, opts) {
     syncGameOptionButtons();
     if (game.open && game.view === 'ready') renderGameReady();
   }
+  /* 배경음악 전환 — 기본 클릭(앱 안 우드블록·베이스) ↔ 백킹트랙(키·BPM 맞춤 YouTube 임베드) */
+  function setGameBacking(mode) {
+    mode = normalizeBackingMode(mode);
+    var prev = settings.game.backing;
+    if (prev === mode) return;   /* 같은 값 재탭은 무시 */
+    settings.game.backing = mode;
+    saveState();
+    syncGameOptionButtons();
+    if (game.open && game.view === 'ready') renderGameReady();
+    if (game.open && game.view === 'play' && game.playing) {
+      game.backing = mode;
+      $('gameMuteBtn').hidden = mode === 'track';
+      $('gameTopSp').hidden = mode !== 'track';
+      if (mode === 'track') {
+        ensureBackingPlayer(game.stage.id);
+        collapseBackingPlayer();
+        toast('백킹트랙은 처음부터 재생돼요. 박자에 맞춰 ‘다시 시작’을 눌러 보세요.');
+      } else {
+        stopBackingPlayer();
+        toast('기본 클릭으로 바꿨어요.');
+      }
+    } else if (mode === 'click') {
+      stopBackingPlayer();   /* 준비 화면에서 듣던 백킹트랙 미리듣기도 멈춘다 */
+    }
+    syncPlayBackingBar();
+  }
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
     var mb = t.closest('[data-gmode]');
     if (mb) { setGameMode(mb.getAttribute('data-gmode')); return; }
     var sb = t.closest('[data-gspeed]');
-    if (sb) setGameSpeed(sb.getAttribute('data-gspeed'));
+    if (sb) { setGameSpeed(sb.getAttribute('data-gspeed')); return; }
+    var bb = t.closest('[data-gbacking]');
+    if (bb) setGameBacking(bb.getAttribute('data-gbacking'));
+  });
+  $('grBackingPlayBtn').addEventListener('click', function () {
+    if (!game.stageId) return;
+    if (settings.game.backing !== 'track') return;
+    ensureBackingPlayer(game.stageId);
+    showBackingPlayer();
+  });
+  $('gameBackingToggle').addEventListener('click', function () {
+    if (!game.stageId || settings.game.backing !== 'track') return;
+    if (!btIsLoaded(game.stageId)) {
+      ensureBackingPlayer(game.stageId);
+      /* 플레이 중에는 레인을 가리지 않게 소리만(영상은 접어서) — 준비 화면에서는 영상을 펼쳐 보여 준다 */
+      if (game.view === 'play' && game.playing) collapseBackingPlayer(); else showBackingPlayer();
+    } else if (btPlayer.mini || $('btPlayer').hidden) {
+      showBackingPlayer();
+    } else {
+      collapseBackingPlayer();
+    }
+  });
+  $('btFloatClose').addEventListener('click', function () {
+    collapseBackingPlayer();
+    if (btPlayer.loaded) toast('영상을 접었어요. 소리는 계속 나와요.');
   });
 
   $('gameSens').addEventListener('input', function () {
@@ -3427,6 +3504,7 @@ function detectPitch(buf, sampleRate, opts) {
             '<span class="spill">' + st.bpm + ' BPM</span><span class="spill">' + esc(st.sig) + '</span><span class="spill">노트 ' + st.notes.length + '</span>' +
             (best ? '<span class="spill best">최고 ' + best.score + '점 · ' + scoreStarsText(best.stars) + '</span>' : '<span class="spill">아직 기록 없음</span>') +
           '</span>' +
+          '<span class="bt-stage"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l10-2v13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2.4" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg><span>' + esc('백킹트랙 · ' + gameBackingSummary(st.id) + ' · ' + ((gameBackingTrack(st.id) || {}).channel || '')) + '</span></span>' +
         '</span>' +
         '<span class="stage-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6.5 15.5 12 9 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
       '</button>';
@@ -3452,6 +3530,7 @@ function detectPitch(buf, sampleRate, opts) {
   /* ── 열기 · 준비 화면 ── */
   function showGameView(v) {
     game.view = v;
+    $('gamePlay').setAttribute('data-gview', v);
     $('gameReady').hidden = v !== 'ready';
     $('gameStage').hidden = v !== 'play';
     $('gameResult').hidden = v !== 'result';
@@ -3489,18 +3568,29 @@ function detectPitch(buf, sampleRate, opts) {
     $('grRhythm').hidden = !st.rhythm;
     if (st.rhythm) $('grRhythm').textContent = '리듬: ' + st.rhythm + '  (O=소리 · X=뮤트)';
     var mic = gs.mode === 'mic';
+    var trackOn = gs.backing === 'track';
+    var bt = gameBackingTarget(st.id);
     $('grMicBox').hidden = !mic;
+    $('grBackingBox').hidden = !trackOn;
+    if (bt) {
+      $('grBackingBadge').textContent = bt.summary;
+      $('grBackingMeta').textContent = bt.meta;
+      $('grBackingAppLink').href = bt.watchUrl;
+    }
     $('gameStartBtn').textContent = mic ? '마이크 켜고 시작' : '터치로 시작';
     $('gameStartBtn').disabled = false;
     $('gameSens').value = gs.sens;
     $('gameSensVal').textContent = gs.sens;
     $('gameLat').value = gs.latency;
     $('gameLatVal').textContent = (gs.latency > 0 ? '+' : '') + gs.latency + ' ms';
-    $('grHint').textContent = game.readyMicMsg || (mic
-      ? '시작을 누르면 마이크 권한을 묻고, 켜지면 4박 카운트 뒤 첫 노트가 나와요.'
-      : '기타 없이도 줄 버튼(또는 노트)을 박자에 맞춰 누르면 그대로 점수가 돼요.');
+    $('grHint').textContent = game.readyMicMsg || (trackOn
+      ? (mic ? '시작을 누르면 마이크 권한을 묻고, 켜지면 4박 카운트 뒤 첫 노트가 나와요. 백킹트랙은 시작을 누를 때 잡힌 채로 재생돼요.'
+             : '백킹트랙을 먼저 들어 보며 박자에 맞춰 ‘터치로 시작’을 눌러요. 줄 버튼(또는 노트)을 박자에 맞춰 누르면 점수가 돼요.')
+      : (mic ? '시작을 누르면 마이크 권한을 묻고, 켜지면 4박 카운트 뒤 첫 노트가 나와요.'
+             : '기타 없이도 줄 버튼(또는 노트)을 박자에 맞춰 누르면 그대로 점수가 돼요.'));
     $('grHint').classList.toggle('warn', !!game.readyMicMsg);
     syncGameOptionButtons();
+    syncPlayBackingBar();
   }
 
   /* ── 마이크 (실제 기타 소리) ── */
@@ -3603,7 +3693,6 @@ function detectPitch(buf, sampleRate, opts) {
     var st = findGameStage(game.stageId);
     if (!st) return;
     var gs = settings.game;
-    if (metro.running) stopMetronome();
     game.readyMicMsg = '';
     game.notice = '';
     $('gameStartBtn').disabled = true;
@@ -3693,7 +3782,7 @@ function detectPitch(buf, sampleRate, opts) {
     while (game.schedBeat <= totalBeats && game.schedBeat * game.beatSec <= now + 0.22) {
       var b = game.schedBeat;
       var t = game.startAt + b * game.beatSec;
-      if (t >= ctx.currentTime - 0.02 && !game.muted) scheduleGameBeat(ctx, t, b);
+      if (t >= ctx.currentTime - 0.02 && !game.muted && game.backing !== 'track') scheduleGameBeat(ctx, t, b);
       game.schedBeat++;
     }
   }
@@ -3723,6 +3812,7 @@ function detectPitch(buf, sampleRate, opts) {
 
   function startGamePlayback() {
     var st = game.stage, ctx = game.ctx;
+    game.backing = normalizeBackingMode(settings.game.backing);
     game.playing = true; game.paused = false; game.ended = false;
     game.beatSec = gameBeatSec(st, game.speedId);
     game.times = chartTimes(st, game.speedId);
@@ -3745,19 +3835,33 @@ function detectPitch(buf, sampleRate, opts) {
     $('gameMicNow').textContent = '—';
     $('gameMicNow').classList.remove('live');
     game.micHoldUntil = 0;
-    $('gameHint').textContent = game.notice || (game.mode === 'mic'
-      ? '노트와 같은 줄·프렛의 음이 나면 판정! 이어폰·앰프 앞에서 연주하면 더 정확해요.'
-      : '노트가 판정선에 닿을 때 맞는 줄 버튼(또는 노트)을 누르세요.');
+    $('gameHint').textContent = game.notice || (game.backing === 'track'
+      ? (game.mode === 'mic'
+        ? '백킹트랙에 맞춰 연주해요. 이어폰을 끼면 백킹트랙 소리가 마이크에 덜 섞여 판정이 정확해져요.'
+        : '백킹트랙에 맞춰 줄 버튼(또는 노트)을 누르세요. 위 [영상 보기]로 영상을 펼칠 수 있어요.')
+      : (game.mode === 'mic'
+        ? '노트와 같은 줄·프렛의 음이 나면 판정! 이어폰·앰프 앞에서 연주하면 더 정확해요.'
+        : '노트가 판정선에 닿을 때 맞는 줄 버튼(또는 노트)을 누르세요.'));
     $('gameHint').classList.toggle('warn', !!game.notice);
     $('gamePauseOverlay').hidden = true;
     $('gameCountIn').hidden = false;
     $('gameCountIn').textContent = '준비';
     $('gameJudge').className = 'judge-pop';
     $('gameJudge').textContent = '';
+    /* v1.4.1 백킹트랙: 준비 화면에서 듣던 플레이어를 그대로 이어 쓰고, 레인을 가리지 않게 영상만 접는다 */
+    $('gameMuteBtn').hidden = game.backing === 'track';
+    $('gameTopSp').hidden = game.backing !== 'track';
+    if (game.backing === 'track') {
+      ensureBackingPlayer(st.id);
+      collapseBackingPlayer();
+    } else {
+      stopBackingPlayer();
+    }
     updateMuteBtn();
     renderGameHud(true);
     mountGameNotes();
     startGameScheduler();
+    syncPlayBackingBar();
     if (game.mode === 'mic' && game.analyser) startGameMicTimer();
     game.raf = requestAnimationFrame(gameLoop);
   }
@@ -3913,6 +4017,11 @@ function detectPitch(buf, sampleRate, opts) {
     game.pausedAt = game.ctx.currentTime - game.startAt;
     stopGameScheduler();
     stopGameMicTimer();
+    /* 백킹트랙은 YouTube 임베드 안에서 재생돼 앱이 잠시 멈춤 수 없다 → iframe을 걷어 소리를 멈춘다(계속하기 때 다시 틀어 준다) */
+    if (game.backing === 'track') stopBackingPlayer();
+    $('gamePauseNote').textContent = game.backing === 'track'
+      ? '잠시 멈췄어요. 계속하기를 누르면 백킹트랙이 처음부터 다시 재생돼요.'
+      : '잠시 멈췄어요. 이어서 할 수 있어요.';
     $('gamePauseOverlay').hidden = false;
   }
   function resumeGame() {
@@ -3921,6 +4030,11 @@ function detectPitch(buf, sampleRate, opts) {
     game.paused = false;
     game.schedBeat = Math.max(0, Math.ceil((game.pausedAt + 0.02) / game.beatSec));
     $('gamePauseOverlay').hidden = true;
+    if (game.backing === 'track') {
+      ensureBackingPlayer(game.stage.id);
+      collapseBackingPlayer();
+      toast('백킹트랙을 처음부터 다시 틀었어요. 박자에 맞추려면 ‘다시 시작’을 눌러 보세요.');
+    }
     startGameScheduler();
     if (game.mode === 'mic' && game.analyser) startGameMicTimer();
   }
@@ -3935,6 +4049,7 @@ function detectPitch(buf, sampleRate, opts) {
   function closeGame() {
     stopGameRun();
     stopGameMic();
+    stopBackingPlayer();
     $('gamePlay').hidden = true;
     document.body.classList.remove('game-open');
     game.open = false;
@@ -3966,6 +4081,7 @@ function detectPitch(buf, sampleRate, opts) {
     if (game.raf) { cancelAnimationFrame(game.raf); game.raf = null; }
     $('gamePauseOverlay').hidden = true;
     stopGameMic();
+    stopBackingPlayer();
 
     var st = game.stage;
     var total = game.notes.length;
@@ -4085,7 +4201,6 @@ function detectPitch(buf, sampleRate, opts) {
 
   window.__gc = {
     state: function () { return state; },
-    metro: metro,
     arec: arec,
     vid: vid,
     recs: function () { return recs; },
@@ -4110,7 +4225,7 @@ function detectPitch(buf, sampleRate, opts) {
     gameStats: function () {
       return { score: game.score, combo: game.combo, maxCombo: game.maxCombo, accuracy: game.acc,
         perfect: game.perfect, good: game.good, miss: game.miss, judged: game.judged.slice(),
-        playing: game.playing, paused: game.paused, view: game.view, mode: game.mode, speed: game.speedId,
+        playing: game.playing, paused: game.paused, view: game.view, mode: game.mode, speed: game.speedId, backing: game.backing,
         schedCount: game.schedCount };
     },
     gameHit: gameHit,
@@ -4118,6 +4233,10 @@ function detectPitch(buf, sampleRate, opts) {
     pauseGame: pauseGame,
     resumeGame: resumeGame,
     closeGame: closeGame,
+    /* v1.4.1 백킹트랙 검증용 */
+    backing: function () { return { loaded: btPlayer.loaded, videoId: btPlayer.videoId, stageId: btPlayer.stageId, mini: btPlayer.mini, hidden: $('btPlayer').hidden }; },
+    backingTarget: function (stageId) { return gameBackingTarget(stageId); },
+    gameBeat: function (ctx, t, b) { scheduleGameBeat(ctx, t, b); },   /* 게임 반주(우드블록·베이스) 오프라인 렌더 검증용 */
     reload: function () { state = loadState(); settings = state.settings; renderMetro(); renderPatternChips(); renderPatternCard(); renderLessons(); renderReports(); renderGameStages(); syncGameOptionButtons(); updateMuteBtn(); }
   };
 

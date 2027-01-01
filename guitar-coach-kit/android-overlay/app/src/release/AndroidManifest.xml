@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   release 빌드 매니페스트 오버레이 — 기타 연습 (Capacitor WebView).
-  ※ v1.4.0(versionCode 7) — 권한 변경 없음.
-  - INTERNET: 스튜디오의 메트로놈·드럼은 박자·BPM에 맞는 유튜브 영상(임베드·유튜브 앱)으로 재생하고, 동영상 강의 썸네일·임베드도 유튜브에서 불러온다. 오프라인용 내장 사운드(assets/public/sounds/*.ogg, CC0)는 앱에 포함되어 기기 안에서 재생된다.
+  ※ v1.4.1(versionCode 8) — 권한 변경 없음(v1.4.0과 동일).
+  - INTERNET: 스튜디오의 메트로놈·드럼은 박자·BPM에 맞는 유튜브 영상(임베드·유튜브 앱)으로 재생하고, 동영상 강의 썸네일·임베드도 유튜브에서 불러온다. 리듬 게임의 백킹트랙도 유튜브 임베드(youtube-nocookie)로 재생한다. 게임 기본 클릭 반주·게임 마이크 판정에 쓰는 사운드(assets/public/sounds/*.ogg, CC0)는 앱에 포함되어 기기 안에서 재생된다.
   - RECORD_AUDIO / MODIFY_AUDIO_SETTINGS: 크로메틱 탭의 음성 녹음·동영상 촬영 getUserMedia({audio})·({video,audio})용.
     권한은 앱을 열 때가 아니라 '음성 녹음'·'동영상 촬영' 타일을 누를 때(전체 화면 스튜디오) 런타임으로 요청한다(Capacitor BridgeWebChromeClient).
   - CAMERA: 크로메틱 탭의 동영상 촬영 getUserMedia({video,audio})용. '동영상 촬영'을 누를 때 런타임 요청.
