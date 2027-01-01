@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 기타 연습 코치 — 안드로이드 릴리스(테스트) APK 빌드 (GitHub Actions / Linux 기준)
+# 기타 연습 — 안드로이드 릴리스(테스트) APK 빌드 (GitHub Actions / Linux 기준)
 #
 # scripts/build-apk.sh 가 저장소 루트의 `.artifact-target` 값을 보고 이 스크립트로 넘어옵니다.
 # (.artifact-target = guitarcoach 이면 이 앱을 빌드해 아티팩트 자리에 놓는다)
@@ -11,9 +11,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT="$ROOT/guitar-coach-kit"
 SIGN_KIT="$ROOT/playstore-launch-kit"
-APP_NAME="기타 연습 코치"
-VERSION_NAME="1.3.0"
-VERSION_CODE="4"
+APP_NAME="기타 연습"
+VERSION_NAME="1.3.1"
+VERSION_CODE="5"
 
 echo "== JDK 선택 (Gradle 은 Java 17 이 가장 안전)"
 if [ -d /usr/lib/jvm ]; then

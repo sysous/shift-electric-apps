@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6F5F1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="기타 연습 코치 — 메트로놈·드럼 스튜디오, 전체 화면 동영상 촬영·음성 녹음, 패턴별 크로메틱 8가지, 크로메틱 동영상 강의, 연습 리포트. 소리·영상은 기기 안에서만.">
-<title>기타 연습 코치</title>
+<meta name="description" content="기타 연습 — 실제 어쿠스틱 드럼·우드블록 메트로놈 스튜디오, 전체 화면 동영상 촬영·음성 녹음, 패턴별 크로메틱 8가지, 크로메틱 동영상 강의, 연습 리포트. 소리·영상은 기기 안에서만.">
+<title>기타 연습</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
@@ -372,7 +372,7 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.6c3.9 0 7.1 2.6 7.1 6 0 2.4-1.3 4.6-3.3 6.8-1.4 1.5-2.6 3.3-3.2 5.3-.2.7-1 .7-1.2 0-.6-2-1.8-3.8-3.2-5.3-2-2.2-3.3-4.4-3.3-6.8 0-3.4 3.2-6 7.1-6Z" fill="currentColor"/><circle cx="12" cy="8.6" r="1.9" fill="#2F6B57" opacity=".85"/></svg>
       </span>
       <div>
-        <h1>기타 연습 코치</h1>
+        <h1>기타 연습</h1>
         <p id="todayLabel"></p>
       </div>
     </div>
@@ -411,7 +411,7 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
           </div>
           <button id="bpmPlus" class="dial-btn" type="button" aria-label="BPM 올리기">＋</button>
         </div>
-        <input id="bpmSlider" type="range" min="40" max="200" step="1" value="70" aria-label="BPM 조절">
+        <input id="bpmSlider" type="range" min="40" max="240" step="1" value="70" aria-label="BPM 조절">
 
         <div id="metroVisual" class="beatbar"></div>
 
@@ -602,15 +602,17 @@ body.fs-open .toast.show{transform:translate(-50%, 0)}
 
 <script id="gc-core">
 /* =====================================================================
-   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.3.0)
-   (크로메틱 패턴/영상 데이터 · 드럼 패턴 · 파일 이름 · 리포트 문구)
+   gc-core — 화면(DOM)과 무관한 순수 로직 (v1.3.1)
+   (크로메틱 패턴/영상 데이터 · 드럼 패턴 · 사운드 파일 목록 · 파일 이름 · 리포트 문구)
    자동 테스트에서 이 블록만 따로 실행합니다.
    ===================================================================== */
-var GC_VERSION = '1.3.0';
+var GC_VERSION = '1.3.1';
 var WEEKDAYS = ['일','월','화','수','목','금','토'];
 var TIME_SIGS = ['4/4','3/4','6/8'];
 var AUDIO_MAX_SEC = 180;   /* 음성 녹음 자동 정지 3분 */
 var VIDEO_MAX_SEC = 300;   /* 동영상 촬영 자동 정지 5분 */
+var BPM_MIN = 40;          /* v1.3.1: 40~240 BPM */
+var BPM_MAX = 240;
 
 /* 크로메틱 동영상 강의 — 2027-01-01 YouTube oEmbed 200 OK(존재+임베드 허용) 확인분만 넣었습니다. */
 var CHROMATIC_VIDEOS = [
@@ -659,13 +661,27 @@ var CHROMATIC_PATTERNS = [
     tip:'손가락을 줄 위에 미리 올려 두기' }
 ];
 
-/* 드럼 반주 — Web Audio 합성(샘플·저작물 없음). 4/4 한 마디 = 16칸(16분 음표) */
+/* 사운드 뱅크(v1.3.1) — CC0 실제 원샷 샘플 9개(모노 Ogg Vorbis 44.1kHz, 합계 약 75KB).
+   드럼: Big Rusty Drums(Karoryfer Samples, CC0) · 우드블록 메트로놈: VCSL Woodblock(CC0).
+   YouTube 영상 음원은 추출·복제하지 않았습니다. 모두 기기 안에서만 재생됩니다. */
+var SOUND_BASE = 'sounds/';
+var SOUND_FILES = {
+  kick:'kick.ogg', snare:'snare.ogg', sidestick:'sidestick.ogg',
+  hat_closed:'hat_closed.ogg', hat_open:'hat_open.ogg', ride:'ride.ogg', crash:'crash.ogg',
+  wood_hi:'wood_hi.ogg', wood_lo:'wood_lo.ogg'
+};
+var SOUND_KEYS = ['kick','snare','sidestick','hat_closed','hat_open','ride','crash','wood_hi','wood_lo'];
+
+/* 드럼 반주 — 4/4 한 마디 = 16칸(16분 음표). 8마디 구절: 0~3마디 하이햇 A → 4~7마디 라이드 B.
+   8비트는 레퍼런스(유튜브 'Simple Straight Beat')처럼 킥 1·3박 · 스네어 2·4박 · 하이햇 8분. */
 var DRUM_STYLES = {
-  basic:    { name:'기본 4/4', desc:'킥 1·3박 · 스네어 2·4박 · 하이햇 4분', kick:[0,8],    snare:[4,12], hat:[0,4,8,12] },
-  beat8:    { name:'8비트',    desc:'킥 1·3박(+3박 뒤) · 스네어 2·4박 · 하이햇 8분', kick:[0,8,10], snare:[4,12], hat:[0,2,4,6,8,10,12,14] },
-  groove16: { name:'16비트 그루브', desc:'킥 1·3박 · 스네어 2·4박 · 하이햇 16분', kick:[0,8], snare:[4,12], hat:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] }
+  basic:    { name:'기본 4/4', desc:'킥 1·3박 · 스네어 2·4박 · 하이햇 4분', kick:[0,8], snare:[4,12], hat:[0,4,8,12], ghost:[], stick:[], openHat:[], ride:true },
+  beat8:    { name:'8비트',    desc:'킥 1·3박 · 스네어 2·4박 · 하이햇 8분', kick:[0,8], snare:[4,12], hat:[0,2,4,6,8,10,12,14], ghost:[], stick:[], openHat:[14], ride:true },
+  groove16: { name:'16비트 그루브', desc:'킥 1·3박 · 스네어 2·4박 · 하이햇 16분 · 고스트 노트', kick:[0,8], snare:[4,12], hat:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], ghost:[7], stick:[15], openHat:[14], ride:false }
 };
 var DRUM_STYLE_ORDER = ['basic','beat8','groove16'];
+var DRUM_PHRASE_BARS = 8;   /* 한 구절 = 8마디 */
+var DRUM_RIDE_FROM = 4;     /* 구절 앞 4마디 하이햇 → 뒤 4마디 라이드 */
 
 function findPatternById(id) {
   for (var i = 0; i < CHROMATIC_PATTERNS.length; i++) if (CHROMATIC_PATTERNS[i].id === id) return CHROMATIC_PATTERNS[i];
@@ -785,7 +801,7 @@ function countUrls(text) {
 </script>
 <script id="gc-app">
 /* =====================================================================
-   gc-app — 화면·오디오·저장 (v1.3.0 · 이 기기 안에서만 동작)
+   gc-app — 화면·오디오·저장 (v1.3.1 · 이 기기 안에서만 동작)
    크로메틱(스튜디오 → 패턴 → 영상 강의) · 전체 화면 촬영·녹음 스튜디오 · 리포트
    ===================================================================== */
 (function () {
@@ -840,7 +856,7 @@ function countUrls(text) {
       dateKey: (typeof x.dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.dateKey)) ? x.dateKey : localDateKey(new Date(ts)),
       patternId: pat.id,
       patternName: pat.name,
-      bpm: Math.round(clampNum(x.bpm, 70, 40, 200)),
+      bpm: Math.round(clampNum(x.bpm, 70, BPM_MIN, BPM_MAX)),
       metroSound: sound,
       drumStyle: sound === 'drum' ? (DRUM_STYLES[x.drumStyle] ? x.drumStyle : 'basic') : null,
       timeSig: TIME_SIGS.indexOf(x.timeSig) >= 0 ? x.timeSig : '4/4',
@@ -875,7 +891,7 @@ function countUrls(text) {
     if (s.settings && typeof s.settings === 'object') {
       var src = s.settings, dst = base.settings;
       if (TABS.indexOf(src.tab) >= 0) dst.tab = src.tab;
-      dst.bpm = Math.round(clampNum(src.bpm, dst.bpm, 40, 200));
+      dst.bpm = Math.round(clampNum(src.bpm, dst.bpm, BPM_MIN, BPM_MAX));
       if (TIME_SIGS.indexOf(src.timeSig) >= 0) dst.timeSig = src.timeSig;
       if (src.metroSound === 'click' || src.metroSound === 'drum') dst.metroSound = src.metroSound;
       if (DRUM_STYLES[src.drumStyle]) dst.drumStyle = src.drumStyle;
@@ -1033,7 +1049,8 @@ function countUrls(text) {
 
   var metro = {
     running: false, timer: null, anchor: 0, step: 0, cfg: null,
-    queue: [], raf: null, shown: -1, lastTap: 0, tapTimes: []
+    queue: [], raf: null, shown: -1, lastTap: 0, tapTimes: [],
+    wantRun: false, stats: {}
   };
 
   function metroConfig() {
@@ -1046,6 +1063,158 @@ function countUrls(text) {
     return { kind: 'sig', bpm: bpm, stepDur: 60 / bpm, barSteps: beats, sig: settings.timeSig };
   }
 
+  /* ── 사운드 뱅크 (v1.3.1) ─────────────────────────────────────────────
+     CC0 실제 원샷 샘플 9개(모노 Ogg Vorbis 44.1kHz · 합계 약 75KB)를 미리 받아
+     AudioBuffer 로 디코딩해 둔다. 소리는 기기 안에서만 재생되고 밖으로 나가지 않는다.
+     샘플을 받지 못한 기기(캐시 실패 등)에서는 옛 합성음으로 대신한다. */
+  var soundBank = { loaded: false, failed: false, loading: null, buffers: {} };
+
+  function decodeAudio(ctx, ab) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      function ok(b) { if (!done) { done = true; resolve(b); } }
+      function fail(e) { if (!done) { done = true; reject(e || new Error('decode')); } }
+      var p = ctx.decodeAudioData(ab, ok, fail);
+      if (p && typeof p.then === 'function') p.then(ok, fail);
+    });
+  }
+
+  function loadSoundBankFor(ctx) {
+    if (ctx.__gcSounds) return Promise.resolve(ctx.__gcSounds);
+    if (ctx.__gcLoad) return ctx.__gcLoad;
+    var out = {};
+    ctx.__gcLoad = Promise.all(SOUND_KEYS.map(function (k) {
+      return fetch(SOUND_BASE + SOUND_FILES[k]).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (ab) { return decodeAudio(ctx, ab); })
+        .then(function (buf) { out[k] = buf; });
+    })).then(function () {
+      ctx.__gcSounds = out;
+      if (ctx === sharedCtx) { soundBank.buffers = out; soundBank.loaded = true; soundBank.failed = false; soundBank.loading = null; }
+      return out;
+    }).catch(function (err) {
+      ctx.__gcLoad = null;
+      if (ctx === sharedCtx) { soundBank.failed = true; soundBank.loaded = false; soundBank.loading = null; }
+      throw err;
+    });
+    if (ctx === sharedCtx) soundBank.loading = ctx.__gcLoad;
+    return ctx.__gcLoad;
+  }
+  function ensureSounds(ctx) {
+    if (ctx.__gcSounds) return Promise.resolve(ctx.__gcSounds);
+    return loadSoundBankFor(ctx);
+  }
+  /* 첫 손가락 터치·키 입력에 미리 받아 둔다(시작 버튼을 누르면 바로 소리가 나도록) */
+  function warmSounds() {
+    if (soundBank.loaded) return;
+    var ctx = getAudio();
+    if (!ctx) return;
+    ensureSounds(ctx).then(function () {
+      if (metro.wantRun && !metro.running) { metro.wantRun = false; startMetronome(); }
+    }).catch(function () {
+      if (metro.wantRun && !metro.running) { metro.wantRun = false; startMetronome(); }
+    });
+  }
+  document.addEventListener('pointerdown', warmSounds, { passive: true });
+  document.addEventListener('keydown', warmSounds);
+
+  /* 믹스 게인 — 각 샘플 피크 0.95 기준. 겹치는 박(스네어+하이햇·킥+크래시)에서도
+     최종 피크가 0.95 아래가 되도록 맞췄다(마스터 0.88 · 클리핑 0). */
+  var MASTER_GAIN = 0.88;
+  var DRUM_MIX = {
+    kick: 0.80, snare: 0.72, ghost: 0.20, stick: 0.32,
+    hatBeat: 0.46, hatOff: 0.34, hat16: 0.22, hatOpen: 0.40,
+    rideBeat: 0.42, rideOff: 0.28, crash: 0.30, crashSoft: 0.22
+  };
+  var METRO_MIX = { hi: 0.90, lo: 0.62 };
+
+  /* 사람이 친 듯한 아주 미세한 세기·타이밍 변화 — 박 번호로 고정되는 결정적 난수(-1..1).
+     같은 박은 늘 같은 값 → 렌더링 테스트 재현 가능. 킥은 박에 그대로, 하이햇·고스트만 ±2~3ms. */
+  function humanUnit(step, seed) {
+    var x = Math.sin((step + 1) * 12.9898 + seed * 78.233) * 43758.5453;
+    return (x - Math.floor(x)) * 2 - 1;
+  }
+  function soundBus(ctx) {
+    if (!ctx.__gcBus) {
+      var g = ctx.createGain();
+      g.gain.value = MASTER_GAIN;
+      g.connect(ctx.destination);
+      ctx.__gcBus = g;
+    }
+    return ctx.__gcBus;
+  }
+  function playSample(ctx, name, t, gain, whenChoke) {
+    var buf = ctx.__gcSounds && ctx.__gcSounds[name];
+    if (!buf || !(gain > 0)) return null;
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+    var g = ctx.createGain();
+    g.gain.value = gain;
+    src.connect(g); g.connect(soundBus(ctx));
+    var off = Math.max(0, t);
+    src.start(off);
+    if (whenChoke != null && whenChoke > off) { try { src.stop(whenChoke); } catch (e) {} }
+    return src;
+  }
+  function bumpStat(stats, key) { if (stats) stats[key] = (stats[key] || 0) + 1; }
+
+  /* 실제 어쿠스틱 드럼 한 박 — 8마디 구절(앞 4마디 하이햇 → 뒤 4마디 라이드),
+     마디 끝 open hat(2박 뒤 다음 박에서 초크), 구절 첫 박 크래시, 고스트 노트, 휴먼 벨로시티·타이밍 */
+  function scheduleDrumHit(ctx, t, i, absStep, cfg, stats) {
+    var st = cfg.style, sd = cfg.stepDur;
+    var bar = Math.floor(absStep / 16);
+    var pbar = bar % DRUM_PHRASE_BARS;
+    var rideSec = pbar >= DRUM_RIDE_FROM;
+    var H = humanUnit(absStep, 1), H2 = humanUnit(absStep, 2), H3 = humanUnit(absStep, 3);
+    var h = humanUnit(absStep, 4), h2 = humanUnit(absStep, 5), h3 = humanUnit(absStep, 6);
+
+    if (st.kick.indexOf(i) >= 0) { playSample(ctx, 'kick', t, DRUM_MIX.kick, null); bumpStat(stats, 'kick'); }
+    if (st.snare.indexOf(i) >= 0) {
+      playSample(ctx, 'snare', t + H * 0.0012, DRUM_MIX.snare * (0.97 + h * 0.03), null);
+      bumpStat(stats, 'snare');
+    }
+    if (st.ghost && st.ghost.indexOf(i) >= 0) {
+      playSample(ctx, 'snare', t + H2 * 0.003, DRUM_MIX.ghost * (0.90 + h2 * 0.10), null);
+      bumpStat(stats, 'ghost');
+    }
+    if (st.stick && st.stick.indexOf(i) >= 0) {
+      playSample(ctx, 'sidestick', t + H3 * 0.0025, DRUM_MIX.stick * (0.92 + h3 * 0.08), null);
+      bumpStat(stats, 'sidestick');
+    }
+    /* 오픈 하이햇: 구절 안 4마디(하이햇 구간) 끝 8분 — 다음 8분에서 초크 */
+    var openNow = st.openHat && st.openHat.indexOf(i) >= 0 && (pbar === DRUM_RIDE_FROM - 1 || pbar === DRUM_PHRASE_BARS - 1);
+    if (openNow) {
+      playSample(ctx, 'hat_open', t + H * 0.002, DRUM_MIX.hatOpen * (0.95 + h * 0.05), t + 2 * sd);
+      bumpStat(stats, 'hat_open');
+    } else if (st.hat.indexOf(i) >= 0) {
+      if (rideSec && st.ride) {
+        var rg = (i % 4 === 0) ? DRUM_MIX.rideBeat : DRUM_MIX.rideOff;
+        playSample(ctx, 'ride', t + H * 0.002, rg * (0.93 + h * 0.07), null);
+        bumpStat(stats, 'ride');
+      } else {
+        var hg;
+        if (st.hat.length <= 4) hg = (i === 0 || i === 8) ? DRUM_MIX.hatBeat : DRUM_MIX.hatOff;
+        else if (st.hat.length <= 8) hg = (i % 4 === 0) ? DRUM_MIX.hatBeat : DRUM_MIX.hatOff;
+        else hg = (i % 4 === 0) ? DRUM_MIX.hatBeat : ((i % 2 === 0) ? DRUM_MIX.hatOff : DRUM_MIX.hat16);
+        playSample(ctx, 'hat_closed', t + H * 0.002, hg * (0.90 + h * 0.10), null);
+        bumpStat(stats, 'hat_closed');
+      }
+    }
+    /* 크래시: 구절 첫 박(강) · 라이드 구간 첫 박(약) */
+    if (i === 0 && pbar === 0) { playSample(ctx, 'crash', t, DRUM_MIX.crash, null); bumpStat(stats, 'crash'); }
+    else if (i === 0 && pbar === DRUM_RIDE_FROM) { playSample(ctx, 'crash', t, DRUM_MIX.crashSoft, null); bumpStat(stats, 'crash'); }
+  }
+
+  /* 우드블록 메트로놈 — 강박(1번 박 · 6/8의 1·4번 박)은 약 1375Hz 높은 우드블록, 약박은 약 1010Hz 낮은 우드블록 */
+  function scheduleWoodClick(ctx, t, i, cfg, stats) {
+    var acc = (cfg.sig === '6/8') ? (i === 0 || i === 3) : (i === 0);
+    var name = acc ? 'wood_hi' : 'wood_lo';
+    playSample(ctx, name, t, acc ? METRO_MIX.hi : METRO_MIX.lo, null);
+    bumpStat(stats, name);
+  }
+
+  /* 샘플을 하나도 못 받았을 때의 대체 합성(옛 v1.3.0 방식) */
   function clickSnd(ctx, time, freq, gainVal, dur) {
     var osc = ctx.createOscillator(), g = ctx.createGain();
     osc.type = 'triangle';
@@ -1053,10 +1222,9 @@ function countUrls(text) {
     g.gain.setValueAtTime(0.0001, time);
     g.gain.exponentialRampToValueAtTime(gainVal, time + 0.003);
     g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-    osc.connect(g); g.connect(ctx.destination);
+    osc.connect(g); g.connect(soundBus(ctx));
     osc.start(time); osc.stop(time + dur + 0.04);
   }
-
   function noiseBuf(ctx) {
     if (!ctx._gcNoise) {
       var len = Math.floor(ctx.sampleRate * 0.25);
@@ -1067,7 +1235,6 @@ function countUrls(text) {
     }
     return ctx._gcNoise;
   }
-  /* 드럼 소리는 전부 Web Audio 로 합성한다 (외부 샘플·저작물 없음) */
   function drumKick(ctx, t) {
     var osc = ctx.createOscillator(), g = ctx.createGain();
     osc.type = 'sine';
@@ -1075,7 +1242,7 @@ function countUrls(text) {
     osc.frequency.exponentialRampToValueAtTime(45, t + 0.11);
     g.gain.setValueAtTime(0.9, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-    osc.connect(g); g.connect(ctx.destination);
+    osc.connect(g); g.connect(soundBus(ctx));
     osc.start(t); osc.stop(t + 0.2);
   }
   function drumSnare(ctx, t) {
@@ -1085,12 +1252,12 @@ function countUrls(text) {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.5, t + 0.004);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
-    src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+    src.connect(bp); bp.connect(g); g.connect(soundBus(ctx));
     src.start(t); src.stop(t + 0.15);
     var osc = ctx.createOscillator(), g2 = ctx.createGain();
     osc.type = 'triangle'; osc.frequency.setValueAtTime(190, t);
     g2.gain.setValueAtTime(0.35, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-    osc.connect(g2); g2.connect(ctx.destination); osc.start(t); osc.stop(t + 0.09);
+    osc.connect(g2); g2.connect(soundBus(ctx)); osc.start(t); osc.stop(t + 0.09);
   }
   function drumHat(ctx, t, accent) {
     var src = ctx.createBufferSource(); src.buffer = noiseBuf(ctx);
@@ -1099,11 +1266,16 @@ function countUrls(text) {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(accent ? 0.22 : 0.14, t + 0.003);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
-    src.connect(hp); hp.connect(g); g.connect(ctx.destination);
+    src.connect(hp); hp.connect(g); g.connect(soundBus(ctx));
     src.start(t); src.stop(t + 0.05);
   }
 
-  function scheduleStepSound(ctx, t, i, cfg) {
+  function scheduleStepSound(ctx, t, i, cfg, absStep, stats) {
+    if (ctx.__gcSounds) {
+      if (cfg.kind === 'drum') scheduleDrumHit(ctx, t, i, absStep || 0, cfg, stats);
+      else scheduleWoodClick(ctx, t, i, cfg, stats);
+      return;
+    }
     if (cfg.kind === 'drum') {
       var st = cfg.style;
       if (st.kick.indexOf(i) >= 0) drumKick(ctx, t);
@@ -1129,7 +1301,7 @@ function countUrls(text) {
     while (metro.anchor + metro.step * metro.cfg.stepDur < look && guard++ < 96) {
       var t = metro.anchor + metro.step * metro.cfg.stepDur;
       var i = metro.step % metro.cfg.barSteps;
-      scheduleStepSound(ctx, t, i, metro.cfg);
+      scheduleStepSound(ctx, t, i, metro.cfg, metro.step, metro.stats);
       metro.queue.push({ t: t, i: i });
       if (metro.queue.length > 96) metro.queue.shift();
       metro.step++;
@@ -1152,11 +1324,23 @@ function countUrls(text) {
   function startMetronome() {
     var ctx = getAudio();
     if (!ctx) { toast('이 기기에서는 소리를 낼 수 없어요.'); return; }
+    if (!ctx.__gcSounds && !soundBank.failed) {
+      /* 샘플 뱅크를 아직 못 받았으면 다 받은 뒤에 시작한다(보통 수십 ms) */
+      metro.wantRun = true;
+      ensureSounds(ctx).then(function () {
+        if (metro.wantRun) { metro.wantRun = false; if (!metro.running) startMetronome(); }
+      }).catch(function () {
+        if (metro.wantRun) { metro.wantRun = false; if (!metro.running) startMetronome(); }
+      });
+      return;
+    }
     metro.cfg = metroConfig();
     metro.anchor = ctx.currentTime + 0.08;
     metro.step = 0;
     metro.queue = [];
     metro.shown = -1;
+    metro.stats = {};
+    metro.wantRun = false;
     metro.running = true;
     clearInterval(metro.timer);
     metro.timer = setInterval(metroTick, 25);
@@ -1166,6 +1350,7 @@ function countUrls(text) {
   }
   function stopMetronome() {
     metro.running = false;
+    metro.wantRun = false;
     clearInterval(metro.timer); metro.timer = null;
     metro.queue = [];
     metro.shown = -1;
@@ -1197,7 +1382,7 @@ function countUrls(text) {
   function updateBpmDial(v) {
     var ring = $('bpmRing');
     if (!ring) return;
-    var frac = (v - 40) / 160;
+    var frac = (v - BPM_MIN) / (BPM_MAX - BPM_MIN);
     if (frac < 0) frac = 0; if (frac > 1) frac = 1;
     ring.style.strokeDasharray = BPM_RING_C.toFixed(1);
     ring.style.strokeDashoffset = (BPM_RING_C * (1 - frac)).toFixed(1);
@@ -1254,21 +1439,21 @@ function countUrls(text) {
       segBtns[i].setAttribute('aria-pressed', ton ? 'true' : 'false');
       segBtns[i].disabled = isDrum;
     }
-    $('bpmMinus').disabled = settings.bpm <= 40;
-    $('bpmPlus').disabled = settings.bpm >= 200;
+    $('bpmMinus').disabled = settings.bpm <= BPM_MIN;
+    $('bpmPlus').disabled = settings.bpm >= BPM_MAX;
     renderMetroVisual();
     updateMetroBtn();
     renderLogCard();
   }
 
   function setBpm(v) {
-    v = Math.max(40, Math.min(200, Math.round(v)));
+    v = Math.max(BPM_MIN, Math.min(BPM_MAX, Math.round(v)));
     settings.bpm = v;
     saveState();
     $('bpmValue').textContent = v;
     $('bpmSlider').value = v;
-    $('bpmMinus').disabled = v <= 40;
-    $('bpmPlus').disabled = v >= 200;
+    $('bpmMinus').disabled = v <= BPM_MIN;
+    $('bpmPlus').disabled = v >= BPM_MAX;
     updateBpmDial(v);
     renderLogCard();
   }
@@ -2343,6 +2528,12 @@ function countUrls(text) {
     openLesson: openLesson,
     openAudioStudio: openAudioStudio,
     openVideoStudio: openVideoStudio,
+    /* v1.3.1 사운드 엔진 검증용(실시간·오프라인 렌더 공통) */
+    soundBank: soundBank,
+    ensureSounds: ensureSounds,
+    scheduleStep: function (ctx, t, i, cfg, absStep) { scheduleStepSound(ctx, t, i, cfg, absStep, null); },
+    soundBus: soundBus,
+    drumStyles: function () { return DRUM_STYLES; },
     reload: function () { state = loadState(); settings = state.settings; renderMetro(); renderPatternChips(); renderPatternCard(); renderLessons(); renderReports(); }
   };
 

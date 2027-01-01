@@ -1,7 +1,8 @@
-/* 기타 연습 코치 · 서비스 워커 (v1.3.0)
+/* 기타 연습 · 서비스 워커 (v1.3.1)
    처음 한 번 열어 두면 이후에는 인터넷이 없어도 앱이 켜집니다.
-   (크로메틱 동영상 강의의 미리보기 사진·영상을 유튜브에서 불러올 때만 인터넷이 필요합니다.) */
-var VERSION = 'guitar-coach-v1.3.0';
+   (메트로놈·드럼 소리는 앱에 포함된 사운드 파일(sounds/*.ogg)로 기기 안에서 재생되고,
+     크로메틱 동영상 강의의 미리보기 사진·영상을 유튜브에서 불러올 때만 인터넷이 필요합니다.) */
+var VERSION = 'guitar-coach-v1.3.1';
 var CORE = [
   './',
   './index.html',
@@ -11,7 +12,16 @@ var CORE = [
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './sounds/kick.ogg',
+  './sounds/snare.ogg',
+  './sounds/sidestick.ogg',
+  './sounds/hat_closed.ogg',
+  './sounds/hat_open.ogg',
+  './sounds/ride.ogg',
+  './sounds/crash.ogg',
+  './sounds/wood_hi.ogg',
+  './sounds/wood_lo.ogg'
 ];
 
 self.addEventListener('install', function (event) {
