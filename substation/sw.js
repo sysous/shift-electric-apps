@@ -1,6 +1,6 @@
-/* 수변전설비 실무 점검 · 오프라인 서비스 워커 (v1.0.2)
+/* 수변전설비 실무 점검 · 오프라인 서비스 워커 (v1.0.3)
    처음 한 번 열어 두면 이후에는 인터넷이 없어도 앱이 켜집니다. */
-var VERSION = 'substation-v1.0.2';
+var VERSION = 'substation-v1.0.3';
 var CORE = [
   './',
   './index.html',
@@ -38,11 +38,39 @@ var CORE = [
   './flow-shutdown-restore.png'
 ];
 
+/* 파일별로 캐시한다(addAll 처럼 하나 실패에 전체가 무너지지 않게). HTTP 캐시를 건너뛰고 원본을 받는다. */
+function precacheOne(cache, url) {
+  return fetch(new Request(url, { cache: 'reload' })).then(function (res) {
+    if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
+    return cache.put(url, res);
+  });
+}
+
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(VERSION).then(function (cache) {
-      return cache.addAll(CORE).catch(function () {});
-    }).then(function () { return self.skipWaiting(); })
+      var failed = [];
+      return CORE.reduce(function (chain, url) {
+        return chain.then(function () {
+          return precacheOne(cache, url).catch(function (err) {
+            failed.push(url);
+            console.warn('[sw] 캐시 실패: ' + url + ' — ' + (err && err.message ? err.message : err));
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        if (failed.indexOf('./index.html') !== -1) {
+          /* 앱 본체를 받지 못했으면 옛 캐시를 지우지 않고 교체를 미룬다(기존 버전으로 계속 동작, 다음 방문 때 재시도). */
+          console.warn('[sw] index.html 캐시 실패 — 옛 캐시 유지, 새 버전 적용 보류');
+          return;
+        }
+        /* 새 캐시가 준비된 뒤에만 옛 캐시를 지우고 skipWaiting 한다. */
+        return caches.keys().then(function (keys) {
+          return Promise.all(keys.map(function (k) {
+            return k === VERSION ? null : caches.delete(k);
+          }));
+        }).then(function () { return self.skipWaiting(); });
+      });
+    })
   );
 });
 

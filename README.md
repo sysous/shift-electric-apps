@@ -195,25 +195,26 @@
 - 검수: `python3 bible-journal-kit/tools/test-bible-journal-app.py` · `review-independent.py`
 - 그래픽: `python3 bible-journal-kit/tools/render-assets.py`, `render-promo.py`, `make-manual-pdf.py`
 
-## 2026-12-26 추가 — 수변전설비 실무 점검 v1.0.2 (전기시설관리 실무 시리즈 2호 · 2027-01-01 갱신)
+## 2026-12-26 추가 — 수변전설비 실무 점검 v1.0.3 (전기시설관리 실무 시리즈 2호 · 2027-01-01 갱신)
 
+- **v1.0.3(versionCode 4 · 2027-01-01)**: claude.ai 코드 검수(61/100) 지적 전면 수정 — 치명 C1~C5·중요 I1~I10·권장 반영. ① 탭을 다시 열어도 아코디언·토글·스위치·삭제 확인이 한 번만 동작하도록 `v.onclick` 단일 바인딩(C1) ② 자동 저장된 일지에도 메모·측정값·사진 변경을 즉시 동기화하고, 사진 삭제는 어떤 일지·임시본도 참조하지 않을 때만(C2) ③ 임시 저장을 날짜별 맵(`byDate`)으로 바꿔 과거 날짜를 열어도 오늘 입력 보존 + 자정 넘김 시 오늘 날짜로 자동 전환(C3) ④ 전체 초기화 중 `pagehide`/`visibilitychange`의 `saveDraft` 차단, 일지 삭제·JSON 가져오기 시 임시본 정리와 `loadState`(C4) ⑤ `tr-8`·`sf-5` 절연저항 측정 절차에 **단락접지 통제 해제 → 측정 → 방전 → 즉시 재접지** 보강(C5) ⑥ 가져온 JSON 레코드 전면 검증·`esc` 이스케이프·카운트 재계산(XSS 0, I1) ⑦ `store()`·`idbPut` 실패 시 토스트 경고·실패 배지(I2·I3) ⑧ `sw.js` 파일별 캐시·실패 로그·`index.html` 실패 시 옛 캐시 유지·새 캐시 준비 후 옛 캐시 삭제·`skipWaiting`(I4) ⑨ `me-4`에 PT비 보완(배율 = CT비 × PT비, CT 100/5 × PT 13,200/110 = 2,400배, I5) ⑩ `sf-1`·`sf-2`에서 저압용 비접촉 검전기(HIOKI 3480급) 영상 제거·고압 검전기/절연방호구/활선작업 영상으로 교체, `in-2` 피뢰기 영상·`lv-4` 불평형·최대수요 영상 교체(oEmbed 200 확인, I6·I7) ⑪ "90cm 내외" → "90cm(접근한계거리)"(I8), Android WebView에서는 인쇄 버튼을 숨기고 텍스트 요약 안내(I9), Android 9 이하 백업 저장 위치 안내 정정(I10) ⑫ 대응 화면 발전기 앱 잔여 문구 제거, 터치 영역 44px 이상(사진 삭제 ✕ 포함), `--ink3` 대비 강화, 다이얼로그 `aria-labelledby`·포커스·Esc, 점검자 이름 보존, 4년 보존 안내, 퓨즈 3상 교체 검토, PT 명판 표기 정정. SW 캐시 `substation-v1.0.3`(34항목), privacy v1.0.3. 앱 테스트·연속 동작 회귀 5종·SW 검증 전부 PASS.
 - **v1.0.2(versionCode 3 · 2027-01-01)**: 책 v1.9 최신 기준과 문구 일치(결선 표기 Δ-Y·비유자격자 300cm·접지 기준 조항별 정리·원인 제거·절연 확인 전 재투입 금지·"유자격자" 통일·정기검사 시기·직무고시 기록 4년 보존 등 데이터 26곳 갱신), 법정 기준 줄바꿈 표시와 피뢰기 예외(가~라) 안내 추가, `sw.js` 캐시 `substation-v1.0.2`(CORE 쉼표 누락 수정), privacy v1.0.2.
 - **v1.0.1(versionCode 2)**: 교체 5 + 신규 10 = **부위 사진 24컷**(MOF·전력량계·몰드변압기·보호계전기·유입변압기·VCB·큐비클 내부·호흡기·열화상·진상용 콘덴서·ACB·절연유·환기팬·접지저항계·절연저항계), `sf-3` **정전·복전 절차 흐름도(제319조) 도해**, 책 원고 v1.1(70쪽·그림 7-1 교체), 권한·문구·SW 캐시 `substation-v1.0.1` 갱신. 미니앱은 유튜브 링크를 정적 `<a href>`(138개)로 전환.
 
 | 무엇 | 주소/경로 |
 |---|---|
 | 웹앱(PWA) | https://sysous.github.io/shift-electric-apps/substation/ |
-| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/substation-v1.0.2.apk |
+| APK(서명본) | https://sysous.github.io/shift-electric-apps/downloads/substation-v1.0.3.apk |
 | 개인정보처리방침 | https://sysous.github.io/shift-electric-apps/substation/privacy.html |
 | 웹앱 소스 | `substation/` |
 | 빌드 키트 | `substation-kit/` (Capacitor · 아이콘 · splash · Android 브릿지 `SubstationBridge`) |
 
-- 패키지 `com.parkyunjae.substation`, **v1.0.2(versionCode 3)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서), **`captureInput: false`**(안드로이드 WebView 한글 입력 문제 대응).
+- 패키지 `com.parkyunjae.substation`, **v1.0.3(versionCode 4)**, 고정 개인 서명키(교대근무표·교회 다이어리와 동일 인증서), **`captureInput: false`**(안드로이드 WebView 한글 입력 문제 대응).
 - 5탭: **점검**(일간 7·주간 5·월간 6·분기 6·반기·연간 9 = 33항목, 정상/이상/N/A + 측정값·메모·사진) · **가이드**(7분류 42항목: 계통 이해·수전 방식 / 인입구·피뢰·개폐기 / 계기용변성기·계량 / 변압기 / 차단기·보호계전기 / 저압 배전반·역률 / 안전·법정 관리, 부위 사진 24컷 + 정전·복전 절차 흐름도(제319조), 기준값 빠른표 15개, 법정 기준 5개) · **대응**(고장·트립 13개) · **일지**(기록·날짜 필터·JSON 백업/복원·텍스트 요약·시스템 공유) · **설정**(시리즈 로드맵 1~12호).
 - **공유·백업**: Android `Intent.ACTION_SEND` 브릿지 `SubstationBridge.shareText`, 웹은 `navigator.share` → 클립보드 폴백, `SubstationBridge.saveBackup`(MediaStore Downloads).
 - 100% 오프라인, `localStorage` 자동 저장, 라이트(딥 슬레이트·잉크 `#0E1726`)/다크 테마, 강조색 앰버·골드, 산세리프 현대 디자인, `allowBackup=false`, 제작자 표기 0건.
 - 검수·검증 기록: `documents/facility-series/02-substation/VERIFICATION.md` · `REVIEWS.md`
-- 원스토어 `OA01016163` 판매중(2026-12-28 17:18 승인) · **v1.0.2(versionCode 3) 업데이트 검증요청 접수(2027-01-01)** · 피클 미니앱 스토어는 v1.0.1 기준.
+- 원스토어 `OA01016163` 판매중(2026-12-28 17:18 승인) · v1.0.2(versionCode 3) 업데이트 검증요청 접수(2027-01-01) · **v1.0.3(versionCode 4)은 빌드·검증 완료, 업데이트 제출은 사용자 최종 허락 대기** · 피클 미니앱 스토어는 v1.0.1 기준.
 
 ## 2026-12-27 추가 — UPS·정류기반·축전지 실무 점검 v1.0.0 (전기시설관리 실무 시리즈 3호)
 

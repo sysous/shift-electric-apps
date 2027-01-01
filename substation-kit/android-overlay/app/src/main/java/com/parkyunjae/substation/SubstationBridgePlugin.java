@@ -65,14 +65,17 @@ public class SubstationBridgePlugin extends Plugin {
                     public void run() {
                         try {
                             activity.startActivity(chooser);
-                        } catch (Throwable ignored) {
+                            call.resolve(new JSObject().put("shared", true));
+                        } catch (Throwable t) {
+                            /* 큰 텍스트는 TransactionTooLargeException 등으로 공유 시트를 열지 못할 수 있다 — 성공으로 삼키지 않고 reject 한다(JS는 복사하기 폴백). */
+                            call.reject("share failed: " + t.getMessage());
                         }
                     }
                 });
             } else {
                 context.startActivity(chooser);
+                call.resolve(new JSObject().put("shared", true));
             }
-            call.resolve(new JSObject().put("shared", true));
         } catch (Throwable t) {
             call.reject("share failed: " + t.getMessage());
         }
