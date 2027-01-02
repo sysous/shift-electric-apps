@@ -21,7 +21,7 @@ window.CONTENT = {
     "SERMON": "설교",
     "THEME": "말씀을 읊조리면\n생명이 살아납니다",
     "WORSHIP": "예배",
-    "YOUTUBE_URL": "https://youtube.com/channel/UC55VwEI0EkP8qsZs2qQhLug"
+    "YOUTUBE_URL": "https://www.youtube.com/channel/UC55VwEI0EkP8qsZs2qQhLug/streams"
   },
   "arrays": {
     "WORSHIP_TIMES": [
@@ -70,8 +70,8 @@ window.CONTENT = {
       "section": "예배",
       "title": "설교 · 영상",
       "subtitle": "유튜브에서 목사님 설교 보기",
-      "body": "설교 영상은 베들레헴교회 유튜브 채널에 올라갑니다. 아래 버튼을 누르면 채널로 이동합니다. 새 영상이 올라오면 앱을 고치지 않아도 그대로 보입니다.\n\nGOODTV 러브쉐어에도 베들레헴교회 이준호 목사 편이 소개되어 있습니다.",
-      "url": "https://youtube.com/channel/UC55VwEI0EkP8qsZs2qQhLug",
+      "body": "설교 영상은 베들레헴교회 유튜브 채널에 올라갑니다. 아래 버튼을 누르면 라이브 탭으로 바로 이동합니다. 새 영상이 올라오면 앱을 고치지 않아도 그대로 보입니다.\n\nGOODTV 러브쉐어에도 베들레헴교회 이준호 목사 편이 소개되어 있습니다.",
+      "url": "https://www.youtube.com/channel/UC55VwEI0EkP8qsZs2qQhLug/streams",
       "badge": "설교 영상 보기"
     },
     {
@@ -106,8 +106,8 @@ window.CONTENT = {
       "section": "소식",
       "title": "유튜브 설교와 예배 영상",
       "subtitle": "베들레헴교회 설교·예배 영상",
-      "body": "설교와 예배 영상은 베들레헴교회 유튜브 채널에 올라갑니다.\n\n아래 버튼을 누르면 채널로 이동합니다. 새 영상이 올라오면 앱을 고치지 않아도 최신 설교를 그대로 볼 수 있습니다.",
-      "url": "https://youtube.com/channel/UC55VwEI0EkP8qsZs2qQhLug",
+      "body": "설교와 예배 영상은 베들레헴교회 유튜브 채널에 올라갑니다.\n\n아래 버튼을 누르면 라이브 탭으로 바로 이동합니다. 새 영상이 올라오면 앱을 고치지 않아도 최신 설교를 그대로 볼 수 있습니다.",
+      "url": "https://www.youtube.com/channel/UC55VwEI0EkP8qsZs2qQhLug/streams",
       "badge": "유튜브 열기"
     },
     {
@@ -241,8 +241,8 @@ window.CONTENT = {
       "section": "설교",
       "title": "설교 영상 보기",
       "subtitle": "베들레헴교회 유튜브 채널",
-      "body": "설교와 예배 영상은 베들레헴교회 유튜브 채널에 올라갑니다.\n\n아래 버튼을 누르면 채널로 이동합니다. 새 설교가 올라오면 앱을 고치지 않아도 최신 영상을 그대로 볼 수 있습니다.",
-      "url": "https://youtube.com/channel/UC55VwEI0EkP8qsZs2qQhLug",
+      "body": "설교와 예배 영상은 베들레헴교회 유튜브 채널에 올라갑니다.\n\n아래 버튼을 누르면 라이브 탭으로 바로 이동합니다. 새 설교가 올라오면 앱을 고치지 않아도 최신 영상을 그대로 볼 수 있습니다.",
+      "url": "https://www.youtube.com/channel/UC55VwEI0EkP8qsZs2qQhLug/streams",
       "badge": "설교 영상 보기"
     },
     {
